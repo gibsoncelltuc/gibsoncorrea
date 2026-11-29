@@ -21,7 +21,7 @@ function _vpPradaria(X, cols, seed) {
   makeTufts(X, -8, 160, 90, 2400, cols, () => true, 0.55);
 }
 SETDEF['v_porco30_fazenda'] = (X) => {   // fazenda de Lyman Cutlar: horta de batatas, cabana de toras, cerca em zigue-zague, pradaria e mata
-  _vpPradaria(X, ['#a4b45c', '#93a64f', '#b8c46c', '#c2b670'], 11);
+  _vpPradaria(X, ['#c8ad62', '#bfa257', '#d4ba70', '#b39a50'], 11);   // pradaria dourada de verao (fotos do sul da ilha, folha 4)
   groundPlane(X + 3, -4.5, 9, 6.5, toon({ color: '#5e412a' }), DECK + .02, 4); libInst(_vp('batatas'), X + 3, DECK, -4.5, 0, 1.0);
   libInst(_vp('cabana'), X - 11, DECK, -12, .35, 1.0);
   for (let i = 0; i < 6; i++) { libInst(_vp('cerca'), X - 26 + i * 8.6, DECK, -9.5, 0, 1); libInst(_vp('cerca'), X + 14 + (i % 2) * .3, DECK, 6 - i * 8.6, Math.PI / 2, 1); }
@@ -29,7 +29,7 @@ SETDEF['v_porco30_fazenda'] = (X) => {   // fazenda de Lyman Cutlar: horta de ba
   _vpFloresta(X, -38, 26, 160, 3); _vpMar(X, -90); _vpOlimpicas(X, -260);
 };
 SETDEF['v_porco30_campo'] = (X) => {   // American Camp (capitao George Pickett, 1859): fileiras de barracas na pradaria, mastro com a bandeira de 32 estrelas, reduto de terra
-  _vpPradaria(X, ['#b9b46a', '#aaa660', '#c7c07a', '#9fa058'], 21);
+  _vpPradaria(X, ['#cfb066', '#c3a35a', '#dbbf78', '#b89c52'], 21);
   for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) libInst(_vp('barraca'), X - 15 + k * 5.6 + (r % 2) * 2.4, DECK, -10 - r * 6.5, 0, 1.0);
   libInst(_vp('mastro'), X + 7, DECK, -5, 0, 1.0);
   for (let i = 0; i < 12; i++) { const m = add(new THREE.SphereGeometry(1, 14, 8), toon({ color: '#8d8a55' }), X - 30 + i * 5.5, DECK - .3, -32, world); m.scale.set(3.6, 1.6, 2.2); }   // reduto de terra
@@ -53,7 +53,7 @@ SETDEF['v_porco30_ingles'] = (X) => {   // English Camp (Garrison Bay, a partir 
 };
 SET_ASSETS.v_porco30_bellevue = ['cerca', 'abeto', 'carvalho'].map(_vp);
 SETDEF['v_porco30_bellevue'] = (X) => {   // Belle Vue Sheep Farm (Companhia da Baia de Hudson), onde Charles Griffin criava ovelhas e porcos: casas caiadas, pasto de ovelhas
-  _vpPradaria(X, ['#9fb35b', '#b1c068', '#8ea54e', '#c0c477'], 41);
+  _vpPradaria(X, ['#c4ab63', '#b8a05a', '#cfb872', '#a8954f'], 41);
   for (const [x, z, w, d] of [[-12, -14, 9, 5.5], [9, -18, 7, 5]]) { add(box(w, 2.8, d), toon({ color: '#f3efe4' }), X + x, DECK + 1.4, z, world); for (const s of [-1, 1]) add(box(w + .6, .16, d * .62), toon({ color: '#6a4a33' }), X + x, DECK + 3.3, z + s * d * .26, world).rotation.x = -s * .6;
     add(box(.9, 1.9, .1), toon({ color: '#5a3d26' }), X + x, DECK + .95, z + d / 2 + .02, world); for (const dx of [-2.4, 2.4]) add(box(.9, .9, .1), toon({ color: '#3f5f7f' }), X + x + dx, DECK + 1.7, z + d / 2 + .02, world); }
   for (let i = 0; i < 5; i++) libInst(_vp('cerca'), X - 22 + i * 8.6, DECK, -7.5, 0, 1);
