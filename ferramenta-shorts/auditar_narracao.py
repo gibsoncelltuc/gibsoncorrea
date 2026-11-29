@@ -41,7 +41,10 @@ def cenas_do_spec(sid):
         m = re.match(r"S\('(b\d+)(?:_\d+)?', [^,]+, [^,]+, (X\w*),", p)
         if not m: continue
         k = m.group(1); d = cenas.setdefault(k, {'set': set(), 'animals': set(), 'assets': set(), 'actors': 0, 'texto': set(), 'poses': set(), 'fx': set()})
-        d['set'].add(m.group(2).replace('X_', '').replace('X', 'street'))
+        _bj = json.load(open(f'videos/{sid}/beats.json', encoding='utf-8')) if os.path.exists(f'videos/{sid}/beats.json') else {}
+        _nm = m.group(2).replace('X_', '') if m.group(2) != 'X' else (_bj.get('set') or 'street')   # 29/11: X sozinho = cenario principal do video (nao 'street')
+        d['set'].add(_nm)
+        if _nm in (_bj.get('cenarios_com_agua') or []): d['set'].add('harbor')   # cenario exclusivo declarado com mar/baia conta como MAR/PORTO
         d['animals'] |= set([a or b for a, b in re.findall(r'''animal: ["'](\w+)["']|bird: ["'](\w+)["']''', p)])
         d['assets'] |= set(re.findall(r'asset: ["\']([\w/]+)', p))
         d['actors'] = max(d['actors'], len(re.findall(r'pp\(X\w*, "', p)) + len(re.findall(r'outfit: "', p)))

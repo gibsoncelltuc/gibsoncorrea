@@ -14,3 +14,4 @@ Formato: data | video | defeito visto | regra automatica que impede de novo (arq
 - 29/11 | countryball | 10 quadros parados seguidos | camera com deriva proporcional; finish.sh reprova > 4 quadros parados (cb.js, finish.sh)
 - 29/11 | mixagem | efeitos medidos errado (-5,4 dB) | gate relativo para musica/efeitos (mix.py)
 Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por video travam o render (verificar_pesquisa.py, chamado pelo make_video.sh).
+- 29/11 | porco30 | auditor dizia que a baia exclusiva nao tinha mar e chamava o cenario principal de 'street' | auditor le o cenario principal do beats.json e aceita "cenarios_com_agua" (auditar_narracao.py)
