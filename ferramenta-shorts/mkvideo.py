@@ -18,6 +18,9 @@ SET = B.get('set', 'countryside')
 LIGHT = B.get('light', 'day')
 MOOD = B.get('mood', 'playful')
 SETS_X = {'outback': 2000, 'countryside': 1000, 'arctic': 7000, 'palace': 4000, 'harbor': 5000, 'mountain': 3000, 'medieval': 9000, 'jungle': 6000, 'hall': 8000, 'stadium': 11000, 'street': 12000}
+# CENARIO EXCLUSIVO POR VIDEO (ordem do Gibson 29/11): cenarios "v_<id>_<nome>" definidos em web/sets/v_<id>.js ganham posicao propria no mundo
+_vsets = sorted({B.get('set')} | {b_.get('set') for b_ in B['beats']} - {None})
+for _k, _n in enumerate(s_ for s_ in _vsets if str(s_).startswith('v_')): SETS_X[_n] = 30000 + 1000 * _k
 SETX = SETS_X.get(SET, 1000) if 'x' not in B else B['x']
 _neve = False
 for _b in B['beats']:   # NEVE: enquanto estiver nevando, a cena vai para o cenario de neve (chao branco) se o roteiro nao fixar outro
@@ -709,7 +712,7 @@ _CAVW = re.compile(r'cavalari|a cavalo|montad|galop|cavaleiros|hussard|lanceiro|
 if B.get('cavalaria') is not False and ANO and ANO <= 1918:
     _ncav = 0
     for _k, _b in enumerate(beats):
-        if _b.get('cavalaria') is not None or _b.get('interior') or _b.get('veiculo') or _b.get('set', SET) in ('harbor', 'arctic', 'palace'): continue   # mar/porto: nao tem cavalaria
+        if _b.get('cavalaria') is not None or _b.get('interior') or _b.get('veiculo') or _b.get('set', SET) in ('harbor', 'arctic', 'palace') or (str(_b.get('set', SET)).startswith('v_') and not re.search(r'cavalo|cavalaria|montad', nrm(_b['say']))): continue   # 29/11: cenario exclusivo so tem cavalaria se a historia citar   # mar/porto: nao tem cavalaria
         _sy = nrm(_b['say'])
         _mil = any(B.get('outfits', {}).get(w_.split(':')[0], {}).get('rifle') for w_ in _b.get('who', []))
         if _CAVW.search(_sy) or (_mil and _ncav < 2 and (_b.get('impact') or (MASS.search(_sy) and ARRIVE.search(_sy)))):
@@ -1008,7 +1011,7 @@ def build_beat(k, b):
     if re.search(r'decol|levantou voo|lancad|lancou|subiu ao ceu|subiu para o ceu|foi para o espaco|rumo ao espaco', _say_sp):   # objetos que entraram sozinhos tambem decolam
         props = [[{'kit/rocket': 'kit/falcon_air', 'kit/balloon': 'kit/balloon_air'}.get(str(p_[0]), p_[0])] + list(p_[1:]) for p_ in props]
     # LUGAR CITADO = LUGAR EM CENA (seguir o roteiro A RISCA): fazenda, casa, igreja, mercado, floresta, acampamento... entram como cenografia de fundo
-    if b.get('objetos') is not False and not b.get('interior') and not b.get('veiculo'):
+    if b.get('objetos') is not False and not b.get('interior') and not b.get('veiculo') and not str(b.get('set', SET)).startswith('v_'):   # 29/11: cenario exclusivo (v_*) ja traz o lugar; nada de celeiro/casa generica da biblioteca
         tem2_ = {str(p_[0]) for p_ in props}; sd2_ = 1 if k % 2 else -1
         for rx_, itens_ in LUGARES:
             if not re.search(rx_, _say_sp): continue
@@ -1583,7 +1586,7 @@ _STOPW = set('guerra causa vezes tempo coisa hora horas dias anos meses semanas 
 def _riscos(k, b):
     t = _nz(b['say']); nw = len(b['say'].split()); sh = b.get('shot'); R = []; cen = b.get('set', SET)
     if re.search(r'desembarc|barcos? cheg|navios? cheg|chegaram? de (barco|navio)|atravess\w* o (rio|mar|lago|canal)|ancor|zarp', t) and sh not in WIDE: R.append(('chegada/travessia pela agua em plano fechado: nao da para ver barco nem desembarque', '"shot": "reveal", "set": "harbor" nesta cena (plano aberto no cais, navios ao fundo)'))
-    if re.search(r'\b(rio|lago|mar|praia|ilha|costa|porto|cais|oceano)\b', t) and cen not in ('harbor', 'palace') and not b.get('interior') and not b.get('mapa'): R.append((f'a narracao cita agua e o cenario "{cen}" nao tem agua', '"set": "harbor" (cais com mar e navio) ou "set": "palace" (praia), ou "mapa" para so situar'))
+    if re.search(r'\b(rio|lago|mar|praia|ilha|costa|porto|cais|oceano)\b', t) and cen not in ('harbor', 'palace') + tuple(B.get('cenarios_com_agua', [])) and not b.get('interior') and not b.get('mapa'): R.append((f'a narracao cita agua e o cenario "{cen}" nao tem agua', '"set": "harbor" (cais com mar e navio) ou "set": "palace" (praia), ou "mapa" para so situar'))
     an = sorted(set(re.findall(_ANIM_ALL, t)))
     for a_ in an:
         if a_ not in _ANIM_OK: R.append((f'animal sem modelo: {a_}', 'modelar o animal antes, ou tirar da narracao desta cena, ou mostrar so a reacao das pessoas'))
