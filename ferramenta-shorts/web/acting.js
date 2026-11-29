@@ -84,13 +84,13 @@ const actFor = (f, a, ai, S, persons, seed) => {
   const partner = persons.find((p) => p !== a); let toward = (a.look ?? 0.4) >= 0 ? 1 : -1;
   if (partner) { const pp = partner.move ? [partner.at[0] + (partner.move[0][0] - partner.at[0]) * Math.max(0, Math.min(1, (f - partner.move[1]) / Math.max(1, partner.move[2] - partner.move[1]))), partner.at[1]] : partner.at; const ap = a.at; const rt = camRightAt(f, ap[0], ap[1]); const d = (pp[0] - ap[0]) * rt[0] + (pp[1] - ap[1]) * rt[1]; toward = d >= 0 ? 1 : -1; if (a.flip) toward = -toward; }
   const L = cur.L; let face = 0, look = 0;
+  const _sac = ((Math.floor((f + seed * 37) / (persOf(a) === 'medroso' ? 28 : 70)) * 2654435761) >>> 0) % 5 - 2;
   const camGaze = lead ? !!L.cam : (!!(L.key && (L.kk || 0) > 0.4) || (L.cam && r % 2 === 1));
   if (camGaze) { face = 0; look = 0.12 * _sac; } else if (lead && L.start) { face = 0.5 * toward; look = 1.1 * toward; } else { face = 0.42 * toward; look = 0.8 * toward; }
   const _prev = swap >= 0 ? exprOf(f - swap - 1, a, ai, persons).e : null;   // sobrancelha passa da emocao anterior para a nova em 4 quadros (sem estalo)
   /* vida no repouso (Inochi2D): microajuste de olhar a cada 1-3 s, mais nervoso no medroso; nunca fica duro */
-  const _sac = ((Math.floor((f + seed * 37) / (persOf(a) === 'medroso' ? 28 : 70)) * 2654435761) >>> 0) % 5 - 2;
   const fx = { browUp: qq(cur.up, 1), ...(_prev && _prev !== cur.e ? { browFrom: _prev, browMix: qq(swap / 4, 2) } : {}), skeptic: !lead && !!L.alt, lookY: camGaze ? 0 : 0.2, sweat: cur.e === 'shock' || cur.e === 'nervous' || S.light === 'desert' };   /* calor: todo mundo suando */
-  { const spk = persons.length > 1 ? 1 : 0; if (L.talk && r === spk && (L.vis || 0) > 0.02) { fx.talk = qq(L.vis, 1); fx.round = qq(L.vr || 0, 1); fx.teeth = L.vt || 0; } }   // quem fala: o 2o personagem da cena (ou o unico)
+  { const _fi = persons.findIndex((q) => q.fala), spk = _fi >= 0 ? _fi : (persons.length > 1 ? 1 : 0); if (L.talk && r === spk && (L.vis || 0) > 0.02) { fx.talk = qq(L.vis, 1); fx.round = qq(L.vr || 0, 1); fx.teeth = L.vt || 0; } }   // quem fala: o 2o personagem da cena (ou o unico)
   /* DIALOGO EM TURNOS: em conversa/discussao os dois principais se revezam. Quem FALA mexe a boca e gesticula olhando o outro; quem OUVE reage com o rosto (desconfia, se espanta, fecha a cara, acha graca) */
   let dexpr = cur.e, spk = null;
   if (persons.length >= 2 && r < 2 && (a.pose === 'talk' || a.pose === 'argue') && !(L.key && (L.kk || 0) > 0.2)) {

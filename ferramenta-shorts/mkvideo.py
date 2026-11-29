@@ -18,6 +18,10 @@ SET = B.get('set', 'countryside')
 LIGHT = B.get('light', 'day')
 MOOD = B.get('mood', 'playful')
 SETS_X = {'outback': 2000, 'countryside': 1000, 'arctic': 7000, 'palace': 4000, 'harbor': 5000, 'mountain': 3000, 'medieval': 9000, 'jungle': 6000, 'hall': 8000, 'stadium': 11000, 'street': 12000}
+# QUEM FALA na frente (29/11): cena com "fala": "IRL" poe esse personagem em 1o (o enquadramento e o foco vao nele; ele mexe a boca)
+for _b in B['beats']:
+    if _b.get('fala') and _b.get('who'): _b['who'] = sorted(_b['who'], key=lambda w_: 0 if str(w_).split(':')[0] == _b['fala'] else 1)
+    if not _b.get('fala') and re.search(r'["\u201c]', _b.get('say', '')) and len(_b.get('who', [])) > 1: print(f"AVISO: cena com fala entre aspas sem \"fala\": \"<FIGURINO>\" -> {_b['say'][:50]}")
 # CENARIO EXCLUSIVO POR VIDEO (ordem do Gibson 29/11): cenarios "v_<id>_<nome>" definidos em web/sets/v_<id>.js ganham posicao propria no mundo
 _vsets = sorted({B.get('set')} | {b_.get('set') for b_ in B['beats']} - {None})
 for _k, _n in enumerate(s_ for s_ in _vsets if str(s_).startswith('v_')): SETS_X[_n] = 30000 + 1000 * _k
@@ -854,6 +858,7 @@ def build_beat(k, b):
         else:
             _pp = _px if _px else (", pose: 'react'" if ex in ('shock', 'nervous') else '' if (hold or shot in WIDE or b.get('acao') == 'nenhuma') else ", pose: 'talk'")   # ninguem fica so piscando: sem acao marcada, gesticula de leve
             if _pp and not _px: b['_acao'] = b.get('_acao') or ('reagir' if 'react' in _pp else 'conversar')
+            if b.get('fala') == out: _pp = (_pp or '') + ', fala: true'   # 29/11: quem FALA (texto entre aspas) e' marcado no roteiro: "fala": "IRL"
             if _chega and i == len(persons) - 1 and len(persons) >= 2 and shot not in WIDE:   # CHEGADA: entra andando pela lateral e para no lugar
                 sd_ = 1 if dx >= 0 else -1; b['_chega'] = True
                 acts.append(f"{{ outfit: {json.dumps(out)}, v: {v}, at: [X + {num(dx + sd_ * 2.4)}, {num(z - 1.6)}], move: [[X + {num(dx)}, {num(z)}], {a}, Math.round({a} + Math.min(48, ({bb} - ({a})) * 0.3)), 'lin'], arrive: true, walk: {json.dumps('march' if B.get('outfits', {}).get(out, {}).get('rifle') else 'stroll')}, look: {num(-0.4 if dx > 0 else 0.4)}, expr: {_exj(ex)}{ov} }}")
