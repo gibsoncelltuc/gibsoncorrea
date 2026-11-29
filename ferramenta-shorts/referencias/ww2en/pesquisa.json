@@ -4,67 +4,74 @@
    "n": 1,
    "artigo": "World War II",
    "url": "https://en.wikipedia.org/wiki/World_War_II",
-   "caracteres": 82909
+   "caracteres": 82964
   },
   {
    "n": 2,
    "artigo": "Invasion of Poland",
    "url": "https://en.wikipedia.org/wiki/Invasion_of_Poland",
-   "caracteres": 69519
+   "caracteres": 69580
   },
   {
    "n": 3,
    "artigo": "Battle of France",
    "url": "https://en.wikipedia.org/wiki/Battle_of_France",
-   "caracteres": 116354
+   "caracteres": 116413
   },
   {
    "n": 4,
    "artigo": "Battle of Britain",
    "url": "https://en.wikipedia.org/wiki/Battle_of_Britain",
-   "caracteres": 144473
+   "caracteres": 144533
   },
   {
    "n": 5,
    "artigo": "Operation Barbarossa",
    "url": "https://en.wikipedia.org/wiki/Operation_Barbarossa",
-   "caracteres": 92838
+   "caracteres": 92901
   },
   {
    "n": 6,
    "artigo": "Attack on Pearl Harbor",
    "url": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
-   "caracteres": 63633
+   "caracteres": 63698
   },
   {
    "n": 7,
    "artigo": "Battle of Stalingrad",
    "url": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad",
-   "caracteres": 100071
+   "caracteres": 100134
+  },
+  {
+   "n": 8,
+   "artigo": "Normandy landings",
+   "url": "https://en.wikipedia.org/wiki/Normandy_landings",
+   "caracteres": 51503
   },
   {
    "n": 9,
    "artigo": "Victory in Europe Day",
    "url": "https://en.wikipedia.org/wiki/Victory_in_Europe_Day",
-   "caracteres": 10155
+   "caracteres": 10219
   },
   {
    "n": 10,
-   "artigo": "Atomic bombings of Hiroshima and Nagasaki",
+   "artigo": "Atomic bombings of Hiroshima and Nagasak",
    "url": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
-   "caracteres": 107557
+   "caracteres": 107642
   }
  ],
  "imagens": [
   {
-   "busca": "Invasion of Poland 1939",
-   "arquivo": "referencias/ww2en/prints/Wrzesien2.jpg",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Wrzesien2.jpg"
-  },
-  {
-   "busca": "Invasion of Poland 1939",
+   "busca": "(baixada)",
    "arquivo": "referencias/ww2en/prints/Soviet_invasion_on_Poland_1939.jpg",
    "pagina": "https://commons.wikimedia.org/wiki/File:Soviet_invasion_on_Poland_1939.jpg"
+  },
+  {
+   "busca": "(baixada)",
+   "arquivo": "referencias/ww2en/prints/Wrzesien2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Wrzesien2.jpg"
   }
- ]
+ ],
+ "obs": "imagens: politica de robos da Wikimedia recusou o download; paleta tirada das fontes de texto"
 }

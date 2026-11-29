@@ -1,5 +1,16 @@
 {
- "title": "World War II in 60 Seconds",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+18%",
+ "idioma": "en",
+ "serie": "Wars in 60 Seconds",
+ "ep": 2,
+ "title": "World War II",
+ "titulo_base": "World War II",
+ "set": "v_ww2en_gleiwitz",
+ "mood": "tense",
+ "light": "day",
+ "heroi": null,
+ "grao": 0.08,
  "pesquisa": {
   "wiki": [
    "World War II",
@@ -33,5 +44,615 @@
    "pearl"
   ]
  },
- "beats": []
+ "cenarios_com_agua": [
+  "v_ww2en_dunquerque",
+  "v_ww2en_pearl",
+  "v_ww2en_normandia",
+  "v_ww2en_pacifico",
+  "v_ww2en_missouri"
+ ],
+ "grupos": {
+  "german|germany|alemanha|alemaes|alemao": "GER",
+  "british|britain|inglaterra|ingleses": "BRI",
+  "soviet|sovietic|russia": "SOV",
+  "american|america|americanos": "AME",
+  "japan|japao|japoneses": "JAP",
+  "poland|polonia|poloneses": "POL"
+ },
+ "personalidades": {
+  "GDP": "desconfiado",
+  "GER": "explosivo",
+  "POL": "medroso",
+  "BRI": "calmo",
+  "LON": "medroso",
+  "SOV": "calmo",
+  "AME": "alegre",
+  "MAR": "ingenuo",
+  "JAP": "desconfiado",
+  "MAC": "calmo",
+  "JPC": "medroso",
+  "JOF": "desconfiado"
+ },
+ "poeira_cor": {
+  "v_ww2en_polonia": "#a8925e",
+  "v_ww2en_dunquerque": "#d9c79a",
+  "v_ww2en_russia": "#9a8a5a",
+  "v_ww2en_stalingrado": "#eef2f6",
+  "v_ww2en_normandia": "#cbb88e",
+  "v_ww2en_berlim": "#8a8276"
+ },
+ "campo": {
+  "v_ww2en_gleiwitz": [
+   3,
+   -5.8
+  ],
+  "v_ww2en_polonia": [
+   3,
+   -4
+  ],
+  "v_ww2en_dunquerque": [
+   3,
+   -10
+  ],
+  "v_ww2en_londres": [
+   3,
+   -4
+  ],
+  "v_ww2en_russia": [
+   3,
+   -12
+  ],
+  "v_ww2en_pearl": [
+   3,
+   -9
+  ],
+  "v_ww2en_stalingrado": [
+   3,
+   -7
+  ],
+  "v_ww2en_normandia": [
+   3,
+   -8
+  ],
+  "v_ww2en_berlim": [
+   3,
+   -10
+  ],
+  "v_ww2en_vitoria": [
+   3,
+   -8
+  ],
+  "v_ww2en_pacifico": [
+   3,
+   -5.5
+  ],
+  "v_ww2en_hiroshima": [
+   3,
+   -12
+  ],
+  "v_ww2en_missouri": [
+   3,
+   -2
+  ]
+ },
+ "outfits": {
+  "GDP": {
+   "jacket": "#7f7a55",
+   "pants": "#7f7a55",
+   "boots": "#2a2218",
+   "hat": "quepe",
+   "cap": "#6f6a48",
+   "belt": "#3a2a1a",
+   "rifle": true
+  },
+  "GER": {
+   "jacket": "#6d7062",
+   "pants": "#62655a",
+   "boots": "#1f1f1f",
+   "hat": "stahlhelm",
+   "cap": "#575a50",
+   "belt": "#2a2a2a",
+   "rifle": true
+  },
+  "POL": {
+   "jacket": "#8a845a",
+   "pants": "#8a845a",
+   "boots": "#2a2218",
+   "hat": "quepe",
+   "cap": "#7a7450",
+   "belt": "#3a2a1a",
+   "rifle": true
+  },
+  "BRI": {
+   "jacket": "#8c7a4e",
+   "pants": "#8c7a4e",
+   "boots": "#3a2a1a",
+   "hat": "brodie",
+   "cap": "#6f6440",
+   "belt": "#c9b27a",
+   "rifle": true
+  },
+  "LON": {
+   "jacket": "#3a3f4a",
+   "pants": "#2c2f36",
+   "boots": "#1a1a1a",
+   "hat": "bowler",
+   "tie": "#7a1f1f"
+  },
+  "SOV": {
+   "jacket": "#8a8450",
+   "pants": "#6f6a44",
+   "boots": "#1a1a1a",
+   "hat": "bibico",
+   "cap": "#7a7448",
+   "belt": "#3a2a1a",
+   "rifle": true
+  },
+  "AME": {
+   "jacket": "#6b6a3f",
+   "pants": "#5f5e3a",
+   "boots": "#4a3a2a",
+   "hat": "m1",
+   "cap": "#5a5a3a",
+   "belt": "#c9b27a",
+   "rifle": true
+  },
+  "MAR": {
+   "jacket": "#f2f2ee",
+   "pants": "#f2f2ee",
+   "boots": "#1a1a1a",
+   "hat": "cap",
+   "cap": "#f2f2ee"
+  },
+  "JAP": {
+   "jacket": "#8a7d4a",
+   "pants": "#7d7044",
+   "boots": "#3a2a1a",
+   "hat": "cap",
+   "cap": "#8a7d4a",
+   "belt": "#3a2a1a",
+   "rifle": true
+  },
+  "JOF": {
+   "jacket": "#2a2a2e",
+   "pants": "#2a2a2e",
+   "boots": "#1a1a1a",
+   "hat": "tophat",
+   "glasses": true
+  },
+  "MAC": {
+   "jacket": "#a89870",
+   "pants": "#a89870",
+   "boots": "#3a2a1a",
+   "hat": "cap",
+   "cap": "#a89870",
+   "glasses": true
+  },
+  "JPC": {
+   "jacket": "#5a6a7a",
+   "pants": "#3a3f4a",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#1a1a1a"
+  }
+ },
+ "beats": [
+  {
+   "set": "v_ww2en_gleiwitz",
+   "shot": "two",
+   "who": [
+    "GDP:0:smug",
+    "GDP:1:suspicious"
+   ],
+   "hora": "noite",
+   "text": "1939",
+   "interacao": "cochichar",
+   "fala": "GDP",
+   "batalha": false,
+   "riscos_ok": true,
+   "say": "The deadliest war in history started with a fake attack on a radio station.",
+   "lexico": "A guerra mais mortal da história começou com um ataque falso numa estação rádio."
+  },
+  {
+   "set": "v_ww2en_gleiwitz",
+   "shot": "reveal",
+   "who": [
+    "GDP:0:stern"
+   ],
+   "hora": "noite",
+   "mapa": "GLEIWITZ",
+   "mapa_at": 0,
+   "say": "Gleiwitz, Germany, August thirty-first, nineteen thirty-nine.",
+   "lexico": "Gleiwitz, Alemanha, 31 agosto, de 1939."
+  },
+  {
+   "set": "v_ww2en_gleiwitz",
+   "shot": "group",
+   "who": [
+    "GDP:0:grin",
+    "GDP:1:smug",
+    "GDP:2:suspicious"
+   ],
+   "hora": "noite",
+   "fx": [
+    "burst@14"
+   ],
+   "sfx": [
+    "gun@14",
+    "gun@20"
+   ],
+   "batalha": false,
+   "say": "German soldiers dressed as Poles faked the attack, giving Hitler an excuse.",
+   "lexico": "Soldados alemães vestidos de poloneses fingiram o ataque, dando a Hitler desculpa."
+  },
+  {
+   "set": "v_ww2en_polonia",
+   "shot": "crowd",
+   "who": [
+    "GER:0:angry",
+    "POL:0:scared"
+   ],
+   "crowd": {
+    "n": 50,
+    "outfits": [
+     "GER"
+    ],
+    "march": true
+   },
+   "props": [
+    [
+     "kit/v_ww2en_stuka",
+     -18,
+     -8,
+     1.3,
+     {
+      "y": 6,
+      "mover": [
+       18,
+       -9
+      ]
+     }
+    ]
+   ],
+   "text": "SEPT 1, 1939",
+   "clima": "batalha",
+   "mood": "tense",
+   "say": "The next morning, Germany invaded Poland. Britain and France declared war.",
+   "lexico": "Na manhã seguinte, Alemanha invadiu Polônia. Os Aliados logo declararam guerra."
+  },
+  {
+   "set": "v_ww2en_dunquerque",
+   "shot": "wide",
+   "who": [
+    "BRI:0:worried",
+    "BRI:1:scared"
+   ],
+   "crowd": {
+    "n": 50,
+    "outfits": [
+     "BRI"
+    ],
+    "march": true,
+    "expr": "worried"
+   },
+   "mapa": "DUNKIRK",
+   "mapa_at": 9,
+   "mood": "grave",
+   "say": "In six weeks, France fell, and the British fled from Dunkirk by boat.",
+   "lexico": "Em seis semanas, França caiu, e os ingleses saíram de Dunquerque de barco."
+  },
+  {
+   "set": "v_ww2en_londres",
+   "shot": "low",
+   "who": [
+    "LON:0:scared",
+    "LON:1:shock"
+   ],
+   "hora": "pordosol",
+   "riscos_ok": true,
+   "props": [
+    [
+     "kit/v_ww2en_spitfire",
+     -16,
+     -6,
+     1.2,
+     {
+      "y": 6,
+      "mover": [
+       16,
+       -7
+      ]
+     }
+    ],
+    [
+     "kit/v_ww2en_bombardeiro",
+     18,
+     -12,
+     1.4,
+     {
+      "y": 9,
+      "mover": [
+       -18,
+       -13
+      ]
+     }
+    ]
+   ],
+   "particulas": {
+    "embers": 0.5,
+    "smoke": 0.4,
+    "ash": 0.4
+   },
+   "fx": [
+    "burst@30"
+   ],
+   "sfx": [
+    "cannon@30"
+   ],
+   "mood": "tense",
+   "say": "Then came the Battle of Britain: thousands of planes fighting over London.",
+   "lexico": "Então veio a Batalha da Inglaterra: milhares de aviões lutando sobre Londres."
+  },
+  {
+   "set": "v_ww2en_russia",
+   "shot": "orbit",
+   "who": [
+    "GER:0:angry",
+    "SOV:0:determined"
+   ],
+   "batalha": true,
+   "lados": [
+    "GER",
+    "SOV"
+   ],
+   "crowd": {
+    "n": 20,
+    "outfits": [
+     "GER",
+     "SOV"
+    ]
+   },
+   "impact": true,
+   "text": "1941",
+   "mood": "tense",
+   "say": "In nineteen forty-one, Hitler betrayed Stalin and invaded the Soviet Union.",
+   "lexico": "Em 1941, Hitler traiu Stalin e então invadiu a União Soviética."
+  },
+  {
+   "set": "v_ww2en_pearl",
+   "shot": "wide",
+   "who": [
+    "MAR:0:shock",
+    "MAR:1:scared"
+   ],
+   "props": [
+    [
+     "kit/v_ww2en_zero",
+     -18,
+     -14,
+     1.3,
+     {
+      "y": 7,
+      "mover": [
+       18,
+       -16
+      ]
+     }
+    ],
+    [
+     "kit/v_ww2en_zero",
+     -24,
+     -20,
+     1.3,
+     {
+      "y": 9,
+      "mover": [
+       14,
+       -22
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@20",
+    "burst@36"
+   ],
+   "sfx": [
+    "cannon@20",
+    "cannon@36"
+   ],
+   "clima": "batalha",
+   "mapa": "PEARL HARBOR",
+   "mapa_at": 4,
+   "impact": true,
+   "mood": "tense",
+   "verbos_ok": [
+    "entro"
+   ],
+   "riscos_ok": true,
+   "say": "That December, Japan attacked Pearl Harbor, and America entered the war.",
+   "lexico": "Naquele dezembro, Japão atacou Pearl Harbor, e América entrou na guerra."
+  },
+  {
+   "set": "v_ww2en_pearl",
+   "shot": "close",
+   "who": [
+    "MAR:0:cry"
+   ],
+   "text": "2,403",
+   "mood": "grave",
+   "particulas": {
+    "smoke": 0.5,
+    "ash": 0.5
+   },
+   "say": "Over two thousand four hundred Americans were killed that morning.",
+   "lexico": "Mais de dois mil e quatrocentos americanos morreram naquela manhã."
+  },
+  {
+   "set": "v_ww2en_stalingrado",
+   "shot": "orbit",
+   "who": [
+    "SOV:0:determined",
+    "GER:0:angry"
+   ],
+   "batalha": true,
+   "lados": [
+    "SOV",
+    "GER"
+   ],
+   "crowd": {
+    "n": 20,
+    "outfits": [
+     "SOV",
+     "GER"
+    ]
+   },
+   "clima": "neve",
+   "particulas": {
+    "embers": 0.6,
+    "smoke": 0.5,
+    "ash": 0.5
+   },
+   "impact": true,
+   "mood": "tense",
+   "say": "At Stalingrad, the deadliest battle of the war was fought street by street.",
+   "lexico": "Em Stalingrado, a batalha mais mortal da guerra foi lutada rua por rua."
+  },
+  {
+   "set": "v_ww2en_normandia",
+   "shot": "wide",
+   "who": [
+    "AME:0:determined",
+    "AME:1:shout"
+   ],
+   "crowd": {
+    "n": 60,
+    "outfits": [
+     "AME"
+    ],
+    "march": true
+   },
+   "desembarque": true,
+   "text": "D-DAY",
+   "mapa": "NORMANDY",
+   "mapa_at": 0,
+   "clima": "batalha",
+   "mood": "march",
+   "say": "On June sixth, nineteen forty-four, D-Day: over one hundred fifty thousand soldiers landed in Normandy.",
+   "lexico": "Em 6 de junho, 1944, Dia D: mais de 150 mil soldados desembarcaram na Normandia."
+  },
+  {
+   "set": "v_ww2en_berlim",
+   "shot": "group",
+   "who": [
+    "SOV:0:grin",
+    "AME:0:grin",
+    "SOV:1:happy"
+   ],
+   "interacao": "entregar",
+   "mood": "march",
+   "verbos_ok": [
+    "esmag"
+   ],
+   "say": "Germany was crushed between the Allies and the Soviets.",
+   "lexico": "Alemanha foi esmagada entre os Aliados e os soviéticos."
+  },
+  {
+   "set": "v_ww2en_vitoria",
+   "shot": "crowd",
+   "who": [
+    "LON:0:laugh",
+    "BRI:0:happy",
+    "AME:0:laugh"
+   ],
+   "crowd": {
+    "n": 40,
+    "outfits": [
+     "LON",
+     "BRI",
+     "AME",
+     "SOV"
+    ],
+    "march": false,
+    "expr": "laugh"
+   },
+   "acao": "comemorar",
+   "text": "MAY 8, 1945",
+   "mood": "playful",
+   "say": "Hitler took his own life, and on May eighth, Europe celebrated victory.",
+   "lexico": "Hitler acabou com própria vida, e em 8 maio, Europa celebrou vitória."
+  },
+  {
+   "set": "v_ww2en_pacifico",
+   "shot": "group",
+   "who": [
+    "JAP:0:stern",
+    "JAP:1:determined"
+   ],
+   "mood": "tense",
+   "say": "But in the Pacific, Japan refused to surrender.",
+   "lexico": "Mas no Pacífico, o Japão continuou a lutar."
+  },
+  {
+   "set": "v_ww2en_hiroshima",
+   "shot": "reveal",
+   "who": [
+    "JPC:0:shock"
+   ],
+   "text": "AUGUST 1945",
+   "fx": [
+    "flash@6"
+   ],
+   "sfx": [
+    "cannon@8",
+    "sting@10"
+   ],
+   "mood": "grave",
+   "riscos_ok": true,
+   "say": "In August nineteen forty-five, two atomic bombs fell on Hiroshima and Nagasaki.",
+   "lexico": "Em agosto de 1945, duas bombas atômicas caíram em Hiroshima e Nagasaki."
+  },
+  {
+   "set": "v_ww2en_missouri",
+   "shot": "two",
+   "who": [
+    "JOF:0:sad:paper",
+    "MAC:0:stern"
+   ],
+   "interacao": "entregar",
+   "text": "SEPT 2, 1945",
+   "mood": "calm",
+   "say": "Japan surrendered. The war was over.",
+   "lexico": "O Japão se rendeu. Guerra acabou."
+  },
+  {
+   "set": "v_ww2en_stalingrado",
+   "shot": "reveal",
+   "who": [
+    "SOV:0:sad"
+   ],
+   "text": "60-75 MILLION",
+   "mood": "grave",
+   "riscos_ok": true,
+   "say": "Between sixty and seventy-five million people were dead.",
+   "lexico": "Entre 60 e 75 milhões de pessoas morreram."
+  },
+  {
+   "set": "v_ww2en_berlim",
+   "shot": "two",
+   "who": [
+    "AME:0:suspicious",
+    "SOV:0:distrust"
+   ],
+   "mood": "tense",
+   "fala": "AME",
+   "batalha": false,
+   "verbos_ok": [
+    "vence",
+    "vencedor"
+   ],
+   "say": "And the two winners... immediately started a new war, a cold one.",
+   "lexico": "E os dois aliados... logo começaram uma nova guerra, uma guerra fria."
+  }
+ ]
 }

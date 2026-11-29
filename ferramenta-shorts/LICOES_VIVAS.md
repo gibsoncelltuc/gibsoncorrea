@@ -55,3 +55,7 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - Camera do veiculo: "dist", "cam_dx", "cam_dz" (mira deslocada para caber carro + quem esta ao lado no quadro vertical); "slots": [x] fixa onde o personagem fica; "nocut": true sem sub-corte.
 - Objeto que se move (aviao): o motor vira o objeto na direcao do movimento com a FRENTE em +Z; modele com o nariz em +Z.
 - Imagens da Wikimedia: politica de robos recusa download sem contato no User-Agent. A pesquisa segue com os textos e a paleta (nao burlar).
+
+## 29/11 - Grao de filme pesa no arquivo (EP 1)
+- "grao" 0.25 em video de 60 s deu 326 MB em CRF 14 (ruido pixel a pixel nao comprime); o acabamento desceu sozinho ate CRF 18 (182 MB).
+- Regra: "grao" no maximo 0.1 (ou nenhum) em video de 60 s; reservar grao forte so para cena curta de "filme antigo".

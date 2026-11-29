@@ -1,5 +1,16 @@
 {
- "title": "Russia vs Ukraine in 60 Seconds",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+18%",
+ "idioma": "en",
+ "serie": "Wars in 60 Seconds",
+ "ep": 3,
+ "title": "Russia vs Ukraine",
+ "titulo_base": "Russia vs Ukraine",
+ "set": "v_ruaen_kyiv",
+ "mood": "tense",
+ "light": "day",
+ "heroi": null,
+ "grao": 0.06,
  "pesquisa": {
   "wiki": [
    "Russian invasion of Ukraine",
@@ -30,5 +41,484 @@
    "zelensky"
   ]
  },
- "beats": []
+ "guerra": true,
+ "cenarios_com_agua": [
+  "v_ruaen_crimeia",
+  "v_ruaen_kherson",
+  "v_ruaen_mar"
+ ],
+ "grupos": {
+  "russia|russian|russos|russia": "RUS",
+  "ukrain|ucran": "UKR",
+  "america|americ": "USO"
+ },
+ "personalidades": {
+  "UKR": "calmo",
+  "RUS": "desconfiado",
+  "ZEL": "calmo",
+  "USO": "medroso",
+  "DIP": "desconfiado",
+  "DPR": "desconfiado"
+ },
+ "poeira_cor": {
+  "v_ruaen_estrada": "#8a7a5a",
+  "v_ruaen_front": "#6b6046",
+  "v_ruaen_mariupol": "#8a8276"
+ },
+ "campo": {
+  "v_ruaen_budapeste": [
+   3,
+   -2.6
+  ],
+  "v_ruaen_crimeia": [
+   3,
+   -8
+  ],
+  "v_ruaen_estrada": [
+   3,
+   -3.5
+  ],
+  "v_ruaen_kyiv": [
+   3,
+   -7
+  ],
+  "v_ruaen_mariupol": [
+   3,
+   -11
+  ],
+  "v_ruaen_kherson": [
+   3,
+   -8
+  ],
+  "v_ruaen_front": [
+   3,
+   -2.4
+  ],
+  "v_ruaen_mar": [
+   3,
+   -7.5
+  ]
+ },
+ "outfits": {
+  "UKR": {
+   "jacket": "#5f6a45",
+   "pants": "#55603f",
+   "boots": "#2a2218",
+   "hat": "helmet",
+   "cap": "#4f5a3a",
+   "belt": "#3a3a2a",
+   "rifle": true
+  },
+  "RUS": {
+   "jacket": "#6a7048",
+   "pants": "#5e6440",
+   "boots": "#1f1f1f",
+   "hat": "helmet",
+   "cap": "#4a5038",
+   "belt": "#2a2a2a",
+   "rifle": true
+  },
+  "ZEL": {
+   "jacket": "#5a6040",
+   "pants": "#4a4a3a",
+   "boots": "#2a2218",
+   "hat": "hair",
+   "hair": "#3a2a1e",
+   "beard": "#3a2a1e"
+  },
+  "USO": {
+   "jacket": "#2a2e3a",
+   "pants": "#2a2e3a",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#9a8a70",
+   "tie": "#7a1f1f"
+  },
+  "DIP": {
+   "jacket": "#2f3440",
+   "pants": "#2a2e36",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#6a5a4a",
+   "tie": "#26397a",
+   "glasses": true
+  },
+  "DPR": {
+   "jacket": "#3a3a3e",
+   "pants": "#2a2a2e",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#b0a090",
+   "tie": "#c8102e"
+  }
+ },
+ "beats": [
+  {
+   "set": "v_ruaen_budapeste",
+   "shot": "two",
+   "who": [
+    "DIP:0:smile:paper",
+    "DPR:0:smug"
+   ],
+   "interacao": "entregar",
+   "text": "1994",
+   "mood": "calm",
+   "say": "In nineteen ninety-four, Ukraine gave up its nuclear weapons in exchange for a promise.",
+   "lexico": "Em 1994, a Ucrânia entregou as suas armas nucleares em troca de uma promessa."
+  },
+  {
+   "set": "v_ruaen_budapeste",
+   "shot": "group",
+   "who": [
+    "DPR:0:smile",
+    "DIP:0:happy",
+    "DIP:1:smile"
+   ],
+   "mapa": "UKRAINE",
+   "mapa_at": 6,
+   "acao": "conversar",
+   "say": "Russia, America and Britain promised to respect its borders.",
+   "lexico": "Rússia, América e Inglaterra prometeram respeitar as suas fronteiras."
+  },
+  {
+   "set": "v_ruaen_crimeia",
+   "shot": "reveal",
+   "who": [
+    "RUS:0:stern",
+    "RUS:1:stern"
+   ],
+   "crowd": {
+    "n": 30,
+    "outfits": [
+     "RUS"
+    ],
+    "march": true
+   },
+   "mapa": "CRIMEA",
+   "mapa_at": 6,
+   "text": "2014",
+   "mood": "tense",
+   "say": "Twenty years later, in twenty fourteen, Russia took Crimea.",
+   "lexico": "Vinte anos depois, em 2014, a Rússia tomou Crimeia."
+  },
+  {
+   "set": "v_ruaen_estrada",
+   "shot": "wide",
+   "who": [
+    "RUS:0:angry",
+    "RUS:1:stern"
+   ],
+   "hora": "amanhecer",
+   "props": [
+    [
+     "kit/v_ruaen_tanque",
+     -16,
+     -1.0,
+     1.1,
+     {
+      "mover": [
+       4,
+       -1.0
+      ]
+     }
+    ]
+   ],
+   "crowd": {
+    "n": 50,
+    "outfits": [
+     "RUS"
+    ],
+    "march": true
+   },
+   "text": "FEB 24, 2022",
+   "sfx": [
+    "cannon@20"
+   ],
+   "mood": "tense",
+   "impact": true,
+   "say": "Then, on February twenty-fourth, twenty twenty-two, Russian tanks invaded from three sides.",
+   "lexico": "Então, em 24 fevereiro 2022, os tanques russos invadiram por três lados."
+  },
+  {
+   "set": "v_ruaen_kyiv",
+   "shot": "reveal",
+   "who": [
+    "UKR:0:determined",
+    "UKR:1:worried"
+   ],
+   "mapa": "KYIV",
+   "mapa_at": 4,
+   "clima": "chuvisco",
+   "say": "Their main target was the capital, Kyiv.",
+   "lexico": "O alvo principal era a capital, Kyiv."
+  },
+  {
+   "set": "v_ruaen_estrada",
+   "shot": "two",
+   "who": [
+    "RUS:0:bored",
+    "RUS:1:annoyed"
+   ],
+   "props": [
+    [
+     "kit/v_ruaen_caminhao",
+     -20,
+     -1.2,
+     1.1,
+     {
+      "mover": [
+       -6,
+       -1.2
+      ]
+     }
+    ],
+    [
+     "kit/v_ruaen_caminhao",
+     -30,
+     -1.2,
+     1.1,
+     {
+      "mover": [
+       -16,
+       -1.2
+      ]
+     }
+    ]
+   ],
+   "text": "64 KM",
+   "mood": "tense",
+   "say": "A Russian convoy sixty-four kilometers long rolled toward the city.",
+   "lexico": "Um comboio russo de 64 quilômetros seguiu rumo à cidade."
+  },
+  {
+   "set": "v_ruaen_kyiv",
+   "shot": "two",
+   "who": [
+    "ZEL:0:determined",
+    "USO:0:worried"
+   ],
+   "fala": "ZEL",
+   "interacao": "discutir",
+   "mood": "tense",
+   "say": "America offered to fly President Zelenskyy out. He answered: \"I need ammunition, not a ride.\"",
+   "lexico": "A América ofereceu levar Zelensky de lá. Ele respondeu: \"Preciso de munição, não de carona.\""
+  },
+  {
+   "set": "v_ruaen_kyiv",
+   "shot": "crowd",
+   "who": [
+    "UKR:0:laugh",
+    "UKR:1:happy"
+   ],
+   "crowd": {
+    "n": 30,
+    "outfits": [
+     "UKR"
+    ],
+    "march": false,
+    "expr": "happy"
+   },
+   "acao": "comemorar",
+   "text": "APRIL 2022",
+   "mood": "march",
+   "say": "The giant convoy barely moved, and by April, Russia retreated from Kyiv.",
+   "lexico": "O comboio gigante mal andou, e em abril, Rússia recuou de Kyiv."
+  },
+  {
+   "set": "v_ruaen_mariupol",
+   "shot": "reveal",
+   "who": [
+    "UKR:0:worried"
+   ],
+   "mapa": "MARIUPOL",
+   "mapa_at": 4,
+   "particulas": {
+    "smoke": 0.5,
+    "ash": 0.6,
+    "embers": 0.4
+   },
+   "mood": "grave",
+   "say": "But in the east, Mariupol was besieged for almost three months.",
+   "lexico": "Mas lá no leste, Mariupol ficou cercada por quase três meses."
+  },
+  {
+   "set": "v_ruaen_mariupol",
+   "shot": "low",
+   "who": [
+    "UKR:0:determined",
+    "UKR:1:stern"
+   ],
+   "particulas": {
+    "smoke": 0.5,
+    "ash": 0.5
+   },
+   "mood": "grave",
+   "say": "The last defenders held out inside a giant steel plant, Azovstal.",
+   "lexico": "Os últimos defensores resistiram lá dentro de uma enorme siderúrgica, Azovstal."
+  },
+  {
+   "set": "v_ruaen_mariupol",
+   "shot": "two",
+   "who": [
+    "UKR:0:sad",
+    "UKR:1:sad"
+   ],
+   "text": "MAY 2022",
+   "particulas": {
+    "ash": 0.5,
+    "smoke": 0.4
+   },
+   "mood": "grave",
+   "say": "When they surrendered in May, the city was in ruins.",
+   "lexico": "Quando se renderam em maio, a cidade estava toda destruída."
+  },
+  {
+   "set": "v_ruaen_kherson",
+   "shot": "crowd",
+   "who": [
+    "UKR:0:laugh",
+    "UKR:1:happy"
+   ],
+   "crowd": {
+    "n": 40,
+    "outfits": [
+     "UKR",
+     "POV"
+    ],
+    "march": false,
+    "expr": "laugh"
+   },
+   "acao": "comemorar",
+   "text": "NOV 2022",
+   "mood": "playful",
+   "say": "In late twenty twenty-two, Ukraine struck back and liberated Kherson.",
+   "lexico": "No fim de 2022, a Ucrânia contra-atacou e libertou Kherson."
+  },
+  {
+   "set": "v_ruaen_front",
+   "shot": "reveal",
+   "who": [
+    "UKR:0:stern",
+    "UKR:1:worried"
+   ],
+   "clima": "chuva",
+   "mood": "grave",
+   "say": "Then the front froze into trenches, like a world war.",
+   "lexico": "Então a frente virou trincheiras, como em uma guerra mundial."
+  },
+  {
+   "set": "v_ruaen_mar",
+   "shot": "wide",
+   "who": [
+    "UKR:0:surprised"
+   ],
+   "props": [
+    [
+     "kit/v_ruaen_drone_naval",
+     -14,
+     -14,
+     1.4,
+     {
+      "mover": [
+       4,
+       -30
+      ]
+     }
+    ],
+    [
+     "kit/v_ruaen_drone_naval",
+     -20,
+     -20,
+     1.4,
+     {
+      "mover": [
+       2,
+       -32
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@50"
+   ],
+   "sfx": [
+    "cannon@50"
+   ],
+   "mood": "tense",
+   "say": "Drones became the new weapon, even sinking Russian warships.",
+   "lexico": "Drones viraram a nova arma, afundando até navios russos."
+  },
+  {
+   "set": "v_ruaen_front",
+   "shot": "two",
+   "who": [
+    "UKR:0:sad",
+    "UKR:1:worried"
+   ],
+   "props": [
+    [
+     "kit/v_ruaen_drone",
+     -10,
+     -6,
+     1.2,
+     {
+      "y": 4,
+      "mover": [
+       10,
+       -7
+      ]
+     }
+    ]
+   ],
+   "mood": "grave",
+   "riscos_ok": true,
+   "say": "Hundreds of thousands of soldiers have been killed or wounded.",
+   "lexico": "Centenas de milhares de soldados já foram mortos ou feridos."
+  },
+  {
+   "set": "v_ruaen_estrada",
+   "shot": "track",
+   "who": [
+    "POV:0:sad:bag",
+    "POV:1:worried:bag"
+   ],
+   "crowd": {
+    "n": 30,
+    "outfits": [
+     "POV"
+    ],
+    "march": true,
+    "expr": "sad"
+   },
+   "mood": "grave",
+   "say": "And millions of Ukrainians fled their homes.",
+   "lexico": "E milhões de ucranianos deixaram suas casas."
+  },
+  {
+   "set": "v_ruaen_front",
+   "shot": "group",
+   "who": [
+    "UKR:0:stern",
+    "UKR:1:determined",
+    "UKR:2:worried"
+   ],
+   "mapa": "UKRAINE",
+   "mapa_at": 0,
+   "text": "~20%",
+   "mood": "tense",
+   "say": "Today, Russia occupies about a fifth of Ukraine.",
+   "lexico": "Hoje, invasores ocupam cerca dum quinto da Ucrânia."
+  },
+  {
+   "set": "v_ruaen_front",
+   "shot": "close",
+   "who": [
+    "UKR:0:worried"
+   ],
+   "hora": "pordosol",
+   "mood": "grave",
+   "say": "Peace talks have stalled... and the war is still going.",
+   "lexico": "As negociações de paz travaram... e a guerra ainda continua."
+  }
+ ]
 }

@@ -1,0 +1,5 @@
+Revisado em 29/11 (olhei referencias/ww2en/moodboard.jpg):
+- Foto 1 (tropa sovietica na Polonia, 1939): coluna longa de soldados numa estrada de TERRA com arvores dos lados e caminhao ao fundo -> cenario v_ww2en_polonia com estrada de terra, tropa grande marchando (50) e poeira levantando.
+- Foto 2 (mapa da linha de demarcacao na Polonia, setembro de 1939): confirma a invasao pelos dois lados; serve so de referencia (nao vai para a tela: tem simbolos nazistas).
+- Paleta da folha 4: cada cenario com cor propria (noite verde em Gleiwitz, trigo, areia e mar, tijolo, neve, mar do Havai) para o video nao ficar monotono; fardas com cores bem diferentes entre os lados.
+- Outras imagens nao puderam ser baixadas (politica de robos da Wikimedia).
