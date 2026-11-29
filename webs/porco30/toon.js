@@ -843,7 +843,7 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
         const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
         eye(p, kind, x, ey + (AX.lookY || 0) * 2.4 * u, u, side, look, skin);
         const sk = (AX.skeptic && (facing ? side === facing : side > 0)) ? -3.2 : 0;
-        const dI = F.brow[0] + (AX.bI || 0), dO = F.brow[1] + (AX.bO || 0), by = ey - (brim ? 17 : 20) * u + ((AX.browUp || 0) + sk) * u;
+        const _G = AX.browFrom && FACE[AX.browFrom], _m = _G ? (AX.browMix ?? 1) : 1, dI = (_G ? _G.brow[0] + (F.brow[0] - _G.brow[0]) * _m : F.brow[0]) + (AX.bI || 0), dO = (_G ? _G.brow[1] + (F.brow[1] - _G.brow[1]) * _m : F.brow[1]) + (AX.bO || 0), by = ey - (brim ? 17 : 20) * u + ((AX.browUp || 0) + sk) * u;
         if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
         else taper(p, [
             x - side * (8.5 + (FT.bl || 0)) * u,
@@ -855,7 +855,7 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
         if (FT.bags) p.arc(x, ey + 7 * u, 7 * u, 3 * u, 20, 160, 1.3 * u);
     }
     const mx = cx + 8 * u * facing, my = cy + 20 * u;
-    if ((AX.talk || 0) > 0.05) { const a = AX.talk, rd = AX.round || 0; dmouth(p, mx, my - 2 * u, (7 + 5 * a) * (1 - 0.4 * rd) * u, (2.2 + 9 * a) * u, u, a > 0.8 && !rd); }
+    if ((AX.talk || 0) > 0.02) { const a = AX.talk, rd = AX.round || 0; dmouth(p, mx, my - 2 * u, (7 + 5 * a) * (1 - 0.45 * rd) * u, (1.6 + 9 * a) * u, u, a > 0.8 && !rd); if (AX.teeth && a > 0.1) p.poly(rrect(mx - 4.5 * u, my - 2 * u - (1.4 + 4.2 * a) * u, mx + 4.5 * u, my - 2 * u - (1.4 + 4.2 * a) * u + 2.4 * u, u), '#f4f1ea', 0); }
     else mouth(p, F.mouth, mx, my, u);
     if (moustache) for (const s of [
         -1,

@@ -7,7 +7,7 @@ Cenas 100% fieis: 9/9 (100%). Lacunas: 0
 - na tela: set=['v_porco30_fazenda'] animais=[] objetos=[] atores=10 acoes_folha3=[]
 ## b2 OK - Um fazendeiro americano pegou um porco inglês comendo a sua horta, e atirou.
 - na tela: set=['v_porco30_fazenda'] animais=['pig'] objetos=[] atores=1 acoes_folha3=['pegou', 'atirou', 'atirou']
-## b3 OK - O dono cobrou cem dólares. O fazendeiro ofereceu dez.
+## b3 OK - O dono cobrou: "Cem dólares!" O fazendeiro ofereceu dez.
 - na tela: set=['v_porco30_bellevue'] animais=['sheep'] objetos=[] atores=2 acoes_folha3=['cobrou', 'ofereceu']
 ## b4 OK - Os ingleses ameaçaram prender o americano, e os Estados Unidos mandaram soldados.
 - na tela: set=['v_porco30_campo'] animais=[] objetos=[] atores=20 acoes_folha3=['ameaçaram', 'mandaram']

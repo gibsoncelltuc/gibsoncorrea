@@ -24,10 +24,14 @@ const GMAP = { stern: ['point', 'hips', 'cross'], shock: ['up', 'scared', 'hold'
 let LEAD = null;
 /* BOCA DE VERDADE (29/11, ordem do Gibson: "nada de abrir a boca estranho"): a boca so mexe quando o personagem FALA (texto entre aspas),
    silaba por silaba, com o formato da vogal (como o Rhubarb Lip Sync faz a partir do roteiro): a = aberta, o/u = redonda, e/i = meio aberta, p/b/m = fechada. */
+const VIS = { A: [0.04, 0, 0], B: [0.22, 0, 1], C: [0.55, 0, 0], D: [0.95, 0, 0], E: [0.45, 0.6, 0], F: [0.3, 1, 0], G: [0.16, 0, 1], H: [0.6, 0, 0], X: [0, 0, 0] };   // [abertura, redonda, dentes] -- formatos de boca de Rhubarb Lip Sync / Hanna-Barbera
+const fonema = (c, nx) => /[pbm]/.test(c) ? 'A' : /[fv]/.test(c) ? 'G' : c === 'l' ? 'H' : c === 'a' ? 'D' : c === 'e' ? (nx === 'i' ? 'B' : 'C') : c === 'i' ? 'B' : c === 'o' ? 'E' : c === 'u' || c === 'w' ? 'F' : /[aeiou]/.test(c) ? 'C' : 'B';
 const visemas = (raw, s, e) => { const w = String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, ''); if (!w || !LEAD) return;
-  const sil = w.match(/[^aeiou]*[aeiou]+(?:[^aeiou]*$)?/g) || [w]; const n = sil.length, d = Math.max(1, (e - s) / n);
-  sil.forEach((sy, i) => { const v = (sy.match(/[aeiou]/) || ['e'])[0], a = v === 'a' ? 0.95 : (v === 'o' || v === 'u') ? 0.7 : 0.5, rd = (v === 'o' || v === 'u') ? 1 : 0, labial = /^[pbm]/.test(sy);
-    for (let k = 0; k < d; k++) { const f = Math.round(s + i * d + k); if (!LEAD[f]) continue; const t = k / d, env = labial && t < 0.25 ? 0.05 : Math.sin(Math.min(1, t * 1.25) * Math.PI) * a; LEAD[f].vis = Math.max(LEAD[f].vis || 0, env); LEAD[f].vr = rd; } }); };
+  const seq = []; for (let i = 0; i < w.length; i++) { const k = fonema(w[i], w[i + 1]); if (!seq.length || seq[seq.length - 1] !== k) seq.push(k); }   // letras seguidas com o mesmo formato viram um so
+  const d = Math.max(1, (e - s) / seq.length);
+  seq.forEach((k, i) => { const nx = VIS[seq[i + 1] || 'X'], cu = VIS[k];
+    for (let q = 0; q < d; q++) { const f = Math.round(s + i * d + q); if (!LEAD[f]) continue; const t = q / d, m = t > 0.7 ? (t - 0.7) / 0.3 * 0.5 : 0;   // ultimo terco ja vai para o proximo formato (intermediario)
+      LEAD[f].vis = Math.max(LEAD[f].vis || 0, cu[0] * (1 - m) + nx[0] * m); LEAD[f].vr = cu[1] * (1 - m) + nx[1] * m; LEAD[f].vt = cu[2]; } }); };
 /* PERSONALIDADE (29/11, ordem do Gibson): cada personagem tem jeito proprio -- rosto de repouso, como reage aos outros e ritmo de piscar.
    Roteiro: "personalidades": {"FAZ": "explosivo", ...}; sem isso, cada figurino sorteia um temperamento fixo (o mesmo personagem e igual no video todo). */
 const TEMPS = ['explosivo', 'medroso', 'alegre', 'desconfiado', 'calmo', 'ingenuo'];
@@ -75,21 +79,25 @@ const actFor = (f, a, ai, S, persons, seed) => {
   const lead = persons[0] === a, r = lead ? 0 : Math.max(1, persons.indexOf(a)), cur = exprOf(f, a, ai, persons);
   let swap = -1; for (let k = 1; k < 4; k++) { if (exprOf(f - k, a, ai, persons).e !== exprOf(f - k - 1, a, ai, persons).e) { swap = k; break; } }
   let lid = blinkLid(f, seed, persOf(a)); if (swap >= 0 && ['shock', 'surprised', 'scared', 'terrified', 'amazed'].includes(cur.e)) lid = Math.max(lid, [0.5, 1, 1, 0.5][swap - 1] ?? 0);
+  if (['laugh', 'happy', 'grin', 'cry', 'embarrassed'].includes(cur.e)) lid = 0;   // olho de alegria/choro ja e fechado: sem piscada por cima (override do VRM)
   if (typeof a.expr === 'function' || a.acting === 'low') return { expr: typeof a.expr === 'function' ? cur.e : keepFam(cur.base, cur.e, f, seed), blink: lid, __acted: 1 };
   const partner = persons.find((p) => p !== a); let toward = (a.look ?? 0.4) >= 0 ? 1 : -1;
   if (partner) { const pp = partner.move ? [partner.at[0] + (partner.move[0][0] - partner.at[0]) * Math.max(0, Math.min(1, (f - partner.move[1]) / Math.max(1, partner.move[2] - partner.move[1]))), partner.at[1]] : partner.at; const ap = a.at; const rt = camRightAt(f, ap[0], ap[1]); const d = (pp[0] - ap[0]) * rt[0] + (pp[1] - ap[1]) * rt[1]; toward = d >= 0 ? 1 : -1; if (a.flip) toward = -toward; }
   const L = cur.L; let face = 0, look = 0;
+  const _sac = ((Math.floor((f + seed * 37) / (persOf(a) === 'medroso' ? 28 : 70)) * 2654435761) >>> 0) % 5 - 2;
   const camGaze = lead ? !!L.cam : (!!(L.key && (L.kk || 0) > 0.4) || (L.cam && r % 2 === 1));
-  if (camGaze) { face = 0; look = 0; } else if (lead && L.start) { face = 0.5 * toward; look = 1.1 * toward; } else { face = 0.42 * toward; look = 0.8 * toward; }
-  const fx = { browUp: qq(cur.up, 1), skeptic: !lead && !!L.alt, lookY: camGaze ? 0 : 0.2, sweat: cur.e === 'shock' || cur.e === 'nervous' || S.light === 'desert' };   /* calor: todo mundo suando */
-  { const spk = persons.length > 1 ? 1 : 0; if (L.talk && r === spk && (L.vis || 0) > 0.04) { fx.talk = qq(L.vis, 1); fx.round = L.vr || 0; } }   // quem fala: o 2o personagem da cena (ou o unico)
+  if (camGaze) { face = 0; look = 0.12 * _sac; } else if (lead && L.start) { face = 0.5 * toward; look = 1.1 * toward; } else { face = 0.42 * toward; look = 0.8 * toward; }
+  const _prev = swap >= 0 ? exprOf(f - swap - 1, a, ai, persons).e : null;   // sobrancelha passa da emocao anterior para a nova em 4 quadros (sem estalo)
+  /* vida no repouso (Inochi2D): microajuste de olhar a cada 1-3 s, mais nervoso no medroso; nunca fica duro */
+  const fx = { browUp: qq(cur.up, 1), ...(_prev && _prev !== cur.e ? { browFrom: _prev, browMix: qq(swap / 4, 2) } : {}), skeptic: !lead && !!L.alt, lookY: camGaze ? 0 : 0.2, sweat: cur.e === 'shock' || cur.e === 'nervous' || S.light === 'desert' };   /* calor: todo mundo suando */
+  { const _fi = persons.findIndex((q) => q.fala), spk = _fi >= 0 ? _fi : (persons.length > 1 ? 1 : 0); if (L.talk && r === spk && (L.vis || 0) > 0.02) { fx.talk = qq(L.vis, 1); fx.round = qq(L.vr || 0, 1); fx.teeth = L.vt || 0; } }   // quem fala: o 2o personagem da cena (ou o unico)
   /* DIALOGO EM TURNOS: em conversa/discussao os dois principais se revezam. Quem FALA mexe a boca e gesticula olhando o outro; quem OUVE reage com o rosto (desconfia, se espanta, fecha a cara, acha graca) */
   let dexpr = cur.e, spk = null;
   if (persons.length >= 2 && r < 2 && (a.pose === 'talk' || a.pose === 'argue') && !(L.key && (L.kk || 0) > 0.2)) {
     const tn = Math.floor((f - S.a) / 38), ph = (f - S.a) % 38; spk = (tn % 2) === r; const vs = (SPEC.vseed || 0) + seed;
     if (a.pose === 'argue') dexpr = spk ? (['shout', 'angry', 'shout', 'stern'][(tn + vs) % 4]) : (['angry', 'suspicious', 'surprised', 'stern', 'scared'][(tn + vs) % 5]);
     else { const neg = ['angry', 'stern', 'shout', 'suspicious', 'sad', 'cry', 'pained'].includes(cur.base), pos = ['smile', 'grin', 'laugh', 'smug'].includes(cur.base); dexpr = spk ? cur.e : ((neg ? ['angry', 'suspicious', 'stern', 'bored', 'suspicious'] : pos ? ['smile', 'smug', 'surprised', 'grin', 'smile_closed'] : ['neutral', 'suspicious', 'surprised', 'smile_closed', 'nervous', 'smug'])[(tn + vs) % (neg || pos ? 5 : 6)]); }   /* quem ouve reage dentro do humor do personagem: bravo continua bravo */
-    if (spk) { if (L.talk && (L.vis || 0) > 0.04) { fx.talk = qq(L.vis, 1); fx.round = L.vr || 0; } look = 0.9 * toward; face = 0.5 * toward; fx.browUp = qq(-2 * Math.abs(Math.sin(f * 0.4)), 1); }
+    if (spk) { if (L.talk && (L.vis || 0) > 0.02) { fx.talk = qq(L.vis, 1); fx.round = qq(L.vr || 0, 1); fx.teeth = L.vt || 0; } look = 0.9 * toward; face = 0.5 * toward; fx.browUp = qq(-2 * Math.abs(Math.sin(f * 0.4)), 1); }
     else { fx.skeptic = dexpr === 'suspicious'; look = 0.8 * toward; face = 0.42 * toward; }
   }
   dexpr = keepFam(cur.base, dexpr, f, seed);

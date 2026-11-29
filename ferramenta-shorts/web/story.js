@@ -48,6 +48,7 @@ const SPEC = {
 };
 
 // FOLHA3 0d87448864d3 31 acoes=31 faltando=0
+SPEC.fit = {"b2~1":1.12,"b3":1.254,"b3~1":1.761,"b5":1.254,"b5_1":1.12,"b7":1.12,"b8":1.572};
 // ===== STORY RUNTIME (generic): turns a declarative SPEC (stories/<id>.spec.js, concatenated before this file) into the story.js interface the engine expects =====
 import { camFromKeys, clamp, lerp, ramp, q, blinkAt, idle, M } from './motion.js';
 export const FPS = 30, TOTAL = SPEC.total, DECK = 6;
