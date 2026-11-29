@@ -176,7 +176,7 @@ window.renderFrame = f => {
   for (const s of spec.shake || []) if (t >= s.t && t < s.t + s.d) { const a = (s.a || 1.2) * Math.pow(1 - (t - s.t) / s.d, 2); sx += Math.sin(t * 95) * a; sz += Math.cos(t * 81) * a; }
   for (const p of spec.punch || []) if (t >= p.t) punch += (p.a || 3) * Math.exp(-(t - p.t) * 6); for (const id in balls) for (const l of balls[id].b.lunges || []) { const q = t - (l.t + .4 * (l.dur || 1)); if (q >= 0) punch += 1.2 * Math.exp(-q * 8); if (q >= 0 && q < .25) { sx += Math.sin(t * 90) * .9 * (1 - q / .25); sz += Math.cos(t * 77) * .9 * (1 - q / .25); } }
   cam.fov = 38 - punch; cam.updateProjectionMatrix();
-  const drift = [Math.sin(t * .7) * .35, Math.cos(t * .53) * .25]; const cx = (k.lon * K) + sx * .4 + drift[0], cz = -k.lat + sz * .4 + drift[1], h = k.h * (1 + Math.sin(t * .9) * .008);
+  const drift = [Math.sin(t * .7) * .012 * k.h + Math.sin(t * 1.9) * .004 * k.h, Math.cos(t * .53) * .009 * k.h]; /* anti-slide: deriva proporcional a altura, camera nunca parada */ const cx = (k.lon * K) + sx * .4 + drift[0], cz = -k.lat + sz * .4 + drift[1], h = k.h * (1 + Math.sin(t * .9) * .02 - .012 * Math.sin(t * .37));
   cam.position.set(cx, h, cz + h * Math.tan(k.tilt)); cam.up.set(0, 0, -1); cam.lookAt(cx, 0, cz); cam.rotateZ((k.roll || 0) + Math.sin(t * .6) * .006); cam.updateMatrixWorld();
   sun.position.set(cx - 30, 90, cz + 40); sun.target.position.set(cx, 0, cz); sun.target.updateMatrixWorld(); seaTex.offset.set(t * .012, t * .007);
   // ---- paises (onda de invasao + azulejo "salta" enquanto muda)
