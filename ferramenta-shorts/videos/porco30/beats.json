@@ -274,7 +274,8 @@
    },
    "batalha": false,
    "cavalaria": false,
-   "text": "12 ANOS"
+   "text": "12 ANOS",
+   "set": "harbor"
   },
   {
    "shot": "close",
