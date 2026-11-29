@@ -1,0 +1,153 @@
+{
+ "duration": 27.528,
+ "frames30": 826,
+ "source": "silence-align (cost 0.37)",
+ "segments": [
+  [
+   0.214792,
+   3.06454
+  ],
+  [
+   3.50504,
+   4.43058
+  ],
+  [
+   4.63417,
+   5.96596
+  ],
+  [
+   6.34508,
+   8.78063
+  ],
+  [
+   9.00346,
+   9.43788
+  ],
+  [
+   9.85613,
+   10.5936
+  ],
+  [
+   10.9306,
+   11.6416
+  ],
+  [
+   12.0636,
+   13.069
+  ],
+  [
+   13.4555,
+   15.0601
+  ],
+  [
+   15.3838,
+   16.8442
+  ],
+  [
+   17.256,
+   19.6777
+  ],
+  [
+   20.0523,
+   21.714
+  ],
+  [
+   22.1517,
+   22.8425
+  ],
+  [
+   23.0828,
+   24.4049
+  ],
+  [
+   24.6179,
+   25.1236
+  ],
+  [
+   25.5403,
+   27.2462
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "A pig almost started a war between the United States and Britain.",
+   "s": 0.215,
+   "e": 3.065
+  },
+  {
+   "text": "This is San Juan Island,",
+   "s": 3.505,
+   "e": 4.431
+  },
+  {
+   "text": "in the year eighteen fifty-nine.",
+   "s": 4.634,
+   "e": 5.966
+  },
+  {
+   "text": "An American farmer caught a British pig eating his garden,",
+   "s": 6.345,
+   "e": 8.781
+  },
+  {
+   "text": "and shot it.",
+   "s": 9.003,
+   "e": 9.438
+  },
+  {
+   "text": "The owner demanded:",
+   "s": 9.856,
+   "e": 10.594
+  },
+  {
+   "text": "\"A hundred dollars!\"",
+   "s": 10.931,
+   "e": 11.642
+  },
+  {
+   "text": "The farmer offered ten.",
+   "s": 12.064,
+   "e": 13.069
+  },
+  {
+   "text": "The British threatened to arrest the American,",
+   "s": 13.456,
+   "e": 15.06
+  },
+  {
+   "text": "and the United States sent soldiers.",
+   "s": 15.384,
+   "e": 16.844
+  },
+  {
+   "text": "Britain answered with five warships and over two thousand men.",
+   "s": 17.256,
+   "e": 19.678
+  },
+  {
+   "text": "But nobody wanted to fire the first shot.",
+   "s": 20.052,
+   "e": 21.714
+  },
+  {
+   "text": "For twelve years,",
+   "s": 22.152,
+   "e": 22.843
+  },
+  {
+   "text": "both armies shared the same island,",
+   "s": 23.083,
+   "e": 24.405
+  },
+  {
+   "text": "in peace.",
+   "s": 24.618,
+   "e": 25.124
+  },
+  {
+   "text": "The only casualty of this war was the pig.",
+   "s": 25.54,
+   "e": 27.246
+  }
+ ]
+}

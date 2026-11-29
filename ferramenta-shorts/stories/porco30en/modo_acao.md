@@ -1,0 +1,3 @@
+# MODO DE ACAO DEFINITIVO: porco30en
+FALHAS: 0  |  AVISOS: 0
+
