@@ -13,6 +13,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 B = json.load(open(f'videos/{ID}/beats.json', encoding='utf-8'))
 os.makedirs(f'stories/{ID}', exist_ok=True)
+# TRADUCAO (29/11, versao em ingles do porco): a narracao (voz/legenda) fica no idioma do video ("say"), mas o motor de ACAO le
+# a glosa em portugues "lexico" (MESMO numero de palavras, verbo na mesma posicao -> o tiro cai no instante de "shot")
+for _b in B['beats']:
+    if _b.get('lexico'):
+        if len(_b['lexico'].split()) != len(_b['say'].split()): sys.exit(f"ERRO lexico com {len(_b['lexico'].split())} palavras e say com {len(_b['say'].split())}: {_b['say']}")
+        _b['_say_voz'] = _b['say']; _b['say'] = _b['lexico']
+    elif B.get('idioma') and B.get('idioma') != 'pt': sys.exit(f"ERRO video em '{B['idioma']}' sem \"lexico\" (glosa em portugues) na cena: {_b['say']}")
 
 SET = B.get('set', 'countryside')
 LIGHT = B.get('light', 'day')
@@ -183,7 +190,7 @@ for _b0 in beats: _b0['_crowd_roteiro'] = 'crowd' in _b0   # multidao escrita no
 
 # ---------- script.txt (uma frase por linha) ----------
 with open(f'stories/{ID}/script.txt', 'w', encoding='utf-8') as f:
-    f.write('\n'.join(b['say'].strip() for b in beats) + '\n')
+    f.write('\n'.join(b.get('_say_voz', b['say']).strip() for b in beats) + '\n')   # voz no idioma do video
 json.dump({'id': ID, 'title': B.get('title', ID), 'voice': B.get('voice', 'pt-BR-AntonioNeural'), 'rate': B.get('rate', '+10%'),
            'file': re.sub(r'[^A-Za-z0-9]+', '-', __import__('unicodedata').normalize('NFKD', B.get('title', ID)).encode('ascii', 'ignore').decode()).strip('-')},
           open(f'stories/{ID}/meta.json', 'w'), ensure_ascii=False)

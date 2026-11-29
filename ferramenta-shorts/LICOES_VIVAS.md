@@ -21,3 +21,8 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - 29/11 | rostos | estudo de repositorios publicos (Rhubarb Lip Sync, three-vrm, Inochi2D) | boca com os 9 formatos Hanna-Barbera/Rhubarb (A-H, X) por letra, com intermediarios; canais separados (emocao de olho fechado anula a piscada); sobrancelha mistura a emocao anterior com a nova em 4 quadros; microajuste de olhar no repouso (acting.js, toonbase.js)
 - 29/11 | porco30 | erro "_sac" (variavel usada antes de criar) derrubou o gate | antes de relancar o video, renderizar quadros de teste do motor alterado (render.mjs) -- passo obrigatorio apos mexer em web/
 - 29/11 | porco30 | na fala "Cem dolares!" a camera mostrava o fazendeiro e o dono falava cortado | roteiro marca quem fala ("fala": "IRL"): ele vai em 1o no enquadramento e e quem mexe a boca; fala entre aspas sem "fala" gera AVISO (mkvideo.py, acting.js)
+
+## 29/11 - Versao em ingles (canal e em ingles)
+- Erro: o motor de acao so entende verbos em portugues; na versao EN o tiro no porco, "cobrou", "ameacaram" etc. sumiam (17 acoes em vez de 31).
+- Correcao na ferramenta: beats.json com `"idioma": "en"` exige em cada cena `"lexico"` = glosa em portugues com o MESMO numero de palavras e o verbo na mesma posicao (o tiro cai no instante de "shot"). Voz e legenda usam "say" (ingles); mkvideo, auditar_narracao e verificar_modo_acao leem a glosa. `"versao_de": "<id>"` reaproveita pesquisa e cenarios exclusivos do original (mesmo video, outro idioma - nao conta como cenario repetido).
+- "grupos" deve ter os nomes nos dois idiomas; frase de negacao ("nobody wanted to fire") leva `"tiros": false`.

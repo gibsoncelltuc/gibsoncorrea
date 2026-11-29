@@ -1,0 +1,333 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+18%",
+ "serie": "Unusual Wars",
+ "ep": 6,
+ "title": "The Pig War",
+ "titulo_base": "The Pig War",
+ "set": "v_porco30_fazenda",
+ "mood": "playful",
+ "outfits": {
+  "FAZ": {
+   "jacket": "#7a9ac2",
+   "pants": "#3b3f52",
+   "boots": "#2a2218",
+   "hat": "straw"
+  },
+  "ING": {
+   "jacket": "#c0262d",
+   "pants": "#f1efe6",
+   "boots": "#2a2218",
+   "hat": "shako",
+   "belt": "#f1efe6",
+   "buttons": "#e8c45a",
+   "rifle": true
+  },
+  "AME": {
+   "jacket": "#27408b",
+   "pants": "#7d9fd0",
+   "boots": "#2a2218",
+   "hat": "cap",
+   "cap": "#27408b",
+   "belt": "#f1efe6",
+   "rifle": true
+  },
+  "IRL": {
+   "jacket": "#5d7a3a",
+   "pants": "#3b3f52",
+   "boots": "#2a2218",
+   "hat": "bowler"
+  },
+  "ALM": {
+   "jacket": "#22306a",
+   "pants": "#f1efe6",
+   "boots": "#2a2218",
+   "hat": "shako_tall",
+   "buttons": "#e8c45a",
+   "sash": "#e8c45a",
+   "build": "stout"
+  }
+ },
+ "heroi": null,
+ "beats": [
+  {
+   "shot": "two",
+   "who": [
+    "FAZ:0:shock:pitchfork",
+    "IRL:0:angry"
+   ],
+   "animals": [
+    [
+     "pig",
+     2.6,
+     1.0,
+     "stand",
+     1.1
+    ]
+   ],
+   "text": "1859",
+   "say": "A pig almost started a war between the United States and Britain.",
+   "verbos_ok": [
+    "entra"
+   ],
+   "set": "v_porco30_fazenda",
+   "lexico": "Um porco quase começou uma guerra entre os Estados Unidos e Inglaterra."
+  },
+  {
+   "shot": "two",
+   "who": [
+    "FAZ:0:neutral",
+    "IRL:0:neutral"
+   ],
+   "mapa": "SAN JUAN ISLAND",
+   "mapa_at": 4,
+   "say": "This is San Juan Island, in the year eighteen fifty-nine.",
+   "set": "v_porco30_fazenda",
+   "lexico": "Esta é a Ilha de San Juan, no ano 1859."
+  },
+  {
+   "shot": "two",
+   "who": [
+    "FAZ:0:angry"
+   ],
+   "sfx": [
+    "gun@24",
+    "squeal@30"
+   ],
+   "say": "An American farmer caught a British pig eating his garden, and shot it.",
+   "impact": false,
+   "shot_lock": true,
+   "animals": [
+    [
+     "pig",
+     2.0,
+     1.0,
+     "stand",
+     1.1
+    ]
+   ],
+   "set": "v_porco30_fazenda",
+   "objetos": false,
+   "lexico": "Um americano fazendeiro pegou um inglês porco comendo sua horta, e atirou nele."
+  },
+  {
+   "shot": "two",
+   "who": [
+    "FAZ:0:surprised:money",
+    "IRL:0:shout"
+   ],
+   "interacao": "discutir",
+   "acao": "discutir",
+   "say": "The owner demanded: \"A hundred dollars!\" The farmer offered ten.",
+   "shot_lock": true,
+   "impact": false,
+   "detalhe": false,
+   "text": "$100",
+   "set": "v_porco30_bellevue",
+   "animals": [
+    [
+     "sheep",
+     4.2,
+     -3.0,
+     "stand",
+     1.0
+    ],
+    [
+     "sheep",
+     -4.4,
+     -4.2,
+     "stand",
+     0.9
+    ]
+   ],
+   "objetos": false,
+   "fala": "IRL",
+   "lexico": "O dono cobrou: \"Uns cem dólares!\" O fazendeiro ofereceu dez."
+  },
+  {
+   "shot": "reveal",
+   "who": [
+    "ING:0:angry",
+    "FAZ:0:scared",
+    "AME:0:stern",
+    "AME:1:stern"
+   ],
+   "crowd": {
+    "n": 16,
+    "outfits": [
+     "AME"
+    ],
+    "march": true
+   },
+   "text": "TROOPS",
+   "titulo": true,
+   "say": "The British threatened to arrest the American, and the United States sent soldiers.",
+   "set": "v_porco30_campo",
+   "objetos": false,
+   "lexico": "Os ingleses ameaçaram de prender o americano, e os Estados Unidos mandaram soldados."
+  },
+  {
+   "shot": "wide",
+   "who": [
+    "ING:0:stern",
+    "AME:0:stern"
+   ],
+   "batalha": true,
+   "tiros": false,
+   "crowd": {
+    "n": 20,
+    "outfits": [
+     "ING",
+     "AME"
+    ],
+    "march": false,
+    "expr": "stern"
+   },
+   "fx": [
+    "dust@40"
+   ],
+   "sfx": [
+    "sting@10",
+    "thump@40"
+   ],
+   "say": "Britain answered with five warships and over two thousand men.",
+   "set": "v_porco30_baia",
+   "text": "2,000 MEN",
+   "lexico": "Inglaterra respondeu com cinco navios e mais dois mil homens."
+  },
+  {
+   "shot": "group",
+   "who": [
+    "ALM:0:stern",
+    "ING:1:nervous"
+   ],
+   "say": "But nobody wanted to fire the first shot.",
+   "riscos_ok": true,
+   "animals": [
+    [
+     "pig",
+     2.0,
+     0.8,
+     "stand",
+     0.9
+    ]
+   ],
+   "set": "v_porco30_baia",
+   "animais": true,
+   "shot_lock": true,
+   "lexico": "Só que ninguém quis dar o primeiro tiro.",
+   "tiros": false
+  },
+  {
+   "shot": "crowd",
+   "who": [
+    "ING:0:laugh",
+    "AME:0:laugh",
+    "ING:1:grin"
+   ],
+   "say": "For twelve years, both armies shared the same island, in peace.",
+   "impact": true,
+   "acao": "comemorar",
+   "crowd": {
+    "n": 14,
+    "outfits": [
+     "ING",
+     "AME"
+    ],
+    "march": false,
+    "expr": "laugh"
+   },
+   "batalha": false,
+   "cavalaria": false,
+   "text": "12 YEARS",
+   "set": "v_porco30_ingles",
+   "lexico": "Por doze anos, os exércitos dividiram a mesma ilha, em paz."
+  },
+  {
+   "shot": "close",
+   "who": [
+    "FAZ:0:sad"
+   ],
+   "say": "The only casualty of this war was the pig.",
+   "riscos_ok": true,
+   "props": [
+    [
+     "kit/cross",
+     1.5,
+     -0.9,
+     0.8
+    ]
+   ],
+   "set": "v_porco30_fazenda",
+   "lexico": "O único morto dessa guerra foi mesmo o porco."
+  }
+ ],
+ "exp": 1.0,
+ "pesquisa": {
+  "wiki": [
+   "Pig War (1859)",
+   "San Juan Island",
+   "American Camp",
+   "English Camp (San Juan Island)",
+   "Lyman Cutlar",
+   "Charles John Griffin",
+   "George Pickett",
+   "Geoffrey Hornby",
+   "HMS Tribune (1853)",
+   "Hudson's Bay Company",
+   "Royal Marines",
+   "Uniforms of the United States Army",
+   "Olympic Mountains",
+   "Pseudotsuga menziesii",
+   "Garry oak"
+  ],
+  "imagens": [
+   "San Juan Island English Camp blockhouse",
+   "American Camp San Juan Island",
+   "Pig War 1859",
+   "HMS Tribune 1853",
+   "Royal Marines 1850s uniform",
+   "US Army 1858 uniform",
+   "Belle Vue Sheep Farm",
+   "Griffin Bay San Juan Island",
+   "San Juan Island prairie",
+   "Hudson's Bay Company post 1850s",
+   "log cabin 1850s Washington Territory"
+  ],
+  "chaves": [
+   "San Juan",
+   "pig",
+   "1859",
+   "Hudson",
+   "Pickett",
+   "Hornby",
+   "Royal Navy",
+   "Olympic",
+   "fir",
+   "Garry"
+  ]
+ },
+ "light": "day",
+ "cenarios_com_agua": [
+  "v_porco30_baia",
+  "v_porco30_ingles"
+ ],
+ "grupos": {
+  "british|britain|england|english|ingles|inglaterra": "ING",
+  "american|united states|americano|estados unidos": "AME"
+ },
+ "contagem_cenario": {
+  "v_porco30_baia": {
+   "navios": 5
+  }
+ },
+ "personalidades": {
+  "FAZ": "explosivo",
+  "IRL": "desconfiado",
+  "ING": "desconfiado",
+  "AME": "calmo",
+  "ALM": "calmo"
+ },
+ "versao_de": "porco30",
+ "idioma": "en"
+}

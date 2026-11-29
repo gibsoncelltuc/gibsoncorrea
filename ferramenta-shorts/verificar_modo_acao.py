@@ -14,6 +14,7 @@ nrm = lambda t: unicodedata.normalize('NFKD', t.lower()).encode('ascii', 'ignore
 FORTES = re.compile(r'^(atirou|atiraram|disparou|dispararam|explodiu|explodiram|bombardeou|bombardearam|invadiu|invadiram|desembarcou|desembarcaram|marchou|marcharam|atacou|atacaram|correu|correram|fugiu|fugiram|pulou|pularam|caiu|cairam|socou|empurrou|empurraram|brigou|brigaram|abracou|abracaram|derrubou|jogou|jogaram|lancou|lancaram|construiu|montou|cavou|escalou|escalaram|capturou|prendeu|rendeu|renderam|venceu|derrotou|matou|morreu|voou|decolou|nadou|cavalgou)$')
 def carregar(sid):
     B = json.load(open(f'videos/{sid}/beats.json'))
+    for _b in B['beats']: _b['say'] = _b.get('lexico') or _b['say']   # traducao: acoes pela glosa em PT
     sp = open(f'stories/{sid}/spec.js', encoding='utf-8').read() if os.path.exists(f'stories/{sid}/spec.js') else ''
     f3 = open(f'stories/{sid}/folha3_acao.md', encoding='utf-8').read() if os.path.exists(f'stories/{sid}/folha3_acao.md') else ''
     return B, sp, f3

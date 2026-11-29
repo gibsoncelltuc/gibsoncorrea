@@ -62,6 +62,7 @@ def acoes_folha3(sid):
 
 def auditar(sid, verboso=False):
     JSON = json.load(open(f'videos/{sid}/beats.json')); B = JSON['beats']
+    for _b in B: _b['say'] = _b.get('lexico') or _b['say']   # traducao: acoes pela glosa em PT
     C = cenas_do_spec(sid); F = acoes_folha3(sid); linhas = []; ok = 0; lacunas_total = 0
     for i, b in enumerate(B):
         k = f'b{i}'; say = b['say']; n = nrm(say); c = C.get(k, {'set': set(), 'animals': set(), 'assets': set(), 'actors': 0, 'texto': set(), 'poses': set(), 'fx': set()})

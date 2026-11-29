@@ -6,6 +6,8 @@ uso: python3 verificar_pesquisa.py <id>   -> codigo 1 (bloqueia o render) se:
  - o cenario exclusivo (arquivo web/sets/v_<id>.js) nao existe, ou reaproveita nome/arquivo de cenario de outro video"""
 import json, os, re, sys, glob
 ID = sys.argv[1]; os.chdir(os.path.dirname(os.path.abspath(__file__))); ERR = []
+# TRADUCAO (29/11): "versao_de": "<id original>" = o MESMO video em outro idioma -> usa a pesquisa e os cenarios exclusivos do original
+_B0 = json.load(open(f'videos/{ID}/beats.json', encoding='utf-8')); ID = _B0.get('versao_de') or ID
 F4 = f'referencias/{ID}/folha4_pesquisa.md'
 SEC = ['geografia', 'cenarios', 'ambientacao', 'vestimentas', 'objetos', 'veiculos', 'animais', 'utensilios']
 if not os.path.exists(F4): ERR.append(f'sem folha 4 ({F4}): rode python3 pesquisa_historica.py {ID} e preencha')
@@ -27,7 +29,7 @@ if os.path.exists(pj):
     if nf < 3: ERR.append(f'so {nf} fonte(s) de texto (minimo 3)')
     if not os.path.exists(f'referencias/{ID}/moodboard.jpg'): ERR.append('sem moodboard de imagens da epoca')
 else: ERR.append('pesquisa.json ausente (pesquisa_historica.py nao rodou)')
-B = json.load(open(f'videos/{ID}/beats.json', encoding='utf-8'))
+B = _B0
 sets = {B.get('set')} | {b.get('set') for b in B['beats'] if b.get('set')}
 gen = sorted(s for s in sets if s and not s.startswith(f'v_{ID}'))
 if gen: ERR.append(f'cenario generico reaproveitado: {gen} -> crie cenarios exclusivos "v_{ID}_<nome>" em web/sets/v_{ID}.js')
