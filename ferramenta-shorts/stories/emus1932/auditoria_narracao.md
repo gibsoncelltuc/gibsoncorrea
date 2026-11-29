@@ -2,9 +2,9 @@
 Cenas 100% fieis: 11/11 (100%). Lacunas: 0
 
 ## b0 OK - A Austrália declarou guerra a um bando de pássaros. E perdeu.
-- na tela: set=['street'] animais=['emu'] objetos=['house_small'] atores=0 acoes_folha3=['perdeu']
+- na tela: set=['outback'] animais=['emu'] objetos=['house_small'] atores=0 acoes_folha3=['perdeu']
 ## b1 OK - Vinte mil emus estavam devorando as plantações de trigo no oeste do país, e os fazendeiros foram pedir socorro ao governo.
-- na tela: set=['street'] animais=['emu'] objetos=['barn', 'haybale', 'picket_fence', 'scarecrow'] atores=2 acoes_folha3=['devorando', 'socorro', 'socorro']
+- na tela: set=['outback'] animais=['emu'] objetos=['barn', 'haybale', 'picket_fence', 'scarecrow'] atores=2 acoes_folha3=['devorando', 'socorro', 'socorro']
 ## b2 OK - "Mande o exército", pediram eles. E o ministro mandou.
 - na tela: set=['hall'] animais=[] objetos=['Bookcase_2', 'Chair_1', 'Chest_Wood', 'Table_Large', 'room_colonial_wood'] atores=2 acoes_folha3=['mandou']
 ## b3 OK - Soldados, duas metralhadoras, e dez mil balas. Contra emus.
@@ -18,8 +18,8 @@ Cenas 100% fieis: 11/11 (100%). Lacunas: 0
 ## b7 OK - A tropa bateu em retirada. A imprensa gargalhou, e o comandante admitiu: "Eles aguentam bala como tanques."
 - na tela: set=['mountain'] animais=[] objetos=[] atores=15 acoes_folha3=['bateu', 'bateu', 'retirada', 'retirada', 'gargalhou', 'gargalhou', 'admitiu', 'bala']
 ## b8 OK - O exército tentou de novo, abateu algumas centenas, e os emus continuaram voltando.
-- na tela: set=['street'] animais=['emu'] objetos=[] atores=26 acoes_folha3=['tentou', 'abateu', 'voltando']
+- na tela: set=['outback'] animais=['emu'] objetos=[] atores=26 acoes_folha3=['tentou', 'abateu', 'voltando']
 ## b9 OK - No fim, o governo desistiu da guerra, e passou a pagar recompensa aos fazendeiros por cada emu abatido.
-- na tela: set=['street'] animais=['emu'] objetos=['barn', 'coin', 'haybale', 'picket_fence', 'scarecrow', 'windmill'] atores=6 acoes_folha3=['desistiu', 'desistiu', 'pagar', 'pagar', 'recompensa']
+- na tela: set=['outback'] animais=['emu'] objetos=['barn', 'coin', 'haybale', 'picket_fence', 'scarecrow', 'windmill'] atores=6 acoes_folha3=['desistiu', 'desistiu', 'pagar', 'pagar', 'recompensa']
 ## b10 OK - Humanos, zero. Emus, um.
-- na tela: set=['street'] animais=['emu'] objetos=['house_small'] atores=1 acoes_folha3=[]
+- na tela: set=['outback'] animais=['emu'] objetos=['house_small'] atores=1 acoes_folha3=[]

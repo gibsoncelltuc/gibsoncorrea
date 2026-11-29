@@ -2,13 +2,13 @@
 Cenas 100% fieis: 11/12 (92%). Lacunas: 1
 
 ## b0 OK - Dois países quase entraram em guerra por causa de um porco.
-- na tela: set=['street'] animais=['pig'] objetos=['haybale', 'house_small', 'picket_fence'] atores=2 acoes_folha3=[]
+- na tela: set=['countryside'] animais=['pig'] objetos=['haybale', 'house_small', 'picket_fence'] atores=2 acoes_folha3=[]
 ## b1 OK - Era uma ilha pequena, entre os Estados Unidos e o Canadá, e ninguém sabia de quem ela era.
-- na tela: set=['street'] animais=[] objetos=[] atores=10 acoes_folha3=[]
+- na tela: set=['countryside'] animais=[] objetos=[] atores=10 acoes_folha3=[]
 ## b2 OK - Um dia, um fazendeiro americano encontrou um porco comendo as batatas da horta dele.
-- na tela: set=['street'] animais=['pig'] objetos=['barn', 'flowerbed', 'haybale', 'house_small', 'picket_fence', 'scarecrow', 'wheelbarrow'] atores=1 acoes_folha3=['encontrou']
+- na tela: set=['countryside'] animais=['pig'] objetos=['barn', 'flowerbed', 'haybale', 'house_small', 'picket_fence', 'scarecrow', 'wheelbarrow'] atores=1 acoes_folha3=['encontrou']
 ## b3 OK - Ele pegou a espingarda, e atirou. O porco era de um vizinho inglês.
-- na tela: set=['street'] animais=['pig'] objetos=['haybale', 'house_small', 'house_two', 'picket_fence', 'tree_oak'] atores=1 acoes_folha3=['pegou', 'atirou', 'atirou']
+- na tela: set=['countryside'] animais=['pig'] objetos=['haybale', 'house_small', 'house_two', 'picket_fence', 'tree_oak'] atores=1 acoes_folha3=['pegou', 'atirou', 'atirou']
 ## b4 OK - O fazendeiro foi até a casa do vizinho, com as notas na mão. "Eu pago dez dólares", ofereceu ele.
 - na tela: set=['hall'] animais=[] objetos=['Bookcase_2', 'Chair_1', 'Chest_Wood', 'Table_Large', 'coin', 'haybale', 'picket_fence', 'room_eua_wood', 'wheelbarrow'] atores=2 acoes_folha3=['pago', 'ofereceu']
 ## b5 OK - "Dez? Ele vale cem!", gritou o dono, empurrando o dinheiro de volta. Ninguém cedeu.
@@ -23,6 +23,6 @@ Cenas 100% fieis: 11/12 (92%). Lacunas: 1
 ## b9 OK - Os soldados passaram meses trocando insultos, e depois, festas. Ninguém deu um tiro.
 - na tela: set=['mountain'] animais=[] objetos=[] atores=17 acoes_folha3=['trocando', 'festas']
 ## b10 OK - Treze anos depois, um árbitro decidiu que a ilha era americana.
-- na tela: set=['street'] animais=[] objetos=['house_small'] atores=6 acoes_folha3=[]
+- na tela: set=['countryside'] animais=[] objetos=['house_small'] atores=6 acoes_folha3=[]
 ## b11 OK - A única baixa da guerra foi o porco.
-- na tela: set=['street'] animais=['pig'] objetos=['cross', 'house_two', 'picket_fence'] atores=1 acoes_folha3=[]
+- na tela: set=['countryside'] animais=['pig'] objetos=['cross', 'house_two', 'picket_fence'] atores=1 acoes_folha3=[]

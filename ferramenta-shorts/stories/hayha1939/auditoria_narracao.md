@@ -2,19 +2,19 @@
 Cenas 100% fieis: 9/9 (100%). Lacunas: 0
 
 ## b0 OK - Inverno de mil novecentos e trinta e nove. A União Soviética invadiu a Finlândia, com um exército enorme.
-- na tela: set=['street'] animais=[] objetos=[] atores=22 acoes_folha3=['invadiu', 'invadiu']
+- na tela: set=['arctic'] animais=[] objetos=[] atores=22 acoes_folha3=['invadiu', 'invadiu']
 ## b1 OK - Os soldados finlandeses eram poucos, mas conheciam a floresta, a neve e o frio, que chegava a quarenta graus abaixo de zero.
-- na tela: set=['street'] animais=[] objetos=['bush', 'tree_oak', 'tree_pine'] atores=13 acoes_folha3=['conheciam', 'chegava']
+- na tela: set=['arctic'] animais=[] objetos=['bush', 'tree_oak', 'tree_pine'] atores=13 acoes_folha3=['conheciam', 'chegava']
 ## b2 OK - Um deles era um fazendeiro baixinho chamado Simo Häyhä.
-- na tela: set=['street'] animais=[] objetos=['barn', 'haybale', 'picket_fence', 'scarecrow'] atores=1 acoes_folha3=[]
+- na tela: set=['arctic'] animais=[] objetos=['barn', 'haybale', 'picket_fence', 'scarecrow'] atores=1 acoes_folha3=[]
 ## b3 OK - Vestido de branco, ele esperava imóvel no meio da neve, horas a fio.
-- na tela: set=['street'] animais=[] objetos=[] atores=1 acoes_folha3=['esperava']
+- na tela: set=['arctic'] animais=[] objetos=[] atores=1 acoes_folha3=['esperava']
 ## b4 OK - Dizem que ele mantinha neve na boca, para o vapor da respiração não entregar a sua posição.
-- na tela: set=['street'] animais=[] objetos=[] atores=3 acoes_folha3=[]
+- na tela: set=['arctic'] animais=[] objetos=[] atores=3 acoes_folha3=[]
 ## b5 OK - Em cerca de cem dias, ele teve mais de quinhentos inimigos confirmados, com uma carabina de mira de ferro, sem luneta.
-- na tela: set=['street'] animais=[] objetos=['campfire', 'picket_fence'] atores=14 acoes_folha3=[]
+- na tela: set=['arctic'] animais=[] objetos=['campfire', 'picket_fence'] atores=14 acoes_folha3=[]
 ## b6 OK - Os soviéticos passaram a chamá-lo de Morte Branca.
-- na tela: set=['street'] animais=[] objetos=[] atores=7 acoes_folha3=[]
+- na tela: set=['arctic'] animais=[] objetos=[] atores=7 acoes_folha3=[]
 ## b7 OK - Em março de mil novecentos e quarenta, uma bala atingiu o rosto dele. Ele sobreviveu, e acordou no dia em que a guerra terminou.
 - na tela: set=['hall'] animais=[] objetos=['maca', 'room_hospital'] atores=2 acoes_folha3=['bala', 'bala', 'atingiu', 'sobreviveu', 'acordou']
 ## b8 OK - Viveu até os noventa e seis anos, e nunca se achou herói. Dizia que só tinha feito o seu trabalho.

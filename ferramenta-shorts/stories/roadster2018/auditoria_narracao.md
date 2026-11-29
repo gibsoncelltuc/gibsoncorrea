@@ -2,11 +2,11 @@
 Cenas 100% fieis: 10/10 (100%). Lacunas: 0
 
 ## b0 OK - Em fevereiro de dois mil e dezoito, um Tesla de verdade foi lançado para o espaço.
-- na tela: set=['street'] animais=[] objetos=['falcon_air', 'marco_canaveral', 'roadster'] atores=6 acoes_folha3=[]
+- na tela: set=['harbor'] animais=[] objetos=['falcon_air', 'marco_canaveral', 'roadster'] atores=6 acoes_folha3=[]
 ## b1 OK - Era um Roadster vermelho, e quem teve a ideia foi Elon Musk, o dono da SpaceX.
 - na tela: set=['street'] animais=[] objetos=['marco_canaveral', 'roadster'] atores=1 acoes_folha3=['ideia']
 ## b2 OK - O voo de estreia do Falcon Heavy, o maior foguete da empresa, aconteceu em seis de fevereiro, em Cabo Canaveral, nos Estados Unidos.
-- na tela: set=['street'] animais=[] objetos=['marco_canaveral', 'rocket'] atores=8 acoes_folha3=[]
+- na tela: set=['harbor'] animais=[] objetos=['marco_canaveral', 'rocket'] atores=8 acoes_folha3=[]
 ## b3 OK - Como era só um teste, em vez de colocar peso de concreto, Musk resolveu mandar o Roadster.
 - na tela: set=['street'] animais=[] objetos=['marco_canaveral', 'roadster'] atores=6 acoes_folha3=[]
 ## b4 OK - O foguete decolou com um estrondo!
@@ -18,6 +18,6 @@ Cenas 100% fieis: 10/10 (100%). Lacunas: 0
 ## b7 OK - O Roadster saiu da órbita da Terra, e seguiu em órbita ao redor do Sol.
 - na tela: set=['arctic'] animais=[] objetos=['globe', 'marco_canaveral', 'roadster'] atores=6 acoes_folha3=['saiu', 'seguiu']
 ## b8 OK - E ele continua lá em cima, dando voltas, até hoje.
-- na tela: set=['street'] animais=[] objetos=['marco_canaveral', 'roadster'] atores=2 acoes_folha3=[]
+- na tela: set=['harbor'] animais=[] objetos=['marco_canaveral', 'roadster'] atores=2 acoes_folha3=[]
 ## b9 OK - Um Roadster, um boneco e um aviso no painel: uma das maiores brincadeiras da história do espaço.
-- na tela: set=['street'] animais=[] objetos=['marco_canaveral', 'roadster', 'rocket'] atores=21 acoes_folha3=[]
+- na tela: set=['harbor'] animais=[] objetos=['marco_canaveral', 'roadster', 'rocket'] atores=21 acoes_folha3=[]
