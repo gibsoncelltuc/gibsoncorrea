@@ -33,38 +33,38 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 5 | - | CENA | animal: pig leva o tiro e cai | OK |
 | 6 | - | ATUACAO | reagir | OK |
 
-## Cena b3 - 10.3s a 13.4s - 9 palavras - plano two
+## Cena b3 - 10.3s a 13.7s - 9 palavras - plano two
 > "O dono cobrou: "Cem dólares!" O fazendeiro ofereceu dez."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | cobrou (10.8s) | ACAO: g_cobrou | g_cobrou | OK |
-| 2 | ofereceu (12.9s) | ACAO: x_serve | estende o prato + brilho | OK |
+| 2 | ofereceu (13.3s) | ACAO: x_serve | estende o prato + brilho | OK |
 | 3 | - | INTERACAO | discutir | OK |
 | 4 | - | ATUACAO | discutir | OK |
 | 5 | - | PLACA | $100 | OK |
 
-## Cena b4 - 14.2s a 17.4s - 12 palavras - plano group
+## Cena b4 - 14.6s a 17.8s - 12 palavras - plano group
 > "Os ingleses ameaçaram prender o americano, e os Estados Unidos mandaram soldados."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | ameaçaram (14.7s) | ACAO: g_ameacara | g_ameacara | OK |
-| 2 | mandaram (17.1s) | ACAO: g_mandaram | g_mandaram | OK |
+| 1 | ameaçaram (15.0s) | ACAO: g_ameacara | g_ameacara | OK |
+| 2 | mandaram (17.4s) | ACAO: g_mandaram | g_mandaram | OK |
 | 3 | - | INTERACAO | cochichar | OK |
 | 4 | - | ATUACAO | discutir | OK |
 | 5 | - | PLACA | TROPAS | OK |
 
-## Cena b5 - 18.5s a 21.3s - 14 palavras - plano crowd
+## Cena b5 - 18.8s a 21.6s - 14 palavras - plano crowd
 > "A Inglaterra respondeu com cinco navios de guerra e mais de dois mil homens."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | respondeu (19.1s) | ACAO: g_responde | g_responde | OK |
+| 1 | respondeu (19.5s) | ACAO: g_responde | g_responde | OK |
 | 2 | - | ATUACAO | discutir | OK |
 | 3 | - | PLACA | 2.000 HOMENS | OK |
 
-## Cena b6 - 22.2s a 23.5s - 8 palavras - plano group
+## Cena b6 - 22.6s a 23.8s - 8 palavras - plano group
 > "Só que ninguém quis dar o primeiro tiro."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
@@ -72,20 +72,20 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | INTERACAO | susto | OK |
 | 2 | - | ATUACAO | conversar | OK |
 
-## Cena b7 - 24.4s a 27.4s - 12 palavras - plano orbit
+## Cena b7 - 24.8s a 27.7s - 12 palavras - plano orbit
 > "Por doze anos, os dois exércitos dividiram a mesma ilha, em paz."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | dividiram (25.9s) | ACAO: g_dividira | g_dividira | OK |
+| 1 | dividiram (26.3s) | ACAO: g_dividira | g_dividira | OK |
 | 2 | - | ATUACAO | comemorar | OK |
 | 3 | - | PLACA | 12 ANOS | OK |
 
-## Cena b8 - 28.3s a 29.6s - 8 palavras - plano close
+## Cena b8 - 28.6s a 30.0s - 8 palavras - plano close
 > "O único morto dessa guerra foi o porco."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | morto (28.7s) | EFEITO: puff | fumaca + som | OK |
+| 1 | morto (29.0s) | EFEITO: puff | fumaca + som | OK |
 | 2 | - | ATUACAO | reagir | OK |
 

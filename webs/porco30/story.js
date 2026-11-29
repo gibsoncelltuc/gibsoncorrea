@@ -25,7 +25,7 @@ const X = 33000, DK = 6; const X_v_porco30_baia = 30000; const X_v_porco30_belle
 const WS = (i, off = 0) => TIMING.words[Math.min(i, TIMING.words.length - 1)][0] + off;   // frame em que a palavra de indice i comeca
 const A = [0, WS(13, -3), WS(23, -3), WS(36, -3), WS(45, -3), WS(57, -3), WS(71, -3), WS(79, -3), WS(91, -3), TOTAL_F()];
 const SPEC = {
-  id: "porco30", exp: 1.0, vseed: 4, cutLen: 54, dissolveN: 7, glideN: 20, creep: 0.003, total: TOTAL_F(), sets: ["v_porco30_fazenda", "v_porco30_baia", "v_porco30_bellevue", "v_porco30_campo", "v_porco30_ingles"], setx: { v_porco30_fazenda: X, v_porco30_baia: X_v_porco30_baia, v_porco30_bellevue: X_v_porco30_bellevue, v_porco30_campo: X_v_porco30_campo, v_porco30_ingles: X_v_porco30_ingles },
+  id: "porco30", exp: 1.0, vseed: 4, pers: {"FAZ": "explosivo", "IRL": "desconfiado", "ING": "desconfiado", "AME": "calmo", "ALM": "calmo"}, cutLen: 54, dissolveN: 7, glideN: 20, creep: 0.003, total: TOTAL_F(), sets: ["v_porco30_fazenda", "v_porco30_baia", "v_porco30_bellevue", "v_porco30_campo", "v_porco30_ingles"], setx: { v_porco30_fazenda: X, v_porco30_baia: X_v_porco30_baia, v_porco30_bellevue: X_v_porco30_bellevue, v_porco30_campo: X_v_porco30_campo, v_porco30_ingles: X_v_porco30_ingles },
   outfits: { FAZ: (v = 0, e = {}) => ({ _id: "faz", jacket: "#7a9ac2", pants: "#3b3f52", boots: "#2a2218", hat: "straw", skin: ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][v % 4], ...(((v + 225) % 6 === 4 && true) ? { glasses: true } : {}), ...(([1, 5].includes((v + 225) % 6) && true) ? { beard: ['#3a2a1f', '#6b4a2a', '#8a8a86'][(v + 3) % 3] } : {}), ...((((v + 225) % 6 === 3) && true) ? { moustache: ['#4a3020', '#2a201a', '#8a8a86'][v % 3] } : {}), ...e }),
     ING: (v = 0, e = {}) => ({ _id: "ing", jacket: "#b8282c", pants: "#2a2a30", boots: "#2a2218", hat: "shako", belt: "#f1efe6", buttons: "#e8c45a", rifle: true, skin: ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][v % 4], ...(((v + 222) % 6 === 4 && true) ? { glasses: true } : {}), ...(([1, 5].includes((v + 222) % 6) && false) ? { beard: ['#3a2a1f', '#6b4a2a', '#8a8a86'][(v + 3) % 3] } : {}), ...((((v + 222) % 6 === 3) && true) ? { moustache: ['#4a3020', '#2a201a', '#8a8a86'][v % 3] } : {}), ...e }),
     AME: (v = 0, e = {}) => ({ _id: "ame", jacket: "#2a3a6a", pants: "#7a8fb5", boots: "#2a2218", hat: "kepi", cap: "#2a3a6a", belt: "#f1efe6", rifle: true, skin: ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][v % 4], ...(((v + 211) % 6 === 4 && true) ? { glasses: true } : {}), ...(([1, 5].includes((v + 211) % 6) && false) ? { beard: ['#3a2a1f', '#6b4a2a', '#8a8a86'][(v + 3) % 3] } : {}), ...((((v + 211) % 6 === 3) && true) ? { moustache: ['#4a3020', '#2a201a', '#8a8a86'][v % 3] } : {}), ...e }),
@@ -274,10 +274,27 @@ const ALT = { angry: 'shout', shout: 'angry', sad: 'pained', cry: 'sad', smug: '
 const REACT = { angry: 'scared', shout: 'surprised', sad: 'sad', cry: 'sad', smug: 'suspicious', surprised: 'surprised', scared: 'scared', suspicious: 'nervous', bored: 'bored', stern: 'nervous', shock: 'shock', laugh: 'laugh', grin: 'smile', nervous: 'nervous', pained: 'pained', dazed: 'dazed', smile: 'smile' };
 const GMAP = { stern: ['point', 'hips', 'cross'], shock: ['up', 'scared', 'hold'], laugh: ['hips', 'up'], grin: ['hips', 'point', 'wave2'], nervous: ['scared', 'shrug', 'hold'], pained: ['facepalm', 'think', 'hold'], dazed: ['shrug', 'think'], smile: ['wave2', 'hold', 'hips'], neutral: ['shrug', 'think', 'hips'] };
 let LEAD = null;
+/* BOCA DE VERDADE (29/11, ordem do Gibson: "nada de abrir a boca estranho"): a boca so mexe quando o personagem FALA (texto entre aspas),
+   silaba por silaba, com o formato da vogal (como o Rhubarb Lip Sync faz a partir do roteiro): a = aberta, o/u = redonda, e/i = meio aberta, p/b/m = fechada. */
+const visemas = (raw, s, e) => { const w = String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, ''); if (!w || !LEAD) return;
+  const sil = w.match(/[^aeiou]*[aeiou]+(?:[^aeiou]*$)?/g) || [w]; const n = sil.length, d = Math.max(1, (e - s) / n);
+  sil.forEach((sy, i) => { const v = (sy.match(/[aeiou]/) || ['e'])[0], a = v === 'a' ? 0.95 : (v === 'o' || v === 'u') ? 0.7 : 0.5, rd = (v === 'o' || v === 'u') ? 1 : 0, labial = /^[pbm]/.test(sy);
+    for (let k = 0; k < d; k++) { const f = Math.round(s + i * d + k); if (!LEAD[f]) continue; const t = k / d, env = labial && t < 0.25 ? 0.05 : Math.sin(Math.min(1, t * 1.25) * Math.PI) * a; LEAD[f].vis = Math.max(LEAD[f].vis || 0, env); LEAD[f].vr = rd; } }); };
+/* PERSONALIDADE (29/11, ordem do Gibson): cada personagem tem jeito proprio -- rosto de repouso, como reage aos outros e ritmo de piscar.
+   Roteiro: "personalidades": {"FAZ": "explosivo", ...}; sem isso, cada figurino sorteia um temperamento fixo (o mesmo personagem e igual no video todo). */
+const TEMPS = ['explosivo', 'medroso', 'alegre', 'desconfiado', 'calmo', 'ingenuo'];
+const PERS = { explosivo: { idle: 'stern', blink: [70, 140], react: { shout: 'furious', angry: 'furious', stern: 'angry', shock: 'angry', nervous: 'stern', laugh: 'annoyed', grin: 'suspicious', smile: 'stern', pained: 'angry', dazed: 'annoyed' } },
+  medroso: { idle: 'worried', blink: [35, 80], react: { shout: 'terrified', angry: 'scared', stern: 'nervous', shock: 'terrified', nervous: 'scared', laugh: 'nervous', grin: 'worried', smile: 'relief', pained: 'cry', dazed: 'worried' } },
+  alegre: { idle: 'smile_closed', blink: [80, 160], react: { shout: 'surprised', angry: 'embarrassed', stern: 'smile', shock: 'amazed', nervous: 'hopeful', laugh: 'laugh', grin: 'laugh', smile: 'happy', pained: 'sad', dazed: 'laugh' } },
+  desconfiado: { idle: 'distrust', blink: [90, 170], react: { shout: 'doubt', angry: 'stern', stern: 'distrust', shock: 'doubt', nervous: 'sly', laugh: 'distrust', grin: 'sly', smile: 'doubt', pained: 'thinking', dazed: 'doubt' } },
+  calmo: { idle: 'neutral', blink: [110, 200], react: { shout: 'determined', angry: 'determined', stern: 'thinking', shock: 'surprised', nervous: 'thinking', laugh: 'smile', grin: 'smile_closed', smile: 'smile_closed', pained: 'sad', dazed: 'thinking' } },
+  ingenuo: { idle: 'neutral', blink: [60, 120], react: { shout: 'shock', angry: 'scared', stern: 'worried', shock: 'amazed', nervous: 'surprised', laugh: 'happy', grin: 'happy', smile: 'happy', pained: 'cry', dazed: 'dazed' } } };
+const _hs = (t) => { let h = 7; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const persOf = (a) => { const P = (typeof SPEC !== 'undefined' && SPEC.pers) || {}; const k = P[a.outfit + ':' + a.v] || P[a.outfit]; return PERS[k] ? k : TEMPS[_hs(a.outfit + (a.v || 0)) % TEMPS.length]; };
 const buildLead = () => {
   LEAD = Array.from({ length: TOTAL + 60 }, () => ({}));
   TM.phrases.forEach((P, pi) => { const [s, e, text] = P; const ws = TM.words.filter((w) => w[0] >= s - 1 && w[1] <= e + 3);
-    { let inq = false; for (const w of ws) { const raw = String(w[2] || ''); const op = /^["“«]/.test(raw), cl = /["”»][.,!?]*$/.test(raw); if (op) inq = true; if (inq) for (let f = w[0] - 1; f <= w[1] + 1; f++) if (LEAD[f]) LEAD[f].talk = 1; if (cl) inq = false; } }   // FALA de personagem: palavras entre aspas
+    { let inq = false; for (const w of ws) { const raw = String(w[2] || ''); const op = /^["“«]/.test(raw), cl = /["”»][.,!?]*$/.test(raw); if (op) inq = true; if (inq) { for (let f = w[0] - 1; f <= w[1] + 1; f++) if (LEAD[f]) LEAD[f].talk = 1; visemas(raw, w[0], w[1]); } if (cl) inq = false; } }   // FALA de personagem: palavras entre aspas
     const keys = []; for (const w of ws) { const wd = String(w[2] || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); for (const [m, re] of LEX) if (re.test(wd)) { keys.push({ f: w[0], m }); break; } }
     const qm = /\?$/.test(text), ex = /!$/.test(text); if (!keys.length && (qm || ex)) keys.push({ f: Math.max(s, e - 20), m: qm ? 'nervous' : 'shock' });
     const main = keys.length ? keys[0].m : 'neutral';
@@ -288,27 +305,28 @@ const buildLead = () => {
   });
 };
 const BLS = {};
-const blinkLid = (f, seed) => { if (!BLS[seed]) { let t = 6 + (seed * 11) % 25, r = 1234 + seed * 77; const L = []; while (t < TOTAL + 80) { L.push(t); r = (r * 1664525 + 1013904223) >>> 0; t += 15 + (r >>> 8) % 55; } BLS[seed] = L; }
-  for (const s of BLS[seed]) { const d = f - s; if (d >= 0 && d < 4) return [0.5, 1, 1, 0.5][d]; if (d < 0) break; } return 0; };
+const blinkLid = (f, seed, pers) => { const key = seed + ':' + (pers || ''); if (!BLS[key]) { const [b0, b1] = (PERS[pers] || PERS.calmo).blink; let t = 20 + (seed * 13) % 50, r = 1234 + seed * 77; const L = []; while (t < TOTAL + 80) { L.push(t); r = (r * 1664525 + 1013904223) >>> 0; if ((r >>> 4) % 7 === 0) L.push(t + 6); t += b0 + (r >>> 8) % (b1 - b0); } BLS[key] = L; }
+  for (const s of BLS[key]) { const d = f - s; if (d >= 0 && d < 4) return [0.5, 1, 1, 0.5][d]; if (d < 0) break; } return 0; };
 const camRightAt = (f, ax, az) => { const C = camAt(f); return [C.pos[2] - az, -(C.pos[0] - ax)]; };
 /* ROSTO DO ROTEIRO VALE (ordem do Gibson): se o roteiro pede uma emocao forte (raiva, medo, choro, nervoso/estresse, susto, deboche, alegria),
    a narracao e o dialogo so podem variar DENTRO dessa emocao -- nunca trocam raiva por sorriso. Cada personagem segue a sua. */
-const FAM = { angry: ['angry', 'shout', 'stern'], shout: ['shout', 'angry', 'stern'], stern: ['stern', 'angry', 'suspicious'],
-  scared: ['scared', 'nervous', 'shock'], nervous: ['nervous', 'scared', 'pained'], shock: ['shock', 'surprised', 'scared'], surprised: ['surprised', 'shock'],
-  sad: ['sad', 'pained', 'cry'], cry: ['cry', 'sad', 'pained'], pained: ['pained', 'sad', 'nervous'],
-  suspicious: ['suspicious', 'stern', 'smug'], smug: ['smug', 'grin', 'suspicious'], bored: ['bored', 'neutral', 'suspicious'],
-  laugh: ['laugh', 'grin', 'smile'], grin: ['grin', 'laugh', 'smile'], smile: ['smile', 'grin', 'smile_closed'] };
-const keepFam = (base, e, f, seed) => { const F = FAM[base]; if (!F || F.includes(e)) return e; return F[Math.floor((f + (seed || 0) * 17) / 45) % F.length]; };
+const FAM = { angry: ['angry', 'shout', 'stern', 'furious'], shout: ['shout', 'angry', 'stern', 'furious'], stern: ['stern', 'angry', 'suspicious', 'determined', 'annoyed'],
+  scared: ['scared', 'nervous', 'shock', 'terrified', 'worried'], nervous: ['nervous', 'scared', 'pained', 'worried'], shock: ['shock', 'surprised', 'scared', 'amazed', 'terrified'], surprised: ['surprised', 'shock', 'amazed'],
+  sad: ['sad', 'pained', 'cry', 'embarrassed'], cry: ['cry', 'sad', 'pained'], pained: ['pained', 'sad', 'nervous'],
+  suspicious: ['suspicious', 'stern', 'smug', 'doubt', 'distrust', 'sly'], smug: ['smug', 'grin', 'suspicious', 'sly', 'proud'], bored: ['bored', 'neutral', 'suspicious'],
+  laugh: ['laugh', 'grin', 'smile', 'happy'], grin: ['grin', 'laugh', 'smile', 'happy', 'proud'], smile: ['smile', 'grin', 'smile_closed', 'happy', 'hopeful', 'relief'] };
+const keepFam = (base, e, f, seed) => { const F = FAM[base]; if (!F || F.includes(e)) return e; return F[0]; };
 const exprOf = (f, a, ai, persons) => { const lead = persons[0] === a, r = lead ? 0 : Math.max(1, persons.indexOf(a)); const base = typeof a.expr === 'function' ? a.expr(f) : (a.expr || 'neutral');
   const L = (LEAD && LEAD[Math.max(0, Math.min(TOTAL + 50, lead ? f : f - 6 * r))]) || {}; let e = base, up = 0, lean = 0;
-  if (L.key && (L.kk || 0) > 0.2) { e = lead ? L.key : (REACT[L.key] || base); up = -3.5 * L.kk; lean = L.kk; } else if (L.alt && typeof a.expr !== 'function') e = ALT[base] || base;
+  const pz = PERS[persOf(a)]; if (base === 'neutral' && typeof a.expr !== 'function') e = pz.idle;
+  if (L.key && (L.kk || 0) > 0.2) { e = lead ? L.key : (pz.react[L.key] || REACT[L.key] || base); up = -3.5 * L.kk; lean = L.kk; }
   return { e, up, lean, L, base }; };
 // returns the acting options for actor `a` (a person) at frame f
 const actFor = (f, a, ai, S, persons, seed) => {
   if (!LEAD) buildLead();
   const lead = persons[0] === a, r = lead ? 0 : Math.max(1, persons.indexOf(a)), cur = exprOf(f, a, ai, persons);
   let swap = -1; for (let k = 1; k < 4; k++) { if (exprOf(f - k, a, ai, persons).e !== exprOf(f - k - 1, a, ai, persons).e) { swap = k; break; } }
-  let lid = blinkLid(f, seed); if (swap >= 0) lid = Math.max(lid, [0.5, 1, 1, 0.5][swap - 1] ?? 0);
+  let lid = blinkLid(f, seed, persOf(a)); if (swap >= 0 && ['shock', 'surprised', 'scared', 'terrified', 'amazed'].includes(cur.e)) lid = Math.max(lid, [0.5, 1, 1, 0.5][swap - 1] ?? 0);
   if (typeof a.expr === 'function' || a.acting === 'low') return { expr: typeof a.expr === 'function' ? cur.e : keepFam(cur.base, cur.e, f, seed), blink: lid, __acted: 1 };
   const partner = persons.find((p) => p !== a); let toward = (a.look ?? 0.4) >= 0 ? 1 : -1;
   if (partner) { const pp = partner.move ? [partner.at[0] + (partner.move[0][0] - partner.at[0]) * Math.max(0, Math.min(1, (f - partner.move[1]) / Math.max(1, partner.move[2] - partner.move[1]))), partner.at[1]] : partner.at; const ap = a.at; const rt = camRightAt(f, ap[0], ap[1]); const d = (pp[0] - ap[0]) * rt[0] + (pp[1] - ap[1]) * rt[1]; toward = d >= 0 ? 1 : -1; if (a.flip) toward = -toward; }
@@ -316,15 +334,15 @@ const actFor = (f, a, ai, S, persons, seed) => {
   const camGaze = lead ? !!L.cam : (!!(L.key && (L.kk || 0) > 0.4) || (L.cam && r % 2 === 1));
   if (camGaze) { face = 0; look = 0; } else if (lead && L.start) { face = 0.5 * toward; look = 1.1 * toward; } else { face = 0.42 * toward; look = 0.8 * toward; }
   const fx = { browUp: qq(cur.up, 1), skeptic: !lead && !!L.alt, lookY: camGaze ? 0 : 0.2, sweat: cur.e === 'shock' || cur.e === 'nervous' || S.light === 'desert' };   /* calor: todo mundo suando */
-  { const spk = persons.length > 1 ? 1 : 0; if (L.talk && r === spk) fx.talk = qq(0.3 + 0.7 * Math.abs(Math.sin(f * 1.7)), 1); }   // quem fala: o 2o personagem da cena (ou o unico)
+  { const spk = persons.length > 1 ? 1 : 0; if (L.talk && r === spk && (L.vis || 0) > 0.04) { fx.talk = qq(L.vis, 1); fx.round = L.vr || 0; } }   // quem fala: o 2o personagem da cena (ou o unico)
   /* DIALOGO EM TURNOS: em conversa/discussao os dois principais se revezam. Quem FALA mexe a boca e gesticula olhando o outro; quem OUVE reage com o rosto (desconfia, se espanta, fecha a cara, acha graca) */
   let dexpr = cur.e, spk = null;
   if (persons.length >= 2 && r < 2 && (a.pose === 'talk' || a.pose === 'argue') && !(L.key && (L.kk || 0) > 0.2)) {
     const tn = Math.floor((f - S.a) / 38), ph = (f - S.a) % 38; spk = (tn % 2) === r; const vs = (SPEC.vseed || 0) + seed;
     if (a.pose === 'argue') dexpr = spk ? (['shout', 'angry', 'shout', 'stern'][(tn + vs) % 4]) : (['angry', 'suspicious', 'surprised', 'stern', 'scared'][(tn + vs) % 5]);
     else { const neg = ['angry', 'stern', 'shout', 'suspicious', 'sad', 'cry', 'pained'].includes(cur.base), pos = ['smile', 'grin', 'laugh', 'smug'].includes(cur.base); dexpr = spk ? cur.e : ((neg ? ['angry', 'suspicious', 'stern', 'bored', 'suspicious'] : pos ? ['smile', 'smug', 'surprised', 'grin', 'smile_closed'] : ['neutral', 'suspicious', 'surprised', 'smile_closed', 'nervous', 'smug'])[(tn + vs) % (neg || pos ? 5 : 6)]); }   /* quem ouve reage dentro do humor do personagem: bravo continua bravo */
-    if (spk) { fx.talk = qq(0.3 + 0.7 * Math.abs(Math.sin(f * 1.7)), 1); look = 0.9 * toward; face = 0.5 * toward; fx.browUp = qq(-2 * Math.abs(Math.sin(f * 0.4)), 1); }
-    else { fx.skeptic = dexpr === 'suspicious'; look = 0.8 * toward; face = 0.42 * toward; if (ph < 4) lid = Math.max(lid, [0.5, 1, 1, 0.5][ph]); }
+    if (spk) { if (L.talk && (L.vis || 0) > 0.04) { fx.talk = qq(L.vis, 1); fx.round = L.vr || 0; } look = 0.9 * toward; face = 0.5 * toward; fx.browUp = qq(-2 * Math.abs(Math.sin(f * 0.4)), 1); }
+    else { fx.skeptic = dexpr === 'suspicious'; look = 0.8 * toward; face = 0.42 * toward; }
   }
   dexpr = keepFam(cur.base, dexpr, f, seed);
   const o = { expr: dexpr, blink: lid, look: qq(look, 1), facing: qq(face, 1), fx, lean: qq(cur.lean, 1), __acted: 1, ...(spk === null ? {} : { spk: spk ? 1 : 0 }) };
