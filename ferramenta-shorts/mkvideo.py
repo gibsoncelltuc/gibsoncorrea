@@ -386,7 +386,10 @@ _NEGW = {'nao', 'ninguem', 'nenhum', 'nenhuma', 'sem', 'nunca', 'jamais', 'nem'}
 def _neg_idx(say):   # NEGACAO (19/11): "ninguem deu um tiro", "sem dar um unico tiro", "nao atacou" -> as 4 palavras seguintes NAO sao encenadas
     ws_ = [re.sub(r'[^a-z]', '', unicodedata.normalize('NFKD', w_.lower()).encode('ascii', 'ignore').decode()) for w_ in say.split()]; out_ = set()
     for i_, w_ in enumerate(ws_):
-        if w_ in _NEGW: out_.update(range(i_ + 1, min(len(ws_), i_ + 5)))
+        if w_ in _NEGW:   # 29/11: ate 6 palavras ou ate a pontuacao ("ninguem quis dar o primeiro tiro" -> 'tiro' tambem e negado)
+            for j_ in range(i_ + 1, min(len(ws_), i_ + 7)):
+                out_.add(j_)
+                if re.search(r'[.,;:!?]$', say.split()[j_]): break
         if re.match(r'^(canhao|canhoes|artilharia|armas|fuzis|espingardas|metralhadoras|morteiros)$', w_) and any(re.match(r'^(apontad|pront|mirand|posicionad|alinhad|preparad|carregad)', x_) for x_ in ws_[i_ + 1:i_ + 5]) and not any(re.match(r'^(dispar|atir|explod|bombarde|abriu|fogo|tiro|voaram)', x_) for x_ in ws_): out_.add(i_)   # 20/11: "dezenas de canhoes, apontados uns para os outros" = parados, NAO e' tiro (porco b7 tinha explosao e soldado caido)
     return out_
 def _idiom_idx(say):   # EXPRESSOES (19/11): "o panico tomou o acampamento", "a noticia correu o mundo", "o preco caiu" -> nao sao beber/correr/cair
