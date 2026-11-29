@@ -1,0 +1,35 @@
+{
+ "fontes": [
+  {
+   "n": 1,
+   "artigo": "Russian invasion of Ukraine",
+   "url": "https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine",
+   "caracteres": 101835
+  },
+  {
+   "n": 2,
+   "artigo": "Russo-Ukrainian war",
+   "url": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war",
+   "caracteres": 94744
+  },
+  {
+   "n": 3,
+   "artigo": "Annexation of Crimea by the Russian Federation",
+   "url": "https://en.wikipedia.org/wiki/Annexation_of_Crimea_by_the_Russian_Federation",
+   "caracteres": 87773
+  },
+  {
+   "n": 4,
+   "artigo": "Battle of Kyiv (2022)",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Kyiv_%282022%29",
+   "caracteres": 16070
+  },
+  {
+   "n": 5,
+   "artigo": "Siege of Mariupol",
+   "url": "https://en.wikipedia.org/wiki/Siege_of_Mariupol",
+   "caracteres": 64695
+  }
+ ],
+ "imagens": []
+}

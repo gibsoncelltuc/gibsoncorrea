@@ -1,0 +1,66 @@
+{
+ "fontes": [
+  {
+   "n": 1,
+   "artigo": "World War I",
+   "url": "https://en.wikipedia.org/wiki/World_War_I",
+   "caracteres": 88788
+  },
+  {
+   "n": 2,
+   "artigo": "Assassination of Archduke Franz Ferdinan",
+   "url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+   "caracteres": 60278
+  },
+  {
+   "n": 3,
+   "artigo": "July Crisis",
+   "url": "https://en.wikipedia.org/wiki/July_Crisis",
+   "caracteres": 103992
+  },
+  {
+   "n": 4,
+   "artigo": "Trench warfare",
+   "url": "https://en.wikipedia.org/wiki/Trench_warfare",
+   "caracteres": 45032
+  },
+  {
+   "n": 5,
+   "artigo": "Western Front World War I ",
+   "url": "https://en.wikipedia.org/wiki/Western_Front_%28World_War_I%29",
+   "caracteres": 44397
+  },
+  {
+   "n": 6,
+   "artigo": "Christmas truce",
+   "url": "https://en.wikipedia.org/wiki/Christmas_truce",
+   "caracteres": 31902
+  },
+  {
+   "n": 7,
+   "artigo": "Battle of the Somme",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_the_Somme",
+   "caracteres": 49175
+  },
+  {
+   "n": 8,
+   "artigo": "Armistice of 11 November 1918",
+   "url": "https://en.wikipedia.org/wiki/Armistice_of_11_November_1918",
+   "caracteres": 30542
+  },
+  {
+   "n": 9,
+   "artigo": "Treaty of Versailles",
+   "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+   "caracteres": 87842
+  }
+ ],
+ "imagens": [
+  {
+   "busca": "World War I trench 1916",
+   "arquivo": "referencias/ww1en/prints/Cheshire_Regiment_trench_Somme_1916.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg"
+  }
+ ],
+ "obs": "imagens: politica de robos da Wikimedia recusou o download (29/11); paleta tirada das fontes de texto e da foto baixada"
+}

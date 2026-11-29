@@ -1,0 +1,4 @@
+Revisado em 29/11 (olhei referencias/ww1en/moodboard.jpg):
+- Foto da trincheira do Regimento de Cheshire no Somme (1916): parede de terra marrom-acinzentada com sacos de areia no topo, soldados de caqui com capacete Brodie redondo e chato, luz cinza difusa -> lama #5b4a36, caqui #8a7f4e, capacete brodie nos britanicos, parapeito de sacos de areia no modelo v_ww1en_trincheira.
+- Paleta da folha 4 confere com a foto: tons terrosos e dessaturados na frente; cores vivas so em Sarajevo (ocre, creme, telhado vermelho) e na papoula final.
+- Imagens extras nao puderam ser baixadas (politica de robos da Wikimedia pede contato no User-Agent); nenhuma imagem fora do tema.

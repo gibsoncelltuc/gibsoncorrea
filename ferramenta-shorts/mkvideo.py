@@ -25,6 +25,10 @@ SET = B.get('set', 'countryside')
 LIGHT = B.get('light', 'day')
 MOOD = B.get('mood', 'playful')
 SETS_X = {'outback': 2000, 'countryside': 1000, 'arctic': 7000, 'palace': 4000, 'harbor': 5000, 'mountain': 3000, 'medieval': 9000, 'jungle': 6000, 'hall': 8000, 'stadium': 11000, 'street': 12000}
+# FIGURINO (29/11): campo de COR escrito como true (dress/moustache/beard/tie...) quebrava o desenho (addColorStop 'true') -> vira uma cor padrao
+for _o in (B.get('outfits') or {}).values():
+    for _k, _c in (('dress', None), ('moustache', '#3a2a1e'), ('beard', '#3a2a1e'), ('tie', '#7a1f1f'), ('sash', '#c8102e'), ('belt', '#3a2a1a'), ('buttons', '#e8c45a'), ('epaulets', '#e8c45a'), ('medals', '#e8c45a'), ('gloves', '#f4f4f0'), ('collar', '#f4f4f0')):
+        if _o.get(_k) is True: _o[_k] = _c or _o.get('jacket', '#888888')
 # QUEM FALA na frente (29/11): cena com "fala": "IRL" poe esse personagem em 1o (o enquadramento e o foco vao nele; ele mexe a boca)
 for _b in B['beats']:
     if _b.get('fala') and _b.get('who'): _b['who'] = sorted(_b['who'], key=lambda w_: 0 if str(w_).split(':')[0] == _b['fala'] else 1)
@@ -648,12 +652,12 @@ for _ib, _b in enumerate(B['beats']):
         if _o: _b.setdefault('crowd', {'n': 12, 'outfits': list(dict.fromkeys(_o)), 'march': False, 'expr': 'stern'})
     _nm = re.search(r'(?:batalh[aã]o|regimento|brigada)s? (?:\w+ )?(?:do|da|de) (?:general |coronel |capit[aã]o |marechal |almirante )?([A-ZÁÉÍÓÚ][\wÀ-ú]+)', _b['say'])
     if _nm and not _b.get('text'): _b['text'] = ('BATALHÃO ' + _nm.group(1)).upper()
-    if _LADOS and re.search(r'um contra o outro|uns contra os outros|se enfrentaram|frente a frente|avancaram|atacaram|comecou a batalha|comecou a guerra|lutaram|combate|batalha comecou', _s) and not _b.get('esperando'):
-        _b['batalha'] = True; _b['lados'] = _LADOS
+    if _LADOS and re.search(r'um contra o outro|uns contra os outros|se enfrentaram|frente a frente|avancaram|atacaram|comecou a batalha|comecou a guerra|lutaram|combate|batalha comecou', _s) and not _b.get('esperando') and _b.get('batalha') is not False:   # 29/11: "batalha": false no roteiro manda
+        _b['batalha'] = True; _b['lados'] = _b.get('lados') or _LADOS   # 29/11: lados do roteiro mandam (aliados nao se enfrentam)
     _s_voo = re.sub(r'(canhao|canhoes|artilharia|morteiros?)\W+(?:\w+\W+){0,3}?(?:apontad|pront|mirand|posicionad|alinhad|preparad|carregad)\w*', ' ', _s) if not re.search(r'dispar|atir|explod|bombarde|abriu fogo|voaram|tiro', _s) else _s   # 20/11: arma apontada/em posicao nao explode nem arremessa soldado
-    if re.search(r'voaram|voou pelos ares|pelos ares|arremessad|lancados longe|jogados longe|explodiu|explodiram|explosao|explosoes|bomba|granada|canhao|canhoes|canhonaços|artilharia|morteiro|bombarde', _s_voo) and (_EXERC or _b.get('batalha')):
+    if re.search(r'voaram|voou pelos ares|pelos ares|arremessad|lancados longe|jogados longe|explodiu|explodiram|explosao|explosoes|bomba|granada|canhao|canhoes|canhonaços|artilharia|morteiro|bombarde', _s_voo) and (_EXERC or _b.get('batalha')) and _b.get('batalha') is not False and _b.get('voando') is not False:
         _b['voando'] = 3 if re.search(r'voaram|pelos ares|arremess|lancados|jogados', _s) else 2
-        if _LADOS: _b['lados'] = _LADOS
+        if _LADOS: _b['lados'] = _b.get('lados') or _LADOS
     if re.search(r'conversar|conversaram|conversavam|dialog|negoci|reuniram|reuniao|discutiram|combinaram|sentaram para', _s) and len(_b.get('who', [])) >= 2 and not _b.get('acao'):
         _b['acao'] = 'conversar'
     if re.search(r'apertaram as maos|aperto de mao|apertou a mao|cumprimentaram|fizeram as pazes|fizeram a paz|selaram a paz|acordo de paz|tratado de paz|assinaram a paz', _s) and len(_b.get('who', [])) >= 2:
@@ -774,9 +778,9 @@ if B.get('director') is not False and B.get('emocao_close') is not False:
             if len(_b.get('who', [])) > 1: _b['_who_todo'] = list(_b['who']); _b['who'] = _b['who'][:1]   # o close e' de quem sente: so' ele no quadro, centralizado
         else: _seq = 0
 # MULTIDAO SEM CLONES (ordem do Gibson): multidao criada pelo diretor usa o figurino de POVO; rei, nobre, cientista, medico, padre, general... sao pessoas unicas e nao viram 12 copias
-_POVO = [k_ for k_, o_ in B.get('outfits', {}).items() if k_ in ('POV', 'POVO') or (o_.get('hats') and not (B.get('serie', '').lower().startswith('guerras') and (o_.get('rifle') or o_.get('pais') or k_[:3].lower() in _PAIS_COD)))]   # 20/11: em Guerras, exercito de um pais (TUR com turbante/fez) nao e' povo: o panico no acampamento austriaco saia com turcos
+_GUERRA = B.get('serie', '').lower().startswith(('guerras', 'wars', 'unusual wars')) or bool(B.get('guerra')) or any(o_.get('rifle') for o_ in B.get('outfits', {}).values())   # 29/11: serie em ingles / qualquer roteiro com soldado armado
+_POVO = [k_ for k_, o_ in B.get('outfits', {}).items() if k_ in ('POV', 'POVO') or (o_.get('hats') and not (_GUERRA and (o_.get('rifle') or o_.get('pais') or k_[:3].lower() in _PAIS_COD)))]   # 20/11: em Guerras, exercito de um pais (TUR com turbante/fez) nao e' povo: o panico no acampamento austriaco saia com turcos
 _POV_AUTO = bool(B.get('outfits', {}).get('POV', {}).get('_auto'))
-_GUERRA = B.get('serie', '').lower().startswith('guerras')
 _UNICO = {k_ for k_, o_ in B.get('outfits', {}).items() if str(o_.get('profissao', '')).lower() in ('rei', 'nobre', 'general', 'cientista', 'medico', 'padre', 'politico', 'empresario', 'jornalista') or o_.get('hat') == 'crown' or (k_ not in _POVO and not str(o_.get('profissao', '')).lower() in ('soldado', 'marinheiro', 'agricultor', 'camponesa', 'pescador', 'comerciante', 'padeiro') and not _GUERRA) or (_GUERRA and k_ not in _POVO and not o_.get('rifle') and str(o_.get('profissao', '')).lower() not in ('soldado', 'marinheiro'))}   # Guerras: civil protagonista (fazendeiro, dono do porco) nao vira tropa de clones
 for _b in beats:
     if _b.get('crowd') and not _b.get('_crowd_roteiro') and _POVO:
@@ -823,6 +827,10 @@ def build_beat(k, b):
     if 'wind' in b: wx['wind'] = b['wind']
     if B.get('grao') or b.get('grao'): wx['grain'] = b.get('grao', B.get('grao'))   # grao de filme (filme antigo/guerra)
     if isinstance(b.get('particulas'), dict): wx.update(b['particulas'])   # ajuste fino: {"embers": 1, "ash": 0.5, ...}
+    if not b.get('interior'):   # POEIRA DE MARCHA na cor do chao (29/11): neve levanta neve, lama levanta lama; "poeira_cor": {"<cenario>": "#hex"} no topo do roteiro
+        _pc = (B.get('poeira_cor') or {}).get(b.get('set', SET)) or ('#eef2f6' if AMB.get('clima') in ('neve', 'nevasca') else '#5e4c38' if AMB.get('clima') in ('chuva', 'tempestade', 'inundacao') else None)
+        if _pc: wx['poeira_cor'] = _pc
+    else: wx['marcha'] = 0
     b['_wx'] = dict(wx)
     who = b.get('who', []); animals = b.get('animals', []); props = b.get('props', [])
     wide_pre = shot in WIDE
@@ -846,7 +854,7 @@ def build_beat(k, b):
         p = w.split(':'); out = p[0]; v = int(p[1]) if len(p) > 1 and p[1] != '' else 0; ex = (p[2] if len(p) > 2 else '') or 'neutral'; hold = p[3] if len(p) > 3 else None   # 4o campo: objeto na mao
         if hold is None and auto_hold and not persons and not B.get('outfits', {}).get(out, {}).get('rifle'): hold = auto_hold   # o primeiro personagem da cena segura o objeto de que a narracao fala
         persons.append((out, v, ex, hold or None))
-    n = len(persons); sl = slots(max(n, 1))
+    n = len(persons); sl = list(b['slots']) if b.get('slots') else slots(max(n, 1))   # 29/11: "slots": [x, ...] fixa onde cada personagem fica (ex.: ao lado de onde o carro para)
     acts = []
     # ROSTO NA PALAVRA (sincronismo, ordem do Gibson): "gritou", "chorou", "riu", "assustou"... -> a cara muda NO INSTANTE da palavra
     _WEX = ((r'^(gritou|gritaram|gritava|berrou|berraram|socorro)$', 'shout'), (r'^(chorou|choraram|chorava|lagrimas|choro)$', 'cry'), (r'^(riu|riram|gargalhou|gargalhada|gargalhadas|risada|risadas)$', 'laugh'),
@@ -952,20 +960,31 @@ def build_beat(k, b):
     wide = shot in WIDE; crowd_pos = []
     _cidx0 = len(acts)
     if b.get('crowd'):
-        c = b['crowd']; cnt = int(c.get('n', 8)); outs_c = c.get('outfits') or [c.get('outfit') or (persons[0][0] if persons else list(B.get('outfits', {'X': 0}))[0])]
-        cols = 9 if wide else 5
+        c = b['crowd']; cnt = int(c.get('n', 8))
+        # CHAO LIVRE (29/11, fisica): "campo": {"<cenario>": [z_frente, z_fundo]} no topo do roteiro = faixa onde a tropa/multidao pode pisar sem atravessar parede, tanque ou cratera
+        _zf, _zb = ((B.get('campo') or {}).get(b.get('set', SET)) or [None, None])
+        _zf = (1.2 if wide else -3.0) if _zf is None else min(_zf, 1.2 if wide else 0.5); _zb = -14.0 if _zb is None else _zb
+        if wide and re.search(r'batalh|exercit|tropa|soldad|regiment|divis|homens', nrm(b['say'])): cnt = max(cnt, int(B.get('batalhao', 50)))   # 29/11: tropa citada = tropa de verdade (50+), nao 5 gatos pingados
+        outs_c = c.get('outfits') or [c.get('outfit') or (persons[0][0] if persons else list(B.get('outfits', {'X': 0}))[0])]
+        _maxr = max(1, int((_zf - _zb) / 1.25) + 1); cols = max(9 if wide else 5, -(-cnt // _maxr)); _dz = min(2.1, (_zf - _zb) / max(1, -(-cnt // cols) - 1)) if cnt > cols else 2.1
         if b.get('lados') and (b.get('impact') or b.get('batalha')):   # DOIS EXERCITOS indo um contra o outro (cada lado com a sua farda)
-            _L = b['lados']; cnt = max(cnt, 16)
-            for i in range(cnt):
-                sd_ = -1 if i % 2 == 0 else 1; r_ = (i // 2) % 4; q_ = (i // 8)
-                x0 = sd_ * (7.5 + q_ * 1.8 + (r_ % 2) * 0.9); z0 = (1.0 if wide else -2.5) - r_ * 1.9
-                out = _L[0] if sd_ < 0 else _L[1]; crowd_pos.append((x0 * 0.45, z0))
-                acts.append(f"{{ outfit: {json.dumps(out)}, v: {i % 4}, at: [X + {num(x0)}, {num(z0)}], move: [[X + {num(sd_ * (1.4 + q_ * 1.2))}, {num(z0)}], {a}, Math.round({a} + ({bb} - ({a})) * 0.75), 'lin'], pose: 'run', expr: {json.dumps(['shout', 'angry'][i % 2])}, seed: {i % 5}, flip: {'false' if sd_ < 0 else 'true'} }}")
+            # 29/11 (ordem do Gibson): BATALHAO DE VERDADE -- no plano aberto, 60 soldados de CADA lado (ate 100 com "batalhao": 100), em fileiras;
+            # cada um com a sua saida, velocidade, expressao, semente de movimento e alguns caem no choque. Plano fechado: 10 por lado.
+            _L = b['lados']; _ns = int(b.get('batalhao') or B.get('batalhao') or (60 if wide else 10)); _fil = max(2, min(10 if wide else 5, int((_zf - _zb) / 1.25) + 1))
+            _EXB = ['shout', 'angry', 'determined', 'shout', 'scared', 'stern', 'angry', 'shock']
+            for sd_ in (-1, 1):
+                for i in range(_ns):
+                    rk, fl = i // _fil, i % _fil; h_ = (i * 37 + (sd_ > 0) * 11) % 17; _bdz = min(1.9 if wide else 1.5, (_zf - _zb) / max(1, _fil - 1))
+                    x0 = sd_ * (7.0 + rk * 1.75 + (fl % 2) * 0.8 + (h_ % 5) * 0.12); z0 = _zf - fl * _bdz + ((h_ % 7) - 3) * 0.05
+                    xt = sd_ * (1.0 + rk * 0.9 + (h_ % 3) * 0.3); t0 = rk * 3 + (h_ % 6); t1 = 0.62 + (h_ % 9) * 0.03
+                    out = _L[0] if sd_ < 0 else _L[1]; crowd_pos.append((xt, z0))
+                    _cai = (', poses: [[' + f"{a} + {int(30 + rk * 4 + h_ * 2)}" + ', ' + f"{bb}" + ", 'fall']]") if (h_ % 9 == 0 and rk < 4) else ''
+                    acts.append(f"{{ outfit: {json.dumps(out)}, v: {i % 4}, at: [X + {num(x0)}, {num(z0)}], move: [[X + {num(xt)}, {num(z0)}], {a} + {t0}, Math.round({a} + ({bb} - ({a})) * {t1:.2f}), 'lin'], pose: 'run', speed: {0.05 + (h_ % 5) * 0.006:.3f}, expr: {json.dumps(_EXB[h_ % 8])}, seed: {h_ % 7}, flip: {'false' if sd_ < 0 else 'true'}{_cai} }}")
             cnt = 0
         for i in range(cnt):
             row, col = i // cols, i % cols
             jx = ((i * 37) % 11 - 5) * 0.09; jz = ((i * 53) % 7 - 3) * 0.12
-            x0 = (col - (cols - 1) / 2) * (1.9 if wide else 1.7) + (row % 2) * 0.9 + jx + (-6.5 if (b.get('impact') and b.get('emus') and wide) else 0); z0 = (1.2 if wide else -3.0) - row * 2.1 + jz
+            x0 = (col - (cols - 1) / 2) * (1.9 if wide else 1.7) + (row % 2) * 0.9 + jx + (-6.5 if (b.get('impact') and b.get('emus') and wide) else 0); z0 = _zf - row * _dz + jz * (0.5 if _dz < 1.6 else 1)
             out = outs_c[i % len(outs_c)]; ex = c.get('expr', ('neutral' if not c.get('lotado') else ['shout', 'laugh', 'surprised', 'grin', 'shock', 'smile'][(i * 5) % 6]) if not c.get('march') else 'stern'); look = (-0.25, 0.25, 0.0, 0.15)[i % 4]
             crowd_pos.append((x0, z0))
             if c.get('march'):
@@ -1055,7 +1074,7 @@ def build_beat(k, b):
                 _xs = [px_ for px_, pz_ in _ppos]; dx = round((max(_xs) + 2.0) if float(dx) >= sum(_xs) / len(_xs) else (min(_xs) - 2.0), 2); z = min(float(z), min(pz_ for px_, pz_ in _ppos) - 0.4)
         ex = p[4] if len(p) > 4 and isinstance(p[4], dict) else {}
         if asset.startswith(('kit/', 'buildings/')) and 'drop' not in ex: ex = {**ex, 'drop': False}   # peca de cenario nao cai do ceu
-        extra = ''.join((f', y: DK + {num(vv)}' if kk == 'y' else f', {kk}: {json.dumps(vv)}') for kk, vv in ex.items() if kk not in ('alto', 'mover', 'carregado') and not (kk == 'y' and ex.get('carregado')))   # 19/11: 'y' do roteiro e' altura acima do chao (DK +) + (f", y: DK + {num(ex.get('y', 0.7))}, move: [[X + {num(dx + mv / 2)}, {num(z)}], {a}, {bb}, 'lin'], drop: false" if ex.get('carregado') and mv else '')   # OBJETO CARREGADO: ["kit/sink", dx_do_personagem + 0.5, z, escala, {"carregado": true}] em cena "track": anda junto na altura das maos + (f", move: [[X + {num(ex['mover'][0])}, {num(ex['mover'][1])}], {a}, Math.round({a} + ({bb} - ({a})) * 0.85), 'sm'], drop: false" if ex.get('mover') else '')
+        extra = ''.join((f', y: DK + {num(vv)}' if kk == 'y' else f', {kk}: {json.dumps(vv)}') for kk, vv in ex.items() if kk not in ('alto', 'mover', 'carregado') and not (kk == 'y' and ex.get('carregado'))) + (f", y: DK + {num(ex.get('y', 0.7))}, move: [[X + {num(dx + mv / 2)}, {num(z)}], {a}, {bb}, 'lin'], drop: false" if ex.get('carregado') and mv else '') + (f", move: [[X + {num(ex['mover'][0])}, {num(ex['mover'][1])}], {a}, Math.round({a} + ({bb} - ({a})) * 0.85), 'sm'], drop: false" if ex.get('mover') else '')   # 'y' = altura acima do chao (DK +); OBJETO CARREGADO anda junto na altura das maos; 'mover' = [x, z] destino (aviao voando, navio chegando). 29/11: antes o comentario no meio da linha anulava o carregado e o mover
         pr.append(f"{{ asset: {json.dumps(asset)}, at: [X + {num(dx - (mv / 2 if ex.get('carregado') else 0))}, {num(z)}], s: {num(s)}{extra} }}")
     # textos / efeitos
     fx = list(b.pop('_anfx', []))
@@ -1386,6 +1405,7 @@ def build_beat(k, b):
     if b.get('trans'): opts.append(f"trans: {json.dumps(b['trans'])}")
     elif k > 0: opts.append("trans: 'dissolve'")   # canal: quase sem corte seco; troca de cena por fusao curta
     if b.get('vary') is False and not wide: opts.append('vary: false')
+    if b.get('nocut'): opts.append('nocut: true')   # 29/11: "nocut": true na cena = sem sub-corte automatico (o sub-corte perdia o personagem de vista)
     opts.append(f"actors: [{', '.join(acts)}]")
     if pr:   # 19/11 ZERO RESSALVA: o mesmo objeto grande (balao, foguete, navio) nao aparece duplicado na cena (roteiro + automatico)
         _vis = set(); _pr2 = []
@@ -1409,6 +1429,7 @@ def build_beat(k, b):
     call = f"S('b{k}', {a}, {bb}, X, {json.dumps(light)}, {{ {', '.join(opts)} }})"
     if wide and not (shot == 'track' or mv):
         call = f"{{ ...{call}, nocut: true }}"
+    _seq_ok = False
     if b.get('impact') and wide and not (shot == 'track' or mv) and b.get('grua') is not False:
         # SEQUENCIA DE ACAO (cobertura de batalha, varias cameras na MESMA encenacao):
         #   1) plano medio baixo na tropa se preparando (subindo nos caminhoes)  2) close de baixo nos fuzis atirando
@@ -1431,18 +1452,19 @@ def build_beat(k, b):
                    part(1, 0.3, 0.55, (-6.0, 1.8, 0.0, 11, 30, 5, 46), (4.0, 1.8, 0.0, 11, 18, 5, 46, 'lin')),
                    part(2, 0.55, 1.0, (0.0, 1.4, 0.0, 15, 8, 12, 48), (0.0, 1.0, -3.0, 34, -16, 30, 48))]
         call = ', '.join(seq)
+        _seq_ok = True   # 29/11: sequencia de acao ja tem as cameras; nada de embrulhar de novo (gerava JS quebrado com veiculo/grua)
     if shot == 'reveal' and not b.get('impact') and not mv and b.get('grua') is not False:
         _cx = T.get('cx', 0.0)
         cam = (f"cam: [{{ f: {a}, at: [X + {num(_cx)}, DK + 2.0, 0.5], d: 9, az: 10, el: 5, fov: 46 }}, "
                f"{{ f: {bb}, at: [X + {num(_cx)}, DK + 1.0, -2.0], d: 30, az: -14, el: 30, fov: 48 }}]")
         call = f"{{ ...{call}, {cam}, nocut: true }}"
-    if shot == 'track' or mv:   # camera acompanha o grupo com velocidade constante (sem autocut)
+    if (shot == 'track' or mv) and not _seq_ok:   # camera acompanha o grupo com velocidade constante (sem autocut)
         d = mv if mv else 8
         cam = (f"cam: [{{ f: {a}, at: [X + {num(-d / 2)}, DK + {num(T['h'])}, 1.5], d: {num(T['d0'])}, az: 6, el: {num(T.get('el', 3))}, fov: {num(T.get('fov', 44))} }}, "
                f"{{ f: {bb}, at: [X + {num(d / 2)}, DK + {num(T['h'])}, 1.5], d: {num(T['d1'])}, az: -8, el: {num(T.get('el', 3) + 1)}, fov: {num(T.get('fov', 44))}, ease: 'lin' }}]")
         call = f"{{ ...{call}, {cam}, nocut: true }}"
-    if b.get('veiculo') and not b.get('cam_livre'):   # a camera acompanha o veiculo de lado, mostrando ele inteiro
-        vc = b['veiculo']; x0v, x1v, zv = vc.get('de', -9), vc.get('para', 9), vc.get('z', 0.6); dd = vc.get('dist', 14.5)
+    if b.get('veiculo') and not b.get('cam_livre') and not _seq_ok:   # a camera acompanha o veiculo de lado, mostrando ele inteiro
+        vc = b['veiculo']; x0v, x1v, zv = vc.get('de', -9) + vc.get('cam_dx', 0), vc.get('para', 9) + vc.get('cam_dx', 0), vc.get('z', 0.6) + vc.get('cam_dz', 0); dd = vc.get('dist', 14.5)   # cam_dx/cam_dz: mira da camera deslocada (carro + quem esta ao lado)
         cam = (f"cam: [{{ f: {a}, at: [X + {num(x0v)}, DK + 1.9, {num(zv)}], d: {num(dd)}, az: {12 if x1v >= x0v else -12}, el: 7, fov: 40 }}, "
                f"{{ f: {bb}, at: [X + {num(x1v)}, DK + 1.9, {num(zv)}], d: {num(dd * 0.9)}, az: {-10 if x1v >= x0v else 10}, el: 8, fov: 40, ease: 'lin' }}]")
         call = f"{{ ...{call}, {cam}, nocut: true }}"
@@ -1634,9 +1656,10 @@ def _riscos(k, b):
     if re.search(r'\b(rio|lago|mar|praia|ilha|costa|porto|cais|oceano)\b', t) and cen not in ('harbor', 'palace') + tuple(B.get('cenarios_com_agua', [])) and not b.get('interior') and not b.get('mapa'): R.append((f'a narracao cita agua e o cenario "{cen}" nao tem agua', '"set": "harbor" (cais com mar e navio) ou "set": "palace" (praia), ou "mapa" para so situar'))
     an = sorted(set(re.findall(_ANIM_ALL, t)))
     for a_ in an:
+        if a_ in ('rato', 'ratos') and any('rato' in str(p_[0]) for p_ in (b.get('props') or [])): continue   # 29/11: rato e' modelo pronto (kit/rato) em "props"
         if a_ not in _ANIM_OK: R.append((f'animal sem modelo: {a_}', 'modelar o animal antes, ou tirar da narracao desta cena, ou mostrar so a reacao das pessoas'))
         elif not (b.get('animals') or b.get('emus')): R.append((f'{a_} citado e nao esta em cena', '"animals": [["' + _ANIM_OK[a_] + '", 1.6, 0.6]]' if _ANIM_OK[a_] != 'emus' else '"emus": true'))
-    m_ = re.findall(r'\b(nadou|nadaram|nadando|cavalg\w+|montou|montaram|escalou|escalaram|mergulh\w+|voou|voaram|ajoelh\w+|deitou|dormiu|dormiam|sentou|sentaram|subiu|subiram|pulou no|cavou|cavaram)\b', t)
+    m_ = re.findall(r'\b(nadou|nadaram|nadando|cavalg\w+|montou|montaram|escalou|escalaram|mergulh\w+|voou|voaram|ajoelh\w+|deitou|dormiu|dormiam|sentou|sentaram|subiu|subiram|pulou no)\b', t)   # 29/11: cavar tem animacao propria ('cava': pa + poeira)
     if m_ and not b.get('impact') and not b.get('caminhoes'): R.append((f'acao sem animacao propria: {", ".join(sorted(set(m_)))}', 'mostrar o RESULTADO (objeto em cena, reacao, efeito + som) ou reescrever a frase com acao que a ferramenta faz (andar, chegar, discutir, empurrar, entregar, comemorar, atirar, fugir)'))
     # SEGUIR O ROTEIRO A RISCA (ordem do Gibson: 100% do que a narracao diz acontece na tela) -- cada familia de palavra EXIGE a acao correspondente
     if re.search(r'queim|incendi|\bfogo\b|em chamas|\bchamas\b', t) and not re.search(r'abriram fogo|abriu fogo|fogo amigo|cessar fogo|arma de fogo|lanca ?chamas|extintor', t) and not b.get('_fogo'): R.append(('a narracao fala de FOGO e nao ha fogo em cena', 'tirar "interior"/"fogo": false desta cena (as labaredas entram sozinhas em cena externa) e por tocha na mao de quem ateia: "who": ["GAU:0:angry:torch", ...]'))
@@ -1650,7 +1673,7 @@ def _riscos(k, b):
     if nw < 6 and 0 < k < len(beats) - 1: R.append((f'cena curta ({nw} palavras): nao da tempo de ler a acao', 'juntar com a cena vizinha'))
     if len(b.get('who', [])) > 4 and sh not in WIDE: R.append((f'{len(b.get("who", []))} personagens em plano fechado: alguem sai cortado', 'no maximo 3 no "who" (o resto vai em "crowd") ou "shot": "group"'))
     if b.get('interior') and (b.get('batalha') or (b.get('crowd') or {}).get('n', 0) > 6): R.append(('multidao/batalha dentro de sala: nao cabe', 'tirar "interior" desta cena (faz na rua/campo) ou reduzir o "crowd"'))
-    if re.search(r'\b(caminhao|caminhoes|trem|carro|carros|carroca|carrocas|aviao|avioes|tanque de guerra|bicicleta)\b', t) and not (b.get('veiculo') or b.get('caminhoes') or any(str(p_[0]).startswith(('vehicles/', 'kit/roadster', 'kit/b2', 'kit/helicopter', 'kit/falcon', 'kit/rocket', 'kit/booster', 'kit/tower', 'kit/balloon')) for p_ in b.get('props', []))): R.append(('veiculo citado e nao aparece', '"veiculo": {"asset": "vehicles/truck"} (ou wagon, locomotive, car, tank, airplane) ou "caminhoes": true na batalha'))
+    if re.search(r'\b(caminhao|caminhoes|trem|carro|carros|carroca|carrocas|aviao|avioes|tanque de guerra|bicicleta)\b', t) and not (b.get('veiculo') or b.get('caminhoes') or any(str(p_[0]).startswith(('vehicles/', 'kit/roadster', 'kit/b2', 'kit/helicopter', 'kit/falcon', 'kit/rocket', 'kit/booster', 'kit/tower', 'kit/balloon')) or re.search(r'tank|tanque|biplan|aviao|plane|jato|navio|ship|carro|truck|caminh|locomot|vagao|drone|missil|helic', str(p_[0])) for p_ in b.get('props', []))): R.append(('veiculo citado e nao aparece', '"veiculo": {"asset": "vehicles/truck"} (ou wagon, locomotive, car, tank, airplane) ou "caminhoes": true na batalha'))
     if k >= 2 and all(not x.get('interior') and x.get('set', SET) == cen and x.get('shot') == sh and [w.split(':')[0] for w in x.get('who', [])] == [w.split(':')[0] for w in b.get('who', [])] for x in (beats[k - 1], beats[k - 2])) and sh not in WIDE: R.append(('3a cena seguida com o mesmo plano, lugar e personagens: fica repetitivo', 'trocar o "shot", levar para "interior" ou trocar quem aparece'))
     fal = _sem_modelo(re.findall(FALTA_MODELAR, t))
     if fal: R.append((f'objeto sem modelo 3D: {", ".join(fal)}', 'modelar em blender/make_objetos.py e por no OBJ_DICT, ou trocar a palavra'))

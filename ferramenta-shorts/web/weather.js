@@ -59,7 +59,7 @@ function sceneryLights(L, f, C, focus) {
 // BRASAS/faiscas subindo, CINZAS caindo, POEIRA/areia soprada, FUMACA de batalha e GRAO de filme. Campos em W.weather (spec "wx"):
 //   hail, drizzle, splash, lightning, quake, flood, embers, ash, dust, smoke, grain (0..1)  +  _a (inicio do plano, para o horario dos raios)
 const C2 = { hail: 0, splash: 0, lightning: 0, quake: 0, flood: 0, embers: 0, ash: 0, dust: 0, smoke: 0, grain: 0, a: 0 };
-function clima2Set(w) { for (const k of ['hail', 'splash', 'lightning', 'quake', 'flood', 'embers', 'ash', 'dust', 'smoke', 'grain']) C2[k] = w[k] || 0; C2.a = w._a || 0;
+function clima2Set(w) { for (const k of ['hail', 'splash', 'lightning', 'quake', 'flood', 'embers', 'ash', 'dust', 'smoke', 'grain']) C2[k] = w[k] || 0; C2.a = w._a || 0; C2.pcol = w.poeira_cor || null; C2.march = w.marcha === 0 ? 0 : 1;
   if (w.drizzle) { WX.rain = Math.max(WX.rain, 0.28 * w.drizzle); C2.drizzle = w.drizzle; } else C2.drizzle = 0; if (WX.rain > 0.45 && !w.splash && w.splash !== 0) C2.splash = WX.rain; }
 const _c2mk = (geo, mat, n) => { const m = new THREE.InstancedMesh(geo, mat, n); m.userData.ndSkip = true; m.frustumCulled = false; m.renderOrder = 4; m.visible = false; scene.add(m); return m; };
 const HAIL_N = 900, SPL_N = 260, EMB_N = 420, ASH_N = 520, DUST_N = 700;
@@ -118,4 +118,24 @@ function clima2Lights(f) {
   if (C2.dust > 0.3) { scene.fog.color.lerp(new THREE.Color('#b8925e'), 0.6 * C2.dust); scene.fog.near = Math.max(8, scene.fog.near * (1 - 0.6 * C2.dust)); scene.fog.far = Math.max(60, scene.fog.far * (1 - 0.6 * C2.dust)); sun.intensity *= 1 - 0.25 * C2.dust; }
   if (C2.embers > 0.3) { hemi.color.lerp(new THREE.Color('#ffb070'), 0.2 * C2.embers); }
   const fl = clima2Flash(f); if (fl > 0) { hemi.intensity *= 1 + 2.2 * fl; }
+}
+// ---------- POEIRA DE MARCHA (ordem do Gibson 29/11): batalhao andando/correndo levanta poeira nos pes, na cor do chao ----------
+// Sem estado: compara a posicao de cada ator no quadro f com f-2 e desenha um rastro de 3 idades (nova/pequena/densa -> velha/grande/rala).
+const MD_LAY = [[3, 0.55, 0.5], [8, 1.0, 0.32], [15, 1.6, 0.17]], MD_N = 1400;
+const mdPts = MD_LAY.map(([, sz, op]) => _c2pts(MD_N, '#ffffff', sz, false, op));
+function marchDust(f, acts, prev) {
+  const on = C2.march !== 0 && !window.NODUST; const col = new THREE.Color(C2.pcol || '#b39a72');
+  const cnt = [0, 0, 0];
+  if (on) for (let i = 0; i < acts.length && i < prev.length; i++) {
+    const a = acts[i], p = prev[i]; if (!a || !p || a.outfit === undefined || a.outfit !== p.outfit || a.crop || a.fly || a.text !== undefined) continue;
+    const g = a.ground ?? DECK; if (a.y > g + 0.35 || Math.abs(a.roll || 0) > 0.3) continue;
+    const vx = (a.x - p.x) / 2, vz = (a.z - p.z) / 2, sp = Math.hypot(vx, vz); if (sp < 0.012 || sp > 0.9) continue;
+    const k_ = Math.min(1, sp / 0.06) * (a.s || 1);
+    MD_LAY.forEach(([age, , ], L) => {
+      const P_ = mdPts[L], pos = P_.geometry.attributes.position, cl = P_.geometry.attributes.color;
+      for (let j = 0; j < 2; j++) { if (cnt[L] >= MD_N) return; const r = P.rng(i * 977 + L * 131 + j * 17 + Math.floor((f - age) / 4) * 7)(), r2 = P.rng(i * 313 + L * 71 + j * 5 + Math.floor((f - age) / 4) * 11)();
+        const ag = age + (f % 4) + j * 2; pos.setXYZ(cnt[L], a.x - vx * ag * 0.9 + (r - 0.5) * 0.7 * k_, g + 0.12 + ag * 0.025 * k_, a.z - vz * ag * 0.9 + (r2 - 0.5) * 0.5 + 0.05);
+        const sh = 0.88 + 0.12 * r; cl.setXYZ(cnt[L], col.r * sh, col.g * sh, col.b * sh); cnt[L]++; } });
+  }
+  mdPts.forEach((P_, L) => { P_.visible = cnt[L] > 0; P_.geometry.setDrawRange(0, cnt[L]); P_.geometry.attributes.position.needsUpdate = true; P_.geometry.attributes.color.needsUpdate = true; });
 }

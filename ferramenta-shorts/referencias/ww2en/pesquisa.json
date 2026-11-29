@@ -1,0 +1,70 @@
+{
+ "fontes": [
+  {
+   "n": 1,
+   "artigo": "World War II",
+   "url": "https://en.wikipedia.org/wiki/World_War_II",
+   "caracteres": 82909
+  },
+  {
+   "n": 2,
+   "artigo": "Invasion of Poland",
+   "url": "https://en.wikipedia.org/wiki/Invasion_of_Poland",
+   "caracteres": 69519
+  },
+  {
+   "n": 3,
+   "artigo": "Battle of France",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_France",
+   "caracteres": 116354
+  },
+  {
+   "n": 4,
+   "artigo": "Battle of Britain",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Britain",
+   "caracteres": 144473
+  },
+  {
+   "n": 5,
+   "artigo": "Operation Barbarossa",
+   "url": "https://en.wikipedia.org/wiki/Operation_Barbarossa",
+   "caracteres": 92838
+  },
+  {
+   "n": 6,
+   "artigo": "Attack on Pearl Harbor",
+   "url": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+   "caracteres": 63633
+  },
+  {
+   "n": 7,
+   "artigo": "Battle of Stalingrad",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad",
+   "caracteres": 100071
+  },
+  {
+   "n": 9,
+   "artigo": "Victory in Europe Day",
+   "url": "https://en.wikipedia.org/wiki/Victory_in_Europe_Day",
+   "caracteres": 10155
+  },
+  {
+   "n": 10,
+   "artigo": "Atomic bombings of Hiroshima and Nagasaki",
+   "url": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+   "caracteres": 107557
+  }
+ ],
+ "imagens": [
+  {
+   "busca": "Invasion of Poland 1939",
+   "arquivo": "referencias/ww2en/prints/Wrzesien2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Wrzesien2.jpg"
+  },
+  {
+   "busca": "Invasion of Poland 1939",
+   "arquivo": "referencias/ww2en/prints/Soviet_invasion_on_Poland_1939.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Soviet_invasion_on_Poland_1939.jpg"
+  }
+ ]
+}

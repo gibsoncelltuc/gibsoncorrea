@@ -37,3 +37,21 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - Roteiro: "clima": chuvisco|chuva|tempestade|granizo|neve|nevasca|neblina|vento|poeira|terremoto|inundacao|incendio|batalha (ou palavras da narracao). "grao": 0.5 (filme antigo). "particulas": {"embers":1,...} ajuste fino ou false. Cena de batalha ganha brasas/cinza/fumaca sozinha.
 - Sons sintetizados (audio_story.py): rainfx, windfx, thunder (4 quadros depois do clarao, mesmo relogio do motor), hailfx, quakefx, waterfx, firefx.
 - Particula sem textura sai QUADRADA: sempre map redondo. Particula espalhada pelo cenario some no plano aberto: colocar dentro do quadro (2-16 m na frente da camera).
+
+## 29/11 - Batalhao de verdade, poeira de marcha e fisica da tropa (ordem do Gibson)
+- Batalha em plano aberto = 60 soldados de CADA lado (ate 100 com "batalhao": 100), cada um com saida, velocidade, expressao, semente e quedas proprias. Tropa citada na narracao (batalhao/exercito/tropa/soldados/homens) = 50+ na multidao.
+- Poeira de marcha no motor (weather.js marchDust): quem anda/corre levanta poeira nos pes, na cor do chao ("poeira_cor": {"<cenario>": "#hex"}; neve e chuva automaticas).
+- "lados": ["BRI", "GER"] no beat manda; antes o motor pegava os 2 primeiros exercitos da lista e pos ALIADOS se enfrentando.
+- "campo": {"<cenario>": [z_frente, z_fundo]} = faixa de chao livre; tropa e multidao se arrumam dentro dela (mais colunas, menos fundo) e nao atravessam parapeito, tanque, cratera, cruz.
+- edgecheck (fisica): pulo de comemoracao nao conta como flutuar; motorista dentro do carro nao conta como "dentro de objeto".
+
+## 29/11 - Bugs da ferramenta achados no EP 1 (todos corrigidos)
+- Serie em ingles ("Wars in 60 Seconds") nao era reconhecida como guerra: soldados viravam "personagem unico" e a tropa era completada com CIVIS de chapeu de palha. Agora: qualquer roteiro com soldado armado = guerra.
+- "comecou a guerra" na frase de abertura criava batalha automatica dentro do carro: "batalha": false no beat agora e' respeitado.
+- Sequencia de acao + camera de veiculo gerava JS quebrado (dois embrulhos): corrigido (_seq_ok).
+- Comentario no meio da linha do mkvideo ANULAVA "mover" e "carregado" dos objetos: aviao, navio e objeto na mao nao se mexiam. Corrigido.
+- Figurino com true em campo de cor (dress, moustache...) quebrava o desenho: vira cor padrao.
+- Frase metaforica ("Europa em chamas") punha fogo de verdade: use "fogo": false + "riscos_ok".
+- Camera do veiculo: "dist", "cam_dx", "cam_dz" (mira deslocada para caber carro + quem esta ao lado no quadro vertical); "slots": [x] fixa onde o personagem fica; "nocut": true sem sub-corte.
+- Objeto que se move (aviao): o motor vira o objeto na direcao do movimento com a FRENTE em +Z; modele com o nariz em +Z.
+- Imagens da Wikimedia: politica de robos recusa download sem contato no User-Agent. A pesquisa segue com os textos e a paleta (nao burlar).
