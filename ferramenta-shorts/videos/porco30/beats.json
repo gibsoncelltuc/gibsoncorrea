@@ -110,12 +110,12 @@
   {
    "shot": "two",
    "who": [
-    "IRL:0:shout",
-    "FAZ:0:surprised:money"
+    "FAZ:0:surprised:money",
+    "IRL:0:shout"
    ],
    "interacao": "discutir",
    "acao": "discutir",
-   "say": "O dono cobrou cem dólares. O fazendeiro ofereceu dez.",
+   "say": "O dono cobrou: \"Cem dólares!\" O fazendeiro ofereceu dez.",
    "shot_lock": true,
    "impact": false,
    "detalhe": false,
