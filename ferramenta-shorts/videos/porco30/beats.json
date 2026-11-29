@@ -142,9 +142,10 @@
   {
    "shot": "reveal",
    "who": [
+    "ING:0:angry",
+    "FAZ:0:scared",
     "AME:0:stern",
-    "AME:1:stern",
-    "FAZ:0:scared"
+    "AME:1:stern"
    ],
    "crowd": {
     "n": 16,
