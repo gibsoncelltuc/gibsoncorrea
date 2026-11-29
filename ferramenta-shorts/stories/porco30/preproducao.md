@@ -8,7 +8,7 @@ b0 | v_porco30_fazenda | two | 2 | conversar, INTERAGEM: avanca e o outro recua 
 b1 | v_porco30_fazenda | reveal | 10 | conversar | - | - | -
 b2 | v_porco30_fazenda | two | 1 | reagir | pig | - | -
 b3 | v_porco30_bellevue | two | 2 | discutir, INTERAGEM: discutir | sheep | money | -
-b4 | v_porco30_campo | group | 19 | discutir, INTERAGEM: cochichar | - | - | -
+b4 | v_porco30_campo | group | 20 | discutir, INTERAGEM: cochichar | - | - | -
 b5 | v_porco30_baia | crowd | 22 | discutir, batalha | - | - | -
 b6 | v_porco30_baia | group | 2 | conversar, INTERAGEM: susto | pig | - | -
 b7 | v_porco30_ingles | orbit | 17 | comemorar, batalha | - | - | -
