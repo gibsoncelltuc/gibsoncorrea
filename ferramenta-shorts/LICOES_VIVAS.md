@@ -26,3 +26,14 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - Erro: o motor de acao so entende verbos em portugues; na versao EN o tiro no porco, "cobrou", "ameacaram" etc. sumiam (17 acoes em vez de 31).
 - Correcao na ferramenta: beats.json com `"idioma": "en"` exige em cada cena `"lexico"` = glosa em portugues com o MESMO numero de palavras e o verbo na mesma posicao (o tiro cai no instante de "shot"). Voz e legenda usam "say" (ingles); mkvideo, auditar_narracao e verificar_modo_acao leem a glosa. `"versao_de": "<id>"` reaproveita pesquisa e cenarios exclusivos do original (mesmo video, outro idioma - nao conta como cenario repetido).
 - "grupos" deve ter os nomes nos dois idiomas; frase de negacao ("nobody wanted to fire") leva `"tiros": false`.
+
+## 29/11 - Dinheiro cortado na mao (porco) + fisica
+- Erro: cada personagem e' desenhado numa CARTA de tamanho fixo (600x1000); mao esticada com dinheiro, arma erguida, chapeu alto e o rabo do porco passavam da borda e eram CORTADOS (226 quadros no porco EN).
+- Correcao na ferramenta: carta com folga (240 de cada lado, 150 no topo; personagem do mesmo tamanho) em web/tail.js. `edgecheck.mjs` mede no video inteiro: desenho encostado na borda da carta, pe enterrado, personagem flutuando e personagem DENTRO/atravessando objeto (barraca, casa). Roda sozinho no make_video antes do storyboard e TRAVA se achar algo (logs/fisica_<id>.txt).
+- Ja achou: soldado AME atravessando barraca no porco (15,3-17,1 s). Correcao: mudar caminho/posicao/plano da cena.
+
+## 29/11 - Clima 2 e particulas
+- Novo no motor (web/weather.js): chuvisco, granizo (quica no chao), respingos da chuva, RAIOS com clarao, TERREMOTO (camera treme), INUNDACAO (agua sobe nas canelas), BRASAS subindo, CINZAS caindo, POEIRA/areia, FUMACA de batalha, GRAO de filme.
+- Roteiro: "clima": chuvisco|chuva|tempestade|granizo|neve|nevasca|neblina|vento|poeira|terremoto|inundacao|incendio|batalha (ou palavras da narracao). "grao": 0.5 (filme antigo). "particulas": {"embers":1,...} ajuste fino ou false. Cena de batalha ganha brasas/cinza/fumaca sozinha.
+- Sons sintetizados (audio_story.py): rainfx, windfx, thunder (4 quadros depois do clarao, mesmo relogio do motor), hailfx, quakefx, waterfx, firefx.
+- Particula sem textura sai QUADRADA: sempre map redondo. Particula espalhada pelo cenario some no plano aberto: colocar dentro do quadro (2-16 m na frente da camera).

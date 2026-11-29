@@ -797,7 +797,7 @@ def build_beat(k, b):
     _sy = nrm(b['say']); global AMB
     # HORA DO DIA e CLIMA: campos "hora" (dia|tarde|pordosol|noite|amanhecer) e "clima" (sol|calor|chuva|tempestade|neve|neblina|vento|limpo), ou pelas palavras da narracao. Ficam valendo ate mudar.
     _h = b.get('hora') or ('espaco' if re.search(r'noespaco|noespacosideral|emorbita|naorbita|nalua|superficiedalua|estacaoespacial|gravidadezero|semgravidade|flutuavam|flutuando', _sy) and not b.get('interior') else None) or ('noite' if re.search(r'noite|noescuro|madrugada|meianoite', _sy) else 'amanhecer' if re.search(r'amanhecer|manhaseguinte|nascerdosol|aurora|demanha', _sy) else 'pordosol' if re.search(r'pordosol|entardecer|anoitecer|fimdetarde|finaldetarde|fimdodia', _sy) else 'tarde' if re.search(r'atarde|detarde|natarde', _sy) else 'dia' if re.search(r'diaseguinte|diasdepois|semanasdepois|mesesdepois|anosdepois|meiodia|duranteodia', _sy) else None)
-    _c = b.get('clima') or ('tempestade' if re.search(r'tempestade|temporal|trovao|raios', _sy) else 'chuva' if re.search(r'chuva|chovia|chovendo|choveu|aguaceiro', _sy) else 'neve' if re.search(r'neve|nevasca|nevava|nevando|inverno|congel|geada|muitofrio|friointenso|frioextremo|gelado|gelada', _sy) else 'neblina' if re.search(r'neblina|nevoeiro|nevoa|cerracao', _sy) else 'calor' if re.search(r'calor|solforte|solquente|escaldante|\\bseca\\b|sedeinsuport|muitoquente|deserto', _sy) else 'vento' if re.search(r'ventania|vendaval|furacao|ventoforte|\\bvento\\b|ventava|ventando', _sy) else None)
+    _c = b.get('clima') or ('terremoto' if re.search(r'terremoto|abalosismico|tremordeterra|sismo', _sy) else 'inundacao' if re.search(r'enchente|inundac|inundou|alagou|alagad|transbord', _sy) else 'granizo' if re.search(r'granizo|chuvadepedra', _sy) else 'chuvisco' if re.search(r'chuvisco|garoa|chuvinha', _sy) else 'incendio' if re.search(r'incendio|pegoufogo|emchamas|queimou|queimaram|ardia', _sy) else 'poeira' if re.search(r'tempestadedeareia|poeira|areiavoando', _sy) else 'tempestade' if re.search(r'tempestade|temporal|trovao|raios', _sy) else 'chuva' if re.search(r'chuva|chovia|chovendo|choveu|aguaceiro', _sy) else 'neve' if re.search(r'neve|nevasca|nevava|nevando|inverno|congel|geada|muitofrio|friointenso|frioextremo|gelado|gelada', _sy) else 'neblina' if re.search(r'neblina|nevoeiro|nevoa|cerracao', _sy) else 'calor' if re.search(r'calor|solforte|solquente|escaldante|\\bseca\\b|sedeinsuport|muitoquente|deserto', _sy) else 'vento' if re.search(r'ventania|vendaval|furacao|ventoforte|\\bvento\\b|ventava|ventando', _sy) else None)
     AMB['hora'] = B.get('hora'); AMB['clima'] = None if B.get('clima') in (None, 'limpo', 'sol') else B.get('clima')   # hora/clima valem SO na cena onde aparecem (campo ou narracao); fora disso, o padrao do topo do roteiro -- a noite/neve de uma cena nao vaza para o resto do video
     if _h: AMB['hora'] = _h
     if _c: AMB['clima'] = None if _c in ('limpo', 'sol') else _c
@@ -806,14 +806,24 @@ def build_beat(k, b):
     if not light:
         light = {'noite': 'night', 'espaco': 'space', 'amanhecer': 'dawn', 'pordosol': 'dusk', 'tarde': 'golden'}.get(AMB.get('hora'), LIGHT)
         cl = AMB.get('clima')
-        if cl in ('chuva', 'tempestade') and light != 'night': light = 'storm' if cl == 'tempestade' else 'overcast'
+        if cl in ('chuva', 'tempestade', 'granizo', 'chuvisco', 'inundacao') and light != 'night': light = 'storm' if cl in ('tempestade', 'granizo') else 'overcast'
+        elif cl == 'incendio' and light not in ('night',): light = 'dusk'
+        elif cl == 'poeira' and light not in ('night',): light = 'desert'
         elif cl == 'neve' and light not in ('night', 'dusk', 'dawn'): light = 'arctic'
         elif cl == 'neblina' and light not in ('night',): light = 'overcast'
         elif cl == 'calor' and light not in ('night', 'dusk', 'dawn'): light = 'desert'
     if not b.get('interior'):
         cl = AMB.get('clima')
-        wx = {'chuva': {'rain': 0.8, 'wind': 0.8}, 'tempestade': {'rain': 1.0, 'wind': 1.4}, 'neve': {'snow': 0.85, 'wind': 0.5}, 'neblina': {'fog': 0.7, 'wind': 0.3}, 'vento': {'wind': 1.4, 'leaves': 0.7}}.get(cl, {})
+        wx = dict({'chuva': {'rain': 0.8, 'wind': 0.8}, 'tempestade': {'rain': 1.0, 'wind': 1.4, 'lightning': 1}, 'neve': {'snow': 0.85, 'wind': 0.5}, 'nevasca': {'snow': 1.0, 'wind': 1.4, 'fog': 0.35}, 'neblina': {'fog': 0.7, 'wind': 0.3}, 'vento': {'wind': 1.4, 'leaves': 0.7, 'dust': 0.35},
+              # CLIMA 2 (29/11): granizo, chuvisco, terremoto (camera treme), inundacao (agua sobe), incendio (brasas/cinzas/fumaca), poeira (tempestade de areia), batalha (brasas, cinza e fumaca no ar)
+              'chuvisco': {'drizzle': 1, 'wind': 0.4}, 'granizo': {'hail': 1, 'wind': 0.9, 'rain': 0.25}, 'terremoto': {'quake': 1, 'dust': 0.6}, 'inundacao': {'flood': 0.6, 'rain': 0.5, 'wind': 0.7},
+              'incendio': {'embers': 1, 'ash': 0.6, 'smoke': 0.5}, 'poeira': {'dust': 1, 'wind': 1.5}, 'batalha': {'embers': 0.6, 'ash': 0.4, 'smoke': 0.45, 'dust': 0.3}}.get(cl, {}))
+        if not cl and re.search(r'combate|metralhador|canho|explod|explos|batalha|atacou|atacaram|ataque|invadi|bombard|trincheira|bomba|misse|drone|incend|front', _sy_imp := re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', b['say'].lower()).encode('ascii', 'ignore').decode())) and not re.search(r'ninguem|nenhum|semdar|empaz|\bpaz\b|\bnao\b', _sy_imp) and b.get('particulas') is not False:
+            wx.update({'embers': 0.5, 'ash': 0.35, 'smoke': 0.35})   # cena de batalha: brasas, cinza e fumaca no ar (sem precisar pedir)
     if 'wind' in b: wx['wind'] = b['wind']
+    if B.get('grao') or b.get('grao'): wx['grain'] = b.get('grao', B.get('grao'))   # grao de filme (filme antigo/guerra)
+    if isinstance(b.get('particulas'), dict): wx.update(b['particulas'])   # ajuste fino: {"embers": 1, "ash": 0.5, ...}
+    b['_wx'] = dict(wx)
     who = b.get('who', []); animals = b.get('animals', []); props = b.get('props', [])
     wide_pre = shot in WIDE
     if b.get('interior') and not b.get('light'): light = 'study_dark' if (b.get('hora') == 'noite' or re.search(r'apagou a luz|apagaram a luz|apagou as luzes|no escuro|escurid|luz apagada|a noite toda|madrugada|de noite|\bnoites?\b', b['say'].lower())) else 'study'   # dentro de casa a noite/luz apagada: sala na penumbra
@@ -1522,6 +1532,16 @@ for k, b in enumerate(beats):
     if AMB.get(SET) == 'sea': c2.append(f"sea(F({a}), F({e}), 0.14); gulls(F({a}), F({e}), 3, 0.1)")
     if b.get('text'): c2.append(f"ding(F(int(_W({starts[k] + int(b.get('tat', 0))}) - 2)), 0.5, {[988, 1175, 880, 1319][k % 4]})")
     if b.get('move') or b.get('shot') == 'track': c2.append(f"steps(F({a}), F({e}), 0.12, 0.3)")
+    _w = b.get('_wx') or {}   # SOM DO CLIMA (29/11): cada clima tem o seu som, no tempo da cena
+    if _w.get('rain', 0) > 0.4: c2.append(f"rainfx(F({a}), F({e}), {0.14 + 0.1 * _w['rain']:.2f})")
+    elif _w.get('drizzle') or _w.get('rain', 0) > 0.05: c2.append(f"rainfx(F({a}), F({e}), 0.12, True)")
+    if _w.get('wind', 0) >= 1.2 or _w.get('dust', 0) >= 0.8: c2.append(f"windfx(F({a}), F({e}), 0.2)")
+    if _w.get('hail'): c2.append(f"hailfx(F({a}), F({e}), 0.24)")
+    if _w.get('quake'): c2.append(f"quakefx(F({a}), F({e}), 0.6)")
+    if _w.get('flood'): c2.append(f"waterfx(F({a}), F({e}), 0.22)")
+    if _w.get('embers', 0) >= 0.5: c2.append(f"firefx(F({a}), F({e}), {0.1 + 0.12 * _w['embers']:.2f})")
+    if _w.get('lightning'):   # trovao 4 quadros depois de cada clarao (mesmo relogio do motor: weather.js clima2Flash)
+        _per = round(62 - 22 * min(1, _w['lightning'])); c2.append(f"for _n in range(0, 40):\n    _tf = {a} + 9 + _n * {_per} + 4\n    if _tf < {e}: thunder(F(_tf), 0.85)")
     # SOM DA INTERACAO: fala de desenho alternando duas vozes (dialogo/discussao), baque no empurrao, risada na comemoracao
     _it = b.get('_inter'); _ac = b.get('_acao'); _q = lambda q_: f"F({a} + int(({e} - {a}) * {q_}))"
     if _it == 'empurrar': c2.append(f"gibber({_q(0.15)}, 5, 250, 0.2); whoosh({_q(0.43)}, 0.3, 0.4); thump({_q(0.47)}, 0.8); gibber({_q(0.62)}, 4, 170, 0.2)")

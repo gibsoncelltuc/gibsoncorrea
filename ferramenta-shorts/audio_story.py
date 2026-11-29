@@ -107,6 +107,32 @@ def birds(t0, t1, n=10, g=0.1):
         t = t0 + (t1 - t0) * (i + 0.5) / n; x = tt(0.18); fr = 3200 + 900 * np.sin(2 * np.pi * (6 + i % 3) * x); place(sfx, (np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.sin(np.pi * x / 0.18)).astype(np.float32), t, g)
 def creak(t, g=0.3): d = 0.5; x = tt(d); fr = 130 + 70 * np.sin(2 * np.pi * 6 * x); place(sfx, (np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-x * 3.5) * np.minimum(1, x / 0.03)).astype(np.float32), t, g)
 def paper(t, g=0.3): d = 0.25; place(sfx, (hpf(noise(d), 2000) * np.exp(-tt(d) * 12)).astype(np.float32), t, g)
+# ---- CLIMA (29/11, ordem do Gibson): chuva, chuvisco, vento, trovao, granizo, terremoto, enchente, fogo/brasas -- tudo sintetizado aqui (sem baixar nada)
+def _fade(x, a=0.25):
+    n = len(x); k = min(n // 2, int(a * SR)); w = np.ones(n, np.float32); w[:k] = np.linspace(0, 1, k); w[n - k:] = np.linspace(1, 0, k); return (x * w).astype(np.float32)
+def rainfx(t0, t1, g=0.22, leve=False):   # chuva: chiado + gotas (pingos) espalhados; leve = chuvisco
+    d = max(0.3, t1 - t0); x = hpf(lpf(noise(d), 5200 if leve else 7500), 900) * (0.35 if leve else 0.6)
+    for i in range(int(d * (25 if leve else 70))): t = rng.uniform(0, d - 0.03); k = int(t * SR); m = min(len(x) - k, int(0.012 * SR)); x[k:k + m] += (hpf(noise(0.012), 3000)[:m] * np.exp(-tt(0.012)[:m] * 300) * rng.uniform(0.3, 1.0))
+    place(sfx, _fade(x), t0, g)
+def windfx(t0, t1, g=0.2):   # vento: ruido grave com rajadas lentas (sobe e desce)
+    d = max(0.3, t1 - t0); x = lpf(noise(d), 600); tq = np.arange(len(x)) / SR; sw = 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2 * np.pi * tq / 3.1)) * (0.6 + 0.4 * np.sin(2 * np.pi * tq / 1.3 + 1)); place(sfx, _fade(x * sw), t0, g)
+def thunder(t, g=0.9):   # trovao: estalo seco + ronco grave longo que rola
+    d = 3.2; x = tt(d); crack = hpf(noise(0.08), 1800) * np.exp(-tt(0.08) * 40); rumble = lpf(noise(d), 160) * (np.minimum(1, x / 0.15) * np.exp(-x * 1.1)) * (1 + 0.5 * np.sin(2 * np.pi * 2.3 * x))
+    y = rumble * 2.6; y[:len(crack)] += crack * 0.9; place(sfx, (y / max(1e-6, np.abs(y).max())).astype(np.float32), t, g)
+def hailfx(t0, t1, g=0.25):   # granizo: muitos tique-taques duros e irregulares
+    d = max(0.3, t1 - t0); x = lpf(noise(d), 3000) * 0.15
+    for i in range(int(d * 90)): t = rng.uniform(0, d - 0.02); k = int(t * SR); m = min(len(x) - k, int(0.02 * SR)); x[k:k + m] += (np.sin(2 * np.pi * rng.uniform(1800, 3400) * tt(0.02)[:m]) * np.exp(-tt(0.02)[:m] * 220) * rng.uniform(0.3, 1))
+    place(sfx, _fade(x), t0, g)
+def quakefx(t0, t1, g=0.6):   # terremoto: ronco subsonico + estalos de coisas caindo
+    d = max(0.3, t1 - t0); x = lpf(noise(d), 90) * 3; tq = np.arange(len(x)) / SR; x *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * tq)
+    for i in range(int(d * 4)): t = rng.uniform(0, d - 0.2); k = int(t * SR); m = min(len(x) - k, int(0.2 * SR)); x[k:k + m] += lpf(noise(0.2), 1500)[:m] * np.exp(-tt(0.2)[:m] * 18) * 0.8
+    place(sfx, _fade(x / max(1e-6, np.abs(x).max())), t0, g)
+def waterfx(t0, t1, g=0.25):   # enchente: agua correndo (ruido medio com borbulhas)
+    d = max(0.3, t1 - t0); x = lpf(hpf(noise(d), 200), 1800); tq = np.arange(len(x)) / SR; x *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.9 * tq) * np.sin(2 * np.pi * 2.7 * tq); place(sfx, _fade(x), t0, g)
+def firefx(t0, t1, g=0.22):   # fogo/brasas: chiado baixo + estalos (crepitar)
+    d = max(0.3, t1 - t0); x = lpf(noise(d), 900) * 0.35
+    for i in range(int(d * 14)): t = rng.uniform(0, d - 0.01); k = int(t * SR); m = min(len(x) - k, int(0.01 * SR)); x[k:k + m] += hpf(noise(0.01), 2500)[:m] * np.exp(-tt(0.01)[:m] * 500) * rng.uniform(0.4, 1.3)
+    place(sfx, _fade(x), t0, g)
 exec(open(f'stories/{STORY}/cues.py').read().split('#--SFX--')[1])
 def save(name, x): x = np.clip(x, -1, 1); w = wave.open(name, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
 save(f'stories/{STORY}/work/music.wav', music / (np.abs(music).max() + 1e-9) * 0.9); save(f'stories/{STORY}/work/sfx.wav', sfx / (np.abs(sfx).max() + 1e-9) * 0.9)

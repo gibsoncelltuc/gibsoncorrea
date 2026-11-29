@@ -1,0 +1,37 @@
+{
+ "title": "World War II in 60 Seconds",
+ "pesquisa": {
+  "wiki": [
+   "World War II",
+   "Invasion of Poland",
+   "Battle of France",
+   "Battle of Britain",
+   "Operation Barbarossa",
+   "Attack on Pearl Harbor",
+   "Battle of Stalingrad",
+   "Normandy landings",
+   "Victory in Europe Day",
+   "Atomic bombings of Hiroshima and Nagasaki"
+  ],
+  "imagens": [
+   "Invasion of Poland 1939",
+   "Battle of Britain Spitfire",
+   "Pearl Harbor attack 1941",
+   "Stalingrad ruins 1942",
+   "Omaha Beach 1944",
+   "Sherman tank Normandy 1944",
+   "Wehrmacht soldiers 1939 uniform",
+   "London Blitz 1940"
+  ],
+  "chaves": [
+   "war",
+   "1939",
+   "1945",
+   "hitler",
+   "normandy",
+   "stalingrad",
+   "pearl"
+  ]
+ },
+ "beats": []
+}

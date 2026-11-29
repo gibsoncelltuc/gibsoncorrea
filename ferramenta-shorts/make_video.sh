@@ -25,6 +25,9 @@ if ! st gate; then
   if ! { grep -q "camera OK" $G && grep -q "ALL TAKES OK" $G && grep -q "STYLE OK" $G; }; then log "GATE FALHOU (veja $G)"; cat $G >> $L; exit 1; fi
   mark gate
 fi
+# FISICA E CARTA (ordem do Gibson 29/11): nenhum personagem cortado pela borda da carta, com pe enterrado, flutuando ou atravessando objeto
+if [ "${PULA_FISICA:-0}" != 1 ]; then log "fisica (pe no chao, nada atravessando, nada cortado) -- roda sempre: depende da cena atual"; ./build3.sh $ID >/dev/null 2>&1
+  if ! DET=1 node edgecheck.mjs 3 > logs/fisica_$ID.txt 2>&1; then log "BLOQUEADO: FISICA/CARTA (veja logs/fisica_$ID.txt): mude a posicao/caminho do personagem ou o plano"; grep -v "^f" logs/fisica_$ID.txt | tail -8; exit 1; fi; fi
 # STORYBOARD OBRIGATORIO (ordem do Gibson 19/11): antes do render completo, o video inteiro vira storyboard e ESPERA aprovacao (./aprovar_storyboard.sh <id>)
 H3=$(python3 -c "import json;print(json.load(open('stories/$ID/folhas.json'))['hash_producao'])")
 if [ "$(cat stories/$ID/STORYBOARD_OK 2>/dev/null)" != "$H3" ]; then

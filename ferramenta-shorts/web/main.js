@@ -529,7 +529,7 @@ function weatherParticles(f, camPos) {
     for (let i = 0; i < n; i++) { const r = LSEED[i]; const u = ((r[0] + t * (0.05 + 0.05 * WX.wind) * (0.6 + r[3])) % 1 + 1) % 1; _pp.set(camPos.x - 16 + u * 32 * WX.dx + Math.sin(t * 2 + r[1] * 9) * 0.8, camPos.y - 1.5 + r[2] * 6 + Math.sin(t * 1.5 + r[3] * 7) * 0.8, camPos.z - 14 + r[1] * 20); _ee.set(t * 3 + r[3] * 9, t * 2 + r[1] * 5, t * 4); _qq.setFromEuler(_ee); _ss.setScalar(1); _mm.compose(_pp, _qq, _ss); leafMesh.setMatrixAt(i, _mm); } leafMesh.instanceMatrix.needsUpdate = true; }
 }
 
-function setWeather(W) { const w = window.WXO || W.weather || WX_DEFAULT; WX.wind = w.wind ?? 0.5; WX.dx = w.dx ?? 1; WX.dz = w.dz ?? 0.25; WX.rain = w.rain || 0; WX.snow = w.snow || 0; WX.fog = w.fog || 0; WX.leaves = w.leaves || 0; }
+function setWeather(W) { const w = window.WXO || W.weather || WX_DEFAULT; WX.wind = w.wind ?? 0.5; WX.dx = w.dx ?? 1; WX.dz = w.dz ?? 0.25; WX.rain = w.rain || 0; WX.snow = w.snow || 0; WX.fog = w.fog || 0; WX.leaves = w.leaves || 0; clima2Set(w); }
 function sceneryLights(L, f, C, focus) {
   if (WX.fog > 0) { scene.fog.near = Math.max(8, scene.fog.near * (1 - 0.85 * WX.fog)); scene.fog.far = Math.max(60, scene.fog.far * (1 - 0.7 * WX.fog)); scene.fog.color.lerp(new THREE.Color('#c9d2dc'), 0.6 * WX.fog); }
   if (WX.rain > 0.02) { scene.fog.color.lerp(new THREE.Color('#7f8da0'), 0.5 * WX.rain); scene.fog.far *= 1 - 0.4 * WX.rain; hemi.intensity *= 1 - 0.25 * WX.rain; sun.intensity *= 1 - 0.45 * WX.rain; }
@@ -537,11 +537,80 @@ function sceneryLights(L, f, C, focus) {
   const az = (L.az + 180) * Math.PI / 180, el = Math.max(8, L.el * 0.7) * Math.PI / 180;
   rimLight.color.set(L.rimC || '#9fc0ff'); rimLight.intensity = L.rimI ?? 0.55; rimLight.position.set(focus.x + Math.cos(el) * Math.cos(az) * 60, focus.y + Math.sin(el) * 60, focus.z + Math.cos(el) * Math.sin(az) * 60); rimLight.target.position.copy(focus);
   const sa = L.az * Math.PI / 180, se = L.el * Math.PI / 180; sunGlow.position.set(C.pos[0] + Math.cos(se) * Math.cos(sa) * 1000, C.pos[1] + Math.sin(se) * 1000, C.pos[2] + Math.cos(se) * Math.sin(sa) * 1000); sunGlow.lookAt(C.pos[0], C.pos[1], C.pos[2]); sunGlow.scale.setScalar(L.glow ? 520 : 0.0001); sunGlow.material.opacity = L.glow || 0;
+  clima2Lights(f);
   updateMotes(f, C, !!L.shafts);
   shafts.forEach((m, i) => { m.visible = !!L.shafts; if (!L.shafts) return; const k = i / (shafts.length - 1) - 0.5; m.material.opacity = L.shafts * (0.35 + 0.25 * Math.sin(f * 0.03 + i)); m.position.set(C.look[0] + k * 9 + Math.sin(f * 0.01 + i) * 0.4, C.look[1] + 8, C.look[2] - 3 - Math.abs(k) * 4); m.rotation.set(0, Math.atan2(C.pos[0] - m.position.x, C.pos[2] - m.position.z), -0.35); });
-}// ---------- cards ----------
-const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
-const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.025, 0);
+}// ---------- CLIMA 2 (ordem do Gibson 29/11): chuvisco, granizo, respingos da chuva no chao, RAIOS com clarao, TERREMOTO (camera treme), INUNDACAO (agua sobe),
+// BRASAS/faiscas subindo, CINZAS caindo, POEIRA/areia soprada, FUMACA de batalha e GRAO de filme. Campos em W.weather (spec "wx"):
+//   hail, drizzle, splash, lightning, quake, flood, embers, ash, dust, smoke, grain (0..1)  +  _a (inicio do plano, para o horario dos raios)
+const C2 = { hail: 0, splash: 0, lightning: 0, quake: 0, flood: 0, embers: 0, ash: 0, dust: 0, smoke: 0, grain: 0, a: 0 };
+function clima2Set(w) { for (const k of ['hail', 'splash', 'lightning', 'quake', 'flood', 'embers', 'ash', 'dust', 'smoke', 'grain']) C2[k] = w[k] || 0; C2.a = w._a || 0;
+  if (w.drizzle) { WX.rain = Math.max(WX.rain, 0.28 * w.drizzle); C2.drizzle = w.drizzle; } else C2.drizzle = 0; if (WX.rain > 0.45 && !w.splash && w.splash !== 0) C2.splash = WX.rain; }
+const _c2mk = (geo, mat, n) => { const m = new THREE.InstancedMesh(geo, mat, n); m.userData.ndSkip = true; m.frustumCulled = false; m.renderOrder = 4; m.visible = false; scene.add(m); return m; };
+const HAIL_N = 900, SPL_N = 260, EMB_N = 420, ASH_N = 520, DUST_N = 700;
+const hailMesh = _c2mk(new THREE.IcosahedronGeometry(0.035, 0), new THREE.MeshBasicMaterial({ color: '#f4f8ff', transparent: true, opacity: 0.95, depthWrite: false, fog: false }), HAIL_N);
+const splMesh = _c2mk(new THREE.TorusGeometry(0.07, 0.01, 4, 12), new THREE.MeshBasicMaterial({ color: '#e2efff', transparent: true, opacity: 0.55, depthWrite: false }), SPL_N);
+const _c2dot = P.tex(P.radial('255,255,255', 1));   /* particula REDONDA (sem textura o ponto sai quadrado) */
+const _c2pts = (n, col, size, add, op) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ size, color: col, map: _c2dot, alphaTest: 0.01, vertexColors: true, transparent: true, opacity: op, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, sizeAttenuation: true, fog: !add }));
+  p.userData.ndSkip = true; p.frustumCulled = false; p.renderOrder = 5; p.visible = false; scene.add(p); return p; };
+const embPts = _c2pts(EMB_N, '#ffffff', 0.16, true, 1), ashPts = _c2pts(ASH_N, '#8f8984', 0.11, false, 0.9), dustPts = _c2pts(DUST_N, '#a98457', 1.4, false, 0.32);
+const C2S = []; { const r = P.rng(2911); for (let i = 0; i < 1400; i++) C2S.push([r(), r(), r(), r(), r()]); }
+// inundacao: lamina de agua barrenta em volta da camera, com ondinhas que andam
+const floodTex = (() => { const [c, g] = cvs(256, 256); g.fillStyle = '#5f7f86'; g.fillRect(0, 0, 256, 256); const r = P.rng(77); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(220,235,240,${0.15 + r() * 0.3})`; g.fillRect(r() * 256, r() * 256, 6 + r() * 22, 1.5); } return c; })();
+const floodT = P.tex(floodTex); floodT.wrapS = floodT.wrapT = THREE.RepeatWrapping; floodT.repeat.set(60, 60);
+const floodMesh = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ map: floodT, color: '#b9c7c4', transparent: true, opacity: 0.86, depthWrite: true }));
+floodMesh.rotation.x = -Math.PI / 2; floodMesh.renderOrder = 3; floodMesh.visible = false; scene.add(floodMesh);
+// raio: tronco + galhos de cilindros finos, refeito a cada descarga (semente pelo numero da descarga: mesmo raio em todo render)
+const boltGrp = new THREE.Group(); boltGrp.visible = false; scene.add(boltGrp); const boltMat = new THREE.MeshBasicMaterial({ color: '#f2f6ff', transparent: true, opacity: 1, fog: false, blending: THREE.AdditiveBlending, depthWrite: false });
+let boltId = -1;
+function buildBolt(id, cam) { while (boltGrp.children.length) { const o = boltGrp.children.pop(); o.geometry.dispose(); } const r = P.rng(5000 + id);
+  const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fl = Math.hypot(fx, fz) || 1, d = 140 + r() * 90, side = (r() - 0.5) * 1.1 * d;
+  let x = cam.pos[0] + fx / fl * d + (-fz / fl) * side, z = cam.pos[2] + fz / fl * d + (fx / fl) * side, y = DECK + 95 + r() * 30;
+  const seg = (x0, y0, z0, x1, y1, z1, rad) => { const len = Math.hypot(x1 - x0, y1 - y0, z1 - z0), m = ND_SKIP(new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 5, 1, true), boltMat)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0).normalize()); m.renderOrder = 7; boltGrp.add(m); };
+  const walk = (x, y, z, yEnd, rad, depth) => { while (y > yEnd) { const nx = x + (r() - 0.5) * 14, ny = y - 6 - r() * 9, nz = z + (r() - 0.5) * 6; seg(x, y, z, nx, Math.max(ny, yEnd), nz, rad); if (depth < 2 && r() < 0.28) walk(nx, ny, nz, ny - 18 - r() * 25, rad * 0.55, depth + 1); x = nx; y = ny; z = nz; } };
+  walk(x, y, z, DECK, 0.55, 0); }
+function clima2Flash(f) { if (C2.lightning < 0.05) return 0; const rel = f - C2.a - 9, per = Math.round(62 - 22 * Math.min(1, C2.lightning)); if (rel < 0) return 0; const n = Math.floor(rel / per), k = rel - n * per;
+  return k === 0 ? 0.32 : k === 1 ? 0.08 : k === 3 ? 0.24 : k === 4 ? 0.1 : 0; }
+function clima2Cam(f) { if (C2.quake < 0.02) return null; const t = f / 30, A = 0.13 * C2.quake * (0.75 + 0.25 * Math.sin(t * 1.7));
+  return { dx: A * (Math.sin(t * 37) * 0.6 + Math.sin(t * 61 + 1) * 0.4), dy: A * 0.7 * Math.sin(t * 43 + 2), dz: A * 0.5 * Math.sin(t * 29 + 4), roll: 0.012 * C2.quake * Math.sin(t * 23) }; }
+function clima2Particles(f, cp, C) {
+  const t = f / 30, R = 10;
+  hailMesh.visible = C2.hail > 0.02; if (hailMesh.visible) { const n = Math.floor(HAIL_N * Math.min(1, C2.hail)); hailMesh.count = n;
+    for (let i = 0; i < n; i++) { const r = C2S[i]; const cyc = ((r[1] + t * (1.1 + r[2] * 0.4)) % 1 + 1) % 1; const gx = cp.x + (r[0] - 0.5) * 2 * R, gz = cp.z + (r[3] - 0.5) * 2 * R;
+      const y = cyc < 0.82 ? DECK + 14 * (1 - cyc / 0.82) : DECK + 0.03 + 0.45 * Math.sin((cyc - 0.82) / 0.18 * Math.PI) * (1 - (cyc - 0.82) / 0.18);   /* cai e QUICA no chao */
+      _pp.set(gx + (cyc - 0.82) * 1.2 * (r[4] - 0.5), y, gz); _ss.setScalar(0.7 + r[4] * 0.8); _mm.compose(_pp, _qq.identity(), _ss); hailMesh.setMatrixAt(i, _mm); } hailMesh.instanceMatrix.needsUpdate = true; }
+  splMesh.visible = C2.splash > 0.05 || C2.hail > 0.3; if (splMesh.visible) { const n = SPL_N; splMesh.count = n; const lx = C.look[0], lz = C.look[2];
+    for (let i = 0; i < n; i++) { const r = C2S[i + 300]; const ph = ((r[0] + t * (2.2 + r[1])) % 1 + 1) % 1, cycN = Math.floor(r[0] + t * (2.2 + r[1])), rr = P.rng(i * 131 + cycN)();
+      _pp.set(lx + (r[2] - 0.5) * 16 + (rr - 0.5) * 3, DECK + 0.03, lz + (r[3] - 0.5) * 12); _ee.set(Math.PI / 2, 0, 0); _qq.setFromEuler(_ee); _ss.setScalar(0.2 + ph * 1.6); _mm.compose(_pp, _qq, _ss); splMesh.setMatrixAt(i, _mm); }
+    splMesh.instanceMatrix.needsUpdate = true; splMesh.material.opacity = 0.5 * Math.min(1, Math.max(C2.splash, C2.hail)); }
+  const pts = (P_, N_, k, fn) => { P_.visible = k > 0.02; if (!P_.visible) return; const pos = P_.geometry.attributes.position, col = P_.geometry.attributes.color, n = Math.floor(N_ * Math.min(1, k)); P_.geometry.setDrawRange(0, n);
+    for (let i = 0; i < n; i++) fn(i, C2S[i + 600], pos, col); pos.needsUpdate = true; col.needsUpdate = true; };
+  const lx = C.look[0], lz = C.look[2];
+  /* 29/11: brasas, cinzas e poeira ficam DENTRO do quadro (2 a 16 m na frente da camera), senao somem no plano aberto */
+  let fx = C.look[0] - C.pos[0], fy = C.look[1] - C.pos[1], fz = C.look[2] - C.pos[2]; const fl_ = Math.hypot(fx, fy, fz) || 1; fx /= fl_; fy /= fl_; fz /= fl_;
+  let rx_ = fz, rz_ = -fx; const rl_ = Math.hypot(rx_, rz_) || 1; rx_ /= rl_; rz_ /= rl_;
+  const VP = (r, d0, d1, oy) => { const d = d0 + r[0] * (d1 - d0), ox = (r[1] - 0.5) * d * 1.0; return [cp.x + fx * d + rx_ * ox, cp.y + fy * d + oy * d * 0.9, cp.z + fz * d + rz_ * ox]; };
+  pts(embPts, EMB_N, C2.embers, (i, r, pos, col) => { const cyc = ((r[2] + t * (0.18 + r[3] * 0.22)) % 1 + 1) % 1, q = VP(r, 2.5, 18, 0); pos.setXYZ(i, q[0] + Math.sin(t * 2 + r[3] * 9) * 0.4 + cyc * 2.5 * WX.wind * WX.dx, Math.max(DECK + 0.1, q[1] - 2.2 * (1 - r[4])) + cyc * 6, q[2] + Math.cos(t * 1.7 + r[2] * 7) * 0.4);
+    const fl = (0.6 + 0.4 * Math.sin(t * (9 + r[3] * 8) + r[4] * 20)) * Math.min(1, (1 - cyc) * 2.5) * Math.min(1, cyc * 8); col.setXYZ(i, 1.4 * fl, (0.5 + 0.3 * r[1]) * fl, 0.12 * fl); });
+  pts(ashPts, ASH_N, C2.ash, (i, r, pos, col) => { const cyc = ((r[2] + t * (0.07 + r[3] * 0.05)) % 1 + 1) % 1, q = VP(r, 2, 16, 0); pos.setXYZ(i, q[0] + Math.sin(t * 0.9 + r[3] * 9) * 0.6 + (1 - cyc) * 2 * WX.wind * WX.dx, Math.max(DECK + 0.05, q[1] + 3.5 - cyc * 7 + (r[4] - 0.5) * 2), q[2] + Math.cos(t * 0.7 + r[2] * 6) * 0.5); const g = 0.7 + 0.3 * r[4]; col.setXYZ(i, g, g, g); });
+  pts(dustPts, DUST_N, C2.dust, (i, r, pos, col) => { const u = ((r[2] + t * (0.06 + 0.09 * WX.wind) * (0.6 + r[3])) % 1 + 1) % 1, q = VP(r, 3, 22, 0); pos.setXYZ(i, q[0] + (u - 0.5) * 14 * WX.dx, DECK + 0.15 + r[4] * r[4] * 3.5 + Math.sin(t * 1.3 + r[3] * 8) * 0.25, q[2] + (u - 0.5) * 14 * WX.dz); const g = 0.8 + 0.2 * r[3]; col.setXYZ(i, g, g, g); });
+  floodMesh.visible = C2.flood > 0.02; if (floodMesh.visible) { floodMesh.position.set(cp.x, DECK - 0.05 + 0.95 * Math.min(1, C2.flood), cp.z); floodT.offset.set(t * 0.02 * WX.dx, t * 0.012); }
+  const fl = clima2Flash(f); boltGrp.visible = fl > 0.07; if (boltGrp.visible) { const per = Math.round(62 - 22 * Math.min(1, C2.lightning)), id = Math.floor((f - C2.a - 9) / per) + C2.a * 7; if (id !== boltId) { boltId = id; buildBolt(id, C); } }
+}
+function clima2Lights(f) {
+  if (C2.smoke > 0.02) { scene.fog.color.lerp(new THREE.Color('#7d756c'), 0.4 * C2.smoke); scene.fog.near = Math.max(14, scene.fog.near * (1 - 0.4 * C2.smoke)); scene.fog.far = Math.max(120, scene.fog.far * (1 - 0.35 * C2.smoke)); sun.intensity *= 1 - 0.3 * C2.smoke; }
+  if (C2.dust > 0.3) { scene.fog.color.lerp(new THREE.Color('#b8925e'), 0.6 * C2.dust); scene.fog.near = Math.max(8, scene.fog.near * (1 - 0.6 * C2.dust)); scene.fog.far = Math.max(60, scene.fog.far * (1 - 0.6 * C2.dust)); sun.intensity *= 1 - 0.25 * C2.dust; }
+  if (C2.embers > 0.3) { hemi.color.lerp(new THREE.Color('#ffb070'), 0.2 * C2.embers); }
+  const fl = clima2Flash(f); if (fl > 0) { hemi.intensity *= 1 + 2.2 * fl; }
+}
+// ---------- cards ----------
+const CM = 2.25; // card height in metres (design 600x1000 -> 2.25 m)
+// 29/11 CARTA COM FOLGA (bug do dinheiro cortado no porco): a carta tem 240 unidades de sobra de cada lado e 150 no topo (desenho 1080x1150),
+// mao esticada, objeto na mao, arma erguida, chapeu alto e rabo do porco nao encostam mais na borda. O personagem continua do mesmo tamanho.
+const CPX = 240, CPY = 150, CDW = 600 + 2 * CPX, CDH = 1000 + CPY, CWK = CDW / 600, CHK = CDH / 1000;
+const CW = Math.round(1200 * CWK), CH = Math.round(2000 * CHK);
+const cardGeo = new THREE.PlaneGeometry(CM * 0.6 * CWK, CM * CHK); cardGeo.translate(0, CM * CHK / 2 - CM * 0.025, 0);
 const blobTex = P.tex(P.radial('20,14,30', 0.6));
 const cardWind = { t: { value: 0 }, a: { value: 0.05 } }; const cardLight = { side: { value: 0 }, head: { value: 0.10 }, body: { value: 0.16 } };
 class Card {
@@ -552,11 +621,11 @@ class Card {
     this.uFlip = { value: 1 }; this.mat.onBeforeCompile = (sh) => { sh.uniforms.wT = cardWind.t; sh.uniforms.wA = cardWind.a; sh.uniforms.wS = this.seed = { value: (this.idx * 2.399963) % 6.2832 }; sh.uniforms.cSide = cardLight.side; sh.uniforms.cHead = cardLight.head; sh.uniforms.cBody = cardLight.body; sh.uniforms.cFlip = this.uFlip;
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float cSide, cHead, cBody, cFlip;').replace('#include <aomap_fragment>', `#include <aomap_fragment>
       #ifdef USE_MAP
-      { float hd = smoothstep(.565, .6, vMapUv.y); float hw = mix(.15, .2, hd); float uu = clamp((vMapUv.x - .5) / hw, -1., 1.) * cFlip; float tt = uu * cSide; float dk = smoothstep(-.15, .9, -tt); float g = mix(cBody, cHead, hd);
+      { float hd = smoothstep(.565 / ${CHK.toFixed(4)}, .6 / ${CHK.toFixed(4)}, vMapUv.y); float hw = mix(.15, .2, hd) / ${CWK.toFixed(4)}; float uu = clamp((vMapUv.x - .5) / hw, -1., 1.) * cFlip; float tt = uu * cSide; float dk = smoothstep(-.15, .9, -tt); float g = mix(cBody, cHead, hd);
         reflectedLight.indirectDiffuse *= (1. - g * dk) * mix(vec3(1.), vec3(.9, .87, 1.), dk * .55); }
       #endif`);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float wT, wA, wS;').replace('#include <begin_vertex>', `#include <begin_vertex>
-      float hh_ = clamp((position.y + .056) / 2.25, 0., 1.); float top_ = hh_ * hh_; float hem_ = smoothstep(.55, .0, hh_) * smoothstep(0., .12, hh_);
+      float hh_ = clamp((position.y + .056) / 2.25, 0., 1.15); float top_ = hh_ * hh_; float hem_ = smoothstep(.55, .0, hh_) * smoothstep(0., .12, hh_);
       transformed.x += wA * (top_ * (.55 * sin(wT * 1.9 + wS) + .35 * sin(wT * 4.3 + wS * 2.)) + hem_ * .5 * sin(wT * 7. + hh_ * 11. + wS));
       transformed.y -= wA * top_ * .15 * (1. + sin(wT * 2.3 + wS));`); };
     this.mesh = new THREE.Mesh(cardGeo, this.mat); this.mesh.userData.card = true; this.mesh.userData.nd = cardNd(this.t); this.mesh.castShadow = true;
@@ -569,8 +638,8 @@ class Card {
     // th = altura (px) do canvas desta carta. Escolhida pelo tamanho do ator na tela (ver cardTier): multidao distante nao precisa de 1200x2000.
     if (key === this.key && th === this.ch && crop === this.crop) return; this.key = key; this.crop = crop;
     if (th !== this.ch) { this.ch = th; this.cw = Math.round(th * CW / CH); this.c.width = this.cw; this.c.height = this.ch; this.t.dispose(); }
-    const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cw, this.ch); g.setTransform(this.cw / 600, 0, 0, this.ch / 1000, 0, 0);
-    if (crop) { g.save(); g.beginPath(); g.rect(0, 0, 600, 1000 * crop); g.clip(); }
+    const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cw, this.ch); g.setTransform(this.cw / CDW, 0, 0, this.ch / CDH, CPX * this.cw / CDW, CPY * this.ch / CDH);
+    if (crop) { g.save(); g.beginPath(); g.rect(-CPX, -CPY, CDW, CPY + 1000 * crop); g.clip(); }
     const p = new T.Pen(g); fn(p); if (crop) g.restore(); this.t.needsUpdate = true;
     this.bbox = window.INSPECT ? contentBox(this.c) : null;
   }
@@ -580,6 +649,7 @@ function contentBox(src) { _cbg.clearRect(0, 0, 120, 200); _cbg.drawImage(src, 0
   for (let y = 0; y < 200; y++) for (let x = 0; x < 120; x++) if (d[(y * 120 + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   return x1 < x0 ? null : { x0: x0 / 120, x1: (x1 + 1) / 120, y0: y0 / 200, y1: (y1 + 1) / 200 }; }
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card(1, i));
+window.__dumpCard = (i) => cards[i] ? cards[i].c.toDataURL('image/png') : '';   // depuracao: imagem da carta i (edgecheck.mjs --dump)
 
 // ---------- render targets & post ----------
 const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: (window.MSAA ?? 0), type: THREE.HalfFloatType });
@@ -588,9 +658,9 @@ const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
 const fs = (mat) => { const s = new THREE.Scene(); s.add(new THREE.Mesh(fsGeo, mat)); return s; };
 const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 }, near: { value: 1 }, px: { value: 1.6 }, fogCol: { value: new THREE.Color() },
-  sat: { value: 1.08 }, lift: { value: new THREE.Color(0, 0, 0) }, gain: { value: new THREE.Color(1, 1, 1) }, vig: { value: 0.22 }, flash: { value: 0 }, expo: { value: 1 }, zbl: { value: 0 }, gamt: { value: 1 }, gky: { value: [0.0345, 0.1828, 0.3812, 0.6605, 0.8814, 0.9631, 1] }, gkm: { value: [1.483, 1.404, 1.22, 0.987, 0.661, 0.435, 0.369] }, gsat: { value: new THREE.Vector3(0.983, 1.273, 1.457) }, gtS: { value: new THREE.Vector3(0.0647, -0.0137, -0.0541) }, gtM: { value: new THREE.Vector3(-0.0165, -0.0024, 0.0698) }, gtH: { value: new THREE.Vector3(-0.0075, -0.0004, 0.0267) }, gvig: { value: new THREE.Vector2(0.10, 0.45) } };
+  sat: { value: 1.08 }, lift: { value: new THREE.Color(0, 0, 0) }, gain: { value: new THREE.Color(1, 1, 1) }, vig: { value: 0.22 }, flash: { value: 0 }, grn: { value: 0 }, gsd: { value: 0 }, expo: { value: 1 }, zbl: { value: 0 }, gamt: { value: 1 }, gky: { value: [0.0345, 0.1828, 0.3812, 0.6605, 0.8814, 0.9631, 1] }, gkm: { value: [1.483, 1.404, 1.22, 0.987, 0.661, 0.435, 0.369] }, gsat: { value: new THREE.Vector3(0.983, 1.273, 1.457) }, gtS: { value: new THREE.Vector3(0.0647, -0.0137, -0.0541) }, gtM: { value: new THREE.Vector3(-0.0165, -0.0024, 0.0698) }, gtH: { value: new THREE.Vector3(-0.0075, -0.0004, 0.0267) }, gvig: { value: new THREE.Vector2(0.10, 0.45) } };
 const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
-  fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float focus, cinf, near; uniform float px, sat, vig, flash, expo, zbl, gamt; uniform float gky[7], gkm[7]; uniform vec3 gsat, gtS, gtM, gtH; uniform vec2 gvig; uniform vec3 fogCol, lift, gain; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float focus, cinf, near; uniform float grn, gsd; uniform float px, sat, vig, flash, expo, zbl, gamt; uniform float gky[7], gkm[7]; uniform vec3 gsat, gtS, gtM, gtH; uniform vec2 gvig; uniform vec3 fogCol, lift, gain; varying vec2 vUv;
 
   vec3 srgb2lin(vec3 c){ return mix(c/12.92, pow((c+.055)/1.055, vec3(2.4)), step(.04045, c)); }
   vec3 lin2srgb(vec3 c){ return mix(c*12.92, 1.055*pow(max(c,0.), vec3(1./2.4))-.055, step(.0031308, c)); }
@@ -636,6 +706,7 @@ const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: `va
     if (flash < -0.5) c = vec3(e);
     c = c*gain + lift; c *= expo; c = clamp(c, 0., 1.); { vec3 d_ = gradeRC(lin2srgb(c), vUv); d_ = mix(d_, d_*d_*(3.-2.*d_), .24); c = srgb2lin(d_); }   // contraste medido no canal: mais preto profundo (4% dos pixels), mesma media
     c = mix(c, vec3(1.), flash);
+    if (grn > 0.) { float h_ = fract(sin(dot(floor(vUv * res) + gsd, vec2(12.9898, 78.233))) * 43758.5453); c = clamp(c + (h_ - .5) * grn, 0., 1.); }   // grao de filme
     float dd = texture2D(nd, vUv).a; if (dd <= 0.) dd = 2000.; float kk = 1. - focus/dd; float coc_ = kk > 0. ? cinf*kk : min(-kk*cinf*near, cinf*1.4);
     gl_FragColor = vec4(c, coc_); }` }));
 const dofU = { src: { value: rtInk.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 }, near: { value: 1 } };
@@ -679,7 +750,7 @@ function cardTier(a, cam) {
   if (window.CARD_FULL) return CH;
   const s = a.s || 1, dx = a.x - cam.position.x, dy = a.y + 1.1 * s - cam.position.y, dz = a.z - cam.position.z;
   const d = Math.max(0.4, Math.hypot(dx, dy, dz)), px = (CM * s) / (2 * d * Math.tan(rx(cam.fov) / 2)) * H;
-  const need = Math.min(CH, px * (window.CARD_HEADROOM || 1.2)); for (const t of CARD_TIERS) if (t >= need) return t; return CH;
+  const need = Math.min(CH, px * CHK * (window.CARD_HEADROOM || 1.2)); for (const t of CARD_TIERS) if (t >= need) return t; return CH;
 }
 const LIFT_K = 0.16;
 function drawActors(list, cam) {
@@ -735,8 +806,8 @@ window.inspectFrame = (f) => {
   out.cameraInside = inside;
   acts.forEach((a, i) => {
     const c = getCard(i); c.draw(a.key, a.draw); const bb = c.bbox; if (!bb) return;
-    const s = a.s || 1, top = a.y + 2.194 * s, hgt = 2.25 * s;
-    const right = new THREE.Vector3(cp.z - a.z, 0, -(cp.x - a.x)).normalize().multiplyScalar(0.675 * s * (a.flip ? -1 : 1));
+    const s = a.s || 1, top = a.y + (2.25 * CHK - 0.056) * s, hgt = 2.25 * CHK * s;
+    const right = new THREE.Vector3(cp.z - a.z, 0, -(cp.x - a.x)).normalize().multiplyScalar(0.675 * CWK * s * (a.flip ? -1 : 1));
     const P = (fx, fy) => new THREE.Vector3(a.x + right.x * (2 * fx - 1), top - fy * hgt, a.z + right.z * (2 * fx - 1)).project(camera);
     const pts = [P(bb.x0, bb.y0), P(bb.x1, bb.y0), P(bb.x0, bb.y1), P(bb.x1, bb.y1)];
     const xs = pts.map((p) => (p.x + 1) / 2), ys = pts.map((p) => (1 - p.y) / 2), behind = pts.some((p) => p.z > 1 || p.z < -1);
@@ -744,13 +815,22 @@ window.inspectFrame = (f) => {
     const ix = Math.max(0, Math.min(1, bx1) - Math.max(0, bx0)), iy = Math.max(0, Math.min(1, by1) - Math.max(0, by0)), area = (bx1 - bx0) * (by1 - by0), vis = area > 0 ? (ix * iy) / area : 0;
     // occlusion: rays to head / chest / feet of the drawn content
     const hits = []; for (const fy of [bb.y0 + 0.12 * (bb.y1 - bb.y0), bb.y0 + 0.38 * (bb.y1 - bb.y0)]) { const tgt = new THREE.Vector3(a.x, top - fy * hgt, a.z); const dir = tgt.clone().sub(cp); const dist = dir.length(); ray.set(cp, dir.normalize()); ray.far = dist - 0.3; const h = ray.intersectObjects(occl, false); hits.push(h.length ? { by: (h[0].object.name || h[0].object.geometry.type) + '/' + (h[0].object.material.color ? '#' + h[0].object.material.color.getHexString() : '?'), d: +h[0].distance.toFixed(2) } : null); }
-    out.actors.push({ i, id: a.id || (a.key || '').slice(0, 8), x: +a.x.toFixed(2), z: +a.z.toFixed(2), dist: +cp.distanceTo(new THREE.Vector3(a.x, a.y, a.z)).toFixed(2), box: [+bx0.toFixed(3), +by0.toFixed(3), +bx1.toFixed(3), +by1.toFixed(3)], visible: +vis.toFixed(3), heightFrac: +(by1 - by0).toFixed(3), behind, occluded: hits.filter(Boolean).length, occluder: (hits.find(Boolean) || {}).by || null });
+    /* 29/11 FISICA (ordem do Gibson): pe ENTERRADO / personagem FLUTUANDO (raio para baixo acha o chao real sob o ator) e ator DENTRO de objeto solido */
+    let chao = null; if (!a.crop && Math.abs(a.roll || 0) < 0.3 && !a.fly) { ray.set(new THREE.Vector3(a.x, a.y + 2.5, a.z), new THREE.Vector3(0, -1, 0)); ray.far = 6; const gh = ray.intersectObjects(occl, false).filter((h) => h.face && Math.abs(h.face.normal.clone().transformDirection(h.object.matrixWorld).y) > 0.6); if (gh.length) { const gy = gh[0].point.y; if (a.y < gy - 0.6) chao = 'atravessando objeto (' + (gh[0].object.name || gh[0].object.geometry.type) + ' por cima dele)'; else if (a.y < gy - 0.1) chao = 'pe enterrado ' + (gy - a.y).toFixed(2) + ' m'; else if (a.y > gy + 0.3 && gy > DECK - 2) chao = 'flutuando ' + (a.y - gy).toFixed(2) + ' m'; } }
+    let dentro = null; { const pt = new THREE.Vector3(a.x, a.y + 0.9 * s, a.z), lp = new THREE.Vector3(), ws = new THREE.Vector3(), sz = new THREE.Vector3();
+      for (const o of occl) { const m = o.material; if (!m || m.side !== THREE.FrontSide || !o.geometry) continue; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const bx = g.boundingBox; lp.copy(pt); o.worldToLocal(lp);
+        if (!(lp.x > bx.min.x && lp.x < bx.max.x && lp.y > bx.min.y && lp.y < bx.max.y && lp.z > bx.min.z && lp.z < bx.max.z)) continue;
+        o.getWorldScale(ws); bx.getSize(sz); if (Math.min(sz.x * Math.abs(ws.x), sz.y * Math.abs(ws.y), sz.z * Math.abs(ws.z)) < 0.25) continue;
+        m.side = THREE.DoubleSide; let back = 0; for (const d of [[0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]]) { ray.set(pt, new THREE.Vector3(...d)); ray.far = 40; const hs = ray.intersectObject(o, false); if (hs.length && hs[0].face && hs[0].face.normal.clone().transformDirection(o.matrixWorld).dot(ray.ray.direction) > 0) back++; } m.side = THREE.FrontSide;
+        if (back >= 4) { dentro = 'dentro de ' + (o.name || o.parent?.name || o.geometry.type); break; } } }
+    const edge = [bb.x0 <= 0.004 && 'esq', bb.x1 >= 0.996 && 'dir', bb.y0 <= 0.002 && 'topo'].filter(Boolean).join('+');   /* 29/11: desenho encostado na borda = CORTADO (dinheiro do porco) */
+    out.actors.push({ chao, dentro, edge, i, id: a.id || (a.key || '').slice(0, 8), x: +a.x.toFixed(2), z: +a.z.toFixed(2), dist: +cp.distanceTo(new THREE.Vector3(a.x, a.y, a.z)).toFixed(2), box: [+bx0.toFixed(3), +by0.toFixed(3), +bx1.toFixed(3), +by1.toFixed(3)], visible: +vis.toFixed(3), heightFrac: +(by1 - by0).toFixed(3), behind, occluded: hits.filter(Boolean).length, occluder: (hits.find(Boolean) || {}).by || null });
   });
   /* PLACAS (texto em placa de madeira): entram no inspetor como 'placa' para o enquadramento garantir a placa INTEIRA no quadro */
-  for (const e of fxAt(f, T)) { if (!e || typeof e.key !== 'string' || !e.key.startsWith('txb')) continue; const s = e.s || 1, top = e.y + 2.194 * s, hgt = 2.25 * s;
-    const right = new THREE.Vector3(cp.z - e.z, 0, -(cp.x - e.x)).normalize().multiplyScalar(0.675 * s);
+  for (const e of fxAt(f, T)) { if (!e || typeof e.key !== 'string' || !e.key.startsWith('txb')) continue; const s = e.s || 1, top = e.y + (2.25 * CHK - 0.056) * s, hgt = 2.25 * CHK * s;
+    const right = new THREE.Vector3(cp.z - e.z, 0, -(cp.x - e.x)).normalize().multiplyScalar(0.675 * CWK * s);
     const P = (fx, fy) => new THREE.Vector3(e.x + right.x * (2 * fx - 1), top - fy * hgt, e.z + right.z * (2 * fx - 1)).project(camera);
-    const pts = [P(0.08, 0.2), P(0.92, 0.2), P(0.08, 0.46), P(0.92, 0.46)], xs = pts.map((p) => (p.x + 1) / 2), ys = pts.map((p) => (1 - p.y) / 2), behind = pts.some((p) => p.z > 1 || p.z < -1);
+    const Pq = (fx, fy) => P((CPX + fx * 600) / CDW, (CPY + fy * 1000) / CDH), pts = [Pq(0.08, 0.2), Pq(0.92, 0.2), Pq(0.08, 0.46), Pq(0.92, 0.46)], xs = pts.map((p) => (p.x + 1) / 2), ys = pts.map((p) => (1 - p.y) / 2), behind = pts.some((p) => p.z > 1 || p.z < -1);
     const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys), ix = Math.max(0, Math.min(1, bx1) - Math.max(0, bx0)), iy = Math.max(0, Math.min(1, by1) - Math.max(0, by0)), area = (bx1 - bx0) * (by1 - by0);
     out.placas = out.placas || []; out.placas.push({ box: [+bx0.toFixed(3), +by0.toFixed(3), +bx1.toFixed(3), +by1.toFixed(3)], visible: +(area > 0 ? (ix * iy) / area : 0).toFixed(3), behind }); }
   // 3D animals (props from the pool): project their world bounding boxes so the take inspector covers them too
@@ -768,6 +848,8 @@ const renderCore = (f) => {
   sceneryLights(L, f, C, new THREE.Vector3(...C.look), null);
   weatherParticles(f, { x: C.pos[0], y: C.pos[1], z: C.pos[2] });
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
+  { const q_ = clima2Cam(f); if (q_) { camera.position.x += q_.dx; camera.position.y += q_.dy; camera.position.z += q_.dz; camera.rotateZ(q_.roll); } }   /* TERREMOTO: a camera treme */
+  clima2Particles(f, { x: C.pos[0], y: C.pos[1], z: C.pos[2] }, C);
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   worldState(W_, f); sceneryUpdate(W_, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
@@ -796,7 +878,7 @@ const renderCore = (f) => {
     const D = { ky: [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1], km: [1, 1, 1, 1, 1, 1, 1], sat: [1.05, 1.2, 1.15], tS: [-0.012, -0.018, 0.04], tM: [-0.006, -0.01, 0.036], tH: [0, 0, 0], vg: [0.10, 0.45], amt: 1 };
     const Gd = { ky: [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1], km: [1, 1, 1, 1, 1, 1, 1], sat: [0.98, 1.1, 1.2], tS: [-0.01, -0.03, 0.07], tM: [-0.006, -0.02, 0.05], tH: [0, 0, 0], vg: [0.16, 0.40], amt: 1 };
     inkU.gky.value = D.ky.map((v, i) => mx(v, Gd.ky[i])); inkU.gkm.value = D.km.map((v, i) => mx(v, Gd.km[i])); inkU.gsat.value.set(...D.sat.map((v, i) => mx(v, Gd.sat[i]))); inkU.gtS.value.set(...D.tS.map((v, i) => mx(v, Gd.tS[i]))); inkU.gtM.value.set(...D.tM.map((v, i) => mx(v, Gd.tM[i]))); inkU.gtH.value.set(...D.tH.map((v, i) => mx(v, Gd.tH[i]))); inkU.gvig.value.set(mx(D.vg[0], Gd.vg[0]), mx(D.vg[1], Gd.vg[1])); inkU.gamt.value = window.GRADE_OFF ? 0 : (L.gamt ?? mx(D.amt, Gd.amt)); }
-  inkU.zbl.value = C.zb || 0; inkU.px.value = 3.2; inkU.expo.value = L.exp ?? 1; inkU.sat.value = Math.max((L.sat ?? 1.08) * 1.05, 1.1); inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
+  inkU.zbl.value = C.zb || 0; inkU.px.value = 3.2; inkU.expo.value = L.exp ?? 1; inkU.sat.value = Math.max((L.sat ?? 1.08) * 1.05, 1.1); inkU.flash.value = window.DEBUG_E ? -1 : Math.min(0.85, (C.flash || 0) + clima2Flash(f)); inkU.grn.value = C2.grain * 0.09; inkU.gsd.value = (f * 7.13) % 97; inkU.vig.value = L.vig ?? 0.22;
   D.cinf *= (window.DOF_K ?? 0.6);   /* canal: fundo nitido ou so' levemente desfocado em 96% dos quadros */ inkU.focus.value = D.focus; inkU.cinf.value = D.cinf; inkU.near.value = D.near ?? 1;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   // lens
