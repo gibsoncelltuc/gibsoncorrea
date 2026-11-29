@@ -1,0 +1,373 @@
+{
+ "duration": 60.864,
+ "frames30": 1826,
+ "source": "silence-align (cost 1.19)",
+ "segments": [
+  [
+   0.217625,
+   3.35329
+  ],
+  [
+   3.77746,
+   5.37162
+  ],
+  [
+   5.52058,
+   6.36383
+  ],
+  [
+   6.75471,
+   10.6624
+  ],
+  [
+   11.0909,
+   11.6236
+  ],
+  [
+   11.7997,
+   13.7695
+  ],
+  [
+   14.1955,
+   15.2434
+  ],
+  [
+   15.6289,
+   16.6166
+  ],
+  [
+   16.9964,
+   18.0994
+  ],
+  [
+   18.4866,
+   19.7526
+  ],
+  [
+   19.9795,
+   20.713
+  ],
+  [
+   20.9118,
+   21.8497
+  ],
+  [
+   22.274,
+   23.4025
+  ],
+  [
+   23.6062,
+   25.0663
+  ],
+  [
+   25.4879,
+   25.9525
+  ],
+  [
+   26.1935,
+   28.5841
+  ],
+  [
+   29.0163,
+   29.6796
+  ],
+  [
+   29.9506,
+   30.5992
+  ],
+  [
+   30.8779,
+   31.7752
+  ],
+  [
+   32.1834,
+   32.4337
+  ],
+  [
+   32.6251,
+   33.9579
+  ],
+  [
+   34.3292,
+   36.1543
+  ],
+  [
+   36.5704,
+   37.1136
+  ],
+  [
+   37.3031,
+   38.6013
+  ],
+  [
+   38.9662,
+   39.6722
+  ],
+  [
+   39.8249,
+   41.2046
+  ],
+  [
+   41.3305,
+   41.787
+  ],
+  [
+   42.1975,
+   42.9958
+  ],
+  [
+   43.3468,
+   44.0283
+  ],
+  [
+   44.2305,
+   44.7354
+  ],
+  [
+   44.948,
+   46.0359
+  ],
+  [
+   46.4567,
+   47.5067
+  ],
+  [
+   47.7108,
+   49.2773
+  ],
+  [
+   49.6744,
+   50.9115
+  ],
+  [
+   51.1414,
+   51.384
+  ],
+  [
+   51.6412,
+   51.9971
+  ],
+  [
+   52.4042,
+   54.0424
+  ],
+  [
+   54.31,
+   55.5342
+  ],
+  [
+   55.9472,
+   57.457
+  ],
+  [
+   57.8793,
+   59.0655
+  ],
+  [
+   59.3971,
+   60.5547
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "One wrong turn by one driver started the deadliest war the world had seen.",
+   "s": 0.218,
+   "e": 3.353
+  },
+  {
+   "text": "This was Sarajevo, on June twenty-eighth,",
+   "s": 3.777,
+   "e": 5.372
+  },
+  {
+   "text": "nineteen fourteen.",
+   "s": 5.521,
+   "e": 6.364
+  },
+  {
+   "text": "Archduke Franz Ferdinand's car took a wrong turn and stalled right next to a young assassin.",
+   "s": 6.755,
+   "e": 10.662
+  },
+  {
+   "text": "Two shots,",
+   "s": 11.091,
+   "e": 11.624
+  },
+  {
+   "text": "and the heir to the Austro-Hungarian throne was dead.",
+   "s": 11.8,
+   "e": 13.77
+  },
+  {
+   "text": "Austria blamed Serbia.",
+   "s": 14.195,
+   "e": 15.243
+  },
+  {
+   "text": "Russia defended Serbia.",
+   "s": 15.629,
+   "e": 16.617
+  },
+  {
+   "text": "Germany backed Austria.",
+   "s": 16.996,
+   "e": 18.099
+  },
+  {
+   "text": "France and Britain joined Russia,",
+   "s": 18.487,
+   "e": 19.753
+  },
+  {
+   "text": "and within weeks,",
+   "s": 19.98,
+   "e": 20.713
+  },
+  {
+   "text": "Europe was on fire.",
+   "s": 20.912,
+   "e": 21.85
+  },
+  {
+   "text": "Soldiers marched off singing,",
+   "s": 22.274,
+   "e": 23.402
+  },
+  {
+   "text": "promising to be home by Christmas.",
+   "s": 23.606,
+   "e": 25.066
+  },
+  {
+   "text": "Instead,",
+   "s": 25.488,
+   "e": 25.953
+  },
+  {
+   "text": "they dug trenches from the North Sea all the way to Switzerland.",
+   "s": 26.194,
+   "e": 28.584
+  },
+  {
+   "text": "Four years of mud,",
+   "s": 29.016,
+   "e": 29.68
+  },
+  {
+   "text": "rats and rain,",
+   "s": 29.951,
+   "e": 30.599
+  },
+  {
+   "text": "waiting for the next attack.",
+   "s": 30.878,
+   "e": 31.775
+  },
+  {
+   "text": "Then,",
+   "s": 32.183,
+   "e": 32.434
+  },
+  {
+   "text": "on Christmas nineteen fourteen,",
+   "s": 32.625,
+   "e": 33.958
+  },
+  {
+   "text": "enemies climbed out and played football together.",
+   "s": 34.329,
+   "e": 36.154
+  },
+  {
+   "text": "The next morning,",
+   "s": 36.57,
+   "e": 37.114
+  },
+  {
+   "text": "the guns started firing again.",
+   "s": 37.303,
+   "e": 38.601
+  },
+  {
+   "text": "At the Somme alone,",
+   "s": 38.966,
+   "e": 39.672
+  },
+  {
+   "text": "over one million men were killed or wounded.",
+   "s": 39.825,
+   "e": 41.787
+  },
+  {
+   "text": "New weapons arrived:",
+   "s": 42.197,
+   "e": 42.996
+  },
+  {
+   "text": "poison gas,",
+   "s": 43.347,
+   "e": 44.028
+  },
+  {
+   "text": "warplanes,",
+   "s": 44.23,
+   "e": 44.735
+  },
+  {
+   "text": "and the very first tanks.",
+   "s": 44.948,
+   "e": 46.036
+  },
+  {
+   "text": "In nineteen seventeen,",
+   "s": 46.457,
+   "e": 47.507
+  },
+  {
+   "text": "America joined the war against Germany.",
+   "s": 47.711,
+   "e": 49.277
+  },
+  {
+   "text": "Germany ran out of soldiers,",
+   "s": 49.674,
+   "e": 50.911
+  },
+  {
+   "text": "food,",
+   "s": 51.141,
+   "e": 51.384
+  },
+  {
+   "text": "and hope.",
+   "s": 51.641,
+   "e": 51.997
+  },
+  {
+   "text": "On November eleventh, at eleven o'clock,",
+   "s": 52.404,
+   "e": 54.042
+  },
+  {
+   "text": "the guns finally went silent.",
+   "s": 54.31,
+   "e": 55.534
+  },
+  {
+   "text": "Up to twenty-two million people were dead.",
+   "s": 55.947,
+   "e": 57.457
+  },
+  {
+   "text": "And the treaty that ended this war...",
+   "s": 57.879,
+   "e": 59.066
+  },
+  {
+   "text": "planted the seeds of the next one.",
+   "s": 59.397,
+   "e": 60.555
+  }
+ ]
+}

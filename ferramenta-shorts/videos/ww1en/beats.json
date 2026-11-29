@@ -1,5 +1,16 @@
 {
- "title": "World War I in 60 Seconds",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+18%",
+ "idioma": "en",
+ "serie": "Wars in 60 Seconds",
+ "ep": 1,
+ "title": "World War I",
+ "titulo_base": "World War I",
+ "set": "v_ww1en_sarajevo",
+ "mood": "tense",
+ "light": "day",
+ "heroi": null,
+ "grao": 0.25,
  "pesquisa": {
   "wiki": [
    "World War I",
@@ -30,5 +41,590 @@
    "sarajevo"
   ]
  },
- "beats": []
+ "cenarios_com_agua": [
+  "v_ww1en_sarajevo",
+  "v_ww1en_porto"
+ ],
+ "grupos": {
+  "british|britain|ingles|inglaterra": "BRI",
+  "german|germany|alemanha|alemao|alemaes": "GER",
+  "french|france|franca|frances": "FRA",
+  "american|america|americanos": "AME"
+ },
+ "personalidades": {
+  "FF": "desconfiado",
+  "SOF": "alegre",
+  "PRI": "explosivo",
+  "KAI": "explosivo",
+  "TSR": "calmo",
+  "FJ": "desconfiado",
+  "BRI": "alegre",
+  "GER": "medroso",
+  "FRA": "calmo",
+  "AME": "alegre",
+  "FOC": "calmo",
+  "WIL": "calmo",
+  "GDL": "medroso"
+ },
+ "outfits": {
+  "FF": {
+   "jacket": "#a9c4e0",
+   "pants": "#1d1d2b",
+   "boots": "#1a1a1a",
+   "hat": "bicorne",
+   "cap": "#1d1d2b",
+   "sash": "#c8102e",
+   "buttons": "#e8c45a",
+   "epaulets": "#e8c45a",
+   "moustache": "#3a2a1e",
+   "build": "stout"
+  },
+  "SOF": {
+   "jacket": "#f2efe6",
+   "pants": "#f2efe6",
+   "boots": "#3a2a22",
+   "dress": "#f2efe6",
+   "hat": "bonnet",
+   "cap": "#f2efe6",
+   "hairStyle": "bun",
+   "hair": "#4a3426"
+  },
+  "PRI": {
+   "jacket": "#3a3a3e",
+   "pants": "#2c2c30",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#2a1d16",
+   "tie": "#1a1a1a"
+  },
+  "KAI": {
+   "jacket": "#5e6655",
+   "pants": "#2c2c30",
+   "boots": "#1a1a1a",
+   "hat": "pickelhaube",
+   "moustache": "#3a2a1e",
+   "medals": "#e8c45a",
+   "epaulets": "#e8c45a"
+  },
+  "TSR": {
+   "jacket": "#2f5133",
+   "pants": "#1d1d2b",
+   "boots": "#1a1a1a",
+   "hat": "cap",
+   "cap": "#2f5133",
+   "beard": "#6a4a32",
+   "medals": "#e8c45a"
+  },
+  "FJ": {
+   "jacket": "#eef0f2",
+   "pants": "#c8102e",
+   "boots": "#1a1a1a",
+   "hat": "bicorne",
+   "cap": "#1d1d2b",
+   "beard": "#e8e8e8",
+   "medals": "#e8c45a"
+  },
+  "BRI": {
+   "jacket": "#9a8250",
+   "pants": "#9a8250",
+   "boots": "#4a3a2a",
+   "hat": "brodie",
+   "cap": "#6a6a48",
+   "belt": "#c9b27a",
+   "rifle": true
+  },
+  "GER": {
+   "jacket": "#8c9399",
+   "pants": "#7f868c",
+   "boots": "#1f1f1f",
+   "hat": "pickelhaube",
+   "belt": "#2a2a2a",
+   "buttons": "#c9c9b0",
+   "rifle": true,
+   "cap": "#1d1d1d"
+  },
+  "FRA": {
+   "jacket": "#7d93b5",
+   "pants": "#7d93b5",
+   "boots": "#2a2a2a",
+   "hat": "adrian",
+   "cap": "#6d82a2",
+   "belt": "#3a2a1a",
+   "rifle": true
+  },
+  "AME": {
+   "jacket": "#6b6a3f",
+   "pants": "#6b6a3f",
+   "boots": "#4a3a2a",
+   "hat": "brodie",
+   "cap": "#5a5a3a",
+   "belt": "#c9b27a",
+   "rifle": true
+  },
+  "FOC": {
+   "jacket": "#2b3a63",
+   "pants": "#c8102e",
+   "boots": "#1a1a1a",
+   "hat": "kepi",
+   "cap": "#c8102e",
+   "moustache": "#3a2a1e",
+   "medals": "#e8c45a"
+  },
+  "WIL": {
+   "jacket": "#2a2a2e",
+   "pants": "#3a3a3e",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "glasses": true,
+   "tie": "#1a1a1a",
+   "hair": "#9a9a9a"
+  },
+  "GDL": {
+   "jacket": "#2a2a2e",
+   "pants": "#3a3a3e",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#8a8a8a",
+   "moustache": "#3a2a1e",
+   "tie": "#1a1a1a"
+  }
+ },
+ "beats": [
+  {
+   "set": "v_ww1en_sarajevo",
+   "shot": "two",
+   "who": [
+    "PRI:0:suspicious"
+   ],
+   "veiculo": {
+    "asset": "kit/v_ww1en_carro",
+    "de": -12,
+    "para": 5,
+    "z": -3.4,
+    "s": 1.15,
+    "motorista": "FF:0:smug",
+    "dist": 18,
+    "cam_dx": 2.0,
+    "cam_dz": 2.0
+   },
+   "text": "1914",
+   "mood": "tense",
+   "say": "One wrong turn by one driver started the deadliest war the world had seen.",
+   "lexico": "Uma curva errada de um só motorista começou a guerra mais mortal do mundo.",
+   "impact": false,
+   "batalha": false,
+   "light": "day",
+   "vary": false,
+   "nocut": true,
+   "slots": [
+    6.0
+   ]
+  },
+  {
+   "set": "v_ww1en_sarajevo",
+   "shot": "reveal",
+   "who": [
+    "FF:0:smile",
+    "SOF:0:happy"
+   ],
+   "mapa": "SARAJEVO",
+   "mapa_at": 2,
+   "say": "This was Sarajevo, on June twenty-eighth, nineteen fourteen.",
+   "lexico": "Isto era Sarajevo, no dia 28 junho, 1914.",
+   "light": "day"
+  },
+  {
+   "set": "v_ww1en_sarajevo",
+   "shot": "two",
+   "who": [
+    "PRI:0:determined"
+   ],
+   "veiculo": {
+    "asset": "kit/v_ww1en_carro",
+    "de": -9,
+    "para": -1.5,
+    "z": -3.4,
+    "s": 1.15,
+    "motorista": "FF:0:shock",
+    "dist": 18,
+    "cam_dx": 2.6,
+    "cam_dz": 2.0
+   },
+   "shot_lock": true,
+   "say": "Archduke Franz Ferdinand's car took a wrong turn and stalled right next to a young assassin.",
+   "lexico": "Arquiduque Francisco Ferdinando: carro virou na rua errada e parou bem ao lado dum jovem assassino.",
+   "light": "day",
+   "vary": false,
+   "nocut": true,
+   "slots": [
+    1.0
+   ],
+   "verbos_ok": [
+    "ferdi"
+   ]
+  },
+  {
+   "set": "v_ww1en_sarajevo",
+   "shot": "close",
+   "who": [
+    "SOF:0:scared",
+    "FF:0:shock"
+   ],
+   "fx": [
+    "burst@6",
+    "burst@16"
+   ],
+   "sfx": [
+    "gun@6",
+    "gun@16",
+    "sting@20"
+   ],
+   "impact": true,
+   "shot_lock": true,
+   "say": "Two shots, and the heir to the Austro-Hungarian throne was dead.",
+   "lexico": "Dois tiros, e assim o herdeiro do trono austro-húngaro estava morto.",
+   "light": "day"
+  },
+  {
+   "set": "v_ww1en_gabinete",
+   "shot": "group",
+   "who": [
+    "FJ:0:angry",
+    "TSR:0:stern",
+    "KAI:0:smug"
+   ],
+   "interacao": "discutir",
+   "acao": "discutir",
+   "fala": "FJ",
+   "say": "Austria blamed Serbia. Russia defended Serbia. Germany backed Austria.",
+   "lexico": "Áustria culpou Sérvia. Rússia defendeu Sérvia. Alemanha apoiou Áustria."
+  },
+  {
+   "set": "v_ww1en_estacao",
+   "shot": "crowd",
+   "who": [
+    "FRA:0:determined",
+    "BRI:0:grin"
+   ],
+   "crowd": {
+    "n": 18,
+    "outfits": [
+     "FRA",
+     "BRI"
+    ],
+    "march": true
+   },
+   "mapa": "EUROPE",
+   "mapa_at": 6,
+   "clima": "limpo",
+   "say": "France and Britain joined Russia, and within weeks, Europe was on fire.",
+   "lexico": "França e Inglaterra apoiaram Rússia, e em semanas, Europa estava em chamas.",
+   "fogo": false,
+   "riscos_ok": true,
+   "light": "day"
+  },
+  {
+   "set": "v_ww1en_estacao",
+   "shot": "track",
+   "who": [
+    "BRI:0:laugh",
+    "FRA:0:happy",
+    "BRI:1:grin"
+   ],
+   "acao": "comemorar",
+   "mood": "playful",
+   "say": "Soldiers marched off singing, promising to be home by Christmas.",
+   "lexico": "Os soldados marcharam cantando, prometendo estar em casa no Natal.",
+   "light": "day"
+  },
+  {
+   "set": "v_ww1en_trincheira",
+   "shot": "reveal",
+   "who": [
+    "BRI:0:worried:shovel",
+    "FRA:0:nervous"
+   ],
+   "mood": "grave",
+   "text": "700 KM",
+   "say": "Instead, they dug trenches from the North Sea all the way to Switzerland.",
+   "lexico": "Em vez disso, cavaram trincheiras desde o extremo norte até lá na Suíça.",
+   "light": "overcast",
+   "detalhe": false
+  },
+  {
+   "set": "v_ww1en_trincheira",
+   "shot": "two",
+   "who": [
+    "BRI:0:sad",
+    "BRI:1:nervous"
+   ],
+   "clima": "chuva",
+   "props": [
+    [
+     "kit/rato",
+     1.6,
+     0.6,
+     0.5
+    ],
+    [
+     "kit/rato",
+     -1.8,
+     0.9,
+     0.45
+    ]
+   ],
+   "mood": "grave",
+   "say": "Four years of mud, rats and rain, waiting for the next attack.",
+   "lexico": "Quatro anos de lama, ratos e chuva, esperando sempre pelo próximo ataque."
+  },
+  {
+   "set": "v_ww1en_natal",
+   "shot": "group",
+   "who": [
+    "BRI:0:laugh",
+    "GER:0:happy",
+    "BRI:1:grin",
+    "GER:1:laugh"
+   ],
+   "clima": "neve",
+   "hora": "dia",
+   "acao": "comemorar",
+   "interacao": "pular",
+   "mood": "playful",
+   "text": "CHRISTMAS 1914",
+   "say": "Then, on Christmas nineteen fourteen, enemies climbed out and played football together.",
+   "lexico": "Então, no Natal de 1914, os inimigos saíram e jogaram futebol juntos.",
+   "light": "day",
+   "detalhe": false
+  },
+  {
+   "set": "v_ww1en_trincheira",
+   "shot": "wide",
+   "who": [
+    "GER:0:angry",
+    "BRI:0:determined"
+   ],
+   "batalha": true,
+   "crowd": {
+    "n": 16,
+    "outfits": [
+     "GER",
+     "BRI"
+    ],
+    "march": false,
+    "expr": "angry"
+   },
+   "clima": "batalha",
+   "mood": "tense",
+   "say": "The next morning, the guns started firing again.",
+   "lexico": "Na manhã seguinte, as armas dispararam de novo.",
+   "lados": [
+    "BRI",
+    "GER"
+   ],
+   "light": "overcast"
+  },
+  {
+   "set": "v_ww1en_somme",
+   "shot": "orbit",
+   "who": [
+    "BRI:0:shock",
+    "FRA:0:scared"
+   ],
+   "batalha": true,
+   "crowd": {
+    "n": 20,
+    "outfits": [
+     "BRI",
+     "GER"
+    ],
+    "march": true
+   },
+   "clima": "batalha",
+   "text": "1,000,000+",
+   "mood": "grave",
+   "say": "At the Somme alone, over one million men were killed or wounded.",
+   "lexico": "Só no Somme, mais de um milhão de homens morreram ou feridos.",
+   "lados": [
+    "BRI",
+    "GER"
+   ],
+   "light": "dusk"
+  },
+  {
+   "set": "v_ww1en_somme",
+   "shot": "two",
+   "who": [
+    "BRI:0:surprised",
+    "GER:0:scared"
+   ],
+   "particulas": {
+    "smoke": 0.5,
+    "embers": 0.5
+   },
+   "fx": [
+    "dust@20"
+   ],
+   "sfx": [
+    "cannon@20"
+   ],
+   "mood": "tense",
+   "say": "New weapons arrived: poison gas, warplanes, and the very first tanks.",
+   "lexico": "Novas armas chegaram: gás venenoso, aviões, e os primeiros tanques blindados.",
+   "props": [
+    [
+     "kit/v_ww1en_tanque_heroi",
+     3.2,
+     -4.2,
+     1.25,
+     {
+      "ry": -0.5,
+      "fixo": true
+     }
+    ],
+    [
+     "kit/v_ww1en_biplano",
+     -14,
+     -9,
+     1.4,
+     {
+      "y": 4.2,
+      "mover": [
+       14,
+       -9
+      ]
+     }
+    ]
+   ],
+   "light": "day"
+  },
+  {
+   "set": "v_ww1en_porto",
+   "shot": "crowd",
+   "who": [
+    "AME:0:grin",
+    "AME:1:determined"
+   ],
+   "crowd": {
+    "n": 16,
+    "outfits": [
+     "AME"
+    ],
+    "march": true
+   },
+   "text": "1917",
+   "mood": "march",
+   "say": "In nineteen seventeen, America joined the war against Germany.",
+   "lexico": "Em 1917, a América entrou na guerra contra Alemanha.",
+   "light": "day",
+   "verbos_ok": [
+    "entro"
+   ]
+  },
+  {
+   "set": "v_ww1en_trincheira",
+   "shot": "close",
+   "who": [
+    "GER:0:cry"
+   ],
+   "mood": "grave",
+   "say": "Germany ran out of soldiers, food, and hope.",
+   "lexico": "A Alemanha ficou sem soldados, comida, e esperança.",
+   "light": "overcast"
+  },
+  {
+   "set": "v_ww1en_compiegne",
+   "shot": "two",
+   "who": [
+    "FOC:0:relief:paper",
+    "GER:0:sad"
+   ],
+   "interacao": "entregar",
+   "hora": "amanhecer",
+   "text": "11:00",
+   "mood": "calm",
+   "say": "On November eleventh, at eleven o'clock, the guns finally went silent.",
+   "lexico": "Em 11 de novembro, às onze horas, as armas finalmente silenciaram.",
+   "light": "dawn",
+   "detalhe": false
+  },
+  {
+   "set": "v_ww1en_flandres",
+   "shot": "reveal",
+   "who": [
+    "BRI:0:sad"
+   ],
+   "text": "22,000,000",
+   "mood": "grave",
+   "riscos_ok": true,
+   "say": "Up to twenty-two million people were dead.",
+   "lexico": "Até 22 milhões de pessoas estavam mortas.",
+   "light": "day"
+  },
+  {
+   "set": "v_ww1en_espelhos",
+   "shot": "group",
+   "who": [
+    "WIL:0:smug:paper",
+    "FOC:0:stern",
+    "GDL:0:angry"
+   ],
+   "mood": "tense",
+   "fala": "WIL",
+   "say": "And the treaty that ended this war... planted the seeds of the next one.",
+   "lexico": "E o tratado que acabou com essa guerra... plantou a semente da próxima guerra."
+  }
+ ],
+ "exp": 1.0,
+ "poeira_cor": {
+  "v_ww1en_trincheira": "#5e4c38",
+  "v_ww1en_somme": "#6b5a43",
+  "v_ww1en_natal": "#eef2f6",
+  "v_ww1en_sarajevo": "#a99f8e",
+  "v_ww1en_estacao": "#a99f8e",
+  "v_ww1en_porto": "#a99f8e",
+  "v_ww1en_compiegne": "#8a7a55"
+ },
+ "campo": {
+  "v_ww1en_trincheira": [
+   2.6,
+   -2.4
+  ],
+  "v_ww1en_somme": [
+   3,
+   -5.8
+  ],
+  "v_ww1en_natal": [
+   3,
+   -6.5
+  ],
+  "v_ww1en_flandres": [
+   3,
+   -3.3
+  ],
+  "v_ww1en_estacao": [
+   3,
+   -5.8
+  ],
+  "v_ww1en_porto": [
+   3,
+   -8.3
+  ],
+  "v_ww1en_compiegne": [
+   3,
+   -6.8
+  ],
+  "v_ww1en_espelhos": [
+   3,
+   -2.6
+  ],
+  "v_ww1en_gabinete": [
+   3,
+   -2.2
+  ],
+  "v_ww1en_sarajevo": [
+   3,
+   -6.6
+  ]
+ }
 }
