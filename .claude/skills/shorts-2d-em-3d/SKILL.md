@@ -12,6 +12,12 @@ Responda em portugues, curto e honesto. Leia antes: `ferramenta-shorts/MANUAL_SO
 - Mixagem: musica e efeitos a -6 dB da voz (`mix.py`). Final -14 LUFS, pico -1 dBFS, MP4 < 30 MB (`finish.sh`).
 - Historias e personagens originais; nada de copiar plano a plano de outro criador.
 
+## Regras do Gibson de 29/11 (travam o render)
+- PESQUISA HISTORICA obrigatoria assim que o tema e decidido: `python3 pesquisa_historica.py <id>` (beats.json "pesquisa": wiki, imagens, chaves) -> preencher `referencias/<id>/folha4_pesquisa.md` (geografia, cenarios, ambientacao com paleta hex, vestimentas, objetos, veiculos, animais, utensilios, tudo com [fonte]) e revisar o moodboard.
+- CENARIO INEDITO: proibido reaproveitar cenario de video anterior. Cada video cria `web/sets/v_<id>.js` (cenarios v_<id>_*) e modelos `kit/v_<id>_*` (blender/v_<id>.py) a partir da pesquisa.
+- `python3 verificar_pesquisa.py <id>` tem que dar PESQUISA/CENARIO OK.
+- TODA correcao feita num video vira regra da ferramenta no mesmo momento e entra em `LICOES_VIVAS.md`.
+
 ## Fluxo (cada etapa so avanca com o teste da anterior aprovado)
 1. **Historia**: se o Gibson nao trouxe, ofereca 10 ideias (titulo 5-8 palavras, gancho-paradoxo, virada, 2-3 grandes momentos visuais, "verdade ou lenda" checado na web).
 2. **Roteiro** com a formula de `ref/roteiro.md`; passe `python3 roteiro_formula.py roteiro.txt --dur <s>` (precisa sair ROTEIRO OK).

@@ -1,0 +1,7 @@
+Revisado 29/11. O que as fotos ensinaram e virou cena:
+- pradaria do sul da ilha e DOURADA/seca no verao (nao verde) -> cor dos prados da fazenda, do American Camp e da Belle Vue
+- blockhouse do English Camp: madeira CAIADA (branca), na beira da agua, andar de cima girado -> modelo v_porco30_blockhouse e cenario v_porco30_ingles
+- mata de coniferas escuras nas bordas dos prados; Monte Baker/picos nevados do outro lado da Griffin Bay -> abetos e montanhas nevadas
+- gravuras de 1859: fragatas de casco preto, 3 mastros e chamine -> modelo v_porco30_fragata
+- soldado dos EUA de 1858: casaco azul-escuro -> figurino AME
+Fora do tema (removidas, em prints_ruins.txt): soldados sikhs, mapa de leis de banheiro, ilustracao de livro infantil, relatorios de exploracao, colecoes de Nova York, frota da Crimeia.

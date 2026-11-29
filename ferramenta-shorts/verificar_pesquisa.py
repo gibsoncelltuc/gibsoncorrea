@@ -18,6 +18,9 @@ else:
         itens = [l for l in (b or '').splitlines() if l.strip().startswith('-') and len(l.strip()) > 8]
         if not itens: ERR.append(f'folha 4: secao "{s}" vazia')
         elif not any(re.search(r'\[\d+\]|\[img\]', l) for l in itens): ERR.append(f'folha 4: secao "{s}" sem citar fonte [n]')
+    amb = next((v for k, v in blocos.items() if k.startswith('ambientacao')), '') if os.path.exists(F4) else ''
+    if os.path.exists(F4) and not re.search(r'#[0-9a-fA-F]{6}', amb): ERR.append('folha 4: "Ambientacao" sem a PALETA da epoca em hex (ex.: pradaria dourada #c8ad62), tirada das fotos de referencia')
+if not os.path.exists(f'referencias/{ID}/moodboard_revisado.txt'): ERR.append('moodboard nao revisado: olhe referencias/<id>/moodboard.jpg, ponha as imagens fora do tema em prints_ruins.txt e escreva em moodboard_revisado.txt o que as fotos ensinaram (cor, forma, roupa)')
 pj = f'referencias/{ID}/pesquisa.json'
 if os.path.exists(pj):
     P = json.load(open(pj)); nf = len(P.get('fontes', []))

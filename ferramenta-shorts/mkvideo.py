@@ -518,7 +518,7 @@ OBJ_DICT = [  # (palavra na narracao, objeto 3D da biblioteca, escala, grande?) 
     (r'\bbaldes?\b|\bpoco\b', 'tools/bucket', 1.8, False), (r'\bfonte\b|chafariz', 'nature/fountain', 1.2, False), (r'\bbandeiras?\b|estandarte', 'war/flagpole', 1.3, False), (r'\btambor\b|\btambores\b', 'war/drum', 1.4, False),
     (r'trincheira|barricada|sacos de areia', 'war/sandbags', 1.2, False), (r'\bescudos?\b', 'war/shield', 1.5, False), (r'\bfeno\b|trigo|plantac|colheita', 'nature/haybale', 1.1, False), (r'espantalho', 'nature/scarecrow', 1.2, False),
     (r'lanterna|lampiao|lamparina', 'tools/lantern', 1.2, False), (r'\bescadas?\b', 'tools/ladder', 1.2, False), (r'carrinho de mao', 'tools/wheelbarrow', 1.2, False), (r'ferreiro|bigorna', 'tools/anvil', 1.3, False),
-    (r'\btulipas?\b|\bbulbos?\b|\bflor\b|\bflores\b', 'kit/tulip_red', 1.3, False), (r'\bcova\b|tumulo|enterr|caixao|cemiterio', 'kit/grave', 1.0, False), (r'\bbatatas?\b|\bhorta\b|\blegumes?\b', 'nature/flowerbed', 1.2, False),
+    (r'\btulipas?\b|\bbulbos?\b|\bflor\b|\bflores\b', 'kit/tulip_red', 1.3, False), (r'\bcova\b|tumulo|enterr|caixao|cemiterio', 'kit/grave', 1.0, False), (r'\bbatatas?\b|\bhorta\b|\blegumes?\b', 'mk/Carrot', 1.2, False),
     (r'\bbola\b|futebol|\bgol\b|partida de futebol', 'kit/ball', 1.0, False), (r'\bchaleira\b|\bpanelas?\b|\bsopa\b|caldeirao', 'kit/kettle', 1.0, False), (r'\bcerca\b|cercado|curral|fazenda|\bhorta\b', 'nature/picket_fence', 1.2, False),
     (r'\bbolos?\b|\bdoces?\b|confeit|padaria|\bpastel\b|\bpasteis\b', 'kit/cake_table', 1.0, False), (r'\btrono\b|coroad', 'kit/throne', 1.0, 'in'), (r'fogueira|acampamento|acamparam', 'kit/campfire', 1.2, False),
     (r'\btenda|barraca de campanha|acampamento', 'kit/tent', 1.3, True), (r'\bbau\b|tesouro|\bcofre', 'kit/chest', 1.2, False), (r'\bfeira\b|\bmercado\b|\bbarracas?\b|\bvendedor\b', 'kit/stall', 1.0, False),
@@ -1585,6 +1585,19 @@ _VARN = ['frente', '3/4 pela direita, mais perto e mais baixo', '3/4 pela esquer
 _STOPW = set('guerra causa vezes tempo coisa hora horas dias anos meses semanas noite manha tarde vida nada tudo todo toda todos todas mesmo mesma outro outra outros outras nome meio parte lado fim final verdade volta ideia ordem resposta historia mundo pais paises primeiro segundo terceiro ultimo unica unico dele dela deles delas quem qual onde quando para pelo pela entre sobre depois antes ainda apenas quase muito pouco mais menos maior menor inteiro inteira troca conta hoje nunca sempre'.split())
 def _riscos(k, b):
     t = _nz(b['say']); nw = len(b['say'].split()); sh = b.get('shot'); R = []; cen = b.get('set', SET)
+    # 29/11 (porco30): modelo citado que nao existe derruba o render la na frente (Carrot.gltf sem .glb) -> pega ja aqui
+    for p_ in (b.get('props') or []):
+        n_ = str(p_[0]); f_ = ('web/assets/library/megakit/' + n_[3:] + '.gltf') if n_.startswith('mk/') else ('web/assets/library/' + n_ + ('.gltf' if n_.startswith('megakit/') else '.glb')) if '/' in n_ else 'web/assets/' + n_ + '.glb'
+        if not os.path.exists(f_) and not (n_.startswith('megakit/') and os.path.exists(f_[:-5] + '.glb')): R.append((f'modelo "{n_}" nao existe ({f_})', 'corrija o nome (veja CAPACIDADES.md) ou modele no Blender'))
+    # 29/11 (porco30): o GRUPO que faz a acao tem que estar na cena ("os ingleses ameacaram" sem nenhum ingles na tela). beats.json "grupos": {"regex": "CHAVE_DO_FIGURINO"}
+    for rx_, key_ in (B.get('grupos') or {}).items():
+        if re.search(rf'\b({rx_})\w*\s+(?:\w+\s+){{0,2}}(ameac|atac|atir|mand|mandar|respond|prend|cobr|exig|declar|invad|cerc|avanc|chegar|desembarc)', t) and not any(str(w_).split(':')[0] == key_ for w_ in b.get('who', [])) and not any(key_ in (c_.get('outfits') or []) for c_ in [b.get('crowd') or {}]):
+            R.append((f'"{rx_}" faz a acao na narracao, mas ninguem com o figurino {key_} esta na cena', f'ponha "{key_}:0:angry" (ou a tropa com outfits [{key_}]) em "who"/"crowd" da cena {k}'))
+    _NUM = {'dois': 2, 'duas': 2, 'tres': 3, 'quatro': 4, 'cinco': 5, 'seis': 6, 'sete': 7, 'oito': 8, 'nove': 9, 'dez': 10}
+    _mn = re.search(r'\b(dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+) (navios|barcos|fragatas|canhoes|tanques|avioes)', t)
+    if _mn:
+        _q = _NUM.get(_mn.group(1)) or int(_mn.group(1)); _tem = sum(1 for p_ in (b.get('props') or []) if re.search(r'ship|boat|navio|fragata|cannon|canhao|tank|plane|aviao', str(p_[0]))) + int((B.get('contagem_cenario') or {}).get(cen, {}).get(_mn.group(2), 0))
+        if _tem < min(_q, 6): R.append((f'a narracao diz "{_mn.group(0)}" e a cena mostra {_tem}', f'mostre {min(_q, 6)} em plano aberto (props) ou declare no cenario exclusivo: "contagem_cenario": {{"{cen}": {{"{_mn.group(2)}": {_q}}}}}'))
     if re.search(r'desembarc|barcos? cheg|navios? cheg|chegaram? de (barco|navio)|atravess\w* o (rio|mar|lago|canal)|ancor|zarp', t) and sh not in WIDE: R.append(('chegada/travessia pela agua em plano fechado: nao da para ver barco nem desembarque', '"shot": "reveal", "set": "harbor" nesta cena (plano aberto no cais, navios ao fundo)'))
     if re.search(r'\b(rio|lago|mar|praia|ilha|costa|porto|cais|oceano)\b', t) and cen not in ('harbor', 'palace') + tuple(B.get('cenarios_com_agua', [])) and not b.get('interior') and not b.get('mapa'): R.append((f'a narracao cita agua e o cenario "{cen}" nao tem agua', '"set": "harbor" (cais com mar e navio) ou "set": "palace" (praia), ou "mapa" para so situar'))
     an = sorted(set(re.findall(_ANIM_ALL, t)))

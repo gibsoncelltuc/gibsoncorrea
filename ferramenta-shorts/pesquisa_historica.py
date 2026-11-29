@@ -7,7 +7,8 @@ Baixa (Wikipedia em ingles + Wikimedia Commons, dominio publico):
   referencias/<id>/prints/*.jpg + moodboard.jpg
   referencias/<id>/folha4_pesquisa.md       (cria o modelo se nao existir: 8 secoes que o produtor PREENCHE com fatos + [fonte n])
 Depois de preencher a folha 4, `python3 verificar_pesquisa.py <id>` trava o render se faltar algo."""
-import json, os, re, sys, subprocess, time, urllib.parse, hashlib
+import json, os, re, sys, subprocess, time, urllib.parse, hashlib, unicodedata
+nz_ = lambda t: unicodedata.normalize('NFKD', str(t).lower()).encode('ascii', 'ignore').decode()
 from PIL import Image, ImageDraw
 ID = sys.argv[1]; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 B = json.load(open(f'videos/{ID}/beats.json', encoding='utf-8')); PQ = B.get('pesquisa') or {}
@@ -30,6 +31,9 @@ for i, art in enumerate(PQ.get('wiki', []), 1):
     except Exception: txt = ''
     url = 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(art.replace(' ', '_'))
     fn = f'{D}/fontes/{i:02d}_' + re.sub(r'[^A-Za-z0-9]+', '_', art)[:40] + '.txt'
+    chaves = [nz_(c) for c in PQ.get('chaves', [])] or [nz_(w) for w in re.findall(r'\w{5,}', B.get('title', ''))]
+    if len(txt) > 300 and chaves and not any(c in nz_(txt) for c in chaves):   # 29/11: homonimo (o "American Camp" de Bangladesh) nao vira fonte
+        print(f'[{i}] {art}: DESCARTADO (nao cita {chaves[:4]})'); continue
     if len(txt) > 300: open(fn, 'w').write(f'FONTE [{i}]: {url}\n\n{txt}'); fontes.append((i, art, url, len(txt))); print(f'[{i}] {art}: {len(txt)} caracteres')
     else: print(f'[{i}] {art}: NAO ENCONTRADO')
 def commons(q, n=3):
@@ -46,7 +50,9 @@ def commons(q, n=3):
     return res
 imgs = []
 for q in PQ.get('imagens', []):
-    for nm, th, pag in commons(q):
+    RUINS = [l.strip().lower() for l in open(f'{D}/prints_ruins.txt')] if os.path.exists(f'{D}/prints_ruins.txt') else []
+    for nm, th, pag in commons(q, 5):
+        if any(r and r in nm.lower() for r in RUINS): continue
         out = f'{D}/prints/' + re.sub(r'[^A-Za-z0-9._-]+', '_', nm)[:60] + ('.jpg' if not nm.lower().endswith(('.jpg', '.jpeg')) else '')
         if get(th, out):
             try: Image.open(out).verify(); imgs.append((q, nm, out, pag))

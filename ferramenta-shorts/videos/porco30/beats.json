@@ -282,11 +282,32 @@
    "San Juan Island prairie",
    "Hudson's Bay Company post 1850s",
    "log cabin 1850s Washington Territory"
+  ],
+  "chaves": [
+   "San Juan",
+   "pig",
+   "1859",
+   "Hudson",
+   "Pickett",
+   "Hornby",
+   "Royal Navy",
+   "Olympic",
+   "fir",
+   "Garry"
   ]
  },
  "light": "day",
  "cenarios_com_agua": [
   "v_porco30_baia",
   "v_porco30_ingles"
- ]
+ ],
+ "grupos": {
+  "ingles|britanic|inglaterra": "ING",
+  "american|estados unidos|eua": "AME"
+ },
+ "contagem_cenario": {
+  "v_porco30_baia": {
+   "navios": 5
+  }
+ }
 }

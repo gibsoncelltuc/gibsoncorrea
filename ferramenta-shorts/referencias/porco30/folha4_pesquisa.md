@@ -22,6 +22,7 @@ Descartada: "American Camp" (artigo homonimo de Bangladesh).
 - English Camp (Royal Marines) no norte da ilha, junto a praia, ocupacao conjunta ate 1872 [1] -> v_porco30_ingles (blockhouse, quartel, baia)
 
 ## Ambientacao
+- Paleta da epoca tirada das fotos de verao do sul da ilha [img]: pradaria dourada #c8ad62 / #d4ba70, coniferas #2f4a2c, mar do estreito #3d7fa3, picos nevados #f4f7fb sobre #7f8fae, casas caiadas #f3efe4, blockhouse de madeira caiada #c9c3b6
 - Verao de 1859 (porco morto em 15 de junho; tropas em julho-agosto) [1] -> luz de dia clara, pradaria verde-amarelada
 - Florestas de coniferas (pinheiro-de-douglas) e prados abertos [14][2] -> abetos ao fundo, pradaria em primeiro plano
 - Depois da crise: anos de convivencia amigavel entre os dois acampamentos, festas e competicoes [1] -> cena 8 com soldados rindo juntos
