@@ -36,7 +36,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_porco30_bellevue | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa
-- Personagens principais (2): FAZ (variante 0, expressao surprised, segura money); IRL (variante 0, expressao shout)
+- Personagens principais (2): IRL (variante 0, expressao shout); FAZ (variante 0, expressao surprised, segura money)
 - Animacao: discutir | interacao: discutir
 - Objetos/modelos: sheep
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dono, fazendeiro
