@@ -30,7 +30,7 @@ Voz: pt-BR-AntonioNeural +35% | Clima do video: playful | Cenario base: v_porco3
 - Funcao na historia: desenvolvimento
 
 ## Cena b3  (~3.1 s)
-- Narracao: O dono cobrou cem dólares. O fazendeiro ofereceu dez.
+- Narracao: O dono cobrou: "Cem dólares!" O fazendeiro ofereceu dez.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: encena: g_cobrou (point) @2 -> acao + som de efeito; encena: x_serve (reach) @7 -> acao + som de efeito

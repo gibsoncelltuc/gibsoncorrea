@@ -32,11 +32,11 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): fazendeiro, porco
 - RISCOS: nenhum
 
-## Cena b3 - O dono cobrou cem dólares. O fazendeiro ofereceu dez.
+## Cena b3 - O dono cobrou: "Cem dólares!" O fazendeiro ofereceu dez.
 - Cenario: v_porco30_bellevue | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa
-- Personagens principais (2): IRL (variante 0, expressao shout); FAZ (variante 0, expressao surprised, segura money)
+- Personagens principais (2): FAZ (variante 0, expressao surprised, segura money); IRL (variante 0, expressao shout)
 - Animacao: discutir | interacao: discutir
 - Objetos/modelos: sheep
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dono, fazendeiro

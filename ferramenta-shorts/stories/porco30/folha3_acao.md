@@ -34,7 +34,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 6 | - | ATUACAO | reagir | OK |
 
 ## Cena b3 - 10.3s a 13.4s - 9 palavras - plano two
-> "O dono cobrou cem dólares. O fazendeiro ofereceu dez."
+> "O dono cobrou: "Cem dólares!" O fazendeiro ofereceu dez."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
