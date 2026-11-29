@@ -2,46 +2,47 @@
  "fontes": [
   {
    "n": 1,
-   "artigo": "Iran–United States relations",
+   "artigo": "Iran United States relations",
    "url": "https://en.wikipedia.org/wiki/Iran%E2%80%93United_States_relations",
-   "caracteres": 57400
+   "caracteres": 57479
   },
   {
    "n": 2,
    "artigo": "Iran hostage crisis",
    "url": "https://en.wikipedia.org/wiki/Iran_hostage_crisis",
-   "caracteres": 63181
+   "caracteres": 63243
   },
   {
    "n": 3,
    "artigo": "Operation Praying Mantis",
    "url": "https://en.wikipedia.org/wiki/Operation_Praying_Mantis",
-   "caracteres": 15560
+   "caracteres": 15627
   },
   {
    "n": 4,
    "artigo": "Assassination of Qasem Soleimani",
    "url": "https://en.wikipedia.org/wiki/Assassination_of_Qasem_Soleimani",
-   "caracteres": 70256
+   "caracteres": 70331
   },
   {
    "n": 5,
-   "artigo": "Twelve-Day War",
+   "artigo": "Twelve Day War",
    "url": "https://en.wikipedia.org/wiki/Twelve-Day_War",
-   "caracteres": 76635
+   "caracteres": 76692
   },
   {
    "n": 7,
    "artigo": "Fordow Fuel Enrichment Plant",
    "url": "https://en.wikipedia.org/wiki/Fordow_Fuel_Enrichment_Plant",
-   "caracteres": 11066
+   "caracteres": 11137
   },
   {
    "n": 8,
    "artigo": "Al Udeid Air Base",
    "url": "https://en.wikipedia.org/wiki/Al_Udeid_Air_Base",
-   "caracteres": 8275
+   "caracteres": 8335
   }
  ],
- "imagens": []
+ "imagens": [],
+ "obs": "imagens: politica de robos da Wikimedia recusou o download; paleta tirada das fontes de texto"
 }

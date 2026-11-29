@@ -1,0 +1,377 @@
+{
+ "duration": 64.488,
+ "frames30": 1935,
+ "source": "silence-align (cost 1.80)",
+ "segments": [
+  [
+   0.214,
+   3.45237
+  ],
+  [
+   3.86392,
+   4.29017
+  ],
+  [
+   4.51817,
+   4.87471
+  ],
+  [
+   5.10021,
+   5.95571
+  ],
+  [
+   6.16079,
+   7.01742
+  ],
+  [
+   7.44783,
+   9.58429
+  ],
+  [
+   9.88871,
+   10.8999
+  ],
+  [
+   11.3187,
+   11.8606
+  ],
+  [
+   12.0142,
+   13.1714
+  ],
+  [
+   13.583,
+   14.9249
+  ],
+  [
+   15.3401,
+   16.6515
+  ],
+  [
+   16.9268,
+   18.6328
+  ],
+  [
+   19.0481,
+   20.1528
+  ],
+  [
+   20.4945,
+   21.9885
+  ],
+  [
+   22.4373,
+   23.4012
+  ],
+  [
+   23.6462,
+   24.7155
+  ],
+  [
+   24.8878,
+   26.0658
+  ],
+  [
+   26.5017,
+   27.0492
+  ],
+  [
+   27.2491,
+   28.5467
+  ],
+  [
+   28.8067,
+   29.8767
+  ],
+  [
+   30.2975,
+   32.7188
+  ],
+  [
+   33.1599,
+   33.806
+  ],
+  [
+   34.057,
+   36.4528
+  ],
+  [
+   36.8567,
+   37.6298
+  ],
+  [
+   37.766,
+   38.6701
+  ],
+  [
+   38.843,
+   39.2555
+  ],
+  [
+   39.5457,
+   42.0555
+  ],
+  [
+   42.4378,
+   44.8081
+  ],
+  [
+   45.233,
+   46.1582
+  ],
+  [
+   46.4088,
+   46.9766
+  ],
+  [
+   47.2749,
+   48.3945
+  ],
+  [
+   48.7939,
+   49.4438
+  ],
+  [
+   49.632,
+   50.879
+  ],
+  [
+   51.2935,
+   52.5408
+  ],
+  [
+   52.8312,
+   55.3521
+  ],
+  [
+   55.7463,
+   56.4817
+  ],
+  [
+   56.8997,
+   57.6099
+  ],
+  [
+   58.0345,
+   58.8241
+  ],
+  [
+   58.9689,
+   60.6878
+  ],
+  [
+   61.1124,
+   61.8125
+  ],
+  [
+   61.9921,
+   63.3847
+  ],
+  [
+   63.7107,
+   64.18
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "The deadliest war in history started with a fake attack on a radio station.",
+   "s": 0.214,
+   "e": 3.452
+  },
+  {
+   "text": "Gleiwitz,",
+   "s": 3.864,
+   "e": 4.29
+  },
+  {
+   "text": "Germany,",
+   "s": 4.518,
+   "e": 4.875
+  },
+  {
+   "text": "August thirty-first,",
+   "s": 5.1,
+   "e": 5.956
+  },
+  {
+   "text": "nineteen thirty-nine.",
+   "s": 6.161,
+   "e": 7.017
+  },
+  {
+   "text": "German soldiers dressed as Poles faked the attack,",
+   "s": 7.448,
+   "e": 9.584
+  },
+  {
+   "text": "giving Hitler an excuse.",
+   "s": 9.889,
+   "e": 10.9
+  },
+  {
+   "text": "The next morning,",
+   "s": 11.319,
+   "e": 11.861
+  },
+  {
+   "text": "Germany invaded Poland.",
+   "s": 12.014,
+   "e": 13.171
+  },
+  {
+   "text": "Britain and France declared war.",
+   "s": 13.583,
+   "e": 14.925
+  },
+  {
+   "text": "In six weeks, France fell,",
+   "s": 15.34,
+   "e": 16.651
+  },
+  {
+   "text": "and the British fled from Dunkirk by boat.",
+   "s": 16.927,
+   "e": 18.633
+  },
+  {
+   "text": "Then came the Battle of Britain:",
+   "s": 19.048,
+   "e": 20.153
+  },
+  {
+   "text": "thousands of planes fighting over London.",
+   "s": 20.494,
+   "e": 21.988
+  },
+  {
+   "text": "In nineteen forty-one,",
+   "s": 22.437,
+   "e": 23.401
+  },
+  {
+   "text": "Hitler betrayed Stalin and invaded the Soviet Union.",
+   "s": 23.646,
+   "e": 26.066
+  },
+  {
+   "text": "That December,",
+   "s": 26.502,
+   "e": 27.049
+  },
+  {
+   "text": "Japan attacked Pearl Harbor,",
+   "s": 27.249,
+   "e": 28.547
+  },
+  {
+   "text": "and America entered the war.",
+   "s": 28.807,
+   "e": 29.877
+  },
+  {
+   "text": "Over two thousand four hundred Americans were killed that morning.",
+   "s": 30.297,
+   "e": 32.719
+  },
+  {
+   "text": "At Stalingrad,",
+   "s": 33.16,
+   "e": 33.806
+  },
+  {
+   "text": "the deadliest battle of the war was fought street by street.",
+   "s": 34.057,
+   "e": 36.453
+  },
+  {
+   "text": "On June sixth,",
+   "s": 36.857,
+   "e": 37.63
+  },
+  {
+   "text": "nineteen forty-four,",
+   "s": 37.766,
+   "e": 38.67
+  },
+  {
+   "text": "D-Day:",
+   "s": 38.843,
+   "e": 39.255
+  },
+  {
+   "text": "over one hundred fifty thousand soldiers landed in Normandy.",
+   "s": 39.546,
+   "e": 42.056
+  },
+  {
+   "text": "Germany was crushed between the Allies and the Soviets.",
+   "s": 42.438,
+   "e": 44.808
+  },
+  {
+   "text": "Hitler took his own life,",
+   "s": 45.233,
+   "e": 46.158
+  },
+  {
+   "text": "and on May eighth,",
+   "s": 46.409,
+   "e": 46.977
+  },
+  {
+   "text": "Europe celebrated victory.",
+   "s": 47.275,
+   "e": 48.395
+  },
+  {
+   "text": "But in the Pacific,",
+   "s": 48.794,
+   "e": 49.444
+  },
+  {
+   "text": "Japan refused to surrender.",
+   "s": 49.632,
+   "e": 50.879
+  },
+  {
+   "text": "In August nineteen forty-five,",
+   "s": 51.294,
+   "e": 52.541
+  },
+  {
+   "text": "two atomic bombs fell on Hiroshima and Nagasaki.",
+   "s": 52.831,
+   "e": 55.352
+  },
+  {
+   "text": "Japan surrendered.",
+   "s": 55.746,
+   "e": 56.482
+  },
+  {
+   "text": "The war was over.",
+   "s": 56.9,
+   "e": 57.61
+  },
+  {
+   "text": "Between sixty and seventy-five million people were dead.",
+   "s": 58.035,
+   "e": 60.688
+  },
+  {
+   "text": "And the two winners...",
+   "s": 61.112,
+   "e": 61.812
+  },
+  {
+   "text": "immediately started a new war,",
+   "s": 61.992,
+   "e": 63.385
+  },
+  {
+   "text": "a cold one.",
+   "s": 63.711,
+   "e": 64.18
+  }
+ ]
+}

@@ -1,5 +1,16 @@
 {
- "title": "USA vs Iran in 60 Seconds",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+18%",
+ "idioma": "en",
+ "serie": "Wars in 60 Seconds",
+ "ep": 4,
+ "title": "USA vs Iran",
+ "titulo_base": "USA vs Iran",
+ "set": "v_euairan_teera79",
+ "mood": "tense",
+ "light": "day",
+ "heroi": null,
+ "grao": 0.05,
  "pesquisa": {
   "wiki": [
    "Iran–United States relations",
@@ -28,5 +39,541 @@
    "nuclear"
   ]
  },
- "beats": []
+ "guerra": true,
+ "cenarios_com_agua": [
+  "v_euairan_golfo",
+  "v_euairan_ormuz"
+ ],
+ "grupos": {
+  "america|american|americanos|americana|eua": "USN",
+  "iran|irani|ira\\b": "IRG"
+ },
+ "personalidades": {
+  "USD": "calmo",
+  "IRD": "desconfiado",
+  "IRS": "explosivo",
+  "USN": "calmo",
+  "IRG": "desconfiado",
+  "USA": "medroso",
+  "CIV": "medroso",
+  "MED": "calmo",
+  "USC": "medroso"
+ },
+ "poeira_cor": {
+  "v_euairan_base": "#d8c49a",
+  "v_euairan_fordow": "#c8ae84",
+  "v_euairan_bagda": "#c8b48a"
+ },
+ "campo": {
+  "v_euairan_teera79": [
+   3,
+   -7.5
+  ],
+  "v_euairan_golfo": [
+   3,
+   -5.5
+  ],
+  "v_euairan_bagda": [
+   3,
+   -2.8
+  ],
+  "v_euairan_base": [
+   3,
+   -7.5
+  ],
+  "v_euairan_fordow": [
+   3,
+   -10
+  ],
+  "v_euairan_teera26": [
+   3,
+   -12
+  ],
+  "v_euairan_ormuz": [
+   3,
+   -5.5
+  ],
+  "v_euairan_paz": [
+   3,
+   -2.6
+  ]
+ },
+ "outfits": {
+  "USD": {
+   "jacket": "#2a2e3a",
+   "pants": "#2a2e3a",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#8a6a4a",
+   "tie": "#26397a"
+  },
+  "IRD": {
+   "jacket": "#3a3a3e",
+   "pants": "#2a2a2e",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#2a2a2a",
+   "beard": "#2a2a2a"
+  },
+  "IRS": {
+   "jacket": "#5a6a4a",
+   "pants": "#3a3f4a",
+   "boots": "#2a2218",
+   "hat": "hair",
+   "hair": "#1a1a1a",
+   "beard": "#1a1a1a"
+  },
+  "USN": {
+   "jacket": "#26397a",
+   "pants": "#26397a",
+   "boots": "#1a1a1a",
+   "hat": "cap",
+   "cap": "#26397a"
+  },
+  "IRG": {
+   "jacket": "#5a6a48",
+   "pants": "#4f5a3e",
+   "boots": "#1a1a1a",
+   "hat": "cap",
+   "cap": "#4f5a3e",
+   "beard": "#1a1a1a"
+  },
+  "USA": {
+   "jacket": "#b8a47a",
+   "pants": "#a8946a",
+   "boots": "#6a5a3a",
+   "hat": "helmet",
+   "cap": "#a8946a",
+   "rifle": true
+  },
+  "CIV": {
+   "jacket": "#4a4f5a",
+   "pants": "#2c2f36",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#1a1a1a"
+  },
+  "MED": {
+   "jacket": "#1f3a2a",
+   "pants": "#1f2a22",
+   "boots": "#1a1a1a",
+   "hat": "hair",
+   "hair": "#3a3a3a",
+   "glasses": true
+  },
+  "USC": {
+   "jacket": "#8a3a3a",
+   "pants": "#3a4a6a",
+   "boots": "#2a2a2a",
+   "hat": "cap",
+   "cap": "#c8102e"
+  }
+ },
+ "beats": [
+  {
+   "set": "v_euairan_teera79",
+   "shot": "two",
+   "who": [
+    "USD:0:smile",
+    "IRD:0:smile"
+   ],
+   "interacao": "entregar",
+   "text": "1979",
+   "mood": "calm",
+   "say": "America and Iran were close allies... until nineteen seventy-nine.",
+   "lexico": "América e Irã eram grandes aliados... até 1979 chegar."
+  },
+  {
+   "set": "v_euairan_teera79",
+   "shot": "reveal",
+   "who": [
+    "IRS:0:shout",
+    "IRS:1:angry"
+   ],
+   "crowd": {
+    "n": 40,
+    "outfits": [
+     "IRS",
+     "CIV"
+    ],
+    "march": false,
+    "expr": "shout"
+   },
+   "mapa": "TEHRAN",
+   "mapa_at": 4,
+   "mood": "tense",
+   "say": "A revolution in Tehran brought Ayatollah Khomeini to power.",
+   "lexico": "Uma revolução em Teerã levou aiatolá Khomeini ao poder."
+  },
+  {
+   "set": "v_euairan_teera79",
+   "shot": "wide",
+   "who": [
+    "IRS:0:angry",
+    "USD:0:scared"
+   ],
+   "crowd": {
+    "n": 40,
+    "outfits": [
+     "IRS"
+    ],
+    "march": true,
+    "expr": "shout"
+   },
+   "text": "444 DAYS",
+   "mood": "tense",
+   "batalha": false,
+   "riscos_ok": true,
+   "say": "Students stormed the US embassy and held fifty-two Americans for four hundred forty-four days.",
+   "lexico": "Estudantes invadiram a embaixada americana e prenderam 52 americanos por 444 dias muito longos."
+  },
+  {
+   "set": "v_euairan_teera79",
+   "shot": "two",
+   "who": [
+    "USD:0:angry",
+    "IRD:0:distrust"
+   ],
+   "interacao": "discutir",
+   "acao": "discutir",
+   "fala": "USD",
+   "say": "Since then, the two countries have had no diplomatic relations.",
+   "lexico": "Desde então, os dois países não têm mais relações diplomáticas."
+  },
+  {
+   "set": "v_euairan_golfo",
+   "shot": "wide",
+   "who": [
+    "USN:0:determined",
+    "USN:1:shout"
+   ],
+   "fx": [
+    "burst@24",
+    "burst@40"
+   ],
+   "sfx": [
+    "cannon@24",
+    "cannon@40"
+   ],
+   "text": "1988",
+   "particulas": {
+    "smoke": 0.4,
+    "embers": 0.4
+   },
+   "mood": "tense",
+   "riscos_ok": true,
+   "say": "In nineteen eighty-eight, the US Navy sank Iranian warships in a single day.",
+   "lexico": "Em 1988, a Marinha americana afundou navios de guerra iranianos num só dia."
+  },
+  {
+   "set": "v_euairan_bagda",
+   "shot": "wide",
+   "who": [
+    "IRG:0:shock"
+   ],
+   "hora": "noite",
+   "props": [
+    [
+     "kit/v_euairan_reaper",
+     -16,
+     -6,
+     1.3,
+     {
+      "y": 7,
+      "mover": [
+       12,
+       -6
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@40"
+   ],
+   "sfx": [
+    "cannon@40"
+   ],
+   "text": "2020",
+   "mood": "grave",
+   "riscos_ok": true,
+   "say": "In twenty twenty, an American drone killed Iran's top general, Qasem Soleimani.",
+   "lexico": "Em 2020, um drone americano matou o principal general iraniano, Qasem Soleimani."
+  },
+  {
+   "set": "v_euairan_base",
+   "shot": "low",
+   "who": [
+    "USA:0:scared",
+    "USA:1:shock"
+   ],
+   "props": [
+    [
+     "kit/v_euairan_missil",
+     -20,
+     -14,
+     1.4,
+     {
+      "y": 10,
+      "mover": [
+       10,
+       -12
+      ]
+     }
+    ],
+    [
+     "kit/v_euairan_missil",
+     -26,
+     -20,
+     1.4,
+     {
+      "y": 13,
+      "mover": [
+       6,
+       -18
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@50"
+   ],
+   "sfx": [
+    "cannon@50"
+   ],
+   "mood": "tense",
+   "riscos_ok": true,
+   "say": "Iran answered with ballistic missiles on bases hosting American troops.",
+   "lexico": "Irã respondeu com mísseis balísticos contra bases com tropas americanas."
+  },
+  {
+   "set": "v_euairan_fordow",
+   "shot": "reveal",
+   "who": [
+    "IRG:0:shock",
+    "IRG:1:scared"
+   ],
+   "props": [
+    [
+     "kit/v_euairan_jato",
+     -20,
+     -16,
+     1.4,
+     {
+      "y": 12,
+      "mover": [
+       20,
+       -18
+      ]
+     }
+    ],
+    [
+     "kit/v_euairan_jato",
+     -28,
+     -22,
+     1.4,
+     {
+      "y": 14,
+      "mover": [
+       14,
+       -24
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@40",
+    "burst@52"
+   ],
+   "sfx": [
+    "cannon@40",
+    "cannon@52"
+   ],
+   "mapa": "FORDOW",
+   "mapa_at": 11,
+   "text": "JUNE 2025",
+   "mood": "tense",
+   "riscos_ok": true,
+   "say": "In June twenty twenty-five, American airstrikes hit Iran's nuclear sites, including Fordow.",
+   "lexico": "Em junho 2025, ataques americanos atingiram usinas nucleares do Irã, incluindo Fordow."
+  },
+  {
+   "set": "v_euairan_base",
+   "shot": "wide",
+   "who": [
+    "USA:0:surprised",
+    "USA:1:relief"
+   ],
+   "props": [
+    [
+     "kit/v_euairan_missil",
+     -22,
+     -18,
+     1.4,
+     {
+      "y": 12,
+      "mover": [
+       0,
+       -16
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@36",
+    "flash@36"
+   ],
+   "sfx": [
+    "cannon@36"
+   ],
+   "mapa": "QATAR",
+   "mapa_at": 4,
+   "mood": "tense",
+   "riscos_ok": true,
+   "say": "Iran fired back at Al Udeid, the largest US base in the Middle East.",
+   "lexico": "O Irã revidou contra Al Udeid, a maior base americana de todo Oriente Médio."
+  },
+  {
+   "set": "v_euairan_teera26",
+   "shot": "reveal",
+   "who": [
+    "CIV:0:shock",
+    "CIV:1:scared"
+   ],
+   "props": [
+    [
+     "kit/v_euairan_jato",
+     -24,
+     -20,
+     1.5,
+     {
+      "y": 16,
+      "mover": [
+       24,
+       -22
+      ]
+     }
+    ],
+    [
+     "kit/v_euairan_jato",
+     -30,
+     -26,
+     1.5,
+     {
+      "y": 18,
+      "mover": [
+       18,
+       -28
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "burst@30",
+    "burst@48"
+   ],
+   "sfx": [
+    "cannon@30",
+    "cannon@48"
+   ],
+   "particulas": {
+    "smoke": 0.5,
+    "embers": 0.5,
+    "ash": 0.4
+   },
+   "text": "FEB 28, 2026",
+   "impact": true,
+   "mood": "tense",
+   "riscos_ok": true,
+   "say": "Then, on February twenty-eighth, twenty twenty-six, America and Israel launched a full war on Iran.",
+   "lexico": "Então, em 28 fevereiro 2026, a América e Israel lançaram uma guerra total contra Irã."
+  },
+  {
+   "set": "v_euairan_teera26",
+   "shot": "crowd",
+   "who": [
+    "CIV:0:shock",
+    "IRG:0:sad"
+   ],
+   "crowd": {
+    "n": 30,
+    "outfits": [
+     "CIV",
+     "IRG"
+    ],
+    "march": false,
+    "expr": "shock"
+   },
+   "particulas": {
+    "smoke": 0.4,
+    "ash": 0.4
+   },
+   "mood": "grave",
+   "riscos_ok": true,
+   "say": "Iran's supreme leader, Ali Khamenei, was killed in the attack.",
+   "lexico": "O líder supremo do Irã, Khamenei, foi morto no ataque."
+  },
+  {
+   "set": "v_euairan_ormuz",
+   "shot": "wide",
+   "who": [
+    "USN:0:stern",
+    "USN:1:determined"
+   ],
+   "mapa": "STRAIT OF HORMUZ",
+   "mapa_at": 3,
+   "mood": "tense",
+   "riscos_ok": true,
+   "say": "Iran closed the Strait of Hormuz, and the US Navy blockaded its ports.",
+   "lexico": "Irã fechou o Estreito de Ormuz, e a Marinha americana bloqueou seus portos."
+  },
+  {
+   "set": "v_euairan_ormuz",
+   "shot": "two",
+   "who": [
+    "USC:0:shock:money",
+    "USC:1:worried"
+   ],
+   "text": "$37 BILLION",
+   "mood": "tense",
+   "say": "Energy prices cost American consumers over thirty-seven billion dollars.",
+   "lexico": "Energia cara custou aos americanos 37 bilhões de dólares."
+  },
+  {
+   "set": "v_euairan_paz",
+   "shot": "group",
+   "who": [
+    "USD:0:relief:paper",
+    "MED:0:smile",
+    "IRD:0:relief"
+   ],
+   "interacao": "entregar",
+   "text": "JUNE 14, 2026",
+   "mood": "calm",
+   "say": "After more than three months of war, both sides agreed to stop fighting.",
+   "lexico": "Depois de mais de três meses de guerra, os dois lados concordaram parar."
+  },
+  {
+   "set": "v_euairan_paz",
+   "shot": "two",
+   "who": [
+    "MED:0:happy",
+    "MED:1:smile"
+   ],
+   "acao": "conversar",
+   "mood": "calm",
+   "say": "Pakistan and Qatar mediated, and the Strait was set to reopen.",
+   "lexico": "Paquistão e Catar mediaram, e o Estreito ia ser reaberto logo."
+  },
+  {
+   "set": "v_euairan_ormuz",
+   "shot": "close",
+   "who": [
+    "USN:0:worried"
+   ],
+   "hora": "pordosol",
+   "mood": "grave",
+   "say": "But it is only a ceasefire... and nobody knows how long it will last.",
+   "lexico": "Mas é só mesmo um cessar-fogo... e ninguém sabe quanto tempo ele vai durar."
+  }
+ ]
 }
