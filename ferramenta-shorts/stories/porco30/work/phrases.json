@@ -1,0 +1,144 @@
+{
+ "duration": 30.528,
+ "frames30": 916,
+ "source": "silence-align (cost 0.32)",
+ "segments": [
+  [
+   0.136083,
+   2.86792
+  ],
+  [
+   3.5725,
+   4.3035
+  ],
+  [
+   4.49917,
+   5.74992
+  ],
+  [
+   6.47858,
+   9.08346
+  ],
+  [
+   9.26325,
+   9.65125
+  ],
+  [
+   10.3482,
+   11.6288
+  ],
+  [
+   12.33,
+   13.5109
+  ],
+  [
+   14.2172,
+   15.9283
+  ],
+  [
+   16.1643,
+   17.7745
+  ],
+  [
+   18.4677,
+   21.5205
+  ],
+  [
+   22.237,
+   23.7172
+  ],
+  [
+   24.4292,
+   25.1046
+  ],
+  [
+   25.3042,
+   27.0418
+  ],
+  [
+   27.1926,
+   27.6152
+  ],
+  [
+   28.3098,
+   29.8836
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Um porco quase come\u00e7ou uma guerra entre os Estados Unidos e a Inglaterra.",
+   "s": 0.136,
+   "e": 2.868
+  },
+  {
+   "text": "Ilha de San Juan,",
+   "s": 3.572,
+   "e": 4.303
+  },
+  {
+   "text": "mil oitocentos e cinquenta e nove.",
+   "s": 4.499,
+   "e": 5.75
+  },
+  {
+   "text": "Um fazendeiro americano pegou um porco ingl\u00eas comendo a sua horta,",
+   "s": 6.479,
+   "e": 9.083
+  },
+  {
+   "text": "e atirou.",
+   "s": 9.263,
+   "e": 9.651
+  },
+  {
+   "text": "O dono cobrou cem d\u00f3lares.",
+   "s": 10.348,
+   "e": 11.629
+  },
+  {
+   "text": "O fazendeiro ofereceu dez.",
+   "s": 12.33,
+   "e": 13.511
+  },
+  {
+   "text": "Os ingleses amea\u00e7aram prender o americano,",
+   "s": 14.217,
+   "e": 15.928
+  },
+  {
+   "text": "e os Estados Unidos mandaram soldados.",
+   "s": 16.164,
+   "e": 17.774
+  },
+  {
+   "text": "A Inglaterra respondeu com cinco navios de guerra e mais de dois mil homens.",
+   "s": 18.468,
+   "e": 21.52
+  },
+  {
+   "text": "S\u00f3 que ningu\u00e9m quis dar o primeiro tiro.",
+   "s": 22.237,
+   "e": 23.717
+  },
+  {
+   "text": "Por doze anos,",
+   "s": 24.429,
+   "e": 25.105
+  },
+  {
+   "text": "os dois ex\u00e9rcitos dividiram a mesma ilha,",
+   "s": 25.304,
+   "e": 27.042
+  },
+  {
+   "text": "em paz.",
+   "s": 27.193,
+   "e": 27.615
+  },
+  {
+   "text": "O \u00fanico morto dessa guerra foi o porco.",
+   "s": 28.31,
+   "e": 29.884
+  }
+ ]
+}
