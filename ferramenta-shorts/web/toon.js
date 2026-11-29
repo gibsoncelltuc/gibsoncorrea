@@ -592,6 +592,22 @@ Object.assign(FACE, {
     distrust: { eye: ["slit", "lid"], brow: [4, -6], mouth: "smirk" },
     happy: { eye: ["happy", "happy"], brow: [-2, 0], mouth: "smileWide" }
 });
+/* BIBLIOTECA DE EXPRESSOES (29/11, ordem do Gibson: "todas as expressoes possiveis"): duvida, espanto, pavor, furia, nojo, vergonha, orgulho, pensativo, alivio...
+   + nomes em portugues para usar direto no roteiro ("FAZ:0:duvida"). */
+Object.assign(FACE, {
+    doubt: { eye: ["dot", "lid"], brow: [-6, 5], mouth: "smirk" },
+    amazed: { eye: ["shock", "shock"], brow: [-9, -9], mouth: "O" },
+    terrified: { eye: ["shock", "shock"], brow: [-8, 8], mouth: "wave" },
+    furious: { eye: ["slit", "slit"], brow: [11, -7], mouth: "teeth" },
+    disgust: { eye: ["slit", "lid"], brow: [6, -3], mouth: "wave" },
+    embarrassed: { eye: ["happy", "happy"], brow: [-5, 4], mouth: "wave" },
+    proud: { eye: ["lid", "lid"], brow: [-3, -3], mouth: "smile" },
+    thinking: { eye: ["dot", "dot"], brow: [-5, 3], mouth: "dash" },
+    hopeful: { eye: ["dot", "dot"], brow: [-6, 4], mouth: "smile" },
+    sly: { eye: ["lid", "slit"], brow: [3, -5], mouth: "smirk" }
+});
+{ const PT = { raiva: 'angry', furia: 'furious', duvida: 'doubt', medo: 'scared', pavor: 'terrified', alegria: 'happy', felicidade: 'happy', surpresa: 'surprised', espanto: 'amazed', susto: 'shock', tristeza: 'sad', choro: 'cry', nojo: 'disgust', vergonha: 'embarrassed', orgulho: 'proud', pensativo: 'thinking', alivio: 'relief', tedio: 'bored', desconfianca: 'distrust', deboche: 'smug', esperanca: 'hopeful', malicia: 'sly', nervoso: 'nervous', determinado: 'determined', preocupado: 'worried', risada: 'laugh' };
+  for (const k in PT) if (FACE[PT[k]]) FACE[k] = FACE[PT[k]]; }
 const halfLid = (k)=>k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k;
 const eyeKind = (k, lid)=>lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
 const lidOf = (b)=>b === true ? 1 : Number(b) || 0;
@@ -839,7 +855,7 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
         if (FT.bags) p.arc(x, ey + 7 * u, 7 * u, 3 * u, 20, 160, 1.3 * u);
     }
     const mx = cx + 8 * u * facing, my = cy + 20 * u;
-    if ((AX.talk || 0) > 0.05) { const a = AX.talk; dmouth(p, mx, my - 2 * u, (7 + 5 * a) * u, (2.2 + 9 * a) * u, u, a > 0.7); }
+    if ((AX.talk || 0) > 0.05) { const a = AX.talk, rd = AX.round || 0; dmouth(p, mx, my - 2 * u, (7 + 5 * a) * (1 - 0.4 * rd) * u, (2.2 + 9 * a) * u, u, a > 0.8 && !rd); }
     else mouth(p, F.mouth, mx, my, u);
     if (moustache) for (const s of [
         -1,

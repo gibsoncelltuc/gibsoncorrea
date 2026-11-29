@@ -309,5 +309,12 @@
   "v_porco30_baia": {
    "navios": 5
   }
+ },
+ "personalidades": {
+  "FAZ": "explosivo",
+  "IRL": "desconfiado",
+  "ING": "desconfiado",
+  "AME": "calmo",
+  "ALM": "calmo"
  }
 }

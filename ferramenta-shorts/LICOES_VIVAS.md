@@ -15,3 +15,6 @@ Formato: data | video | defeito visto | regra automatica que impede de novo (arq
 - 29/11 | mixagem | efeitos medidos errado (-5,4 dB) | gate relativo para musica/efeitos (mix.py)
 Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por video travam o render (verificar_pesquisa.py, chamado pelo make_video.sh).
 - 29/11 | porco30 | auditor dizia que a baia exclusiva nao tinha mar e chamava o cenario principal de 'street' | auditor le o cenario principal do beats.json e aceita "cenarios_com_agua" (auditar_narracao.py)
+- 29/11 | porco30 | MP4 final saiu com 61,5 MB | todo video passa pelo finish.sh no fim do make_video (-14 LUFS, < 30 MB, QA) (make_video.sh)
+- 29/11 | todos | pisca-pisca e boca abrindo sozinha | rosto troca so quando a narracao pede (sem ciclo por relogio), piscar natural por personalidade (35-200 quadros), boca so na fala entre aspas com visemas silaba a silaba (acting.js)
+- 29/11 | todos | personagens iguais | PERSONALIDADE por figurino ("personalidades" no beats.json ou sorteio fixo): rosto de repouso e reacao propria; +10 expressoes (duvida, espanto, pavor, furia, nojo, vergonha, orgulho, pensativo, esperanca, malicia) e nomes em portugues (toonbase.js, acting.js)

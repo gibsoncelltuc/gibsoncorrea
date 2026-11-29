@@ -40,5 +40,8 @@ log "render $N quadros (trechos de 150, retomavel)"
 set +e; node render_pool.mjs $ID $N >> $L 2>&1; RC=$?; set -e; tail -3 $L
 [ $RC -eq 75 ] && { log "PAUSADO pela trava de seguranca; relance run_queue.sh para continuar"; exit 75; }
 [ $RC -ne 0 ] && { log "render incompleto (codigo $RC)"; exit 1; }
-./assemble.sh $ID "$T" >> $L 2>&1; ./review_video.sh out/$ID/$T.mp4 out/$ID/review | tee -a $L
+./assemble.sh $ID "$T" >> $L 2>&1
+# ACABAMENTO OBRIGATORIO (29/11): -14 LUFS, limitador, MP4 < 30 MB e QA (congelado/preto/> 4 quadros parados) -- reprovou = nao entrega
+ffmpeg -v error -y -i "out/$ID/$T.mp4" -vn -ac 2 -ar 48000 stories/$ID/work/final_audio.wav && if ./finish.sh "out/$ID/$T.mp4" stories/$ID/work/final_audio.wav "out/$ID/$T.fin.mp4" >> $L 2>&1; then mv "out/$ID/$T.fin.mp4" "out/$ID/$T.mp4"; log "acabamento OK ($(du -h "out/$ID/$T.mp4" | cut -f1))"; else log "ACABAMENTO REPROVOU (veja $L)"; tail -6 $L; exit 1; fi
+./review_video.sh out/$ID/$T.mp4 out/$ID/review | tee -a $L
 touch stories/$ID/DONE; bash ckpt.sh $ID "pronto" >/dev/null 2>&1 || true; log "PRONTO out/$ID/$T.mp4 (+ out/$ID/review_sheet.jpg)"
