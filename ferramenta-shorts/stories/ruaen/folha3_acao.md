@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - Wars in 60 Seconds EP 03 - Russia vs Ukraine
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 18 frases, 57 acoes catalogadas, 57 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 18 frases, 56 acoes catalogadas, 56 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 3.8s - 14 palavras - plano two
@@ -59,8 +59,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | seguiu (20.0s) | ACAO: g_seguiu | g_seguiu | OK |
-| 2 | - | ATUACAO | conversar | OK |
-| 3 | - | PLACA | 64 KM | OK |
+| 2 | - | PLACA | 64 KM | OK |
 
 ## Cena b6 - 21.5s a 26.0s - 15 palavras - plano two
 > "A América ofereceu levar Zelensky de lá. Ele respondeu: "Preciso de munição, não de carona.""

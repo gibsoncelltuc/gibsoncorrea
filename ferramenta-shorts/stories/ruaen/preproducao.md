@@ -9,7 +9,7 @@ b1 | v_ruaen_budapeste | reveal | 11 | conversar | - | - | -
 b2 | v_ruaen_crimeia | group | 32 | conversar, INTERAGEM: vai ate o outro | - | - | -
 b3 | v_ruaen_estrada | group | 52 | conversar, INTERAGEM: aproxima-se, alguem chega andando, batalha | kit/v_ruaen_tanque | - | -
 b4 | v_ruaen_kyiv | reveal | 8 | parados (so fala e pisca) | - | - | -
-b5 | v_ruaen_estrada | wide | 8 | conversar | kit/v_ruaen_caminhao, kit/v_ruaen_tanque | - | -
+b5 | v_ruaen_estrada | wide | 3 | encena | kit/v_ruaen_caminhao, kit/v_ruaen_tanque | - | -
 b6 | v_ruaen_kyiv | two | 2 | discutir, INTERAGEM: discutir | - | - | -
 b7 | v_ruaen_kyiv | crowd | 32 | comemorar | - | - | -
 b8 | v_ruaen_mariupol | group | 1 | conversar | - | - | -

@@ -56,8 +56,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_ruaen_estrada | luz: golden | clima: limpo
 - Camera: wide = ABERTO fixo
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
-- Personagens principais (2): RUS (variante 0, expressao bored); RUS (variante 1, expressao annoyed) | multidao: 6 de RUS
-- Animacao: conversar
+- Personagens principais (2): RUS (variante 0, expressao bored); RUS (variante 1, expressao annoyed) | multidao: 1 de RUS
+- Animacao: encena
 - Objetos/modelos: kit/v_ruaen_caminhao, kit/v_ruaen_tanque
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cidade, comboio
 - RISCOS: nenhum
