@@ -1,6 +1,6 @@
 # FOLHA 1 - ROTEIRO: What If EP 02 - What If the Moon Disappeared?
 
-Voz: en-US-AndrewNeural +14% | Clima do video: playful | Cenario base: v_wif_moon_praia | 12 cenas, 205 palavras (~71 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_moon_praia | 12 cenas, 205 palavras (~71 s)
 
 ## Cena b0  (~5.2 s)
 - Narracao: Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que aconteceria à Terra?
