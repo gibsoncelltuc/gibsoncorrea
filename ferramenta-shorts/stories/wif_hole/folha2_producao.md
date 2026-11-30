@@ -96,7 +96,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_hole_oceano | luz: dia | clima: limpo
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua) [momento criado pela ferramenta]
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
-- Personagens principais (2): KID (variante 0, expressao surprised); PRO (variante 0, expressao stern) | multidao: 12 de POV
+- Personagens principais (2): KID (variante 0, expressao surprised); PRO (variante 0, expressao stern) | multidao: 6 de POV
 - Animacao: conversar | batalha encenada
 - Objetos/modelos: kit/globe
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): planeta
@@ -104,7 +104,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b10 - Então se um dia tentar, esqueça a pá. Leve um barco junto.
 - Cenario: v_wif_hole_oceano | luz: dia | clima: limpo
-- Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
+- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (3): KID (variante 0, expressao grin); POV (variante 0, expressao smile); PRO (variante 0, expressao grin) | multidao: 20 de POV
 - Animacao: comemorar | interacao: pular

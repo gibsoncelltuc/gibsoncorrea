@@ -17,7 +17,7 @@ b9 | v_wif_humans_giza | group | 1 | conversar | - | - | -
 b10 | v_wif_humans_mata | group | 2 | reagir, INTERAGEM: susto | kit/v_wif_humans_garrafa, kit/v_wif_humans_lixeira, kit/tequila_bolt | - | -
 b11 | v_wif_humans_mata | close | 1 | conversar | - | - | -
 
-OBJETO HEROI: kit/v_wif_humans_garrafa - aparece em 2 cena(s), close nele em 2
+OBJETO HEROI: kit/v_wif_humans_garrafa - aparece em 2 cena(s), close nele em 1
 GRANDES MOMENTOS (plano aberto com multidao, efeito e som): 2 -> b4, b7
 Interacoes entre personagens: b0 insiste, b10 susto
 

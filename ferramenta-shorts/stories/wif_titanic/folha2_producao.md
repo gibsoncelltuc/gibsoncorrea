@@ -4,8 +4,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b0 - O grande navio dito inafundável afundou em menos de três horas. Mas e ...
 - Cenario: v_wif_titanic_mar | luz: noite | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
-- Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
+- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
+- Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): OFC (variante 0, expressao shock); VIG (variante 0, expressao scared)
 - Animacao: conversar | interacao: vai ate o outro
 - Objetos/modelos: kit/v_wif_titanic_navio
@@ -145,7 +145,7 @@ kit/scroll | b9 | pronto | conferir na folha de contato se le bem; se parecer ca
 
 
 ## Video inteiro
-- Objeto heroi: kit/v_wif_titanic_sino | grandes momentos: b5, b9 | planos abertos: 4 | mistura: close 8% | medio 63% | aberto 22% | detalhe 6%
+- Objeto heroi: kit/v_wif_titanic_sino | grandes momentos: b5, b9 | planos abertos: 4 | mistura: close 8% | medio 65% | aberto 22% | detalhe 4%
 - Interacoes: b0 vai ate o outro, b1 aproxima-se, b3 susto, b6 avanca e o outro recua, b7 o outro se aproxima, b8 insiste, b9 discutir, b10 tremem de frio
 - RISCOS GERAIS: nenhum
 

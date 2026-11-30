@@ -12,7 +12,7 @@ b6 | two | dia  | - | encena: pula @9 (acao + som de efeito) | -
 b7 | two | dia  | placa: 38 MIN, objeto na mao | - | -
 b8 | two | dia  | mapa | - | -
 b9 | crowd | dia  | batalha aberta com tiros, tropa | encena: vira (up) @6 (acao + som de efeito) | -
-b10 | group | dia  | tropa, placa: BRING A BOAT | - | -
+b10 | two | dia  | tropa, placa: BRING A BOAT | - | -
 b11 | close | dia  | - | - | -
 
 Mistura de planos: close 10% | medio 62% | aberto 22% | detalhe 7%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)

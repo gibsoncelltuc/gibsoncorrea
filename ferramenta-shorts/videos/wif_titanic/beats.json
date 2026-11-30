@@ -137,7 +137,8 @@
    ],
    "nocut": true,
    "shot_lock": true,
-   "vary": false
+   "vary": false,
+   "detalhe": false
   },
   {
    "set": "v_wif_titanic_deck",

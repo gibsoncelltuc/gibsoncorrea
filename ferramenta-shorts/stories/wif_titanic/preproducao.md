@@ -18,7 +18,7 @@ b10 | v_wif_titanic_patrulha | group | 2 | conversar, INTERAGEM: tremem de frio 
 b11 | v_wif_titanic_ny | wide | 25 | comemorar | - | - | -
 b12 | v_wif_titanic_mar | close | 1 | reagir | kit/v_wif_titanic_navio | - | -
 
-OBJETO HEROI: kit/v_wif_titanic_sino - aparece em 1 cena(s), close nele em 2
+OBJETO HEROI: kit/v_wif_titanic_sino - aparece em 1 cena(s), close nele em 1
 GRANDES MOMENTOS (plano aberto com multidao, efeito e som): 2 -> b5, b9
 Interacoes entre personagens: b0 vai ate o outro, b1 aproxima-se, b3 susto, b6 avanca e o outro recua, b7 o outro se aproxima, b8 insiste, b9 discutir, b10 tremem de frio
 

@@ -16,5 +16,5 @@ b10 | group | dia neve | placa: ICE PATROL | encena: x_vigia (cross) @12 (acao +
 b11 | wide | pordosol  | tropa, placa: LIVES SAVED | chegou (dust + som de impacto); encena: chega (point) @16 (acao + som de efeito) | -
 b12 | close | pordosol  | - | - | -
 
-Mistura de planos: close 8% | medio 63% | aberto 22% | detalhe 6%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
+Mistura de planos: close 8% | medio 65% | aberto 22% | detalhe 4%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
 Planos abertos: 4 | dentro do padrao do canal

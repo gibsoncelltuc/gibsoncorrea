@@ -13,8 +13,8 @@ b5 | v_wif_hole_nucleo | crowd | 21 | reagir, batalha | - | - | -
 b6 | v_wif_hole_quintal | two | 2 | conversar, INTERAGEM: insiste | kit/v_wif_hole_buraco, kit/crookes_tube | - | -
 b7 | v_wif_hole_quintal | two | 2 | conversar, INTERAGEM: vai ate o outro | - | paper | -
 b8 | v_wif_hole_oceano | two | 2 | conversar, INTERAGEM: susto, alguem chega andando | - | - | -
-b9 | v_wif_hole_oceano | crowd | 14 | conversar, batalha | kit/globe | - | -
-b10 | v_wif_hole_oceano | group | 23 | comemorar, INTERAGEM: pular | - | - | -
+b9 | v_wif_hole_oceano | crowd | 8 | conversar, batalha | kit/globe | - | -
+b10 | v_wif_hole_oceano | two | 23 | comemorar, INTERAGEM: pular | - | - | -
 b11 | v_wif_hole_quintal | close | 1 | reagir | kit/v_wif_hole_pa | - | -
 
 OBJETO HEROI: kit/v_wif_hole_pa - aparece em 3 cena(s), close nele em 1

@@ -2,7 +2,7 @@
 Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 
 ## b0 OK - Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser humano some. O que acontece?
-- na tela: set=['v_wif_humans_cidade'] animais=[] objetos=['v_wif_humans_garrafa'] atores=84 acoes_folha3=[]
+- na tela: set=['v_wif_humans_cidade'] animais=[] objetos=['v_wif_humans_garrafa'] atores=28 acoes_folha3=[]
 ## b1 OK - Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o que sobrevive.
 - na tela: set=['v_wif_humans_cidade'] animais=[] objetos=['v_wif_humans_garrafa'] atores=3 acoes_folha3=[]
 ## b2 OK - Ninguém opera as usinas, então em poucos dias as luzes se apagam, de cidade em cidade.
@@ -20,7 +20,7 @@ Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 ## b8 OK - Mas aqui está a virada: parte do que fizemos sobreviveria a nós por milhões de anos.
 - na tela: set=['v_wif_humans_giza'] animais=[] objetos=[] atores=1 acoes_folha3=['sobreviveria']
 ## b9 OK - As Pirâmides, de pé há quatro mil e seiscentos anos, quase nem notariam nossa ausência.
-- na tela: set=['v_wif_humans_giza'] animais=[] objetos=[] atores=1 acoes_folha3=[]
+- na tela: set=['v_wif_humans_giza'] animais=[] objetos=[] atores=3 acoes_folha3=[]
 ## b10 OK - E a garrafa que você jogou na lixeira hoje? Ela pode continuar aqui daqui a quinhentos anos.
 - na tela: set=['v_wif_humans_mata'] animais=[] objetos=['gosma', 'tequila_bolt', 'v_wif_humans_garrafa', 'v_wif_humans_lixeira'] atores=2 acoes_folha3=['jogou']
 ## b11 OK - Então a Terra ficaria bem sem nós. A pergunta é: ela sentiria nossa falta? Me conta aqui embaixo.

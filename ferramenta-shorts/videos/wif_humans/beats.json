@@ -100,7 +100,8 @@
    "sfx": [
     "thump@40"
    ],
-   "hora": "dia"
+   "hora": "dia",
+   "detalhe": false
   },
   {
    "set": "v_wif_humans_cidade",

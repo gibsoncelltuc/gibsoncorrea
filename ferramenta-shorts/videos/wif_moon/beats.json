@@ -113,7 +113,8 @@
    ],
    "vary": false,
    "nocut": true,
-   "shot_lock": true
+   "shot_lock": true,
+   "detalhe": false
   },
   {
    "set": "v_wif_moon_praia",

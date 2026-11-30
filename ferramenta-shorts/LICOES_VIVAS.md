@@ -81,3 +81,4 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - 30/11: profissao 'mineiro' nao existia na tabela -> figurino vazio gerava ', ,' e o story.js quebrava (GATE FALHOU em 3 s). Adicionado + guarda para corpo vazio.
 - 30/11: 'hora: noite' VALE ATE OUTRA CENA MUDAR (a noite se espalha). Video com noite no meio: marque 'hora' em TODAS as cenas (dia/pordosol/noite). 'light' nao desfaz a noite herdada.
 - 30/11: pulo com gravidade (y em funcao) agora conta como pulo na fisica (antes 'flutuando').
+- 30/11: placa no 1o beat (WHAT IF) gera 'detalhe' na placa: a camera desce e corta a cabeca do personagem. Use "detalhe": false no beat da placa.
