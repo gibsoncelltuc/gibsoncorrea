@@ -1,0 +1,334 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+14%",
+ "idioma": "en",
+ "serie": "What If",
+ "mood": "playful",
+ "light": "day",
+ "grao": 0.05,
+ "exp": 1.0,
+ "farda_auto": false,
+ "ep": 3,
+ "title": "What If You Dug Through the Earth?",
+ "titulo_base": "What If You Dug Through the Earth?",
+ "set": "v_wif_hole_quintal",
+ "heroi": "kit/v_wif_hole_pa",
+ "pesquisa": {
+  "wiki": [
+   "Kola Superdeep Borehole",
+   "Gravity train",
+   "Earth's inner core",
+   "Antipodes",
+   "Mponeng Gold Mine",
+   "Structure of Earth"
+  ],
+  "imagens": [
+   "Kola Superdeep Borehole",
+   "Mponeng gold mine",
+   "Earth cross section",
+   "Backyard shovel hole",
+   "Indian Ocean"
+  ],
+  "chaves": [
+   "hole",
+   "core",
+   "antipode",
+   "kola"
+  ]
+ },
+ "cenarios_com_agua": [
+  "v_wif_hole_oceano"
+ ],
+ "outfits": {
+  "PRO": {
+   "profissao": "cientista",
+   "hair": "#5a3a22",
+   "glasses": true
+  },
+  "KID": {
+   "jacket": "#e05a3a",
+   "pants": "#3a5a8a",
+   "boots": "#2a2a2a",
+   "hat": "cap",
+   "cap": "#2f6fd0",
+   "build": "kid"
+  },
+  "MIN": {
+   "profissao": "mineiro"
+  },
+  "ENG": {
+   "profissao": "engenheiro",
+   "jacket": "#c8502a",
+   "hat": "helmet",
+   "cap": "#f2c919"
+  },
+  "POV": {
+   "jacket": "#3f6fb5",
+   "pants": "#4a3a2a",
+   "boots": "#1b1b1f",
+   "hats": [
+    "cap",
+    "hair",
+    "beret",
+    "straw"
+   ]
+  }
+ },
+ "campo": {
+  "v_wif_hole_quintal": [
+   3,
+   -3.0
+  ],
+  "v_wif_hole_kola": [
+   3,
+   -4.0
+  ],
+  "v_wif_hole_mina": [
+   3,
+   -2.4
+  ],
+  "v_wif_hole_nucleo": [
+   3,
+   -2.6
+  ],
+  "v_wif_hole_oceano": [
+   3,
+   -3.5
+  ]
+ },
+ "beats": [
+  {
+   "set": "v_wif_hole_quintal",
+   "shot": "two",
+   "who": [
+    "KID:0:grin",
+    "PRO:0:surprised"
+   ],
+   "say": "Grab a shovel. What if you dug straight down, all the way through the Earth, and jumped in?",
+   "lexico": "Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a Terra, e pulasse lá dentro?",
+   "props": [
+    [
+     "kit/v_wif_hole_pa",
+     1.5,
+     -0.9,
+     1.0
+    ]
+   ],
+   "text": "WHAT IF...?",
+   "fx": [
+    "stars@30"
+   ],
+   "sfx": [
+    "ding@30"
+   ]
+  },
+  {
+   "set": "v_wif_hole_quintal",
+   "shot": "two",
+   "who": [
+    "PRO:0:grin",
+    "KID:0:surprised"
+   ],
+   "say": "Most people think you'd pop out in China. Stay to the end, because you probably wouldn't.",
+   "lexico": "Quase todo mundo acha que você sairia na China. Fica até o fim, porque provavelmente não.",
+   "fx": [
+    "ring@40"
+   ],
+   "sfx": [
+    "sting@40"
+   ]
+  },
+  {
+   "set": "v_wif_hole_kola",
+   "shot": "wide",
+   "who": [
+    "ENG:0:determined",
+    "ENG:1:stern"
+   ],
+   "say": "The deepest hole humans ever dug is in Russia: twelve kilometers. That's not even one percent of the way.",
+   "lexico": "O buraco mais fundo que humanos já cavaram fica na Rússia: doze quilômetros. Nem um por cento do caminho.",
+   "mapa": "KOLA, RUSSIA",
+   "mapa_at": 3,
+   "text": "12 KM",
+   "clima": "neve"
+  },
+  {
+   "set": "v_wif_hole_mina",
+   "shot": "two",
+   "who": [
+    "MIN:0:worried",
+    "MIN:1:stern"
+   ],
+   "say": "Even the deepest mines, four kilometers down, need giant cooling machines to keep miners alive.",
+   "lexico": "Até minas mais fundas, a quatro quilômetros, precisam de máquinas gigantes para manter mineiros vivos.",
+   "particulas": {
+    "dust": 0.4
+   }
+  },
+  {
+   "set": "v_wif_hole_nucleo",
+   "shot": "two",
+   "who": [
+    "PRO:0:shock",
+    "KID:0:scared"
+   ],
+   "say": "Keep going, and the rock gets hotter and hotter. Down at the core, it's about as hot as the surface of the Sun.",
+   "lexico": "Continue cavando, e a rocha fica cada vez mais quente. Lá embaixo no núcleo, é quase tão quente quanto a superfície do Sol.",
+   "particulas": {
+    "embers": 0.8,
+    "ash": 0.3
+   }
+  },
+  {
+   "set": "v_wif_hole_nucleo",
+   "shot": "crowd",
+   "who": [
+    "KID:0:shock",
+    "PRO:0:scared",
+    "POV:0:shock"
+   ],
+   "say": "Over five thousand degrees. Your shovel would melt long before you got there.",
+   "lexico": "Uns cinco mil graus. Sua pá derreteria muito antes de você chegar lá.",
+   "batalha": false,
+   "impact": true,
+   "crowd": {
+    "n": 18,
+    "outfits": [
+     "POV"
+    ],
+    "march": false,
+    "expr": "shock"
+   },
+   "text": "5,000°C",
+   "particulas": {
+    "embers": 1.0,
+    "ash": 0.4
+   },
+   "fx": [
+    "burst@20"
+   ],
+   "sfx": [
+    "cannon@20"
+   ]
+  },
+  {
+   "set": "v_wif_hole_quintal",
+   "shot": "two",
+   "who": [
+    "PRO:0:grin",
+    "KID:0:surprised"
+   ],
+   "say": "But imagine a magic tube that never melts. You jump in. You fall faster and faster, right through the center.",
+   "lexico": "Mas imagine um tubo mágico que nunca derrete. Você pula dentro. Você cai cada vez mais rápido, direto pelo centro.",
+   "props": [
+    [
+     "kit/v_wif_hole_buraco",
+     1.6,
+     -1.2,
+     1.0
+    ]
+   ],
+   "fx": [
+    "stars@20"
+   ],
+   "sfx": [
+    "ding@20"
+   ]
+  },
+  {
+   "set": "v_wif_hole_quintal",
+   "shot": "two",
+   "who": [
+    "KID:0:grin",
+    "PRO:0:smile:paper"
+   ],
+   "say": "Then you slow down on the way up, and pop out on the other side. The trip takes about thirty-eight minutes.",
+   "lexico": "Depois você vai freando no caminho da subida, e sai do outro lado. A viagem leva uns trinta e oito minutos.",
+   "text": "38 MIN"
+  },
+  {
+   "set": "v_wif_hole_oceano",
+   "shot": "two",
+   "who": [
+    "PRO:0:suspicious",
+    "KID:0:shock"
+   ],
+   "say": "And here's the twist: dig from the United States, and you don't reach China. You splash into the Indian Ocean.",
+   "lexico": "E aqui está a virada: cave dos Estados Unidos, e você não chega na China. Você cai no Oceano Índico.",
+   "mapa": "INDIAN OCEAN",
+   "mapa_at": 12,
+   "fx": [
+    "ring@20"
+   ],
+   "sfx": [
+    "sting@20"
+   ]
+  },
+  {
+   "set": "v_wif_hole_oceano",
+   "shot": "wide",
+   "who": [
+    "KID:0:surprised",
+    "PRO:0:stern"
+   ],
+   "say": "In fact, almost everywhere on land, the other side of the planet is open ocean.",
+   "lexico": "Na verdade, em quase toda terra firme, o outro lado do planeta é mar aberto.",
+   "props": [
+    [
+     "kit/globe",
+     1.6,
+     -0.9,
+     1.0
+    ]
+   ]
+  },
+  {
+   "set": "v_wif_hole_oceano",
+   "shot": "crowd",
+   "who": [
+    "KID:0:grin",
+    "POV:0:smile",
+    "PRO:0:grin"
+   ],
+   "say": "So if you ever try it, skip the shovel. Bring a boat.",
+   "lexico": "Então se um dia tentar, esqueça a pá. Leve um barco junto.",
+   "batalha": false,
+   "acao": "comemorar",
+   "crowd": {
+    "n": 20,
+    "outfits": [
+     "POV"
+    ],
+    "march": false,
+    "expr": "laugh"
+   },
+   "text": "BRING A BOAT",
+   "fx": [
+    "stars@20",
+    "stars@50"
+   ],
+   "sfx": [
+    "ding@20",
+    "ding@50"
+   ]
+  },
+  {
+   "set": "v_wif_hole_quintal",
+   "shot": "close",
+   "who": [
+    "KID:0:smile"
+   ],
+   "say": "Where would you come out? Find your spot and tell me in the comments.",
+   "lexico": "Onde é que você sairia? Ache seu ponto e me conta nos comentários embaixo.",
+   "light": "pordosol",
+   "props": [
+    [
+     "kit/v_wif_hole_pa",
+     -1.5,
+     -0.9,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

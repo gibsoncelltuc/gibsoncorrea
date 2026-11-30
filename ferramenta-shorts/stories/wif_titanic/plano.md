@@ -1,0 +1,20 @@
+# Plano de acao - What If EP 01 - What If the Titanic Never Sank?
+
+Cena | Plano | Luz/clima | O que aparece | Palavras-chave com efeito + som | Palavras de acao SEM efeito
+---|---|---|---|---|---
+b0 | two | noite  | placa: WHAT IF...? | afundou (dust + som de impacto); encena: desaba @5 (acao + som de efeito) | -
+b1 | two | noite  | - | - | -
+b2 | reveal | pordosol  | tropa, placa: 1912, mapa | encena: g_atravess (point) @5 (acao + som de efeito) | -
+b3 | two | noite  | - | tocou (stars + som de sino); sino: (stars + som de sino); encena: toca @5 (acao + som de efeito) | -
+b4 | wide | noite  | tropa | encena: chega (point) @12 (acao + som de efeito) | -
+b5 | crowd | noite  | batalha aberta com tiros, tropa, placa: 1,500 | - | -
+b6 | two | noite  | - | - | -
+b7 | group | -  | tropa, mapa | - | -
+b8 | two | -  | objeto na mao | - | -
+b9 | group | -  | batalha aberta com tiros, tropa, placa: 1914 | encena: escreve (write) @3 (acao + som de efeito) | -
+b10 | group | - neve | placa: ICE PATROL | encena: x_vigia (cross) @12 (acao + som de efeito) | -
+b11 | wide | pordosol  | tropa, placa: LIVES SAVED | chegou (dust + som de impacto); encena: chega (point) @16 (acao + som de efeito) | -
+b12 | close | pordosol  | - | - | -
+
+Mistura de planos: close 8% | medio 67% | aberto 22% | detalhe 2%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
+Planos abertos: 4 | dentro do padrao do canal

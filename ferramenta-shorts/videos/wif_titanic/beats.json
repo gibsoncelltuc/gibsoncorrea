@@ -1,0 +1,491 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+14%",
+ "idioma": "en",
+ "serie": "What If",
+ "mood": "playful",
+ "light": "day",
+ "grao": 0.05,
+ "exp": 1.0,
+ "farda_auto": false,
+ "ep": 1,
+ "title": "What If the Titanic Never Sank?",
+ "titulo_base": "What If the Titanic Never Sank?",
+ "set": "v_wif_titanic_mar",
+ "heroi": "kit/iceberg",
+ "pesquisa": {
+  "wiki": [
+   "Titanic",
+   "Sinking of the Titanic",
+   "Lifeboats of the Titanic",
+   "International Convention for the Safety of Life at Sea",
+   "International Ice Patrol",
+   "RMS Carpathia"
+  ],
+  "imagens": [
+   "RMS Titanic 1912",
+   "Titanic lifeboat",
+   "Titanic boat deck",
+   "Chelsea Piers New York 1912",
+   "International Ice Patrol cutter"
+  ],
+  "chaves": [
+   "titanic",
+   "1912",
+   "iceberg",
+   "lifeboat"
+  ]
+ },
+ "cenarios_com_agua": [
+  "v_wif_titanic_mar",
+  "v_wif_titanic_ny",
+  "v_wif_titanic_patrulha"
+ ],
+ "outfits": {
+  "PRO": {
+   "profissao": "cientista",
+   "hair": "#5a3a22",
+   "glasses": true
+  },
+  "OFC": {
+   "jacket": "#1d2436",
+   "pants": "#1d2436",
+   "boots": "#1b1b1f",
+   "hat": "cap",
+   "cap": "#f4f1e8",
+   "buttons": "#e8c45a",
+   "beard": "#e8e8e8"
+  },
+  "VIG": {
+   "profissao": "marinheiro",
+   "jacket": "#26303f",
+   "hat": "cap",
+   "cap": "#26303f"
+  },
+  "PAS": {
+   "jacket": "#3a3a40",
+   "pants": "#2a2a30",
+   "boots": "#1b1b1f",
+   "hats": [
+    "tophat",
+    "bowler",
+    "bonnet",
+    "hair"
+   ]
+  },
+  "TER": {
+   "jacket": "#6a5a48",
+   "pants": "#4a3a2a",
+   "boots": "#2a2218",
+   "hats": [
+    "cap",
+    "hair",
+    "bonnet"
+   ]
+  },
+  "DEL": {
+   "profissao": "politico",
+   "hat": "tophat",
+   "moustache": "#3a2a1e"
+  }
+ },
+ "campo": {
+  "v_wif_titanic_mar": [
+   3,
+   -3.5
+  ],
+  "v_wif_titanic_deck": [
+   3,
+   -2.6
+  ],
+  "v_wif_titanic_ny": [
+   3,
+   -6
+  ],
+  "v_wif_titanic_londres": [
+   3,
+   -2.4
+  ],
+  "v_wif_titanic_patrulha": [
+   3,
+   -3.5
+  ]
+ },
+ "beats": [
+  {
+   "set": "v_wif_titanic_mar",
+   "shot": "two",
+   "who": [
+    "OFC:0:shock",
+    "VIG:0:scared"
+   ],
+   "say": "The ship they called unsinkable sank in less than three hours. But what if Titanic had missed that iceberg?",
+   "lexico": "O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?",
+   "hora": "noite",
+   "props": [
+    [
+     "kit/iceberg",
+     1.6,
+     -1.8,
+     0.9
+    ],
+    [
+     "kit/v_wif_titanic_navio",
+     -6,
+     -46,
+     1.0,
+     {
+      "y": -1.5,
+      "fixo": true
+     }
+    ]
+   ],
+   "text": "WHAT IF...?",
+   "fx": [
+    "stars@30"
+   ],
+   "sfx": [
+    "ding@30"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_deck",
+   "shot": "two",
+   "who": [
+    "PRO:0:grin",
+    "PAS:0:surprised"
+   ],
+   "say": "Stay to the end, because the real answer is stranger than the sinking.",
+   "lexico": "Fica até o fim: a resposta real é mais estranha que o naufrágio.",
+   "hora": "noite"
+  },
+  {
+   "set": "v_wif_titanic_mar",
+   "shot": "reveal",
+   "who": [
+    "PAS:0:smile",
+    "TER:1:grin"
+   ],
+   "say": "April nineteen twelve. Titanic was crossing the Atlantic with more than two thousand people on board.",
+   "lexico": "Abril de 1912. O Titanic atravessava o Atlântico com mais de duas mil pessoas a bordo.",
+   "mapa": "NORTH ATLANTIC",
+   "mapa_at": 3,
+   "text": "1912",
+   "light": "pordosol",
+   "props": [
+    [
+     "kit/v_wif_titanic_navio",
+     -40,
+     -46,
+     1.0,
+     {
+      "y": -1.5,
+      "mover": [
+       -4,
+       -46
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "v_wif_titanic_deck",
+   "shot": "two",
+   "who": [
+    "VIG:0:shout",
+    "OFC:0:shock"
+   ],
+   "say": "Near midnight, the lookout rang the bell: iceberg, right ahead! Too late to turn.",
+   "lexico": "Perto da meia-noite, o vigia tocou o sino: iceberg bem à frente! Tarde demais.",
+   "hora": "noite",
+   "props": [
+    [
+     "kit/iceberg",
+     3.0,
+     -9.0,
+     1.6
+    ]
+   ],
+   "fx": [
+    "ring@20"
+   ],
+   "sfx": [
+    "sting@20"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_mar",
+   "shot": "wide",
+   "who": [
+    "OFC:0:shock"
+   ],
+   "say": "The ice ripped open the hull below the waterline, and the sea poured in.",
+   "lexico": "O gelo rasgou o casco abaixo da linha d'água, e o mar entrou rápido.",
+   "hora": "noite",
+   "fx": [
+    "burst@24",
+    "puff@40"
+   ],
+   "sfx": [
+    "cannon@24",
+    "thump@40"
+   ],
+   "particulas": {
+    "smoke": 0.3
+   },
+   "props": [
+    [
+     "kit/v_wif_titanic_navio",
+     -6,
+     -46,
+     1.0,
+     {
+      "y": -1.5,
+      "fixo": true
+     }
+    ],
+    [
+     "kit/iceberg",
+     20,
+     -40,
+     2.6
+    ]
+   ],
+   "verbos_ok": [
+    "rasgo"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_deck",
+   "shot": "crowd",
+   "who": [
+    "TER:0:scared",
+    "PAS:0:shout",
+    "OFC:0:stern"
+   ],
+   "say": "There were lifeboats for only half of them. About fifteen hundred people never came home.",
+   "lexico": "Havia botes salva-vidas para só metade deles. Cerca de mil e quinhentas pessoas nunca voltaram.",
+   "hora": "noite",
+   "batalha": false,
+   "impact": true,
+   "crowd": {
+    "n": 24,
+    "outfits": [
+     "PAS",
+     "TER"
+    ],
+    "march": false,
+    "expr": "scared"
+   },
+   "text": "1,500",
+   "fx": [
+    "ring@30"
+   ],
+   "sfx": [
+    "sting@30"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_mar",
+   "shot": "two",
+   "who": [
+    "PRO:0:stern",
+    "OFC:0:determined"
+   ],
+   "say": "Now rewind. The officer turns one second earlier, and Titanic slips past the ice.",
+   "lexico": "Agora volta. O oficial vira um segundo antes, e Titanic passa raspando pelo gelo.",
+   "props": [
+    [
+     "kit/iceberg",
+     1.8,
+     -2.4,
+     0.8
+    ],
+    [
+     "kit/v_wif_titanic_navio",
+     -40,
+     -50,
+     1.0,
+     {
+      "y": -1.5,
+      "mover": [
+       10,
+       -50
+      ]
+     }
+    ]
+   ],
+   "fx": [
+    "stars@40"
+   ],
+   "sfx": [
+    "ding@40"
+   ],
+   "hora": "noite",
+   "verbos_ok": [
+    "raspa"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_ny",
+   "shot": "crowd",
+   "who": [
+    "PAS:0:smile",
+    "TER:0:grin",
+    "OFC:0:smile"
+   ],
+   "say": "Two days later, she docks in New York. Crowds cheer, and the world moves on.",
+   "lexico": "Dois dias depois, ela atraca em Nova York. Multidões aplaudem, e o mundo segue adiante.",
+   "mapa": "NEW YORK",
+   "mapa_at": 2,
+   "batalha": false,
+   "crowd": {
+    "n": 26,
+    "outfits": [
+     "PAS",
+     "TER"
+    ],
+    "march": false,
+    "expr": "smile"
+   },
+   "fx": [
+    "stars@20"
+   ],
+   "sfx": [
+    "ding@20"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_londres",
+   "shot": "two",
+   "who": [
+    "PRO:0:suspicious:paper",
+    "DEL:0:surprised"
+   ],
+   "say": "And here's the twist: that might have been worse. Because the sinking changed the rules of the sea.",
+   "lexico": "E aqui está a virada: isso poderia ter sido pior. Porque o naufrágio mudou as regras da navegação.",
+   "fx": [
+    "ring@20"
+   ],
+   "sfx": [
+    "sting@20"
+   ],
+   "riscos_ok": true
+  },
+  {
+   "set": "v_wif_titanic_londres",
+   "shot": "crowd",
+   "who": [
+    "DEL:0:determined",
+    "DEL:1:smile"
+   ],
+   "say": "In nineteen fourteen, nations signed the first great safety treaty: a lifeboat seat for every person.",
+   "lexico": "Em 1914, nações assinaram o primeiro grande tratado de segurança: lugar no bote para cada pessoa.",
+   "text": "1914",
+   "batalha": false,
+   "impact": true,
+   "crowd": {
+    "n": 14,
+    "outfits": [
+     "DEL"
+    ],
+    "march": false,
+    "expr": "smile"
+   },
+   "props": [
+    [
+     "kit/scroll",
+     1.6,
+     -0.9,
+     1.0
+    ]
+   ],
+   "fx": [
+    "stars@40"
+   ],
+   "sfx": [
+    "ding@40"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_patrulha",
+   "shot": "wide",
+   "who": [
+    "VIG:0:determined",
+    "OFC:0:stern"
+   ],
+   "say": "Radios had to stay on all night, and an ice patrol started watching the North Atlantic. It still does.",
+   "lexico": "Rádios ligados a noite toda, e uma patrulha do gelo começou a vigiar o Atlântico Norte. Vigia até hoje.",
+   "text": "ICE PATROL",
+   "clima": "neve",
+   "props": [
+    [
+     "kit/iceberg",
+     14,
+     -30,
+     2.0
+    ]
+   ]
+  },
+  {
+   "set": "v_wif_titanic_ny",
+   "shot": "crowd",
+   "who": [
+    "PRO:0:smile",
+    "PAS:0:grin",
+    "TER:0:smile"
+   ],
+   "say": "So the ship that didn't make it may have saved more lives than any ship that did.",
+   "lexico": "Então o navio que não chegou pode ter salvado mais vidas do que qualquer navio que chegou.",
+   "batalha": false,
+   "acao": "comemorar",
+   "crowd": {
+    "n": 22,
+    "outfits": [
+     "PAS",
+     "TER"
+    ],
+    "march": false,
+    "expr": "smile"
+   },
+   "text": "LIVES SAVED",
+   "light": "pordosol",
+   "fx": [
+    "stars@20",
+    "stars@60"
+   ],
+   "sfx": [
+    "ding@20",
+    "ding@60"
+   ]
+  },
+  {
+   "set": "v_wif_titanic_mar",
+   "shot": "close",
+   "who": [
+    "PRO:0:smile"
+   ],
+   "say": "What would you change if you could go back one second? Tell me below.",
+   "lexico": "O que você mudaria se pudesse voltar um segundo? Me conta nos comentários embaixo.",
+   "light": "pordosol",
+   "props": [
+    [
+     "kit/iceberg",
+     -1.6,
+     -1.8,
+     0.9
+    ],
+    [
+     "kit/v_wif_titanic_navio",
+     10,
+     -60,
+     0.9,
+     {
+      "y": -1.5,
+      "fixo": true
+     }
+    ]
+   ]
+  }
+ ]
+}

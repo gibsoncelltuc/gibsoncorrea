@@ -1,0 +1,3 @@
+# MODO DE ACAO DEFINITIVO: wif_moon
+FALHAS: 0  |  AVISOS: 0
+

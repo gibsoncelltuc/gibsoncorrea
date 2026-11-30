@@ -1,0 +1,42 @@
+{
+ "fontes": [
+  {
+   "n": 1,
+   "artigo": "Moon",
+   "url": "https://en.wikipedia.org/wiki/Moon",
+   "caracteres": 82736
+  },
+  {
+   "n": 2,
+   "artigo": "Tide",
+   "url": "https://en.wikipedia.org/wiki/Tide",
+   "caracteres": 61109
+  },
+  {
+   "n": 3,
+   "artigo": "Axial tilt",
+   "url": "https://en.wikipedia.org/wiki/Axial_tilt",
+   "caracteres": 5377
+  },
+  {
+   "n": 4,
+   "artigo": "Tidal acceleration",
+   "url": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+   "caracteres": 18570
+  },
+  {
+   "n": 5,
+   "artigo": "Coral reef",
+   "url": "https://en.wikipedia.org/wiki/Coral_reef",
+   "caracteres": 69090
+  },
+  {
+   "n": 6,
+   "artigo": "Lunar effect",
+   "url": "https://en.wikipedia.org/wiki/Lunar_effect",
+   "caracteres": 19415
+  }
+ ],
+ "imagens": [],
+ "obs": "imagens: politica de robos da Wikimedia recusou o download; paleta tirada das fontes de texto"
+}

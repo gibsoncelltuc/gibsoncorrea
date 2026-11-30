@@ -1,0 +1,349 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+14%",
+ "idioma": "en",
+ "serie": "What If",
+ "mood": "playful",
+ "light": "day",
+ "grao": 0.05,
+ "exp": 1.0,
+ "farda_auto": false,
+ "ep": 2,
+ "title": "What If the Moon Disappeared?",
+ "titulo_base": "What If the Moon Disappeared?",
+ "set": "v_wif_moon_praia",
+ "heroi": "kit/moon",
+ "pesquisa": {
+  "wiki": [
+   "Moon",
+   "Tide",
+   "Axial tilt",
+   "Tidal acceleration",
+   "Coral reef",
+   "Lunar effect"
+  ],
+  "imagens": [
+   "Full moon over sea",
+   "Spring tide coast",
+   "Coral spawning",
+   "Observatory dome telescope",
+   "Fishing harbor low tide"
+  ],
+  "chaves": [
+   "moon",
+   "tide",
+   "tilt"
+  ]
+ },
+ "cenarios_com_agua": [
+  "v_wif_moon_praia",
+  "v_wif_moon_vila"
+ ],
+ "outfits": {
+  "PRO": {
+   "profissao": "cientista",
+   "hair": "#5a3a22",
+   "glasses": true
+  },
+  "POV": {
+   "jacket": "#3f6fb5",
+   "pants": "#4a3a2a",
+   "boots": "#1b1b1f",
+   "hats": [
+    "cap",
+    "hair",
+    "beret",
+    "straw"
+   ]
+  },
+  "PES": {
+   "profissao": "pescador"
+  }
+ },
+ "campo": {
+  "v_wif_moon_praia": [
+   3,
+   -3.0
+  ],
+  "v_wif_moon_vila": [
+   3,
+   -4.0
+  ],
+  "v_wif_moon_observatorio": [
+   3,
+   -2.6
+  ],
+  "v_wif_moon_gelo": [
+   3,
+   -6
+  ]
+ },
+ "beats": [
+  {
+   "set": "v_wif_moon_praia",
+   "shot": "two",
+   "who": [
+    "PRO:0:grin",
+    "POV:0:surprised"
+   ],
+   "say": "Look up tonight. Now imagine the Moon is simply gone. What would happen to Earth?",
+   "lexico": "Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que aconteceria à Terra?",
+   "hora": "noite",
+   "props": [
+    [
+     "kit/moon",
+     0,
+     -1.4,
+     1.1
+    ]
+   ],
+   "text": "WHAT IF...?",
+   "fx": [
+    "stars@30"
+   ],
+   "sfx": [
+    "ding@30"
+   ],
+   "verbos_ok": [
+    "acont"
+   ]
+  },
+  {
+   "set": "v_wif_moon_praia",
+   "shot": "two",
+   "who": [
+    "POV:0:shock",
+    "POV:1:worried"
+   ],
+   "say": "The first change is instant. The last one could wipe out the seasons. Stay to the end.",
+   "lexico": "A primeira mudança é instantânea. A última delas poderia acabar com as estações. Fica até o fim.",
+   "hora": "noite",
+   "fx": [
+    "ring@40"
+   ],
+   "sfx": [
+    "sting@40"
+   ]
+  },
+  {
+   "set": "v_wif_moon_vila",
+   "shot": "wide",
+   "who": [
+    "POV:0:scared",
+    "PES:0:shock"
+   ],
+   "say": "Night one: darkness. A full moon lights up the night. Without it, nights turn black as a cave.",
+   "lexico": "Primeira noite: escuridão. A lua cheia ilumina a noite. Sem ela, as noites ficam pretas como uma caverna.",
+   "hora": "noite",
+   "fx": [
+    "puff@50"
+   ],
+   "sfx": [
+    "thump@50"
+   ]
+  },
+  {
+   "set": "v_wif_moon_vila",
+   "shot": "reveal",
+   "who": [
+    "PES:0:surprised",
+    "POV:0:worried"
+   ],
+   "say": "Then the oceans. The Moon drives most of the tides. Without it, tides would shrink to about a third.",
+   "lexico": "Depois os oceanos. A Lua move a maior parte das marés. Sem ela, as marés encolheriam para um terço.",
+   "mapa": "OCEANS",
+   "mapa_at": 3,
+   "verbos_ok": [
+    "encol"
+   ]
+  },
+  {
+   "set": "v_wif_moon_praia",
+   "shot": "two",
+   "who": [
+    "PES:0:sad",
+    "POV:0:sad"
+   ],
+   "say": "Corals spawn by moonlight. Birds and fish that follow the tides would be thrown into chaos.",
+   "lexico": "Corais desovam pelo luar. Aves e peixes que seguem as marés seriam jogados num caos total.",
+   "animals": [
+    [
+     "gull",
+     1.8,
+     0.8
+    ]
+   ],
+   "fx": [
+    "ring@30"
+   ],
+   "sfx": [
+    "sting@30"
+   ]
+  },
+  {
+   "set": "v_wif_moon_vila",
+   "shot": "crowd",
+   "who": [
+    "POV:0:shock",
+    "POV:1:surprised",
+    "PES:0:scared"
+   ],
+   "say": "Eight billion people would look up at an empty sky, and the night would never be the same.",
+   "lexico": "Oito bilhões de pessoas olhando para cima, para um céu vazio, e a noite nunca mais seria igual.",
+   "hora": "noite",
+   "batalha": false,
+   "impact": true,
+   "crowd": {
+    "n": 26,
+    "outfits": [
+     "POV"
+    ],
+    "march": false,
+    "expr": "shock"
+   },
+   "text": "NO MOON",
+   "fx": [
+    "ring@20"
+   ],
+   "sfx": [
+    "sting@20"
+   ]
+  },
+  {
+   "set": "v_wif_moon_observatorio",
+   "shot": "close",
+   "who": [
+    "PRO:0:shock"
+   ],
+   "say": "But here's the twist: the scariest part is slow. The Moon keeps Earth's tilt steady, like a hand on a spinning top.",
+   "lexico": "Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inclinação da Terra, como mão num pião.",
+   "props": [
+    [
+     "kit/globe",
+     1.6,
+     -0.9,
+     1.0
+    ]
+   ],
+   "fx": [
+    "ring@20",
+    "stars@60"
+   ],
+   "sfx": [
+    "sting@20",
+    "ding@60"
+   ]
+  },
+  {
+   "set": "v_wif_moon_gelo",
+   "shot": "two",
+   "who": [
+    "PRO:0:stern:paper",
+    "POV:0:worried"
+   ],
+   "say": "Without it, over millions of years, Earth could wobble, and seasons could swing from scorching to frozen.",
+   "lexico": "Sem ela, em milhões de anos, a Terra poderia balançar, e estações iriam de escaldantes a congeladas.",
+   "props": [
+    [
+     "kit/globe",
+     1.6,
+     -0.9,
+     1.0
+    ]
+   ],
+   "clima": "neve",
+   "light": "arctic"
+  },
+  {
+   "set": "v_wif_moon_gelo",
+   "shot": "wide",
+   "who": [
+    "POV:0:shock",
+    "POV:1:scared"
+   ],
+   "say": "Mars has no big moon, and its tilt has swung wildly over millions of years.",
+   "lexico": "Marte não tem lua grande, e sua inclinação já balançou demais durante milhões de anos.",
+   "clima": "neve",
+   "light": "arctic",
+   "verbos_ok": [
+    "balan"
+   ]
+  },
+  {
+   "set": "v_wif_moon_observatorio",
+   "shot": "two",
+   "who": [
+    "POV:0:surprised",
+    "PRO:0:grin"
+   ],
+   "say": "And our days would stop getting longer, because the Moon is slowly braking Earth's spin.",
+   "lexico": "E nossos dias parariam de ficar mais longos, porque a Lua freia devagar a Terra.",
+   "fx": [
+    "stars@40"
+   ],
+   "sfx": [
+    "ding@40"
+   ],
+   "verbos_ok": [
+    "parar"
+   ]
+  },
+  {
+   "set": "v_wif_moon_praia",
+   "shot": "crowd",
+   "who": [
+    "POV:0:smile",
+    "PES:0:grin",
+    "PRO:0:smile"
+   ],
+   "say": "Good news: the Moon isn't leaving. It drifts away just under four centimeters a year.",
+   "lexico": "Boa notícia: a Lua não vai embora. Se afasta menos de quatro centímetros por ano.",
+   "hora": "noite",
+   "batalha": false,
+   "acao": "comemorar",
+   "crowd": {
+    "n": 22,
+    "outfits": [
+     "POV"
+    ],
+    "march": false,
+    "expr": "smile"
+   },
+   "props": [
+    [
+     "kit/moon",
+     0,
+     -5.0,
+     1.6
+    ]
+   ],
+   "text": "3.8 CM A YEAR",
+   "fx": [
+    "stars@20",
+    "stars@60"
+   ],
+   "sfx": [
+    "ding@20",
+    "ding@60"
+   ]
+  },
+  {
+   "set": "v_wif_moon_praia",
+   "shot": "close",
+   "who": [
+    "PRO:0:smile"
+   ],
+   "say": "So tonight, look up and say thanks. That rock is holding our whole world steady. Follow for more.",
+   "lexico": "Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo inteiro bem firme. Segue para mais.",
+   "hora": "noite",
+   "props": [
+    [
+     "kit/moon",
+     -1.5,
+     -1.6,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

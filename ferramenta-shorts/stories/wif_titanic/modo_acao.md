@@ -1,0 +1,3 @@
+# MODO DE ACAO DEFINITIVO: wif_titanic
+FALHAS: 0  |  AVISOS: 0
+
