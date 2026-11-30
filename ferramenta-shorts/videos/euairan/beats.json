@@ -348,6 +348,14 @@
    "particulas": {
     "smoke": 0.5,
     "embers": 0.5
+   },
+   "crowd": {
+    "n": 8,
+    "outfits": [
+     "IRG"
+    ],
+    "march": false,
+    "expr": "shock"
    }
   },
   {

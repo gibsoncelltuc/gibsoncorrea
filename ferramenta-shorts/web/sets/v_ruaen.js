@@ -34,10 +34,10 @@ SETDEF['v_ruaen_crimeia'] = (X) => {   // Crimeia, 2014: costa do Mar Negro com 
   makeFlag('russia', X + 6, DECK + 6, -9, 2.2, 1.2, 6); _rucol(X, -170, ['#9aa6ae', '#a8b2b8']);
 };
 SETDEF['v_ruaen_estrada'] = (X) => {   // fronteira, 24/02/2022 de madrugada: estrada de asfalto entre campos de girassol e trigo, coluna de tanques e caminhoes
-  _ruchao(X, 0, 300, 120, '#8a7a4a'); groundPlane(X, -5.5, 300, 6, toon({ color: '#4a4a4c' }), DECK + 0.01, 8);
-  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -5.5, world, { cast: false });
-  for (let i = 0; i < 5; i++) libInst(_ru(i % 2 ? 'caminhao_set' : 't72_set'), X - 44 + i * 10, DECK, -5.5, Math.PI / 2, 1.05);
-  const r = P.rng(5); for (let i = 0; i < 40; i++) libInst(_ru('girassois'), X - 60 + r() * 120, DECK, -11 - r() * 18, r() * 6, 1.2);
+  _ruchao(X, 0, 300, 120, '#8a7a4a'); groundPlane(X, -9, 300, 9, toon({ color: '#4a4a4c' }), DECK + 0.01, 8);   // 30/11: estrada recuada (2 faixas: a coluna parada na de tras, os veiculos andando na da frente) -- antes a tropa marchando atravessava os tanques parados
+  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -9, world, { cast: false });
+  for (let i = 0; i < 5; i++) libInst(_ru(i % 2 ? 'caminhao_set' : 't72_set'), X - 44 + i * 10, DECK, -11, Math.PI / 2, 1.05);
+  const r = P.rng(5); for (let i = 0; i < 40; i++) libInst(_ru('girassois'), X - 60 + r() * 120, DECK, -15 - r() * 16, r() * 6, 1.2);
   for (let i = 0; i < 30; i++) libInst(_ru('trigo'), X - 60 + r() * 120, DECK, -30 - r() * 14, r() * 6, 1.3);
   _ruarv(X, -46, 14, 200, 7, ['#4f7a3a', '#5a8a42']); _rucol(X, -170, ['#7d9264', '#8aa070']);
 };
