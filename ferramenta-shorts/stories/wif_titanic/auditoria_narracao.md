@@ -2,7 +2,7 @@
 Cenas 100% fieis: 13/13 (100%). Lacunas: 0
 
 ## b0 OK - Mil e quinhentas pessoas congelaram no escuro. O navio que juravam que nunca afundaria sumiu em menos de três horas.
-- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio'] atores=2 acoes_folha3=['congelaram']
+- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['fire', 'iceberg', 'v_wif_titanic_navio'] atores=2 acoes_folha3=['congelaram']
 ## b1 OK - Mas e se um marinheiro tivesse virado o leme um segundo antes? A resposta não é o que você pensa.
 - na tela: set=['v_wif_titanic_deck'] animais=[] objetos=[] atores=2 acoes_folha3=[]
 ## b2 OK - Abril de 1912. O Titanic atravessava o Atlântico com mais de duas mil pessoas a bordo.

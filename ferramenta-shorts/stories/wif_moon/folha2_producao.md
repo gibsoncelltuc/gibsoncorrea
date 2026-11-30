@@ -66,8 +66,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_moon_observatorio | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (1): PRO (variante 0, expressao shock)
-- Animacao: reagir
+- Personagens principais (2): PRO (variante 0, expressao shock); POV (variante 0, expressao worried)
+- Animacao: conversar | interacao: aproxima-se
 - Objetos/modelos: kit/globe
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): inclinacao, pior, terra, virada
 - RISCOS: nenhum
@@ -97,7 +97,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
 - Personagens principais (2): POV (variante 0, expressao surprised); PRO (variante 0, expressao grin)
-- Animacao: conversar | interacao: aproxima-se
+- Animacao: conversar | interacao: avanca e o outro recua
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): ficar, terra
 - RISCOS: nenhum
@@ -135,7 +135,7 @@ kit/globe | b6, b7 | pronto (HEROI: aparece em close) | conferir na folha de con
 
 ## Video inteiro
 - Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 71% | aberto 20% | detalhe 6%
-- Interacoes: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b7 tremem de frio, b9 aproxima-se, b10 pular
+- Interacoes: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b6 aproxima-se, b7 tremem de frio, b9 avanca e o outro recua, b10 pular
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar

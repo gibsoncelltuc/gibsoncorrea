@@ -222,9 +222,10 @@
   },
   {
    "set": "v_wif_moon_observatorio",
-   "shot": "close",
+   "shot": "two",
    "who": [
-    "PRO:0:shock"
+    "PRO:0:shock",
+    "POV:0:worried"
    ],
    "say": "But here's the twist: the scariest part is slow. The Moon keeps Earth's tilt steady, like a hand on a spinning top.",
    "lexico": "Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inclinação da Terra, como mão num pião.",
@@ -246,7 +247,9 @@
    ],
    "light": "day",
    "detalhe": false,
-   "vary": false
+   "vary": false,
+   "shot_lock": true,
+   "nocut": true
   },
   {
    "set": "v_wif_moon_gelo",
