@@ -1,0 +1,328 @@
+{
+ "duration": 58.872,
+ "frames30": 1766,
+ "source": "silence-align (cost 1.08)",
+ "segments": [
+  [
+   0.212625,
+   1.24529
+  ],
+  [
+   1.38279,
+   4.20058
+  ],
+  [
+   4.62712,
+   4.9485
+  ],
+  [
+   5.13033,
+   7.503
+  ],
+  [
+   7.91158,
+   8.59938
+  ],
+  [
+   8.79404,
+   9.62604
+  ],
+  [
+   9.93308,
+   10.7163
+  ],
+  [
+   11.0937,
+   11.398
+  ],
+  [
+   11.5821,
+   12.745
+  ],
+  [
+   12.92,
+   13.5677
+  ],
+  [
+   13.7343,
+   15.439
+  ],
+  [
+   15.847,
+   17.5266
+  ],
+  [
+   17.9533,
+   21.0688
+  ],
+  [
+   21.4729,
+   23.4797
+  ],
+  [
+   23.9087,
+   24.2905
+  ],
+  [
+   24.6205,
+   25.3529
+  ],
+  [
+   25.6463,
+   26.1328
+  ],
+  [
+   26.5432,
+   27.9869
+  ],
+  [
+   28.1524,
+   28.8231
+  ],
+  [
+   29.036,
+   30.1552
+  ],
+  [
+   30.5873,
+   31.1288
+  ],
+  [
+   31.2618,
+   33.4944
+  ],
+  [
+   33.9227,
+   36.3331
+  ],
+  [
+   36.4648,
+   36.9897
+  ],
+  [
+   37.4033,
+   38.3536
+  ],
+  [
+   38.4949,
+   39.4199
+  ],
+  [
+   39.8273,
+   42.7785
+  ],
+  [
+   43.1879,
+   45.4017
+  ],
+  [
+   45.8096,
+   47.0077
+  ],
+  [
+   47.2542,
+   48.53
+  ],
+  [
+   48.9463,
+   50.8361
+  ],
+  [
+   50.9676,
+   51.4101
+  ],
+  [
+   51.8168,
+   53.5723
+  ],
+  [
+   53.9847,
+   56.0817
+  ],
+  [
+   56.465,
+   57.318
+  ],
+  [
+   57.6305,
+   58.5542
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "In nineteen ninety-four,",
+   "s": 0.213,
+   "e": 1.245
+  },
+  {
+   "text": "Ukraine gave up its nuclear weapons in exchange for a promise.",
+   "s": 1.383,
+   "e": 4.201
+  },
+  {
+   "text": "Russia,",
+   "s": 4.627,
+   "e": 4.949
+  },
+  {
+   "text": "America and Britain promised to respect its borders.",
+   "s": 5.13,
+   "e": 7.503
+  },
+  {
+   "text": "Twenty years later,",
+   "s": 7.912,
+   "e": 8.599
+  },
+  {
+   "text": "in twenty fourteen,",
+   "s": 8.794,
+   "e": 9.626
+  },
+  {
+   "text": "Russia took Crimea.",
+   "s": 9.933,
+   "e": 10.716
+  },
+  {
+   "text": "Then,",
+   "s": 11.094,
+   "e": 11.398
+  },
+  {
+   "text": "on February twenty-fourth,",
+   "s": 11.582,
+   "e": 12.745
+  },
+  {
+   "text": "twenty twenty-two,",
+   "s": 12.92,
+   "e": 13.568
+  },
+  {
+   "text": "Russian tanks invaded from three sides.",
+   "s": 13.734,
+   "e": 15.439
+  },
+  {
+   "text": "Their main target was the capital, Kyiv.",
+   "s": 15.847,
+   "e": 17.527
+  },
+  {
+   "text": "A Russian convoy sixty-four kilometers long rolled toward the city.",
+   "s": 17.953,
+   "e": 21.069
+  },
+  {
+   "text": "America offered to fly President Zelenskyy out.",
+   "s": 21.473,
+   "e": 23.48
+  },
+  {
+   "text": "He answered:",
+   "s": 23.909,
+   "e": 24.291
+  },
+  {
+   "text": "\"I need ammunition,",
+   "s": 24.62,
+   "e": 25.353
+  },
+  {
+   "text": "not a ride.\"",
+   "s": 25.646,
+   "e": 26.133
+  },
+  {
+   "text": "The giant convoy barely moved,",
+   "s": 26.543,
+   "e": 27.987
+  },
+  {
+   "text": "and by April,",
+   "s": 28.152,
+   "e": 28.823
+  },
+  {
+   "text": "Russia retreated from Kyiv.",
+   "s": 29.036,
+   "e": 30.155
+  },
+  {
+   "text": "But in the east,",
+   "s": 30.587,
+   "e": 31.129
+  },
+  {
+   "text": "Mariupol was besieged for almost three months.",
+   "s": 31.262,
+   "e": 33.494
+  },
+  {
+   "text": "The last defenders held out inside a giant steel plant,",
+   "s": 33.923,
+   "e": 36.333
+  },
+  {
+   "text": "Azovstal.",
+   "s": 36.465,
+   "e": 36.99
+  },
+  {
+   "text": "When they surrendered in May,",
+   "s": 37.403,
+   "e": 38.354
+  },
+  {
+   "text": "the city was in ruins.",
+   "s": 38.495,
+   "e": 39.42
+  },
+  {
+   "text": "In late twenty twenty-two, Ukraine struck back and liberated Kherson.",
+   "s": 39.827,
+   "e": 42.779
+  },
+  {
+   "text": "Then the front froze into trenches, like a world war.",
+   "s": 43.188,
+   "e": 45.402
+  },
+  {
+   "text": "Drones became the new weapon,",
+   "s": 45.81,
+   "e": 47.008
+  },
+  {
+   "text": "even sinking Russian warships.",
+   "s": 47.254,
+   "e": 48.53
+  },
+  {
+   "text": "Hundreds of thousands of soldiers have been killed or wounded.",
+   "s": 48.946,
+   "e": 51.41
+  },
+  {
+   "text": "And millions of Ukrainians fled their homes.",
+   "s": 51.817,
+   "e": 53.572
+  },
+  {
+   "text": "Today, Russia occupies about a fifth of Ukraine.",
+   "s": 53.985,
+   "e": 56.082
+  },
+  {
+   "text": "Peace talks have stalled...",
+   "s": 56.465,
+   "e": 57.318
+  },
+  {
+   "text": "and the war is still going.",
+   "s": 57.63,
+   "e": 58.554
+  }
+ ]
+}
