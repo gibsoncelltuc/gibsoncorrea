@@ -54,11 +54,11 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b5 - Um comboio russo de 64 quilômetros seguiu rumo à cidade.
 - Cenario: v_ruaen_estrada | luz: golden | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
-- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
-- Personagens principais (2): RUS (variante 0, expressao bored); RUS (variante 1, expressao annoyed)
-- Animacao: conversar | interacao: avanca e o outro recua
-- Objetos/modelos: kit/v_ruaen_caminhao
+- Camera: wide = ABERTO fixo
+- Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
+- Personagens principais (2): RUS (variante 0, expressao bored); RUS (variante 1, expressao annoyed) | multidao: 6 de RUS
+- Animacao: conversar
+- Objetos/modelos: kit/v_ruaen_caminhao, kit/v_ruaen_tanque
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cidade, comboio
 - RISCOS: nenhum
 
@@ -84,10 +84,10 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b8 - Mas lá no leste, Mariupol ficou cercada por quase três meses.
 - Cenario: v_ruaen_mariupol | luz: golden | clima: limpo
-- Camera: reveal = ABERTO: grua subindo e abrindo para mostrar o lugar (tomada continua)
-- Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
-- Personagens principais (1): UKR (variante 0, expressao worried) | multidao: 6 de UKR
-- Animacao: -
+- Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
+- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
+- Personagens principais (1): UKR (variante 0, expressao worried)
+- Animacao: conversar
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): leste
 - RISCOS: nenhum
@@ -97,7 +97,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: low = camera baixa, dramatica (virada)
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (2): UKR (variante 0, expressao determined); UKR (variante 1, expressao stern)
-- Animacao: conversar | interacao: o outro se aproxima
+- Animacao: conversar | interacao: avanca e o outro recua
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): enorme, ultimos
 - RISCOS: nenhum
@@ -107,7 +107,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (2): UKR (variante 0, expressao sad); UKR (variante 1, expressao sad)
-- Animacao: conversar | interacao: insiste
+- Animacao: conversar | interacao: o outro se aproxima
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cidade
 - RISCOS: nenhum
@@ -147,7 +147,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (2): UKR (variante 0, expressao sad); UKR (variante 1, expressao worried) | multidao: 5 de UKR
-- Animacao: conversar | interacao: cochichar
+- Animacao: conversar | interacao: insiste
 - Objetos/modelos: kit/v_ruaen_drone
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): milhares, soldados
 - RISCOS: nenhum
@@ -167,7 +167,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (3): UKR (variante 0, expressao stern); UKR (variante 1, expressao determined); UKR (variante 2, expressao worried)
-- Animacao: conversar | interacao: susto
+- Animacao: conversar | interacao: cochichar
 - Objetos/modelos: nature/picket_fence
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): ucrania
 - RISCOS: nenhum
@@ -187,7 +187,7 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
-kit/v_ruaen_tanque | b3 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/v_ruaen_tanque | b3, b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_ruaen_caminhao | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 war/sandbags | b12 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_ruaen_drone_naval | b13 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
@@ -196,8 +196,8 @@ nature/picket_fence | b16 | pronto | conferir na folha de contato se le bem; se 
 
 
 ## Video inteiro
-- Objeto heroi: - | grandes momentos: b3, b12 | planos abertos: 5 | mistura: close 15% | medio 68% | aberto 17% | detalhe 0%
-- Interacoes: b0 entregar, b2 vai ate o outro, b3 aproxima-se, b5 avanca e o outro recua, b6 discutir, b9 o outro se aproxima, b10 insiste, b11 pular, b14 cochichar, b16 susto
+- Objeto heroi: - | grandes momentos: b3, b12 | planos abertos: 5 | mistura: close 15% | medio 66% | aberto 19% | detalhe 0%
+- Interacoes: b0 entregar, b2 vai ate o outro, b3 aproxima-se, b6 discutir, b9 avanca e o outro recua, b10 o outro se aproxima, b11 pular, b14 insiste, b16 cochichar
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar

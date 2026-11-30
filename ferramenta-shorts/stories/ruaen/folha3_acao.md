@@ -53,15 +53,14 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 |---|---|---|---|---|
 | 1 | - | MAPA | KYIV | OK |
 
-## Cena b5 - 18.0s a 20.8s - 10 palavras - plano two
+## Cena b5 - 18.0s a 20.8s - 10 palavras - plano wide
 > "Um comboio russo de 64 quilômetros seguiu rumo à cidade."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | seguiu (20.0s) | ACAO: g_seguiu | g_seguiu | OK |
-| 2 | - | INTERACAO | avanca e o outro recua | OK |
-| 3 | - | ATUACAO | conversar | OK |
-| 4 | - | PLACA | 64 KM | OK |
+| 2 | - | ATUACAO | conversar | OK |
+| 3 | - | PLACA | 64 KM | OK |
 
 ## Cena b6 - 21.5s a 26.0s - 15 palavras - plano two
 > "A América ofereceu levar Zelensky de lá. Ele respondeu: "Preciso de munição, não de carona.""
@@ -83,12 +82,13 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 3 | - | ATUACAO | comemorar | OK |
 | 4 | - | PLACA | APRIL 2022 | OK |
 
-## Cena b8 - 30.6s a 33.3s - 11 palavras - plano reveal
+## Cena b8 - 30.6s a 33.3s - 11 palavras - plano group
 > "Mas lá no leste, Mariupol ficou cercada por quase três meses."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | - | MAPA | MARIUPOL | OK |
+| 1 | - | ATUACAO | conversar | OK |
+| 2 | - | MAPA | MARIUPOL | OK |
 
 ## Cena b9 - 33.9s a 36.5s - 11 palavras - plano low
 > "Os últimos defensores resistiram lá dentro de uma enorme siderúrgica, Azovstal."
@@ -96,7 +96,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | resistiram (34.9s) | ACAO: g_resistir | g_resistir | OK |
-| 2 | - | INTERACAO | o outro se aproxima | OK |
+| 2 | - | INTERACAO | avanca e o outro recua | OK |
 | 3 | - | ATUACAO | conversar | OK |
 
 ## Cena b10 - 37.4s a 39.3s - 10 palavras - plano two
@@ -105,7 +105,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | renderam (37.6s) | ACAO: rende | maos para cima (rendicao) | OK |
-| 2 | - | INTERACAO | insiste | OK |
+| 2 | - | INTERACAO | o outro se aproxima | OK |
 | 3 | - | ATUACAO | conversar | OK |
 | 4 | - | PLACA | MAY 2022 | OK |
 
@@ -142,7 +142,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | mortos (50.6s) | EFEITO: puff | fumaca + som | OK |
-| 2 | - | INTERACAO | cochichar | OK |
+| 2 | - | INTERACAO | insiste | OK |
 | 3 | - | ATUACAO | conversar | OK |
 
 ## Cena b15 - 51.8s a 53.3s - 7 palavras - plano track
@@ -157,7 +157,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | - | INTERACAO | susto | OK |
+| 1 | - | INTERACAO | cochichar | OK |
 | 2 | - | ATUACAO | conversar | OK |
 | 3 | - | MAPA | UKRAINE | OK |
 | 4 | - | PLACA | ~20% | OK |
