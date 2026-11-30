@@ -4,7 +4,7 @@ const X = 32000, DK = 6; const X_v_wif_titanic_deck = 30000; const X_v_wif_titan
 const WS = (i, off = 0) => TIMING.words[Math.min(i, TIMING.words.length - 1)][0] + off;   // frame em que a palavra de indice i comeca
 const A = [0, WS(19, -3), WS(32, -3), WS(48, -3), WS(62, -3), WS(76, -3), WS(91, -3), WS(105, -3), WS(120, -3), WS(138, -3), WS(154, -3), WS(173, -3), WS(190, -3), TOTAL_F()];
 const SPEC = {
-  id: "wif_titanic", exp: 1.0, vseed: 5, pers: {}, cutLen: 54, dissolveN: 7, glideN: 20, creep: 0.003, total: TOTAL_F(), sets: ["v_wif_titanic_mar", "v_wif_titanic_deck", "v_wif_titanic_londres", "v_wif_titanic_ny", "v_wif_titanic_patrulha"], setx: { v_wif_titanic_mar: X, v_wif_titanic_deck: X_v_wif_titanic_deck, v_wif_titanic_londres: X_v_wif_titanic_londres, v_wif_titanic_ny: X_v_wif_titanic_ny, v_wif_titanic_patrulha: X_v_wif_titanic_patrulha },
+  id: "wif_titanic", exp: 1.761, cinf: 1.5, vseed: 5, pers: {}, cutLen: 54, dissolveN: 7, glideN: 20, creep: 0.003, total: TOTAL_F(), sets: ["v_wif_titanic_mar", "v_wif_titanic_deck", "v_wif_titanic_londres", "v_wif_titanic_ny", "v_wif_titanic_patrulha"], setx: { v_wif_titanic_mar: X, v_wif_titanic_deck: X_v_wif_titanic_deck, v_wif_titanic_londres: X_v_wif_titanic_londres, v_wif_titanic_ny: X_v_wif_titanic_ny, v_wif_titanic_patrulha: X_v_wif_titanic_patrulha },
   outfits: { PRO: (v = 0, e = {}) => ({ _id: "pro", jacket: "#f4f1e8", pants: "#3b3f52", boots: "#1b1b1f", hat: "hair", hair: "#5a3a22", glasses: true, tie: "#3b3f52", skin: ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][v % 4], ...(((v + 241) % 6 === 4 && false) ? { glasses: true } : {}), ...(([1, 5].includes((v + 241) % 6) && true) ? { beard: ['#3a2a1f', '#6b4a2a', '#8a8a86'][(v + 3) % 3] } : {}), ...((((v + 241) % 6 === 3) && true) ? { moustache: ['#4a3020', '#2a201a', '#8a8a86'][v % 3] } : {}), ...e }),
     OFC: (v = 0, e = {}) => ({ _id: "ofc", jacket: "#1d2436", pants: "#1d2436", boots: "#1b1b1f", hat: "cap", cap: "#f4f1e8", buttons: "#e8c45a", beard: "#e8e8e8", skin: ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][v % 4], ...(((v + 216) % 6 === 4 && true) ? { glasses: true } : {}), ...(([1, 5].includes((v + 216) % 6) && false) ? { beard: ['#3a2a1f', '#6b4a2a', '#8a8a86'][(v + 3) % 3] } : {}), ...((((v + 216) % 6 === 3) && true) ? { moustache: ['#4a3020', '#2a201a', '#8a8a86'][v % 3] } : {}), ...e }),
     VIG: (v = 0, e = {}) => ({ _id: "vig", jacket: "#26303f", pants: "#e8e0c8", boots: "#1b1b1f", hat: "cap", cap: "#26303f", beard: "#3a2a1f", skin: ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067"][v % 4], ...(((v + 230) % 6 === 4 && true) ? { glasses: true } : {}), ...(([1, 5].includes((v + 230) % 6) && false) ? { beard: ['#3a2a1f', '#6b4a2a', '#8a8a86'][(v + 3) % 3] } : {}), ...((((v + 230) % 6 === 3) && true) ? { moustache: ['#4a3020', '#2a201a', '#8a8a86'][v % 3] } : {}), ...e }),
@@ -31,4 +31,4 @@ const SPEC = {
   ],
 };
 
-// FOLHA3 7b7d4d472469 38 acoes=38 faltando=0
+// FOLHA3 8bfe24cb9b6f 38 acoes=38 faltando=0

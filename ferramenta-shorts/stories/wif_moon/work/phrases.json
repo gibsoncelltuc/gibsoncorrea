@@ -1,0 +1,351 @@
+{
+ "duration": 58.56,
+ "frames30": 1757,
+ "source": "silence-align (cost 0.92)",
+ "segments": [
+  [
+   0.226917,
+   0.763542
+  ],
+  [
+   1.19925,
+   2.86858
+  ],
+  [
+   3.28292,
+   4.05887
+  ],
+  [
+   4.48663,
+   5.62212
+  ],
+  [
+   6.05933,
+   7.65392
+  ],
+  [
+   8.09454,
+   8.73367
+  ],
+  [
+   9.16237,
+   9.51929
+  ],
+  [
+   9.89875,
+   10.3382
+  ],
+  [
+   10.7792,
+   12.018
+  ],
+  [
+   12.4448,
+   12.7722
+  ],
+  [
+   13.0819,
+   14.3486
+  ],
+  [
+   14.7751,
+   15.3888
+  ],
+  [
+   15.8214,
+   17.2039
+  ],
+  [
+   17.6173,
+   17.9481
+  ],
+  [
+   18.2922,
+   19.6462
+  ],
+  [
+   20.1156,
+   21.3314
+  ],
+  [
+   21.763,
+   24.4381
+  ],
+  [
+   24.8754,
+   26.8953
+  ],
+  [
+   27.1869,
+   28.3712
+  ],
+  [
+   28.8242,
+   29.5447
+  ],
+  [
+   29.7511,
+   30.9435
+  ],
+  [
+   31.3576,
+   32.82
+  ],
+  [
+   33.0931,
+   34.3945
+  ],
+  [
+   34.8076,
+   35.1769
+  ],
+  [
+   35.4472,
+   36.5507
+  ],
+  [
+   36.8145,
+   37.4495
+  ],
+  [
+   37.7153,
+   39.7023
+  ],
+  [
+   40.1214,
+   41.123
+  ],
+  [
+   41.4025,
+   43.7657
+  ],
+  [
+   44.1875,
+   45.665
+  ],
+  [
+   45.9009,
+   47.9312
+  ],
+  [
+   48.3401,
+   48.821
+  ],
+  [
+   49.1223,
+   49.9291
+  ],
+  [
+   50.3753,
+   52.7071
+  ],
+  [
+   53.1495,
+   53.5598
+  ],
+  [
+   53.9151,
+   54.9263
+  ],
+  [
+   55.3623,
+   57.1284
+  ],
+  [
+   57.5633,
+   58.2453
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Look up tonight.",
+   "s": 0.227,
+   "e": 0.764
+  },
+  {
+   "text": "Now imagine the Moon is simply gone.",
+   "s": 1.199,
+   "e": 2.869
+  },
+  {
+   "text": "What would happen to Earth?",
+   "s": 3.283,
+   "e": 4.059
+  },
+  {
+   "text": "The first change is instant.",
+   "s": 4.487,
+   "e": 5.622
+  },
+  {
+   "text": "The last one could wipe out the seasons.",
+   "s": 6.059,
+   "e": 7.654
+  },
+  {
+   "text": "Stay to the end.",
+   "s": 8.095,
+   "e": 8.734
+  },
+  {
+   "text": "Night one:",
+   "s": 9.162,
+   "e": 9.519
+  },
+  {
+   "text": "darkness.",
+   "s": 9.899,
+   "e": 10.338
+  },
+  {
+   "text": "A full moon lights up the night.",
+   "s": 10.779,
+   "e": 12.018
+  },
+  {
+   "text": "Without it,",
+   "s": 12.445,
+   "e": 12.772
+  },
+  {
+   "text": "nights turn black as a cave.",
+   "s": 13.082,
+   "e": 14.349
+  },
+  {
+   "text": "Then the oceans.",
+   "s": 14.775,
+   "e": 15.389
+  },
+  {
+   "text": "The Moon drives most of the tides.",
+   "s": 15.821,
+   "e": 17.204
+  },
+  {
+   "text": "Without it,",
+   "s": 17.617,
+   "e": 17.948
+  },
+  {
+   "text": "tides would shrink to about a third.",
+   "s": 18.292,
+   "e": 19.646
+  },
+  {
+   "text": "Corals spawn by moonlight.",
+   "s": 20.116,
+   "e": 21.331
+  },
+  {
+   "text": "Birds and fish that follow the tides would be thrown into chaos.",
+   "s": 21.763,
+   "e": 24.438
+  },
+  {
+   "text": "Eight billion people would look up at an empty sky,",
+   "s": 24.875,
+   "e": 26.895
+  },
+  {
+   "text": "and the night would never be the same.",
+   "s": 27.187,
+   "e": 28.371
+  },
+  {
+   "text": "But here's the twist:",
+   "s": 28.824,
+   "e": 29.545
+  },
+  {
+   "text": "the scariest part is slow.",
+   "s": 29.751,
+   "e": 30.944
+  },
+  {
+   "text": "The Moon keeps Earth's tilt steady,",
+   "s": 31.358,
+   "e": 32.82
+  },
+  {
+   "text": "like a hand on a spinning top.",
+   "s": 33.093,
+   "e": 34.395
+  },
+  {
+   "text": "Without it,",
+   "s": 34.808,
+   "e": 35.177
+  },
+  {
+   "text": "over millions of years,",
+   "s": 35.447,
+   "e": 36.551
+  },
+  {
+   "text": "Earth could wobble,",
+   "s": 36.815,
+   "e": 37.45
+  },
+  {
+   "text": "and seasons could swing from scorching to frozen.",
+   "s": 37.715,
+   "e": 39.702
+  },
+  {
+   "text": "Mars has no big moon,",
+   "s": 40.121,
+   "e": 41.123
+  },
+  {
+   "text": "and its tilt has swung wildly over millions of years.",
+   "s": 41.403,
+   "e": 43.766
+  },
+  {
+   "text": "And our days would stop getting longer,",
+   "s": 44.188,
+   "e": 45.665
+  },
+  {
+   "text": "because the Moon is slowly braking Earth's spin.",
+   "s": 45.901,
+   "e": 47.931
+  },
+  {
+   "text": "Good news:",
+   "s": 48.34,
+   "e": 48.821
+  },
+  {
+   "text": "the Moon isn't leaving.",
+   "s": 49.122,
+   "e": 49.929
+  },
+  {
+   "text": "It drifts away just under four centimeters a year.",
+   "s": 50.375,
+   "e": 52.707
+  },
+  {
+   "text": "So tonight,",
+   "s": 53.15,
+   "e": 53.56
+  },
+  {
+   "text": "look up and say thanks.",
+   "s": 53.915,
+   "e": 54.926
+  },
+  {
+   "text": "That rock is holding our whole world steady.",
+   "s": 55.362,
+   "e": 57.128
+  },
+  {
+   "text": "Follow for more.",
+   "s": 57.563,
+   "e": 58.245
+  }
+ ]
+}

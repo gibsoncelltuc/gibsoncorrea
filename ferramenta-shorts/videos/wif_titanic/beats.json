@@ -6,7 +6,7 @@
  "mood": "playful",
  "light": "day",
  "grao": 0.05,
- "exp": 1.0,
+ "exp": 1.25,
  "farda_auto": false,
  "ep": 1,
  "title": "What If the Titanic Never Sank?",
@@ -151,7 +151,7 @@
    ],
    "say": "Stay to the end, because the real answer is stranger than the sinking.",
    "lexico": "Fica até o fim: a resposta real é mais estranha que o naufrágio.",
-   "hora": "noite"
+   "light": "pordosol"
   },
   {
    "set": "v_wif_titanic_mar",
@@ -321,10 +321,10 @@
    "sfx": [
     "ding@40"
    ],
-   "hora": "noite",
    "verbos_ok": [
     "raspa"
-   ]
+   ],
+   "light": "pordosol"
   },
   {
    "set": "v_wif_titanic_ny",
@@ -487,5 +487,6 @@
     ]
    ]
   }
- ]
+ ],
+ "cinf": 1.5
 }

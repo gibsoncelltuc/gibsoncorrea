@@ -603,6 +603,155 @@ SETDEF['v_ruaen_mar'] = (X) => {   // Mar Negro: mar aberto, ondas, cais de conc
   groundPlane(X, 4, 300, 24, toon({ color: '#9a9a96' }), DECK, 8); add(box(300, 1.4, 1), toon({ color: '#7a7a76' }), X, DECK - 0.5, -8.2, world); _rumar(X, -9, 400, 300, '#2f5f80', -1.6);
   libInst(_ru('corveta'), X + 6, DECK - 1.6, -34, -0.2, 1.1); _rucol(X, -220, ['#7d8a96', '#8a96a0']);
 };
+// CENARIOS EXCLUSIVOS do video wif_hole (What If EP 03 - cavar ate o outro lado da Terra). Fonte: referencias/wif_hole/folha4_pesquisa.md
+// quintal de suburbio americano (o buraco e a pa), poco superprofundo de Kola (Artico russo), mina de ouro funda, caverna do nucleo, Oceano Indico.
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _wh = (n) => 'kit/v_wif_hole_' + n;
+SET_ASSETS.v_wif_hole_quintal = [_wh('casa'), _wh('cerca'), _wh('buraco')];
+SET_ASSETS.v_wif_hole_kola = [_wh('torre')];
+SET_ASSETS.v_wif_hole_mina = [_wh('mina'), _wh('vagoneta')];
+SET_ASSETS.v_wif_hole_nucleo = [_wh('nucleo')];
+SET_ASSETS.v_wif_hole_oceano = [];
+const _whmar = (X, z, w, d, col = '#1f6f9a', y = -1.2) => { groundPlane(X, z - d / 2, w, d, toon({ color: col }), DECK + y, 8);
+  for (let i = 0; i < 50; i++) { const m = add(box(3 + (i % 3) * 2, 0.05, 0.14), toon({ color: '#e0f0f8' }), X - 110 + (i * 43) % 220, DECK + y + 0.05, z - 2 - (i * 13) % (d * 0.7), world, { cast: false }); m.userData.wv = i + 1500; } };
+SETDEF['v_wif_hole_quintal'] = (X) => {   // quintal de suburbio: grama, casa com varanda, cerca branca, arvores, o buraco com o monte de terra
+  groundPlane(X, 0, 300, 120, toon({ color: '#6a9a4a' }), DECK, 8); makeTufts(X, -2, 60, 20, 500, ['#5a8a3a', '#7aaa5a', '#4f7a3a'], () => true, 0.3);
+  libInst(_wh('casa'), X + 4, DECK, -18, 0, 1.0);
+  for (let i = 0; i < 6; i++) libInst(_wh('cerca'), X - 30 + i * 10, DECK, -9, 0, 1.0);
+  libInst(_wh('buraco'), X - 6, DECK, -4, 0, 1.0);
+  const r = P.rng(4); for (let i = 0; i < 6; i++) { const x = X - 40 + i * 16 + r() * 4, z = -26 - r() * 10, h = 5 + r() * 3; add(new THREE.CylinderGeometry(0.3, 0.4, h, 7), toon({ color: '#6a4a32' }), x, DECK + h / 2, z, world); const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: i % 2 ? '#4f7a3a' : '#5e8a42' }), x, DECK + h + 1.5, z, world); m.scale.set(3.4, 3, 3.4); }
+};
+SETDEF['v_wif_hole_kola'] = (X) => {   // Peninsula de Kola (1970-1992): neve, galpao e torre do poco SG-3, tundra
+  groundPlane(X, 0, 300, 120, toon({ color: '#eef2f6' }), DECK, 8); libInst(_wh('torre'), X + 4, DECK, -26, 0, 1.0);
+  for (let i = 0; i < 4; i++) add(box(6, 3, 4), toon({ color: '#9a7a5a' }), X - 40 + i * 9, DECK + 1.5, -18 - (i % 2) * 4, world);
+  const r = P.rng(6); for (let i = 0; i < 9; i++) { const m = add(new THREE.ConeGeometry(1, 1, 7), toon({ color: '#d8e2ec' }), X - 300 + i * 70 + r() * 20, DECK - 2, -160 - r() * 40, world, { cast: false }); m.scale.set(60 + r() * 30, 14 + r() * 10, 40); m.position.y += m.scale.y / 2; }
+};
+SETDEF['v_wif_hole_mina'] = (X) => {   // mina de ouro a 4 km (Mponeng): tunel de rocha, escoras, luzes, duto e ventilador gigante de resfriamento
+  groundPlane(X, -2, 60, 30, toon({ color: '#5a4e44' }), DECK, 10); libInst(_wh('mina'), X, DECK, -8, 0, 1.0);
+  libInst(_wh('vagoneta'), X - 8, DECK, -4.5, 0, 1.0); add(box(60, 0.4, 30), toon({ color: '#3a322c' }), X, DECK + 6.4, -2, world);
+};
+SETDEF['v_wif_hole_nucleo'] = (X) => {   // o centro da Terra imaginado: caverna escura com rachaduras de lava e poca incandescente
+  groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -8, 0, 1.0);
+  add(box(60, 0.4, 30), toon({ color: '#2a140e' }), X, DECK + 9, -2, world);
+};
+SETDEF['v_wif_hole_oceano'] = (X) => {   // Oceano Indico (o outro lado dos EUA): plataforma flutuante de madeira no mar aberto
+  groundPlane(X, 3, 40, 14, toon({ color: '#a8865a' }), DECK, 8); for (let i = 0; i < 20; i++) add(box(0.05, 0.02, 14), toon({ color: '#8a6a44' }), X - 20 + i * 2, DECK + 0.01, 3, world, { cast: false });
+  _whmar(X, -4, 600, 400); add(box(600, 0.01, 30), toon({ color: '#1f6f9a' }), X, DECK - 1.2, 25, world, { cast: false });
+};
+// CENARIOS EXCLUSIVOS do video wif_humans (What If EP 04 - os humanos sumindo). Fonte: referencias/wif_humans/folha4_pesquisa.md
+// avenida de cidade grande (carros parados, semaforos), metro de Nova York inundado, Pripyat/Chernobyl (roda-gigante, predios, floresta),
+// cidade em ruinas tomada pelo mato com ponte de aco caida, Gize (piramides no deserto).
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _wu = (n) => 'kit/v_wif_humans_' + n;
+SET_ASSETS.v_wif_humans_cidade = [_wu('arranha'), _wu('carro'), _wu('semaforo')];
+SET_ASSETS.v_wif_humans_metro = [_wu('metro'), _wu('vagao')];
+SET_ASSETS.v_wif_humans_floresta = [_wu('roda'), _wu('predio')];
+SET_ASSETS.v_wif_humans_mata = [_wu('ruina'), _wu('ponte'), _wu('carro')];
+SET_ASSETS.v_wif_humans_giza = ['kit/marco_piramides'];
+const _wuarv = (X, z, n, w, seed, cols) => { const r = P.rng(seed); for (let i = 0; i < n; i++) { const x = X + (r() - 0.5) * w, zz = z - r() * 20, h = 4 + r() * 5; add(new THREE.CylinderGeometry(0.22, 0.34, h, 7), toon({ color: '#5e4a3a' }), x, DECK + h / 2, zz, world);
+  for (let k = 0; k < 3; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: cols[(i + k) % cols.length] }), x + (k - 1) * 1.2, DECK + h + 0.5 + (k % 2), zz, world); m.scale.setScalar(2 + r() * 1.2); } } };
+SETDEF['v_wif_humans_cidade'] = (X) => {   // avenida de cidade grande hoje: asfalto, faixa, arranha-ceus de vidro, carros e semaforos
+  groundPlane(X, 2, 300, 50, toon({ color: '#4a4a4e' }), DECK, 8); groundPlane(X, -8, 300, 4, toon({ color: '#a8a29a' }), DECK + 0.02, 8);
+  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -4.5, world, { cast: false });
+  for (let i = 0; i < 9; i++) libInst(_wu('arranha'), X - 64 + i * 16, DECK, -20 - (i % 3) * 8, 0, 0.9 + (i % 3) * 0.2);
+  for (const [x, z, r] of [[-22, -5.5, 1.57], [-12, -3.4, -1.57], [16, -5.5, 1.57], [26, -3.4, -1.57]]) libInst(_wu('carro'), X + x, DECK, z, r, 1.0);
+  for (const x of [-16, 20]) libInst(_wu('semaforo'), X + x, DECK, -8.4, 0, 1.0);
+};
+SETDEF['v_wif_humans_metro'] = (X) => {   // estacao do metro de Nova York: plataforma de azulejo, pilares de aco, vagao parado, agua subindo
+  groundPlane(X, 0, 60, 16, toon({ color: '#8a8478' }), DECK, 10); libInst(_wu('metro'), X, DECK, -6, 0, 1.0); libInst(_wu('vagao'), X - 4, DECK - 1.2, -8.5, 0, 1.0);
+  groundPlane(X, -8.5, 60, 4, toon({ color: '#2f4a5a' }), DECK - 0.6, 8);
+};
+SETDEF['v_wif_humans_floresta'] = (X) => {   // Pripyat (abandonada em 1986): predios de paineis, roda-gigante amarela, floresta tomando tudo
+  groundPlane(X, 0, 300, 120, toon({ color: '#6a7a4a' }), DECK, 8); makeTufts(X, -2, 80, 24, 700, ['#7a8a4a', '#8a9a5a', '#5a6a3a'], () => true, 0.5);
+  libInst(_wu('roda'), X + 20, DECK, -34, 0.3, 1.0);
+  for (let i = 0; i < 4; i++) libInst(_wu('predio'), X - 56 + i * 26, DECK, -56 - (i % 2) * 10, 0, 1.0);
+  _wuarv(X, -14, 26, 140, 21, ['#4f7a3a', '#5e8a42', '#3f6a2e']);
+};
+SETDEF['v_wif_humans_mata'] = (X) => {   // a mesma cidade depois de decadas: asfalto rachado, mato, carros enferrujados, predios cobertos de verde, ponte de aco caida
+  groundPlane(X, 2, 300, 50, toon({ color: '#5a5a50' }), DECK, 8); makeTufts(X, -2, 90, 24, 900, ['#5a8a3a', '#6a9a4a', '#4f7a3a'], () => true, 0.6);
+  for (let i = 0; i < 6; i++) libInst(_wu('ruina'), X - 50 + i * 20, DECK, -24 - (i % 2) * 8, 0, 1.0);
+  libInst(_wu('ponte'), X + 10, DECK, -60, 0, 1.4);
+  for (const [x, z, r] of [[-18, -5, 1.4], [14, -4, -1.9]]) libInst(_wu('carro'), X + x, DECK, z, r, 1.0);
+  _wuarv(X, -10, 18, 120, 33, ['#4f7a3a', '#5e8a42', '#6a9a4a']);
+};
+SETDEF['v_wif_humans_giza'] = (X) => {   // planalto de Gize: areia, as tres piramides, nenhum turista
+  groundPlane(X, 0, 300, 120, toon({ color: '#dcc48e' }), DECK, 8);
+  libInst('kit/marco_piramides', X + 6, DECK, -70, 0, 1.6);
+  const r = P.rng(12); for (let i = 0; i < 8; i++) { const m = add(new THREE.SphereGeometry(1, 10, 6), toon({ color: '#d4b880' }), X - 120 + i * 34 + r() * 10, DECK - 1, -30 - r() * 30, world, { cast: false }); m.scale.set(14 + r() * 10, 1.6 + r(), 8); }
+};
+// CENARIOS EXCLUSIVOS do video wif_moon (What If EP 02 - a Lua sumindo). Fonte: referencias/wif_moon/folha4_pesquisa.md
+// praia rochosa com farol (mare), vila de pescadores com barcos encalhados, observatorio por dentro (telescopio), planicie gelada (estacoes extremas).
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _wm = (n) => 'kit/v_wif_moon_' + n;
+SET_ASSETS.v_wif_moon_praia = [_wm('farol'), _wm('barco')];
+SET_ASSETS.v_wif_moon_vila = [_wm('casa'), _wm('barco'), _wm('farol')];
+SET_ASSETS.v_wif_moon_observatorio = [_wm('telescopio'), _wm('parede')];
+SET_ASSETS.v_wif_moon_gelo = [_wm('cupula')];
+const _wmmar = (X, z, w, d, col = '#2a6080', y = -1.2) => { groundPlane(X, z - d / 2, w, d, toon({ color: col }), DECK + y, 8);
+  for (let i = 0; i < 40; i++) { const m = add(box(3 + (i % 3) * 2, 0.04, 0.12), toon({ color: '#d8ecf5' }), X - 100 + (i * 41) % 200, DECK + y + 0.05, z - 2 - (i * 13) % (d * 0.6), world, { cast: false }); m.userData.wv = i + 1400; } };
+const _wmpedras = (X, z, n, seed, col = '#6a6660') => { const r = P.rng(seed); for (let i = 0; i < n; i++) { const m = add(new THREE.SphereGeometry(1, 9, 6), toon({ color: col }), X + (r() - 0.5) * 120, DECK - 0.4, z - r() * 6, world); m.scale.set(1.5 + r() * 2.5, 0.8 + r(), 1.2 + r() * 2); } };
+SETDEF['v_wif_moon_praia'] = (X) => {   // praia de areia com pedras, mar com espuma, farol listrado na ponta
+  groundPlane(X, 2, 300, 22, toon({ color: '#d8c8a0' }), DECK, 8); groundPlane(X, -8.5, 300, 3, toon({ color: '#b8a880' }), DECK - 0.3, 8);
+  _wmmar(X, -10, 500, 300); _wmpedras(X, -9.5, 14, 3);
+  libInst(_wm('farol'), X + 30, DECK - 0.5, -26, 0, 1.2); libInst(_wm('barco'), X - 18, DECK - 0.3, -8.4, 0.4, 1.0);
+};
+SETDEF['v_wif_moon_vila'] = (X) => {   // vila de pescadores: casas caiadas, cais de madeira, barcos encalhados na mare baixa, farol ao fundo
+  groundPlane(X, 2, 300, 24, toon({ color: '#9a9080' }), DECK, 8); groundPlane(X, -10, 300, 5, toon({ color: '#7a6a58' }), DECK - 0.4, 8);
+  _wmmar(X, -13, 500, 300, '#2f6f8a', -1.4);
+  for (let i = 0; i < 7; i++) libInst(_wm('casa'), X - 48 + i * 15, DECK, -20 - (i % 2) * 5, 0, 1 + (i % 3) * 0.12);
+  for (const [x, r] of [[-20, 0.3], [-6, -0.4], [12, 0.6]]) libInst(_wm('barco'), X + x, DECK - 0.4, -10.5, r, 1.0);
+  libInst(_wm('farol'), X + 44, DECK - 1, -40, 0, 1.1);
+};
+SETDEF['v_wif_moon_observatorio'] = (X) => {   // observatorio por dentro: piso redondo, parede curva escura com mapa de estrelas, telescopio grande
+  groundPlane(X, -2, 50, 30, toon({ color: '#4a4e5a' }), DECK, 10); groundPlane(X, -3, 12, 8, toon({ color: '#2a2e40' }), DECK + 0.01, 2);
+  libInst(_wm('parede'), X, DECK, -10, 0, 1.0); libInst(_wm('telescopio'), X + 7, DECK, -6.5, 0.4, 1.0);
+  add(box(50, 0.4, 30), toon({ color: '#1a1e2a' }), X, DECK + 11, -2, world);
+};
+SETDEF['v_wif_moon_gelo'] = (X) => {   // planicie gelada sem estacoes (eixo da Terra balancando): gelo, montes, cupula do observatorio ao longe
+  groundPlane(X, 0, 300, 120, toon({ color: '#e8eef4' }), DECK, 8);
+  libInst(_wm('cupula'), X + 26, DECK, -40, 0, 1.2);
+  const r = P.rng(9); for (let i = 0; i < 9; i++) { const m = add(new THREE.ConeGeometry(1, 1, 7), toon({ color: i % 2 ? '#c8d4e0' : '#d8e2ec' }), X - 300 + i * 70 + r() * 20, DECK - 2, -150 - r() * 40, world, { cast: false }); m.scale.set(60 + r() * 30, 24 + r() * 20, 40); m.position.y += m.scale.y / 2; }
+};
+// CENARIOS EXCLUSIVOS do video wif_titanic (What If EP 01 - Titanic, 1912). Fonte: referencias/wif_titanic/folha4_pesquisa.md
+// Atlantico Norte a noite (navio + iceberg), conves dos botes, cais de Nova York (Chelsea Piers), salao da conferencia de Londres (1913-14), patrulha do gelo.
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _wt = (n) => 'kit/v_wif_titanic_' + n;
+SET_ASSETS.v_wif_titanic_mar = ['kit/iceberg'];
+SET_ASSETS.v_wif_titanic_deck = [_wt('conves')];
+SET_ASSETS.v_wif_titanic_ny = [_wt('cais'), _wt('predio'), _wt('navio')];
+SET_ASSETS.v_wif_titanic_londres = [_wt('mesa')];
+SET_ASSETS.v_wif_titanic_patrulha = [_wt('patrulha'), 'kit/iceberg'];
+const _wtmar = (X, z, w, d, col = '#1f4a66', y = -1.5) => { groundPlane(X, z - d / 2, w, d, toon({ color: col }), DECK + y, 8);
+  for (let i = 0; i < 46; i++) { const m = add(box(3 + (i % 3) * 2, 0.04, 0.12), toon({ color: '#cfe2ee' }), X - 110 + (i * 43) % 220, DECK + y + 0.05, z - 3 - (i * 17) % (d * 0.7), world, { cast: false }); m.userData.wv = i + 1300; } };
+const _wtcais = (X) => { groundPlane(X, 4, 300, 20, toon({ color: '#7a746c' }), DECK, 8); add(box(300, 1.4, 1), toon({ color: '#5a544c' }), X, DECK - 0.5, -6.2, world); };   // borda do cais / costado
+SETDEF['v_wif_titanic_mar'] = (X) => {   // Atlantico Norte, 14/04/1912: mar calmo, navio iluminado, iceberg a frente (a camera fica num bote/pier baixo)
+  _wtcais(X); _wtmar(X, -7, 500, 320);
+  libInst('kit/iceberg', X + 46, DECK - 1.5, -30, 0.4, 3.2);
+  for (let i = 0; i < 5; i++) libInst('kit/iceberg', X - 80 + i * 40, DECK - 1.5, -140 - (i % 2) * 30, i, 2 + (i % 3));
+};
+SETDEF['v_wif_titanic_deck'] = (X) => {   // conves dos botes: teca, amurada, botes nos turcos, chamines amarelo-palha
+  groundPlane(X, 3, 60, 16, toon({ color: '#a8865a' }), DECK - 0.02, 12); libInst(_wt('conves'), X, DECK, -4, 0, 1.0);
+  _wtmar(X, -20, 500, 300, '#1a3f58', -8);
+};
+SETDEF['v_wif_titanic_ny'] = (X) => {   // Nova York, abril de 1912: cais de Chelsea, galpao de pedra rosada, predios de tijolo, o navio atracado
+  _wtcais(X); _wtmar(X, -7, 500, 200, '#3a6a80');
+  libInst(_wt('navio'), X + 10, DECK - 1.5, -26, 0, 0.9); libInst(_wt('cais'), X - 30, DECK, -14, 0, 0.8);
+  for (let i = 0; i < 8; i++) libInst(_wt('predio'), X - 70 + i * 16, DECK, -70 - (i % 2) * 8, 0, 1 + (i % 3) * 0.25);
+  makeFlag('us', X - 4, DECK + 6, -8, 2.2, 1.2, 6);
+};
+SETDEF['v_wif_titanic_londres'] = (X) => {   // Londres, 1913-14: salao da conferencia SOLAS, paineis de madeira, janelas altas, mesa de feltro verde
+  groundPlane(X, -2, 50, 30, toon({ color: '#6a4a30' }), DECK, 10); groundPlane(X, -3, 14, 8, toon({ color: '#6a1f24' }), DECK + 0.01, 2);
+  add(box(50, 12, 0.4), toon({ color: '#7a5a3a' }), X, DECK + 6, -9, world); add(box(50, 0.4, 30), toon({ color: '#e8e0d0' }), X, DECK + 12, -2, world);
+  for (const s of [-1, 1]) add(box(0.4, 12, 30), toon({ color: '#7a5a3a' }), X + s * 18, DECK + 6, -2, world);
+  for (let i = 0; i < 4; i++) { const x = X - 12 + i * 8; add(box(3, 7, 0.1), toon({ color: '#c8dbe6' }), x, DECK + 6, -8.75, world); add(box(3.4, 0.3, 0.2), toon({ color: '#c9a04a' }), x, DECK + 9.6, -8.7, world); }
+  libInst(_wt('mesa'), X, DECK, -5.0, 0, 1.2);
+  for (const [k, x] of [['uk', -9], ['us', -3], ['france', 3], ['germany_imp', 9]]) makeFlag(k, X + x, DECK + 4.6, -8.2, 1.8, 1.0, 4.4);
+};
+SETDEF['v_wif_titanic_patrulha'] = (X) => {   // Patrulha Internacional do Gelo (desde 1914): cutter branco vigiando icebergs, dia frio
+  _wtcais(X); _wtmar(X, -7, 500, 320, '#2a5f7a');
+  libInst(_wt('patrulha'), X - 8, DECK - 1.5, -34, 0.15, 1.1);
+  for (let i = 0; i < 6; i++) libInst('kit/iceberg', X - 60 + i * 26, DECK - 1.5, -60 - (i % 3) * 25, i, 2 + (i % 2));
+};
 // CENARIOS EXCLUSIVOS do video ww1en - Primeira Guerra Mundial (1914-1918). Fonte: referencias/ww1en/folha4_pesquisa.md
 // Sarajevo (cais Appel e Ponte Latina, 28/06/1914), gabinete imperial, estacao com trem de tropas (agosto/1914), trincheira da Frente Ocidental,
 // tregua de Natal na terra de ninguem (1914), Somme (1916, primeiro tanque), porto da chegada americana (1917), vagao de Compiegne (11/11/1918),

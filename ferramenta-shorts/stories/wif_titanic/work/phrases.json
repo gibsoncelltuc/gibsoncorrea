@@ -1,0 +1,315 @@
+{
+ "duration": 57.864,
+ "frames30": 1736,
+ "source": "silence-align (cost 0.74)",
+ "segments": [
+  [
+   0.224792,
+   2.778
+  ],
+  [
+   3.19058,
+   4.93046
+  ],
+  [
+   5.36088,
+   5.98137
+  ],
+  [
+   6.24258,
+   8.12908
+  ],
+  [
+   8.54067,
+   9.57108
+  ],
+  [
+   9.99242,
+   13.4387
+  ],
+  [
+   13.8617,
+   14.3111
+  ],
+  [
+   14.6525,
+   15.5313
+  ],
+  [
+   15.9678,
+   16.3347
+  ],
+  [
+   16.6222,
+   17.002
+  ],
+  [
+   17.4372,
+   18.1477
+  ],
+  [
+   18.5837,
+   20.726
+  ],
+  [
+   21.076,
+   21.8174
+  ],
+  [
+   22.227,
+   23.6932
+  ],
+  [
+   24.1119,
+   26.0277
+  ],
+  [
+   26.4808,
+   27.0422
+  ],
+  [
+   27.4734,
+   29.2103
+  ],
+  [
+   29.4044,
+   31.1118
+  ],
+  [
+   31.5533,
+   32.1862
+  ],
+  [
+   32.4115,
+   33.3043
+  ],
+  [
+   33.7207,
+   34.242
+  ],
+  [
+   34.5283,
+   35.4984
+  ],
+  [
+   35.9049,
+   36.6442
+  ],
+  [
+   36.8899,
+   37.7184
+  ],
+  [
+   38.1618,
+   40.1406
+  ],
+  [
+   40.5515,
+   41.5121
+  ],
+  [
+   41.6451,
+   43.5753
+  ],
+  [
+   43.8877,
+   45.3395
+  ],
+  [
+   45.7607,
+   47.228
+  ],
+  [
+   47.5465,
+   49.7947
+  ],
+  [
+   50.2296,
+   50.8828
+  ],
+  [
+   51.317,
+   54.5278
+  ],
+  [
+   54.9578,
+   56.6299
+  ],
+  [
+   57.0602,
+   57.57
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "The ship they called unsinkable sank in less than three hours.",
+   "s": 0.225,
+   "e": 2.778
+  },
+  {
+   "text": "But what if Titanic had missed that iceberg?",
+   "s": 3.191,
+   "e": 4.93
+  },
+  {
+   "text": "Stay to the end,",
+   "s": 5.361,
+   "e": 5.981
+  },
+  {
+   "text": "because the real answer is stranger than the sinking.",
+   "s": 6.243,
+   "e": 8.129
+  },
+  {
+   "text": "April nineteen twelve.",
+   "s": 8.541,
+   "e": 9.571
+  },
+  {
+   "text": "Titanic was crossing the Atlantic with more than two thousand people on board.",
+   "s": 9.992,
+   "e": 13.439
+  },
+  {
+   "text": "Near midnight,",
+   "s": 13.862,
+   "e": 14.311
+  },
+  {
+   "text": "the lookout rang the bell:",
+   "s": 14.652,
+   "e": 15.531
+  },
+  {
+   "text": "iceberg,",
+   "s": 15.968,
+   "e": 16.335
+  },
+  {
+   "text": "right ahead!",
+   "s": 16.622,
+   "e": 17.002
+  },
+  {
+   "text": "Too late to turn.",
+   "s": 17.437,
+   "e": 18.148
+  },
+  {
+   "text": "The ice ripped open the hull below the waterline,",
+   "s": 18.584,
+   "e": 20.726
+  },
+  {
+   "text": "and the sea poured in.",
+   "s": 21.076,
+   "e": 21.817
+  },
+  {
+   "text": "There were lifeboats for only half of them.",
+   "s": 22.227,
+   "e": 23.693
+  },
+  {
+   "text": "About fifteen hundred people never came home.",
+   "s": 24.112,
+   "e": 26.028
+  },
+  {
+   "text": "Now rewind.",
+   "s": 26.481,
+   "e": 27.042
+  },
+  {
+   "text": "The officer turns one second earlier,",
+   "s": 27.473,
+   "e": 29.21
+  },
+  {
+   "text": "and Titanic slips past the ice.",
+   "s": 29.404,
+   "e": 31.112
+  },
+  {
+   "text": "Two days later,",
+   "s": 31.553,
+   "e": 32.186
+  },
+  {
+   "text": "she docks in New York.",
+   "s": 32.411,
+   "e": 33.304
+  },
+  {
+   "text": "Crowds cheer,",
+   "s": 33.721,
+   "e": 34.242
+  },
+  {
+   "text": "and the world moves on.",
+   "s": 34.528,
+   "e": 35.498
+  },
+  {
+   "text": "And here's the twist:",
+   "s": 35.905,
+   "e": 36.644
+  },
+  {
+   "text": "that might have been worse.",
+   "s": 36.89,
+   "e": 37.718
+  },
+  {
+   "text": "Because the sinking changed the rules of the sea.",
+   "s": 38.162,
+   "e": 40.141
+  },
+  {
+   "text": "In nineteen fourteen,",
+   "s": 40.551,
+   "e": 41.512
+  },
+  {
+   "text": "nations signed the first great safety treaty:",
+   "s": 41.645,
+   "e": 43.575
+  },
+  {
+   "text": "a lifeboat seat for every person.",
+   "s": 43.888,
+   "e": 45.34
+  },
+  {
+   "text": "Radios had to stay on all night,",
+   "s": 45.761,
+   "e": 47.228
+  },
+  {
+   "text": "and an ice patrol started watching the North Atlantic.",
+   "s": 47.547,
+   "e": 49.795
+  },
+  {
+   "text": "It still does.",
+   "s": 50.23,
+   "e": 50.883
+  },
+  {
+   "text": "So the ship that didn't make it may have saved more lives than any ship that did.",
+   "s": 51.317,
+   "e": 54.528
+  },
+  {
+   "text": "What would you change if you could go back one second?",
+   "s": 54.958,
+   "e": 56.63
+  },
+  {
+   "text": "Tell me below.",
+   "s": 57.06,
+   "e": 57.57
+  }
+ ]
+}
