@@ -1579,7 +1579,7 @@ for k, b in enumerate(beats):
     for e2 in b.get('sfx', []):
         name, _, at = e2.partition('@'); at = int(at) if at else 4
         c2.append(f"{name}(F({a} + {at}))" if name not in ('steps', 'sea', 'gulls', 'birds') else f"{name}(F({a} + {at}), F({e}))")
-for wi, nm in KWSFX: c2.append(f"{nm}(F(int(_W({wi}))))")
+for wi, nm in KWSFX: c2.append(f"{nm}(F(int(_W({wi}))), F(int(_W({wi})) + 45))" if nm in ('steps', 'sea', 'gulls', 'birds') else f"{nm}(F(int(_W({wi}))))")   # 30/11: som de duracao (passos, mar...) precisa do fim; sem ele a mixagem quebrava no fim do render
 # ---------- PRE-PRODUCAO: o que o roteiro pede ANTES de animar (cenario, personagens, objetos, plano e acao de cada cena; o que falta modelar) ----------
 _lib = lambda as_: as_ in ('barrel', 'crate', 'cannon') or as_.startswith('mk/') or os.path.exists(f'web/assets/library/{as_}.glb')
 _pre = ['# Pre-producao - ' + str(B.get('title', ID)), '', 'Leia ANTES de renderizar. Tudo que estiver em "FALTA" deve ser modelado no Blender (blender/make_*.py) ou trocado no roteiro.', '',
