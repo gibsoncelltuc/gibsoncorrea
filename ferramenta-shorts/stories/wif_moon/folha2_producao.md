@@ -62,7 +62,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): pessoas
 - RISCOS: nenhum
 
-## Cena b6 - Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inc...
+## Cena b6 - Mas aqui está a virada: a pior parte é lenta. A Lua mantém estável a i...
 - Cenario: v_wif_moon_observatorio | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
@@ -114,7 +114,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b11 - Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo...
 - Cenario: v_wif_moon_praia | luz: noite | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
+- Camera: close = close no rosto; empurra devagar
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
 - Personagens principais (1): PRO (variante 0, expressao smile)
 - Animacao: reagir
@@ -134,7 +134,7 @@ kit/globe | b6, b7 | pronto (HEROI: aparece em close) | conferir na folha de con
 
 
 ## Video inteiro
-- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 71% | aberto 20% | detalhe 6%
+- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 12% | medio 62% | aberto 20% | detalhe 6%
 - Interacoes: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b6 aproxima-se, b7 tremem de frio, b9 avanca e o outro recua, b10 pular
 - RISCOS GERAIS: nenhum
 

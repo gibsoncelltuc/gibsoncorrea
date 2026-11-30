@@ -57,10 +57,10 @@ Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_moon
 - Funcao na historia: GRANDE MOMENTO
 
 ## Cena b6  (~7.6 s)
-- Narracao: Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inclinação da Terra, como mão num pião.
+- Narracao: Mas aqui está a virada: a pior parte é lenta. A Lua mantém estável a inclinação da Terra, como mão num pião.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: sting@20, ding@60
-- Efeito + som nas palavras-chave: encena: vira (up) @13 -> acao + som de efeito
+- Efeito + som nas palavras-chave: -
 - Efeito visual marcado: ring@20, stars@60
 - Texto na tela: -
 - Funcao na historia: desenvolvimento
@@ -102,10 +102,10 @@ Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_moon
 - Funcao na historia: desenvolvimento
 
 ## Cena b11  (~6.2 s)
-- Narracao: Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo inteiro bem firme. Segue para mais.
+- Narracao: Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo inteiro bem estável. Segue para mais.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: -
-- Efeito + som nas palavras-chave: encena: vira (up) @14 -> acao + som de efeito
+- Efeito + som nas palavras-chave: -
 - Efeito visual marcado: -
 - Texto na tela: -
 - Funcao na historia: FECHO/PIADA FINAL

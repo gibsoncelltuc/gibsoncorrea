@@ -15,7 +15,7 @@ b7 | v_wif_moon_gelo | two | 2 | conversar, INTERAGEM: tremem de frio | kit/glob
 b8 | v_wif_moon_gelo | crowd | 14 | conversar, batalha | - | - | -
 b9 | v_wif_moon_observatorio | two | 2 | conversar, INTERAGEM: avanca e o outro recua | - | - | -
 b10 | v_wif_moon_praia | group | 25 | comemorar, INTERAGEM: pular | kit/v_wif_moon_lua | - | -
-b11 | v_wif_moon_praia | two | 1 | reagir | kit/v_wif_moon_lua | - | -
+b11 | v_wif_moon_praia | close | 1 | reagir | kit/v_wif_moon_lua | - | -
 
 OBJETO HEROI: kit/globe - aparece em 2 cena(s), close nele em 1
 GRANDES MOMENTOS (plano aberto com multidao, efeito e som): 2 -> b5, b8

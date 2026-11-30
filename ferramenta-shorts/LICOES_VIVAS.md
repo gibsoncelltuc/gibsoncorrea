@@ -83,3 +83,4 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - 30/11: pulo com gravidade (y em funcao) agora conta como pulo na fisica (antes 'flutuando').
 - 30/11: placa no 1o beat (WHAT IF) gera 'detalhe' na placa: a camera desce e corta a cabeca do personagem. Use "detalhe": false no beat da placa.
 - 30/11: cenario fechado (caverna/sala com teto) + grande momento (plano aberto que recua d=34, el=30): a camera sai pelo teto. Cenario de grande momento sem teto.
+- 30/11: 'firme' (adjetivo) criava kit/borracha na frente do personagem (Lua b6). Removido de ENC_RES.

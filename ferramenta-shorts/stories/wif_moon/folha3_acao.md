@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - What If EP 02 - What If the Moon Disappeared Tonight? (It Gets Terrifying)
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 12 frases, 30 acoes catalogadas, 30 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 12 frases, 28 acoes catalogadas, 28 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 4.7s - 12 palavras - plano two
@@ -57,13 +57,12 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 3 | - | PLACA | NO MOON | OK |
 
 ## Cena b6 - 33.4s a 39.4s - 22 palavras - plano two
-> "Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inclinação da Terra, como mão num pião."
+> "Mas aqui está a virada: a pior parte é lenta. A Lua mantém estável a inclinação da Terra, como mão num pião."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | firme (37.1s) | ACAO: vira | o material vira o produto, que surge girando em destaque | OK |
-| 2 | - | INTERACAO | aproxima-se | OK |
-| 3 | - | ATUACAO | conversar | OK |
+| 1 | - | INTERACAO | aproxima-se | OK |
+| 2 | - | ATUACAO | conversar | OK |
 
 ## Cena b7 - 40.0s a 45.0s - 17 palavras - plano two
 > "Sem ela, em milhões de anos, a Terra poderia balançar, e estações iriam de escaldantes a congeladas."
@@ -98,11 +97,10 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 2 | - | ATUACAO | comemorar | OK |
 | 3 | - | PLACA | 3.8 CM A YEAR | OK |
 
-## Cena b11 - 60.3s a 65.7s - 18 palavras - plano two
-> "Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo inteiro bem firme. Segue para mais."
+## Cena b11 - 60.3s a 65.7s - 18 palavras - plano close
+> "Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo inteiro bem estável. Segue para mais."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | firme (64.3s) | ACAO: vira | o material vira o produto, que surge girando em destaque | OK |
-| 2 | - | ATUACAO | reagir | OK |
+| 1 | - | ATUACAO | reagir | OK |
 
