@@ -2,7 +2,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { GLTFLoader } from './lib/GLTFLoader.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, ASSETS, SETS_USED, SETX, HEROES } from './story.js';
+import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, fxList, ASSETS, SETS_USED, SETX, HEROES } from './story.js';
 
 const W = (typeof window !== 'undefined' && window.RENDER_W) || 1080, H = (typeof window !== 'undefined' && window.RENDER_H) || 1920;   // previews may render smaller
 const canvas = document.getElementById('c');
@@ -148,7 +148,7 @@ function flagTex(kind) {
     us: () => { for (let i = 0; i < 13; i++) F(i % 2 ? '#fff' : '#c8282f', 0, i * 200 / 13, 380, 200 / 13 + 1); F('#26397a', 0, 0, 160, 108); g.fillStyle = '#fff'; for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(14 + k * 26, 14 + r * 20, 4.2, 0, 7); g.fill(); } },
     uk: () => { F('#1f3d8a', 0, 0, 380, 200); g.strokeStyle = '#fff'; g.lineWidth = 34; g.beginPath(); g.moveTo(0, 0); g.lineTo(380, 200); g.moveTo(380, 0); g.lineTo(0, 200); g.stroke(); g.strokeStyle = '#c8282f'; g.lineWidth = 12; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 56; g.beginPath(); g.moveTo(190, 0); g.lineTo(190, 200); g.moveTo(0, 100); g.lineTo(380, 100); g.stroke(); g.strokeStyle = '#c8282f'; g.lineWidth = 32; g.stroke(); },
     france: () => tri('#2a4a9a', '#ffffff', '#d8282f', true), italy: () => tri('#2f8a4a', '#ffffff', '#d8282f', true), mexico: () => { tri('#1f7a4a', '#ffffff', '#d8282f', true); g.fillStyle = '#9a7a3a'; g.beginPath(); g.arc(190, 100, 22, 0, 7); g.fill(); },
-    germany: () => tri('#1b1b1b', '#d8282f', '#f0c030', false), germany_imp: () => tri('#1b1b1b', '#f4f4f0', '#d8282f', false), austria_hu: () => { F('#1b1b1b', 0, 0, 380, 100); F('#f2c230', 0, 100, 380, 100); }, russia: () => tri('#f4f4f0', '#1f4aa8', '#d8282f', false), serbia: () => tri('#c8282f', '#26397a', '#f4f4f0', false), ukraine: () => { F('#2a5bb8', 0, 0, 380, 100); F('#f6d22e', 0, 100, 380, 100); }, iran: () => tri('#239f40', '#f4f4f0', '#da0000', false), ussr: () => { F('#cc1f1f', 0, 0, 380, 200); g.fillStyle = '#f2c230'; g.fillRect(40, 30, 40, 40); }, japan_old: () => { F('#f4f4f0', 0, 0, 380, 200); g.fillStyle = '#c8282f'; g.beginPath(); g.arc(190, 100, 60, 0, 7); g.fill(); }, poland: () => { F('#ffffff', 0, 0, 380, 100); F('#d8282f', 0, 100, 380, 100); }, spain: () => { F('#d8282f', 0, 0, 380, 50); F('#f0c030', 0, 50, 380, 100); F('#d8282f', 0, 150, 380, 50); },
+    germany: () => tri('#1b1b1b', '#d8282f', '#f0c030', false), germany_imp: () => tri('#1b1b1b', '#f4f4f0', '#d8282f', false), austria_hu: () => { F('#1b1b1b', 0, 0, 380, 100); F('#f2c230', 0, 100, 380, 100); }, russia: () => tri('#f4f4f0', '#1f4aa8', '#d8282f', false), serbia: () => tri('#c8282f', '#26397a', '#f4f4f0', false), ukraine: () => { F('#2a5bb8', 0, 0, 380, 100); F('#f6d22e', 0, 100, 380, 100); }, iran: () => tri('#239f40', '#f4f4f0', '#da0000', false), israel: () => { F('#f4f4f0', 0, 0, 380, 200); F('#1f4fa8', 0, 24, 380, 26); F('#1f4fa8', 0, 150, 380, 26); g.strokeStyle = '#1f4fa8'; g.lineWidth = 9; g.beginPath(); g.moveTo(190, 62); g.lineTo(226, 124); g.lineTo(154, 124); g.closePath(); g.moveTo(190, 138); g.lineTo(154, 76); g.lineTo(226, 76); g.closePath(); g.stroke(); }, pakistan: () => { F('#f4f4f0', 0, 0, 95, 200); F('#01411c', 95, 0, 285, 200); g.fillStyle = '#f4f4f0'; g.beginPath(); g.arc(235, 100, 52, 0, 7); g.fill(); g.fillStyle = '#01411c'; g.beginPath(); g.arc(255, 88, 48, 0, 7); g.fill(); }, qatar: () => { F('#f4f4f0', 0, 0, 120, 200); F('#8a1538', 120, 0, 260, 200); }, ussr: () => { F('#cc1f1f', 0, 0, 380, 200); g.fillStyle = '#f2c230'; g.fillRect(40, 30, 40, 40); }, japan_old: () => { F('#f4f4f0', 0, 0, 380, 200); g.fillStyle = '#c8282f'; g.beginPath(); g.arc(190, 100, 60, 0, 7); g.fill(); }, poland: () => { F('#ffffff', 0, 0, 380, 100); F('#d8282f', 0, 100, 380, 100); }, spain: () => { F('#d8282f', 0, 0, 380, 50); F('#f0c030', 0, 50, 380, 100); F('#d8282f', 0, 150, 380, 50); },
     denmark: () => { F('#d8282f', 0, 0, 380, 200); F('#fff', 110, 0, 36, 200); F('#fff', 0, 82, 380, 36); }, canada: () => { F('#d8282f', 0, 0, 95, 200); F('#fff', 95, 0, 190, 200); F('#d8282f', 285, 0, 95, 200); g.fillStyle = '#d8282f'; g.beginPath(); g.moveTo(190, 40); g.lineTo(212, 90); g.lineTo(250, 80); g.lineTo(220, 118); g.lineTo(232, 160); g.lineTo(190, 135); g.lineTo(148, 160); g.lineTo(160, 118); g.lineTo(130, 80); g.lineTo(168, 90); g.fill(); },
     japan: () => { F('#fff', 0, 0, 380, 200); g.fillStyle = '#d8282f'; g.beginPath(); g.arc(190, 100, 56, 0, 7); g.fill(); }, honduras: () => { F('#2a7ad8', 0, 0, 380, 67); F('#fff', 0, 67, 380, 66); F('#2a7ad8', 0, 133, 380, 67); g.fillStyle = '#2a7ad8'; for (const x of [150, 190, 230]) { g.beginPath(); g.arc(x, 100, 9, 0, 7); g.fill(); } },
     salvador: () => { F('#1f4aa8', 0, 0, 380, 67); F('#fff', 0, 67, 380, 66); F('#1f4aa8', 0, 133, 380, 67); g.fillStyle = '#6aa84a'; g.beginPath(); g.arc(190, 100, 20, 0, 7); g.fill(); }, red: () => F('#c8282f', 0, 0, 380, 200), white: () => F('#ffffff', 0, 0, 380, 200), blue: () => F('#2a4a9a', 0, 0, 380, 200),
@@ -390,6 +390,81 @@ SETDEF.outback = (X) => {
   for (let i = 0; i < 10; i++) libInst('nature/bush', X + (rf() - 0.5) * 160, DECK, 28 + rf() * 20, rf() * 6, 1.1);
   farHills(X, -140, '#c8845a', '#d49a6a', 16, 280);
 };
+// CENARIOS EXCLUSIVOS do video euairan - EUA x Ira (1979-2026). Fonte: referencias/euairan/folha4_pesquisa.md
+// Teera 1979 (embaixada dos EUA e Torre Azadi), Golfo Persico 1988 (plataforma, fragata iraniana, destroier americano), estrada do aeroporto de Bagda 2020,
+// base aerea americana no deserto (Al Asad / Al Udeid), montanha de Fordow, Teera 2026 (Torre Milad), Estreito de Ormuz (petroleiros, porta-avioes, minas),
+// sala de negociacao (mediacao do Paquistao e do Catar, junho de 2026).
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _ir = (n) => 'kit/v_euairan_' + n;
+SET_ASSETS.v_euairan_teera79 = ['embaixada', 'azadi', 'predio2'].map(_ir);
+SET_ASSETS.v_euairan_golfo = ['plataforma', 'fragata_ira', 'destroier'].map(_ir);
+SET_ASSETS.v_euairan_bagda = ['tamareira', 'torre_aeroporto'].map(_ir);
+SET_ASSETS.v_euairan_base = ['hangar', 'patriot', 'bunker', 'tamareira'].map(_ir);
+SET_ASSETS.v_euairan_fordow = ['fordow'].map(_ir);
+SET_ASSETS.v_euairan_teera26 = ['milad', 'predio', 'predio2'].map(_ir);
+SET_ASSETS.v_euairan_ormuz = ['petroleiro', 'porta_avioes', 'mina'].map(_ir);
+SET_ASSETS.v_euairan_paz = ['mesa_paz'].map(_ir);
+const _irchao = (X, z, w, d, col, rep = 8) => groundPlane(X, z, w, d, toon({ color: col }), DECK, rep);
+const _irmar = (X, z, w, d, col = '#2f7f9a', y = -1.5) => { groundPlane(X, z - d / 2, w, d, toon({ color: col }), DECK + y, 8);
+  for (let i = 0; i < 40; i++) { const m = add(box(4 + (i % 3) * 2, 0.04, 0.12), toon({ color: '#d8ecf5' }), X - 100 + (i * 41) % 200, DECK + y + 0.05, z - 3 - (i * 13) % (d * 0.7), world, { cast: false }); m.userData.wv = i + 900; } };
+const _irmontes = (X, z, cols, n = 9, h0 = 18, hv = 22) => { const r = P.rng(z * 7 + n); for (let i = 0; i < n; i++) { const m = add(new THREE.ConeGeometry(1, 1, 7), toon({ color: cols[i % cols.length] }), X - 300 + i * 600 / n + r() * 30, DECK - 2, z - 80 - r() * 50, world, { cast: false }); m.scale.set(50 + r() * 40, h0 + r() * hv, 40); m.position.y += m.scale.y / 2; } };
+const _irfum = (X, pts, col = '#3a3a3e') => { for (const [x, z, h] of pts) for (let k = 0; k < 6; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: k % 2 ? col : '#55555a' }), X + x + Math.sin(k) * 1.5 + k * 0.8, DECK + 2 + k * h / 6, z, world, { cast: false }); m.scale.setScalar(2 + k * 0.7); } };
+
+SETDEF['v_euairan_teera79'] = (X) => {   // Teera, 04/11/1979: rua em frente ao muro da embaixada americana, Torre Azadi ao fundo, Alborz nevados
+  groundPlane(X, 2, 300, 50, toon({ color: '#6a6a6c' }), DECK, 8);   // asfalto liso em frente ao muro (sem a calcada automatica de 25 cm, onde a multidao afundava)
+  libInst(_ir('embaixada'), X + 2, DECK, -12, 0, 1.0);
+  libInst(_ir('azadi'), X - 30, DECK, -70, 0.3, 1.2);
+  for (let i = 0; i < 4; i++) libInst(_ir('predio2'), X + 24 + i * 13, DECK, -22 - (i % 2) * 4, 0, 0.9);
+  makeFlag('iran', X - 10, DECK + 6, -8, 2.2, 1.2, 6); _irmontes(X, -170, ['#8a8a9a', '#9a9aaa']);
+  for (let i = 0; i < 8; i++) add(new THREE.ConeGeometry(4, 3, 7), toon({ color: '#f4f4f8' }), X - 260 + i * 70, DECK + 20, -280, world, { cast: false });
+};
+SETDEF['v_euairan_golfo'] = (X) => {   // Golfo Persico, 18/04/1988 (Operacao Praying Mantis): mar aberto, plataforma de petroleo, fragata iraniana em chamas, destroier americano
+  groundPlane(X, 4, 300, 20, toon({ color: '#8a8a86' }), DECK, 8); add(box(300, 1.4, 1), toon({ color: '#6a6a66' }), X, DECK - 0.5, -6.2, world); _irmar(X, -7, 500, 300);
+  libInst(_ir('plataforma'), X - 26, DECK - 1.5, -50, 0, 1.2); libInst(_ir('fragata_ira'), X + 14, DECK - 1.5, -36, 0.3, 1.1); libInst(_ir('destroier'), X - 6, DECK - 1.5, -70, -0.2, 1.1);
+  _irfum(X, [[14, -36, 26]], '#1f1f22');
+};
+SETDEF['v_euairan_bagda'] = (X) => {   // estrada do aeroporto de Bagda, noite de 03/01/2020: asfalto, tamareiras, torre de controle, postes
+  _irchao(X, 0, 300, 120, '#c8b48a'); groundPlane(X, -4, 300, 7, toon({ color: '#4a4a4c' }), DECK + 0.01, 8);
+  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -4, world, { cast: false });
+  for (let i = 0; i < 14; i++) libInst(_ir('tamareira'), X - 60 + i * 9, DECK, -9.5 - (i % 2) * 2, i, 1 + (i % 3) * 0.1);
+  libInst(_ir('torre_aeroporto'), X + 20, DECK, -40, 0, 1.0);
+  for (let i = 0; i < 10; i++) { add(box(0.12, 5, 0.12), toon({ color: '#6a6a6a' }), X - 50 + i * 11, DECK + 2.5, -7.8, world); add(box(0.6, 0.3, 0.4), toon({ color: '#ffe8a0' }), X - 50 + i * 11, DECK + 5, -7.8, world); }
+};
+SETDEF['v_euairan_base'] = (X) => {   // base aerea americana no deserto (Al Asad, Iraque 2020 / Al Udeid, Catar 2025): hangares em arco, bunkers, bateria Patriot, bandeira dos EUA
+  _irchao(X, 0, 300, 120, '#d8c49a'); groundPlane(X, -6, 200, 10, toon({ color: '#9a9488' }), DECK + 0.01, 8);
+  for (let i = 0; i < 4; i++) libInst(_ir('hangar'), X - 36 + i * 24, DECK, -26, 0, 0.8);
+  for (const [x, z] of [[-18, -10], [16, -12]]) libInst(_ir('bunker'), X + x, DECK, z, 0, 1);
+  libInst(_ir('patriot'), X + 26, DECK, -8, -0.6, 1.2); libInst(_ir('patriot'), X - 28, DECK, -9, 0.5, 1.2);
+  for (let i = 0; i < 6; i++) libInst(_ir('tamareira'), X - 50 + i * 20, DECK, -44, i, 1.1);
+  makeFlag('us', X + 4, DECK + 7, -9, 2.4, 1.3, 7); _irmontes(X, -170, ['#c8b48a', '#d4c098'], 7, 6, 8);
+};
+SETDEF['v_euairan_fordow'] = (X) => {   // Fordow (perto de Qom): usina de enriquecimento escavada dentro da montanha, entradas de tunel, cerca, defesa antiaerea
+  _irchao(X, 0, 300, 120, '#c8ae84'); libInst(_ir('fordow'), X, DECK - 2, -58, 0, 1.4);
+  for (let i = 0; i < 26; i++) add(box(0.1, 2.2, 0.1), toon({ color: '#6a6a6a' }), X - 50 + i * 4, DECK + 1.1, -12, world);
+  add(box(104, 0.06, 0.04), toon({ color: '#8a8a8a' }), X, DECK + 2.0, -12, world); add(box(104, 0.06, 0.04), toon({ color: '#8a8a8a' }), X, DECK + 1.2, -12, world);
+  _irmontes(X, -150, ['#b39a78', '#a88e6c', '#c0a684'], 9, 30, 30);
+};
+SETDEF['v_euairan_teera26'] = (X) => {   // Teera, 2026: avenida moderna, Torre Milad ao fundo, predios de concreto, fumaca no horizonte, montanhas Alborz
+  groundPlane(X, 2, 300, 50, toon({ color: '#5a5a5c' }), DECK, 8); groundPlane(X, 8, 300, 6, toon({ color: '#a8a29a' }), DECK + 0.02, 8);
+  libInst(_ir('milad'), X + 16, DECK, -110, 0, 1.0);
+  for (let i = 0; i < 8; i++) libInst(_ir(i % 2 ? 'predio' : 'predio2'), X - 56 + i * 15, DECK, -22 - (i % 3) * 6, 0, 1.0);
+  _irfum(X, [[-30, -60, 30], [40, -70, 26]], '#2e2e32'); _irmontes(X, -170, ['#8a8a9a', '#9a9aaa']);
+};
+SETDEF['v_euairan_ormuz'] = (X) => {   // Estreito de Ormuz, 2026: mar com petroleiros parados, porta-avioes americano, minas boiando, costa arida do Ira
+  groundPlane(X, 4, 300, 20, toon({ color: '#8a8a86' }), DECK, 8); add(box(300, 1.4, 1), toon({ color: '#6a6a66' }), X, DECK - 0.5, -6.2, world); _irmar(X, -7, 500, 300, '#2a7a92');
+  for (const [x, z, r] of [[-30, -50, 0.1], [24, -64, -0.2]]) libInst(_ir('petroleiro'), X + x, DECK - 1.5, z, r, 0.9);
+  libInst(_ir('porta_avioes'), X - 4, DECK - 1.5, -120, 0.15, 1.0);
+  for (const [x, z] of [[-12, -20], [6, -26], [18, -18], [-22, -30]]) libInst(_ir('mina'), X + x, DECK - 1.2, z, x, 0.9);
+  _irmontes(X, -200, ['#b8a07a', '#c4ac86'], 9, 10, 14);
+};
+SETDEF['v_euairan_paz'] = (X) => {   // sala de negociacao (mediacao do Paquistao e do Catar, junho de 2026): mesa redonda, bandeiras, cortinas
+  groundPlane(X, -2, 50, 30, MW.marble, DECK, 10); groundPlane(X, -4, 12, 8, toon({ color: '#7a1f2a' }), DECK + 0.01, 2);
+  add(box(50, 11, 0.4), toon({ color: '#ece4d4' }), X, DECK + 5.5, -9, world); add(box(50, 0.4, 30), toon({ color: '#ddd2bc' }), X, DECK + 11, -2, world);
+  for (const s of [-1, 1]) add(box(0.4, 11, 30), toon({ color: '#ece4d4' }), X + s * 18, DECK + 5.5, -2, world);
+  for (let i = 0; i < 4; i++) { const x = X - 12 + i * 8; for (const s of [-1, 1]) add(box(0.9, 8, 0.2), toon({ color: '#3a5a3a' }), x + s * 1.9, DECK + 5, -8.6, world); add(box(2.8, 6, 0.1), toon({ color: '#c8dbe6' }), x, DECK + 5.4, -8.75, world); }
+  libInst(_ir('mesa_paz'), X, DECK, -4.4, 0, 1.4);
+  for (const [k, x] of [['us', -9], ['pakistan', -3], ['qatar', 3], ['iran', 9]]) makeFlag(k, X + x, DECK + 4.4, -8.2, 1.8, 1.0, 4.4);
+};
 // CENARIOS EXCLUSIVOS do video porco30 - Guerra do Porco, Ilha de San Juan (Territorio de Washington), 1859. Fonte: referencias/porco30/folha4_pesquisa.md
 // Pradarias abertas do sul da ilha, florestas de pinheiro-de-douglas, carvalhos de Garry, Estreito de Juan de Fuca e as Montanhas Olimpicas nevadas ao sul.
 (globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
@@ -451,6 +526,82 @@ SETDEF['v_porco30_bellevue'] = (X) => {   // Belle Vue Sheep Farm (Companhia da 
   for (let i = 0; i < 5; i++) libInst(_vp('cerca'), X - 22 + i * 8.6, DECK, -7.5, 0, 1);
   for (const [x, z, s] of [[-28, -24, 1.3], [24, -10, 1.2]]) libInst(_vp('carvalho'), X + x, DECK, z, x * .1, s);
   _vpFloresta(X, -40, 22, 180, 13); _vpMar(X, -92); _vpOlimpicas(X, -260);
+};
+// CENARIOS EXCLUSIVOS do video ruaen - guerra Russia x Ucrania (1994-2026). Fonte: referencias/ruaen/folha4_pesquisa.md
+// Budapeste 1994 (sala do memorando), Crimeia 2014 (ponte e mar), estrada da invasao com campo de girassol (24/02/2022), Kyiv (Maidan, cupulas douradas,
+// predios de paineis, barricadas), Mariupol em ruinas e Azovstal, Kherson libertada (margem do Dnipro), trincheira moderna com drones, Mar Negro.
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _ru = (n) => 'kit/v_ruaen_' + n;
+SET_ASSETS.v_ruaen_budapeste = ['mesa_budapeste'].map(_ru);
+SET_ASSETS.v_ruaen_crimeia = ['ponte_crimeia'].map(_ru);
+SET_ASSETS.v_ruaen_estrada = ['girassois', 'trigo', 't72_set', 'caminhao_set'].map(_ru);
+SET_ASSETS.v_ruaen_kyiv = ['bloco', 'bloco2', 'cupulas', 'maidan', 'barricada'].map(_ru);
+SET_ASSETS.v_ruaen_mariupol = ['ruina', 'azovstal', 'bloco2'].map(_ru);
+SET_ASSETS.v_ruaen_kherson = ['bloco', 'bloco2', 'girassois'].map(_ru);
+SET_ASSETS.v_ruaen_front = ['trincheira', 'trigo'].map(_ru);
+SET_ASSETS.v_ruaen_mar = ['corveta'].map(_ru);
+const _ruchao = (X, z, w, d, col, rep = 8) => groundPlane(X, z, w, d, toon({ color: col }), DECK, rep);
+const _rumar = (X, z, w, d, col = '#3d7092', y = -1.5) => { groundPlane(X, z - d / 2, w, d, toon({ color: col }), DECK + y, 8);
+  for (let i = 0; i < 40; i++) { const m = add(box(4 + (i % 3) * 2, 0.04, 0.12), toon({ color: '#d8ecf5' }), X - 100 + (i * 41) % 200, DECK + y + 0.05, z - 3 - (i * 13) % (d * 0.7), world, { cast: false }); m.userData.wv = i + 700; } };
+const _rucol = (X, z, cols, n = 10, h0 = 10, hv = 14) => { const r = P.rng(z * 5 + n); for (let i = 0; i < n; i++) { const m = add(new THREE.SphereGeometry(1, 14, 8), toon({ color: cols[i % cols.length] }), X - 300 + i * 600 / n + r() * 20, DECK - 4, z - 80 - r() * 40, world, { cast: false }); m.scale.set(60 + r() * 50, h0 + r() * hv, 30); } };
+const _rufum = (X, pts, col = '#4a4a4e') => { for (const [x, z, h] of pts) for (let k = 0; k < 6; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: k % 2 ? col : '#5c5c60' }), X + x + Math.sin(k) * 1.5 + k * 0.8, DECK + 2 + k * h / 6, z, world, { cast: false }); m.scale.setScalar(2 + k * 0.7); } };
+const _ruarv = (X, z, n, w, seed, cols) => { const r = P.rng(seed); for (let i = 0; i < n; i++) { const x = X + (r() - 0.5) * w, zz = z - r() * 25, h = 4 + r() * 4; add(new THREE.CylinderGeometry(0.2, 0.32, h, 7), toon({ color: '#5e4a3a' }), x, DECK + h / 2, zz, world);
+  for (let k = 0; k < 3; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: cols[(i + k) % cols.length] }), x + (k - 1) * 1.2, DECK + h + 0.5 + (k % 2), zz, world); m.scale.setScalar(1.9 + r() * 1.1); } } };
+
+SETDEF['v_ruaen_budapeste'] = (X) => {   // Budapeste, 05/12/1994: sala de conferencia com mesa do memorando, bandeiras, cortinas, janelas altas
+  groundPlane(X, -2, 50, 30, MW.floor, DECK, 8); groundPlane(X, -3, 16, 8, toon({ color: '#2f3f6a' }), DECK + 0.01, 2);
+  add(box(50, 11, 0.4), toon({ color: '#e8e0cc' }), X, DECK + 5.5, -9, world); add(box(50, 0.4, 30), toon({ color: '#d8ccb4' }), X, DECK + 11, -2, world);
+  for (let i = 0; i < 5; i++) { const x = X - 16 + i * 8; add(box(2.6, 6, 0.1), toon({ color: '#bcd3e0' }), x, DECK + 5.5, -8.75, world); for (const s of [-1, 1]) add(box(0.8, 7.4, 0.2), toon({ color: '#8a2a2a' }), x + s * 1.8, DECK + 5.4, -8.6, world); }
+  for (const s of [-1, 1]) add(box(0.4, 11, 30), toon({ color: '#e8e0cc' }), X + s * 18, DECK + 5.5, -2, world);
+  libInst(_ru('mesa_budapeste'), X, DECK, -4.2, 0, 1.5);
+  for (const [k, x] of [['ukraine', -9], ['russia', -3], ['us', 3], ['uk', 9]]) makeFlag(k, X + x, DECK + 4.4, -8.2, 1.8, 1.0, 4.4);
+};
+SETDEF['v_ruaen_crimeia'] = (X) => {   // Crimeia, 2014: costa do Mar Negro com falesias claras, a ponte de Kerch ao fundo, estrada costeira
+  _ruchao(X, 2, 300, 40, '#b8a878'); makeTufts(X, 0, 120, 30, 900, ['#a8a070', '#b8b080', '#98905e'], () => true, 0.35); _rumar(X, -16, 400, 200);
+  libInst(_ru('ponte_crimeia'), X + 10, DECK - 1.5, -70, 0.15, 1.0);
+  for (let i = 0; i < 8; i++) { const m = add(new THREE.SphereGeometry(1, 12, 8), toon({ color: i % 2 ? '#d8d0b8' : '#c8c0a8' }), X - 60 + i * 6, DECK - 1, -16 - (i % 2) * 3, world); m.scale.set(4, 3 + (i % 3), 3); }
+  makeFlag('russia', X + 6, DECK + 6, -9, 2.2, 1.2, 6); _rucol(X, -170, ['#9aa6ae', '#a8b2b8']);
+};
+SETDEF['v_ruaen_estrada'] = (X) => {   // fronteira, 24/02/2022 de madrugada: estrada de asfalto entre campos de girassol e trigo, coluna de tanques e caminhoes
+  _ruchao(X, 0, 300, 120, '#8a7a4a'); groundPlane(X, -5.5, 300, 6, toon({ color: '#4a4a4c' }), DECK + 0.01, 8);
+  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -5.5, world, { cast: false });
+  for (let i = 0; i < 5; i++) libInst(_ru(i % 2 ? 'caminhao_set' : 't72_set'), X - 44 + i * 10, DECK, -5.5, Math.PI / 2, 1.05);
+  const r = P.rng(5); for (let i = 0; i < 40; i++) libInst(_ru('girassois'), X - 60 + r() * 120, DECK, -11 - r() * 18, r() * 6, 1.2);
+  for (let i = 0; i < 30; i++) libInst(_ru('trigo'), X - 60 + r() * 120, DECK, -30 - r() * 14, r() * 6, 1.3);
+  _ruarv(X, -46, 14, 200, 7, ['#4f7a3a', '#5a8a42']); _rucol(X, -170, ['#7d9264', '#8aa070']);
+};
+SETDEF['v_ruaen_kyiv'] = (X) => {   // Kyiv, fevereiro-marco de 2022: Praca da Independencia (Maidan) com a coluna, cupulas douradas, predios de paineis, barricadas na rua, neve fina
+  groundPlane(X, 2, 300, 60, MW.cobble, DECK, 300);
+  libInst(_ru('maidan'), X - 4, DECK, -24, 0, 1.0); libInst(_ru('cupulas'), X + 18, DECK, -30, -0.2, 1.1);
+  for (let i = 0; i < 6; i++) libInst(_ru(i % 2 ? 'bloco' : 'bloco2'), X - 50 + i * 20, DECK, -46 - (i % 2) * 6, 0, 1.0);
+  for (const s of [-1, 1]) libInst(_ru('bloco2'), X + s * 30, DECK, -10, s * 0.3, 1.0);
+  for (let i = 0; i < 3; i++) libInst(_ru('barricada'), X - 14 + i * 14, DECK, -8.5, 0, 1.1);
+  makeFlag('ukraine', X - 12, DECK + 7, -12, 2.4, 1.3, 7); makeFlag('ukraine', X + 10, DECK + 7, -12, 2.4, 1.3, 7);
+};
+SETDEF['v_ruaen_mariupol'] = (X) => {   // Mariupol, marco-maio de 2022: predios destruidos, entulho, fumaca preta, a usina Azovstal ao fundo
+  _ruchao(X, 0, 300, 120, '#8a8276'); groundPlane(X, -4, 140, 30, toon({ color: '#77706a' }), DECK + 0.01, 8);
+  libInst(_ru('azovstal'), X + 8, DECK, -60, 0, 1.2);
+  for (let i = 0; i < 7; i++) libInst(_ru('ruina'), X - 40 + i * 13, DECK, -16 - (i % 3) * 5, (i % 2) * 0.3, 1.0);
+  libInst(_ru('bloco2'), X - 30, DECK, -38, 0.2, 1.0);
+  _rufum(X, [[-24, -40, 26], [20, -48, 30], [40, -30, 20]], '#2e2e32'); _rucol(X, -170, ['#8a8e92', '#7a7e82']);
+};
+SETDEF['v_ruaen_kherson'] = (X) => {   // Kherson, 11/11/2022: margem do Dnipro, praca com bandeiras, predios, girassois
+  _ruchao(X, 0, 300, 60, '#9aa070'); groundPlane(X, 0, 60, 18, MW.cobble, DECK + 0.01, 60); _rumar(X, -24, 400, 120, '#4a7a8a', -1.2);
+  for (let i = 0; i < 5; i++) libInst(_ru(i % 2 ? 'bloco' : 'bloco2'), X - 36 + i * 18, DECK, -14, 0, 0.8);
+  for (let i = 0; i < 14; i++) libInst(_ru('girassois'), X - 40 + i * 6, DECK, -9.5, i, 1.0);
+  for (const x of [-16, -6, 6, 16]) makeFlag('ukraine', X + x, DECK + 6, -8, 2.2, 1.2, 6);
+};
+SETDEF['v_ruaen_front'] = (X) => {   // frente do Donbas, 2023-2026: trincheiras de sacos de areia com rede, campo arrasado, tocos de arvore, crateras
+  _ruchao(X, 0, 300, 120, '#6b6046');
+  for (let i = 0; i < 9; i++) libInst(_ru('trincheira'), X - 32 + i * 8, DECK, -3.6, 0, 1);
+  for (let i = 0; i < 20; i++) { const m = add(new THREE.CircleGeometry(1, 12), toon({ color: i % 2 ? '#4f4535' : '#5a503e' }), X - 60 + (i * 37) % 120, DECK + 0.015, -14 - (i * 11) % 30, world, { cast: false }); m.rotation.x = -Math.PI / 2; m.scale.set(2 + (i % 3), 1.4 + (i % 2), 1); }
+  for (let i = 0; i < 12; i++) { const h = 3 + (i % 3); add(new THREE.CylinderGeometry(0.12, 0.25, h, 6), toon({ color: '#4b3d33' }), X - 50 + i * 9, DECK + h / 2, -20 - (i * 7) % 20, world); }
+  for (let i = 0; i < 10; i++) libInst(_ru('trigo'), X - 40 + i * 9, DECK, -10 - (i % 2) * 3, i, 1.1);
+  _rufum(X, [[-30, -50, 20], [26, -60, 24]], '#3a3a3e'); _rucol(X, -170, ['#7a7a6a', '#868676']);
+};
+SETDEF['v_ruaen_mar'] = (X) => {   // Mar Negro: mar aberto, ondas, cais de concreto em primeiro plano
+  groundPlane(X, 4, 300, 24, toon({ color: '#9a9a96' }), DECK, 8); add(box(300, 1.4, 1), toon({ color: '#7a7a76' }), X, DECK - 0.5, -8.2, world); _rumar(X, -9, 400, 300, '#2f5f80', -1.6);
+  libInst(_ru('corveta'), X + 6, DECK - 1.6, -34, -0.2, 1.1); _rucol(X, -220, ['#7d8a96', '#8a96a0']);
 };
 // CENARIOS EXCLUSIVOS do video ww1en - Primeira Guerra Mundial (1914-1918). Fonte: referencias/ww1en/folha4_pesquisa.md
 // Sarajevo (cais Appel e Ponte Latina, 28/06/1914), gabinete imperial, estacao com trem de tropas (agosto/1914), trincheira da Frente Ocidental,
@@ -571,6 +722,116 @@ SETDEF['v_ww1en_espelhos'] = (X) => {   // Galeria dos Espelhos, Versalhes (28/0
   for (let i = 0; i < 6; i++) libInst(_w1('lustre'), X - 15 + i * 6, DECK + 8.4, -4 - (i % 2) * 2, 0, 1.3);
   for (const s of [-1, 1]) add(box(0.4, 12, 30), toon({ color: '#e8dcc0' }), X + s * 22, DECK + 6, -2, world);
   libInst(_w1('mesa_tratado'), X, DECK, -4.4, 0, 1.4);
+};
+// CENARIOS EXCLUSIVOS do video ww2en - Segunda Guerra Mundial (1939-1945). Fonte: referencias/ww2en/folha4_pesquisa.md
+// Gleiwitz (31/08/1939, torre de radio de madeira), Polonia (01/09/1939), praia de Dunquerque (1940), Londres na Blitz (1940), Russia (1941),
+// Pearl Harbor (07/12/1941), Stalingrado (1942-43, chafariz Barmaley), Normandia (06/06/1944), Berlim (maio/1945, Reichstag), dia da vitoria (08/05/1945),
+// ilha do Pacifico, Hiroshima ao longe (06/08/1945) e conves do USS Missouri (02/09/1945).
+(globalThis.SET_ASSETS = globalThis.SET_ASSETS || {});
+const _w2 = (n) => 'kit/v_ww2en_' + n;
+SET_ASSETS.v_ww2en_gleiwitz = ['torre_radio', 'estacao_radio'].map(_w2);
+SET_ASSETS.v_ww2en_polonia = ['casa_polonesa', 'panzer', 'betula'].map(_w2);
+SET_ASSETS.v_ww2en_dunquerque = ['barquinho', 'contratorpedeiro'].map(_w2);
+SET_ASSETS.v_ww2en_londres = ['predio_londres', 'stpaul', 'balao_barragem', 'holofote'].map(_w2);
+SET_ASSETS.v_ww2en_russia = ['izba', 'betula'].map(_w2);
+SET_ASSETS.v_ww2en_pearl = ['encouracado', 'coqueiro'].map(_w2);
+SET_ASSETS.v_ww2en_stalingrado = ['ruina', 'ruina2', 'barmaley'].map(_w2);
+SET_ASSETS.v_ww2en_normandia = ['lancha', 'ourico', 'contratorpedeiro'].map(_w2);
+SET_ASSETS.v_ww2en_berlim = ['ruina', 'ruina2', 'reichstag'].map(_w2);
+SET_ASSETS.v_ww2en_vitoria = ['coluna', 'bandeirolas', 'predio_londres'].map(_w2);
+SET_ASSETS.v_ww2en_pacifico = ['coqueiro'].map(_w2);
+SET_ASSETS.v_ww2en_hiroshima = ['cogumelo'].map(_w2);
+SET_ASSETS.v_ww2en_missouri = ['torre_missouri', 'mesa_rendicao'].map(_w2);
+const _w2chao = (X, z, w, d, col, rep = 8) => groundPlane(X, z, w, d, toon({ color: col }), DECK, rep);
+const _w2mar = (X, z, w, d, col = '#3f7fa0', y = -1.4) => { groundPlane(X, z - d / 2, w, d, toon({ color: col }), DECK + y, 8);
+  for (let i = 0; i < 40; i++) { const m = add(box(4 + (i % 3) * 2, 0.04, 0.12), toon({ color: '#d8ecf5' }), X - 100 + (i * 41) % 200, DECK + y + 0.05, z - 3 - (i * 13) % (d * 0.7), world, { cast: false }); m.userData.wv = i + 500; } };
+const _w2col = (X, z, cols, n = 10, hmin = 10, hvar = 14) => { const r = P.rng(z * 3 + n); for (let i = 0; i < n; i++) { const m = add(new THREE.SphereGeometry(1, 14, 8), toon({ color: cols[i % cols.length] }), X - 300 + i * 600 / n + r() * 20, DECK - 4, z - 80 - r() * 40, world, { cast: false }); m.scale.set(60 + r() * 50, hmin + r() * hvar, 30); } };
+const _w2fumaca = (X, pts, col = '#4a4a4e') => { for (const [x, z, h] of pts) for (let k = 0; k < 6; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: k % 2 ? col : '#5c5c60' }), X + x + Math.sin(k) * 1.5 + k * 0.8, DECK + 2 + k * h / 6, z, world, { cast: false }); m.scale.setScalar(2 + k * 0.7); } };   // colunas de fumaca
+const _w2pinhos = (X, z0, n, larg, seed) => { const r = P.rng(seed); for (let i = 0; i < n; i++) pineAt(X - larg / 2 + r() * larg, DECK, z0 - r() * 25, 1.4 + r() * 0.8); };
+
+SETDEF['v_ww2en_gleiwitz'] = (X) => {   // estacao de radio de Gleiwitz (Alta Silesia), noite de 31/08/1939: torre de madeira, casa de tijolo, pinheiros, cerca
+  _w2chao(X, 0, 300, 120, '#3f5236'); makeTufts(X, -4, 120, 50, 1200, ['#3f5236', '#4a6040', '#36482e'], () => true, 0.4);
+  libInst(_w2('torre_radio'), X + 10, DECK, -26, 0.3, 1.0); libInst(_w2('estacao_radio'), X - 6, DECK, -12, 0.1, 1.1);
+  for (let i = 0; i < 14; i++) add(box(0.12, 1.6, 0.12), toon({ color: '#5a4a3a' }), X - 30 + i * 4.4, DECK + 0.8, -7, world);
+  add(box(62, 0.08, 0.06), toon({ color: '#6a6a6a' }), X - 1, DECK + 1.3, -7, world); add(box(62, 0.08, 0.06), toon({ color: '#6a6a6a' }), X - 1, DECK + 0.8, -7, world);
+  _w2pinhos(X, -34, 30, 160, 3); _w2col(X, -150, ['#2c3a30', '#334236']);
+};
+SETDEF['v_ww2en_polonia'] = (X) => {   // Polonia, 01/09/1939: estrada de terra entre campos de trigo colhido, casas de madeira com telhado de palha, betulas, coluna de tanques
+  _w2chao(X, 0, 300, 120, '#c8b06a'); makeTufts(X, -4, 140, 60, 2200, ['#c8b06a', '#d4bc76', '#b99f5c'], () => true, 0.45);
+  groundPlane(X, -6.5, 300, 5, toon({ color: '#8a7656' }), DECK + 0.01, 8);
+  for (let i = 0; i < 4; i++) libInst(_w2('panzer'), X - 34 + i * 9, DECK, -7.2, 0, 1.1);   // coluna alinhada com a estrada
+  for (const [x, z] of [[-24, -18], [-8, -22], [12, -19], [28, -24]]) libInst(_w2('casa_polonesa'), X + x, DECK, z, (x % 3) * 0.1, 1);
+  for (let i = 0; i < 12; i++) libInst(_w2('betula'), X - 50 + i * 9, DECK, -30 - (i % 3) * 4, i, 1 + (i % 2) * 0.2);
+  _w2col(X, -150, ['#8aa070', '#7d9264']);
+};
+SETDEF['v_ww2en_dunquerque'] = (X) => {   // praia de Dunquerque, 1940: areia, filas de soldados, barquinhos civis, contratorpedeiro, colunas de fumaca preta do porto
+  _w2chao(X, 6, 300, 40, '#d9c79a'); groundPlane(X, -12, 300, 6, toon({ color: '#c2ae80' }), DECK - 0.02, 8); _w2mar(X, -15, 400, 200);
+  for (const [x, z, r] of [[-20, -22, 0.2], [-6, -26, -0.3], [8, -21, 0.1], [22, -27, 0.4], [34, -23, -0.2]]) libInst(_w2('barquinho'), X + x, DECK - 1.4, z, r, 1.1);
+  libInst(_w2('contratorpedeiro'), X - 10, DECK - 1.4, -60, 0.1, 1.0);
+  _w2fumaca(X, [[-40, -50, 22], [30, -70, 26], [55, -45, 18]], '#2e2e32'); _w2col(X, -170, ['#8a96a0', '#97a2ab']);
+};
+SETDEF['v_ww2en_londres'] = (X) => {   // Londres na Blitz (setembro de 1940): rua de tijolo, cupula de St Paul ao fundo, baloes de barragem, holofotes
+  groundPlane(X, 2, 300, 40, MW.cobble, DECK, 300);
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) libInst(_w2('predio_londres'), X + s * (14 + i * 10.5), DECK, -6 - i * 2, s * 0.25, 1);
+  for (let i = 0; i < 5; i++) libInst(_w2('predio_londres'), X - 26 + i * 13, DECK, -30, 0, 1.1);
+  libInst(_w2('stpaul'), X + 2, DECK, -60, 0, 1.0);
+  for (const [x, y, z] of [[-30, 34, -70], [-8, 40, -90], [20, 36, -80], [42, 30, -60]]) libInst(_w2('balao_barragem'), X + x, DECK + y, z, x * 0.03, 1.4);
+  for (const x of [-18, 16]) libInst(_w2('holofote'), X + x, DECK, -12, 0, 1.3);
+  _w2fumaca(X, [[-34, -44, 24], [26, -52, 30]], '#3a3a3e');
+};
+SETDEF['v_ww2en_russia'] = (X) => {   // URSS, junho de 1941: campo aberto, izbas de troncos, bosque de betulas
+  _w2chao(X, 0, 300, 120, '#8aa050'); makeTufts(X, -4, 140, 60, 2200, ['#8aa050', '#9ab05a', '#7a9046'], () => true, 0.45);
+  for (const [x, z] of [[-26, -16], [22, -20], [40, -14]]) libInst(_w2('izba'), X + x, DECK, z, x * 0.01, 1.1);
+  for (let i = 0; i < 26; i++) libInst(_w2('betula'), X - 60 + i * 4.8, DECK, -26 - (i * 7) % 12, i, 1 + (i % 3) * 0.15);
+  _w2col(X, -150, ['#8aa070', '#9ab07a']);
+};
+SETDEF['v_ww2en_pearl'] = (X) => {   // Pearl Harbor, 07/12/1941: cais, encouracados ancorados em fila ("Battleship Row"), coqueiros, montanhas verdes de Oahu, fumaca preta
+  groundPlane(X, 4, 300, 30, toon({ color: '#b9b2a0' }), DECK, 8); add(box(300, 1.2, 1), toon({ color: '#8f887a' }), X, DECK - 0.4, -10.5, world); _w2mar(X, -11, 400, 200, '#2f7aa0', -1.6);
+  for (let i = 0; i < 4; i++) libInst(_w2('encouracado'), X - 36 + i * 24, DECK - 1.6, -30 - (i % 2) * 6, 0, 0.9);
+  for (let i = 0; i < 10; i++) libInst(_w2('coqueiro'), X - 40 + i * 9, DECK, -7 + (i % 2) * 1.2, i, 1 + (i % 3) * 0.15);
+  _w2fumaca(X, [[-30, -32, 30], [-6, -36, 34], [18, -30, 28]], '#1f1f22'); _w2col(X, -160, ['#4f7a45', '#5a8650', '#456c3c'], 8, 30, 25);
+};
+SETDEF['v_ww2en_stalingrado'] = (X) => {   // Stalingrado, inverno de 1942-43: predios em ruinas, entulho, neve, o chafariz Barmaley (criancas dancando)
+  _w2chao(X, 0, 300, 120, '#dfe4e8'); groundPlane(X, -4, 120, 20, toon({ color: '#9a9590' }), DECK + 0.01, 8);
+  libInst(_w2('barmaley'), X + 7, DECK, -9, 0.3, 1.0);
+  for (let i = 0; i < 8; i++) libInst(_w2(i % 2 ? 'ruina' : 'ruina2'), X - 42 + i * 12, DECK, -18 - (i % 3) * 5, (i % 2) * 0.2, 1.1);
+  _w2fumaca(X, [[-28, -40, 24], [24, -46, 28]], '#3a3a3e'); _w2col(X, -150, ['#b8c0c8', '#c4ccd2']);
+};
+SETDEF['v_ww2en_normandia'] = (X) => {   // praia de Omaha, 06/06/1944: areia molhada, ouricos de aco, lanchas de desembarque, navios ao largo, falesias
+  _w2chao(X, 2, 300, 40, '#cbb88e'); _w2mar(X, -16, 400, 200, '#4a7f96', -1.3);
+  for (let i = 0; i < 12; i++) libInst(_w2('ourico'), X - 40 + i * 7 + (i % 2) * 2, DECK, -10 - (i % 3) * 2, i, 1.2);
+  for (const [x, z] of [[-22, -24], [-4, -28], [14, -23], [32, -27]]) libInst(_w2('lancha'), X + x, DECK - 1.3, z, -1.5708, 1.0);
+  for (const [x, z] of [[-30, -80], [10, -95], [45, -85]]) libInst(_w2('contratorpedeiro'), X + x, DECK - 1.3, z, 0, 1.0);
+};
+SETDEF['v_ww2en_berlim'] = (X) => {   // Berlim, maio de 1945: Reichstag em ruinas com a bandeira sovietica, predios destruidos, entulho
+  _w2chao(X, 0, 300, 120, '#9a9286'); groundPlane(X, -4, 140, 30, toon({ color: '#857d72' }), DECK + 0.01, 8);
+  libInst(_w2('reichstag'), X, DECK, -42, 0, 1.0); makeFlag('ussr', X + 1, DECK + 26, -40, 3, 1.8, 6);
+  for (let i = 0; i < 6; i++) libInst(_w2(i % 2 ? 'ruina' : 'ruina2'), X + (i < 3 ? -34 + i * 8 : 18 + (i - 3) * 8), DECK, -14 - (i % 3) * 4, i * 0.3, 1);
+  _w2fumaca(X, [[-20, -50, 22], [30, -56, 26]], '#4a4a4e'); _w2col(X, -170, ['#9aa2a8', '#a8aeb2']);
+};
+SETDEF['v_ww2en_vitoria'] = (X) => {   // Dia da Vitoria na Europa (08/05/1945): praca com coluna, bandeirolas, bandeiras dos Aliados, festa
+  groundPlane(X, 0, 300, 80, MW.cobble, DECK, 300);
+  libInst(_w2('coluna'), X, DECK, -24, 0, 1.0);
+  for (let i = 0; i < 6; i++) libInst(_w2('predio_londres'), X - 34 + i * 13.5, DECK, -36, 0, 1.1);
+  for (let i = 0; i < 5; i++) libInst(_w2('bandeirolas'), X - 24 + i * 12, DECK + 7.5, -10 - (i % 2) * 3, 0, 1.3);
+  for (const [k, x] of [['uk', -18], ['us', -7], ['france', 7], ['ussr', 18]]) makeFlag(k, X + x, DECK + 6, -12, 2.2, 1.2, 6);
+};
+SETDEF['v_ww2en_pacifico'] = (X) => {   // ilha do Pacifico: praia de areia branca, coqueiros, mata densa, mar azul
+  _w2chao(X, 2, 300, 40, '#e8dcb0'); _w2mar(X, -14, 400, 200, '#2a8ab0', -1.2);
+  for (let i = 0; i < 12; i++) libInst(_w2('coqueiro'), X - 50 + i * 9, DECK, -8 - (i % 2) * 2, i, 1.1);
+  for (let i = 0; i < 18; i++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: i % 2 ? '#2f6a35' : '#3a7a40' }), X - 60 + i * 7, DECK + 1.2, -4 - (i % 3) * 1.4 - 6, world); m.scale.set(2.4, 1.6, 2); }
+};
+SETDEF['v_ww2en_hiroshima'] = (X) => {   // Hiroshima vista de longe, 06/08/1945: campo, rio, telhados baixos da cidade, a nuvem em cogumelo no horizonte
+  _w2chao(X, 0, 300, 120, '#8a9a5a'); makeTufts(X, -4, 120, 50, 1400, ['#8a9a5a', '#7d8e50', '#96a664'], () => true, 0.4);
+  for (let i = 0; i < 40; i++) { const x = X - 80 + (i * 37) % 160, z = -60 - (i * 13) % 30; add(box(4 + (i % 3), 2 + (i % 2), 3), toon({ color: '#6a6458' }), x, DECK + 1, z, world); add(box(4.6 + (i % 3), 0.4, 3.6), toon({ color: '#3a3a40' }), x, DECK + 2.2 + (i % 2), z, world); }
+  libInst(_w2('cogumelo'), X + 6, DECK - 2, -150, 0, 2.2); _w2col(X, -170, ['#8a96a0', '#7d8a94']);
+};
+SETDEF['v_ww2en_missouri'] = (X) => {   // conves do USS Missouri na baia de Toquio, 02/09/1945: tabuas de teca cinza, torre de canhoes, mesa da rendicao, mar
+  _w2mar(X, 60, 600, 400, '#3a6f8a', -3); groundPlane(X, -2, 60, 26, toon({ color: '#8a8478' }), DECK, 30);
+  for (let i = 0; i < 30; i++) add(box(60, 0.01, 0.04), toon({ color: '#6f6a60' }), X, DECK + 0.01, -14 + i * 0.85, world, { cast: false });
+  libInst(_w2('torre_missouri'), X - 10, DECK, -10, 0.3, 1.2); libInst(_w2('mesa_rendicao'), X + 1, DECK, -3.5, 0, 1.4);
+  for (const s of [-1, 1]) add(box(0.1, 1.1, 26), toon({ color: '#c9c4b8' }), X + s * 28, DECK + 0.55, -2, world);
+  makeFlag('us', X + 12, DECK + 7, -12, 2.2, 1.2, 7);
 };
 // Set dressing: scatters small foreground/mid-ground props (barrels, crates, lanterns, signs, hay, rocks, bushes) so every take has layered depth.
 const DRESS = {
@@ -743,6 +1004,80 @@ function marchDust(f, acts, prev) {
         const sh = 0.88 + 0.12 * r; cl.setXYZ(cnt[L], col.r * sh, col.g * sh, col.b * sh); cnt[L]++; } });
   }
   mdPts.forEach((P_, L) => { P_.visible = cnt[L] > 0; P_.geometry.setDrawRange(0, cnt[L]); P_.geometry.attributes.position.needsUpdate = true; P_.geometry.attributes.color.needsUpdate = true; });
+}
+// ---------- FX2 (ordem do Gibson 29/11: "efeitos com qualidade hollywoodiana"): FOGO VIVO, EXPLOSAO 3D, VEICULOS ANIMADOS e LUZ REAL dos efeitos ----------
+// Tudo sem estado (cada quadro e' funcao do numero do quadro) para o render em paralelo continuar identico.
+const FXL_N = 6, fxLights = [];   // luzes pontuais fixas (sem recompilar shader): fogo, explosao, clarao de tiro
+for (let i = 0; i < FXL_N; i++) { const L = new THREE.PointLight('#ff8a3a', 0, 26, 1.6); L.castShadow = false; scene.add(L); fxLights.push(L); }
+const _fxTex = (draw, w = 128, h = 256) => { const [c, g] = cvs(w, h); draw(g, w, h); const t = P.tex(c); return t; };
+const flameTex = _fxTex((g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.72, 2, w / 2, h * 0.6, h * 0.55); gr.addColorStop(0, 'rgba(255,250,215,1)'); gr.addColorStop(0.25, 'rgba(255,210,90,0.95)'); gr.addColorStop(0.55, 'rgba(255,120,30,0.75)'); gr.addColorStop(0.8, 'rgba(200,40,10,0.3)'); gr.addColorStop(1, 'rgba(120,20,0,0)');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(w / 2, 4); g.bezierCurveTo(w * 0.95, h * 0.45, w * 0.98, h * 0.82, w / 2, h - 4); g.bezierCurveTo(w * 0.02, h * 0.82, w * 0.05, h * 0.45, w / 2, 4); g.fill(); });
+const puffTex = _fxTex((g, w, h) => { for (let k = 0; k < 7; k++) { const x = w * (0.3 + 0.4 * ((k * 37) % 10) / 10), y = h * (0.3 + 0.4 * ((k * 53) % 10) / 10), r = w * (0.22 + 0.1 * (k % 3)); const gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); } }, 128, 128);
+const ringTex = _fxTex((g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,240,200,0)'); gr.addColorStop(0.7, 'rgba(255,230,180,0.85)'); gr.addColorStop(1, 'rgba(255,230,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, 128, 128);
+const propTex = _fxTex((g, w, h) => { g.translate(w / 2, h / 2); for (let k = 0; k < 2; k++) { g.rotate(Math.PI / 2 * k); const gr = g.createLinearGradient(-w / 2, 0, w / 2, 0); gr.addColorStop(0, 'rgba(40,40,40,0)'); gr.addColorStop(0.5, 'rgba(40,40,40,0.55)'); gr.addColorStop(1, 'rgba(40,40,40,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, w / 2, h * 0.07, 0, 0, 7); g.fill(); } g.fillStyle = 'rgba(60,60,60,0.12)'; g.beginPath(); g.arc(0, 0, w / 2, 0, 7); g.fill(); }, 128, 128);
+const _bb = (tex, add_, n, ord = 6) => { const arr = []; for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: !add_, blending: add_ ? THREE.AdditiveBlending : THREE.NormalBlending })); m.userData.ndSkip = true; m.renderOrder = ord; m.visible = false; m.frustumCulled = false; scene.add(m); arr.push(m); } return arr; };
+const FL = _bb(flameTex, true, 160), SM = _bb(puffTex, false, 220, 5), RG = _bb(ringTex, true, 8, 7), PR = _bb(propTex, false, 8, 7);
+const FB = []; for (let i = 0; i < 48; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshBasicMaterial({ color: '#ffb04a', transparent: true, depthWrite: false, fog: false })); m.userData.ndSkip = true; m.renderOrder = 6; m.visible = false; scene.add(m); FB.push(m); }
+const DB = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.18, 0), new THREE.MeshBasicMaterial({ color: '#2a2420' }), 240); DB.userData.ndSkip = true; DB.frustumCulled = false; DB.count = 0; scene.add(DB);
+const _fxn = (a, b) => Math.sin(a * 1.7 + b) * 0.5 + Math.sin(a * 3.1 + b * 2.3) * 0.3 + Math.sin(a * 7.3 + b * 0.7) * 0.2;   // ruido suave
+const _bbFace = (m) => m.quaternion.copy(camera.quaternion);
+const _bbox = {}; function _boxOf(asset) { if (_bbox[asset]) return _bbox[asset]; const o = LIBA[asset]; if (!o) return null; const b = new THREE.Box3().setFromObject(o); return (_bbox[asset] = b); }
+function fx2(f, props, S) {
+  const t = f / 30; let iF = 0, iS = 0, iR = 0, iP = 0, iB = 0, nD = 0; const lights = [];
+  const cp = camera.position;
+  const flame = (x, y, z, s, seed, life = 1) => {   // FOGO: 3 camadas de labaredas que tremem, lingua de fogo subindo, fumaca, brasas e luz
+    for (let k = 0; k < 7 && iF < FL.length; k++) { const m = FL[iF++]; const ph = seed * 3.7 + k * 1.31; const hh = (1.1 + 0.35 * _fxn(t * 2.2, ph)) * s * (k < 3 ? 1.4 : k < 5 ? 1.0 : 0.65) * life; const ww = hh * (0.55 + 0.1 * _fxn(t * 3, ph + 5));
+      m.visible = true; m.scale.set(ww, hh, 1); m.position.set(x + (k - 3) * 0.16 * s + 0.12 * s * _fxn(t * 2.6, ph + 9), y + hh * 0.42, z + (k % 2) * 0.05); _bbFace(m); m.material.opacity = (k < 3 ? 0.55 : 0.85) * (0.85 + 0.15 * Math.sin(t * 17 + ph)); m.material.color.setRGB(1, k < 3 ? 0.75 : 1, k < 3 ? 0.55 : 0.9); }
+    for (let k = 0; k < 4 && iF < FL.length; k++) { const m = FL[iF++]; const cyc = ((t * 1.6 + k / 4 + seed * 0.13) % 1); m.visible = true; const sz = 0.5 * s * (1 - cyc) * life; m.scale.set(sz * 0.6, sz, 1); m.position.set(x + 0.3 * s * _fxn(t + k, seed), y + (0.6 + cyc * 1.9) * s, z); _bbFace(m); m.material.opacity = 0.8 * (1 - cyc); m.material.color.setRGB(1, 0.85, 0.6); }
+    for (let k = 0; k < 6 && iS < SM.length; k++) { const m = SM[iS++]; const cyc = ((t * 0.22 + k / 6 + seed * 0.07) % 1); const sz = (0.8 + cyc * 3.2) * s; m.visible = true; m.scale.set(sz, sz, 1); m.position.set(x + cyc * 2.2 * s * WX.wind * WX.dx + 0.4 * _fxn(t * 0.5, k), y + (1.8 + cyc * 7) * s, z + cyc * WX.dz); _bbFace(m); m.material.opacity = 0.55 * Math.sin(cyc * Math.PI); m.material.color.set('#3a3632'); }
+    lights.push({ x, y: y + 1.2 * s, z, i: (5 + 2.2 * _fxn(t * 6, seed)) * s * life, c: '#ff9a4a', r: 6 + 3 * s });
+  };
+  for (const p of props || []) {
+    if (/fire|fogo|chama/.test(p.asset)) flame(p.x, p.y ?? DECK, p.z, (p.s || 1) * 1.1, (p.x * 7 + p.z * 3) % 17);
+    const spd = p.spd || 0; const bx = spd > 0.3 && /^kit\/|vehicles\//.test(p.asset) && !/fire/.test(p.asset) ? _boxOf(p.asset) : null;
+    if (!bx) continue;
+    const s = p.s || 1, cy = Math.cos(p.ry || 0), sy_ = Math.sin(p.ry || 0), back = bx.min.z * s, front = bx.max.z * s, wid = (bx.max.x - bx.min.x) * s, hgt = (bx.max.y - bx.min.y) * s;
+    const W2 = (lx, ly, lz) => [p.x + lx * cy + lz * sy_, (p.y ?? DECK) + ly, p.z - lx * sy_ + lz * cy];
+    const air = (p.y ?? DECK) > DECK + 1.5;
+    if (!air) {   // VEICULO NO CHAO: poeira levantada atras + fumaca de escapamento (puffs que sobem e somem)
+      for (let k = 0; k < 8 && iS < SM.length; k++) { const m = SM[iS++]; const cyc = ((t * 1.3 + k / 8) % 1); const q = W2((k % 2 ? 0.45 : -0.45) * wid, 0.2 + cyc * 1.2, back - cyc * 3.5); const sz = (0.8 + cyc * 2.6) * Math.min(2, s);
+        m.visible = true; m.scale.set(sz, sz, 1); m.position.set(q[0], q[1], q[2]); _bbFace(m); m.material.opacity = 0.5 * (1 - cyc); m.material.color.set(C2.pcol || '#b59b74'); }
+      for (let k = 0; k < 4 && iS < SM.length; k++) { const m = SM[iS++]; const cyc = ((t * 0.9 + k / 4) % 1); const q = W2(0.3 * wid, hgt * 0.75 + cyc * 1.4, back - 0.2 - cyc * 1.2); const sz = (0.3 + cyc * 1.1) * Math.min(2, s);
+        m.visible = true; m.scale.set(sz, sz, 1); m.position.set(q[0], q[1], q[2]); _bbFace(m); m.material.opacity = 0.45 * (1 - cyc); m.material.color.set('#4a4642'); }
+    } else if (iP < PR.length) {   // AVIAO: helice girando (disco borrado) no nariz
+      const m = PR[iP++]; const q = W2(0, (bx.min.y + bx.max.y) / 2 * s, front + 0.05); m.visible = true; const r = Math.min(wid, hgt) * 0.55 + 0.4; m.scale.set(r, r, 1); m.position.set(q[0], q[1], q[2]); m.rotation.set(0, p.ry || 0, t * 41); m.material.opacity = 0.9;
+    }
+  }
+  // EXPLOSAO 3D: bola de fogo que cresce e escurece, onda de choque, destrocos, coluna de fumaca, clarao de luz
+  const boom = (x, y, z, s, age, seed) => { const k0 = age / 48;
+    for (let k = 0; k < 6 && iB < FB.length; k++) { const m = FB[iB++]; const ph = seed + k * 2.1; const g = Math.min(1, age / 6); if (age > 22) { m.visible = false; continue; }
+      const r = s * 0.42 * (0.45 + 0.55 * g + 0.25 * k / 6) * (1 + 0.6 * k0);
+      m.visible = true; m.scale.setScalar(r * (0.9 + 0.15 * Math.sin(ph))); m.position.set(x + Math.cos(ph) * 0.4 * s * g, y + 0.25 * s + Math.sin(ph * 1.3) * 0.25 * s * g + k0 * 1.6 * s, z + Math.sin(ph) * 0.25 * s);
+      const u = Math.min(1, age / 14); m.material.color.setRGB(1 - 0.75 * u * u, 0.82 - 0.62 * u, 0.42 - 0.3 * u); m.material.opacity = age < 9 ? 0.95 : Math.max(0, 0.95 - (age - 9) / 13); m.material.blending = age < 9 ? THREE.AdditiveBlending : THREE.NormalBlending; }
+    if (age < 14 && iR < RG.length) { const m = RG[iR++]; const r = s * 0.5 * (1 + age * 0.6); m.visible = true; m.scale.set(r * 2, r * 0.7, 1); m.position.set(x, y + 0.2, z); m.rotation.set(-Math.PI / 2 * 0.85, 0, 0); m.material.opacity = 0.8 * (1 - age / 14); }
+    for (let k = 0; k < 7 && iS < SM.length; k++) { const cyc = Math.max(0, (age - 5 - k * 2) / 42); if (cyc <= 0 || cyc >= 1) continue; const m = SM[iS++]; const sz = s * (0.9 + cyc * 2.4); m.visible = true; m.scale.set(sz, sz, 1);
+      m.position.set(x + (k - 3) * 0.35 * s + cyc * WX.wind * WX.dx, y + s * (0.6 + cyc * 3.2) * (k < 4 ? 1 : 0.35), z + (k % 2) * 0.3); _bbFace(m); m.material.opacity = (k < 4 ? 0.6 : 0.45) * Math.sin(cyc * Math.PI); m.material.color.set(k < 4 ? '#3a3632' : (C2.pcol || '#8a7658')); }
+    for (let k = 0; k < 18 && nD < 240; k++) { const ang = (seed + k * 2.39), el = 0.4 + (k % 5) * 0.22, v = (5 + (k % 4) * 2.2) * s, tt = age / 30; const yy = y + 0.3 + v * Math.sin(el) * tt - 9.8 * tt * tt; if (yy < DECK) continue;
+      _pp.set(x + Math.cos(ang) * v * Math.cos(el) * tt, yy, z + Math.sin(ang) * v * Math.cos(el) * tt); _ee.set(age * 0.3 + k, age * 0.2, k); _qq.setFromEuler(_ee); _ss.setScalar(0.6 + (k % 3) * 0.4); _mm.compose(_pp, _qq, _ss); DB.setMatrixAt(nD++, _mm); }
+    lights.push({ x, y: y + 1.5, z, i: 55 * s * Math.max(0, 1 - age / 16) * (age < 2 ? 1.5 : 1), c: '#ffb860', r: 22 * s }); };
+  for (const e of (S && S.fx) || []) { if ((e.k !== 'burst' && e.k !== 'flash') || !e.at) continue; const age = f - e.a; if (age < 0 || age > 48) continue; const [x, y, z] = e.at, s = (e.s || 1) * 1.1;
+    if (e.k === 'flash' || (e.s || 1) < 1.5) { if (age < 5) lights.push({ x, y: Math.max(y, DECK + 1.2), z, i: 45 * (1 - age / 5), c: '#ffd890', r: 12 }); continue; }   /* tiro: so clarao de luz rapido */
+    boom(x, y, z, s, age, (e.a * 13) % 97); }
+  // AVIOES BOMBARDEANDO ("bombas": true) e METRALHANDO ("tiros": true): bombas caem com gravidade e explodem no chao; tracantes saem do nariz
+  for (const p of props || []) { if (!(p.bombas || p.tiros) || !p.spd) continue; const ry = p.ry || 0, sy_ = Math.sin(ry), cy = Math.cos(ry), hy = (p.y ?? DECK) - DECK;
+    if (p.bombas) for (let r = 0; r < 6; r++) { const tr = (p.pa || 0) + 10 + r * 14; const dt = (f - tr) / 30; if (dt < 0) continue; const tfall = Math.sqrt(2 * Math.max(0.5, hy) / 9.8);
+      const bx = p.x - (p.vx || 0) * (f - tr) / 30 + (p.vx || 0) * dt * 0.9, bz = p.z - (p.vz || 0) * (f - tr) / 30 + (p.vz || 0) * dt * 0.9;   /* sai de onde o aviao estava ao soltar e segue a inercia */
+      if (dt < tfall) { if (nD < 240) { _pp.set(bx, (p.y ?? DECK) - 0.6 - 4.9 * dt * dt, bz); _ee.set(Math.PI / 2 - Math.min(1.2, dt * 1.2), ry, 0); _qq.setFromEuler(_ee); _ss.set(1.1, 2.6, 1.1); _mm.compose(_pp, _qq, _ss); DB.setMatrixAt(nD++, _mm); } }
+      else { const age = Math.round((dt - tfall) * 30); if (age <= 48) boom(bx, DECK, bz, 1.9, age, r * 17 + 5); } }
+    if (p.tiros) { const bx_ = _boxOf(p.asset); const fr = bx_ ? bx_.max.z * (p.s || 1) : 2;
+      for (let k = 0; k < 3 && iF < FL.length; k++) { const m = FL[iF++]; const u = ((f * 0.37 + k / 3) % 1); const L = 2 + u * 14; m.visible = true; m.scale.set(0.12, 1.6, 1);
+        m.position.set(p.x + sy_ * (fr + L), (p.y ?? DECK) - 0.2 - L * 0.35, p.z + cy * (fr + L)); m.quaternion.setFromEuler(new THREE.Euler(0.35, ry, Math.PI / 2)); m.material.opacity = 0.9 * (1 - u); m.material.color.setRGB(1, 0.9, 0.5); }
+      if (f % 4 < 2) lights.push({ x: p.x + sy_ * fr, y: p.y ?? DECK, z: p.z + cy * fr, i: 20, c: '#ffe0a0', r: 10 }); } }
+  for (let i = iF; i < FL.length; i++) FL[i].visible = false; for (let i = iS; i < SM.length; i++) SM[i].visible = false; for (let i = iR; i < RG.length; i++) RG[i].visible = false; for (let i = iP; i < PR.length; i++) PR[i].visible = false; for (let i = iB; i < FB.length; i++) FB[i].visible = false;
+  DB.count = nD; DB.instanceMatrix.needsUpdate = true;
+  // LUZ REAL: as luzes mais fortes perto da camera acendem (fogo tremendo, clarao de explosao); o resto fica apagado
+  lights.sort((a, b) => (b.i / (1 + Math.hypot(b.x - cp.x, b.z - cp.z) * 0.05)) - (a.i / (1 + Math.hypot(a.x - cp.x, a.z - cp.z) * 0.05)));
+  fxLights.forEach((L, i) => { const l = lights[i]; if (!l) { L.intensity = 0; return; } L.position.set(l.x, l.y, l.z); L.color.set(l.c); L.intensity = Math.max(0, l.i); L.distance = l.r; });
 }
 // ---------- cards ----------
 const CM = 2.25; // card height in metres (design 600x1000 -> 2.25 m)
@@ -956,7 +1291,7 @@ window.inspectFrame = (f) => {
     // occlusion: rays to head / chest / feet of the drawn content
     const hits = []; for (const fy of [bb.y0 + 0.12 * (bb.y1 - bb.y0), bb.y0 + 0.38 * (bb.y1 - bb.y0)]) { const tgt = new THREE.Vector3(a.x, top - fy * hgt, a.z); const dir = tgt.clone().sub(cp); const dist = dir.length(); ray.set(cp, dir.normalize()); ray.far = dist - 0.3; const h = ray.intersectObjects(occl, false); hits.push(h.length ? { by: (h[0].object.name || h[0].object.geometry.type) + '/' + (h[0].object.material.color ? '#' + h[0].object.material.color.getHexString() : '?'), d: +h[0].distance.toFixed(2) } : null); }
     /* 29/11 FISICA (ordem do Gibson): pe ENTERRADO / personagem FLUTUANDO (raio para baixo acha o chao real sob o ator) e ator DENTRO de objeto solido */
-    let chao = null; if (!a.crop && Math.abs(a.roll || 0) < 0.3 && !a.fly && !a.jump) {   /* pulo de comemoracao nao e' flutuar */ ray.set(new THREE.Vector3(a.x, a.y + 2.5, a.z), new THREE.Vector3(0, -1, 0)); ray.far = 6; const gh = ray.intersectObjects(occl, false).filter((h) => h.face && Math.abs(h.face.normal.clone().transformDirection(h.object.matrixWorld).y) > 0.6); if (gh.length) { const gy = gh[0].point.y; if (a.y < gy - 0.6) chao = 'atravessando objeto (' + (gh[0].object.name || gh[0].object.geometry.type) + ' por cima dele)'; else if (a.y < gy - 0.1) chao = 'pe enterrado ' + (gy - a.y).toFixed(2) + ' m'; else if (a.y > gy + 0.3 && gy > DECK - 2) chao = 'flutuando ' + (a.y - gy).toFixed(2) + ' m'; } }
+    let chao = null; if (!a.crop && Math.abs(a.roll || 0) < 0.3 && !a.fly && !a.jump) {   /* pulo de comemoracao nao e' flutuar */ ray.set(new THREE.Vector3(a.x, a.y + 2.5, a.z), new THREE.Vector3(0, -1, 0)); ray.far = 6; const gh = ray.intersectObjects(occl, false).filter((h) => h.face && Math.abs(h.face.normal.clone().transformDirection(h.object.matrixWorld).y) > 0.6); if (gh.length) { const gy = gh[0].point.y; if (a.y < gy - 0.6) chao = 'atravessando objeto (' + (gh[0].object.name || gh[0].object.geometry.type) + ' por cima dele, a ' + (gy - a.y).toFixed(1) + ' m, x' + (a.x - (S.X ?? 0)).toFixed(1) + ' z' + a.z.toFixed(1) + ')'; else if (a.y < gy - 0.1) chao = 'pe enterrado ' + (gy - a.y).toFixed(2) + ' m'; else if (a.y > gy + 0.3 && gy > DECK - 2) chao = 'flutuando ' + (a.y - gy).toFixed(2) + ' m'; } }
     let dentro = null; if (!a.crop) {   /* motorista (carta cortada) fica dentro do carro de proposito */ const pt = new THREE.Vector3(a.x, a.y + 0.9 * s, a.z), lp = new THREE.Vector3(), ws = new THREE.Vector3(), sz = new THREE.Vector3();
       for (const o of occl) { const m = o.material; if (!m || m.side !== THREE.FrontSide || !o.geometry) continue; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const bx = g.boundingBox; lp.copy(pt); o.worldToLocal(lp);
         if (!(lp.x > bx.min.x && lp.x < bx.max.x && lp.y > bx.min.y && lp.y < bx.max.y && lp.z > bx.min.z && lp.z < bx.max.z)) continue;
@@ -991,7 +1326,7 @@ const renderCore = (f) => {
   { const q_ = clima2Cam(f); if (q_) { camera.position.x += q_.dx; camera.position.y += q_.dy; camera.position.z += q_.dz; camera.rotateZ(q_.roll); } }   /* TERREMOTO: a camera treme */
   clima2Particles(f, { x: C.pos[0], y: C.pos[1], z: C.pos[2] }, C);
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  worldState(W_, f); sceneryUpdate(W_, f);
+  worldState(W_, f); sceneryUpdate(W_, f); fx2(f, W_.props, { fx: fxList(f) });   /* 29/11: fogo vivo, explosao 3D, veiculos (poeira, escape, helice), luz real dos efeitos */
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   { const sd = sun.position.clone().sub(sun.target.position).normalize().transformDirection(camera.matrixWorldInverse); const ax = Math.abs(sd.x), k = Math.min(1, Math.max(0, ax / 0.35)); cardLight.side.value = Math.sign(sd.x) * k * k * (3 - 2 * k); }
   cardWind.t.value = f / 30; cardWind.a.value = (window.NOWIND ? 0 : 0.035 + 0.11 * WX.wind);

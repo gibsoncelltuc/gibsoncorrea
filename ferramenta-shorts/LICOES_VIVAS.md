@@ -71,3 +71,6 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - "desembarcaram" punha navio generico da biblioteca no meio da tropa: "desembarque": false respeitado e cenario exclusivo nunca recebe navio generico.
 - Coluna de tanques atravessada na estrada (girada 90 graus): modelo com o comprimento em X -> ry 0 para andar ao longo da estrada.
 - Objeto dividido em pecas: a malha precisa do prefixo 'red_' para passar na checagem de objeto liso.
+
+## 30/11 - Video grande demais para baixar no celular
+- EP 2 com 166 MB (master CRF 16) nao baixava no app do Gibson; o porco com 55 MB baixava. Agora todo video tem o MASTER (qualidade maxima, fica aqui) e a VERSAO DE ENTREGA (./entrega.sh <id>: 2 passadas a 6,4 Mbps, ~50 MB/min, igual a vista). Entregar sempre a de out/entrega/.
