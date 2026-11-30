@@ -18,7 +18,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (2): PRO (variante 0, expressao grin); KID (variante 0, expressao surprised) | multidao: 30 de POV
 - Animacao: conversar
-- Objetos/modelos: -
+- Objetos/modelos: kit/v_wif_hole_pa
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): china
 - RISCOS: nenhum
 
@@ -127,7 +127,7 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
-kit/v_wif_hole_pa | b0, b11 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/v_wif_hole_pa | b0, b1, b11 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_wif_hole_buraco | b6 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/crookes_tube | b6 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/globe | b9 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py

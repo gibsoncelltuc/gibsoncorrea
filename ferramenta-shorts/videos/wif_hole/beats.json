@@ -117,7 +117,8 @@
    ],
    "sfx": [
     "ding@30"
-   ]
+   ],
+   "vary": false
   },
   {
    "set": "v_wif_hole_quintal",
@@ -133,6 +134,14 @@
    ],
    "sfx": [
     "sting@40"
+   ],
+   "props": [
+    [
+     "kit/v_wif_hole_pa",
+     1.5,
+     -0.9,
+     1.0
+    ]
    ]
   },
   {
@@ -160,7 +169,8 @@
    "lexico": "Até minas mais fundas, a quatro quilômetros, precisam de máquinas gigantes para manter mineiros vivos.",
    "particulas": {
     "dust": 0.4
-   }
+   },
+   "vary": false
   },
   {
    "set": "v_wif_hole_nucleo",
@@ -230,7 +240,8 @@
    ],
    "sfx": [
     "ding@20"
-   ]
+   ],
+   "vary": false
   },
   {
    "set": "v_wif_hole_quintal",
@@ -241,7 +252,8 @@
    ],
    "say": "Then you slow down on the way up, and pop out on the other side. The trip takes about thirty-eight minutes.",
    "lexico": "Depois você vai freando no caminho da subida, e sai do outro lado. A viagem leva uns trinta e oito minutos.",
-   "text": "38 MIN"
+   "text": "38 MIN",
+   "vary": false
   },
   {
    "set": "v_wif_hole_oceano",
