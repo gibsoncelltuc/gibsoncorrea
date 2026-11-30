@@ -1,0 +1,3 @@
+# MODO DE ACAO DEFINITIVO: ruaen
+FALHAS: 0  |  AVISOS: 0
+
