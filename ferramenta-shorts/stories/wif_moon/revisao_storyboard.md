@@ -1,4 +1,4 @@
-# Revisao do storyboard - wif_moon (What If EP 02) - 30/11
+# Revisao do storyboard - wif_moon (What If EP 02) - 30/11 (refeito com voz +3%: 64,8 s)
 b0: CORRIGIDO - lua era um globo de mesa no chao -> Lua grande no ceu noturno sobre a praia, placa WHAT IF, cientista e morador | frase: "Look up tonight. Now imagine the Moon is simply gone. What would happen to Earth?" / "Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que aconteceria à Terra?"
 b1: OK - morador assustado olhando o ceu, a Lua ainda la (promessa: fica ate o fim) | frase: "The first change is instant. The last one could wipe out the seasons. Stay to the end." / "A primeira mudança é instantânea. A última delas poderia acabar com as estações. Fica até o fim."
 b2: OK - vila de pescadores a noite, escura, moradores com medo | frase: "Night one: darkness. A full moon lights up the night. Without it, nights turn black as a cave." / "Primeira noite: escuridão. A lua cheia ilumina a noite. Sem ela, as noites ficam pretas como uma caverna."
