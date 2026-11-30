@@ -219,7 +219,10 @@
    "sfx": [
     "cannon@20"
    ],
-   "hora": "dia"
+   "hora": "dia",
+   "shot_lock": true,
+   "vary": false,
+   "nocut": true
   },
   {
    "set": "v_wif_hole_quintal",
