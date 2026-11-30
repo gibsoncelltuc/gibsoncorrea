@@ -101,22 +101,25 @@
  },
  "outfits": {
   "UKR": {
-   "jacket": "#5f6a45",
-   "pants": "#55603f",
+   "jacket": "#7a7650",
+   "pants": "#6f6b48",
    "boots": "#2a2218",
    "hat": "helmet",
-   "cap": "#4f5a3a",
+   "cap": "#9a8a62",
    "belt": "#3a3a2a",
-   "rifle": true
+   "rifle": true,
+   "logo": "UA"
   },
   "RUS": {
-   "jacket": "#6a7048",
-   "pants": "#5e6440",
+   "jacket": "#4f5e38",
+   "pants": "#47552f",
    "boots": "#1f1f1f",
    "hat": "helmet",
-   "cap": "#4a5038",
+   "cap": "#4a5836",
    "belt": "#2a2a2a",
-   "rifle": true
+   "rifle": true,
+   "logo": "Z",
+   "logoColor": "#f4f4f0"
   },
   "ZEL": {
    "jacket": "#5a6040",
