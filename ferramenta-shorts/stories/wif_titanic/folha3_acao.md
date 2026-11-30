@@ -4,18 +4,18 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 **Resumo:** 13 frases, 38 acoes catalogadas, 38 com animacao, 0 faltando -> pronto para renderizar
 
 
-## Cena b0 - 0.2s a 4.5s - 19 palavras - plano two
+## Cena b0 - 0.2s a 5.0s - 19 palavras - plano two
 > "O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?"
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | afundou (1.8s) | EFEITO: dust | poeira + som | OK |
-| 2 | afundou (1.8s) | ACAO: desaba | desaba: nuvem de poeira + tremor | OK |
+| 1 | afundou (1.9s) | EFEITO: dust | poeira + som | OK |
+| 2 | afundou (1.9s) | ACAO: desaba | desaba: nuvem de poeira + tremor | OK |
 | 3 | - | INTERACAO | vai ate o outro | OK |
 | 4 | - | ATUACAO | conversar | OK |
 | 5 | - | PLACA | WHAT IF...? | OK |
 
-## Cena b1 - 5.4s a 7.8s - 13 palavras - plano two
+## Cena b1 - 5.9s a 8.7s - 13 palavras - plano two
 > "Fica até o fim: a resposta real é mais estranha que o naufrágio."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
@@ -23,42 +23,42 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | INTERACAO | aproxima-se | OK |
 | 2 | - | ATUACAO | conversar | OK |
 
-## Cena b2 - 8.5s a 13.3s - 16 palavras - plano reveal
+## Cena b2 - 9.4s a 14.7s - 16 palavras - plano reveal
 > "Abril de 1912. O Titanic atravessava o Atlântico com mais de duas mil pessoas a bordo."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | atravessava (10.7s) | ACAO: g_atravess | g_atravess | OK |
+| 1 | atravessava (11.8s) | ACAO: g_atravess | g_atravess | OK |
 | 2 | - | MAPA | NORTH ATLANTIC | OK |
 | 3 | - | PLACA | 1912 | OK |
 
-## Cena b3 - 13.9s a 18.0s - 14 palavras - plano two
+## Cena b3 - 15.3s a 19.9s - 14 palavras - plano two
 > "Perto da meia-noite, o vigia tocou o sino: iceberg bem à frente! Tarde demais."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | tocou (15.2s) | EFEITO: stars | estrelinhas + som | OK |
-| 2 | tocou (15.2s) | ACAO: toca | onda de som (sirene/sino) | OK |
-| 3 | sino: (16.0s) | EFEITO: stars | estrelinhas + som | OK |
+| 1 | tocou (16.8s) | EFEITO: stars | estrelinhas + som | OK |
+| 2 | tocou (16.8s) | ACAO: toca | onda de som (sirene/sino) | OK |
+| 3 | sino: (17.7s) | EFEITO: stars | estrelinhas + som | OK |
 | 4 | - | INTERACAO | susto | OK |
 | 5 | - | ATUACAO | conversar | OK |
 
-## Cena b4 - 18.6s a 21.7s - 14 palavras - plano wide
+## Cena b4 - 20.5s a 24.0s - 14 palavras - plano wide
 > "O gelo rasgou o casco abaixo da linha d'água, e o mar entrou rápido."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | entrou (21.4s) | ACAO: chega | entra andando pela lateral | OK |
+| 1 | entrou (23.7s) | ACAO: chega | entra andando pela lateral | OK |
 | 2 | - | ATUACAO | reagir | OK |
 
-## Cena b5 - 22.2s a 25.9s - 15 palavras - plano crowd
+## Cena b5 - 24.6s a 28.6s - 15 palavras - plano crowd
 > "Havia botes salva-vidas para só metade deles. Cerca de mil e quinhentas pessoas nunca voltaram."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | - | PLACA | 1,500 | OK |
 
-## Cena b6 - 26.5s a 30.9s - 14 palavras - plano two
+## Cena b6 - 29.3s a 34.2s - 14 palavras - plano two
 > "Agora volta. O oficial vira um segundo antes, e Titanic passa raspando pelo gelo."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
@@ -66,7 +66,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | INTERACAO | avanca e o outro recua | OK |
 | 2 | - | ATUACAO | conversar | OK |
 
-## Cena b7 - 31.6s a 35.3s - 15 palavras - plano group
+## Cena b7 - 34.9s a 39.0s - 15 palavras - plano group
 > "Dois dias depois, ela atraca em Nova York. Multidões aplaudem, e o mundo segue adiante."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
@@ -75,7 +75,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 2 | - | ATUACAO | conversar | OK |
 | 3 | - | MAPA | NEW YORK | OK |
 
-## Cena b8 - 35.9s a 40.0s - 18 palavras - plano two
+## Cena b8 - 39.7s a 44.2s - 18 palavras - plano two
 > "E aqui está a virada: isso poderia ter sido pior. Porque o naufrágio mudou as regras da navegação."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
@@ -83,37 +83,37 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | INTERACAO | insiste | OK |
 | 2 | - | ATUACAO | conversar | OK |
 
-## Cena b9 - 40.6s a 45.1s - 16 palavras - plano group
+## Cena b9 - 44.8s a 49.8s - 16 palavras - plano group
 > "Em 1914, nações assinaram o primeiro grande tratado de segurança: lugar no bote para cada pessoa."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | assinaram (41.6s) | ACAO: escreve | escreve/assina | OK |
+| 1 | assinaram (46.0s) | ACAO: escreve | escreve/assina | OK |
 | 2 | - | INTERACAO | discutir | OK |
 | 3 | - | ATUACAO | conversar | OK |
 | 4 | - | PLACA | 1914 | OK |
 
-## Cena b10 - 45.8s a 50.7s - 19 palavras - plano group
+## Cena b10 - 50.6s a 56.0s - 19 palavras - plano group
 > "Rádios ligados a noite toda, e uma patrulha do gelo começou a vigiar o Atlântico Norte. Vigia até hoje."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | vigiar (48.7s) | ACAO: x_vigia | vigia de bracos cruzados | OK |
+| 1 | vigiar (53.8s) | ACAO: x_vigia | vigia de bracos cruzados | OK |
 | 2 | - | INTERACAO | tremem de frio | OK |
 | 3 | - | ATUACAO | conversar | OK |
 | 4 | - | PLACA | ICE PATROL | OK |
 
-## Cena b11 - 51.3s a 54.4s - 17 palavras - plano wide
+## Cena b11 - 56.7s a 60.1s - 17 palavras - plano wide
 > "Então o navio que não chegou pode ter salvado mais vidas do que qualquer navio que chegou."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | chegou (52.1s) | EFEITO: dust | poeira + som | OK |
-| 2 | chegou (54.4s) | ACAO: chega | entra andando pela lateral | OK |
+| 1 | chegou (57.6s) | EFEITO: dust | poeira + som | OK |
+| 2 | chegou (60.1s) | ACAO: chega | entra andando pela lateral | OK |
 | 3 | - | ATUACAO | comemorar | OK |
 | 4 | - | PLACA | LIVES SAVED | OK |
 
-## Cena b12 - 55.0s a 57.3s - 14 palavras - plano close
+## Cena b12 - 60.8s a 63.4s - 14 palavras - plano close
 > "O que você mudaria se pudesse voltar um segundo? Me conta nos comentários embaixo."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |

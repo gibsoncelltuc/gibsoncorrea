@@ -1,6 +1,6 @@
 # FOLHA 1 - ROTEIRO: What If EP 03 - What If You Dug Through the Earth?
 
-Voz: en-US-AndrewNeural +14% | Clima do video: playful | Cenario base: v_wif_hole_quintal | 12 cenas, 206 palavras (~71 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_hole_quintal | 12 cenas, 206 palavras (~71 s)
 
 ## Cena b0  (~6.2 s)
 - Narracao: Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a Terra, e pulasse lá dentro?

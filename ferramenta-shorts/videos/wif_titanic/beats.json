@@ -119,9 +119,12 @@
    "props": [
     [
      "kit/iceberg",
-     1.6,
-     -1.8,
-     0.9
+     9,
+     -18,
+     2.4,
+     {
+      "y": -1.5
+     }
     ],
     [
      "kit/v_wif_titanic_navio",
@@ -151,7 +154,8 @@
    ],
    "say": "Stay to the end, because the real answer is stranger than the sinking.",
    "lexico": "Fica até o fim: a resposta real é mais estranha que o naufrágio.",
-   "hora": "pordosol"
+   "hora": "pordosol",
+   "props": []
   },
   {
    "set": "v_wif_titanic_mar",
@@ -201,9 +205,12 @@
     ],
     [
      "kit/iceberg",
-     3.0,
-     -9.0,
-     1.6
+     6,
+     -34,
+     2.6,
+     {
+      "y": -8
+     }
     ]
    ],
    "fx": [
@@ -248,7 +255,10 @@
      "kit/iceberg",
      20,
      -40,
-     2.6
+     2.6,
+     {
+      "y": -1.5
+     }
     ]
    ],
    "verbos_ok": [
@@ -283,7 +293,8 @@
    ],
    "sfx": [
     "sting@30"
-   ]
+   ],
+   "props": []
   },
   {
    "set": "v_wif_titanic_mar",
@@ -297,9 +308,12 @@
    "props": [
     [
      "kit/iceberg",
-     1.8,
-     -2.4,
-     0.8
+     9,
+     -18,
+     2.4,
+     {
+      "y": -1.5
+     }
     ],
     [
      "kit/v_wif_titanic_navio",
@@ -354,7 +368,8 @@
    "sfx": [
     "ding@20"
    ],
-   "hora": "dia"
+   "hora": "dia",
+   "props": []
   },
   {
    "set": "v_wif_titanic_londres",
@@ -372,7 +387,8 @@
     "sting@20"
    ],
    "riscos_ok": true,
-   "hora": "dia"
+   "hora": "dia",
+   "props": []
   },
   {
    "set": "v_wif_titanic_londres",
@@ -426,7 +442,10 @@
      "kit/iceberg",
      14,
      -30,
-     2.0
+     2.0,
+     {
+      "y": -1.5
+     }
     ]
    ],
    "hora": "dia"
@@ -461,7 +480,8 @@
     "ding@20",
     "ding@60"
    ],
-   "hora": "pordosol"
+   "hora": "pordosol",
+   "props": []
   },
   {
    "set": "v_wif_titanic_mar",
@@ -474,9 +494,12 @@
    "props": [
     [
      "kit/iceberg",
-     -1.6,
-     -1.8,
-     0.9
+     9,
+     -18,
+     2.4,
+     {
+      "y": -1.5
+     }
     ],
     [
      "kit/v_wif_titanic_navio",
