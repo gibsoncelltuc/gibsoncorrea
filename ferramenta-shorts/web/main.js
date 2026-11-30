@@ -730,7 +730,7 @@ SETDEF['v_wif_titanic_mar'] = (X) => {   // Atlantico Norte, 14/04/1912: mar cal
   for (let i = 0; i < 5; i++) libInst('kit/iceberg', X - 80 + i * 40, DECK - 1.5, -140 - (i % 2) * 30, i, 2 + (i % 3));
 };
 SETDEF['v_wif_titanic_deck'] = (X) => {   // conves dos botes: teca, amurada, botes nos turcos, chamines amarelo-palha
-  groundPlane(X, 3, 60, 16, toon({ color: '#a8865a' }), DECK - 0.02, 12); libInst(_wt('conves'), X, DECK, -4, 0, 1.0);
+  groundPlane(X, 3, 60, 16, toon({ color: '#a8865a' }), DECK - 0.02, 12); libInst(_wt('conves'), X, DECK, -10.5, 0, 1.0);   // 30/11: recuado -- a amurada e os botes ficavam por cima dos passageiros
   _wtmar(X, -20, 500, 300, '#1a3f58', -8);
 };
 SETDEF['v_wif_titanic_ny'] = (X) => {   // Nova York, abril de 1912: cais de Chelsea, galpao de pedra rosada, predios de tijolo, o navio atracado
