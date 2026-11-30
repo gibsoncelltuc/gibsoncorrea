@@ -1,122 +1,115 @@
 {
  "fails": [
   {
-   "f": 64,
-   "shot": "b0",
+   "f": 63,
+   "shot": "b0_d",
    "why": [
     "empty: characters are in the scene but none is in frame"
    ]
   },
   {
-   "f": 68,
-   "shot": "b0",
+   "f": 79,
+   "shot": "b0_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
-   ]
-  },
-  {
-   "f": 72,
-   "shot": "b0",
-   "why": [
-    "empty: characters are in the scene but none is in frame"
-   ]
-  },
-  {
-   "f": 76,
-   "shot": "b0",
-   "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
    "f": 80,
-   "shot": "b0",
+   "shot": "b0_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
    "f": 84,
-   "shot": "b0",
+   "shot": "b0_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
    "f": 88,
-   "shot": "b0",
+   "shot": "b0_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
    "f": 92,
-   "shot": "b0",
+   "shot": "b0_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 96,
-   "shot": "b0",
+   "f": 548,
+   "shot": "b3~2",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "min: head/torso cropped (box -0.052, 0.425, 0.447, 0.875)"
    ]
   },
   {
-   "f": 100,
-   "shot": "b0",
+   "f": 948,
+   "shot": "b6_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 104,
-   "shot": "b0",
+   "f": 952,
+   "shot": "b6_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 108,
-   "shot": "b0",
+   "f": 956,
+   "shot": "b6_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 109,
-   "shot": "b0",
+   "f": 960,
+   "shot": "b6_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 320,
-   "shot": "b2",
+   "f": 964,
+   "shot": "b6_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 324,
-   "shot": "b2",
+   "f": 1112,
+   "shot": "b7_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 328,
-   "shot": "b2",
+   "f": 1116,
+   "shot": "b7_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
    ]
   },
   {
-   "f": 329,
-   "shot": "b2",
+   "f": 1120,
+   "shot": "b7_v",
    "why": [
-    "empty: characters are in the scene but none is in frame"
+    "empty take: no character in the take"
+   ]
+  },
+  {
+   "f": 1124,
+   "shot": "b7_v",
+   "why": [
+    "pro: head/torso cropped (box 0.763, 0.517, 1.102, 1.075)"
    ]
   }
  ],
