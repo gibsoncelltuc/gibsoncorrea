@@ -205,7 +205,9 @@
     "motorista": "FF:0:smug",
     "dist": 18,
     "cam_dx": 2.0,
-    "cam_dz": 2.0
+    "cam_dz": 2.0,
+    "mot_dx": 0.42,
+    "mot_y": 0.08
    },
    "text": "1914",
    "mood": "tense",
@@ -248,7 +250,9 @@
     "motorista": "FF:0:shock",
     "dist": 18,
     "cam_dx": 2.6,
-    "cam_dz": 2.0
+    "cam_dz": 2.0,
+    "mot_dx": 0.42,
+    "mot_y": 0.08
    },
    "shot_lock": true,
    "say": "Archduke Franz Ferdinand's car took a wrong turn and stalled right next to a young assassin.",
