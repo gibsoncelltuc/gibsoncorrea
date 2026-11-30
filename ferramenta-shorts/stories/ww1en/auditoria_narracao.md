@@ -7,8 +7,8 @@ Cenas 100% fieis: 18/18 (100%). Lacunas: 0
 - na tela: set=['harbor', 'v_ww1en_sarajevo'] animais=[] objetos=[] atores=8 acoes_folha3=[]
 ## b2 OK - Arquiduque Francisco Ferdinando: carro virou na rua errada e parou bem ao lado dum jovem assassino.
 - na tela: set=['harbor', 'v_ww1en_sarajevo'] animais=[] objetos=['v_ww1en_carro'] atores=2 acoes_folha3=[]
-## b3 OK - Dois tiros, e assim o herdeiro do trono austro-húngaro estava morto.
-- na tela: set=['harbor', 'v_ww1en_sarajevo'] animais=[] objetos=[] atores=2 acoes_folha3=['tiros', 'tiros', 'morto']
+## b3 OK - Dois estampidos, e assim o herdeiro do trono austro-húngaro estava morto.
+- na tela: set=['harbor', 'v_ww1en_sarajevo'] animais=[] objetos=[] atores=2 acoes_folha3=['morto']
 ## b4 OK - Áustria culpou Sérvia. Rússia defendeu Sérvia. Alemanha apoiou Áustria.
 - na tela: set=['v_ww1en_gabinete'] animais=[] objetos=[] atores=3 acoes_folha3=['culpou', 'Sérvia', 'defendeu', 'apoiou']
 ## b5 OK - França e Inglaterra apoiaram Rússia, e em semanas, Europa estava em chamas.
