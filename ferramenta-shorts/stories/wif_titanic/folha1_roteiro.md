@@ -1,6 +1,6 @@
 # FOLHA 1 - ROTEIRO: What If EP 01 - What If the Titanic Never Sank?
 
-Voz: en-US-AndrewNeural +14% | Clima do video: playful | Cenario base: v_wif_titanic_mar | 13 cenas, 204 palavras (~70 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_titanic_mar | 13 cenas, 204 palavras (~70 s)
 
 ## Cena b0  (~6.6 s)
 - Narracao: O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?
