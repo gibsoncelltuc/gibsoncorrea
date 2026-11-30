@@ -257,7 +257,7 @@
   },
   {
    "set": "v_ruaen_estrada",
-   "shot": "two",
+   "shot": "wide",
    "who": [
     "RUS:0:bored",
     "RUS:1:annoyed"
@@ -283,6 +283,42 @@
      {
       "mover": [
        -16,
+       -7.2
+      ]
+     }
+    ],
+    [
+     "kit/v_ruaen_caminhao",
+     -40,
+     -7.2,
+     1.1,
+     {
+      "mover": [
+       -26,
+       -7.2
+      ]
+     }
+    ],
+    [
+     "kit/v_ruaen_caminhao",
+     -50,
+     -7.2,
+     1.1,
+     {
+      "mover": [
+       -36,
+       -7.2
+      ]
+     }
+    ],
+    [
+     "kit/v_ruaen_tanque",
+     -60,
+     -7.2,
+     1.1,
+     {
+      "mover": [
+       -46,
        -7.2
       ]
      }
