@@ -73,7 +73,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b7 - Dois dias depois, ela atraca em Nova York. Multidões aplaudem, e o mun...
-- Cenario: v_wif_titanic_ny | luz: day | clima: limpo
+- Cenario: v_wif_titanic_ny | luz: dia | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (3): PAS (variante 0, expressao smile); TER (variante 0, expressao grin); OFC (variante 0, expressao smile) | multidao: 26 de PAS/TER
@@ -83,7 +83,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b8 - E aqui está a virada: isso poderia ter sido pior. Porque o naufrágio m...
-- Cenario: v_wif_titanic_londres | luz: day | clima: limpo
+- Cenario: v_wif_titanic_londres | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): PRO (variante 0, expressao suspicious, segura paper); DEL (variante 0, expressao surprised)
@@ -93,7 +93,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b9 - Em 1914, nações assinaram o primeiro grande tratado de segurança: luga...
-- Cenario: v_wif_titanic_londres | luz: day | clima: limpo
+- Cenario: v_wif_titanic_londres | luz: dia | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): DEL (variante 0, expressao determined); DEL (variante 1, expressao smile) | multidao: 14 de DEL
@@ -103,7 +103,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b10 - Rádios ligados a noite toda, e uma patrulha do gelo começou a vigiar o...
-- Cenario: v_wif_titanic_patrulha | luz: day | clima: neve
+- Cenario: v_wif_titanic_patrulha | luz: dia | clima: neve
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): VIG (variante 0, expressao determined); OFC (variante 0, expressao stern)

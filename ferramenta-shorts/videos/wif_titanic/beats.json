@@ -151,7 +151,7 @@
    ],
    "say": "Stay to the end, because the real answer is stranger than the sinking.",
    "lexico": "Fica até o fim: a resposta real é mais estranha que o naufrágio.",
-   "light": "pordosol"
+   "hora": "pordosol"
   },
   {
    "set": "v_wif_titanic_mar",
@@ -165,7 +165,6 @@
    "mapa": "NORTH ATLANTIC",
    "mapa_at": 3,
    "text": "1912",
-   "light": "pordosol",
    "props": [
     [
      "kit/v_wif_titanic_navio",
@@ -180,7 +179,8 @@
       ]
      }
     ]
-   ]
+   ],
+   "hora": "pordosol"
   },
   {
    "set": "v_wif_titanic_deck",
@@ -324,7 +324,7 @@
    "verbos_ok": [
     "raspa"
    ],
-   "light": "pordosol"
+   "hora": "pordosol"
   },
   {
    "set": "v_wif_titanic_ny",
@@ -353,7 +353,8 @@
    ],
    "sfx": [
     "ding@20"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_titanic_londres",
@@ -370,7 +371,8 @@
    "sfx": [
     "sting@20"
    ],
-   "riscos_ok": true
+   "riscos_ok": true,
+   "hora": "dia"
   },
   {
    "set": "v_wif_titanic_londres",
@@ -405,7 +407,8 @@
    ],
    "sfx": [
     "ding@40"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_titanic_patrulha",
@@ -425,7 +428,8 @@
      -30,
      2.0
     ]
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_titanic_ny",
@@ -449,7 +453,6 @@
     "expr": "smile"
    },
    "text": "LIVES SAVED",
-   "light": "pordosol",
    "fx": [
     "stars@20",
     "stars@60"
@@ -457,7 +460,8 @@
    "sfx": [
     "ding@20",
     "ding@60"
-   ]
+   ],
+   "hora": "pordosol"
   },
   {
    "set": "v_wif_titanic_mar",
@@ -467,7 +471,6 @@
    ],
    "say": "What would you change if you could go back one second? Tell me below.",
    "lexico": "O que você mudaria se pudesse voltar um segundo? Me conta nos comentários embaixo.",
-   "light": "pordosol",
    "props": [
     [
      "kit/iceberg",
@@ -485,7 +488,8 @@
       "fixo": true
      }
     ]
-   ]
+   ],
+   "hora": "pordosol"
   }
  ],
  "cinf": 1.5

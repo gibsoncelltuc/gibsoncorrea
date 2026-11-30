@@ -2,17 +2,17 @@
 
 Cena | Plano | Luz/clima | O que aparece | Palavras-chave com efeito + som | Palavras de acao SEM efeito
 ---|---|---|---|---|---
-b0 | two | -  | tropa, placa: WHAT IF...? | - | -
-b1 | close | -  | - | - | -
+b0 | two | dia  | tropa, placa: WHAT IF...? | - | -
+b1 | close | dia  | - | - | -
 b2 | wide | noite  | tropa, placa: DAYS LATER | - | -
-b3 | two | - inundacao | mapa | - | -
-b4 | crowd | -  | batalha aberta com tiros, tropa, animais | encena: x_procura (think) @10 (acao + som de efeito) | -
-b5 | wide | -  | tropa, animais, placa: 1986, mapa | encena: sai @10 (acao + som de efeito) | -
-b6 | two | - vento | placa: 20 YEARS, objeto na mao | encena: olha (point) @11 (acao + som de efeito) | -
-b7 | group | -  | batalha aberta com tiros, tropa, placa: CENTURIES LATER | - | -
-b8 | two | -  | - | encena: g_sobreviv (point) @9 (acao + som de efeito) | -
+b3 | two | dia inundacao | mapa | - | -
+b4 | crowd | dia  | batalha aberta com tiros, tropa, animais | encena: x_procura (think) @10 (acao + som de efeito) | -
+b5 | wide | dia  | tropa, animais, placa: 1986, mapa | encena: sai @10 (acao + som de efeito) | -
+b6 | two | dia vento | placa: 20 YEARS, objeto na mao | encena: olha (point) @11 (acao + som de efeito) | -
+b7 | group | dia  | batalha aberta com tiros, tropa, placa: CENTURIES LATER | - | -
+b8 | two | dia  | - | encena: g_sobreviv (point) @9 (acao + som de efeito) | -
 b9 | group | pordosol  | placa: 4,600 YEARS, mapa | - | -
-b10 | group | -  | placa: 500 YEARS | encena: cai (throw) @5 (acao + som de efeito) | -
+b10 | group | dia  | placa: 500 YEARS | encena: cai (throw) @5 (acao + som de efeito) | -
 b11 | close | pordosol  | - | encena: g_sentiria (point) @11 (acao + som de efeito) | -
 
 Mistura de planos: close 17% | medio 56% | aberto 21% | detalhe 6%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)

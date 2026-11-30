@@ -99,7 +99,8 @@
    ],
    "sfx": [
     "thump@40"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_cidade",
@@ -116,7 +117,8 @@
      -0.9,
      1.0
     ]
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_cidade",
@@ -139,7 +141,8 @@
    "lexico": "Em Nova York, as máquinas param. Em poucos dias, túneis do metrô já enchem de água.",
    "mapa": "NEW YORK",
    "mapa_at": 2,
-   "clima": "inundacao"
+   "clima": "inundacao",
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_cidade",
@@ -148,7 +151,8 @@
     "PRO:0:surprised"
    ],
    "say": "Pets break free. Dogs and cats roam the empty streets, looking for food.",
-   "lexico": "Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida."
+   "lexico": "Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida.",
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_floresta",
@@ -177,7 +181,8 @@
      8,
      -7
     ]
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_mata",
@@ -188,7 +193,8 @@
    "say": "After twenty years, roots crack the roads, and cities start turning into forests.",
    "lexico": "Depois de vinte anos, raízes racham as ruas, e as cidades viram florestas.",
    "text": "20 YEARS",
-   "clima": "vento"
+   "clima": "vento",
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_mata",
@@ -208,7 +214,8 @@
    ],
    "particulas": {
     "dust": 0.6
-   }
+   },
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_giza",
@@ -223,7 +230,8 @@
    ],
    "sfx": [
     "sting@20"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_giza",
@@ -236,7 +244,7 @@
    "mapa": "GIZA, EGYPT",
    "mapa_at": 2,
    "text": "4,600 YEARS",
-   "light": "pordosol"
+   "hora": "pordosol"
   },
   {
    "set": "v_wif_humans_mata",
@@ -267,7 +275,8 @@
    ],
    "sfx": [
     "sting@40"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_humans_mata",
@@ -277,7 +286,7 @@
    ],
    "say": "So the Earth would be fine without us. The question is: would it miss us? Tell me below.",
    "lexico": "Então a Terra ficaria bem sem nós. A pergunta é: ela sentiria nossa falta? Me conta aqui embaixo.",
-   "light": "pordosol"
+   "hora": "pordosol"
   }
  ],
  "cinf": 1.5

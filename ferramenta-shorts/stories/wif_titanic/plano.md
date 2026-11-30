@@ -9,10 +9,10 @@ b3 | two | noite  | - | tocou (stars + som de sino); sino: (stars + som de sino)
 b4 | wide | noite  | tropa | encena: chega (point) @12 (acao + som de efeito) | -
 b5 | crowd | noite  | batalha aberta com tiros, tropa, placa: 1,500 | - | -
 b6 | two | pordosol  | - | - | -
-b7 | group | -  | tropa, mapa | - | -
-b8 | two | -  | objeto na mao | - | -
-b9 | group | -  | batalha aberta com tiros, tropa, placa: 1914 | encena: escreve (write) @3 (acao + som de efeito) | -
-b10 | group | - neve | placa: ICE PATROL | encena: x_vigia (cross) @12 (acao + som de efeito) | -
+b7 | group | dia  | tropa, mapa | - | -
+b8 | two | dia  | objeto na mao | - | -
+b9 | group | dia  | batalha aberta com tiros, tropa, placa: 1914 | encena: escreve (write) @3 (acao + som de efeito) | -
+b10 | group | dia neve | placa: ICE PATROL | encena: x_vigia (cross) @12 (acao + som de efeito) | -
 b11 | wide | pordosol  | tropa, placa: LIVES SAVED | chegou (dust + som de impacto); encena: chega (point) @16 (acao + som de efeito) | -
 b12 | close | pordosol  | - | - | -
 
