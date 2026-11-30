@@ -266,60 +266,60 @@
     [
      "kit/v_ruaen_caminhao",
      -20,
-     -7.2,
+     -5.6,
      1.1,
      {
       "mover": [
        -6,
-       -7.2
+       -5.6
       ]
      }
     ],
     [
      "kit/v_ruaen_caminhao",
      -30,
-     -7.2,
+     -5.6,
      1.1,
      {
       "mover": [
        -16,
-       -7.2
+       -5.6
       ]
      }
     ],
     [
      "kit/v_ruaen_caminhao",
      -40,
-     -7.2,
+     -5.6,
      1.1,
      {
       "mover": [
        -26,
-       -7.2
+       -5.6
       ]
      }
     ],
     [
      "kit/v_ruaen_caminhao",
      -50,
-     -7.2,
+     -5.6,
      1.1,
      {
       "mover": [
        -36,
-       -7.2
+       -5.6
       ]
      }
     ],
     [
      "kit/v_ruaen_tanque",
      -60,
-     -7.2,
+     -5.6,
      1.1,
      {
       "mover": [
        -46,
-       -7.2
+       -5.6
       ]
      }
     ]
@@ -327,7 +327,15 @@
    "text": "64 KM",
    "mood": "tense",
    "say": "A Russian convoy sixty-four kilometers long rolled toward the city.",
-   "lexico": "Um comboio russo de 64 quilômetros seguiu rumo à cidade."
+   "lexico": "Um comboio russo de 64 quilômetros seguiu rumo à cidade.",
+   "crowd": {
+    "n": 1,
+    "outfits": [
+     "RUS"
+    ],
+    "march": false,
+    "expr": "bored"
+   }
   },
   {
    "set": "v_ruaen_kyiv",
