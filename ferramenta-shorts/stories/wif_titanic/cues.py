@@ -4,7 +4,7 @@ playful(F(_A[0]), F(_A[13]), 122)
 #--SFX--
 whoosh(F(_A[0]), 0.4, 0.35)
 ding(F(int(_W(0) - 2)), 0.5, 988)
-firefx(F(_A[0]), F(_A[1]), 0.18)
+firefx(F(_A[0]), F(_A[1]), 0.22)
 cannon(F(_A[0] + 8))
 thump(F(_A[0] + 30))
 sting(F(_A[0] + 70))
