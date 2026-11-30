@@ -631,7 +631,7 @@ SETDEF['v_wif_hole_mina'] = (X) => {   // mina de ouro a 4 km (Mponeng): tunel d
   libInst(_wh('vagoneta'), X - 8, DECK, -4.5, 0, 1.0); add(box(60, 0.4, 30), toon({ color: '#3a322c' }), X, DECK + 6.4, -2, world);
 };
 SETDEF['v_wif_hole_nucleo'] = (X) => {   // o centro da Terra imaginado: caverna escura com rachaduras de lava e poca incandescente
-  groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -8, 0, 1.0);
+  groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -16, 0, 1.0);   // 30/11: poca de lava atras das pessoas (antes ficavam em pe na lava)
   add(box(60, 0.4, 30), toon({ color: '#2a140e' }), X, DECK + 9, -2, world);
 };
 SETDEF['v_wif_hole_oceano'] = (X) => {   // Oceano Indico (o outro lado dos EUA): plataforma flutuante de madeira no mar aberto
@@ -1415,7 +1415,7 @@ window.inspectFrame = (f) => {
   setWeather(W_); worldState(W_, f); sceneryUpdate(W_, f);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0)); camera.fov = C.fov; camera.updateProjectionMatrix(); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
   const acts = actorsAt(f, T), out = { f, shot: S.id, cam: { pos: C.pos, look: C.look, fov: C.fov }, actors: [] };
-  const occl = []; scene.traverse((o) => { if (o.isMesh && o.visible && !o.userData.ndSkip && !o.userData.card && !o.userData.sky && !o.isInstancedMesh && o !== sky && o.material !== undefined) { let v = true, p = o; while (p) { if (!p.visible) v = false; p = p.parent; } if (v && !o.userData.nd) occl.push(o); } });
+  const occl = []; scene.traverse((o) => { if (o.isMesh && o.visible && !o.userData.ndSkip && !o.userData.card && !o.userData.sky && !o.isInstancedMesh && o !== sky && o.material !== undefined && !/gosma/.test(o.name || '')) {   /* 30/11: material que o personagem ARREMESSA nao e' obstaculo */ let v = true, p = o; while (p) { if (!p.visible) v = false; p = p.parent; } if (v && !o.userData.nd) occl.push(o); } });
   const ray = new THREE.Raycaster(), cp = camera.position.clone();
   // camera inside geometry: short rays in 6 directions
   let inside = null; for (const d of [[0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]]) { const dir = new THREE.Vector3(...d).applyQuaternion(camera.quaternion); ray.set(cp, dir); ray.far = 0.35; const h = ray.intersectObjects(occl, false); if (h.length) { inside = (h[0].object.name || h[0].object.geometry.type) + '@' + h[0].distance.toFixed(2); break; } }
