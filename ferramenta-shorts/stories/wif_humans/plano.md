@@ -6,7 +6,7 @@ b0 | two | -  | tropa, placa: WHAT IF...? | - | -
 b1 | close | -  | - | - | -
 b2 | wide | noite  | tropa, placa: DAYS LATER | - | -
 b3 | two | - inundacao | mapa | - | -
-b4 | crowd | overcast  | batalha aberta com tiros, tropa, animais | encena: x_procura (think) @10 (acao + som de efeito) | -
+b4 | crowd | -  | batalha aberta com tiros, tropa, animais | encena: x_procura (think) @10 (acao + som de efeito) | -
 b5 | wide | -  | tropa, animais, placa: 1986, mapa | encena: sai @10 (acao + som de efeito) | -
 b6 | two | - vento | placa: 20 YEARS, objeto na mao | encena: olha (point) @11 (acao + som de efeito) | -
 b7 | group | -  | batalha aberta com tiros, tropa, placa: CENTURIES LATER | - | -

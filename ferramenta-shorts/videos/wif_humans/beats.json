@@ -6,7 +6,7 @@
  "mood": "playful",
  "light": "golden",
  "grao": 0.05,
- "exp": 1.12,
+ "exp": 1.3,
  "farda_auto": false,
  "ep": 4,
  "title": "What If Humans Disappeared?",
@@ -148,8 +148,7 @@
     "PRO:0:surprised"
    ],
    "say": "Pets break free. Dogs and cats roam the empty streets, looking for food.",
-   "lexico": "Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida.",
-   "light": "overcast"
+   "lexico": "Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida."
   },
   {
    "set": "v_wif_humans_floresta",
@@ -281,5 +280,5 @@
    "light": "pordosol"
   }
  ],
- "cinf": 4.5
+ "cinf": 1.5
 }
