@@ -1,6 +1,6 @@
 {
  "voice": "en-US-AndrewNeural",
- "rate": "+3%",
+ "rate": "-3%",
  "idioma": "en",
  "serie": "What If",
  "mood": "playful",
@@ -118,7 +118,8 @@
    "sfx": [
     "ding@30"
    ],
-   "vary": false
+   "vary": false,
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_quintal",
@@ -142,7 +143,8 @@
      -0.9,
      1.0
     ]
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_kola",
@@ -156,7 +158,8 @@
    "mapa": "KOLA, RUSSIA",
    "mapa_at": 3,
    "text": "12 KM",
-   "clima": "neve"
+   "clima": "neve",
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_mina",
@@ -167,10 +170,8 @@
    ],
    "say": "Even the deepest mines, four kilometers down, need giant cooling machines to keep miners alive.",
    "lexico": "Até minas mais fundas, a quatro quilômetros, precisam de máquinas gigantes para manter mineiros vivos.",
-   "particulas": {
-    "dust": 0.4
-   },
-   "vary": false
+   "vary": false,
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_nucleo",
@@ -184,7 +185,8 @@
    "particulas": {
     "embers": 0.8,
     "ash": 0.3
-   }
+   },
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_nucleo",
@@ -216,7 +218,8 @@
    ],
    "sfx": [
     "cannon@20"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_quintal",
@@ -241,7 +244,8 @@
    "sfx": [
     "ding@20"
    ],
-   "vary": false
+   "vary": false,
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_quintal",
@@ -253,7 +257,8 @@
    "say": "Then you slow down on the way up, and pop out on the other side. The trip takes about thirty-eight minutes.",
    "lexico": "Depois você vai freando no caminho da subida, e sai do outro lado. A viagem leva uns trinta e oito minutos.",
    "text": "38 MIN",
-   "vary": false
+   "vary": false,
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_oceano",
@@ -271,7 +276,8 @@
    ],
    "sfx": [
     "sting@20"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_oceano",
@@ -289,7 +295,8 @@
      -0.9,
      1.0
     ]
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_oceano",
@@ -319,7 +326,8 @@
    "sfx": [
     "ding@20",
     "ding@50"
-   ]
+   ],
+   "hora": "dia"
   },
   {
    "set": "v_wif_hole_quintal",
@@ -329,7 +337,6 @@
    ],
    "say": "Where would you come out? Find your spot and tell me in the comments.",
    "lexico": "Onde é que você sairia? Ache seu ponto e me conta nos comentários embaixo.",
-   "light": "pordosol",
    "props": [
     [
      "kit/v_wif_hole_pa",
@@ -337,7 +344,8 @@
      -0.9,
      1.0
     ]
-   ]
+   ],
+   "hora": "dia"
   }
  ],
  "cinf": 1.5

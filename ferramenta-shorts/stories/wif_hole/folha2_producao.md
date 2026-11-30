@@ -3,7 +3,7 @@
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/wif_hole/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py wif_hole` de novo ate esta folha sair sem risco.
 
 ## Cena b0 - Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a T...
-- Cenario: v_wif_hole_quintal | luz: day | clima: limpo
+- Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): KID (variante 0, expressao grin); PRO (variante 0, expressao surprised)
@@ -13,7 +13,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b1 - Quase todo mundo acha que você sairia na China. Fica até o fim, porque...
-- Cenario: v_wif_hole_quintal | luz: day | clima: limpo
+- Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua)
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (2): PRO (variante 0, expressao grin); KID (variante 0, expressao surprised) | multidao: 30 de POV
@@ -23,7 +23,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b2 - O buraco mais fundo que humanos já cavaram fica na Rússia: doze quilôm...
-- Cenario: v_wif_hole_kola | luz: day | clima: neve
+- Cenario: v_wif_hole_kola | luz: dia | clima: neve
 - Camera: wide = ABERTO fixo
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (2): ENG (variante 0, expressao determined); ENG (variante 1, expressao stern) | multidao: 6 de POV
@@ -33,7 +33,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b3 - Até minas mais fundas, a quatro quilômetros, precisam de máquinas giga...
-- Cenario: v_wif_hole_mina | luz: day | clima: limpo
+- Cenario: v_wif_hole_mina | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): MIN (variante 0, expressao worried); MIN (variante 1, expressao stern)
@@ -43,7 +43,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b4 - Continue cavando, e a rocha fica cada vez mais quente. Lá embaixo no n...
-- Cenario: v_wif_hole_nucleo | luz: day | clima: limpo
+- Cenario: v_wif_hole_nucleo | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): PRO (variante 0, expressao shock); KID (variante 0, expressao scared)
@@ -53,7 +53,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b5 - Uns cinco mil graus. Sua pá derreteria muito antes de você chegar lá.
-- Cenario: v_wif_hole_nucleo | luz: day | clima: limpo
+- Cenario: v_wif_hole_nucleo | luz: dia | clima: limpo
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua)
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (3): KID (variante 0, expressao shock); PRO (variante 0, expressao scared); POV (variante 0, expressao shock) | multidao: 18 de POV
@@ -63,7 +63,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b6 - Mas imagine um tubo mágico que nunca derrete. Você pula dentro. Você c...
-- Cenario: v_wif_hole_quintal | luz: day | clima: limpo
+- Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): PRO (variante 0, expressao grin); KID (variante 0, expressao surprised)
@@ -73,7 +73,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b7 - Depois você vai freando no caminho da subida, e sai do outro lado. A v...
-- Cenario: v_wif_hole_quintal | luz: day | clima: limpo
+- Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): KID (variante 0, expressao grin); PRO (variante 0, expressao smile, segura paper)
@@ -83,7 +83,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b8 - E aqui está a virada: cave dos Estados Unidos, e você não chega na Chi...
-- Cenario: v_wif_hole_oceano | luz: day | clima: limpo
+- Cenario: v_wif_hole_oceano | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): PRO (variante 0, expressao suspicious); KID (variante 0, expressao shock)
@@ -93,7 +93,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b9 - Na verdade, em quase toda terra firme, o outro lado do planeta é mar a...
-- Cenario: v_wif_hole_oceano | luz: day | clima: limpo
+- Cenario: v_wif_hole_oceano | luz: dia | clima: limpo
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua) [momento criado pela ferramenta]
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (2): KID (variante 0, expressao surprised); PRO (variante 0, expressao stern) | multidao: 12 de POV
@@ -103,7 +103,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b10 - Então se um dia tentar, esqueça a pá. Leve um barco junto.
-- Cenario: v_wif_hole_oceano | luz: day | clima: limpo
+- Cenario: v_wif_hole_oceano | luz: dia | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (3): KID (variante 0, expressao grin); POV (variante 0, expressao smile); PRO (variante 0, expressao grin) | multidao: 20 de POV
@@ -113,7 +113,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b11 - Onde é que você sairia? Ache seu ponto e me conta nos comentários emba...
-- Cenario: v_wif_hole_quintal | luz: pordosol | clima: limpo
+- Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: close = close no rosto; empurra devagar
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (1): KID (variante 0, expressao smile)
