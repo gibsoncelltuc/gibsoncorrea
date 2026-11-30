@@ -9,7 +9,7 @@ b1 | v_euairan_teera79 | reveal | 42 | parados (so fala e pisca) | - | - | -
 b2 | v_euairan_teera79 | wide | 42 | encena | - | - | -
 b3 | v_euairan_teera79 | two | 2 | discutir, INTERAGEM: discutir | - | - | -
 b4 | v_euairan_golfo | wide | 14 | encena | - | - | -
-b5 | v_euairan_bagda | crowd | 13 | reagir, batalha | kit/v_euairan_reaper, kit/v_euairan_sedan_queimado, kit/v_euairan_van_queimada, kit/fire | - | -
+b5 | v_euairan_bagda | crowd | 9 | reagir, batalha | kit/v_euairan_reaper, kit/v_euairan_sedan_queimado, kit/v_euairan_van_queimada, kit/fire | - | -
 b6 | v_euairan_base | group | 7 | conversar, INTERAGEM: susto | kit/v_euairan_missil | - | -
 b7 | v_euairan_fordow | group | 2 | reagir, INTERAGEM: avanca e o outro recua | kit/v_euairan_jato | - | -
 b8 | v_euairan_base | group | 2 | conversar, INTERAGEM: o outro se aproxima | kit/v_euairan_missil | - | -

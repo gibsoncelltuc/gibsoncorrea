@@ -1,0 +1,3 @@
+# MODO DE ACAO DEFINITIVO: euairan
+FALHAS: 0  |  AVISOS: 0
+
