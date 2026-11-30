@@ -146,13 +146,13 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 2 | - | ATUACAO | conversar | OK |
 
 ## Cena b14 - 51.3s a 54.7s - 12 palavras - plano group
-> "Em agosto de 1945, duas bombas atômicas caíram em Hiroshima e Nagasaki."
+> "Em agosto de 1945, duas bombas atômicas atingiram Hiroshima e também Nagasaki."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | bombas (53.0s) | EFEITO: burst | estouro/clarao + som | OK |
 | 2 | bombas (53.0s) | ACAO: atira | arma na mao, aponta, clarao e som de tiro | OK |
-| 3 | caíram (53.6s) | EFEITO: dust | poeira + som | OK |
+| 3 | atingiram (53.6s) | ACAO: g_atingira | g_atingira | OK |
 | 4 | - | CENA | explosao: 2 soldados voando girando (GRAVIDADE: 1.6 s no ar, sobem 5.6 m e caem acelerando) | OK |
 | 5 | - | ATUACAO | reagir | OK |
 | 6 | - | PLACA | AUGUST 1945 | OK |

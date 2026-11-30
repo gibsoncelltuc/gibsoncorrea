@@ -3,7 +3,7 @@
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/ww2en/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py ww2en` de novo ate esta folha sair sem risco.
 
 ## Cena b0 - A guerra mais mortal da história começou com um ataque falso numa esta...
-- Cenario: v_ww2en_gleiwitz | luz: noite | clima: limpo
+- Cenario: v_ww2en_gleiwitz | luz: pordosol | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
 - Personagens principais (2): GDP (variante 0, expressao smug); GDP (variante 1, expressao suspicious)
@@ -13,7 +13,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b1 - Gleiwitz, Alemanha, 31 agosto, de 1939.
-- Cenario: v_ww2en_gleiwitz | luz: noite | clima: limpo
+- Cenario: v_ww2en_gleiwitz | luz: pordosol | clima: limpo
 - Camera: reveal = ABERTO: grua subindo e abrindo para mostrar o lugar (tomada continua)
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (1): GDP (variante 0, expressao stern) | multidao: 6 de GDP
@@ -23,7 +23,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b2 - Soldados alemães vestidos de poloneses fingiram o ataque, dando a Hitl...
-- Cenario: v_ww2en_gleiwitz | luz: noite | clima: limpo
+- Cenario: v_ww2en_gleiwitz | luz: pordosol | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (3): GDP (variante 0, expressao grin); GDP (variante 1, expressao smug); GDP (variante 2, expressao suspicious) | multidao: 10 de GDP
@@ -76,7 +76,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_ww2en_pearl | luz: day | clima: batalha
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
-- Personagens principais (2): MAR (variante 0, expressao shock); MAR (variante 1, expressao scared) | multidao: 10 de POV
+- Personagens principais (2): MAR (variante 0, expressao shock); MAR (variante 1, expressao scared) | multidao: 14 de MAR
 - Animacao: reagir | interacao: aproxima-se | o ultimo personagem ENTRA andando | batalha encenada
 - Objetos/modelos: kit/v_ww2en_zero, kit/fire
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
@@ -142,7 +142,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): japao, lutar, pacifico
 - RISCOS: nenhum
 
-## Cena b14 - Em agosto de 1945, duas bombas atômicas caíram em Hiroshima e Nagasaki...
+## Cena b14 - Em agosto de 1945, duas bombas atômicas atingiram Hiroshima e também N...
 - Cenario: v_ww2en_hiroshima | luz: day | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta

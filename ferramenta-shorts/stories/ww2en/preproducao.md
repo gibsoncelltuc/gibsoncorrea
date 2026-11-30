@@ -11,7 +11,7 @@ b3 | v_ww2en_polonia | orbit | 52 | encena, batalha | kit/v_ww2en_stuka | - | -
 b4 | v_ww2en_dunquerque | wide | 52 | encena | - | - | -
 b5 | v_ww2en_londres | group | 7 | conversar, INTERAGEM: susto, alguem chega andando | kit/v_ww2en_spitfire, kit/v_ww2en_bombardeiro, kit/fire, vehicles/airplane | - | -
 b6 | v_ww2en_russia | crowd | 22 | encena, batalha | - | - | -
-b7 | v_ww2en_pearl | group | 12 | reagir, INTERAGEM: aproxima-se, alguem chega andando, batalha | kit/v_ww2en_zero, kit/fire | - | -
+b7 | v_ww2en_pearl | group | 16 | reagir, INTERAGEM: aproxima-se, alguem chega andando, batalha | kit/v_ww2en_zero, kit/fire | - | -
 b8 | v_ww2en_pearl | close | 1 | reagir | kit/fire | - | -
 b9 | v_ww2en_stalingrado | orbit | 22 | batalha | kit/fire | - | -
 b10 | v_ww2en_normandia | group | 62 | conversar, INTERAGEM: avanca e o outro recua | - | - | -
