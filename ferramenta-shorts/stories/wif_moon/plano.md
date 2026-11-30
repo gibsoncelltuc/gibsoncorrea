@@ -15,5 +15,5 @@ b9 | two | -  | - | - | -
 b10 | group | noite  | tropa, placa: 3.8 CM A YEAR | - | -
 b11 | two | noite  | - | encena: vira (up) @14 (acao + som de efeito) | -
 
-Mistura de planos: close 3% | medio 70% | aberto 20% | detalhe 7%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
+Mistura de planos: close 3% | medio 71% | aberto 20% | detalhe 6%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
 Planos abertos: 4 | AVISOS: quase sem close (ponha "shot": "close" numa fala ou reacao)

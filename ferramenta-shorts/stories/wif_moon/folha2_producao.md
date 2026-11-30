@@ -64,8 +64,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b6 - Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inc...
 - Cenario: v_wif_moon_observatorio | luz: day | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
-- Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
+- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
+- Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (1): PRO (variante 0, expressao shock)
 - Animacao: reagir
 - Objetos/modelos: kit/globe
@@ -104,8 +104,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b10 - Boa notícia: a Lua não vai embora. Se afasta menos de quatro centímetr...
 - Cenario: v_wif_moon_praia | luz: noite | clima: limpo
-- Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
-- Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
+- Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
+- Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (3): POV (variante 0, expressao smile); PES (variante 0, expressao grin); PRO (variante 0, expressao smile) | multidao: 22 de POV
 - Animacao: comemorar | interacao: pular
 - Objetos/modelos: kit/v_wif_moon_lua
@@ -134,7 +134,7 @@ kit/globe | b6, b7 | pronto (HEROI: aparece em close) | conferir na folha de con
 
 
 ## Video inteiro
-- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 70% | aberto 20% | detalhe 7%
+- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 71% | aberto 20% | detalhe 6%
 - Interacoes: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b7 tremem de frio, b9 aproxima-se, b10 pular
 - RISCOS GERAIS: nenhum
 

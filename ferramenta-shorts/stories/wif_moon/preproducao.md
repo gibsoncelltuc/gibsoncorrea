@@ -17,7 +17,7 @@ b9 | v_wif_moon_observatorio | two | 2 | conversar, INTERAGEM: aproxima-se | - |
 b10 | v_wif_moon_praia | group | 25 | comemorar, INTERAGEM: pular | kit/v_wif_moon_lua | - | -
 b11 | v_wif_moon_praia | two | 1 | reagir | kit/v_wif_moon_lua | - | -
 
-OBJETO HEROI: kit/globe - aparece em 2 cena(s), close nele em 2
+OBJETO HEROI: kit/globe - aparece em 2 cena(s), close nele em 1
 GRANDES MOMENTOS (plano aberto com multidao, efeito e som): 2 -> b5, b8
 Interacoes entre personagens: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b7 tremem de frio, b9 aproxima-se, b10 pular
 

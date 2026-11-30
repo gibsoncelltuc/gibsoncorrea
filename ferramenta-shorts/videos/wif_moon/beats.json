@@ -244,7 +244,9 @@
     "sting@20",
     "ding@60"
    ],
-   "light": "day"
+   "light": "day",
+   "detalhe": false,
+   "vary": false
   },
   {
    "set": "v_wif_moon_gelo",
