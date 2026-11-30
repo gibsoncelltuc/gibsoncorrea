@@ -134,7 +134,10 @@
    ],
    "sfx": [
     "ding@30"
-   ]
+   ],
+   "nocut": true,
+   "shot_lock": true,
+   "vary": false
   },
   {
    "set": "v_wif_titanic_deck",
