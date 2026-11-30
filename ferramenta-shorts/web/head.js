@@ -2,7 +2,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { GLTFLoader } from './lib/GLTFLoader.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, ASSETS, SETS_USED, SETX, HEROES } from './story.js';
+import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, fxList, ASSETS, SETS_USED, SETX, HEROES } from './story.js';
 
 const W = (typeof window !== 'undefined' && window.RENDER_W) || 1080, H = (typeof window !== 'undefined' && window.RENDER_H) || 1920;   // previews may render smaller
 const canvas = document.getElementById('c');

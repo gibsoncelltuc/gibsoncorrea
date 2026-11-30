@@ -34,7 +34,7 @@ SETDEF['v_ww2en_gleiwitz'] = (X) => {   // estacao de radio de Gleiwitz (Alta Si
 SETDEF['v_ww2en_polonia'] = (X) => {   // Polonia, 01/09/1939: estrada de terra entre campos de trigo colhido, casas de madeira com telhado de palha, betulas, coluna de tanques
   _w2chao(X, 0, 300, 120, '#c8b06a'); makeTufts(X, -4, 140, 60, 2200, ['#c8b06a', '#d4bc76', '#b99f5c'], () => true, 0.45);
   groundPlane(X, -6.5, 300, 5, toon({ color: '#8a7656' }), DECK + 0.01, 8);
-  for (let i = 0; i < 4; i++) libInst(_w2('panzer'), X - 34 + i * 9, DECK, -6.5, Math.PI / 2, 1.1);
+  for (let i = 0; i < 4; i++) libInst(_w2('panzer'), X - 34 + i * 9, DECK, -7.2, 0, 1.1);   // coluna alinhada com a estrada
   for (const [x, z] of [[-24, -18], [-8, -22], [12, -19], [28, -24]]) libInst(_w2('casa_polonesa'), X + x, DECK, z, (x % 3) * 0.1, 1);
   for (let i = 0; i < 12; i++) libInst(_w2('betula'), X - 50 + i * 9, DECK, -30 - (i % 3) * 4, i, 1 + (i % 2) * 0.2);
   _w2col(X, -150, ['#8aa070', '#7d9264']);

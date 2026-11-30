@@ -58,7 +58,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): LON (variante 0, expressao scared); LON (variante 1, expressao shock) | multidao: 5 de POV
 - Animacao: conversar | interacao: susto | o ultimo personagem ENTRA andando
-- Objetos/modelos: kit/v_ww2en_spitfire, kit/v_ww2en_bombardeiro, vehicles/airplane
+- Objetos/modelos: kit/v_ww2en_spitfire, kit/v_ww2en_bombardeiro, kit/fire, vehicles/airplane
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): avioes, batalha, inglaterra
 - RISCOS: nenhum
 
@@ -78,7 +78,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): MAR (variante 0, expressao shock); MAR (variante 1, expressao scared) | multidao: 10 de POV
 - Animacao: reagir | interacao: aproxima-se | o ultimo personagem ENTRA andando | batalha encenada
-- Objetos/modelos: kit/v_ww2en_zero
+- Objetos/modelos: kit/v_ww2en_zero, kit/fire
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
@@ -88,7 +88,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (1): MAR (variante 0, expressao cry)
 - Animacao: reagir
-- Objetos/modelos: -
+- Objetos/modelos: kit/fire
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dois
 - RISCOS: nenhum
 
@@ -98,16 +98,16 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (2): SOV (variante 0, expressao determined); GER (variante 0, expressao angry) | multidao: 20 de SOV/GER
 - Animacao: - | batalha encenada
-- Objetos/modelos: -
+- Objetos/modelos: kit/fire
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): batalha
 - RISCOS: nenhum
 
 ## Cena b10 - Em 6 de junho, 1944, Dia D: mais de 150 mil soldados desembarcaram na ...
 - Cenario: v_ww2en_normandia | luz: day | clima: batalha
-- Camera: wide = ABERTO fixo
-- Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
+- Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
+- Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto -> leve direita, perto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): AME (variante 0, expressao determined); AME (variante 1, expressao shout) | multidao: 60 de AME
-- Animacao: encena
+- Animacao: conversar | interacao: avanca e o outro recua
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): junho, normandia
 - RISCOS: nenhum
@@ -118,7 +118,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (3): SOV (variante 0, expressao grin); AME (variante 0, expressao grin); SOV (variante 1, expressao happy)
 - Animacao: conversar | interacao: entregar
-- Objetos/modelos: -
+- Objetos/modelos: kit/fire
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): aliados, sovieticos
 - RISCOS: nenhum
 
@@ -137,7 +137,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): JAP (variante 0, expressao stern); JAP (variante 1, expressao determined)
-- Animacao: conversar | interacao: avanca e o outro recua
+- Animacao: conversar | interacao: o outro se aproxima
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): japao, lutar, pacifico
 - RISCOS: nenhum
@@ -177,7 +177,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): AME (variante 0, expressao suspicious); SOV (variante 0, expressao distrust)
-- Animacao: conversar | interacao: o outro se aproxima
+- Animacao: conversar | interacao: insiste
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dois, nova
 - RISCOS: nenhum
@@ -190,14 +190,15 @@ Objeto | Cenas | Situacao | O que fazer
 kit/v_ww2en_stuka | b3 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_ww2en_spitfire | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_ww2en_bombardeiro | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/fire | b5, b7, b8, b9, b11 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 vehicles/airplane | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_ww2en_zero | b7 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 radio (citado na narracao) | b0 | FALTA | pesquisar referencia (referencias/LEIA.md) e modelar: `blender/objetos_<sessao>.py` com formas.py -> `kit/radio.glb` (altura real em metros; cores chapadas; partes redondas com cil/bola/torno); cadastrar em `obj_dict.d/<sessao>.json`; `blender -b --python blender/objetos_<sessao>.py`; `python3 capacidades.py`; depois rodar este roteiro de novo
 
 
 ## Video inteiro
-- Objeto heroi: - | grandes momentos: b2, b3, b6, b7, b9 | planos abertos: 6 | mistura: close 9% | medio 66% | aberto 22% | detalhe 3%
-- Interacoes: b0 cochichar, b2 vai ate o outro, b5 susto, b7 aproxima-se, b11 entregar, b12 pular, b13 avanca e o outro recua, b15 entregar, b17 o outro se aproxima
+- Objeto heroi: - | grandes momentos: b2, b3, b6, b7, b9 | planos abertos: 5 | mistura: close 9% | medio 72% | aberto 15% | detalhe 5%
+- Interacoes: b0 cochichar, b2 vai ate o outro, b5 susto, b7 aproxima-se, b10 avanca e o outro recua, b11 entregar, b12 pular, b13 o outro se aproxima, b15 entregar, b17 insiste
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar

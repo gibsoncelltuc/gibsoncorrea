@@ -9,11 +9,13 @@ for z in (-3.2, -1.1, 1.1, 3.2): cil((0.5, 1.27, z), 0.035, 0.95, '#5a4330', lad
 for z in (-2.7, 2.7):
     for r, c in ((0.52, '#26397a'), (0.36, '#f4f4f0'), (0.19, '#c8282f')): cil((0.5, 1.8 + (0.55 - r) * 0.03, z), r, 0.02, c, lados=18)
 bola((-2.6, 1.35, 0), 0.5, '#8c8a58', esc=(0.6, 0.06, 1.6)); bola((-2.7, 1.7, 0), 0.45, '#7d7a4a', esc=(0.7, 1.0, 0.06))
-bola((2.92, 1.2, 0), 0.16, '#b08a3c'); bola((3.0, 1.2, 0), 1.25, '#5a4330', esc=(0.03, 0.1, 1.0))
+bola((2.92, 1.2, 0), 0.16, '#b08a3c')
 for z in (-0.65, 0.65): cil((1.3, 0.32, z), 0.3, 0.1, '#1b1b1b', rot=(math.pi / 2, 0, 0)); tubo([(1.3, 0.35, z * 0.9), (1.1, 0.85, z * 0.5)], 0.035, '#5a4330')
 bola((0.9, 1.72, 0), 0.28, '#4a3426', esc=(1, 0.6, 1))
 import bmesh as _bm; from mathutils import Matrix as _Mx
-import formas as _fo; _bm.ops.rotate(_fo._S['bm'], verts=_fo._S['bm'].verts[:], cent=(0, 0, 0), matrix=_Mx.Rotation(math.radians(-90), 3, 'Z'))   # nariz para +Z do motor (o motor vira o objeto na direcao do movimento)
+import formas as _fo; _gr = lambda: _bm.ops.rotate(_fo._S['bm'], verts=_fo._S['bm'].verts[:], cent=(0, 0, 0), matrix=_Mx.Rotation(math.radians(-90), 3, 'Z'))   # nariz para +Z do motor
+_gr(); peca('corpo')
+bola((3.0, 1.2, 0), 1.25, '#5a4330', esc=(0.03, 0.1, 1.0)); _gr(); peca('propeller')   # helice separada: o motor gira
 fim()
 # tanque Mark I (objeto em destaque, liso): casco losangular feito de pecas chanfradas, esteira em volta, sponsons com canhao, rodas de direcao atras
 novo('v_ww1en_tanque_heroi')

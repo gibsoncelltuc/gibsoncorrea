@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - Wars in 60 Seconds EP 02 - World War II
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 18 frases, 73 acoes catalogadas, 73 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 18 frases, 74 acoes catalogadas, 74 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 3.1s - 14 palavras - plano two
@@ -105,15 +105,16 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | CENA | tiros: 5 soldados caem no chao | OK |
 | 2 | - | BATALHA | tropa em combate: tiros piscando pela tropa, soldados caindo, os dois exercitos um contra o outro | OK |
 
-## Cena b10 - 36.9s a 41.6s - 15 palavras - plano wide
+## Cena b10 - 36.9s a 41.6s - 15 palavras - plano group
 > "Em 6 de junho, 1944, Dia D: mais de 150 mil soldados desembarcaram na Normandia."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | desembarcaram (41.2s) | ACAO: g_desembar | g_desembar | OK |
-| 2 | - | CENA | desembarque: navios chegando e tropa descendo na praia | OK |
-| 3 | - | MAPA | NORMANDY | OK |
-| 4 | - | PLACA | D-DAY | OK |
+| 2 | - | INTERACAO | avanca e o outro recua | OK |
+| 3 | - | ATUACAO | conversar | OK |
+| 4 | - | MAPA | NORMANDY | OK |
+| 5 | - | PLACA | D-DAY | OK |
 
 ## Cena b11 - 42.4s a 44.5s - 9 palavras - plano group
 > "Alemanha foi esmagada entre os Aliados e os soviéticos."
@@ -141,7 +142,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | - | INTERACAO | avanca e o outro recua | OK |
+| 1 | - | INTERACAO | o outro se aproxima | OK |
 | 2 | - | ATUACAO | conversar | OK |
 
 ## Cena b14 - 51.3s a 54.7s - 12 palavras - plano group
@@ -182,6 +183,6 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | - | INTERACAO | o outro se aproxima | OK |
+| 1 | - | INTERACAO | insiste | OK |
 | 2 | - | ATUACAO | conversar | OK |
 

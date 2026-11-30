@@ -22,9 +22,13 @@ def ball(x, y, z, r, col, sx=1, sy=1, sz=1, seg=10):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=7, radius=r, location=(x, y, z)); o = bpy.context.active_object; o.scale = (sx, sy, sz); return obj(o, col)
 def torus(x, y, z, R, r, col, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=16, minor_segments=5, location=(x, y, z), rotation=rot); return obj(bpy.context.active_object, col)
-def save(nome):
+def save(nome):   # 29/11: objetos com nome "wheel..."/"propeller" ficam SEPARADOS (pivo no centro) para o motor girar
+    rodas = [o for o in bpy.context.scene.objects if o.name.startswith(('wheel', 'propeller'))]
+    for o in bpy.context.scene.objects: o.select_set(o not in rodas)
+    bpy.context.view_layer.objects.active = [o for o in bpy.context.scene.objects if o not in rodas][0]; bpy.ops.object.join(); bpy.ops.object.transform_apply(scale=True, rotation=True)
+    for o in rodas:
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.transform_apply(location=False, scale=True, rotation=True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')
     for o in bpy.context.scene.objects: o.select_set(True)
-    bpy.context.view_layer.objects.active = bpy.context.scene.objects[0]; bpy.ops.object.join(); bpy.ops.object.transform_apply(scale=True, rotation=True)
     bpy.ops.export_scene.gltf(filepath=OUT + f'v_ww1en_{nome}.glb', export_format='GLB', export_yup=True); print('OK', nome, len(bpy.context.active_object.data.polygons))
 STONE, STONE2, OCHRE, CREAM, ROOFR, WOOD, WOOD2, MUD, MUD2, SAND, KHAKI, IRON = '#b9ad98', '#a39784', '#d8b56a', '#ece0c4', '#9c4a32', '#7a5636', '#5f4128', '#5b4a36', '#4a3b2b', '#b8a77c', '#6f6a45', '#3d3f42'
 # 1) Ponte Latina (Sarajevo, sobre o rio Miljacka): ponte de pedra otomana, tabuleiro com corcova, 4 arcos VAZADOS e "olhos" redondos entre eles
@@ -64,8 +68,13 @@ save('minarete')
 # 4) carro conversivel de 1914 (Graf & Stift Double Phaeton do arquiduque): capo comprido, paralamas curvos, 2 bancos, rodas de raio, capota baixada atras
 reset()
 cube(0, 0, .95, 5.2, 1.7, .55, '#1f2a24'); cube(1.75, 0, 1.35, 1.6, 1.3, .6, '#1f2a24'); cube(2.6, 0, 1.35, .12, 1.25, .7, '#b9a35a')
-for x in (-1.6, 1.8):
-    for s in (-1, 1): cyl(x, s * .95, .5, .5, .16, '#1b1b1b', 'Y', v=16); cyl(x, s * 1.02, .5, .3, .05, '#c9b37a', 'Y', v=12); cube(x, s * .92, .95, 1.4, .35, .1, '#1f2a24', ry=.0)
+for k, x in enumerate((-1.6, 1.8)):
+    for j, s in enumerate((-1, 1)):
+        a_ = cyl(x, s * .95, .5, .5, .16, '#1b1b1b', 'Y', v=16); b_ = cyl(x, s * 1.02, .5, .3, .05, '#c9b37a', 'Y', v=12)
+        for r_ in range(6): cube(x, s * 1.05, .5, .05, .02, .55, '#8a7a4a', ry=r_ * math.pi / 6)   # raios da roda (girando da para ver)
+        sp_ = list(bpy.context.scene.objects)[-6:]
+        bpy.ops.object.select_all(action='DESELECT'); [o_.select_set(True) for o_ in [a_, b_] + sp_]; bpy.context.view_layer.objects.active = a_; bpy.ops.object.join(); a_.name = f'wheel_{k}{j}'
+        cube(x, s * .92, .95, 1.4, .35, .1, '#1f2a24')
 cube(-.2, 0, 1.45, .2, 1.6, .7, '#1f2a24'); cube(-1.7, 0, 1.4, .25, 1.6, .9, '#1f2a24')
 cube(.35, 0, 1.15, .8, 1.5, .25, '#6e3b28'); cube(-1.15, 0, 1.15, .9, 1.5, .25, '#6e3b28'); cube(-2.4, 0, 1.55, .5, 1.7, .5, '#2a2a2a')
 cyl(.9, .25, 1.75, .2, .05, '#222222', rot=(0, .8, 0)); cube(1.0, 0, 1.75, .05, 1.4, .45, '#bcd3e0', ry=-.3)

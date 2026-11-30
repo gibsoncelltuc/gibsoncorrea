@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - Wars in 60 Seconds EP 01 - World War I
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 18 frases, 69 acoes catalogadas, 69 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 18 frases, 67 acoes catalogadas, 67 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 3.2s - 14 palavras - plano two
@@ -27,16 +27,14 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | ATUACAO | conversar | OK |
 
 ## Cena b3 - 11.1s a 13.6s - 11 palavras - plano close
-> "Dois tiros, e assim o herdeiro do trono austro-húngaro estava morto."
+> "Dois estampidos, e assim o herdeiro do trono austro-húngaro estava morto."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | tiros (11.4s) | EFEITO: burst | estouro/clarao + som | OK |
-| 2 | tiros (11.4s) | ACAO: atira | arma na mao, aponta, clarao e som de tiro | OK |
-| 3 | morto (13.6s) | EFEITO: puff | fumaca + som | OK |
-| 4 | - | BATALHA | tropa em combate: tiros piscando pela tropa, soldados caindo | OK |
-| 5 | - | INTERACAO | susto | OK |
-| 6 | - | ATUACAO | conversar | OK |
+| 1 | morto (13.6s) | EFEITO: puff | fumaca + som | OK |
+| 2 | - | BATALHA | tropa em combate: tiros piscando pela tropa, soldados caindo | OK |
+| 3 | - | INTERACAO | susto | OK |
+| 4 | - | ATUACAO | conversar | OK |
 
 ## Cena b4 - 14.2s a 17.8s - 9 palavras - plano group
 > "Áustria culpou Sérvia. Rússia defendeu Sérvia. Alemanha apoiou Áustria."

@@ -642,7 +642,7 @@ _LADOS = list(_PAISES.values())[:2] if len(_PAISES) >= 2 else None
 for _ib, _b in enumerate(B['beats']):
     if _b.get('modo_acao') is False: continue
     _s = __import__('unicodedata').normalize('NFKD', _b['say'].lower()).encode('ascii', 'ignore').decode()
-    if re.search(r'desembarc|navios? .{0,30}(chegou|chegaram|atracou|atracaram|aportou|apareceram)|(chegou|chegaram|vieram|veio) .{0,25}(de navio|de barco|pelo mar|na praia)|aportaram|atracaram', _s):
+    if re.search(r'desembarc|navios? .{0,30}(chegou|chegaram|atracou|atracaram|aportou|apareceram)|(chegou|chegaram|vieram|veio) .{0,25}(de navio|de barco|pelo mar|na praia)|aportaram|atracaram', _s) and _b.get('desembarque') is not False:
         _b['desembarque'] = True; _b.setdefault('set', 'harbor'); _b['shot'] = 'wide'; _b['shot_lock'] = True
         _o = [w_.split(':')[0] for w_ in _b.get('who', [])] or _EXERC[:1]
         if _o: _b.setdefault('crowd', {'n': 12, 'outfits': list(dict.fromkeys(_o)), 'march': True})
@@ -1330,9 +1330,13 @@ def build_beat(k, b):
             elif tipo_ == 'chega' and j_ <= 4 and not re.search(r'(entrou|entraram)(para|na|em|no)(a|o)?(historia|guerra|moda|panico|acordo|crise|falencia|vigor|campo|hallda?fama|lista|equipe|grupo|clube)|apareceu(na|no)(tv|televisao|jornal|foto)', _sy_) and acts and not b.get('_chega') and not (shot == 'track' or mv) and 'move:' not in acts[0] and acts[0].startswith(('pp(', 'Object.assign(pp(')):   # chegou/apareceu: entra andando pela lateral e para no lugar
                 _gst.setdefault('sai', []).append(f"at: [X + {num(sl[0] + _side * 6)}, {num(_z0 - 0.8)}], move: [[X + {num(sl[0])}, {num(_z0)}], Math.max({a}, WS({wi_}) - 30), WS({wi_}) + 20, 'lin'], walk: 'stroll'")
             elif tipo_ == 'atira':
-                if not (persons[0][3] == 'rifle' or B.get('outfits', {}).get(persons[0][0], {}).get('rifle')) and acts: acts[0] = f"Object.assign({acts[0]}, {{ over: {{ rifle: true }} }})"
+                # 29/11 (Sofia apareceu atirando no EP 1): a arma vai para QUEM ATIRA -- "atirador": "<FIGURINO>" na cena, ou quem tem fuzil no figurino.
+                # Civil sem arma (vitima, testemunha) NUNCA ganha arma: sem atirador em cena, so o clarao e o som vindos de fora do quadro.
+                _atr = b.get('atirador'); _ia = next((i_ for i_, p_ in enumerate(persons) if p_[0] == _atr), None) if _atr else next((i_ for i_, p_ in enumerate(persons) if p_[3] == 'rifle' or B.get('outfits', {}).get(p_[0], {}).get('rifle')), None)
+                if _ia is not None and _ia < len(acts) and not (persons[_ia][3] == 'rifle' or B.get('outfits', {}).get(persons[_ia][0], {}).get('rifle')): acts[_ia] = f"Object.assign({acts[_ia]}, {{ over: {{ rifle: true }} }})"
                 b.setdefault('_shots', []).append(f"WS({wi_}) + 2")
-                fx.append(f"{{ k: 'flash', a: WS({wi_}) + 2, b: WS({wi_}) + 10, at: [X + {num(sl[0] + 1.55 * _side)}, DK - 0.55, {num(_z0 + 0.4)}], s: 1.6 }}"); KWSFX.append((wi_, 'gun'))
+                _fxx = sl[_ia] + 1.55 * _side if _ia is not None else (min(sl) - 3.2 if _side > 0 else max(sl) + 3.2)
+                fx.append(f"{{ k: 'flash', a: WS({wi_}) + 2, b: WS({wi_}) + 10, at: [X + {num(_fxx)}, DK - 0.55, {num(_z0 + 0.4)}], s: 1.6 }}"); KWSFX.append((wi_, 'gun'))
             elif tipo_ == 'corre' and acts and len(persons) >= 1 and not (shot == 'track' or mv):
                 _gst.setdefault('sai', []).insert(0, f"move: [[X + {num(sl[0] - _side * 11)}, {num(_z0 - 0.4)}], WS({wi_}) + 2, WS({wi_}) + 40, 'lin'], pose: 'run'")
                 fx.append(f"{{ k: 'dust', a: WS({wi_}) + 2, b: WS({wi_}) + 24, at: [X + {num(sl[0])}, DK + 0.1, {num(_z0 + 0.3)}], s: 0.7 }}"); KWSFX.append((wi_, 'thump'))
@@ -1383,7 +1387,7 @@ def build_beat(k, b):
             sx_ = (-1) ** q_ * (1.2 + q_ * 1.1); t0_ = q_ * 3
             acts.append(f"{{ outfit: {json.dumps(_ls[q_ % len(_ls)])}, v: {q_ % 4}, at: [X + {num(sx_ * 0.3)}, -1.2], move: [[X + {num(sx_ * 2.6)}, {num(-1.6 - q_)}], WS({_wb}) + {t0_}, WS({_wb}) + {t0_ + int(GVOO_T * 30)}, 'lin'], a: WS({_wb}) + {t0_}, b: WS({_wb}) + {t0_ + int(GVOO_T * 30) + 4}, pose: 'stand', acting: 'low', expr: 'shock', y: (f) => {{ const t = Math.max(0, Math.min({GVOO_T:.2f}, (f - WS({_wb}) - {t0_}) / 30)); return {GVOO_T * GRAV / 2:.2f} * t - {GRAV / 2:.2f} * t * t; }}, roll: (f) => (f - WS({_wb})) * {num(0.32 * (-1) ** q_)}, shadow: false, seed: {q_} }}")
         PLANO.append((k, f"explosao: {int(b['voando'])} soldados voando girando (GRAVIDADE: {GVOO_T} s no ar, sobem {GVOO_T * GVOO_T * GRAV / 8:.1f} m e caem acelerando)", 'acao'))
-    if b.get('desembarque'):
+    if b.get('desembarque') and not str(b.get('set', SET)).startswith('v_'):   # 29/11: cenario exclusivo traz as proprias embarcacoes da epoca (nada de navio generico)
         _wb = _wi_of(r'chegar|navio|desembarc|atrac|aport')
         for q_, (x0_, z0_) in enumerate(((-34, -9), (-46, -12))):
             pr.append(f"{{ asset: 'ship', at: [X + {num(x0_)}, {num(z0_)}], move: [[X + {num(-7 - q_ * 9)}, {num(z0_)}], {a}, WS({_wb}) + 30, 'lin'], s: 1.3, drop: false }}")

@@ -59,3 +59,15 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 ## 29/11 - Grao de filme pesa no arquivo (EP 1)
 - "grao" 0.25 em video de 60 s deu 326 MB em CRF 14 (ruido pixel a pixel nao comprime); o acabamento desceu sozinho ate CRF 18 (182 MB).
 - Regra: "grao" no maximo 0.1 (ou nenhum) em video de 60 s; reservar grao forte so para cena curta de "filme antigo".
+
+## 29-30/11 - Efeitos "Hollywood" (ordem do Gibson) - web/fx2.js
+- FOGO VIVO: qualquer prop com "fire" no nome ganha labaredas em camadas (tremem e mudam de altura), linguas subindo, fumaca, e LUZ alaranjada piscando que ilumina o cenario.
+- EXPLOSAO 3D: "burst" com s >= 1.5 vira bola de fogo (branco-amarelo -> laranja -> fumaca), onda de choque, destrocos com gravidade, coluna de fumaca e clarao de luz real. Tiro (s < 1.5 ou "flash") = so clarao de luz curto.
+- VEICULOS: no chao levantam poeira e soltam fumaca de escapamento; aviao inclina nas curvas e tem disco de helice; rodas/helice como PECAS SEPARADAS ("wheel...", "propeller") giram no motor -- formas.py peca('nome') e save() dos v_*.py.
+- AVIAO ATACANDO: props com {"bombas": true} soltam bombas que caem com gravidade e explodem no chao; {"tiros": true} disparam tracantes do nariz com clarao.
+- Luzes: 6 PointLight fixas (sem recompilar shader) acendem nos efeitos mais fortes perto da camera. Luz de fogo forte demais deixa a cena toda laranja (intensidade ~5, alcance 6-9 m).
+## 29/11 - Erros achados (corrigidos na ferramenta)
+- Sofia apareceu ATIRANDO com fuzil no EP 1 (o gesto "atira" ia para o 1o da cena). Agora a arma vai para "atirador" ou para quem tem fuzil; civil sem arma nunca atira.
+- "desembarcaram" punha navio generico da biblioteca no meio da tropa: "desembarque": false respeitado e cenario exclusivo nunca recebe navio generico.
+- Coluna de tanques atravessada na estrada (girada 90 graus): modelo com o comprimento em X -> ry 0 para andar ao longo da estrada.
+- Objeto dividido em pecas: a malha precisa do prefixo 'red_' para passar na checagem de objeto liso.

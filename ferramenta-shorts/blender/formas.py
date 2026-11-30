@@ -63,6 +63,13 @@ def prisma(c, pts, esp, col):   # SILHUETA 2D com espessura (raio, estrela, seta
     bm.faces.new(fr); bm.faces.new(list(reversed(bk)))
     for i in range(n): bm.faces.new((fr[i], bk[i], bk[(i + 1) % n], fr[(i + 1) % n]))
     _put(fr + bk, col, c)
+def peca(nome):   # 29/11: fecha o que foi modelado desde o ultimo peca()/novo() como PECA SEPARADA com o pivo no centro -- o motor gira pelo nome: "wheel..." (roda), "propeller" (helice), "rotor"
+    bm = _S['bm']; me = bpy.data.meshes.new('red_' + nome); bm.to_mesh(me); bm.free()   # malha 'red_' = feita com formas.py (passa na checagem de objeto liso)
+    for m in _S['mats']: me.materials.append(m)
+    n = max(1, len(me.vertices)); c = Vector((sum(v.co.x for v in me.vertices) / n, sum(v.co.y for v in me.vertices) / n, sum(v.co.z for v in me.vertices) / n))
+    for v in me.vertices: v.co -= c
+    for p_ in me.polygons: p_.use_smooth = True
+    o = bpy.data.objects.new(nome, me); o.location = c; bpy.context.collection.objects.link(o); _S['bm'] = bmesh.new()
 def fim(chanfro=0.03):
     bm = _S['bm']
     me = bpy.data.meshes.new('red_' + _S['name']); bm.to_mesh(me); bm.free()

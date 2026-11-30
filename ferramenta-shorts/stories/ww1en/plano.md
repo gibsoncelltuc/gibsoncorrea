@@ -5,7 +5,7 @@ Cena | Plano | Luz/clima | O que aparece | Palavras-chave com efeito + som | Pal
 b0 | two | day  | veiculo, placa: 1914 | - | -
 b1 | reveal | day  | tropa, mapa | - | -
 b2 | two | day  | veiculo | - | -
-b3 | close | day  | batalha aberta com tiros | tiros (burst + som de tiro/explosao); morto (puff + som de baque); encena: atira @1 (acao + som de efeito) | -
+b3 | close | day  | batalha aberta com tiros | morto (puff + som de baque) | -
 b4 | group | -  | - | encena: g_culpou (point) @1 (acao + som de efeito); encena: x_serve (reach) @2 (acao + som de efeito); encena: g_defendeu (point) @4 (acao + som de efeito); encena: g_apoiou (point) @7 (acao + som de efeito) | -
 b5 | crowd | day limpo | tropa, mapa | chamas (burst + som de tiro/explosao); encena: g_apoiaram (point) @3 (acao + som de efeito) | -
 b6 | track | day  | tropa | marcharam (dust + som de impacto); encena: g_marchara (point) @2 (acao + som de efeito); encena: x_canta (up) @3 (acao + som de efeito); encena: g_prometen (point) @4 (acao + som de efeito) | -

@@ -96,7 +96,7 @@ Voz: en-US-AndrewNeural +18% | Clima do video: tense | Cenario base: v_ww2en_gle
 - Narracao: Em 6 de junho, 1944, Dia D: mais de 150 mil soldados desembarcaram na Normandia.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: -
-- Efeito + som nas palavras-chave: encena: g_desembar (point) @12 -> acao + som de efeito; desembarque: navios chegando e tropa descendo na praia -> acao + som de efeito
+- Efeito + som nas palavras-chave: encena: g_desembar (point) @12 -> acao + som de efeito
 - Efeito visual marcado: -
 - Texto na tela: D-DAY | mapa: NORMANDY
 - Funcao na historia: desenvolvimento

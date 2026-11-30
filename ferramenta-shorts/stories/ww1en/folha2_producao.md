@@ -32,7 +32,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
-## Cena b3 - Dois tiros, e assim o herdeiro do trono austro-húngaro estava morto.
+## Cena b3 - Dois estampidos, e assim o herdeiro do trono austro-húngaro estava mor...
 - Cenario: v_ww1en_sarajevo | luz: day | clima: limpo
 - Camera: close = close no rosto; empurra devagar
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: frente -> 3/4 pela direita, mais perto e mais baixo

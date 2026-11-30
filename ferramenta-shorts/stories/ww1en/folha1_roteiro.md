@@ -30,11 +30,11 @@ Voz: en-US-AndrewNeural +18% | Clima do video: tense | Cenario base: v_ww1en_sar
 - Funcao na historia: desenvolvimento
 
 ## Cena b3  (~3.8 s)
-- Narracao: Dois tiros, e assim o herdeiro do trono austro-húngaro estava morto.
+- Narracao: Dois estampidos, e assim o herdeiro do trono austro-húngaro estava morto.
 - Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
 - Efeitos sonoros marcados: gun@6, gun@16, sting@20
-- Efeito + som nas palavras-chave: tiros -> burst + som de tiro/explosao; morto -> puff + som de baque; encena: atira @1 -> acao + som de efeito
-- Efeito visual marcado: burst@6, burst@16
+- Efeito + som nas palavras-chave: morto -> puff + som de baque
+- Efeito visual marcado: -
 - Texto na tela: -
 - Funcao na historia: GRANDE MOMENTO
 

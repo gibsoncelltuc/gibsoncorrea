@@ -10,7 +10,7 @@
  "mood": "tense",
  "light": "day",
  "heroi": null,
- "grao": 0.08,
+ "grao": 0.06,
  "pesquisa": {
   "wiki": [
    "World War II",
@@ -108,7 +108,7 @@
   ],
   "v_ww2en_stalingrado": [
    3,
-   -7
+   -5
   ],
   "v_ww2en_normandia": [
    3,
@@ -310,7 +310,8 @@
       "mover": [
        18,
        -9
-      ]
+      ],
+      "bombas": true
      }
     ]
    ],
@@ -361,7 +362,8 @@
       "mover": [
        16,
        -7
-      ]
+      ],
+      "tiros": true
      }
     ],
     [
@@ -374,8 +376,21 @@
       "mover": [
        -18,
        -13
-      ]
+      ],
+      "bombas": true
      }
+    ],
+    [
+     "kit/fire",
+     -7,
+     -11,
+     2.0
+    ],
+    [
+     "kit/fire",
+     8,
+     -13,
+     2.4
     ]
    ],
    "particulas": {
@@ -436,7 +451,8 @@
       "mover": [
        18,
        -16
-      ]
+      ],
+      "bombas": true
      }
     ],
     [
@@ -449,7 +465,26 @@
       "mover": [
        14,
        -22
-      ]
+      ],
+      "bombas": true
+     }
+    ],
+    [
+     "kit/fire",
+     -12,
+     -28,
+     3.0,
+     {
+      "y": 1.5
+     }
+    ],
+    [
+     "kit/fire",
+     10,
+     -32,
+     3.4,
+     {
+      "y": 1.5
      }
     ]
    ],
@@ -486,7 +521,15 @@
     "ash": 0.5
    },
    "say": "Over two thousand four hundred Americans were killed that morning.",
-   "lexico": "Mais de dois mil e quatrocentos americanos morreram naquela manhã."
+   "lexico": "Mais de dois mil e quatrocentos americanos morreram naquela manhã.",
+   "props": [
+    [
+     "kit/fire",
+     -6,
+     -12,
+     2.2
+    ]
+   ]
   },
   {
    "set": "v_ww2en_stalingrado",
@@ -516,11 +559,25 @@
    "impact": true,
    "mood": "tense",
    "say": "At Stalingrad, the deadliest battle of the war was fought street by street.",
-   "lexico": "Em Stalingrado, a batalha mais mortal da guerra foi lutada rua por rua."
+   "lexico": "Em Stalingrado, a batalha mais mortal da guerra foi lutada rua por rua.",
+   "props": [
+    [
+     "kit/fire",
+     -8,
+     -12,
+     2.0
+    ],
+    [
+     "kit/fire",
+     10,
+     -15,
+     2.4
+    ]
+   ]
   },
   {
    "set": "v_ww2en_normandia",
-   "shot": "wide",
+   "shot": "crowd",
    "who": [
     "AME:0:determined",
     "AME:1:shout"
@@ -532,14 +589,16 @@
     ],
     "march": true
    },
-   "desembarque": true,
    "text": "D-DAY",
    "mapa": "NORMANDY",
    "mapa_at": 0,
    "clima": "batalha",
    "mood": "march",
    "say": "On June sixth, nineteen forty-four, D-Day: over one hundred fifty thousand soldiers landed in Normandy.",
-   "lexico": "Em 6 de junho, 1944, Dia D: mais de 150 mil soldados desembarcaram na Normandia."
+   "lexico": "Em 6 de junho, 1944, Dia D: mais de 150 mil soldados desembarcaram na Normandia.",
+   "objetos": false,
+   "desembarque": false,
+   "riscos_ok": true
   },
   {
    "set": "v_ww2en_berlim",
@@ -555,7 +614,15 @@
     "esmag"
    ],
    "say": "Germany was crushed between the Allies and the Soviets.",
-   "lexico": "Alemanha foi esmagada entre os Aliados e os soviéticos."
+   "lexico": "Alemanha foi esmagada entre os Aliados e os soviéticos.",
+   "props": [
+    [
+     "kit/fire",
+     9,
+     -13,
+     1.8
+    ]
+   ]
   },
   {
    "set": "v_ww2en_vitoria",

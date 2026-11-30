@@ -10,7 +10,7 @@
  "mood": "tense",
  "light": "day",
  "heroi": null,
- "grao": 0.25,
+ "grao": 0.06,
  "pesquisa": {
   "wiki": [
    "World War I",
@@ -270,10 +270,7 @@
     "SOF:0:scared",
     "FF:0:shock"
    ],
-   "fx": [
-    "burst@6",
-    "burst@16"
-   ],
+   "fx": [],
    "sfx": [
     "gun@6",
     "gun@16",
@@ -282,8 +279,11 @@
    "impact": true,
    "shot_lock": true,
    "say": "Two shots, and the heir to the Austro-Hungarian throne was dead.",
-   "lexico": "Dois tiros, e assim o herdeiro do trono austro-húngaro estava morto.",
-   "light": "day"
+   "lexico": "Dois estampidos, e assim o herdeiro do trono austro-húngaro estava morto.",
+   "light": "day",
+   "verbos_ok": [
+    "estamp"
+   ]
   },
   {
    "set": "v_ww1en_gabinete",
@@ -484,14 +484,14 @@
     ],
     [
      "kit/v_ww1en_biplano",
-     -14,
-     -9,
-     1.4,
+     -16,
+     -16,
+     1.3,
      {
-      "y": 4.2,
+      "y": 7.5,
       "mover": [
-       14,
-       -9
+       16,
+       -17
       ]
      }
     ]
