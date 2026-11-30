@@ -1,12 +1,13 @@
-b0: OK - cena confere com a frase: Right now, eight billion people. Snap your fingers, and every single human is gone.
-b1: OK - cena confere com a frase: Within hours, the world starts falling apart. Stay to the end to see what
-b2: OK - cena confere com a frase: No one runs the power plants, so within days the lights go out, city
-b3: OK - cena confere com a frase: In New York, the pumps stop. Within days, the subway tunnels start to fill
-b4: OK - cena confere com a frase: Pets break free. Dogs and cats roam the empty streets, looking for food.
-b5: OK - cena confere com a frase: We've seen a preview. Near Chernobyl, where people left in nineteen eighty-six, wolves, deer
-b6: OK - cena confere com a frase: After twenty years, roots crack the roads, and cities start turning into forests.
-b7: OK - cena confere com a frase: Within a few centuries, with no one to paint them, most steel bridges rust
-b8: OK - cena confere com a frase: But here's the twist: some of what we made would outlive us by millions
-b9: OK - cena confere com a frase: The Pyramids, already standing for four thousand six hundred years, would barely notice we're
-b10: OK - cena confere com a frase: And the plastic bottle you threw away today? It could still be here in
-b11: OK - cena confere com a frase: So the Earth would be fine without us. The question is: would it miss
+# Revisao do storyboard - wif_humans (What If EP 04) - 30/11 (63,3 s)
+b0: OK - multidao na avenida, placa WHAT IF, cientista (todo mundo some) | frase: "Right now, eight billion people. Snap your fingers, and every single human is gone. What happens next?" / "Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser humano some. O que acontece?"
+b1: OK - cientista sozinho na avenida vazia, garrafa no chao (promessa: fica ate o fim) | frase: "Within hours, the world starts falling apart. Stay to the end to see what outlives us all." / "Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o que sobrevive."
+b2: CORRIGIDO - gente na cidade depois do sumico -> so o cientista, noite, luzes apagando, placa DAYS LATER | frase: "No one runs the power plants, so within days the lights go out, city by city." / "Ninguém opera as usinas, então em poucos dias as luzes se apagam, de cidade em cidade."
+b3: OK - mapa NEW YORK, estacao do metro inundando com chuva | frase: "In New York, the pumps stop. Within days, the subway tunnels start to fill with water." / "Em Nova York, as máquinas param. Em poucos dias, túneis do metrô já enchem de água."
+b4: CORRIGIDO - gente passeando com cachorro -> cachorros e gatos sozinhos na rua vazia | frase: "Pets break free. Dogs and cats roam the empty streets, looking for food." / "Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida."
+b5: CORRIGIDO - multidao em Chernobyl -> mapa CHERNOBYL, roda-gigante, lobos, veados e cavalos, placa 1986 | frase: "We've seen a preview. Near Chernobyl, where people left in nineteen eighty-six, wolves, deer and horses now rule the forest." / "Já vimos uma prévia. Perto de Chernobyl, onde as pessoas saíram em 1986, lobos, veados e cavalos dominam a floresta."
+b6: OK - cidade tomada pelo mato, raizes, placa 20 YEARS | frase: "After twenty years, roots crack the roads, and cities start turning into forests." / "Depois de vinte anos, raízes racham as ruas, e as cidades viram florestas."
+b7: CORRIGIDO - ponte escondida atras das arvores -> ponte de aco enferrujada caindo a vista, poeira, placa CENTURIES LATER | frase: "Within a few centuries, with no one to paint them, most steel bridges rust and fall." / "Em poucos séculos, sem ninguém para pintar, a maioria das pontes de aço enferruja e desaba."
+b8: OK - cientista em Gize ao por do sol (virada) | frase: "But here's the twist: some of what we made would outlive us by millions of years." / "Mas aqui está a virada: parte do que fizemos sobreviveria a nós por milhões de anos."
+b9: OK - mapa GIZA, EGYPT, piramides, placa 4,600 YEARS | frase: "The Pyramids, already standing for four thousand six hundred years, would barely notice we're gone." / "As Pirâmides, de pé há quatro mil e seiscentos anos, quase nem notariam nossa ausência."
+b10: OK - pessoa joga a garrafa na lixeira, cientista em choque, placa 500 YEARS | frase: "And the plastic bottle you threw away today? It could still be here in five hundred years." / "E a garrafa que você jogou na lixeira hoje? Ela pode continuar aqui daqui a quinhentos anos."
+b11: OK - cientista sorrindo nas ruinas verdes ao por do sol (final) | frase: "So the Earth would be fine without us. The question is: would it miss us? Tell me below." / "Então a Terra ficaria bem sem nós. A pergunta é: ela sentiria nossa falta? Me conta aqui embaixo."
