@@ -4,7 +4,7 @@ Leia ANTES de renderizar. Tudo que estiver em "FALTA" deve ser modelado no Blend
 
 Cena | Cenario | Plano | Personagens | Acao dos personagens | Objetos em cena | Na mao | Falta
 ---|---|---|---|---|---|---|---
-b0 | v_wif_titanic_mar | wide | 2 | reagir, batalha | kit/v_wif_titanic_navio, kit/iceberg | - | -
+b0 | v_wif_titanic_mar | wide | 2 | reagir, batalha | kit/v_wif_titanic_navio, kit/fire, kit/iceberg | - | -
 b1 | v_wif_titanic_deck | two | 2 | conversar, INTERAGEM: vai ate o outro | - | - | -
 b2 | v_wif_titanic_mar | reveal | 32 | encena | kit/v_wif_titanic_navio | - | -
 b3 | v_wif_titanic_deck | two | 2 | conversar, INTERAGEM: susto | kit/v_wif_titanic_sino, kit/iceberg | - | -

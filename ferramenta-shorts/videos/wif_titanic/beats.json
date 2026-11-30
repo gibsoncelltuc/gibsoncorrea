@@ -119,19 +119,38 @@
    "props": [
     [
      "kit/v_wif_titanic_navio",
-     -4,
-     -34,
+     -2,
+     -26,
      1.0,
      {
-      "y": -1.5,
+      "y": -2.6,
+      "rz": 0.12,
       "fixo": true
      }
     ],
     [
-     "kit/iceberg",
-     22,
-     -40,
+     "kit/fire",
+     -10,
+     -24,
      2.6,
+     {
+      "y": 3.5
+     }
+    ],
+    [
+     "kit/fire",
+     6,
+     -25,
+     2.2,
+     {
+      "y": 3.0
+     }
+    ],
+    [
+     "kit/iceberg",
+     26,
+     -36,
+     2.2,
      {
       "y": -1.5
      }
@@ -153,8 +172,8 @@
    "vary": false,
    "detalhe": false,
    "particulas": {
-    "smoke": 0.5,
-    "embers": 0.4
+    "smoke": 0.9,
+    "embers": 0.7
    },
    "impact": true
   },

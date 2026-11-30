@@ -8,7 +8,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (2): OFC (variante 0, expressao shock); VIG (variante 0, expressao scared)
 - Animacao: reagir | batalha encenada
-- Objetos/modelos: kit/v_wif_titanic_navio, kit/iceberg
+- Objetos/modelos: kit/v_wif_titanic_navio, kit/fire, kit/iceberg
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): escuro, navio, tres
 - RISCOS: nenhum
 
@@ -138,6 +138,7 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
 kit/v_wif_titanic_navio | b0, b2, b4, b6, b12 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/fire | b0 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/iceberg | b0, b3, b4, b6, b10 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_wif_titanic_sino | b3 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 nature/picket_fence | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
