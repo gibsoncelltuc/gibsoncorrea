@@ -4,7 +4,7 @@ Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 ## b0 OK - Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a Terra, e pulasse lá dentro?
 - na tela: set=['v_wif_hole_quintal'] animais=[] objetos=['v_wif_hole_pa'] atores=6 acoes_folha3=['atravessando', 'pulasse']
 ## b1 OK - Quase todo mundo acha que você sairia na China. Fica até o fim, porque provavelmente não.
-- na tela: set=['v_wif_hole_quintal'] animais=[] objetos=[] atores=32 acoes_folha3=[]
+- na tela: set=['v_wif_hole_quintal'] animais=[] objetos=['v_wif_hole_pa'] atores=32 acoes_folha3=[]
 ## b2 OK - O buraco mais fundo que humanos já cavaram fica na Rússia: doze quilômetros. Nem um por cento do caminho.
 - na tela: set=['v_wif_hole_kola'] animais=[] objetos=[] atores=8 acoes_folha3=['cavaram']
 ## b3 OK - Até minas mais fundas, a quatro quilômetros, precisam de máquinas gigantes para manter mineiros vivos.
