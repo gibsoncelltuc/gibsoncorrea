@@ -30,9 +30,9 @@ SETDEF['v_wif_humans_floresta'] = (X) => {   // Pripyat (abandonada em 1986): pr
 SETDEF['v_wif_humans_mata'] = (X) => {   // a mesma cidade depois de decadas: asfalto rachado, mato, carros enferrujados, predios cobertos de verde, ponte de aco caida
   groundPlane(X, 2, 300, 50, toon({ color: '#5a5a50' }), DECK, 8); makeTufts(X, -2, 90, 24, 900, ['#5a8a3a', '#6a9a4a', '#4f7a3a'], () => true, 0.6);
   for (let i = 0; i < 6; i++) libInst(_wu('ruina'), X - 50 + i * 20, DECK, -24 - (i % 2) * 8, 0, 1.0);
-  libInst(_wu('ponte'), X + 10, DECK, -60, 0, 1.4);
+  libInst(_wu('ponte'), X + 4, DECK, -34, 0, 1.3);   // 30/11: ponte a vista (antes escondida atras das arvores)
   for (const [x, z, r] of [[-18, -5, 1.4], [14, -4, -1.9]]) libInst(_wu('carro'), X + x, DECK, z, r, 1.0);
-  _wuarv(X, -10, 18, 120, 33, ['#4f7a3a', '#5e8a42', '#6a9a4a']);
+  _wuarv(X - 30, -10, 6, 40, 33, ['#4f7a3a', '#5e8a42', '#6a9a4a']); _wuarv(X + 34, -10, 6, 40, 34, ['#4f7a3a', '#5e8a42', '#6a9a4a']);
 };
 SETDEF['v_wif_humans_giza'] = (X) => {   // planalto de Gize: areia, as tres piramides, nenhum turista
   groundPlane(X, 0, 300, 120, toon({ color: '#dcc48e' }), DECK, 8);
