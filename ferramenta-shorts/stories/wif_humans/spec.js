@@ -25,4 +25,4 @@ const SPEC = {
   ],
 };
 
-// FOLHA3 b9b4bbc1e229 32 acoes=32 faltando=0
+// FOLHA3 fc6e6503d5e5 32 acoes=32 faltando=0

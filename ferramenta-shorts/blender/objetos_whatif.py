@@ -33,3 +33,7 @@ novo('v_wif_humans_lixeira')   # lixeira de rua (alvo da garrafa jogada fora): c
 torno((0, 0, 0), [(0.26, 0.0), (0.3, 0.05), (0.32, 0.8), (0.34, 0.86), (0.34, 0.9)], '#2f6a3a'); torno((0, 0.9, 0), [(0.34, 0.0), (0.3, 0.08), (0.12, 0.16), (0.01, 0.18)], '#24552e')
 caixa((0, 0.78, 0.3), (0.3, 0.12, 0.06), '#1a1a1a')
 fim()
+novo('v_wif_moon_lua')   # a Lua no ceu (sem suporte): esfera cinza-clara com mares escuros e crateras, um pouco brilhante
+luz(True); bola((0, 0, 0), 1.0, '#e8e6dc', seg=28)
+for (x, y, r) in ((-0.3, 0.35, 0.28), (0.25, 0.1, 0.22), (-0.1, -0.3, 0.18), (0.4, -0.35, 0.12), (-0.5, -0.05, 0.1)): bola((x, y, 0.93), r, '#b8b6ac', esc=(1, 1, 0.25))
+luz(False); fim()

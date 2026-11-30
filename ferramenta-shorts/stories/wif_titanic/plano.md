@@ -3,12 +3,12 @@
 Cena | Plano | Luz/clima | O que aparece | Palavras-chave com efeito + som | Palavras de acao SEM efeito
 ---|---|---|---|---|---
 b0 | two | noite  | placa: WHAT IF...? | afundou (dust + som de impacto); encena: desaba @5 (acao + som de efeito) | -
-b1 | two | noite  | - | - | -
+b1 | two | pordosol  | - | - | -
 b2 | reveal | pordosol  | tropa, placa: 1912, mapa | encena: g_atravess (point) @5 (acao + som de efeito) | -
 b3 | two | noite  | - | tocou (stars + som de sino); sino: (stars + som de sino); encena: toca @5 (acao + som de efeito) | -
 b4 | wide | noite  | tropa | encena: chega (point) @12 (acao + som de efeito) | -
 b5 | crowd | noite  | batalha aberta com tiros, tropa, placa: 1,500 | - | -
-b6 | two | noite  | - | - | -
+b6 | two | pordosol  | - | - | -
 b7 | group | -  | tropa, mapa | - | -
 b8 | two | -  | objeto na mao | - | -
 b9 | group | -  | batalha aberta com tiros, tropa, placa: 1914 | encena: escreve (write) @3 (acao + som de efeito) | -

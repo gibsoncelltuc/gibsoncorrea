@@ -39,7 +39,7 @@ Voz: en-US-AndrewNeural +14% | Clima do video: playful | Cenario base: v_wif_moo
 - Funcao na historia: desenvolvimento
 
 ## Cena b4  (~5.5 s)
-- Narracao: Corais desovam pelo luar. Aves e peixes que seguem as marés seriam jogados num caos total.
+- Narracao: Corais desovam pelo luar. Aves e cardumes que seguem as marés seriam jogados num caos total.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: sting@30
 - Efeito + som nas palavras-chave: caos -> puff + som de baque; encena: grita (up) @14 -> acao + som de efeito

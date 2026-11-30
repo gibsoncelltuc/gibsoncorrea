@@ -13,7 +13,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b1 - Fica até o fim: a resposta real é mais estranha que o naufrágio.
-- Cenario: v_wif_titanic_deck | luz: noite | clima: limpo
+- Cenario: v_wif_titanic_deck | luz: pordosol | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
 - Personagens principais (2): PRO (variante 0, expressao grin); PAS (variante 0, expressao surprised)
@@ -63,7 +63,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b6 - Agora volta. O oficial vira um segundo antes, e Titanic passa raspando...
-- Cenario: v_wif_titanic_mar | luz: noite | clima: limpo
+- Cenario: v_wif_titanic_mar | luz: pordosol | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): PRO (variante 0, expressao stern); OFC (variante 0, expressao determined)

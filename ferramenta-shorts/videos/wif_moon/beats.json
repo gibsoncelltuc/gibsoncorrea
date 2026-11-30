@@ -6,13 +6,13 @@
  "mood": "playful",
  "light": "day",
  "grao": 0.05,
- "exp": 1.0,
+ "exp": 1.2,
  "farda_auto": false,
  "ep": 2,
  "title": "What If the Moon Disappeared?",
  "titulo_base": "What If the Moon Disappeared?",
  "set": "v_wif_moon_praia",
- "heroi": "kit/moon",
+ "heroi": "kit/globe",
  "pesquisa": {
   "wiki": [
    "Moon",
@@ -91,10 +91,14 @@
    "hora": "noite",
    "props": [
     [
-     "kit/moon",
-     0,
-     -1.4,
-     1.1
+     "kit/v_wif_moon_lua",
+     4,
+     -30,
+     5.0,
+     {
+      "y": 16,
+      "fixo": true
+     }
     ]
    ],
    "text": "WHAT IF...?",
@@ -123,6 +127,18 @@
    ],
    "sfx": [
     "sting@40"
+   ],
+   "props": [
+    [
+     "kit/v_wif_moon_lua",
+     6,
+     -32,
+     4.5,
+     {
+      "y": 15,
+      "fixo": true
+     }
+    ]
    ]
   },
   {
@@ -165,7 +181,7 @@
     "POV:0:sad"
    ],
    "say": "Corals spawn by moonlight. Birds and fish that follow the tides would be thrown into chaos.",
-   "lexico": "Corais desovam pelo luar. Aves e peixes que seguem as marés seriam jogados num caos total.",
+   "lexico": "Corais desovam pelo luar. Aves e cardumes que seguem as marés seriam jogados num caos total.",
    "animals": [
     [
      "gull",
@@ -232,7 +248,8 @@
    "sfx": [
     "sting@20",
     "ding@60"
-   ]
+   ],
+   "light": "day"
   },
   {
    "set": "v_wif_moon_gelo",
@@ -252,7 +269,7 @@
     ]
    ],
    "clima": "neve",
-   "light": "arctic"
+   "light": "day"
   },
   {
    "set": "v_wif_moon_gelo",
@@ -264,7 +281,7 @@
    "say": "Mars has no big moon, and its tilt has swung wildly over millions of years.",
    "lexico": "Marte não tem lua grande, e sua inclinação já balançou demais durante milhões de anos.",
    "clima": "neve",
-   "light": "arctic",
+   "light": "day",
    "verbos_ok": [
     "balan"
    ]
@@ -311,10 +328,14 @@
    },
    "props": [
     [
-     "kit/moon",
+     "kit/v_wif_moon_lua",
      0,
-     -5.0,
-     1.6
+     -34,
+     6.0,
+     {
+      "y": 18,
+      "fixo": true
+     }
     ]
    ],
    "text": "3.8 CM A YEAR",
@@ -338,12 +359,17 @@
    "hora": "noite",
    "props": [
     [
-     "kit/moon",
-     -1.5,
-     -1.6,
-     1.0
+     "kit/v_wif_moon_lua",
+     -4,
+     -30,
+     4.5,
+     {
+      "y": 14,
+      "fixo": true
+     }
     ]
    ]
   }
- ]
+ ],
+ "cinf": 1.5
 }

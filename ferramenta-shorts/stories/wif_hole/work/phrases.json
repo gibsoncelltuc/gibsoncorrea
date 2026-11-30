@@ -1,0 +1,346 @@
+{
+ "duration": 54.96,
+ "frames30": 1649,
+ "source": "silence-align (cost 0.87)",
+ "segments": [
+  [
+   0.219875,
+   0.802958
+  ],
+  [
+   1.23262,
+   2.25758
+  ],
+  [
+   2.49521,
+   3.38054
+  ],
+  [
+   3.59775,
+   4.02888
+  ],
+  [
+   4.464,
+   6.12008
+  ],
+  [
+   6.53337,
+   7.16942
+  ],
+  [
+   7.46217,
+   8.4155
+  ],
+  [
+   8.84638,
+   10.9312
+  ],
+  [
+   11.1558,
+   11.9833
+  ],
+  [
+   12.407,
+   13.7386
+  ],
+  [
+   14.1442,
+   15.1163
+  ],
+  [
+   15.2404,
+   16.1602
+  ],
+  [
+   16.3682,
+   18.5452
+  ],
+  [
+   18.9604,
+   19.3795
+  ],
+  [
+   19.5098,
+   20.9715
+  ],
+  [
+   21.4048,
+   23.818
+  ],
+  [
+   24.2179,
+   25.4946
+  ],
+  [
+   25.9162,
+   27.6934
+  ],
+  [
+   28.1268,
+   29.9827
+  ],
+  [
+   30.4105,
+   30.8739
+  ],
+  [
+   31.3055,
+   32.7788
+  ],
+  [
+   32.995,
+   33.6903
+  ],
+  [
+   34.1157,
+   35.2014
+  ],
+  [
+   35.5246,
+   36.7797
+  ],
+  [
+   37.2089,
+   37.9612
+  ],
+  [
+   38.0945,
+   38.7676
+  ],
+  [
+   39.2015,
+   39.9416
+  ],
+  [
+   40.2812,
+   41.4074
+  ],
+  [
+   41.6738,
+   42.5973
+  ],
+  [
+   42.9935,
+   44.3143
+  ],
+  [
+   44.7342,
+   45.1961
+  ],
+  [
+   45.3266,
+   46.5451
+  ],
+  [
+   46.7501,
+   48.466
+  ],
+  [
+   48.9347,
+   49.693
+  ],
+  [
+   50.0172,
+   50.6589
+  ],
+  [
+   51.0903,
+   51.5829
+  ],
+  [
+   52.0165,
+   52.6126
+  ],
+  [
+   53.0805,
+   54.6513
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Grab a shovel.",
+   "s": 0.22,
+   "e": 0.803
+  },
+  {
+   "text": "What if you dug straight down,",
+   "s": 1.233,
+   "e": 2.258
+  },
+  {
+   "text": "all the way through the Earth,",
+   "s": 2.495,
+   "e": 3.381
+  },
+  {
+   "text": "and jumped in?",
+   "s": 3.598,
+   "e": 4.029
+  },
+  {
+   "text": "Most people think you'd pop out in China.",
+   "s": 4.464,
+   "e": 6.12
+  },
+  {
+   "text": "Stay to the end,",
+   "s": 6.533,
+   "e": 7.169
+  },
+  {
+   "text": "because you probably wouldn't.",
+   "s": 7.462,
+   "e": 8.415
+  },
+  {
+   "text": "The deepest hole humans ever dug is in Russia:",
+   "s": 8.846,
+   "e": 10.931
+  },
+  {
+   "text": "twelve kilometers.",
+   "s": 11.156,
+   "e": 11.983
+  },
+  {
+   "text": "That's not even one percent of the way.",
+   "s": 12.407,
+   "e": 13.739
+  },
+  {
+   "text": "Even the deepest mines,",
+   "s": 14.144,
+   "e": 15.116
+  },
+  {
+   "text": "four kilometers down,",
+   "s": 15.24,
+   "e": 16.16
+  },
+  {
+   "text": "need giant cooling machines to keep miners alive.",
+   "s": 16.368,
+   "e": 18.545
+  },
+  {
+   "text": "Keep going,",
+   "s": 18.96,
+   "e": 19.38
+  },
+  {
+   "text": "and the rock gets hotter and hotter.",
+   "s": 19.51,
+   "e": 20.971
+  },
+  {
+   "text": "Down at the core, it's about as hot as the surface of the Sun.",
+   "s": 21.405,
+   "e": 23.818
+  },
+  {
+   "text": "Over five thousand degrees.",
+   "s": 24.218,
+   "e": 25.495
+  },
+  {
+   "text": "Your shovel would melt long before you got there.",
+   "s": 25.916,
+   "e": 27.693
+  },
+  {
+   "text": "But imagine a magic tube that never melts.",
+   "s": 28.127,
+   "e": 29.983
+  },
+  {
+   "text": "You jump in.",
+   "s": 30.41,
+   "e": 30.874
+  },
+  {
+   "text": "You fall faster and faster,",
+   "s": 31.305,
+   "e": 32.779
+  },
+  {
+   "text": "right through the center.",
+   "s": 32.995,
+   "e": 33.69
+  },
+  {
+   "text": "Then you slow down on the way up,",
+   "s": 34.116,
+   "e": 35.201
+  },
+  {
+   "text": "and pop out on the other side.",
+   "s": 35.525,
+   "e": 36.78
+  },
+  {
+   "text": "The trip takes about thirty-eight minutes.",
+   "s": 37.209,
+   "e": 38.768
+  },
+  {
+   "text": "And here's the twist:",
+   "s": 39.202,
+   "e": 39.942
+  },
+  {
+   "text": "dig from the United States,",
+   "s": 40.281,
+   "e": 41.407
+  },
+  {
+   "text": "and you don't reach China.",
+   "s": 41.674,
+   "e": 42.597
+  },
+  {
+   "text": "You splash into the Indian Ocean.",
+   "s": 42.993,
+   "e": 44.314
+  },
+  {
+   "text": "In fact,",
+   "s": 44.734,
+   "e": 45.196
+  },
+  {
+   "text": "almost everywhere on land,",
+   "s": 45.327,
+   "e": 46.545
+  },
+  {
+   "text": "the other side of the planet is open ocean.",
+   "s": 46.75,
+   "e": 48.466
+  },
+  {
+   "text": "So if you ever try it,",
+   "s": 48.935,
+   "e": 49.693
+  },
+  {
+   "text": "skip the shovel.",
+   "s": 50.017,
+   "e": 50.659
+  },
+  {
+   "text": "Bring a boat.",
+   "s": 51.09,
+   "e": 51.583
+  },
+  {
+   "text": "Where would you come out?",
+   "s": 52.017,
+   "e": 52.613
+  },
+  {
+   "text": "Find your spot and tell me in the comments.",
+   "s": 53.081,
+   "e": 54.651
+  }
+ ]
+}

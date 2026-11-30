@@ -36,7 +36,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | - | MAPA | OCEANS | OK |
 
 ## Cena b4 - 20.1s a 24.3s - 16 palavras - plano two
-> "Corais desovam pelo luar. Aves e peixes que seguem as marés seriam jogados num caos total."
+> "Corais desovam pelo luar. Aves e cardumes que seguem as marés seriam jogados num caos total."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|

@@ -8,7 +8,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): PRO (variante 0, expressao grin); POV (variante 0, expressao surprised)
 - Animacao: conversar | interacao: o outro se aproxima
-- Objetos/modelos: kit/moon
+- Objetos/modelos: kit/v_wif_moon_lua
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): terra
 - RISCOS: nenhum
 
@@ -18,7 +18,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
 - Personagens principais (2): POV (variante 0, expressao shock); POV (variante 1, expressao worried)
 - Animacao: conversar | interacao: insiste
-- Objetos/modelos: -
+- Objetos/modelos: kit/v_wif_moon_lua
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): estacoes, primeira, ultima
 - RISCOS: nenhum
 
@@ -42,13 +42,13 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): mares, oceanos, terco
 - RISCOS: nenhum
 
-## Cena b4 - Corais desovam pelo luar. Aves e peixes que seguem as marés seriam jog...
+## Cena b4 - Corais desovam pelo luar. Aves e cardumes que seguem as marés seriam j...
 - Cenario: v_wif_moon_praia | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): PES (variante 0, expressao sad); POV (variante 0, expressao sad)
 - Animacao: conversar | interacao: vai ate o outro
-- Objetos/modelos: kit/cod, kit/finch, gull
+- Objetos/modelos: kit/finch, gull
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): mares
 - RISCOS: nenhum
 
@@ -63,7 +63,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b6 - Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inc...
-- Cenario: v_wif_moon_observatorio | luz: noite | clima: limpo
+- Cenario: v_wif_moon_observatorio | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (1): PRO (variante 0, expressao shock)
@@ -73,7 +73,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b7 - Sem ela, em milhões de anos, a Terra poderia balançar, e estações iria...
-- Cenario: v_wif_moon_gelo | luz: arctic | clima: neve
+- Cenario: v_wif_moon_gelo | luz: day | clima: neve
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
 - Personagens principais (2): PRO (variante 0, expressao stern, segura paper); POV (variante 0, expressao worried)
@@ -83,7 +83,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b8 - Marte não tem lua grande, e sua inclinação já balançou demais durante ...
-- Cenario: v_wif_moon_gelo | luz: arctic | clima: neve
+- Cenario: v_wif_moon_gelo | luz: day | clima: neve
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua) [momento criado pela ferramenta]
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (2): POV (variante 0, expressao shock); POV (variante 1, expressao scared) | multidao: 12 de POV
@@ -108,7 +108,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
 - Personagens principais (3): POV (variante 0, expressao smile); PES (variante 0, expressao grin); PRO (variante 0, expressao smile) | multidao: 22 de POV
 - Animacao: comemorar | interacao: pular
-- Objetos/modelos: kit/moon
+- Objetos/modelos: kit/v_wif_moon_lua
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): quatro
 - RISCOS: nenhum
 
@@ -118,7 +118,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
 - Personagens principais (1): PRO (variante 0, expressao smile)
 - Animacao: reagir
-- Objetos/modelos: kit/moon
+- Objetos/modelos: kit/v_wif_moon_lua
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
@@ -127,15 +127,14 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
-kit/moon | b0, b10, b11 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
-kit/cod | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/v_wif_moon_lua | b0, b1, b10, b11 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/finch | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 gull | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
-kit/globe | b6, b7 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/globe | b6, b7 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 
 
 ## Video inteiro
-- Objeto heroi: kit/moon | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 71% | aberto 20% | detalhe 6%
+- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 71% | aberto 20% | detalhe 6%
 - Interacoes: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b7 tremem de frio, b9 aproxima-se, b10 pular
 - RISCOS GERAIS: nenhum
 

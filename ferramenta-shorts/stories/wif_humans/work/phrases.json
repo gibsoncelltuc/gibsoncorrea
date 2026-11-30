@@ -1,0 +1,360 @@
+{
+ "duration": 57.216,
+ "frames30": 1716,
+ "source": "silence-align (cost 1.14)",
+ "segments": [
+  [
+   0.225,
+   0.587083
+  ],
+  [
+   0.914833,
+   1.68879
+  ],
+  [
+   2.12583,
+   2.99604
+  ],
+  [
+   3.20996,
+   4.59554
+  ],
+  [
+   4.99592,
+   5.6925
+  ],
+  [
+   6.11925,
+   6.73879
+  ],
+  [
+   6.91975,
+   8.24442
+  ],
+  [
+   8.68496,
+   10.3495
+  ],
+  [
+   10.7865,
+   12.0697
+  ],
+  [
+   12.2439,
+   13.6973
+  ],
+  [
+   13.9256,
+   14.6354
+  ],
+  [
+   15.0514,
+   15.5595
+  ],
+  [
+   15.8144,
+   16.3989
+  ],
+  [
+   16.8165,
+   17.4834
+  ],
+  [
+   17.6235,
+   19.5664
+  ],
+  [
+   20.0012,
+   20.7304
+  ],
+  [
+   21.1387,
+   22.7471
+  ],
+  [
+   22.8781,
+   23.5251
+  ],
+  [
+   23.947,
+   24.7683
+  ],
+  [
+   25.1725,
+   25.7153
+  ],
+  [
+   26.0633,
+   27.8458
+  ],
+  [
+   28.1118,
+   28.4706
+  ],
+  [
+   28.6827,
+   30.4284
+  ],
+  [
+   30.8537,
+   31.7064
+  ],
+  [
+   31.8538,
+   32.8279
+  ],
+  [
+   33.0525,
+   34.6475
+  ],
+  [
+   35.0777,
+   37.1802
+  ],
+  [
+   37.3342,
+   39.1078
+  ],
+  [
+   39.5363,
+   40.2993
+  ],
+  [
+   40.5915,
+   42.9677
+  ],
+  [
+   43.3837,
+   43.932
+  ],
+  [
+   44.1328,
+   46.631
+  ],
+  [
+   46.8475,
+   48.0713
+  ],
+  [
+   48.477,
+   49.972
+  ],
+  [
+   50.3778,
+   52.1136
+  ],
+  [
+   52.543,
+   53.9744
+  ],
+  [
+   54.4145,
+   55.0725
+  ],
+  [
+   55.3666,
+   55.9663
+  ],
+  [
+   56.4043,
+   56.9141
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Right now,",
+   "s": 0.225,
+   "e": 0.587
+  },
+  {
+   "text": "eight billion people.",
+   "s": 0.915,
+   "e": 1.689
+  },
+  {
+   "text": "Snap your fingers,",
+   "s": 2.126,
+   "e": 2.996
+  },
+  {
+   "text": "and every single human is gone.",
+   "s": 3.21,
+   "e": 4.596
+  },
+  {
+   "text": "What happens next?",
+   "s": 4.996,
+   "e": 5.692
+  },
+  {
+   "text": "Within hours,",
+   "s": 6.119,
+   "e": 6.739
+  },
+  {
+   "text": "the world starts falling apart.",
+   "s": 6.92,
+   "e": 8.244
+  },
+  {
+   "text": "Stay to the end to see what outlives us all.",
+   "s": 8.685,
+   "e": 10.35
+  },
+  {
+   "text": "No one runs the power plants,",
+   "s": 10.787,
+   "e": 12.07
+  },
+  {
+   "text": "so within days the lights go out,",
+   "s": 12.244,
+   "e": 13.697
+  },
+  {
+   "text": "city by city.",
+   "s": 13.926,
+   "e": 14.635
+  },
+  {
+   "text": "In New York,",
+   "s": 15.051,
+   "e": 15.559
+  },
+  {
+   "text": "the pumps stop.",
+   "s": 15.814,
+   "e": 16.399
+  },
+  {
+   "text": "Within days,",
+   "s": 16.817,
+   "e": 17.483
+  },
+  {
+   "text": "the subway tunnels start to fill with water.",
+   "s": 17.623,
+   "e": 19.566
+  },
+  {
+   "text": "Pets break free.",
+   "s": 20.001,
+   "e": 20.73
+  },
+  {
+   "text": "Dogs and cats roam the empty streets,",
+   "s": 21.139,
+   "e": 22.747
+  },
+  {
+   "text": "looking for food.",
+   "s": 22.878,
+   "e": 23.525
+  },
+  {
+   "text": "We've seen a preview.",
+   "s": 23.947,
+   "e": 24.768
+  },
+  {
+   "text": "Near Chernobyl,",
+   "s": 25.172,
+   "e": 25.715
+  },
+  {
+   "text": "where people left in nineteen eighty-six,",
+   "s": 26.063,
+   "e": 27.846
+  },
+  {
+   "text": "wolves,",
+   "s": 28.112,
+   "e": 28.471
+  },
+  {
+   "text": "deer and horses now rule the forest.",
+   "s": 28.683,
+   "e": 30.428
+  },
+  {
+   "text": "After twenty years,",
+   "s": 30.854,
+   "e": 31.706
+  },
+  {
+   "text": "roots crack the roads,",
+   "s": 31.854,
+   "e": 32.828
+  },
+  {
+   "text": "and cities start turning into forests.",
+   "s": 33.053,
+   "e": 34.648
+  },
+  {
+   "text": "Within a few centuries, with no one to paint them,",
+   "s": 35.078,
+   "e": 37.18
+  },
+  {
+   "text": "most steel bridges rust and fall.",
+   "s": 37.334,
+   "e": 39.108
+  },
+  {
+   "text": "But here's the twist:",
+   "s": 39.536,
+   "e": 40.299
+  },
+  {
+   "text": "some of what we made would outlive us by millions of years.",
+   "s": 40.592,
+   "e": 42.968
+  },
+  {
+   "text": "The Pyramids,",
+   "s": 43.384,
+   "e": 43.932
+  },
+  {
+   "text": "already standing for four thousand six hundred years,",
+   "s": 44.133,
+   "e": 46.631
+  },
+  {
+   "text": "would barely notice we're gone.",
+   "s": 46.847,
+   "e": 48.071
+  },
+  {
+   "text": "And the plastic bottle you threw away today?",
+   "s": 48.477,
+   "e": 49.972
+  },
+  {
+   "text": "It could still be here in five hundred years.",
+   "s": 50.378,
+   "e": 52.114
+  },
+  {
+   "text": "So the Earth would be fine without us.",
+   "s": 52.543,
+   "e": 53.974
+  },
+  {
+   "text": "The question is:",
+   "s": 54.414,
+   "e": 55.072
+  },
+  {
+   "text": "would it miss us?",
+   "s": 55.367,
+   "e": 55.966
+  },
+  {
+   "text": "Tell me below.",
+   "s": 56.404,
+   "e": 56.914
+  }
+ ]
+}
