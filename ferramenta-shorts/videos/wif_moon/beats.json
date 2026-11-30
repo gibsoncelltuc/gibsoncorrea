@@ -111,7 +111,9 @@
    "verbos_ok": [
     "acont"
    ],
-   "vary": false
+   "vary": false,
+   "nocut": true,
+   "shot_lock": true
   },
   {
    "set": "v_wif_moon_praia",
