@@ -1,315 +1,315 @@
 {
- "duration": 63.984,
- "frames30": 1920,
- "source": "silence-align (cost 0.84)",
+ "duration": 65.544,
+ "frames30": 1966,
+ "source": "silence-align (cost 0.86)",
  "segments": [
   [
-   0.24225,
-   3.07133
+   0.28475,
+   2.15454
   ],
   [
-   3.51596,
-   5.45171
+   2.61246,
+   5.65279
   ],
   [
-   5.91792,
-   6.60962
+   6.11679,
+   8.60408
   ],
   [
-   6.90096,
-   8.99808
+   9.07662,
+   10.5559
   ],
   [
-   9.43546,
-   10.5883
+   11.0183,
+   12.171
   ],
   [
-   11.0368,
-   14.8614
+   12.6192,
+   16.4441
   ],
   [
-   15.319,
-   15.8334
+   16.9016,
+   17.4156
   ],
   [
-   16.2012,
-   17.1697
+   17.7838,
+   18.7754
   ],
   [
-   17.652,
-   18.063
+   19.2347,
+   19.6456
   ],
   [
-   18.3762,
-   18.7953
+   19.9589,
+   20.3805
   ],
   [
-   19.2787,
-   20.0622
+   20.86,
+   21.645
   ],
   [
-   20.5421,
-   22.9254
+   22.1248,
+   24.5081
   ],
   [
-   23.3128,
-   24.1333
+   24.8955,
+   25.7159
   ],
   [
-   24.5688,
-   26.1737
+   26.1515,
+   27.7564
   ],
   [
-   26.6571,
-   28.7842
+   28.2398,
+   30.37
   ],
   [
-   29.2745,
-   29.9116
+   30.8572,
+   31.4943
   ],
   [
-   30.37,
-   32.296
+   31.9527,
+   33.8786
   ],
   [
-   32.5054,
-   34.4166
+   34.088,
+   35.998
   ],
   [
-   34.8807,
-   35.5933
+   36.4621,
+   37.176
   ],
   [
-   35.8337,
-   36.8314
+   37.4162,
+   38.4127
   ],
   [
-   37.2741,
-   37.8517
+   38.8567,
+   39.4344
   ],
   [
-   38.169,
-   39.1914
+   39.7517,
+   40.8312
   ],
   [
-   39.6891,
-   40.5179
+   41.2718,
+   42.0983
   ],
   [
-   40.7786,
-   41.7007
+   42.3613,
+   43.2802
   ],
   [
-   42.1817,
-   44.3689
+   43.7644,
+   45.9516
   ],
   [
-   44.8227,
-   45.8924
+   46.4053,
+   47.4752
   ],
   [
-   46.0385,
-   48.1883
+   47.6212,
+   49.771
   ],
   [
-   48.5257,
-   50.1332
+   50.1072,
+   51.7158
   ],
   [
-   50.582,
-   52.2142
+   52.1646,
+   53.7936
   ],
   [
-   52.5666,
-   55.0615
+   54.1493,
+   56.6428
   ],
   [
-   55.5196,
-   56.255
+   57.1066,
+   57.8416
   ],
   [
-   56.7261,
-   60.2928
+   58.3088,
+   61.882
   ],
   [
-   60.7532,
-   62.6229
+   62.3359,
+   64.2065
   ],
   [
-   63.076,
-   63.6467
+   64.6587,
+   65.2294
   ]
  ],
  "phrases": [
   {
-   "text": "The ship they called unsinkable sank in less than three hours.",
-   "s": 0.242,
-   "e": 3.071
+   "text": "Fifteen hundred people froze in the dark.",
+   "s": 0.285,
+   "e": 2.155
   },
   {
-   "text": "But what if Titanic had missed that iceberg?",
-   "s": 3.516,
-   "e": 5.452
+   "text": "The ship they swore could never sink was gone in under three hours.",
+   "s": 2.612,
+   "e": 5.653
   },
   {
-   "text": "Stay to the end,",
-   "s": 5.918,
-   "e": 6.61
+   "text": "But what if one sailor had turned the wheel a second sooner?",
+   "s": 6.117,
+   "e": 8.604
   },
   {
-   "text": "because the real answer is stranger than the sinking.",
-   "s": 6.901,
-   "e": 8.998
+   "text": "The answer is not what you would think.",
+   "s": 9.077,
+   "e": 10.556
   },
   {
    "text": "April nineteen twelve.",
-   "s": 9.435,
-   "e": 10.588
+   "s": 11.018,
+   "e": 12.171
   },
   {
    "text": "Titanic was crossing the Atlantic with more than two thousand people on board.",
-   "s": 11.037,
-   "e": 14.861
+   "s": 12.619,
+   "e": 16.444
   },
   {
    "text": "Near midnight,",
-   "s": 15.319,
-   "e": 15.833
+   "s": 16.902,
+   "e": 17.416
   },
   {
    "text": "the lookout rang the bell:",
-   "s": 16.201,
-   "e": 17.17
+   "s": 17.784,
+   "e": 18.775
   },
   {
    "text": "iceberg,",
-   "s": 17.652,
-   "e": 18.063
+   "s": 19.235,
+   "e": 19.646
   },
   {
    "text": "right ahead!",
-   "s": 18.376,
-   "e": 18.795
+   "s": 19.959,
+   "e": 20.381
   },
   {
    "text": "Too late to turn.",
-   "s": 19.279,
-   "e": 20.062
+   "s": 20.86,
+   "e": 21.645
   },
   {
    "text": "The ice ripped open the hull below the waterline,",
-   "s": 20.542,
-   "e": 22.925
+   "s": 22.125,
+   "e": 24.508
   },
   {
    "text": "and the sea poured in.",
-   "s": 23.313,
-   "e": 24.133
+   "s": 24.895,
+   "e": 25.716
   },
   {
    "text": "There were lifeboats for only half of them.",
-   "s": 24.569,
-   "e": 26.174
+   "s": 26.151,
+   "e": 27.756
   },
   {
    "text": "About fifteen hundred people never came home.",
-   "s": 26.657,
-   "e": 28.784
+   "s": 28.24,
+   "e": 30.37
   },
   {
    "text": "Now rewind.",
-   "s": 29.274,
-   "e": 29.912
+   "s": 30.857,
+   "e": 31.494
   },
   {
    "text": "The officer turns one second earlier,",
-   "s": 30.37,
-   "e": 32.296
+   "s": 31.953,
+   "e": 33.879
   },
   {
    "text": "and Titanic slips past the ice.",
-   "s": 32.505,
-   "e": 34.417
+   "s": 34.088,
+   "e": 35.998
   },
   {
    "text": "Two days later,",
-   "s": 34.881,
-   "e": 35.593
+   "s": 36.462,
+   "e": 37.176
   },
   {
    "text": "she docks in New York.",
-   "s": 35.834,
-   "e": 36.831
+   "s": 37.416,
+   "e": 38.413
   },
   {
    "text": "Crowds cheer,",
-   "s": 37.274,
-   "e": 37.852
+   "s": 38.857,
+   "e": 39.434
   },
   {
    "text": "and the world moves on.",
-   "s": 38.169,
-   "e": 39.191
+   "s": 39.752,
+   "e": 40.831
   },
   {
    "text": "And here's the twist:",
-   "s": 39.689,
-   "e": 40.518
+   "s": 41.272,
+   "e": 42.098
   },
   {
    "text": "that might have been worse.",
-   "s": 40.779,
-   "e": 41.701
+   "s": 42.361,
+   "e": 43.28
   },
   {
    "text": "Because the sinking changed the rules of the sea.",
-   "s": 42.182,
-   "e": 44.369
+   "s": 43.764,
+   "e": 45.952
   },
   {
    "text": "In nineteen fourteen,",
-   "s": 44.823,
-   "e": 45.892
+   "s": 46.405,
+   "e": 47.475
   },
   {
    "text": "nations signed the first great safety treaty:",
-   "s": 46.038,
-   "e": 48.188
+   "s": 47.621,
+   "e": 49.771
   },
   {
    "text": "a lifeboat seat for every person.",
-   "s": 48.526,
-   "e": 50.133
+   "s": 50.107,
+   "e": 51.716
   },
   {
    "text": "Radios had to stay on all night,",
-   "s": 50.582,
-   "e": 52.214
+   "s": 52.165,
+   "e": 53.794
   },
   {
    "text": "and an ice patrol started watching the North Atlantic.",
-   "s": 52.567,
-   "e": 55.062
+   "s": 54.149,
+   "e": 56.643
   },
   {
    "text": "It still does.",
-   "s": 55.52,
-   "e": 56.255
+   "s": 57.107,
+   "e": 57.842
   },
   {
    "text": "So the ship that didn't make it may have saved more lives than any ship that did.",
-   "s": 56.726,
-   "e": 60.293
+   "s": 58.309,
+   "e": 61.882
   },
   {
    "text": "What would you change if you could go back one second?",
-   "s": 60.753,
-   "e": 62.623
+   "s": 62.336,
+   "e": 64.207
   },
   {
    "text": "Tell me below.",
-   "s": 63.076,
-   "e": 63.647
+   "s": 64.659,
+   "e": 65.229
   }
  ]
 }
