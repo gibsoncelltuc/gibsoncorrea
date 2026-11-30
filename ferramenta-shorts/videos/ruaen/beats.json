@@ -8,7 +8,7 @@
  "titulo_base": "Russia vs Ukraine",
  "set": "v_ruaen_kyiv",
  "mood": "tense",
- "light": "day",
+ "light": "golden",
  "heroi": null,
  "grao": 0.06,
  "pesquisa": {
@@ -522,5 +522,6 @@
    "lexico": "As negociações de paz travaram... e a guerra ainda continua."
   }
  ],
- "farda_auto": false
+ "farda_auto": false,
+ "exp": 1.0
 }

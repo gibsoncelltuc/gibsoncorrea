@@ -411,7 +411,7 @@ const _irmontes = (X, z, cols, n = 9, h0 = 18, hv = 22) => { const r = P.rng(z *
 const _irfum = (X, pts, col = '#3a3a3e') => { for (const [x, z, h] of pts) for (let k = 0; k < 6; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: k % 2 ? col : '#55555a' }), X + x + Math.sin(k) * 1.5 + k * 0.8, DECK + 2 + k * h / 6, z, world, { cast: false }); m.scale.setScalar(2 + k * 0.7); } };
 
 SETDEF['v_euairan_teera79'] = (X) => {   // Teera, 04/11/1979: rua em frente ao muro da embaixada americana, Torre Azadi ao fundo, Alborz nevados
-  groundPlane(X, 2, 300, 50, MW.cobble, DECK, 300);
+  groundPlane(X, 2, 300, 50, toon({ color: '#6a6a6c' }), DECK, 8);   // asfalto liso em frente ao muro (sem a calcada automatica de 25 cm, onde a multidao afundava)
   libInst(_ir('embaixada'), X + 2, DECK, -12, 0, 1.0);
   libInst(_ir('azadi'), X - 30, DECK, -70, 0.3, 1.2);
   for (let i = 0; i < 4; i++) libInst(_ir('predio2'), X + 24 + i * 13, DECK, -22 - (i % 2) * 4, 0, 0.9);
