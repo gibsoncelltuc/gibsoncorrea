@@ -8,7 +8,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): OFC (variante 0, expressao shock); VIG (variante 0, expressao scared)
 - Animacao: conversar | interacao: vai ate o outro
-- Objetos/modelos: kit/iceberg, kit/v_wif_titanic_navio
+- Objetos/modelos: kit/v_wif_titanic_navio
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): grande, tres
 - RISCOS: nenhum
 
@@ -68,7 +68,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): PRO (variante 0, expressao stern); OFC (variante 0, expressao determined)
 - Animacao: conversar | interacao: avanca e o outro recua
-- Objetos/modelos: kit/iceberg, kit/v_wif_titanic_navio
+- Objetos/modelos: kit/v_wif_titanic_navio, kit/iceberg
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): oficial
 - RISCOS: nenhum
 
@@ -128,7 +128,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (1): PRO (variante 0, expressao smile)
 - Animacao: reagir
-- Objetos/modelos: kit/iceberg, kit/v_wif_titanic_navio
+- Objetos/modelos: kit/v_wif_titanic_navio
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): comentarios
 - RISCOS: nenhum
 
@@ -137,9 +137,9 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
-kit/iceberg | b0, b3, b4, b6, b10, b12 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_wif_titanic_navio | b0, b2, b4, b6, b12 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_wif_titanic_sino | b3 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/iceberg | b3, b4, b6, b10 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 nature/picket_fence | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/scroll | b9 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 

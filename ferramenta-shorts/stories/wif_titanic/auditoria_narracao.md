@@ -2,7 +2,7 @@
 Cenas 100% fieis: 13/13 (100%). Lacunas: 0
 
 ## b0 OK - O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?
-- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio', 'v_wif_titanic_sino'] atores=6 acoes_folha3=['afundou', 'afundou']
+- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['v_wif_titanic_navio', 'v_wif_titanic_sino'] atores=6 acoes_folha3=['afundou', 'afundou']
 ## b1 OK - Fica até o fim: a resposta real é mais estranha que o naufrágio.
 - na tela: set=['v_wif_titanic_deck'] animais=[] objetos=[] atores=2 acoes_folha3=[]
 ## b2 OK - Abril de 1912. O Titanic atravessava o Atlântico com mais de duas mil pessoas a bordo.
@@ -26,4 +26,4 @@ Cenas 100% fieis: 13/13 (100%). Lacunas: 0
 ## b11 OK - Então o navio que não chegou pode ter salvado mais vidas do que qualquer navio que chegou.
 - na tela: set=['harbor', 'v_wif_titanic_ny'] animais=[] objetos=[] atores=25 acoes_folha3=['chegou', 'chegou']
 ## b12 OK - O que você mudaria se pudesse voltar um segundo? Me conta nos comentários embaixo.
-- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio', 'v_wif_titanic_sino'] atores=1 acoes_folha3=[]
+- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['v_wif_titanic_navio', 'v_wif_titanic_sino'] atores=1 acoes_folha3=[]

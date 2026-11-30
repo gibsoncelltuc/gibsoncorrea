@@ -118,15 +118,6 @@
    "hora": "noite",
    "props": [
     [
-     "kit/iceberg",
-     9,
-     -18,
-     2.4,
-     {
-      "y": -1.5
-     }
-    ],
-    [
      "kit/v_wif_titanic_navio",
      -6,
      -46,
@@ -307,15 +298,6 @@
    "lexico": "Agora volta. O oficial vira um segundo antes, e Titanic passa raspando pelo gelo.",
    "props": [
     [
-     "kit/iceberg",
-     9,
-     -18,
-     2.4,
-     {
-      "y": -1.5
-     }
-    ],
-    [
      "kit/v_wif_titanic_navio",
      -40,
      -50,
@@ -326,6 +308,15 @@
        10,
        -50
       ]
+     }
+    ],
+    [
+     "kit/iceberg",
+     18,
+     -62,
+     2.6,
+     {
+      "y": -1.5
      }
     ]
    ],
@@ -492,15 +483,6 @@
    "say": "What would you change if you could go back one second? Tell me below.",
    "lexico": "O que você mudaria se pudesse voltar um segundo? Me conta nos comentários embaixo.",
    "props": [
-    [
-     "kit/iceberg",
-     9,
-     -18,
-     2.4,
-     {
-      "y": -1.5
-     }
-    ],
     [
      "kit/v_wif_titanic_navio",
      10,
