@@ -46,7 +46,7 @@ def verifica(i):
             ctot += 1; alvo = 'X' if b['set'] == SET0 else f"X_{b['set']}"
             (cok := cok + 1) if any(x == alvo for x, _ in cs) else cfal.append(f"b{k} set {b['set']} (veio {cs[0][0]})")
         say_ = re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', b['say'].lower()).encode('ascii', 'ignore').decode())
-        if not b.get('interior') and b.get('objetos') is not False and not b.get('veiculo'):   # LUGAR CITADO na narracao (fazenda, igreja, floresta, castelo...) -> cenografia do lugar na cena
+        if not b.get('interior') and b.get('objetos') is not False and not b.get('veiculo') and not str(b.get('set', SET0)).startswith('v_'):   # 30/11: cenario exclusivo (v_*) ja e' o lugar, modelado da pesquisa. LUGAR CITADO na narracao (fazenda, igreja, floresta, castelo...) -> cenografia do lugar na cena
             for rx_, itens_ in LUGARES:
                 if re.search(rx_, say_) and not re.search(r'(preco|valor|custou)\w* de uma casa|trocad\w* a casa|banco do motorista|conta no banco|dinheiro no banco|casa branca', say_):
                     ctot += 1; bloco_ = ' '.join(re.findall(rf"S\('b{k}(?:[_~][^']*)?'.*", S))
