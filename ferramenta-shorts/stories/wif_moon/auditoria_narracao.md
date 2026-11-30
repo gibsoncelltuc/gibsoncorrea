@@ -1,7 +1,7 @@
 # AUDITORIA NARRACAO x TELA: wif_moon
 Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 
-## b0 OK - Hoje à noite, a Lua some. Sem aviso, sem explosão. Simplesmente sumiu.
+## b0 OK - Hoje à noite, a Lua some. Sem aviso, sem barulho. Simplesmente sumiu.
 - na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['globe', 'v_wif_moon_lua'] atores=2 acoes_folha3=[]
 ## b1 OK - Em poucas horas, os oceanos começam a mudar, e no fim, Terra pode perder suas estações. Veja como.
 - na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=[] atores=2 acoes_folha3=['perder', 'perder']
