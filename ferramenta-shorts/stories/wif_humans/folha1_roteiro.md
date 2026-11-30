@@ -1,6 +1,6 @@
 # FOLHA 1 - ROTEIRO: What If EP 04 - What If Humans Disappeared?
 
-Voz: en-US-AndrewNeural +14% | Clima do video: playful | Cenario base: v_wif_humans_cidade | 12 cenas, 194 palavras (~67 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_humans_cidade | 12 cenas, 194 palavras (~67 s)
 
 ## Cena b0  (~5.9 s)
 - Narracao: Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser humano some. O que acontece?

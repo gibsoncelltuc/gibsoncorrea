@@ -6,7 +6,7 @@
  "mood": "playful",
  "light": "day",
  "grao": 0.05,
- "exp": 1.0,
+ "exp": 1.761,
  "farda_auto": false,
  "ep": 3,
  "title": "What If You Dug Through the Earth?",
@@ -339,5 +339,6 @@
     ]
    ]
   }
- ]
+ ],
+ "cinf": 1.5
 }

@@ -80,3 +80,4 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 - 30/11 (Gibson): motorista do carro de 1914 afundado nas ferragens e no banco de tras. Agora "veiculo" aceita mot_dx/mot_y/mot_dz (posicao do motorista por modelo); carro do arquiduque: mot_dx 0.42, mot_y 0.08 (banco da frente, atras do volante). Conferir o motorista em quadro de teste antes do render.
 - 30/11: profissao 'mineiro' nao existia na tabela -> figurino vazio gerava ', ,' e o story.js quebrava (GATE FALHOU em 3 s). Adicionado + guarda para corpo vazio.
 - 30/11: 'hora: noite' VALE ATE OUTRA CENA MUDAR (a noite se espalha). Video com noite no meio: marque 'hora' em TODAS as cenas (dia/pordosol/noite). 'light' nao desfaz a noite herdada.
+- 30/11: pulo com gravidade (y em funcao) agora conta como pulo na fisica (antes 'flutuando').
