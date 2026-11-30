@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - Wars in 60 Seconds EP 04 - USA vs Iran
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 16 frases, 57 acoes catalogadas, 57 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 16 frases, 56 acoes catalogadas, 56 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 2.8s - 9 palavras - plano two
@@ -44,8 +44,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 |---|---|---|---|---|
 | 1 | afundou (16.3s) | EFEITO: dust | poeira + som | OK |
 | 2 | afundou (16.3s) | ACAO: desaba | desaba: nuvem de poeira + tremor | OK |
-| 3 | - | ATUACAO | conversar | OK |
-| 4 | - | PLACA | 1988 | OK |
+| 3 | - | PLACA | 1988 | OK |
 
 ## Cena b5 - 18.8s a 22.1s - 12 palavras - plano crowd
 > "Em 2020, um drone americano matou o principal general iraniano, Qasem Soleimani."

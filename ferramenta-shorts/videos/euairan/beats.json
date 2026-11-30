@@ -263,7 +263,15 @@
    "mood": "tense",
    "riscos_ok": true,
    "say": "In nineteen eighty-eight, the US Navy sank Iranian warships in a single day.",
-   "lexico": "Em 1988, a Marinha americana afundou navios de guerra iranianos num só dia."
+   "lexico": "Em 1988, a Marinha americana afundou navios de guerra iranianos num só dia.",
+   "crowd": {
+    "n": 12,
+    "outfits": [
+     "USN"
+    ],
+    "march": false,
+    "expr": "determined"
+   }
   },
   {
    "set": "v_euairan_bagda",
@@ -286,6 +294,44 @@
       ],
       "tiros": true
      }
+    ],
+    [
+     "kit/v_euairan_sedan_queimado",
+     -6,
+     -4.6,
+     1.0,
+     {
+      "ry": 1.57,
+      "fixo": true
+     }
+    ],
+    [
+     "kit/v_euairan_van_queimada",
+     5,
+     -4.2,
+     1.0,
+     {
+      "ry": 1.4,
+      "fixo": true
+     }
+    ],
+    [
+     "kit/fire",
+     -6,
+     -4.6,
+     1.3,
+     {
+      "y": 0.9
+     }
+    ],
+    [
+     "kit/fire",
+     5,
+     -4.2,
+     1.5,
+     {
+      "y": 1.6
+     }
     ]
    ],
    "fx": [
@@ -298,7 +344,11 @@
    "mood": "grave",
    "riscos_ok": true,
    "say": "In twenty twenty, an American drone killed Iran's top general, Qasem Soleimani.",
-   "lexico": "Em 2020, um drone americano matou o principal general iraniano, Qasem Soleimani."
+   "lexico": "Em 2020, um drone americano matou o principal general iraniano, Qasem Soleimani.",
+   "particulas": {
+    "smoke": 0.5,
+    "embers": 0.5
+   }
   },
   {
    "set": "v_euairan_base",

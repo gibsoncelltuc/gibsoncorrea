@@ -74,3 +74,4 @@ Regras gerais do dia: pesquisa historica com fontes e cenario EXCLUSIVO por vide
 
 ## 30/11 - Video grande demais para baixar no celular
 - EP 2 com 166 MB (master CRF 16) nao baixava no app do Gibson; o porco com 55 MB baixava. Agora todo video tem o MASTER (qualidade maxima, fica aqui) e a VERSAO DE ENTREGA (./entrega.sh <id>: 2 passadas a 6,4 Mbps, ~50 MB/min, igual a vista). Entregar sempre a de out/entrega/.
+- 30/11 (EP4 euairan): o MARCO automatico (mesquita por citar Teera/Ira) entrava em TODO cenario exclusivo, ate no mar e na sala de paz. Agora cenario v_ nao recebe marco generico (o marco pesquisado ja esta no SETDEF). Cena de ataque (Soleimani, Bagda 2020): carros do comboio queimados modelados no Blender (objetos_euairan2.py) + fogo + brasas.

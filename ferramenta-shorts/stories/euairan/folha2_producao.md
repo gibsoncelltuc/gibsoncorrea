@@ -8,7 +8,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): USD (variante 0, expressao smile); IRD (variante 0, expressao smile)
 - Animacao: conversar | interacao: entregar
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
@@ -18,7 +18,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (2): IRS (variante 0, expressao shout); IRS (variante 1, expressao angry) | multidao: 40 de IRS/CIV
 - Animacao: -
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): revolucao
 - RISCOS: nenhum
 
@@ -28,7 +28,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (2): IRS (variante 0, expressao angry); USD (variante 0, expressao scared) | multidao: 40 de IRS
 - Animacao: encena
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): embaixada
 - RISCOS: nenhum
 
@@ -38,7 +38,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): USD (variante 0, expressao angry); IRD (variante 0, expressao distrust)
 - Animacao: discutir | interacao: discutir
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dois
 - RISCOS: nenhum
 
@@ -46,9 +46,9 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_euairan_golfo | luz: day | clima: limpo
 - Camera: wide = ABERTO fixo
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
-- Personagens principais (2): USN (variante 0, expressao determined); USN (variante 1, expressao shout) | multidao: 6 de POV
-- Animacao: conversar
-- Objetos/modelos: kit/marco_mesquita
+- Personagens principais (2): USN (variante 0, expressao determined); USN (variante 1, expressao shout) | multidao: 12 de USN
+- Animacao: encena
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): marinha
 - RISCOS: nenhum
 
@@ -58,7 +58,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (1): IRG (variante 0, expressao shock) | multidao: 12 de POV
 - Animacao: reagir | batalha encenada
-- Objetos/modelos: kit/v_euairan_reaper, kit/marco_mesquita
+- Objetos/modelos: kit/v_euairan_reaper, kit/v_euairan_sedan_queimado, kit/v_euairan_van_queimada, kit/fire
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): drone, principal
 - RISCOS: nenhum
 
@@ -68,7 +68,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): USA (variante 0, expressao scared); USA (variante 1, expressao shock) | multidao: 5 de USA
 - Animacao: conversar | interacao: susto
-- Objetos/modelos: kit/v_euairan_missil, kit/marco_mesquita
+- Objetos/modelos: kit/v_euairan_missil
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): misseis, tropas
 - RISCOS: nenhum
 
@@ -78,7 +78,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): IRG (variante 0, expressao shock); IRG (variante 1, expressao scared)
 - Animacao: reagir | interacao: avanca e o outro recua
-- Objetos/modelos: kit/v_euairan_jato, kit/marco_mesquita
+- Objetos/modelos: kit/v_euairan_jato
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
@@ -88,7 +88,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto -> direita baixa
 - Personagens principais (2): USA (variante 0, expressao surprised); USA (variante 1, expressao relief)
 - Animacao: conversar | interacao: o outro se aproxima
-- Objetos/modelos: kit/v_euairan_missil, kit/marco_mesquita
+- Objetos/modelos: kit/v_euairan_missil
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
@@ -98,7 +98,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto -> direita baixa
 - Personagens principais (2): CIV (variante 0, expressao shock); CIV (variante 1, expressao scared) | multidao: 10 de POV
 - Animacao: reagir | interacao: insiste | batalha encenada
-- Objetos/modelos: kit/v_euairan_jato, kit/marco_mesquita
+- Objetos/modelos: kit/v_euairan_jato
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): america
 - RISCOS: nenhum
 
@@ -108,7 +108,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): CIV (variante 0, expressao shock); IRG (variante 0, expressao sad) | multidao: 30 de CIV/IRG
 - Animacao: reagir | interacao: vai ate o outro
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): ataque, lider
 - RISCOS: nenhum
 
@@ -118,7 +118,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): USN (variante 0, expressao stern); USN (variante 1, expressao determined)
 - Animacao: conversar | interacao: aproxima-se
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): estreito, marinha, ormuz
 - RISCOS: nenhum
 
@@ -128,7 +128,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): USC (variante 0, expressao shock, segura money); USC (variante 1, expressao worried)
 - Animacao: conversar | interacao: cochichar
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dolares
 - RISCOS: nenhum
 
@@ -138,7 +138,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (3): USD (variante 0, expressao relief, segura paper); MED (variante 0, expressao smile); IRD (variante 0, expressao relief)
 - Animacao: conversar | interacao: entregar
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dois, tres
 - RISCOS: nenhum
 
@@ -148,7 +148,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto
 - Personagens principais (2): MED (variante 0, expressao happy); MED (variante 1, expressao smile)
 - Animacao: conversar | interacao: empurrar
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): estreito
 - RISCOS: nenhum
 
@@ -158,7 +158,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: leve direita, perto -> esquerda alta, aberto -> direita baixa
 - Personagens principais (1): USN (variante 0, expressao worried)
 - Animacao: reagir
-- Objetos/modelos: kit/marco_mesquita
+- Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cessarfogo
 - RISCOS: nenhum
 
@@ -167,8 +167,10 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
-kit/marco_mesquita | b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_euairan_reaper | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/v_euairan_sedan_queimado | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/v_euairan_van_queimada | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/fire | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_euairan_missil | b6, b8 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_euairan_jato | b7, b9 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 
