@@ -1,11 +1,11 @@
-# Pre-producao - What If EP 02 - What If the Moon Disappeared?
+# Pre-producao - What If EP 02 - What If the Moon Disappeared Tonight? (It Gets Terrifying)
 
 Leia ANTES de renderizar. Tudo que estiver em "FALTA" deve ser modelado no Blender (blender/make_*.py) ou trocado no roteiro.
 
 Cena | Cenario | Plano | Personagens | Acao dos personagens | Objetos em cena | Na mao | Falta
 ---|---|---|---|---|---|---|---
 b0 | v_wif_moon_praia | two | 2 | conversar, INTERAGEM: o outro se aproxima | kit/v_wif_moon_lua | - | -
-b1 | v_wif_moon_praia | two | 2 | conversar, INTERAGEM: insiste | kit/v_wif_moon_lua | - | -
+b1 | v_wif_moon_praia | two | 2 | conversar, INTERAGEM: insiste | - | - | -
 b2 | v_wif_moon_vila | wide | 8 | conversar | - | - | -
 b3 | v_wif_moon_vila | reveal | 8 | parados (so fala e pisca) | - | - | -
 b4 | v_wif_moon_praia | two | 2 | conversar, INTERAGEM: vai ate o outro | kit/finch, gull | - | -

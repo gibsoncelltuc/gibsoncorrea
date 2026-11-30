@@ -1,25 +1,25 @@
-# FOLHA 2 - PRODUCAO: What If EP 04 - What If Humans Disappeared?
+# FOLHA 2 - PRODUCAO: What If EP 04 - What If Every Human Vanished Today? This Is What Survives
 
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/wif_humans/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py wif_humans` de novo ate esta folha sair sem risco.
 
-## Cena b0 - Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser huma...
+## Cena b0 - Estalo. Todo humano da Terra acabou de sumir. Oito bilhões de pessoas,...
 - Cenario: v_wif_humans_cidade | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): POV (variante 0, expressao surprised); PRO (variante 0, expressao grin) | multidao: 26 de POV
-- Animacao: conversar | interacao: insiste
+- Animacao: conversar | interacao: insiste | batalha encenada
 - Objetos/modelos: -
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): dedos, pessoas
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): pessoas, sumir, terra
 - RISCOS: nenhum
 
-## Cena b1 - Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o q...
+## Cena b1 - As luzes, as cidades, as pontes: o que acontece com tudo que deixamos?...
 - Cenario: v_wif_humans_cidade | luz: dia | clima: limpo
 - Camera: close = close no rosto; empurra devagar + CLOSE NO OBJETO no meio da cena (vai e volta)
-- Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
+- Takes: 5 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto -> leve direita, perto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (1): PRO (variante 0, expressao stern)
 - Animacao: reagir
 - Objetos/modelos: kit/v_wif_humans_garrafa
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): desabar
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cidades, coisinha, luzes, pontes
 - RISCOS: nenhum
 
 ## Cena b2 - Ninguém opera as usinas, então em poucos dias as luzes se apagam, de c...
@@ -44,10 +44,10 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b4 - Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procuran...
 - Cenario: v_wif_humans_cidade | luz: dia | clima: limpo
-- Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua) [momento criado pela ferramenta]
-- Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
+- Camera: wide = ABERTO fixo
+- Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (1): PRO (variante 0, expressao surprised) | multidao: 0 de PRO
-- Animacao: encena | batalha encenada
+- Animacao: encena
 - Objetos/modelos: dog, cat
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): bichos
 - RISCOS: nenhum
@@ -138,7 +138,7 @@ kit/tequila_bolt | b10 | pronto | conferir na folha de contato se le bem; se par
 
 
 ## Video inteiro
-- Objeto heroi: kit/v_wif_humans_garrafa | grandes momentos: b4, b7 | planos abertos: 3 | mistura: close 17% | medio 56% | aberto 21% | detalhe 6%
+- Objeto heroi: kit/v_wif_humans_garrafa | grandes momentos: b0, b7 | planos abertos: 3 | mistura: close 18% | medio 51% | aberto 25% | detalhe 6%
 - Interacoes: b0 insiste, b10 susto
 - RISCOS GERAIS: nenhum
 

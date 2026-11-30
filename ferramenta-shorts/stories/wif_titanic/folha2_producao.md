@@ -1,25 +1,25 @@
-# FOLHA 2 - PRODUCAO: What If EP 01 - What If the Titanic Never Sank?
+# FOLHA 2 - PRODUCAO: What If EP 01 - What If the Titanic Never Sank? The Answer Is Shocking
 
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/wif_titanic/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py wif_titanic` de novo ate esta folha sair sem risco.
 
-## Cena b0 - O grande navio dito inafundável afundou em menos de três horas. Mas e ...
+## Cena b0 - Mil e quinhentas pessoas congelaram no escuro. O navio que juravam que...
 - Cenario: v_wif_titanic_mar | luz: noite | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
-- Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
+- Camera: wide = ABERTO fixo
+- Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
 - Personagens principais (2): OFC (variante 0, expressao shock); VIG (variante 0, expressao scared)
-- Animacao: conversar | interacao: vai ate o outro
-- Objetos/modelos: kit/v_wif_titanic_navio
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): grande, tres
+- Animacao: reagir | batalha encenada
+- Objetos/modelos: kit/v_wif_titanic_navio, kit/iceberg
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): escuro, navio, tres
 - RISCOS: nenhum
 
-## Cena b1 - Fica até o fim: a resposta real é mais estranha que o naufrágio.
+## Cena b1 - Mas e se um marinheiro tivesse virado o leme um segundo antes? A respo...
 - Cenario: v_wif_titanic_deck | luz: pordosol | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
-- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente
+- Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): PRO (variante 0, expressao grin); PAS (variante 0, expressao surprised)
-- Animacao: conversar | interacao: aproxima-se
+- Animacao: conversar | interacao: vai ate o outro
 - Objetos/modelos: -
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): naufragio
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): leme, marinheiro
 - RISCOS: nenhum
 
 ## Cena b2 - Abril de 1912. O Titanic atravessava o Atlântico com mais de duas mil ...
@@ -67,7 +67,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): PRO (variante 0, expressao stern); OFC (variante 0, expressao determined)
-- Animacao: conversar | interacao: avanca e o outro recua
+- Animacao: conversar | interacao: aproxima-se
 - Objetos/modelos: kit/v_wif_titanic_navio, kit/iceberg
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): oficial
 - RISCOS: nenhum
@@ -77,7 +77,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (3): PAS (variante 0, expressao smile); TER (variante 0, expressao grin); OFC (variante 0, expressao smile) | multidao: 26 de PAS/TER
-- Animacao: conversar | interacao: o outro se aproxima
+- Animacao: conversar | interacao: avanca e o outro recua
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
@@ -87,7 +87,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): PRO (variante 0, expressao suspicious, segura paper); DEL (variante 0, expressao surprised)
-- Animacao: conversar | interacao: insiste
+- Animacao: conversar | interacao: o outro se aproxima
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): naufragio, navegacao, regras, virada
 - RISCOS: nenhum
@@ -97,7 +97,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): DEL (variante 0, expressao determined); DEL (variante 1, expressao smile) | multidao: 14 de DEL
-- Animacao: conversar | interacao: discutir | batalha encenada
+- Animacao: conversar | interacao: insiste | batalha encenada
 - Objetos/modelos: kit/scroll
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): bote, seguranca
 - RISCOS: nenhum
@@ -138,15 +138,15 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
 kit/v_wif_titanic_navio | b0, b2, b4, b6, b12 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/iceberg | b0, b3, b4, b6, b10 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_wif_titanic_sino | b3 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
-kit/iceberg | b3, b4, b6, b10 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 nature/picket_fence | b5 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/scroll | b9 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 
 
 ## Video inteiro
-- Objeto heroi: kit/v_wif_titanic_sino | grandes momentos: b5, b9 | planos abertos: 4 | mistura: close 8% | medio 65% | aberto 22% | detalhe 4%
-- Interacoes: b0 vai ate o outro, b1 aproxima-se, b3 susto, b6 avanca e o outro recua, b7 o outro se aproxima, b8 insiste, b9 discutir, b10 tremem de frio
+- Objeto heroi: kit/v_wif_titanic_sino | grandes momentos: b0, b5, b9 | planos abertos: 5 | mistura: close 10% | medio 62% | aberto 25% | detalhe 4%
+- Interacoes: b1 vai ate o outro, b3 susto, b6 aproxima-se, b7 avanca e o outro recua, b8 o outro se aproxima, b9 insiste, b10 tremem de frio
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar

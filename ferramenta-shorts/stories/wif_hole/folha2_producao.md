@@ -1,25 +1,25 @@
-# FOLHA 2 - PRODUCAO: What If EP 03 - What If You Dug Through the Earth?
+# FOLHA 2 - PRODUCAO: What If EP 03 - What If You Dug Through the Earth? You'd Never Reach China
 
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/wif_hole/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py wif_hole` de novo ate esta folha sair sem risco.
 
-## Cena b0 - Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a T...
+## Cena b0 - Um garoto pula num buraco que atravessa reto toda a Terra. Por onde é ...
 - Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
-- Personagens principais (2): KID (variante 0, expressao grin); PRO (variante 0, expressao surprised)
-- Animacao: conversar | interacao: aproxima-se
-- Objetos/modelos: kit/v_wif_hole_pa
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): terra
+- Personagens principais (2): KID (variante 0, expressao grin); PRO (variante 0, expressao shock)
+- Animacao: conversar | interacao: susto
+- Objetos/modelos: kit/v_wif_hole_buraco, kit/v_wif_hole_pa
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): garoto, terra
 - RISCOS: nenhum
 
-## Cena b1 - Quase todo mundo acha que você sairia na China. Fica até o fim, porque...
+## Cena b1 - Todo mundo diz China. Todo mundo erra. E a queda em si levaria menos t...
 - Cenario: v_wif_hole_quintal | luz: dia | clima: limpo
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua)
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (2): PRO (variante 0, expressao grin); KID (variante 0, expressao surprised) | multidao: 30 de POV
 - Animacao: conversar
 - Objetos/modelos: kit/v_wif_hole_pa
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): china
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): almoco, queda
 - RISCOS: nenhum
 
 ## Cena b2 - O buraco mais fundo que humanos já cavaram fica na Rússia: doze quilôm...
@@ -37,7 +37,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): MIN (variante 0, expressao worried); MIN (variante 1, expressao stern)
-- Animacao: conversar | interacao: avanca e o outro recua
+- Animacao: conversar | interacao: aproxima-se
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): maquinas, quatro
 - RISCOS: nenhum
@@ -47,7 +47,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): PRO (variante 0, expressao shock); KID (variante 0, expressao scared)
-- Animacao: conversar | interacao: o outro se aproxima
+- Animacao: conversar | interacao: avanca e o outro recua
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): nucleo, rocha, superficie
 - RISCOS: nenhum
@@ -67,7 +67,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): PRO (variante 0, expressao grin); KID (variante 0, expressao surprised)
-- Animacao: conversar | interacao: insiste
+- Animacao: conversar | interacao: o outro se aproxima
 - Objetos/modelos: kit/v_wif_hole_buraco, kit/crookes_tube
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): tubo
 - RISCOS: nenhum
@@ -77,7 +77,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): KID (variante 0, expressao grin); PRO (variante 0, expressao smile, segura paper)
-- Animacao: conversar | interacao: vai ate o outro
+- Animacao: conversar | interacao: insiste
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): caminho, subida, viagem
 - RISCOS: nenhum
@@ -87,7 +87,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 4 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo -> 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): PRO (variante 0, expressao suspicious); KID (variante 0, expressao shock)
-- Animacao: conversar | interacao: susto | o ultimo personagem ENTRA andando
+- Animacao: conversar | interacao: vai ate o outro | o ultimo personagem ENTRA andando
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): china, estados, oceano, virada
 - RISCOS: nenhum
@@ -127,15 +127,15 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
+kit/v_wif_hole_buraco | b0, b6 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/v_wif_hole_pa | b0, b1, b11 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
-kit/v_wif_hole_buraco | b6 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/crookes_tube | b6 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/globe | b9 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 
 
 ## Video inteiro
-- Objeto heroi: kit/v_wif_hole_pa | grandes momentos: b5, b9 | planos abertos: 4 | mistura: close 10% | medio 62% | aberto 22% | detalhe 7%
-- Interacoes: b0 aproxima-se, b3 avanca e o outro recua, b4 o outro se aproxima, b6 insiste, b7 vai ate o outro, b8 susto, b10 pular
+- Objeto heroi: kit/v_wif_hole_pa | grandes momentos: b5, b9 | planos abertos: 4 | mistura: close 9% | medio 61% | aberto 22% | detalhe 7%
+- Interacoes: b0 susto, b3 aproxima-se, b4 avanca e o outro recua, b6 o outro se aproxima, b7 insiste, b8 vai ate o outro, b10 pular
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar

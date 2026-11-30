@@ -1,9 +1,9 @@
 # AUDITORIA NARRACAO x TELA: wif_hole
 Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 
-## b0 OK - Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a Terra, e pulasse lá dentro?
-- na tela: set=['v_wif_hole_quintal'] animais=[] objetos=['v_wif_hole_pa'] atores=6 acoes_folha3=['atravessando', 'pulasse']
-## b1 OK - Quase todo mundo acha que você sairia na China. Fica até o fim, porque provavelmente não.
+## b0 OK - Um garoto pula num buraco que atravessa reto toda a Terra. Por onde é que ele sai?
+- na tela: set=['v_wif_hole_quintal'] animais=[] objetos=['v_wif_hole_buraco', 'v_wif_hole_pa'] atores=6 acoes_folha3=['pula']
+## b1 OK - Todo mundo diz China. Todo mundo erra. E a queda em si levaria menos tempo que um almoço.
 - na tela: set=['v_wif_hole_quintal'] animais=[] objetos=['v_wif_hole_pa'] atores=32 acoes_folha3=[]
 ## b2 OK - O buraco mais fundo que humanos já cavaram fica na Rússia: doze quilômetros. Nem um por cento do caminho.
 - na tela: set=['v_wif_hole_kola'] animais=[] objetos=[] atores=8 acoes_folha3=['cavaram']
@@ -20,7 +20,7 @@ Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 ## b8 OK - E aqui está a virada: cave dos Estados Unidos, e você não chega na China. Você cai no Oceano Índico.
 - na tela: set=['harbor', 'v_wif_hole_oceano'] animais=[] objetos=[] atores=2 acoes_folha3=[]
 ## b9 OK - Na verdade, em quase toda terra firme, o outro lado do planeta é mar aberto.
-- na tela: set=['harbor', 'v_wif_hole_oceano'] animais=[] objetos=['borracha', 'globe'] atores=14 acoes_folha3=['firme']
+- na tela: set=['harbor', 'v_wif_hole_oceano'] animais=[] objetos=['borracha', 'globe'] atores=8 acoes_folha3=['firme']
 ## b10 OK - Então se um dia tentar, esqueça a pá. Leve um barco junto.
 - na tela: set=['harbor', 'v_wif_hole_oceano'] animais=[] objetos=[] atores=23 acoes_folha3=[]
 ## b11 OK - Onde é que você sairia? Ache seu ponto e me conta nos comentários embaixo.

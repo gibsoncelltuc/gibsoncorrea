@@ -1,8 +1,8 @@
-# Plano de acao - What If EP 03 - What If You Dug Through the Earth?
+# Plano de acao - What If EP 03 - What If You Dug Through the Earth? You'd Never Reach China
 
 Cena | Plano | Luz/clima | O que aparece | Palavras-chave com efeito + som | Palavras de acao SEM efeito
 ---|---|---|---|---|---
-b0 | two | dia  | placa: WHAT IF...? | encena: g_atravess (point) @10 (acao + som de efeito); encena: pula @15 (acao + som de efeito) | -
+b0 | two | dia  | placa: WHAT IF...? | encena: pula @2 (acao + som de efeito) | -
 b1 | crowd | dia  | tropa | - | -
 b2 | wide | dia neve | tropa, placa: 12 KM, mapa | encena: cava (hammer) @7 (acao + som de efeito) | -
 b3 | two | dia  | - | - | -
@@ -15,5 +15,5 @@ b9 | crowd | dia  | batalha aberta com tiros, tropa | encena: vira (up) @6 (acao
 b10 | two | dia  | tropa, placa: BRING A BOAT | - | -
 b11 | close | dia  | - | - | -
 
-Mistura de planos: close 10% | medio 62% | aberto 22% | detalhe 7%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
+Mistura de planos: close 9% | medio 61% | aberto 22% | detalhe 7%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
 Planos abertos: 4 | dentro do padrao do canal

@@ -1,18 +1,18 @@
-# FOLHA 1 - ROTEIRO: What If EP 04 - What If Humans Disappeared?
+# FOLHA 1 - ROTEIRO: What If EP 04 - What If Every Human Vanished Today? This Is What Survives
 
-Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_humans_cidade | 12 cenas, 194 palavras (~67 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_humans_cidade | 12 cenas, 198 palavras (~68 s)
 
-## Cena b0  (~5.9 s)
-- Narracao: Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser humano some. O que acontece?
-- Som ambiente: silencio/sala
-- Efeitos sonoros marcados: thump@40
+## Cena b0  (~4.8 s)
+- Narracao: Estalo. Todo humano da Terra acabou de sumir. Oito bilhões de pessoas, num segundo.
+- Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
+- Efeitos sonoros marcados: ding@20, thump@45, thump@55
 - Efeito + som nas palavras-chave: -
-- Efeito visual marcado: puff@40
+- Efeito visual marcado: flash@20, puff@45, puff@55
 - Texto na tela: WHAT IF...?
 - Funcao na historia: GANCHO
 
-## Cena b1  (~5.9 s)
-- Narracao: Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o que sobrevive.
+## Cena b1  (~8.3 s)
+- Narracao: As luzes, as cidades, as pontes: o que acontece com tudo que deixamos? E uma coisinha ainda vai estar aqui muito depois de nós.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: -
@@ -40,12 +40,12 @@ Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_huma
 
 ## Cena b4  (~4.5 s)
 - Narracao: Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida.
-- Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
-- Efeitos sonoros marcados: sting@10, thump@40
+- Som ambiente: silencio/sala
+- Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: encena: x_procura (think) @10 -> acao + som de efeito
-- Efeito visual marcado: ring@12, dust@40
+- Efeito visual marcado: -
 - Texto na tela: -
-- Funcao na historia: GRANDE MOMENTO
+- Funcao na historia: desenvolvimento
 
 ## Cena b5  (~6.9 s)
 - Narracao: Já vimos uma prévia. Perto de Chernobyl, onde as pessoas saíram em 1986, lobos, veados e cavalos dominam a floresta.

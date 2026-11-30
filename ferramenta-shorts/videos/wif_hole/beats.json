@@ -9,8 +9,8 @@
  "exp": 1.761,
  "farda_auto": false,
  "ep": 3,
- "title": "What If You Dug Through the Earth?",
- "titulo_base": "What If You Dug Through the Earth?",
+ "title": "What If You Dug Through the Earth? You'd Never Reach China",
+ "titulo_base": "What If You Dug Through the Earth? You'd Never Reach China",
  "set": "v_wif_hole_quintal",
  "heroi": "kit/v_wif_hole_pa",
  "pesquisa": {
@@ -99,11 +99,17 @@
    "shot": "two",
    "who": [
     "KID:0:grin",
-    "PRO:0:surprised"
+    "PRO:0:shock"
    ],
-   "say": "Grab a shovel. What if you dug straight down, all the way through the Earth, and jumped in?",
-   "lexico": "Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a Terra, e pulasse lá dentro?",
+   "say": "A kid jumps into a hole that goes straight through the Earth. Where does he come out?",
+   "lexico": "Um garoto pula num buraco que atravessa reto toda a Terra. Por onde é que ele sai?",
    "props": [
+    [
+     "kit/v_wif_hole_buraco",
+     -1.8,
+     -1.4,
+     1.0
+    ],
     [
      "kit/v_wif_hole_pa",
      1.5,
@@ -113,10 +119,12 @@
    ],
    "text": "WHAT IF...?",
    "fx": [
-    "stars@30"
+    "puff@25",
+    "stars@60"
    ],
    "sfx": [
-    "ding@30"
+    "thump@25",
+    "ding@60"
    ],
    "vary": false,
    "hora": "dia"
@@ -128,13 +136,13 @@
     "PRO:0:grin",
     "KID:0:surprised"
    ],
-   "say": "Most people think you'd pop out in China. Stay to the end, because you probably wouldn't.",
-   "lexico": "Quase todo mundo acha que você sairia na China. Fica até o fim, porque provavelmente não.",
+   "say": "Everyone says China. Everyone is wrong. And the fall itself would take less time than a lunch break.",
+   "lexico": "Todo mundo diz China. Todo mundo erra. E a queda em si levaria menos tempo que um almoço.",
    "fx": [
-    "ring@40"
+    "ring@30"
    ],
    "sfx": [
-    "sting@40"
+    "sting@30"
    ],
    "props": [
     [

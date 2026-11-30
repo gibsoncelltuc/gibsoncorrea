@@ -1,25 +1,25 @@
-# FOLHA 2 - PRODUCAO: What If EP 02 - What If the Moon Disappeared?
+# FOLHA 2 - PRODUCAO: What If EP 02 - What If the Moon Disappeared Tonight? (It Gets Terrifying)
 
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/wif_moon/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py wif_moon` de novo ate esta folha sair sem risco.
 
-## Cena b0 - Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que a...
+## Cena b0 - Hoje à noite, a Lua some. Sem aviso, sem barulho. Simplesmente sumiu.
 - Cenario: v_wif_moon_praia | luz: noite | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
-- Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
+- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa
 - Personagens principais (2): PRO (variante 0, expressao grin); POV (variante 0, expressao surprised)
 - Animacao: conversar | interacao: o outro se aproxima
 - Objetos/modelos: kit/v_wif_moon_lua
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): terra
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
 
-## Cena b1 - A primeira mudança é instantânea. A última delas poderia acabar com as...
+## Cena b1 - Em poucas horas, os oceanos começam a mudar, e no fim, Terra pode perd...
 - Cenario: v_wif_moon_praia | luz: noite | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: esquerda alta, aberto -> direita baixa -> frente
-- Personagens principais (2): POV (variante 0, expressao shock); POV (variante 1, expressao worried)
+- Personagens principais (2): POV (variante 0, expressao shock); PRO (variante 0, expressao scared)
 - Animacao: conversar | interacao: insiste
-- Objetos/modelos: kit/v_wif_moon_lua
-- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): estacoes, primeira, ultima
+- Objetos/modelos: -
+- CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): mudar, oceanos
 - RISCOS: nenhum
 
 ## Cena b2 - Primeira noite: escuridão. A lua cheia ilumina a noite. Sem ela, as no...
@@ -127,14 +127,14 @@ Regra: todo objeto, utensilio, veiculo e animal que aparece e' modelo 3D feito n
 
 Objeto | Cenas | Situacao | O que fazer
 ---|---|---|---
-kit/v_wif_moon_lua | b0, b1, b10, b11 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/v_wif_moon_lua | b0, b10, b11 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/finch | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 gull | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/globe | b6, b7 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 
 
 ## Video inteiro
-- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 71% | aberto 20% | detalhe 6%
+- Objeto heroi: kit/globe | grandes momentos: b5, b8 | planos abertos: 4 | mistura: close 3% | medio 70% | aberto 20% | detalhe 7%
 - Interacoes: b0 o outro se aproxima, b1 insiste, b4 vai ate o outro, b7 tremem de frio, b9 aproxima-se, b10 pular
 - RISCOS GERAIS: nenhum
 

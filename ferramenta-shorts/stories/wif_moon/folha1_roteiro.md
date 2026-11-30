@@ -1,21 +1,21 @@
-# FOLHA 1 - ROTEIRO: What If EP 02 - What If the Moon Disappeared?
+# FOLHA 1 - ROTEIRO: What If EP 02 - What If the Moon Disappeared Tonight? (It Gets Terrifying)
 
-Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_moon_praia | 12 cenas, 205 palavras (~71 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_moon_praia | 12 cenas, 203 palavras (~70 s)
 
-## Cena b0  (~5.2 s)
-- Narracao: Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que aconteceria à Terra?
+## Cena b0  (~4.1 s)
+- Narracao: Hoje à noite, a Lua some. Sem aviso, sem barulho. Simplesmente sumiu.
 - Som ambiente: silencio/sala
-- Efeitos sonoros marcados: ding@30
+- Efeitos sonoros marcados: thump@60, sting@62
 - Efeito + som nas palavras-chave: -
-- Efeito visual marcado: stars@30
+- Efeito visual marcado: flash@60, ring@62
 - Texto na tela: WHAT IF...?
 - Funcao na historia: GANCHO
 
-## Cena b1  (~5.9 s)
-- Narracao: A primeira mudança é instantânea. A última delas poderia acabar com as estações. Fica até o fim.
+## Cena b1  (~6.2 s)
+- Narracao: Em poucas horas, os oceanos começam a mudar, e no fim, Terra pode perder suas estações. Veja como.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: sting@40
-- Efeito + som nas palavras-chave: -
+- Efeito + som nas palavras-chave: perder -> dust + som de impacto; encena: perde (facepalm) @13 -> acao + som de efeito
 - Efeito visual marcado: ring@40
 - Texto na tela: -
 - Funcao na historia: desenvolvimento

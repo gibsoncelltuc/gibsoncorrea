@@ -9,8 +9,8 @@
  "exp": 1.25,
  "farda_auto": false,
  "ep": 1,
- "title": "What If the Titanic Never Sank?",
- "titulo_base": "What If the Titanic Never Sank?",
+ "title": "What If the Titanic Never Sank? The Answer Is Shocking",
+ "titulo_base": "What If the Titanic Never Sank? The Answer Is Shocking",
  "set": "v_wif_titanic_mar",
  "heroi": "kit/v_wif_titanic_sino",
  "pesquisa": {
@@ -108,37 +108,55 @@
  "beats": [
   {
    "set": "v_wif_titanic_mar",
-   "shot": "two",
+   "shot": "wide",
    "who": [
     "OFC:0:shock",
     "VIG:0:scared"
    ],
-   "say": "The ship they called unsinkable sank in less than three hours. But what if Titanic had missed that iceberg?",
-   "lexico": "O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?",
+   "say": "Fifteen hundred people froze in the dark. The ship they swore could never sink was gone in under three hours.",
+   "lexico": "Mil e quinhentas pessoas congelaram no escuro. O navio que juravam que nunca afundaria sumiu em menos de três horas.",
    "hora": "noite",
    "props": [
     [
      "kit/v_wif_titanic_navio",
-     -6,
-     -46,
+     -4,
+     -34,
      1.0,
      {
       "y": -1.5,
       "fixo": true
      }
+    ],
+    [
+     "kit/iceberg",
+     22,
+     -40,
+     2.6,
+     {
+      "y": -1.5
+     }
     ]
    ],
    "text": "WHAT IF...?",
    "fx": [
-    "stars@30"
+    "burst@8",
+    "puff@30",
+    "ring@70"
    ],
    "sfx": [
-    "ding@30"
+    "cannon@8",
+    "thump@30",
+    "sting@70"
    ],
    "nocut": true,
    "shot_lock": true,
    "vary": false,
-   "detalhe": false
+   "detalhe": false,
+   "particulas": {
+    "smoke": 0.5,
+    "embers": 0.4
+   },
+   "impact": true
   },
   {
    "set": "v_wif_titanic_deck",
@@ -147,10 +165,16 @@
     "PRO:0:grin",
     "PAS:0:surprised"
    ],
-   "say": "Stay to the end, because the real answer is stranger than the sinking.",
-   "lexico": "Fica até o fim: a resposta real é mais estranha que o naufrágio.",
+   "say": "But what if one sailor had turned the wheel a second sooner? The answer is not what you would think.",
+   "lexico": "Mas e se um marinheiro tivesse virado o leme um segundo antes? A resposta não é o que você pensa.",
    "hora": "pordosol",
-   "props": []
+   "props": [],
+   "fx": [
+    "ring@40"
+   ],
+   "sfx": [
+    "sting@40"
+   ]
   },
   {
    "set": "v_wif_titanic_mar",

@@ -1,9 +1,9 @@
 # AUDITORIA NARRACAO x TELA: wif_humans
 Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 
-## b0 OK - Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser humano some. O que acontece?
+## b0 OK - Estalo. Todo humano da Terra acabou de sumir. Oito bilhões de pessoas, num segundo.
 - na tela: set=['v_wif_humans_cidade'] animais=[] objetos=['v_wif_humans_garrafa'] atores=28 acoes_folha3=[]
-## b1 OK - Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o que sobrevive.
+## b1 OK - As luzes, as cidades, as pontes: o que acontece com tudo que deixamos? E uma coisinha ainda vai estar aqui muito depois de nós.
 - na tela: set=['v_wif_humans_cidade'] animais=[] objetos=['v_wif_humans_garrafa'] atores=3 acoes_folha3=[]
 ## b2 OK - Ninguém opera as usinas, então em poucos dias as luzes se apagam, de cidade em cidade.
 - na tela: set=['v_wif_humans_cidade'] animais=[] objetos=[] atores=1 acoes_folha3=[]

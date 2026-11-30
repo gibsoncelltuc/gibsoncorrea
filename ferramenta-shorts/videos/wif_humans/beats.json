@@ -9,8 +9,8 @@
  "exp": 1.3,
  "farda_auto": false,
  "ep": 4,
- "title": "What If Humans Disappeared?",
- "titulo_base": "What If Humans Disappeared?",
+ "title": "What If Every Human Vanished Today? This Is What Survives",
+ "titulo_base": "What If Every Human Vanished Today? This Is What Survives",
  "set": "v_wif_humans_cidade",
  "heroi": "kit/v_wif_humans_garrafa",
  "pesquisa": {
@@ -82,8 +82,8 @@
     "POV:0:surprised",
     "PRO:0:grin"
    ],
-   "say": "Right now, eight billion people. Snap your fingers, and every single human is gone. What happens next?",
-   "lexico": "Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser humano some. O que acontece?",
+   "say": "Snap. Every human on Earth just vanished. Eight billion people, gone in one second.",
+   "lexico": "Estalo. Todo humano da Terra acabou de sumir. Oito bilhões de pessoas, num segundo.",
    "batalha": false,
    "crowd": {
     "n": 26,
@@ -95,13 +95,18 @@
    },
    "text": "WHAT IF...?",
    "fx": [
-    "puff@40"
+    "flash@20",
+    "puff@45",
+    "puff@55"
    ],
    "sfx": [
-    "thump@40"
+    "ding@20",
+    "thump@45",
+    "thump@55"
    ],
    "hora": "dia",
-   "detalhe": false
+   "detalhe": false,
+   "impact": true
   },
   {
    "set": "v_wif_humans_cidade",
@@ -109,8 +114,8 @@
    "who": [
     "PRO:0:stern"
    ],
-   "say": "Within hours, the world starts falling apart. Stay to the end to see what outlives us all.",
-   "lexico": "Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o que sobrevive.",
+   "say": "The lights, the cities, the bridges: what happens to everything we leave behind? And one small thing will still be here long after us.",
+   "lexico": "As luzes, as cidades, as pontes: o que acontece com tudo que deixamos? E uma coisinha ainda vai estar aqui muito depois de nós.",
    "props": [
     [
      "kit/v_wif_humans_garrafa",

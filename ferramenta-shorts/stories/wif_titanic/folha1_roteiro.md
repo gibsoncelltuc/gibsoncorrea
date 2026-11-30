@@ -1,22 +1,22 @@
-# FOLHA 1 - ROTEIRO: What If EP 01 - What If the Titanic Never Sank?
+# FOLHA 1 - ROTEIRO: What If EP 01 - What If the Titanic Never Sank? The Answer Is Shocking
 
-Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_titanic_mar | 13 cenas, 204 palavras (~70 s)
+Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_titanic_mar | 13 cenas, 212 palavras (~73 s)
 
-## Cena b0  (~6.6 s)
-- Narracao: O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?
-- Som ambiente: silencio/sala
-- Efeitos sonoros marcados: ding@30
-- Efeito + som nas palavras-chave: afundou -> dust + som de impacto; encena: desaba @5 -> acao + som de efeito
-- Efeito visual marcado: stars@30
+## Cena b0  (~6.9 s)
+- Narracao: Mil e quinhentas pessoas congelaram no escuro. O navio que juravam que nunca afundaria sumiu em menos de três horas.
+- Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
+- Efeitos sonoros marcados: cannon@8, thump@30, sting@70
+- Efeito + som nas palavras-chave: encena: g_congelar (point) @4 -> acao + som de efeito
+- Efeito visual marcado: burst@8, puff@30, ring@70
 - Texto na tela: WHAT IF...?
 - Funcao na historia: GANCHO
 
-## Cena b1  (~4.5 s)
-- Narracao: Fica até o fim: a resposta real é mais estranha que o naufrágio.
+## Cena b1  (~6.9 s)
+- Narracao: Mas e se um marinheiro tivesse virado o leme um segundo antes? A resposta não é o que você pensa.
 - Som ambiente: silencio/sala
-- Efeitos sonoros marcados: -
+- Efeitos sonoros marcados: sting@40
 - Efeito + som nas palavras-chave: -
-- Efeito visual marcado: -
+- Efeito visual marcado: ring@40
 - Texto na tela: -
 - Funcao na historia: desenvolvimento
 

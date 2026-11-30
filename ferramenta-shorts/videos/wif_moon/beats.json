@@ -9,8 +9,8 @@
  "exp": 1.2,
  "farda_auto": false,
  "ep": 2,
- "title": "What If the Moon Disappeared?",
- "titulo_base": "What If the Moon Disappeared?",
+ "title": "What If the Moon Disappeared Tonight? (It Gets Terrifying)",
+ "titulo_base": "What If the Moon Disappeared Tonight? (It Gets Terrifying)",
  "set": "v_wif_moon_praia",
  "heroi": "kit/globe",
  "pesquisa": {
@@ -86,8 +86,8 @@
     "PRO:0:grin",
     "POV:0:surprised"
    ],
-   "say": "Look up tonight. Now imagine the Moon is simply gone. What would happen to Earth?",
-   "lexico": "Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que aconteceria à Terra?",
+   "say": "Tonight, the Moon vanishes. No warning, no explosion. It's just gone forever.",
+   "lexico": "Hoje à noite, a Lua some. Sem aviso, sem barulho. Simplesmente sumiu.",
    "hora": "noite",
    "props": [
     [
@@ -103,10 +103,12 @@
    ],
    "text": "WHAT IF...?",
    "fx": [
-    "stars@30"
+    "flash@60",
+    "ring@62"
    ],
    "sfx": [
-    "ding@30"
+    "thump@60",
+    "sting@62"
    ],
    "verbos_ok": [
     "acont"
@@ -121,10 +123,10 @@
    "shot": "two",
    "who": [
     "POV:0:shock",
-    "POV:1:worried"
+    "PRO:0:scared"
    ],
-   "say": "The first change is instant. The last one could wipe out the seasons. Stay to the end.",
-   "lexico": "A primeira mudança é instantânea. A última delas poderia acabar com as estações. Fica até o fim.",
+   "say": "Within hours, the oceans start to change, and in the end, Earth could lose its seasons. Here's how.",
+   "lexico": "Em poucas horas, os oceanos começam a mudar, e no fim, Terra pode perder suas estações. Veja como.",
    "hora": "noite",
    "fx": [
     "ring@40"
@@ -132,18 +134,7 @@
    "sfx": [
     "sting@40"
    ],
-   "props": [
-    [
-     "kit/v_wif_moon_lua",
-     6,
-     -32,
-     4.5,
-     {
-      "y": 15,
-      "fixo": true
-     }
-    ]
-   ]
+   "props": []
   },
   {
    "set": "v_wif_moon_vila",

@@ -1,22 +1,22 @@
-# FOLHA 1 - ROTEIRO: What If EP 03 - What If You Dug Through the Earth?
+# FOLHA 1 - ROTEIRO: What If EP 03 - What If You Dug Through the Earth? You'd Never Reach China
 
-Voz: en-US-AndrewNeural -3% | Clima do video: playful | Cenario base: v_wif_hole_quintal | 12 cenas, 206 palavras (~71 s)
+Voz: en-US-AndrewNeural -3% | Clima do video: playful | Cenario base: v_wif_hole_quintal | 12 cenas, 207 palavras (~71 s)
 
-## Cena b0  (~6.2 s)
-- Narracao: Pegue uma pá. E se você cavasse reto para baixo, atravessando toda a Terra, e pulasse lá dentro?
+## Cena b0  (~5.9 s)
+- Narracao: Um garoto pula num buraco que atravessa reto toda a Terra. Por onde é que ele sai?
 - Som ambiente: silencio/sala
-- Efeitos sonoros marcados: ding@30
-- Efeito + som nas palavras-chave: encena: g_atravess (point) @10 -> acao + som de efeito; encena: pula @15 -> acao + som de efeito
-- Efeito visual marcado: stars@30
+- Efeitos sonoros marcados: thump@25, ding@60
+- Efeito + som nas palavras-chave: encena: pula @2 -> acao + som de efeito
+- Efeito visual marcado: puff@25, stars@60
 - Texto na tela: WHAT IF...?
 - Funcao na historia: GANCHO
 
-## Cena b1  (~5.5 s)
-- Narracao: Quase todo mundo acha que você sairia na China. Fica até o fim, porque provavelmente não.
+## Cena b1  (~6.2 s)
+- Narracao: Todo mundo diz China. Todo mundo erra. E a queda em si levaria menos tempo que um almoço.
 - Som ambiente: silencio/sala
-- Efeitos sonoros marcados: sting@40
+- Efeitos sonoros marcados: sting@30
 - Efeito + som nas palavras-chave: -
-- Efeito visual marcado: ring@40
+- Efeito visual marcado: ring@30
 - Texto na tela: -
 - Funcao na historia: desenvolvimento
 
