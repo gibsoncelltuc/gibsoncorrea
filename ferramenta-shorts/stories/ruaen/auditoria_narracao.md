@@ -12,13 +12,13 @@ Cenas 100% fieis: 18/18 (100%). Lacunas: 0
 ## b4 OK - O alvo principal era a capital, Kyiv.
 - na tela: set=['v_ruaen_kyiv'] animais=[] objetos=[] atores=8 acoes_folha3=[]
 ## b5 OK - Um comboio russo de 64 quilômetros seguiu rumo à cidade.
-- na tela: set=['v_ruaen_estrada'] animais=[] objetos=['v_ruaen_caminhao'] atores=2 acoes_folha3=['seguiu']
+- na tela: set=['v_ruaen_estrada'] animais=[] objetos=['v_ruaen_caminhao', 'v_ruaen_tanque'] atores=3 acoes_folha3=['seguiu']
 ## b6 OK - A América ofereceu levar Zelensky de lá. Ele respondeu: "Preciso de munição, não de carona."
 - na tela: set=['v_ruaen_kyiv'] animais=[] objetos=[] atores=2 acoes_folha3=['ofereceu', 'respondeu']
 ## b7 OK - O comboio gigante mal andou, e em abril, Rússia recuou de Kyiv.
 - na tela: set=['v_ruaen_kyiv'] animais=[] objetos=[] atores=32 acoes_folha3=['recuou', 'recuou']
 ## b8 OK - Mas lá no leste, Mariupol ficou cercada por quase três meses.
-- na tela: set=['v_ruaen_mariupol'] animais=[] objetos=[] atores=7 acoes_folha3=[]
+- na tela: set=['v_ruaen_mariupol'] animais=[] objetos=[] atores=1 acoes_folha3=[]
 ## b9 OK - Os últimos defensores resistiram lá dentro de uma enorme siderúrgica, Azovstal.
 - na tela: set=['v_ruaen_mariupol'] animais=[] objetos=[] atores=2 acoes_folha3=['resistiram']
 ## b10 OK - Quando se renderam em maio, a cidade estava toda destruída.
