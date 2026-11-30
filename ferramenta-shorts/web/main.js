@@ -632,7 +632,7 @@ SETDEF['v_wif_hole_mina'] = (X) => {   // mina de ouro a 4 km (Mponeng): tunel d
 };
 SETDEF['v_wif_hole_nucleo'] = (X) => {   // o centro da Terra imaginado: caverna escura com rachaduras de lava e poca incandescente
   groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -16, 0, 1.0);   // 30/11: poca de lava atras das pessoas (antes ficavam em pe na lava)
-  add(box(60, 0.4, 30), toon({ color: '#2a140e' }), X, DECK + 9, -2, world);
+  // 30/11: sem teto -- o plano aberto do grande momento recua e subia acima do teto (mostrava so a tampa escura)
 };
 SETDEF['v_wif_hole_oceano'] = (X) => {   // Oceano Indico (o outro lado dos EUA): plataforma flutuante de madeira no mar aberto
   groundPlane(X, 3, 40, 14, toon({ color: '#a8865a' }), DECK, 8); for (let i = 0; i < 20; i++) add(box(0.05, 0.02, 14), toon({ color: '#8a6a44' }), X - 20 + i * 2, DECK + 0.01, 3, world, { cast: false });
