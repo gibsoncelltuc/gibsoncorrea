@@ -685,7 +685,8 @@
    "mood": "grave",
    "riscos_ok": true,
    "say": "In August nineteen forty-five, two atomic bombs fell on Hiroshima and Nagasaki.",
-   "lexico": "Em agosto de 1945, duas bombas atômicas atingiram Hiroshima e também Nagasaki."
+   "lexico": "Em agosto de 1945, duas bombas atômicas atingiram Hiroshima e também Nagasaki.",
+   "voando": false
   },
   {
    "set": "v_ww2en_missouri",
@@ -729,5 +730,6 @@
    "say": "And the two winners... immediately started a new war, a cold one.",
    "lexico": "E os dois aliados... logo começaram uma nova guerra, uma guerra fria."
   }
- ]
+ ],
+ "farda_auto": false
 }

@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - Wars in 60 Seconds EP 02 - World War II
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 18 frases, 74 acoes catalogadas, 74 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 18 frases, 73 acoes catalogadas, 73 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 3.1s - 14 palavras - plano two
@@ -153,9 +153,8 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | 1 | bombas (53.0s) | EFEITO: burst | estouro/clarao + som | OK |
 | 2 | bombas (53.0s) | ACAO: atira | arma na mao, aponta, clarao e som de tiro | OK |
 | 3 | atingiram (53.6s) | ACAO: g_atingira | g_atingira | OK |
-| 4 | - | CENA | explosao: 2 soldados voando girando (GRAVIDADE: 1.6 s no ar, sobem 5.6 m e caem acelerando) | OK |
-| 5 | - | ATUACAO | reagir | OK |
-| 6 | - | PLACA | AUGUST 1945 | OK |
+| 4 | - | ATUACAO | reagir | OK |
+| 5 | - | PLACA | AUGUST 1945 | OK |
 
 ## Cena b15 - 55.7s a 57.3s - 6 palavras - plano group
 > "O Japão se rendeu. Guerra acabou."

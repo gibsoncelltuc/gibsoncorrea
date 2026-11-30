@@ -295,7 +295,7 @@ _OFICIAL = ('general', 'coronel', 'capitao', 'tenente', 'major', 'marechal', 'co
 for _k, _o in B.get('outfits', {}).items():
     _pf = str(_o.get('profissao', '')).lower()
     _milh = _o.get('hat') in ('shako', 'shako_tall', 'helmet') and not _o.get('pele') and not _k.lower().startswith('hus') and not (_k.lower().startswith(('ast', 'cos', 'bomb', 'mine', 'pil')) or str(_o.get('jacket', '')).lower() in ('#f4f4f2', '#e8e8e8', '#ffffff') or _pf in ('astronauta', 'bombeiro', 'mineiro', 'piloto'))   # capacete de astronauta/bombeiro/mineiro nao e' farda; chapeu militar generico = militar (hussardo fica com a barretina alta)
-    if not (_o.get('rifle') or _milh or _pf in ('soldado', 'cavaleiro', 'cavalaria') + _OFICIAL) or _o.get('uniforme_fixo') or ANO is None: continue
+    if not (_o.get('rifle') or _milh or _pf in ('soldado', 'cavaleiro', 'cavalaria') + _OFICIAL) or _o.get('uniforme_fixo') or B.get('farda_auto') is False or ANO is None: continue   # 30/11: "farda_auto": false = uniformes da PESQUISA mandam (a tabela trocava pilotka por capacete e Pickelhaube por Stahlhelm)
     _pa = _pais_de(_k, _o); _tab = next(t_ for a_, t_ in _FARDA if ANO <= a_); _f = _tab.get(_pa) or _tab['*']
     if not _pa and _o.get('hat') in ('fez', 'turban', 'slouch', 'straw', 'beret', 'crown', 'bowler', 'tophat'): continue   # exercito sem tabela (guarda do sultao, milicia): fica com o chapeu proprio
     _of = (_pf in _OFICIAL and _pf != 'sargento') or bool(re.match(r'(off|ofi|gen|cor|cap|ten|maj|com|mar|alm)', _k.lower())) or bool(_o.get('sword') and not _o.get('rifle'))

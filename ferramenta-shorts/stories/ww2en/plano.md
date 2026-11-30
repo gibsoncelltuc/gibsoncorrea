@@ -16,7 +16,7 @@ b10 | group | - batalha | tropa, placa: D-DAY, mapa | encena: g_desembar (point)
 b11 | group | -  | - | - | -
 b12 | group | -  | tropa, placa: MAY 8, 1945 | (rosto) laugh (expr + som de efeito); vitória (stars + som de sino); encena: g_celebrou (up) @10 (acao + som de efeito); encena: vence (up) @11 (acao + som de efeito) | -
 b13 | group | -  | - | - | -
-b14 | group | -  | placa: AUGUST 1945 | bombas (burst + som de tiro/explosao); encena: atira @5 (acao + som de efeito); encena: g_atingira (point) @7 (acao + som de efeito); explosao: 2 soldados voando girando (GRAVIDADE: 1.6 s no ar, sobem 5.6 m e caem acelerando) (acao + som de efeito) | -
+b14 | group | -  | placa: AUGUST 1945 | bombas (burst + som de tiro/explosao); encena: atira @5 (acao + som de efeito); encena: g_atingira (point) @7 (acao + som de efeito) | -
 b15 | group | -  | placa: SEPT 2, 1945, objeto na mao | encena: rende (up) @3 (acao + som de efeito) | -
 b16 | group | -  | placa: 60-75 MILLION | (rosto) sad (expr + som de efeito); morreram (puff + som de baque); encena: morre @7 (acao + som de efeito) | -
 b17 | two | -  | - | - | -

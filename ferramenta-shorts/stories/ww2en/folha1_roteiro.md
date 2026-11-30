@@ -132,7 +132,7 @@ Voz: en-US-AndrewNeural +18% | Clima do video: tense | Cenario base: v_ww2en_gle
 - Narracao: Em agosto de 1945, duas bombas atômicas atingiram Hiroshima e também Nagasaki.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: cannon@8, sting@10
-- Efeito + som nas palavras-chave: bombas -> burst + som de tiro/explosao; encena: atira @5 -> acao + som de efeito; encena: g_atingira (point) @7 -> acao + som de efeito; explosao: 2 soldados voando girando (GRAVIDADE: 1.6 s no ar, sobem 5.6 m e caem acelerando) -> acao + som de efeito
+- Efeito + som nas palavras-chave: bombas -> burst + som de tiro/explosao; encena: atira @5 -> acao + som de efeito; encena: g_atingira (point) @7 -> acao + som de efeito
 - Efeito visual marcado: flash@6
 - Texto na tela: AUGUST 1945
 - Funcao na historia: desenvolvimento
