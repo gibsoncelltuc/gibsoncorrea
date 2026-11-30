@@ -12,7 +12,7 @@
  "title": "What If the Titanic Never Sank?",
  "titulo_base": "What If the Titanic Never Sank?",
  "set": "v_wif_titanic_mar",
- "heroi": "kit/iceberg",
+ "heroi": "kit/v_wif_titanic_sino",
  "pesquisa": {
   "wiki": [
    "Titanic",
@@ -22,13 +22,7 @@
    "International Ice Patrol",
    "RMS Carpathia"
   ],
-  "imagens": [
-   "RMS Titanic 1912",
-   "Titanic lifeboat",
-   "Titanic boat deck",
-   "Chelsea Piers New York 1912",
-   "International Ice Patrol cutter"
-  ],
+  "imagens": [],
   "chaves": [
    "titanic",
    "1912",
@@ -199,6 +193,12 @@
    "lexico": "Perto da meia-noite, o vigia tocou o sino: iceberg bem à frente! Tarde demais.",
    "hora": "noite",
    "props": [
+    [
+     "kit/v_wif_titanic_sino",
+     1.6,
+     -1.0,
+     1.0
+    ],
     [
      "kit/iceberg",
      3.0,

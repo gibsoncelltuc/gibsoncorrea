@@ -1,0 +1,42 @@
+{
+ "fontes": [
+  {
+   "n": 1,
+   "artigo": "The World Without Us",
+   "url": "https://en.wikipedia.org/wiki/The_World_Without_Us",
+   "caracteres": 19994
+  },
+  {
+   "n": 2,
+   "artigo": "Life After People",
+   "url": "https://en.wikipedia.org/wiki/Life_After_People",
+   "caracteres": 4511
+  },
+  {
+   "n": 3,
+   "artigo": "Chernobyl Exclusion Zone",
+   "url": "https://en.wikipedia.org/wiki/Chernobyl_Exclusion_Zone",
+   "caracteres": 39214
+  },
+  {
+   "n": 5,
+   "artigo": "Great Pyramid of Giza",
+   "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+   "caracteres": 72481
+  },
+  {
+   "n": 6,
+   "artigo": "Plastic pollution",
+   "url": "https://en.wikipedia.org/wiki/Plastic_pollution",
+   "caracteres": 70889
+  },
+  {
+   "n": 7,
+   "artigo": "New York City Subway",
+   "url": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+   "caracteres": 68876
+  }
+ ],
+ "imagens": [],
+ "obs": "imagens: politica de robos da Wikimedia recusou o download; paleta tirada das fontes de texto"
+}

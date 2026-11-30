@@ -2,13 +2,13 @@
 Cenas 100% fieis: 13/13 (100%). Lacunas: 0
 
 ## b0 OK - O grande navio dito inafundável afundou em menos de três horas. Mas e se Titanic tivesse desviado daquele iceberg?
-- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio'] atores=2 acoes_folha3=['afundou', 'afundou']
+- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio', 'v_wif_titanic_sino'] atores=6 acoes_folha3=['afundou', 'afundou']
 ## b1 OK - Fica até o fim: a resposta real é mais estranha que o naufrágio.
 - na tela: set=['v_wif_titanic_deck'] animais=[] objetos=[] atores=2 acoes_folha3=[]
 ## b2 OK - Abril de 1912. O Titanic atravessava o Atlântico com mais de duas mil pessoas a bordo.
 - na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['v_wif_titanic_navio'] atores=32 acoes_folha3=['atravessava']
 ## b3 OK - Perto da meia-noite, o vigia tocou o sino: iceberg bem à frente! Tarde demais.
-- na tela: set=['v_wif_titanic_deck'] animais=[] objetos=['iceberg'] atores=2 acoes_folha3=['tocou', 'tocou', 'sino:']
+- na tela: set=['v_wif_titanic_deck'] animais=[] objetos=['iceberg', 'v_wif_titanic_sino'] atores=6 acoes_folha3=['tocou', 'tocou', 'sino:']
 ## b4 OK - O gelo rasgou o casco abaixo da linha d'água, e o mar entrou rápido.
 - na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio'] atores=7 acoes_folha3=['entrou']
 ## b5 OK - Havia botes salva-vidas para só metade deles. Cerca de mil e quinhentas pessoas nunca voltaram.
@@ -26,4 +26,4 @@ Cenas 100% fieis: 13/13 (100%). Lacunas: 0
 ## b11 OK - Então o navio que não chegou pode ter salvado mais vidas do que qualquer navio que chegou.
 - na tela: set=['harbor', 'v_wif_titanic_ny'] animais=[] objetos=[] atores=25 acoes_folha3=['chegou', 'chegou']
 ## b12 OK - O que você mudaria se pudesse voltar um segundo? Me conta nos comentários embaixo.
-- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio'] atores=1 acoes_folha3=[]
+- na tela: set=['harbor', 'v_wif_titanic_mar'] animais=[] objetos=['iceberg', 'v_wif_titanic_navio', 'v_wif_titanic_sino'] atores=1 acoes_folha3=[]

@@ -1,0 +1,42 @@
+{
+ "fontes": [
+  {
+   "n": 1,
+   "artigo": "Titanic",
+   "url": "https://en.wikipedia.org/wiki/Titanic",
+   "caracteres": 96909
+  },
+  {
+   "n": 2,
+   "artigo": "Sinking of the Titanic",
+   "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "caracteres": 84357
+  },
+  {
+   "n": 3,
+   "artigo": "Lifeboats of the Titanic",
+   "url": "https://en.wikipedia.org/wiki/Lifeboats_of_the_Titanic",
+   "caracteres": 71253
+  },
+  {
+   "n": 4,
+   "artigo": "International Convention for the Safety ",
+   "url": "https://en.wikipedia.org/wiki/International_Convention_for_the_Safety_of_Life_at_Sea",
+   "caracteres": 10720
+  },
+  {
+   "n": 5,
+   "artigo": "International Ice Patrol",
+   "url": "https://en.wikipedia.org/wiki/International_Ice_Patrol",
+   "caracteres": 9938
+  },
+  {
+   "n": 6,
+   "artigo": "RMS Carpathia",
+   "url": "https://en.wikipedia.org/wiki/RMS_Carpathia",
+   "caracteres": 21300
+  }
+ ],
+ "imagens": [],
+ "obs": "imagens: politica de robos da Wikimedia recusou o download; paleta tirada das fontes de texto"
+}

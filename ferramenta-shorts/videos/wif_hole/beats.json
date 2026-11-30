@@ -18,21 +18,18 @@
    "Kola Superdeep Borehole",
    "Gravity train",
    "Earth's inner core",
-   "Antipodes",
+   "Antipodal point",
    "Mponeng Gold Mine",
    "Structure of Earth"
   ],
-  "imagens": [
-   "Kola Superdeep Borehole",
-   "Mponeng gold mine",
-   "Earth cross section",
-   "Backyard shovel hole",
-   "Indian Ocean"
-  ],
+  "imagens": [],
   "chaves": [
    "hole",
    "core",
    "antipode",
+   "kola",
+   "mine",
+   "gold",
    "kola"
   ]
  },

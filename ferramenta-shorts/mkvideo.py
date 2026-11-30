@@ -1187,7 +1187,7 @@ def build_beat(k, b):
     # cada verbo de acao da frase vira: gesto do personagem NA PALAVRA + objeto do processo + efeito + som. Tabela ENC (topo do arquivo). "encena": false no beat desliga.
     if b.get('encena') is not False and persons and not b.get('veiculo'):
         _ws = b['say'].split(); _gst = {}; _st = STATE.setdefault('enc', {})
-        _alvo = next(((p_[1], p_[2], str(p_[0])) for p_ in (b.get('props') or []) if re.search(r'stove|fire|campfire|panela|kettle|bancada|well|sink|wash_basin|bathtub', str(p_[0]))), None)
+        _alvo = next(((p_[1], p_[2], str(p_[0])) for p_ in (b.get('props') or []) if re.search(r'stove|fire|campfire|panela|kettle|bancada|well|sink|wash_basin|bathtub|lixeira|trash', str(p_[0]))), None)
         _side = (1 if sl[0] <= 0 else -1) if len(persons) > 1 else 1
         _z0 = ZS[0]; _hx = sl[0] + _side * 1.25
         _tx, _tz = (_alvo[0], _alvo[1]) if _alvo else (sl[0] + _side * 2.3, _z0 + 0.9)

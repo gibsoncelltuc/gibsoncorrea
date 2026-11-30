@@ -23,13 +23,7 @@
    "Plastic pollution",
    "New York City Subway"
   ],
-  "imagens": [
-   "Pripyat abandoned city",
-   "Chernobyl Przewalski horses",
-   "Flooded subway tunnel",
-   "Great Pyramid of Giza",
-   "Abandoned overgrown city"
-  ],
+  "imagens": [],
   "chaves": [
    "humans",
    "chernobyl",
@@ -67,11 +61,11 @@
    3,
    -2.4
   ],
-  "v_wif_humans_chernobyl": [
+  "v_wif_humans_floresta": [
    3,
    -5.0
   ],
-  "v_wif_humans_ruinas": [
+  "v_wif_humans_mata": [
    3,
    -4.0
   ],
@@ -133,7 +127,7 @@
    "say": "No one runs the power plants, so within days the lights go out, city by city.",
    "lexico": "Ninguém opera as usinas, então em poucos dias as luzes se apagam, de cidade em cidade.",
    "hora": "noite",
-   "text": "48 HOURS"
+   "text": "DAYS LATER"
   },
   {
    "set": "v_wif_humans_metro",
@@ -141,8 +135,8 @@
    "who": [
     "PRO:0:shock"
    ],
-   "say": "In New York, the pumps stop. In about two days, the subway tunnels fill with water.",
-   "lexico": "Em Nova York, as máquinas param. Em uns dois dias, túneis do metrô enchem de água.",
+   "say": "In New York, the pumps stop. Within days, the subway tunnels start to fill with water.",
+   "lexico": "Em Nova York, as máquinas param. Em poucos dias, túneis do metrô já enchem de água.",
    "mapa": "NEW YORK",
    "mapa_at": 2,
    "clima": "inundacao"
@@ -158,7 +152,7 @@
    "light": "overcast"
   },
   {
-   "set": "v_wif_humans_chernobyl",
+   "set": "v_wif_humans_floresta",
    "shot": "wide",
    "who": [
     "PRO:0:surprised"
@@ -167,10 +161,27 @@
    "lexico": "Já vimos uma prévia. Perto de Chernobyl, onde as pessoas saíram em 1986, lobos, veados e cavalos dominam a floresta.",
    "mapa": "CHERNOBYL",
    "mapa_at": 4,
-   "text": "1986"
+   "text": "1986",
+   "animals": [
+    [
+     "wolf",
+     -4,
+     -3.5
+    ],
+    [
+     "deer",
+     3.5,
+     -4.5
+    ],
+    [
+     "horse",
+     8,
+     -7
+    ]
+   ]
   },
   {
-   "set": "v_wif_humans_ruinas",
+   "set": "v_wif_humans_mata",
    "shot": "two",
    "who": [
     "PRO:0:stern:paper"
@@ -181,7 +192,7 @@
    "clima": "vento"
   },
   {
-   "set": "v_wif_humans_ruinas",
+   "set": "v_wif_humans_mata",
    "shot": "wide",
    "who": [
     "PRO:0:shock"
@@ -189,7 +200,7 @@
    "say": "Within a few centuries, with no one to paint them, most steel bridges rust and fall.",
    "lexico": "Em poucos séculos, sem ninguém para pintar, a maioria das pontes de aço enferruja e desaba.",
    "impact": true,
-   "text": "300 YEARS",
+   "text": "CENTURIES LATER",
    "fx": [
     "burst@50"
    ],
@@ -221,27 +232,34 @@
    "who": [
     "PRO:0:smile"
    ],
-   "say": "The Pyramids, already standing for four thousand five hundred years, would barely notice we're gone.",
-   "lexico": "As Pirâmides, de pé há quatro mil e quinhentos anos, quase nem notariam nossa ausência.",
+   "say": "The Pyramids, already standing for four thousand six hundred years, would barely notice we're gone.",
+   "lexico": "As Pirâmides, de pé há quatro mil e seiscentos anos, quase nem notariam nossa ausência.",
    "mapa": "GIZA, EGYPT",
    "mapa_at": 2,
-   "text": "4,500 YEARS",
+   "text": "4,600 YEARS",
    "light": "pordosol"
   },
   {
-   "set": "v_wif_humans_ruinas",
-   "shot": "close",
+   "set": "v_wif_humans_mata",
+   "shot": "two",
    "who": [
+    "POV:0:neutral",
     "PRO:0:shock"
    ],
    "say": "And the plastic bottle you threw away today? It could still be here in five hundred years.",
-   "lexico": "E a garrafa plástica que você jogou fora hoje? Ela pode continuar aqui daqui a quinhentos anos.",
+   "lexico": "E a garrafa que você jogou na lixeira hoje? Ela pode continuar aqui daqui a quinhentos anos.",
    "props": [
     [
      "kit/v_wif_humans_garrafa",
      1.5,
      -0.9,
      1.0
+    ],
+    [
+     "kit/v_wif_humans_lixeira",
+     3.2,
+     -1.6,
+     1.4
     ]
    ],
    "text": "500 YEARS",
@@ -253,7 +271,7 @@
    ]
   },
   {
-   "set": "v_wif_humans_ruinas",
+   "set": "v_wif_humans_mata",
    "shot": "close",
    "who": [
     "PRO:0:smile"

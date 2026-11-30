@@ -5,8 +5,8 @@
 const _wu = (n) => 'kit/v_wif_humans_' + n;
 SET_ASSETS.v_wif_humans_cidade = [_wu('arranha'), _wu('carro'), _wu('semaforo')];
 SET_ASSETS.v_wif_humans_metro = [_wu('metro'), _wu('vagao')];
-SET_ASSETS.v_wif_humans_chernobyl = [_wu('roda'), _wu('predio')];
-SET_ASSETS.v_wif_humans_ruinas = [_wu('ruina'), _wu('ponte'), _wu('carro')];
+SET_ASSETS.v_wif_humans_floresta = [_wu('roda'), _wu('predio')];
+SET_ASSETS.v_wif_humans_mata = [_wu('ruina'), _wu('ponte'), _wu('carro')];
 SET_ASSETS.v_wif_humans_giza = ['kit/marco_piramides'];
 const _wuarv = (X, z, n, w, seed, cols) => { const r = P.rng(seed); for (let i = 0; i < n; i++) { const x = X + (r() - 0.5) * w, zz = z - r() * 20, h = 4 + r() * 5; add(new THREE.CylinderGeometry(0.22, 0.34, h, 7), toon({ color: '#5e4a3a' }), x, DECK + h / 2, zz, world);
   for (let k = 0; k < 3; k++) { const m = add(new THREE.SphereGeometry(1, 10, 7), toon({ color: cols[(i + k) % cols.length] }), x + (k - 1) * 1.2, DECK + h + 0.5 + (k % 2), zz, world); m.scale.setScalar(2 + r() * 1.2); } } };
@@ -21,13 +21,13 @@ SETDEF['v_wif_humans_metro'] = (X) => {   // estacao do metro de Nova York: plat
   groundPlane(X, 0, 60, 16, toon({ color: '#8a8478' }), DECK, 10); libInst(_wu('metro'), X, DECK, -6, 0, 1.0); libInst(_wu('vagao'), X - 4, DECK - 1.2, -8.5, 0, 1.0);
   groundPlane(X, -8.5, 60, 4, toon({ color: '#2f4a5a' }), DECK - 0.6, 8);
 };
-SETDEF['v_wif_humans_chernobyl'] = (X) => {   // Pripyat (abandonada em 1986): predios de paineis, roda-gigante amarela, floresta tomando tudo
+SETDEF['v_wif_humans_floresta'] = (X) => {   // Pripyat (abandonada em 1986): predios de paineis, roda-gigante amarela, floresta tomando tudo
   groundPlane(X, 0, 300, 120, toon({ color: '#6a7a4a' }), DECK, 8); makeTufts(X, -2, 80, 24, 700, ['#7a8a4a', '#8a9a5a', '#5a6a3a'], () => true, 0.5);
   libInst(_wu('roda'), X + 20, DECK, -34, 0.3, 1.0);
   for (let i = 0; i < 4; i++) libInst(_wu('predio'), X - 56 + i * 26, DECK, -56 - (i % 2) * 10, 0, 1.0);
   _wuarv(X, -14, 26, 140, 21, ['#4f7a3a', '#5e8a42', '#3f6a2e']);
 };
-SETDEF['v_wif_humans_ruinas'] = (X) => {   // a mesma cidade depois de decadas: asfalto rachado, mato, carros enferrujados, predios cobertos de verde, ponte de aco caida
+SETDEF['v_wif_humans_mata'] = (X) => {   // a mesma cidade depois de decadas: asfalto rachado, mato, carros enferrujados, predios cobertos de verde, ponte de aco caida
   groundPlane(X, 2, 300, 50, toon({ color: '#5a5a50' }), DECK, 8); makeTufts(X, -2, 90, 24, 900, ['#5a8a3a', '#6a9a4a', '#4f7a3a'], () => true, 0.6);
   for (let i = 0; i < 6; i++) libInst(_wu('ruina'), X - 50 + i * 20, DECK, -24 - (i % 2) * 8, 0, 1.0);
   libInst(_wu('ponte'), X + 10, DECK, -60, 0, 1.4);

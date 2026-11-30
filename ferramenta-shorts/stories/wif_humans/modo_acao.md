@@ -1,0 +1,3 @@
+# MODO DE ACAO DEFINITIVO: wif_humans
+FALHAS: 0  |  AVISOS: 0
+
