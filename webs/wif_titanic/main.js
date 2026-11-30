@@ -632,7 +632,7 @@ SETDEF['v_wif_hole_mina'] = (X) => {   // mina de ouro a 4 km (Mponeng): tunel d
 };
 SETDEF['v_wif_hole_nucleo'] = (X) => {   // o centro da Terra imaginado: caverna escura com rachaduras de lava e poca incandescente
   groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -16, 0, 1.0);   // 30/11: poca de lava atras das pessoas (antes ficavam em pe na lava)
-  add(box(60, 0.4, 30), toon({ color: '#2a140e' }), X, DECK + 9, -2, world);
+  // 30/11: sem teto -- o plano aberto do grande momento recua e subia acima do teto (mostrava so a tampa escura)
 };
 SETDEF['v_wif_hole_oceano'] = (X) => {   // Oceano Indico (o outro lado dos EUA): plataforma flutuante de madeira no mar aberto
   groundPlane(X, 3, 40, 14, toon({ color: '#a8865a' }), DECK, 8); for (let i = 0; i < 20; i++) add(box(0.05, 0.02, 14), toon({ color: '#8a6a44' }), X - 20 + i * 2, DECK + 0.01, 3, world, { cast: false });
@@ -670,7 +670,7 @@ SETDEF['v_wif_humans_floresta'] = (X) => {   // Pripyat (abandonada em 1986): pr
 SETDEF['v_wif_humans_mata'] = (X) => {   // a mesma cidade depois de decadas: asfalto rachado, mato, carros enferrujados, predios cobertos de verde, ponte de aco caida
   groundPlane(X, 2, 300, 50, toon({ color: '#5a5a50' }), DECK, 8); makeTufts(X, -2, 90, 24, 900, ['#5a8a3a', '#6a9a4a', '#4f7a3a'], () => true, 0.6);
   for (let i = 0; i < 6; i++) libInst(_wu('ruina'), X - 50 + i * 20, DECK, -24 - (i % 2) * 8, 0, 1.0);
-  libInst(_wu('ponte'), X + 4, DECK, -34, 0, 1.3);   // 30/11: ponte a vista (antes escondida atras das arvores)
+  libInst(_wu('ponte'), X + 2, DECK, -15, 0, 1.0);   // 30/11: ponte a vista (antes escondida atras das arvores)
   for (const [x, z, r] of [[-18, -5, 1.4], [14, -4, -1.9]]) libInst(_wu('carro'), X + x, DECK, z, r, 1.0);
   _wuarv(X - 30, -10, 6, 40, 33, ['#4f7a3a', '#5e8a42', '#6a9a4a']); _wuarv(X + 34, -10, 6, 40, 34, ['#4f7a3a', '#5e8a42', '#6a9a4a']);
 };
