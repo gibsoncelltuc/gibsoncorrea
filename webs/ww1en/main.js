@@ -199,7 +199,7 @@ function placeProps(list) {
   for (const k in propPool) for (const o of propPool[k]) o.visible = false;
   const used = {};
   for (const p of list || []) { const n = p.asset; used[n] = (used[n] || 0); const i = used[n]++; propPool[n] = propPool[n] || []; if (!propPool[n][i]) { const o = libInst(n, 0, 0, 0); o.traverse((m) => { if (m.isMesh) m.userData.c0 = m.material.color.clone(); }); propPool[n][i] = o; }
-    const o = propPool[n][i]; o.visible = true; o.position.set(p.x, p.y ?? DECK, p.z); o.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); o.scale.set(p.s || 1, (p.s || 1) * (p.sy ?? 1), p.s || 1);
+    const o = propPool[n][i]; o.visible = n !== 'kit/fire'; /* 30/11: o fogo VIVO do fx2 (labaredas que tremem, fumaca, brasas, luz) substitui o cone parado do modelo */ o.position.set(p.x, p.y ?? DECK, p.z); o.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); o.scale.set(p.s || 1, (p.s || 1) * (p.sy ?? 1), p.s || 1);
     o.traverse((m) => { if (m.isMesh) { if (p.tint) m.material.color.set(p.tint); else if (m.userData.c0) m.material.color.copy(m.userData.c0); } });
     const t = p.t || 0; o.traverse((c) => { const nm = c.name || '';
       if (nm.startsWith('wheel')) c.rotation.x = -(p.dist || 0) / 0.45; if (nm === 'propeller' || nm === 'blades') c.rotation.z = t * 28; if (nm === 'rotor') c.rotation.y = t * 24; if (nm === 'turret') c.rotation.y = p.turret || 0; if (nm === 'barrel') { c.rotation.y = p.turret || 0; c.rotation.x = p.pitch || 0; c.position.z = (p.recoil || 0) * 0.4; } if (nm === 'body' && p.bob) c.position.y = Math.sin(t * 9) * p.bob; if (p.walk) { if (nm === 'legL') c.rotation.x = Math.sin(t * p.walk) * 0.7; if (nm === 'legR') c.rotation.x = -Math.sin(t * p.walk) * 0.7; if (nm === 'head') c.rotation.x = 0.12 * Math.sin(t * p.walk * 2); } if (p.peck && nm === 'head') c.rotation.x = 0.9 * Math.max(0, Math.sin(t * 3.2 + (p.t0 || 0)));
@@ -563,10 +563,10 @@ SETDEF['v_ruaen_crimeia'] = (X) => {   // Crimeia, 2014: costa do Mar Negro com 
   makeFlag('russia', X + 6, DECK + 6, -9, 2.2, 1.2, 6); _rucol(X, -170, ['#9aa6ae', '#a8b2b8']);
 };
 SETDEF['v_ruaen_estrada'] = (X) => {   // fronteira, 24/02/2022 de madrugada: estrada de asfalto entre campos de girassol e trigo, coluna de tanques e caminhoes
-  _ruchao(X, 0, 300, 120, '#8a7a4a'); groundPlane(X, -5.5, 300, 6, toon({ color: '#4a4a4c' }), DECK + 0.01, 8);
-  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -5.5, world, { cast: false });
-  for (let i = 0; i < 5; i++) libInst(_ru(i % 2 ? 'caminhao_set' : 't72_set'), X - 44 + i * 10, DECK, -5.5, Math.PI / 2, 1.05);
-  const r = P.rng(5); for (let i = 0; i < 40; i++) libInst(_ru('girassois'), X - 60 + r() * 120, DECK, -11 - r() * 18, r() * 6, 1.2);
+  _ruchao(X, 0, 300, 120, '#8a7a4a'); groundPlane(X, -9, 300, 9, toon({ color: '#4a4a4c' }), DECK + 0.01, 8);   // 30/11: estrada recuada (2 faixas: a coluna parada na de tras, os veiculos andando na da frente) -- antes a tropa marchando atravessava os tanques parados
+  for (let i = 0; i < 30; i++) add(box(2.2, 0.01, 0.18), toon({ color: '#e8e8e0' }), X - 120 + i * 8, DECK + 0.02, -9, world, { cast: false });
+  for (let i = 0; i < 5; i++) libInst(_ru(i % 2 ? 'caminhao_set' : 't72_set'), X - 44 + i * 10, DECK, -11, Math.PI / 2, 1.05);
+  const r = P.rng(5); for (let i = 0; i < 40; i++) libInst(_ru('girassois'), X - 60 + r() * 120, DECK, -15 - r() * 16, r() * 6, 1.2);
   for (let i = 0; i < 30; i++) libInst(_ru('trigo'), X - 60 + r() * 120, DECK, -30 - r() * 14, r() * 6, 1.3);
   _ruarv(X, -46, 14, 200, 7, ['#4f7a3a', '#5a8a42']); _rucol(X, -170, ['#7d9264', '#8aa070']);
 };
