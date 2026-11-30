@@ -23,9 +23,9 @@ Voz: en-US-AndrewNeural +3% | Clima do video: playful | Cenario base: v_wif_huma
 ## Cena b2  (~5.5 s)
 - Narracao: Ninguém opera as usinas, então em poucos dias as luzes se apagam, de cidade em cidade.
 - Som ambiente: silencio/sala
-- Efeitos sonoros marcados: -
+- Efeitos sonoros marcados: thump@15, sting@40
 - Efeito + som nas palavras-chave: -
-- Efeito visual marcado: -
+- Efeito visual marcado: flash@15, ring@40
 - Texto na tela: DAYS LATER
 - Funcao na historia: desenvolvimento
 

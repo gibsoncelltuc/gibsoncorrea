@@ -129,7 +129,23 @@
    "say": "No one runs the power plants, so within days the lights go out, city by city.",
    "lexico": "Ninguém opera as usinas, então em poucos dias as luzes se apagam, de cidade em cidade.",
    "hora": "noite",
-   "text": "DAYS LATER"
+   "text": "DAYS LATER",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   },
+   "fx": [
+    "flash@15",
+    "ring@40"
+   ],
+   "sfx": [
+    "thump@15",
+    "sting@40"
+   ],
+   "acao": "reagir"
   },
   {
    "set": "v_wif_humans_metro",
@@ -142,7 +158,14 @@
    "mapa": "NEW YORK",
    "mapa_at": 2,
    "clima": "inundacao",
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_cidade",
@@ -152,7 +175,14 @@
    ],
    "say": "Pets break free. Dogs and cats roam the empty streets, looking for food.",
    "lexico": "Os bichos escapam. Cachorros e gatos andam pelas ruas vazias, procurando por comida.",
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_floresta",
@@ -182,7 +212,14 @@
      -7
     ]
    ],
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_mata",
@@ -194,7 +231,14 @@
    "lexico": "Depois de vinte anos, raízes racham as ruas, e as cidades viram florestas.",
    "text": "20 YEARS",
    "clima": "vento",
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_mata",
@@ -215,7 +259,14 @@
    "particulas": {
     "dust": 0.6
    },
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_giza",
@@ -231,7 +282,14 @@
    "sfx": [
     "sting@20"
    ],
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_giza",
@@ -244,7 +302,14 @@
    "mapa": "GIZA, EGYPT",
    "mapa_at": 2,
    "text": "4,600 YEARS",
-   "hora": "pordosol"
+   "hora": "pordosol",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_mata",
@@ -276,7 +341,14 @@
    "sfx": [
     "sting@40"
    ],
-   "hora": "dia"
+   "hora": "dia",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   },
   {
    "set": "v_wif_humans_mata",
@@ -286,7 +358,14 @@
    ],
    "say": "So the Earth would be fine without us. The question is: would it miss us? Tell me below.",
    "lexico": "Então a Terra ficaria bem sem nós. A pergunta é: ela sentiria nossa falta? Me conta aqui embaixo.",
-   "hora": "pordosol"
+   "hora": "pordosol",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "PRO"
+    ],
+    "march": false
+   }
   }
  ],
  "cinf": 1.5

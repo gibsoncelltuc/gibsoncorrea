@@ -631,7 +631,7 @@ SETDEF['v_wif_hole_mina'] = (X) => {   // mina de ouro a 4 km (Mponeng): tunel d
   libInst(_wh('vagoneta'), X - 8, DECK, -4.5, 0, 1.0); add(box(60, 0.4, 30), toon({ color: '#3a322c' }), X, DECK + 6.4, -2, world);
 };
 SETDEF['v_wif_hole_nucleo'] = (X) => {   // o centro da Terra imaginado: caverna escura com rachaduras de lava e poca incandescente
-  groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -8, 0, 1.0);
+  groundPlane(X, -2, 60, 30, toon({ color: '#3a2018' }), DECK, 10); libInst(_wh('nucleo'), X, DECK, -16, 0, 1.0);   // 30/11: poca de lava atras das pessoas (antes ficavam em pe na lava)
   add(box(60, 0.4, 30), toon({ color: '#2a140e' }), X, DECK + 9, -2, world);
 };
 SETDEF['v_wif_hole_oceano'] = (X) => {   // Oceano Indico (o outro lado dos EUA): plataforma flutuante de madeira no mar aberto

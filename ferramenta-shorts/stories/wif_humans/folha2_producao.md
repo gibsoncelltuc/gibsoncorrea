@@ -26,7 +26,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_cidade | luz: noite | clima: limpo
 - Camera: wide = ABERTO fixo
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
-- Personagens principais (1): PRO (variante 0, expressao worried) | multidao: 6 de POV
+- Personagens principais (1): PRO (variante 0, expressao worried) | multidao: 0 de PRO
 - Animacao: reagir
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cidade, luzes, usinas
@@ -36,7 +36,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_metro | luz: dia | clima: inundacao
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (1): PRO (variante 0, expressao shock)
+- Personagens principais (1): PRO (variante 0, expressao shock) | multidao: 0 de PRO
 - Animacao: reagir
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): agua, maquinas, metro
@@ -46,8 +46,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_cidade | luz: dia | clima: limpo
 - Camera: crowd = ABERTO: multidao; em batalha vira sequencia de 4 cameras (preparo, close das armas, travelling, grua) [momento criado pela ferramenta]
 - Takes: 4 cameras em sequencia: (1) tropa se preparando, plano medio; (2) close das armas/rostos; (3) travelling lateral pela linha; (4) grua subindo e abrindo com clarao, poeira e som
-- Personagens principais (1): PRO (variante 0, expressao surprised) | multidao: 6 de POV
-- Animacao: reagir | batalha encenada
+- Personagens principais (1): PRO (variante 0, expressao surprised) | multidao: 0 de PRO
+- Animacao: encena | batalha encenada
 - Objetos/modelos: dog, cat
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): bichos
 - RISCOS: nenhum
@@ -56,8 +56,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_floresta | luz: dia | clima: limpo
 - Camera: wide = ABERTO fixo
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
-- Personagens principais (1): PRO (variante 0, expressao surprised) | multidao: 6 de POV
-- Animacao: reagir
+- Personagens principais (1): PRO (variante 0, expressao surprised) | multidao: 0 de PRO
+- Animacao: encena
 - Objetos/modelos: wolf, deer, horse
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): chernobyl, floresta, pessoas, previa
 - RISCOS: nenhum
@@ -66,8 +66,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_mata | luz: dia | clima: vento
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
-- Personagens principais (1): PRO (variante 0, expressao stern, segura paper)
-- Animacao: reagir
+- Personagens principais (1): PRO (variante 0, expressao stern, segura paper) | multidao: 0 de PRO
+- Animacao: encena
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cidades, ruas, vinte
 - RISCOS: nenhum
@@ -76,7 +76,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_mata | luz: dia | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (1): PRO (variante 0, expressao shock) | multidao: 10 de POV
+- Personagens principais (1): PRO (variante 0, expressao shock) | multidao: 0 de PRO
 - Animacao: reagir | batalha encenada
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): maioria, pontes
@@ -86,8 +86,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_giza | luz: dia | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (1): PRO (variante 0, expressao suspicious)
-- Animacao: reagir
+- Personagens principais (1): PRO (variante 0, expressao suspicious) | multidao: 0 de PRO
+- Animacao: conversar
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): virada
 - RISCOS: nenhum
@@ -96,8 +96,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_giza | luz: pordosol | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (1): PRO (variante 0, expressao smile)
-- Animacao: reagir
+- Personagens principais (1): PRO (variante 0, expressao smile) | multidao: 0 de PRO
+- Animacao: conversar
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): piramides
 - RISCOS: nenhum
@@ -106,8 +106,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_mata | luz: dia | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (2): POV (variante 0, expressao neutral); PRO (variante 0, expressao shock)
-- Animacao: conversar | interacao: susto
+- Personagens principais (2): POV (variante 0, expressao neutral); PRO (variante 0, expressao shock) | multidao: 0 de PRO
+- Animacao: reagir | interacao: susto
 - Objetos/modelos: kit/v_wif_humans_garrafa, kit/v_wif_humans_lixeira, kit/tequila_bolt
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): garrafa, lixeira, quinhentos
 - RISCOS: nenhum
@@ -116,8 +116,8 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: v_wif_humans_mata | luz: pordosol | clima: limpo
 - Camera: close = close no rosto; empurra devagar
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
-- Personagens principais (1): PRO (variante 0, expressao smile)
-- Animacao: reagir
+- Personagens principais (1): PRO (variante 0, expressao smile) | multidao: 0 de PRO
+- Animacao: conversar
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): pergunta, terra
 - RISCOS: nenhum

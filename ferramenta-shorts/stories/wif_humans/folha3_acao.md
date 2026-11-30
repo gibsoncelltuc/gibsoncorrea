@@ -1,7 +1,7 @@
 # FOLHA 3 - ACOES - What If EP 04 - What If Humans Disappeared?
 
 Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos) e a animacao que a ferramenta executa. Gerada pelo MODO DE ACAO (mkvideo.py); conferir no prechecar.
-**Resumo:** 12 frases, 32 acoes catalogadas, 32 com animacao, 0 faltando -> pronto para renderizar
+**Resumo:** 12 frases, 29 acoes catalogadas, 29 com animacao, 0 faltando -> pronto para renderizar
 
 
 ## Cena b0 - 0.2s a 6.1s - 17 palavras - plano two
@@ -43,7 +43,6 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 |---|---|---|---|---|
 | 1 | procurando (25.3s) | ACAO: x_procura | procura com a lupa | OK |
 | 2 | - | BATALHA | tropa em combate: tiros piscando pela tropa, soldados caindo | OK |
-| 3 | - | ATUACAO | reagir | OK |
 
 ## Cena b5 - 26.5s a 33.2s - 20 palavras - plano wide
 > "Já vimos uma prévia. Perto de Chernobyl, onde as pessoas saíram em 1986, lobos, veados e cavalos dominam a floresta."
@@ -51,9 +50,8 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | saíram (29.7s) | ACAO: sai | sai andando pela lateral | OK |
-| 2 | - | ATUACAO | reagir | OK |
-| 3 | - | MAPA | CHERNOBYL | OK |
-| 4 | - | PLACA | 1986 | OK |
+| 2 | - | MAPA | CHERNOBYL | OK |
+| 3 | - | PLACA | 1986 | OK |
 
 ## Cena b6 - 34.1s a 38.0s - 13 palavras - plano two
 > "Depois de vinte anos, raízes racham as ruas, e as cidades viram florestas."
@@ -61,8 +59,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | viram (37.6s) | ACAO: olha | aponta/olha | OK |
-| 2 | - | ATUACAO | reagir | OK |
-| 3 | - | PLACA | 20 YEARS | OK |
+| 2 | - | PLACA | 20 YEARS | OK |
 
 ## Cena b7 - 38.8s a 43.0s - 16 palavras - plano group
 > "Em poucos séculos, sem ninguém para pintar, a maioria das pontes de aço enferruja e desaba."
@@ -79,14 +76,14 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | sobreviveria (45.8s) | ACAO: g_sobreviv | g_sobreviv | OK |
-| 2 | - | ATUACAO | reagir | OK |
+| 2 | - | ATUACAO | conversar | OK |
 
 ## Cena b9 - 48.0s a 52.9s - 15 palavras - plano group
 > "As Pirâmides, de pé há quatro mil e seiscentos anos, quase nem notariam nossa ausência."
 
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
-| 1 | - | ATUACAO | reagir | OK |
+| 1 | - | ATUACAO | conversar | OK |
 | 2 | - | MAPA | GIZA, EGYPT | OK |
 | 3 | - | PLACA | 4,600 YEARS | OK |
 
@@ -97,7 +94,7 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 |---|---|---|---|---|
 | 1 | jogou (54.6s) | ACAO: cai | o material voa da mao e cai no alvo pela GRAVIDADE (parabola, 0,53 s) + respingo | OK |
 | 2 | - | INTERACAO | susto | OK |
-| 3 | - | ATUACAO | conversar | OK |
+| 3 | - | ATUACAO | reagir | OK |
 | 4 | - | PLACA | 500 YEARS | OK |
 
 ## Cena b11 - 58.1s a 62.6s - 18 palavras - plano close
@@ -106,5 +103,5 @@ Catalogo de TODAS as acoes do roteiro, frase por frase, com o instante (segundos
 | # | palavra (instante) | acao catalogada | animacao executada | ok? |
 |---|---|---|---|---|
 | 1 | sentiria (61.2s) | ACAO: g_sentiria | g_sentiria | OK |
-| 2 | - | ATUACAO | reagir | OK |
+| 2 | - | ATUACAO | conversar | OK |
 
