@@ -703,14 +703,14 @@ SETDEF['v_wif_moon_vila'] = (X) => {   // vila de pescadores: casas caiadas, cai
   libInst(_wm('farol'), X + 44, DECK - 1, -40, 0, 1.1);
 };
 SETDEF['v_wif_moon_observatorio'] = (X) => {   // observatorio por dentro: piso redondo, parede curva escura com mapa de estrelas, telescopio grande
-  groundPlane(X, -2, 50, 30, toon({ color: '#4a4e5a' }), DECK, 10); groundPlane(X, -3, 12, 8, toon({ color: '#2a2e40' }), DECK + 0.01, 2);
+  groundPlane(X, -2, 50, 30, toon({ color: '#8a8478' }), DECK, 10); groundPlane(X, -3, 12, 8, toon({ color: '#5a3a2a' }), DECK + 0.01, 2);
   libInst(_wm('parede'), X, DECK, -10, 0, 1.0); libInst(_wm('telescopio'), X + 7, DECK, -6.5, 0.4, 1.0);
-  add(box(50, 0.4, 30), toon({ color: '#1a1e2a' }), X, DECK + 11, -2, world);
+  add(box(50, 0.4, 30), toon({ color: '#6a6e7a' }), X, DECK + 11, -2, world); for (const x of [-8, 0, 8]) add(new THREE.SphereGeometry(0.5, 10, 8), toon({ color: '#fff0c0' }), X + x, DECK + 6.5, -6, world, { cast: false });
 };
 SETDEF['v_wif_moon_gelo'] = (X) => {   // planicie gelada sem estacoes (eixo da Terra balancando): gelo, montes, cupula do observatorio ao longe
   groundPlane(X, 0, 300, 120, toon({ color: '#e8eef4' }), DECK, 8);
   libInst(_wm('cupula'), X + 26, DECK, -40, 0, 1.2);
-  const r = P.rng(9); for (let i = 0; i < 9; i++) { const m = add(new THREE.ConeGeometry(1, 1, 7), toon({ color: i % 2 ? '#c8d4e0' : '#d8e2ec' }), X - 300 + i * 70 + r() * 20, DECK - 2, -150 - r() * 40, world, { cast: false }); m.scale.set(60 + r() * 30, 24 + r() * 20, 40); m.position.y += m.scale.y / 2; }
+  const r = P.rng(9); for (let i = 0; i < 9; i++) { const m = add(new THREE.ConeGeometry(1, 1, 14), toon({ color: i % 2 ? '#f4f8fc' : '#dfe8f2' }), X - 300 + i * 70 + r() * 20, DECK - 2, -150 - r() * 40, world, { cast: false }); m.scale.set(40 + r() * 20, 40 + r() * 30, 30); m.position.y += m.scale.y / 2; }
 };
 // CENARIOS EXCLUSIVOS do video wif_titanic (What If EP 01 - Titanic, 1912). Fonte: referencias/wif_titanic/folha4_pesquisa.md
 // Atlantico Norte a noite (navio + iceberg), conves dos botes, cais de Nova York (Chelsea Piers), salao da conferencia de Londres (1913-14), patrulha do gelo.

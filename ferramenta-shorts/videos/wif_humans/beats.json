@@ -4,9 +4,9 @@
  "idioma": "en",
  "serie": "What If",
  "mood": "playful",
- "light": "day",
+ "light": "golden",
  "grao": 0.05,
- "exp": 1.0,
+ "exp": 1.12,
  "farda_auto": false,
  "ep": 4,
  "title": "What If Humans Disappeared?",
@@ -280,5 +280,6 @@
    "lexico": "Então a Terra ficaria bem sem nós. A pergunta é: ela sentiria nossa falta? Me conta aqui embaixo.",
    "light": "pordosol"
   }
- ]
+ ],
+ "cinf": 4.5
 }

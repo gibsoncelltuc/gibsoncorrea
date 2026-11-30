@@ -3,7 +3,7 @@
 Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o roteiro pode causar e a correcao (campo a por em videos/wif_humans/beats.json). Resolva todos os riscos ANTES de renderizar; depois rode `python3 mkvideo.py wif_humans` de novo ate esta folha sair sem risco.
 
 ## Cena b0 - Agora mesmo, oito bilhões de pessoas. Estale os dedos, e todo ser huma...
-- Cenario: v_wif_humans_cidade | luz: day | clima: limpo
+- Cenario: v_wif_humans_cidade | luz: golden | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (2): POV (variante 0, expressao surprised); PRO (variante 0, expressao grin) | multidao: 26 de POV
@@ -13,7 +13,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b1 - Em poucas horas, o mundo começa a desabar. Fica até o fim para ver o q...
-- Cenario: v_wif_humans_cidade | luz: day | clima: limpo
+- Cenario: v_wif_humans_cidade | luz: golden | clima: limpo
 - Camera: close = close no rosto; empurra devagar + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (1): PRO (variante 0, expressao stern)
@@ -33,7 +33,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b3 - Em Nova York, as máquinas param. Em poucos dias, túneis do metrô já en...
-- Cenario: v_wif_humans_metro | luz: day | clima: inundacao
+- Cenario: v_wif_humans_metro | luz: golden | clima: inundacao
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (1): PRO (variante 0, expressao shock)
@@ -53,7 +53,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b5 - Já vimos uma prévia. Perto de Chernobyl, onde as pessoas saíram em 198...
-- Cenario: v_wif_humans_floresta | luz: day | clima: limpo
+- Cenario: v_wif_humans_floresta | luz: golden | clima: limpo
 - Camera: wide = ABERTO fixo
 - Takes: 1 tomada continua, sem corte (camera abre/gira devagar)
 - Personagens principais (1): PRO (variante 0, expressao surprised) | multidao: 6 de POV
@@ -63,7 +63,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b6 - Depois de vinte anos, raízes racham as ruas, e as cidades viram flores...
-- Cenario: v_wif_humans_mata | luz: day | clima: vento
+- Cenario: v_wif_humans_mata | luz: golden | clima: vento
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (1): PRO (variante 0, expressao stern, segura paper)
@@ -73,7 +73,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b7 - Em poucos séculos, sem ninguém para pintar, a maioria das pontes de aç...
-- Cenario: v_wif_humans_mata | luz: day | clima: limpo
+- Cenario: v_wif_humans_mata | luz: golden | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (1): PRO (variante 0, expressao shock) | multidao: 10 de POV
@@ -83,7 +83,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b8 - Mas aqui está a virada: parte do que fizemos sobreviveria a nós por mi...
-- Cenario: v_wif_humans_giza | luz: day | clima: limpo
+- Cenario: v_wif_humans_giza | luz: golden | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (1): PRO (variante 0, expressao suspicious)
@@ -103,7 +103,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - RISCOS: nenhum
 
 ## Cena b10 - E a garrafa que você jogou na lixeira hoje? Ela pode continuar aqui da...
-- Cenario: v_wif_humans_mata | luz: day | clima: limpo
+- Cenario: v_wif_humans_mata | luz: golden | clima: limpo
 - Camera: group = plano de grupo (corpo inteiro); angulo muda a cada ~2 s
 - Takes: 3 take(s) de ~1,8 s, deslizando de um para o outro: direita baixa -> frente -> 3/4 pela direita, mais perto e mais baixo
 - Personagens principais (2): POV (variante 0, expressao neutral); PRO (variante 0, expressao shock)
