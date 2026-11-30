@@ -46,7 +46,7 @@
    "f": 548,
    "shot": "b3~2",
    "why": [
-    "min: head/torso cropped (box -0.052, 0.425, 0.447, 0.875)"
+    "min: head/torso cropped (box -0.024, 0.434, 0.415, 0.896)"
    ]
   },
   {
@@ -109,7 +109,7 @@
    "f": 1124,
    "shot": "b7_v",
    "why": [
-    "pro: head/torso cropped (box 0.763, 0.517, 1.102, 1.075)"
+    "pro: head/torso cropped (box 0.763, 0.515, 1.105, 1.075)"
    ]
   }
  ],
