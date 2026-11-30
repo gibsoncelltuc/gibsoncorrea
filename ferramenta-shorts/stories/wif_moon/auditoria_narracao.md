@@ -2,7 +2,7 @@
 Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 
 ## b0 OK - Olhe para cima hoje. Agora imagine a Lua simplesmente sumindo. O que aconteceria à Terra?
-- na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['v_wif_moon_lua'] atores=2 acoes_folha3=[]
+- na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['globe', 'v_wif_moon_lua'] atores=6 acoes_folha3=[]
 ## b1 OK - A primeira mudança é instantânea. A última delas poderia acabar com as estações. Fica até o fim.
 - na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['v_wif_moon_lua'] atores=2 acoes_folha3=[]
 ## b2 OK - Primeira noite: escuridão. A lua cheia ilumina a noite. Sem ela, as noites ficam pretas como uma caverna.
@@ -16,7 +16,7 @@ Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 ## b6 OK - Mas aqui está a virada: a pior parte é lenta. A Lua mantém firme a inclinação da Terra, como mão num pião.
 - na tela: set=['v_wif_moon_observatorio'] animais=[] objetos=['borracha', 'globe'] atores=3 acoes_folha3=['firme']
 ## b7 OK - Sem ela, em milhões de anos, a Terra poderia balançar, e estações iriam de escaldantes a congeladas.
-- na tela: set=['v_wif_moon_gelo'] animais=[] objetos=['globe'] atores=6 acoes_folha3=[]
+- na tela: set=['v_wif_moon_gelo'] animais=[] objetos=['globe'] atores=2 acoes_folha3=[]
 ## b8 OK - Marte não tem lua grande, e sua inclinação já balançou demais durante milhões de anos.
 - na tela: set=['v_wif_moon_gelo'] animais=[] objetos=[] atores=14 acoes_folha3=[]
 ## b9 OK - E nossos dias parariam de ficar mais longos, porque a Lua freia devagar a Terra.
@@ -24,4 +24,4 @@ Cenas 100% fieis: 12/12 (100%). Lacunas: 0
 ## b10 OK - Boa notícia: a Lua não vai embora. Se afasta menos de quatro centímetros por ano.
 - na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['v_wif_moon_lua'] atores=25 acoes_folha3=[]
 ## b11 OK - Então hoje, olhe para cima e agradeça. Aquela pedra mantém nosso mundo inteiro bem firme. Segue para mais.
-- na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['borracha', 'v_wif_moon_lua'] atores=1 acoes_folha3=['firme']
+- na tela: set=['harbor', 'v_wif_moon_praia'] animais=[] objetos=['borracha', 'globe', 'v_wif_moon_lua'] atores=1 acoes_folha3=['firme']
