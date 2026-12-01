@@ -24,7 +24,7 @@ local TXT = {
 }
 
 local function curto(n: number): string
-	local s = { "", "K", "M", "B", "T", "Qa", "Qi" }
+	local s = { "", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid" }
 	local i = 1
 	while n >= 1000 and i < #s do
 		n /= 1000
@@ -203,7 +203,16 @@ Estado.OnClientEvent:Connect(function(e)
 	for id, l in linhas do
 		local tenho = e.itens[id] or 0
 		local custo = math.floor(l.it.custo * 1.15 ^ tenho)
-		l.qtd.Text = TXT.tem .. ": " .. tenho .. "  (+" .. curto(l.it.renda) .. TXT.porSeg .. ")"
+		l.qtd.Text = "x2 @"
+			.. ((tenho // 25 + 1) * 25)
+			.. "  "
+			.. TXT.tem
+			.. ": "
+			.. tenho
+			.. "  (+"
+			.. curto(l.it.renda)
+			.. TXT.porSeg
+			.. ")"
 		l.btn.Text = curto(custo)
 		l.btn.BackgroundColor3 = if e.moedas >= custo then Color3.fromRGB(76, 175, 80) else Color3.fromRGB(96, 104, 122)
 	end

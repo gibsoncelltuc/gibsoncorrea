@@ -237,7 +237,7 @@ local function rendaPorSegundo(plr: Player): number
 	for id, q in d.itens do
 		local it = porId[id]
 		if it then
-			r += it.renda * q
+			r += it.renda * q * 2 ^ (q // 25) -- marco: a cada 25 do mesmo, a renda dele dobra, sem limite
 		end
 	end
 	r *= 1 + d.renascimentos * Cfg.BonusRenascer

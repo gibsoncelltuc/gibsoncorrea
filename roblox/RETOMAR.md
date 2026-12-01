@@ -89,6 +89,8 @@ python3 benchmark_local.py   # referência de outros países
 7. FEITO em 01/12: `projeto/DIVULGACAO.md` (molde de ícone, miniaturas, título e 5 roteiros de shorts). As imagens só depois do jogo rodar.
 8. Conferir sintaxe de tudo com `npx @johnnymorganz/stylua-bin --syntax Luau --check src`, commit e push a cada item.
 
+**Ordem do Gibson (01/12):** ser criativo como produtor de jogos; cada jogo com elemento único e evolução sem limite. Plano em `projeto/DIFERENCIAIS.md` (seguir a seção "Ordem para construir"). Já feito: marco que dobra a renda a cada 25 unidades e números grandes.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---
