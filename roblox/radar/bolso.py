@@ -52,13 +52,13 @@ def irpf_mensal(rend, deducao=None):
     return ir
 
 
-def pessoa_fisica(bruto, eua=EUA_GLOBAL, cambio=CAMBIO):
+def pessoa_fisica(bruto, eua=EUA_GLOBAL, cambio=CAMBIO, taxa_fixa=TAXA_FIXA, fx=FX_TIPALTI, iof=IOF_PF):
     ret = bruto * eua * RET_EUA
     rend = bruto * cambio
     ir_br = irpf_mensal(rend)
     credito = min(ret * cambio, ir_br)
     darf = ir_br - credito
-    entra = max(bruto - ret - TAXA_FIXA, 0) * cambio * (1 - FX_TIPALTI - IOF_PF)
+    entra = max(bruto - ret - taxa_fixa, 0) * cambio * (1 - fx - iof)
     bolso = entra - darf
     return dict(bruto=bruto, ret_eua=ret, taxas=bruto * cambio - ret * cambio - entra, ir_br=ir_br, darf=darf,
                 perdido_eua=ret * cambio - credito, bolso_brl=bolso, bolso_usd=bolso / cambio, pct=bolso / rend if rend else 0)
@@ -104,6 +104,18 @@ def empresa_simples(bruto, eua=EUA_GLOBAL, cambio=CAMBIO):
         if melhor is None or bolso > melhor['bolso_brl']:
             melhor = r
     return melhor
+
+
+def bruto_para(meta_brl, eua=EUA_GLOBAL):
+    """Bruto em dolar por mes que deixa `meta_brl` reais no bolso da pessoa fisica (busca binaria)."""
+    a, b = 0.0, 5e6
+    for _ in range(60):
+        m = (a + b) / 2
+        if pessoa_fisica(m, eua)['bolso_brl'] < meta_brl:
+            a = m
+        else:
+            b = m
+    return b
 
 
 def us(v):

@@ -1,6 +1,8 @@
 # Lacunas do Roblox: demanda, oferta, idade, dinheiro, volume e lucro no bolso
 
-Versão 5, de 01/12/2026. Medição das 03h04 UTC (22h em Nova York, meia-noite em Brasília). Fonte: API pública do próprio Roblox. Dados brutos e programas em `roblox/radar/`.
+Versão 6, de 01/12/2026. Medição das 03h04 UTC (22h em Nova York, meia-noite em Brasília). Fonte: API pública do próprio Roblox. Dados brutos e programas em `roblox/radar/`.
+
+**O que mudou na versão 6:** quadro de campeões de cada mercado (quem paga mais e onde está a lacuna), na seção 10. O estudo de recebimento no Brasil (real, conta internacional, cripto, Roblox Wallet) está em `PAGAMENTOS_ROBLOX.md`.
 
 **O que mudou na versão 5:** estudo de perto de três nichos (sobrevivência animal, defesa de torre, física com boneco de pano), na seção 9, com o que cada jogo vende, aparelho, país e idade indicada. Boneco de pano com luta entra na classe A; o tema animal entra no primeiro projeto.
 
@@ -514,7 +516,69 @@ As medianas de quem entrou saem de 3, 2 e 15 jogos. As duas primeiras são amost
 
 ---
 
-## 10. Sobre a meta de top 20 do mundo
+## 10. Campeões de cada mundo
+
+Dois mercados, duas perguntas: quem paga mais e onde está a lacuna. Bruto por mês pela posição no ranking oficial; no bolso é pessoa física com dólar a R$ 5,57 (no Brasil, empresa no Simples quando rende mais). Tabelas completas em `radar/RELATORIO_CAMPEOES.md`.
+
+### Mundo: quem paga mais
+
+| # | Por jogador (cada 1.000 valem) | Por jogo, sem o líder |
+|---|---|---|
+| 1 | Tiro: US$ 61 mil, mas 89% é de um jogo só | **Defesa de torre: US$ 61 mil** (no bolso US$ 43 mil = R$ 240 mil) |
+| 2 | **Sobrevivência animal: US$ 28 mil** | RPG de ação (anime): US$ 39 mil (no bolso US$ 28 mil = R$ 155 mil) |
+| 3 | Defesa de torre: US$ 23 mil | **Sobrevivência animal: US$ 22 mil** (no bolso US$ 16 mil = R$ 87 mil) |
+| 4 | RPG de ação (anime): US$ 19 mil | Luta: US$ 15 mil |
+| 5 | Terror de fuga e moda: US$ 17 mil, quase tudo do líder | Boneco de pano com luta: US$ 14 mil |
+
+### Mundo: onde está a lacuna
+
+De cada nicho, quantos jogos novos já entraram no ranking de faturamento e quanto leva quem entrou.
+
+| # | Nicho ou formato | Jogos ativos | Novos que entraram | Mediana bruta | No bolso |
+|---|---|---|---|---|---|
+| 1 | **"Crie um…"** | 18 | 4 de 11 (36%) | US$ 177 mil | US$ 124 mil = R$ 693 mil |
+| 2 | **Sobrevivência animal** | 69 | 3 de 13 (23%) | US$ 109 mil | US$ 77 mil = R$ 428 mil |
+| 3 | Boneco de pano com luta ou poderes | 24 | 4 de 21 (19%) | US$ 151 mil | US$ 106 mil = R$ 589 mil |
+| 4 | RPG de ação (anime) | 115 | 4 de 21 (19%) | US$ 69 mil | US$ 49 mil = R$ 272 mil |
+| 5 | Pescar | 60 | 6 de 33 (18%) | US$ 62 mil | US$ 44 mil = R$ 245 mil |
+| 6 | Batida de carro e avião | 34 | 3 de 18 (17%) | US$ 62 mil | US$ 44 mil = R$ 243 mil |
+| 7 | "Jogue X para…" | 57 | 8 de 52 (15%) | US$ 76 mil | US$ 53 mil = R$ 297 mil |
+
+"Sobreviver X noites" aparece com 2 de 10, amostra pequena demais para entrar no pódio. Referência dos gêneros de massa: magnata e incremental têm 9%.
+
+**Campeão do mundo: sobrevivência animal.** É o único nicho no pódio das três listas. O mais fácil de construir entre os de porta aberta é o "crie um…". Por isso o primeiro projeto junta os dois.
+
+### Brasil: onde está o dinheiro
+
+| # | Subgênero | Volume por mês no Brasil | Fatia do gasto do país | Por jogo do ranking, sem o líder |
+|---|---|---|---|---|
+| 1 | **Magnata** | US$ 1,20 mi | 24% | US$ 6 mil (no bolso R$ 27 mil) |
+| 2 | RPG de ação (anime) | US$ 884 mil | 18% | US$ 17 mil (no bolso R$ 71 mil) |
+| 3 | Incremental | US$ 514 mil | 10% | US$ 6 mil (no bolso R$ 26 mil) |
+| 4 | Luta | US$ 386 mil | 8% | US$ 6 mil |
+| 5 | Terror de fuga | US$ 340 mil | 7% | US$ 8 mil |
+
+### Brasil: onde está a lacuna
+
+Dinheiro que os jogos novos pegam no Brasil e quanto dele fica com jogo brasileiro.
+
+| # | Nicho ou formato | Jogos novos pegam por mês | Novos no ranking do Brasil | Jogos brasileiros ativos | Dinheiro dos brasileiros |
+|---|---|---|---|---|---|
+| 1 | **Incremental** | US$ 420 mil | 46 | 0 | zero |
+| 2 | Anime (qualquer formato) | US$ 296 mil | 15 | 0 | zero |
+| 3 | **Magnata** | US$ 259 mil | 48 | 4 | US$ 4 mil |
+| 4 | "Jogue X para…" | US$ 100 mil | 8 | 0 | zero |
+| 5 | "Roube um…" | US$ 98 mil | 17 | 5 | US$ 12 mil |
+| 6 | Luta | US$ 78 mil | 16 | 0 | zero |
+| 7 | Veículos | US$ 45 mil | 11 | 21 | US$ 36 mil |
+
+**Campeão do Brasil: incremental de anime em português.** É onde mais dinheiro novo entra e não há um jogo brasileiro. Magnata vem logo atrás.
+
+**Tamanho real da frente brasileira:** a mediana de um jogo novo no ranking do Brasil leva de US$ 3 mil a 5 mil brutos por mês só do Brasil, de R$ 13 mil a 23 mil no bolso. O dinheiro grande continua sendo o jogo mundial.
+
+---
+
+## 11. Sobre a meta de top 20 do mundo
 
 - Top 20 em jogadores hoje pede uns 45 mil simultâneos. Top 20 em faturamento pede a 20ª posição do ranking, algo como US$ 700 mil por mês.
 - Jogos novos chegaram lá em 2026: FERAL entrou em 22º de faturamento em seis semanas; Throw Food For Animals, em 7º em dez semanas.
@@ -523,7 +587,7 @@ As medianas de quem entrou saem de 3, 2 e 15 jogos. As duas primeiras são amost
 
 ---
 
-## 11. Limites
+## 12. Limites
 
 - O dólar por posição é estimativa minha a partir de totais oficiais; pode errar para mais ou para menos em 50%. A ordem das posições é do Roblox.
 - A calibração usa pagamento por criador, e um criador pode ter vários jogos. Por jogo, o valor tende a ser um pouco menor.
@@ -538,7 +602,7 @@ As medianas de quem entrou saem de 3, 2 e 15 jogos. As duas primeiras são amost
 
 ---
 
-## 12. Como repetir
+## 13. Como repetir
 
 ```
 cd roblox/radar
@@ -549,12 +613,14 @@ python3 volume.py            # RELATORIO_VOLUME.md (volume total, jogos novos, f
 python3 bolso.py             # RELATORIO_BOLSO.md (do bruto ao bolso, em dólar e em real)
 python3 bolso.py 5000        # a conta de um valor bruto qualquer, em dólar por mês
 python3 nichos.py coletar    # RELATORIO_3_NICHOS.md (lê passes, produtos e idade indicada; uns 5 minutos)
+python3 campeoes.py          # RELATORIO_CAMPEOES.md (quem paga mais e onde está a lacuna, mundo e Brasil)
+python3 pagamentos.py        # RELATORIO_PAGAMENTOS.md (rotas de recebimento, Robux até o bolso, metas de jogadores)
 python3 benchmark_local.py   # referência de outros países
 ```
 
 ---
 
-## 13. Fontes
+## 14. Fontes
 
 - Dados de jogos e rankings: APIs públicas do Roblox (apis.roblox.com/explore-api, apis.roblox.com/search-api, games.roblox.com), 01/12/2026.
 - Idade dos usuários: https://about.roblox.com/newsroom/2026/02/moving-beyond-self-reported-age
