@@ -86,6 +86,8 @@ return {
 		en = { "Come back soon!", "Fresh today!", "Busy day!", "Customers love it here." },
 		pt = { "Volte sempre!", "Fresquinho hoje!", "Movimento bom!", "A freguesia adora aqui." },
 	},
-	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0 },
+	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
+	Codigos = { WELCOME = 10, BRASIL = 10 },
 	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
 }

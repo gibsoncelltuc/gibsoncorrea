@@ -97,6 +97,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **Ordem do Gibson (01/12): copiar a estratégia dos 20 que mais faturam.** Medido e escrito em `projeto/ESTRATEGIA_TOP20.md`; seguir a seção "O que ainda falta copiar". Meta dele: 50 mil simultâneos nas primeiras semanas, depois 500 mil (o arquivo mostra os degraus reais).
 
+**Ordem do Gibson (01/12): fechar nos nossos jogos as brechas dos 50 líderes.** Estudo e estado em `projeto/BRECHAS.md`; seguir a seção "O que falta". Feito no motor: códigos de resgate e VIP (`server/Codigos.server.luau`, `client/Codigos.client.luau`).
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

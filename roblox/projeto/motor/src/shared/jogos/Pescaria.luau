@@ -86,6 +86,8 @@ return {
 		en = { "Splash!", "Nice catch!", "The sea is generous.", "Something big is down there..." },
 		pt = { "Splash!", "Boa pescaria!", "O mar está generoso.", "Tem algo grande lá embaixo..." },
 	},
-	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0 },
+	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
+	Codigos = { WELCOME = 10, BRASIL = 10 },
 	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
 }
