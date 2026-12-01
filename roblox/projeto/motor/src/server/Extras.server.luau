@@ -127,6 +127,15 @@ Pedido.OnServerInvoke = function(plr: Player, tipo: any): any
 	return false
 end
 
+-- Item do dia (peixe do dia, herói do dia, prato do dia): rende o triplo; igual para o mundo todo, troca à meia-noite UTC
+task.spawn(function()
+	while true do
+		local dia = os.time() // 86400
+		workspace:SetAttribute("ItemDoDia", Cfg.Itens[dia % #Cfg.Itens + 1].id)
+		task.wait(60)
+	end
+end)
+
 Players.PlayerAdded:Connect(function(plr)
 	local r: Reg = { talento = 0, filhotes = {}, cruzou = 0 }
 	if ok then

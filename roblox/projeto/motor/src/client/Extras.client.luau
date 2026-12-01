@@ -62,6 +62,28 @@ Aviso.OnClientEvent:Connect(function(e)
 		cruzar.BackgroundColor3 = Color3.fromRGB(233, 30, 99)
 	end
 end)
+local doDia = Instance.new("TextLabel")
+doDia.AnchorPoint = Vector2.new(0.5, 0)
+doDia.Position = UDim2.new(0.5, 0, 0, 132)
+doDia.Size = UDim2.fromOffset(360, 24)
+doDia.BackgroundTransparency = 1
+doDia.Font = Enum.Font.FredokaOne
+doDia.TextSize = 16
+doDia.TextColor3 = Color3.fromRGB(129, 212, 250)
+doDia.TextStrokeTransparency = 0.4
+doDia.Parent = gui
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local function mostrarDoDia()
+	local id = workspace:GetAttribute("ItemDoDia")
+	for _, it in Cfg.Itens do
+		if it.id == id then
+			doDia.Text = (if PT then "Destaque de hoje (x3): " .. it.pt else "Today's pick (x3): " .. it.en)
+		end
+	end
+end
+workspace:GetAttributeChangedSignal("ItemDoDia"):Connect(mostrarDoDia)
+mostrarDoDia()
+
 Pedido:InvokeServer("estado")
 task.spawn(function()
 	while task.wait(30) do

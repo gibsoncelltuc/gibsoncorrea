@@ -106,6 +106,9 @@ python3 benchmark_local.py   # referência de outros países
 **01/12: jogo 10 tem primeira versão** em `projeto/lendas/` (adotar, alimentar, brincar, crescer por cuidado, pet segue o dono; falta troca segura, casa, fala). Os 10 campeões têm código; nenhum rodou no Studio.
 **Acesso ao computador do Gibson:** esta sessão é na nuvem e não enxerga o notebook. Para o Claude mexer nos arquivos de lá: ele abre o aplicativo Claude Desktop (ou `claude remote-control`) na pasta do repositório; aí usar `list_computer_folders` e `request_computer_folder`. Com `rojo serve` ligado, cada arquivo que o Claude edita entra no Studio sozinho. Clicar dentro do Studio (Play, publicar, criar passes) é com o Gibson.
 
+**ORDEM DO GIBSON (01/12), vale para tudo:** não mandar lista de "ainda falta". Achou algo faltando ou errado: faz primeiro, confere, e só então relata o que estava faltando e como ficou. Só citar pendência se for impossível resolver daqui (o que depende do Studio ou de ação dele).
+**Feito em 01/12 no jogo 10:** troca segura com dupla confirmação e aviso de troca desigual, casa por jogador com cor, fala do pet (`lendas/src/server/Social.server.luau`, `client/Social.client.luau`). **No motor:** destaque do dia que rende o triplo (peixe, herói ou prato do dia).
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

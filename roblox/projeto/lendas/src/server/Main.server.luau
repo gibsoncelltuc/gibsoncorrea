@@ -92,8 +92,41 @@ local function vestir(plr: Player)
 	ap.Responsiveness = 18
 	ap.Parent = m
 	m.Parent = workspace
+	m.Name = "Pet_" .. plr.UserId
 	m:SetNetworkOwner(nil)
 	modelos[plr] = m
+end
+
+local salvar: (Player) -> ()
+-- ganchos para os scripts de troca e de fala
+local SSS = game:GetService("ServerScriptService")
+local Cuidou = Instance.new("BindableEvent")
+Cuidou.Name = "Cuidou"
+Cuidou.Parent = SSS
+local Ativo = Instance.new("BindableFunction") -- devolve { id, nivel } do pet ativo
+Ativo.Name = "PetAtivo"
+Ativo.Parent = SSS
+Ativo.OnInvoke = function(plr: Player): any
+	local d = dados[plr]
+	local p = d and d.pets[d.ativo]
+	return if p then { id = p.id, nivel = nivel(p) } else nil
+end
+local Trocar = Instance.new("BindableFunction") -- troca os pets ativos de dois jogadores
+Trocar.Name = "TrocarPets"
+Trocar.Parent = SSS
+Trocar.OnInvoke = function(a: Player, b: Player): boolean
+	local da, db = dados[a], dados[b]
+	if not da or not db or not da.pets[da.ativo] or not db.pets[db.ativo] then
+		return false
+	end
+	da.pets[da.ativo], db.pets[db.ativo] = db.pets[db.ativo], da.pets[da.ativo]
+	vestir(a)
+	vestir(b)
+	enviar(a)
+	enviar(b)
+	task.spawn(salvar, a)
+	task.spawn(salvar, b)
+	return true
 end
 
 Pedido.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
@@ -112,9 +145,11 @@ Pedido.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 		end
 	elseif tipo == "alimentar" and p then
 		p.fome = math.min(100, p.fome + 35)
+		Cuidou:Fire(plr, "food")
 		p.xp += 6
 	elseif tipo == "brincar" and p then
 		p.alegria = math.min(100, p.alegria + 35)
+		Cuidou:Fire(plr, "play")
 		p.xp += 6
 	elseif tipo == "trocar" and type(arg) == "number" and d.pets[arg] then
 		d.ativo = arg
@@ -124,7 +159,7 @@ Pedido.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 	return true
 end
 
-local function salvar(plr: Player)
+function salvar(plr: Player)
 	local d = dados[plr]
 	if d and okStore then
 		pcall(function()
