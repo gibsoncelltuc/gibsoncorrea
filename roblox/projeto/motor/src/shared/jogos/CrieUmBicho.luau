@@ -103,5 +103,5 @@ return {
 	},
 	-- Preencha os ids depois de criar os itens no Creator Hub (0 = desligado). Nada de sorteio pago.
 	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0 },
-	Produtos = { Moedas1 = 0, Moedas2 = 0, Moedas3 = 0 }, -- pacotes: 10, 60 e 400 minutos de renda
+	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 }, -- pacotes: 10, 60 e 400 minutos de renda
 }

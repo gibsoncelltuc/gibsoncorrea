@@ -87,5 +87,5 @@ return {
 		pt = { "Splash!", "Boa pescaria!", "O mar está generoso.", "Tem algo grande lá embaixo..." },
 	},
 	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0 },
-	Produtos = { Moedas1 = 0, Moedas2 = 0, Moedas3 = 0 },
+	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
 }

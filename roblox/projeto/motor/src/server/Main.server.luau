@@ -444,7 +444,7 @@ Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 end
 
 -- compras em Robux: pacotes de moedas valem minutos de renda (sem sorteio)
-local minutos = { Moedas1 = 10, Moedas2 = 60, Moedas3 = 400 }
+local minutos = { Moedas0 = 3, Moedas1 = 10, Moedas2 = 60, Moedas3 = 400, Moedas4 = 1500, Moedas5 = 5000 }
 MPS.ProcessReceipt = function(info)
 	local plr = Players:GetPlayerByUserId(info.PlayerId)
 	if not plr or not dados[plr] then

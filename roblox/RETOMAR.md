@@ -95,6 +95,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **Nomes definidos (01/12), em `projeto/NOMES.md`:** Raise an Alpha / Crie um Alfa; Catch the Kraken / Pesque o Kraken; +1 Aura Legends / +1 Aura Lendária; Street Food Empire / Rei do Bairro; Flop Fighters; Cub to King / De Filhote a Rei.
 
+**Ordem do Gibson (01/12): copiar a estratégia dos 20 que mais faturam.** Medido e escrito em `projeto/ESTRATEGIA_TOP20.md`; seguir a seção "O que ainda falta copiar". Meta dele: 50 mil simultâneos nas primeiras semanas, depois 500 mil (o arquivo mostra os degraus reais).
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---
