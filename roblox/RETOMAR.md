@@ -66,16 +66,16 @@ python3 benchmark_local.py   # referência de outros países
 
 ## 5. Onde parou e o próximo passo
 
-**Parou em:** estudo completo entregue (campeões e recebimento). Nenhuma tarefa pela metade. Aguardando o Gibson dizer "pode começar" para o jogo.
+**Parou em (01/12/2026):** o Gibson mandou começar o grande projeto com os 7 campeões. Está escrito em `roblox/projeto/` (ler `projeto/README.md`): um motor em Luau e 4 jogos configurados (Crie um Bando Selvagem, Pescaria, +1 Aura de Herói, Meu Mercadinho). Sintaxe conferida; **nunca rodou no Studio**.
 
 **Próximo passo, na ordem:**
 
-1. Perguntar uma vez se pode começar o desenho do "Crie um…" de bicho selvagem. Se ele já tiver dito sim, não perguntar.
-2. Rodar `radar.py coletar`, `dinheiro.py`, `volume.py` e `campeoes.py` para conferir se o formato continua subindo (os dados são de 01/12/2026).
-3. Escrever `roblox/jogo1/DESENHO.md`: ciclo do jogo, o que vende (passes e produtos com preço, sem sorteio), onde entra a IA, lista de bichos, textos em inglês e português.
-4. Escrever o código em `roblox/jogo1/` no formato Rojo (Luau), pronto para abrir no Studio.
-5. Passos que só o Gibson faz: instalar Roblox Studio no Windows, verificar a conta 18+ com documento, ligar verificação em duas etapas, criar o jogo vazio (o primeiro precisa do Studio), preencher W-8BEN em Finances > Taxes antes do primeiro saque.
-6. Depois de publicado: divulgar com shorts, acompanhar na planilha `controle_faturamento.csv`.
+1. O Gibson instala o Roblox Studio e segue a seção "Amanhã, com o Studio instalado" do `projeto/README.md`. Corrigir todo erro que ele mandar da janela Output.
+2. Deixar o jogo 1 bonito: modelos de bicho, animação, som, mapa, tutorial, fala por IA.
+3. Criar passes e produtos e preencher os ids.
+4. Escrever os jogos que precisam de código próprio: boneco de pano com luta (sem sangue) e sobrevivência animal.
+5. Publicar o jogo 1, divulgar com shorts, acompanhar em `controle_faturamento.csv`.
+6. Antes de escolher o tema seguinte, rodar o radar de novo.
 
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 

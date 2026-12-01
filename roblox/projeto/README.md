@@ -1,0 +1,44 @@
+# Grande projeto: 7 campeões, um motor
+
+Atualizado em 01/12/2026. Código em `projeto/motor/` (Luau, formato Rojo). **Ainda não foi rodado no Roblox Studio**: a sintaxe foi conferida aqui, o comportamento só se confirma no Studio.
+
+## Os jogos
+
+| # | Campeão | Jogo | Estado |
+|---|---|---|---|
+| 1 | Mundo: "crie um…" | Raise a Wild Pack / Crie um Bando Selvagem | Código pronto no motor (`CrieUmBicho`) |
+| 2 | Mundo: sobrevivência animal | O tema entra no jogo 1; o jogo de sobrevivência completo é outro código | A fazer |
+| 3 | Mundo: boneco de pano com luta | Precisa de código próprio (física e combate) | A fazer |
+| 4 | Mundo: pescar | Fish for Rare Creatures / Pesque Bichos Raros | Código pronto no motor (`Pescaria`) |
+| 5 | Brasil: incremental | +1 Aura de Herói | Código pronto no motor (`MaisUmAnime`) |
+| 6 | Brasil: anime | Mesmo jogo do 5, com heróis originais (sem marca de terceiros) | Junto com o 5 |
+| 7 | Brasil: magnata | Meu Mercadinho | Código pronto no motor (`Mercadinho`) |
+
+## O que o motor já faz
+
+- Lote próprio para cada jogador (até 12 por servidor), criado por código.
+- Comprar itens com preço que sobe, renda por segundo, ação que dobra a renda por 45 segundos, renascer com bônus.
+- Bichos aparecem no lote; o bicho fala uma frase curta ao ser alimentado.
+- Salvamento, renda fora do jogo (até 4 horas, a 25%), placar de renascimentos.
+- Interface em inglês e português, escolhida pelo idioma da conta, feita para celular e computador.
+- Venda em Robux preparada (2 passes e 3 pacotes de moedas), **sem sorteio pago**. Os ids ficam em 0 até criar os itens.
+- Proteção contra spam de pedidos; toda regra de dinheiro roda no servidor.
+
+## O que falta para ficar com cara de jogo grande
+
+1. Rodar no Studio e corrigir o que aparecer.
+2. Modelos de bicho de verdade (hoje são bolas com cabeça, olhos e orelhas), animação e som.
+3. Mapa com cenário, ícone e miniaturas.
+4. Fala do bicho por IA (a função de texto do Roblox), com resposta curta.
+5. Tutorial dos primeiros 60 segundos, missões diárias, eventos.
+6. Criar os passes e produtos e pôr os ids em `src/shared/jogos/<jogo>.luau`.
+7. Jogos 2 e 3, com código próprio.
+
+## Amanhã, com o Studio instalado
+
+1. Instalar o Roblox Studio e entrar com a conta.
+2. Criar um jogo novo (modelo Baseplate) e apagar a Baseplate e o SpawnLocation que vêm nele.
+3. Trazer o código: instalar o Rojo (plugin do Studio + programa), rodar `rojo serve` na pasta `roblox/projeto/motor` e clicar em Connect no plugin. Sem Rojo: copiar cada arquivo de `src/` para um script de mesmo tipo no lugar indicado em `default.project.json`.
+4. Em Game Settings > Security, ligar "Enable Studio Access to API Services" (para o salvamento).
+5. Apertar Play. Mandar para o Claude qualquer erro vermelho da janela Output.
+6. Para trocar de jogo: mudar a linha `JOGO` em `src/shared/Config.luau`.

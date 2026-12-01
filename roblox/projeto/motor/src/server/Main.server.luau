@@ -1,0 +1,394 @@
+--!strict
+-- Motor de massa: comprar -> render -> alimentar (dobra) -> renascer. Um servidor, um lote por jogador.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local DSS = game:GetService("DataStoreService")
+local MPS = game:GetService("MarketplaceService")
+local Lighting = game:GetService("Lighting")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+
+local Acao = Instance.new("RemoteFunction")
+Acao.Name = "Acao"
+Acao.Parent = RS
+local Estado = Instance.new("RemoteEvent")
+Estado.Name = "Estado"
+Estado.Parent = RS
+local Fala = Instance.new("RemoteEvent")
+Fala.Name = "Fala"
+Fala.Parent = RS
+
+local okStore, Store = pcall(function()
+	return DSS:GetDataStore("save_v1_" .. Cfg.Id)
+end)
+
+type Dados = { moedas: number, renascimentos: number, itens: { [string]: number }, boostAte: number, visto: number }
+local dados: { [Player]: Dados } = {}
+local lotes: { [Player]: Model } = {}
+local ultimoPedido: { [Player]: number } = {}
+local porId = {}
+for _, it in Cfg.Itens do
+	porId[it.id] = it
+end
+
+-- ---------- mundo ----------
+Lighting.ClockTime = 15
+Lighting.Brightness = 2.2
+local atm = Instance.new("Atmosphere")
+atm.Density = 0.28
+atm.Parent = Lighting
+local chao = Instance.new("Part")
+chao.Name = "Chao"
+chao.Anchored = true
+chao.Size = Vector3.new(700, 4, 700)
+chao.Position = Vector3.new(0, -2, 0)
+chao.Material = Enum.Material.Grass
+chao.Color = Cfg.Chao
+chao.Parent = workspace
+local spawnLoc = Instance.new("SpawnLocation")
+spawnLoc.Anchored = true
+spawnLoc.Size = Vector3.new(12, 1, 12)
+spawnLoc.Position = Vector3.new(0, 0.5, 0)
+spawnLoc.Material = Enum.Material.SmoothPlastic
+spawnLoc.Color = Color3.fromRGB(245, 245, 245)
+spawnLoc.Parent = workspace
+
+local LADO = 60
+local vagas: { Player? } = table.create(12)
+
+local function centroDoLote(i: number): Vector3
+	local ang = (i - 1) / 12 * math.pi * 2
+	return Vector3.new(math.cos(ang) * 170, 0, math.sin(ang) * 170)
+end
+
+local function criarLote(plr: Player): Model
+	local idx = 1
+	for i = 1, 12 do
+		if vagas[i] == nil then
+			idx = i
+			break
+		end
+	end
+	vagas[idx] = plr
+	local m = Instance.new("Model")
+	m.Name = "Lote_" .. plr.UserId
+	m:SetAttribute("Vaga", idx)
+	local base = Instance.new("Part")
+	base.Name = "Base"
+	base.Anchored = true
+	base.Size = Vector3.new(LADO, 1, LADO)
+	base.Position = centroDoLote(idx) + Vector3.new(0, 0.5, 0)
+	base.Material = Enum.Material.Ground
+	base.Color = Cfg.Chao:Lerp(Color3.new(1, 1, 1), 0.18)
+	base.Parent = m
+	for _, d in { Vector3.new(1, 0, 0), Vector3.new(-1, 0, 0), Vector3.new(0, 0, 1), Vector3.new(0, 0, -1) } do
+		local c = Instance.new("Part")
+		c.Anchored = true
+		c.Material = Enum.Material.Wood
+		c.Color = Color3.fromRGB(120, 84, 56)
+		c.Size = if d.X ~= 0 then Vector3.new(1, 3, LADO) else Vector3.new(LADO, 3, 1)
+		c.Position = base.Position + d * (LADO / 2) + Vector3.new(0, 2, 0)
+		c.CanCollide = false
+		c.Parent = m
+	end
+	local placa = Instance.new("BillboardGui")
+	placa.Size = UDim2.fromOffset(240, 50)
+	placa.StudsOffset = Vector3.new(0, 14, 0)
+	placa.AlwaysOnTop = false
+	placa.Parent = base
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = true
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextStrokeTransparency = 0.3
+	t.Text = plr.DisplayName
+	t.Parent = placa
+	m.PrimaryPart = base
+	m.Parent = workspace
+	return m
+end
+
+local function bicho(it, pos: Vector3): Model
+	local m = Instance.new("Model")
+	m.Name = it.id
+	local corpo = Instance.new("Part")
+	corpo.Name = "Corpo"
+	corpo.Shape = Enum.PartType.Ball
+	corpo.Size = Vector3.one * it.tam
+	corpo.Color = it.cor
+	corpo.Material = Enum.Material.SmoothPlastic
+	corpo.Anchored = true
+	corpo.CanCollide = false
+	corpo.Position = pos + Vector3.new(0, it.tam / 2 + 1, 0)
+	corpo.Parent = m
+	local cab = corpo:Clone()
+	cab.Name = "Cabeca"
+	cab.Size = Vector3.one * it.tam * 0.62
+	cab.Position = corpo.Position + Vector3.new(0, it.tam * 0.55, it.tam * 0.38)
+	cab.Parent = m
+	for _, x in { -1, 1 } do
+		local olho = Instance.new("Part")
+		olho.Shape = Enum.PartType.Ball
+		olho.Size = Vector3.one * it.tam * 0.13
+		olho.Color = Color3.new(0, 0, 0)
+		olho.Material = Enum.Material.SmoothPlastic
+		olho.Anchored = true
+		olho.CanCollide = false
+		olho.Position = cab.Position + Vector3.new(x * it.tam * 0.15, it.tam * 0.06, it.tam * 0.27)
+		olho.Parent = m
+		local orelha = Instance.new("Part")
+		orelha.Size = Vector3.new(it.tam * 0.18, it.tam * 0.26, it.tam * 0.1)
+		orelha.Color = it.cor:Lerp(Color3.new(0, 0, 0), 0.25)
+		orelha.Material = Enum.Material.SmoothPlastic
+		orelha.Anchored = true
+		orelha.CanCollide = false
+		orelha.Position = cab.Position + Vector3.new(x * it.tam * 0.2, it.tam * 0.33, 0)
+		orelha.Parent = m
+	end
+	m.PrimaryPart = corpo
+	return m
+end
+
+local function redesenhar(plr: Player)
+	local lote, d = lotes[plr], dados[plr]
+	if not lote or not d then
+		return
+	end
+	local velho = lote:FindFirstChild("Bichos")
+	if velho then
+		velho:Destroy()
+	end
+	local pasta = Instance.new("Folder")
+	pasta.Name = "Bichos"
+	pasta.Parent = lote
+	local base = lote.PrimaryPart :: BasePart
+	local n = 0
+	for _, it in Cfg.Itens do
+		for _ = 1, math.min(d.itens[it.id] or 0, 6) do -- ate 6 de cada aparecem; o resto conta na renda
+			local col, lin = n % 7, n // 7
+			bicho(it, base.Position + Vector3.new(-24 + col * 8, 0, -24 + lin * 8)).Parent = pasta
+			n += 1
+		end
+	end
+end
+
+-- ---------- regras ----------
+local function custoDe(it, tenho: number): number
+	return math.floor(it.custo * 1.15 ^ tenho)
+end
+
+local function custoRenascer(d: Dados): number
+	return Cfg.RenascerBase * 4 ^ d.renascimentos
+end
+
+local function temPasse(plr: Player, id: number): boolean
+	if id == 0 then
+		return false
+	end
+	local ok, tem = pcall(MPS.UserOwnsGamePassAsync, MPS, plr.UserId, id)
+	return ok and tem
+end
+
+local passeCache: { [Player]: { dobro: boolean, auto: boolean } } = {}
+
+local function rendaPorSegundo(plr: Player): number
+	local d = dados[plr]
+	local r = 0
+	for id, q in d.itens do
+		local it = porId[id]
+		if it then
+			r += it.renda * q
+		end
+	end
+	r *= 1 + d.renascimentos * Cfg.BonusRenascer
+	local p = passeCache[plr]
+	if p and p.dobro then
+		r *= 2
+	end
+	if os.time() < d.boostAte or (p and p.auto) then
+		r *= 2
+	end
+	return r
+end
+
+local function enviar(plr: Player)
+	local d = dados[plr]
+	if d then
+		Estado:FireClient(plr, {
+			moedas = d.moedas,
+			renascimentos = d.renascimentos,
+			itens = d.itens,
+			boost = math.max(0, d.boostAte - os.time()),
+			renda = rendaPorSegundo(plr),
+			custoRenascer = custoRenascer(d),
+		})
+	end
+end
+
+local function limpo(v: any): Dados
+	local d: Dados = { moedas = 25, renascimentos = 0, itens = {}, boostAte = 0, visto = os.time() }
+	if type(v) == "table" then
+		d.moedas = tonumber(v.moedas) or 25
+		d.renascimentos = tonumber(v.renascimentos) or 0
+		d.visto = tonumber(v.visto) or os.time()
+		if type(v.itens) == "table" then
+			for id, q in v.itens do
+				if porId[id] and type(q) == "number" then
+					d.itens[id] = math.floor(q)
+				end
+			end
+		end
+	end
+	return d
+end
+
+local function salvar(plr: Player)
+	local d = dados[plr]
+	if d and okStore then
+		d.visto = os.time()
+		pcall(function()
+			Store:SetAsync(
+				"u" .. plr.UserId,
+				{ moedas = d.moedas, renascimentos = d.renascimentos, itens = d.itens, visto = d.visto }
+			)
+		end)
+	end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	local salvo
+	if okStore then
+		pcall(function()
+			salvo = Store:GetAsync("u" .. plr.UserId)
+		end)
+	end
+	local d = limpo(salvo)
+	dados[plr] = d
+	passeCache[plr] =
+		{ dobro = temPasse(plr, Cfg.Passes.RendaDobrada), auto = temPasse(plr, Cfg.Passes.AlimentarAutomatico) }
+	local fora = math.clamp(os.time() - d.visto, 0, 4 * 3600) -- renda fora do jogo: ate 4 horas, a 25%
+	d.moedas += math.floor(rendaPorSegundo(plr) * fora * 0.25)
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local a = Instance.new("NumberValue")
+	a.Name = Cfg.Renascer.en
+	a.Value = d.renascimentos
+	a.Parent = ls
+	ls.Parent = plr
+	lotes[plr] = criarLote(plr)
+	redesenhar(plr)
+	plr.CharacterAdded:Connect(function(ch)
+		task.wait(0.2)
+		local base = lotes[plr] and lotes[plr].PrimaryPart
+		if base then
+			ch:PivotTo(CFrame.new(base.Position + Vector3.new(0, 6, LADO / 2 - 6)))
+		end
+	end)
+	if plr.Character then
+		plr.Character:PivotTo(
+			CFrame.new((lotes[plr].PrimaryPart :: BasePart).Position + Vector3.new(0, 6, LADO / 2 - 6))
+		)
+	end
+	enviar(plr)
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	local lote = lotes[plr]
+	if lote then
+		vagas[lote:GetAttribute("Vaga")] = nil
+		lote:Destroy()
+	end
+	dados[plr], lotes[plr], passeCache[plr], ultimoPedido[plr] = nil, nil, nil, nil
+end)
+
+game:BindToClose(function()
+	for _, plr in Players:GetPlayers() do
+		salvar(plr)
+	end
+end)
+
+Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
+	local d = dados[plr]
+	local agora = os.clock()
+	if not d or agora - (ultimoPedido[plr] or 0) < 0.08 then -- trava contra spam
+		return false
+	end
+	ultimoPedido[plr] = agora
+	if tipo == "comprar" and type(arg) == "string" and porId[arg] then
+		local c = custoDe(porId[arg], d.itens[arg] or 0)
+		if d.moedas >= c then
+			d.moedas -= c
+			d.itens[arg] = (d.itens[arg] or 0) + 1
+			redesenhar(plr)
+			enviar(plr)
+			return true
+		end
+	elseif tipo == "alimentar" then
+		if os.time() >= d.boostAte then
+			d.boostAte = os.time() + Cfg.BoostSegundos
+			local pt = string.sub(plr.LocaleId, 1, 2) == "pt"
+			local lista = if pt then Cfg.Falas.pt else Cfg.Falas.en
+			Fala:FireClient(plr, lista[math.random(#lista)])
+			enviar(plr)
+			return true
+		end
+	elseif tipo == "renascer" then
+		local c = custoRenascer(d)
+		if d.moedas >= c then
+			d.moedas, d.itens, d.boostAte = 25, {}, 0
+			d.renascimentos += 1
+			local ls = plr:FindFirstChild("leaderstats")
+			local v = ls and ls:FindFirstChild(Cfg.Renascer.en)
+			if v then
+				(v :: NumberValue).Value = d.renascimentos
+			end
+			redesenhar(plr)
+			enviar(plr)
+			return true
+		end
+	elseif tipo == "estado" then
+		enviar(plr)
+		return true
+	end
+	return false
+end
+
+-- compras em Robux: pacotes de moedas valem minutos de renda (sem sorteio)
+local minutos = { Moedas1 = 10, Moedas2 = 60, Moedas3 = 400 }
+MPS.ProcessReceipt = function(info)
+	local plr = Players:GetPlayerByUserId(info.PlayerId)
+	if not plr or not dados[plr] then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	for nome, id in Cfg.Produtos do
+		if id ~= 0 and id == info.ProductId then
+			dados[plr].moedas += math.max(500, math.floor(rendaPorSegundo(plr) * 60 * minutos[nome]))
+			enviar(plr)
+			salvar(plr)
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+	end
+	return Enum.ProductPurchaseDecision.NotProcessedYet
+end
+MPS.PromptGamePassPurchaseFinished:Connect(function(plr, id, comprou)
+	if comprou and passeCache[plr] then
+		passeCache[plr].dobro = passeCache[plr].dobro or id == Cfg.Passes.RendaDobrada
+		passeCache[plr].auto = passeCache[plr].auto or id == Cfg.Passes.AlimentarAutomatico
+	end
+end)
+
+local tique = 0
+while true do
+	task.wait(1)
+	tique += 1
+	for plr, d in dados do
+		d.moedas += rendaPorSegundo(plr)
+		enviar(plr)
+		if tique % 60 == 0 then
+			task.spawn(salvar, plr)
+		end
+	end
+end
