@@ -196,6 +196,8 @@ def metricas(lista, hoje, piso=50):
         novos=len(novos), novos_ccu=round(sum(j['online'] for j in novos) / ccu, 2),
         novos_500=sum(1 for j in novos if j['online'] >= 500),
         aprov=round(statistics.mean(aprov), 2) if aprov else 0,
+        dpc=int((ccu - top['online']) / max(len(ativos) - 1, 1)),
+        lider_idade=idade_dias(top, hoje),
         ex=[f"{j['nome'][:34]} ({j['online']}; {j.get('criado','')[2:7]})" for j in ativos[:4]],
         ex_novos=[f"{j['nome'][:34]} ({j['online']}; {j.get('criado','')[2:]})" for j in sorted(novos, key=lambda j: -j['online'])[:3]],
     )
@@ -205,10 +207,10 @@ def tabela(linhas, titulo, nota=''):
     out = [f'\n### {titulo}\n']
     if nota:
         out.append(nota + '\n')
-    out.append('| Nicho | Jogos ativos | Com 1.000+ | Online total | Mediana | 5º colocado | Líder leva | Novos (120 d) | Novos com 500+ | Fatia dos novos | Aprovação | Líderes |')
-    out.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
+    out.append('| Nicho | Jogos ativos | Com 1.000+ | Online total | Por concorrente (sem o líder) | Mediana | 5º colocado | Líder leva | Novos (120 d) | Novos com 500+ | Fatia dos novos | Aprovação | Líderes |')
+    out.append('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
     for rot, m in linhas:
-        out.append(f"| {rot} | {m['ativos']} | {m['mil']} | {m['ccu']:,} | {m['mediana']:,} | {m['quinto']:,} | {int(m['top1']*100)}% | {m['novos']} | {m['novos_500']} | {int(m['novos_ccu']*100)}% | {int(m['aprov']*100)}% | {'; '.join(m['ex'][:3])} |".replace(',', '.'))
+        out.append(f"| {rot} | {m['ativos']} | {m['mil']} | {m['ccu']:,} | {m['dpc']:,} | {m['mediana']:,} | {m['quinto']:,} | {int(m['top1']*100)}% | {m['novos']} | {m['novos_500']} | {int(m['novos_ccu']*100)}% | {int(m['aprov']*100)}% | {'; '.join(m['ex'][:3])} |".replace(',', '.'))
     return '\n'.join(out)
 
 
@@ -267,6 +269,42 @@ def analisar():
     rel.append('\n### Os 60 maiores jogos em português da amostra\n\n| Jogo | Online | Criado | Visitas | Subgênero | Criador |\n|---|---|---|---|---|---|')
     for j in sorted(pts, key=lambda j: -j.get('online', 0))[:60]:
         rel.append(f"| {j['nome'][:44]} | {j['online']:,} | {j['criado']} | {j.get('visitas',0):,} | {j.get('g2','')} | {j.get('criador','')[:22]} |".replace(',', '.'))
+    # GARIMPO POR PALAVRA: palavras e pares de palavras nos nomes, sem lista previa
+    PARAR = set('the a an of to in and for your my you is it on at or be with from by new upd update beta alpha game games roblox simulator tycoon rp roleplay obby story chapter ch v2 v3 ii iii de do da dos das um uma o os as e em no na para com x vs free vip pro max best fun testing test release event sale part early access remastered original official world'.split())
+    def garimpo(base, piso, min_ccu, campo='nome'):
+        grupos = {}
+        for j in base:
+            if j.get('online', 0) < piso:
+                continue
+            fonte = sem_acento(j.get('nome') or '') if campo == 'nome' else sem_acento((j.get('slug') or '').replace('-', ' '))
+            ts = [t for t in re.findall(r'[a-z0-9+]{3,}', fonte) if t not in PARAR and not t.isdigit()]
+            chaves = set(ts) | set(' '.join(ts[i:i + 2]) for i in range(len(ts) - 1))
+            for k in chaves:
+                grupos.setdefault(k, []).append(j)
+        linhas = []
+        for k, v in grupos.items():
+            if 3 <= len(v) <= 40:
+                m = metricas(v, hoje, piso)
+                if m and m['ccu'] >= min_ccu and m['novos_500'] >= 1:
+                    linhas.append((k, m))
+        return sorted(linhas, key=lambda x: -x[1]['dpc'])[:70]
+    gp = garimpo(jogos, 50, 3000)
+    rel.append('\n## Garimpo por palavra (sem lista prévia)\n')
+    rel.append(tabela(gp, 'Palavras nos nomes de jogos internacionais: poucos jogos, muita gente em cada um, e pelo menos um novo que pegou', 'De 3 a 40 jogos ativos com a palavra; ordenado por jogadores por concorrente sem o líder.'))
+    gpb = garimpo(pts, 20, 150, campo='slug')
+    rel.append(tabela(gpb, 'Mesma coisa só entre jogos em português'))
+    # IMPORTACAO: temas fortes la fora com pouca ou nenhuma versao brasileira
+    rel.append('\n## Temas fortes lá fora com pouca ou nenhuma versão brasileira\n\n| Tema | Online lá fora | Jogos ativos lá fora | Novos com 500+ lá fora | Jogos brasileiros ativos (20+) | Online nos brasileiros | Maior brasileiro |\n|---|---|---|---|---|---|---|')
+    imp = []
+    for rot, _t, rx in TEMAS_EN:
+        r = re.compile(rx)
+        m = metricas([j for j in jogos if not j['pt'] and r.search(j['txt'])], hoje, 50)
+        if not m or m['ccu'] < 3000:
+            continue
+        mb = metricas([j for j in pts if r.search(j['txt'])], hoje, 20)
+        imp.append((rot, m, mb))
+    for rot, m, mb in sorted(imp, key=lambda x: ((x[2]['ativos'] if x[2] else 0), -x[1]['ccu'])):
+        rel.append(f"| {rot} | {m['ccu']:,} | {m['ativos']} | {m['novos_500']} | {mb['ativos'] if mb else 0} | {mb['ccu'] if mb else 0:,} | {mb['ex'][0] if mb else '-'} |".replace(',', '.'))
     with open(os.path.join(AQUI, 'RELATORIO_RADAR.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(rel) + '\n')
     json.dump({'int_temas': li, 'int_generos': gi, 'br_temas': lb, 'br_generos': gb,
