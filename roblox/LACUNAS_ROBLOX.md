@@ -1,6 +1,8 @@
-# Lacunas do Roblox: demanda, oferta, idade, dinheiro e volume
+# Lacunas do Roblox: demanda, oferta, idade, dinheiro, volume e lucro no bolso
 
-Versão 3, de 01/12/2026. Medição das 03h04 UTC (22h em Nova York, meia-noite em Brasília). Fonte: API pública do próprio Roblox. Dados brutos e programas em `roblox/radar/`.
+Versão 4, de 01/12/2026. Medição das 03h04 UTC (22h em Nova York, meia-noite em Brasília). Fonte: API pública do próprio Roblox. Dados brutos e programas em `roblox/radar/`.
+
+**O que mudou na versão 4:** entrou a conta do bruto até o bolso do criador, em dólar e em real, na seção 8. Todos os valores em dólar das outras seções são brutos.
 
 **O que mudou na versão 3:** entrou a conta de volume total (público × gasto), na seção 4. Ela confirma o primeiro projeto, troca o segundo e reclassifica três nichos.
 
@@ -316,7 +318,92 @@ Rodar o radar toda semana (`radar.py` e `volume.py`) para ver qual formato está
 
 ---
 
-## 8. Sobre a meta de top 20 do mundo
+## 8. No bolso do criador: do dólar bruto ao real líquido
+
+Todos os valores em dólar deste estudo são **brutos**: o que o Roblox paga ao criador no saque. Esta seção leva do bruto ao bolso. Dólar a R$ 5,57 (fechamento de 30/11/2026). Tabelas completas em `radar/RELATORIO_BOLSO.md`.
+
+### O caminho do dinheiro
+
+| Passo | Regra | Quanto pesa |
+|---|---|---|
+| Jogador gasta US$ 1 | Vira 80 Robux no celular ou 100 no site | |
+| Parte do criador | 70% dos Robux gastos no jogo | |
+| Saque | US$ 0,0038 por Robux, mínimo de 30.000 Robux (US$ 114) | Bruto de US$ 0,21 a 0,27 por dólar gasto |
+| Retenção nos EUA | 30%, só sobre a parte vendida a jogadores dos EUA | 16,5% do bruto num jogo mundial; 1,5% num jogo de público brasileiro |
+| Tipalti e câmbio | Taxa fixa por saque, mais 1,9% a 3% para converter em real | 2% a 3% do bruto |
+| Imposto no Brasil, pessoa física | Carnê-leão mensal, tabela até 27,5%. O imposto pago nos EUA abate o daqui | EUA + Brasil somam 27% do bruto |
+| Imposto no Brasil, empresa no Simples | 3% a 16% da receita. A retenção dos EUA não abate nada | Soma com os 16,5% dos EUA |
+
+**De cada dólar que o jogador gasta, de 15 a 19 centavos chegam ao bolso do criador.**
+
+### Quanto sobra por mês: jogo mundial
+
+Supondo 55% das vendas a jogadores dos EUA (EUA e Canadá são 57% da receita do Roblox em 2026).
+
+| Caso | Bruto | No bolso, pessoa física | No bolso, empresa no Simples |
+|---|---|---|---|
+| Jogo pequeno | US$ 1.000 | **US$ 806 = R$ 4.490** (81%) | US$ 666 = R$ 3.709 (67%) |
+| Jogo médio | US$ 5.000 | **US$ 3.693 = R$ 20.570** (74%) | US$ 3.438 = R$ 19.148 (69%) |
+| 478ª posição mundial | US$ 29 mil | **US$ 20.718 = R$ 115 mil** (71%) | US$ 18.249 = R$ 102 mil (62%) |
+| Mediana do jogo novo de magnata ou incremental | US$ 55 mil | **US$ 38.741 = R$ 216 mil** (70%) | US$ 33.929 = R$ 189 mil (62%) |
+| Mediana de pescar | US$ 62 mil | **US$ 43.647 = R$ 243 mil** (70%) | US$ 37.521 = R$ 209 mil (61%) |
+| Mediana de "jogue X para…" | US$ 76 mil | **US$ 53.461 = R$ 298 mil** (70%) | fora do Simples |
+| 100ª posição mundial | US$ 140 mil | **US$ 98.322 = R$ 548 mil** (70%) | fora do Simples |
+| Mediana de "crie um…" | US$ 177 mil | **US$ 124.257 = R$ 692 mil** (70%) | fora do Simples |
+| 20ª posição mundial (meta de top 20) | US$ 700 mil | **US$ 490.855 = R$ 2,73 milhões** (70%) | fora do Simples |
+
+### Quanto sobra por mês: jogo de público brasileiro
+
+Supondo 5% das vendas a jogadores dos EUA.
+
+| Caso | Bruto | No bolso, pessoa física | No bolso, empresa no Simples |
+|---|---|---|---|
+| 388ª do Brasil (Adedonha) | US$ 2.000 | US$ 1.582 = R$ 8.809 (79%) | **US$ 1.712 = R$ 9.538** (86%) |
+| 100ª do Brasil (Roube um Brasil) | US$ 8.000 | US$ 5.761 = R$ 32.091 (72%) | **US$ 6.678 = R$ 37.196** (83%) |
+| 60ª do Brasil (ARRANCADA) | US$ 13 mil | US$ 9.244 = R$ 51.492 (71%) | **US$ 10.653 = R$ 59.335** (82%) |
+| 55ª do Brasil (GRAU SP) | US$ 14 mil | US$ 9.941 = R$ 55.372 (71%) | **US$ 11.455 = R$ 63.802** (82%) |
+| 50ª do Brasil | US$ 16 mil | US$ 11.334 = R$ 63.133 (71%) | **US$ 12.120 = R$ 67.511** (76%) |
+| 11ª do Brasil | US$ 72 mil | **US$ 50.346 = R$ 280 mil** (70%) | fora do Simples |
+
+### A conta aberta de um caso
+
+Jogo mundial, US$ 55 mil brutos no mês, pessoa física.
+
+| Passo | Valor |
+|---|---|
+| Bruto pago pelo Roblox | US$ 55.000 = R$ 306.350 |
+| Retenção nos EUA (30% sobre 55%) | − US$ 9.075 = − R$ 50.548 |
+| Taxa da Tipalti, câmbio e IOF | − R$ 7.394 |
+| Imposto de renda no Brasil pela tabela | R$ 83.171 |
+| Abatimento do imposto pago nos EUA | − R$ 50.548 |
+| Carnê-leão a pagar | − R$ 32.623 |
+| **No bolso** | **US$ 38.741 = R$ 215.785 (70%)** |
+
+### Leitura
+
+- **Regra de bolso: a pessoa física fica com 70% do bruto.** Abaixo de US$ 1.000 por mês fica com 80%, porque até R$ 5.000 por mês o imposto de renda é zero em 2026.
+- **Jogo mundial: receber no CPF rende mais que na empresa.** Só a pessoa física abate do imposto brasileiro o que foi retido nos EUA.
+- **Jogo de público brasileiro: empresa no Simples rende mais** a partir de uns US$ 1.500 por mês (82% a 86% contra 71% a 79%).
+- Empresa no Simples vale até R$ 4,8 milhões por ano de exportação, uns US$ 72 mil por mês. Acima de R$ 50 mil de lucro distribuído por mês, a Receita cobra 10% sobre o total; a regra está em disputa na Justiça para o Simples.
+- **O jogo novo dura pouco.** Um jogo na mediana (US$ 55 mil por mês) que fique 3 meses no ranking dá US$ 165 mil brutos, cerca de US$ 116 mil = R$ 647 mil no bolso. É ilustração, não previsão.
+
+### O que a conta não tira
+
+- Custos do criador: Roblox Plus (US$ 4,99 por mês) ou a taxa de 1.000 Robux por jogo, assinatura de IA, anúncio se fizer, contador da pessoa física.
+- Divisão com sócio ou equipe.
+- INSS de autônomo, se o contador entender que é devido.
+
+### Limites desta conta
+
+- O bruto é a minha estimativa pela posição no ranking e pode errar em 50% para mais ou para menos. O erro passa inteiro para o bolso.
+- A parte dos EUA é calculada pelo Roblox jogo a jogo; usei 55% e 5%.
+- A taxa fixa da Tipalti (usei US$ 5 por saque) aparece no portal na hora de escolher a forma de pagamento.
+- O dólar muda todo dia; o carnê-leão usa a cotação de compra do Banco Central da primeira quinzena do mês anterior.
+- É conta feita com as regras publicadas, não parecer contábil. Antes do primeiro saque grande, confirmar com contador o enquadramento (CPF ou empresa) e o abatimento do imposto dos EUA.
+
+---
+
+## 9. Sobre a meta de top 20 do mundo
 
 - Top 20 em jogadores hoje pede uns 45 mil simultâneos. Top 20 em faturamento pede a 20ª posição do ranking, algo como US$ 700 mil por mês.
 - Jogos novos chegaram lá em 2026: FERAL entrou em 22º de faturamento em seis semanas; Throw Food For Animals, em 7º em dez semanas.
@@ -325,7 +412,7 @@ Rodar o radar toda semana (`radar.py` e `volume.py`) para ver qual formato está
 
 ---
 
-## 9. Limites
+## 10. Limites
 
 - O dólar por posição é estimativa minha a partir de totais oficiais; pode errar para mais ou para menos em 50%. A ordem das posições é do Roblox.
 - A calibração usa pagamento por criador, e um criador pode ter vários jogos. Por jogo, o valor tende a ser um pouco menor.
@@ -340,7 +427,7 @@ Rodar o radar toda semana (`radar.py` e `volume.py`) para ver qual formato está
 
 ---
 
-## 10. Como repetir
+## 11. Como repetir
 
 ```
 cd roblox/radar
@@ -348,12 +435,14 @@ python3 radar.py coletar     # uns 25 minutos
 python3 radar.py analisar    # RELATORIO_RADAR.md
 python3 dinheiro.py          # RELATORIO_DINHEIRO.md (ranking de faturamento)
 python3 volume.py            # RELATORIO_VOLUME.md (volume total, jogos novos, formatos de massa)
+python3 bolso.py             # RELATORIO_BOLSO.md (do bruto ao bolso, em dólar e em real)
+python3 bolso.py 5000        # a conta de um valor bruto qualquer, em dólar por mês
 python3 benchmark_local.py   # referência de outros países
 ```
 
 ---
 
-## 11. Fontes
+## 12. Fontes
 
 - Dados de jogos e rankings: APIs públicas do Roblox (apis.roblox.com/explore-api, apis.roblox.com/search-api, games.roblox.com), 01/12/2026.
 - Idade dos usuários: https://about.roblox.com/newsroom/2026/02/moving-beyond-self-reported-age
@@ -364,4 +453,13 @@ python3 benchmark_local.py   # referência de outros países
 - Geração de texto por IA dentro do jogo: https://devforum.roblox.com/t/text-generation-api-beta-expanding-access/3952348
 - Divisão de receita: https://create.roblox.com/docs/monetize
 - Creator Rewards: https://create.roblox.com/docs/creator-rewards
+- Imposto no saque (royalty, retenção só sobre vendas a jogadores dos EUA): https://create.roblox.com/docs/production/monetization/tax-information
+- Taxas da Tipalti: https://create.roblox.com/docs/production/monetization/devex-portal
+- Receita do Roblox por região (EUA e Canadá 57% em 2026): https://www.sec.gov/Archives/edgar/data/1315098/000162828026051082/rblx-20260630.htm
+- Carnê-leão de royalty do exterior e abatimento do imposto dos EUA: https://mistrelloassessoria.com.br/insights/royalties-do-exterior-no-cpf-1042-s-e-carne-leao/ (Ato Declaratório SRF 28/2000)
+- Redutor do imposto mensal em 2026 (Lei 15.270/2025): https://rjcassessoria.com.br/imposto-de-renda/ir-zerado-ate-r-5-mil-como-a-reducao-e-calculada-no-salario-no-13o-e-no-carne-leao/
+- Simples Nacional, fator R e tabelas: https://www.barbieriadvogados.com/fator-r-no-simples-nacional-como-reduzir-a-tributacao-de-15-5-para-6/
+- Lucros acima de R$ 50 mil por mês no Simples: https://www.barbieriadvogados.com/simples-nacional-tributacao-dividendos/
+- IOF no câmbio em 2026: https://www.barbieriadvogados.com/iof/
+- Dólar de 30/11/2026: https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-30112026/
 - Dados do Brasil: https://www.bloomberglinea.com.br/tech/por-que-o-brasil-se-tornou-a-prioridade-global-da-roblox-depois-dos-estados-unidos/
