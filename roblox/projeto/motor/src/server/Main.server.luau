@@ -241,6 +241,7 @@ local function rendaPorSegundo(plr: Player): number
 		end
 	end
 	r *= 1 + d.renascimentos * Cfg.BonusRenascer
+	r *= (plr:GetAttribute("Mult") :: number?) or 1 -- talentos e outros bônus externos
 	local p = passeCache[plr]
 	if p and p.dobro then
 		r *= 2
@@ -467,6 +468,20 @@ MPS.PromptGamePassPurchaseFinished:Connect(function(plr, id, comprou)
 end)
 
 -- outros scripts do servidor dão moedas por aqui (minutos de renda, com piso)
+-- outros scripts gastam moedas por aqui (devolve true se tinha saldo)
+local Gastar = Instance.new("BindableFunction")
+Gastar.Name = "Gastar"
+Gastar.Parent = game:GetService("ServerScriptService")
+Gastar.OnInvoke = function(plr: Player, valor: number): boolean
+	local d = dados[plr]
+	if d and valor > 0 and d.moedas >= valor then
+		d.moedas -= valor
+		enviar(plr)
+		return true
+	end
+	return false
+end
+
 local Dar = Instance.new("BindableEvent")
 Dar.Name = "DarMinutos"
 Dar.Parent = game:GetService("ServerScriptService")

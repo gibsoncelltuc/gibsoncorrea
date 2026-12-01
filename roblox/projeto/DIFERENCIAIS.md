@@ -34,7 +34,8 @@ De 01/12/2026. As dores abaixo são leitura minha do gênero, somada ao que o ra
 | Números até 10^51 na tela | **Feito agora** |
 | Renascer com bônus permanente, sem teto | Feito |
 | Segunda camada acima do renascimento (era, galáxia, dinastia) | A fazer |
-| Árvore de talentos que nunca acaba (cada ponto custa mais) | A fazer |
+| Talento Instinto sem limite (+25% por nível, cada nível custa 3 vezes mais) | Feito |
+| Cruzamento: filhote único de cor misturada a cada 10 minutos | Feito |
 | Coleção: bônus por espécie descoberta e por mutação | A fazer |
 
 ## Ordem para construir os diferenciais
