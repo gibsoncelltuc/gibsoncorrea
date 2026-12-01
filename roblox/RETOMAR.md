@@ -85,7 +85,7 @@ python3 benchmark_local.py   # referência de outros países
 4. PRIMEIRA VERSÃO FEITA em 01/12 em `projeto/ragdoll/`: arena, soco que derruba como boneco de pano, 8 bonecos de treino, moedas, poder, placar, salvamento. Falta: mapas, poderes especiais, animação de soco, loja em Robux.
 5. PRIMEIRA VERSÃO FEITA em 01/12 em `projeto/sobrevivencia/`: fome, sede, comida, lago, níveis com crescimento, predadores, dia e noite, salvamento. Falta: o jogador virar bicho de verdade (modelo e animação), espécies, bando, mapa bonito, loja.
 6. FEITO em 01/12: `projeto/LOJA.md`.
-7. Ícone, miniaturas e roteiros de shorts de divulgação, em inglês e português.
+7. FEITO em 01/12: `projeto/DIVULGACAO.md` (molde de ícone, miniaturas, título e 5 roteiros de shorts). As imagens só depois do jogo rodar.
 8. Conferir sintaxe de tudo com `npx @johnnymorganz/stylua-bin --syntax Luau --check src`, commit e push a cada item.
 
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
