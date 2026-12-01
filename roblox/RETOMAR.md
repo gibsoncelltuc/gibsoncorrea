@@ -82,7 +82,7 @@ python3 benchmark_local.py   # referência de outros países
 1. FEITO em 01/12: tutorial (`client/Tutorial.client.luau`) e presente diário com sequência de 7 dias (`server/Diario.server.luau`). Missões do dia feitas (`server/Missoes.server.luau`, `client/Missoes.client.luau`).
 2. Fala do bicho por IA: ler a documentação atual da função de texto do Roblox antes de escrever; manter resposta curta e ter as frases fixas como reserva.
 3. FEITO em 01/12: patas, rabo, focinho e pulinho. Falta som.
-4. Jogo "boneco de pano com luta", sem sangue, em `projeto/ragdoll/` (código próprio).
+4. PRIMEIRA VERSÃO FEITA em 01/12 em `projeto/ragdoll/`: arena, soco que derruba como boneco de pano, 8 bonecos de treino, moedas, poder, placar, salvamento. Falta: mapas, poderes especiais, animação de soco, loja em Robux.
 5. Jogo de sobrevivência animal em `projeto/sobrevivencia/` (código próprio).
 6. FEITO em 01/12: `projeto/LOJA.md`.
 7. Ícone, miniaturas e roteiros de shorts de divulgação, em inglês e português.
