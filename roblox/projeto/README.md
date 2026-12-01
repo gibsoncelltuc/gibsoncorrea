@@ -7,8 +7,8 @@ Atualizado em 01/12/2026. Código em `projeto/motor/` (Luau, formato Rojo). **Ai
 | # | Campeão | Jogo | Estado |
 |---|---|---|---|
 | 1 | Mundo: "crie um…" | Raise a Wild Pack / Crie um Bando Selvagem | Código pronto no motor (`CrieUmBicho`) |
-| 2 | Mundo: sobrevivência animal | O tema entra no jogo 1; o jogo de sobrevivência completo é outro código | A fazer |
-| 3 | Mundo: boneco de pano com luta | Precisa de código próprio (física e combate) | A fazer |
+| 2 | Mundo: sobrevivência animal | Wild Survival, em `projeto/sobrevivencia/` | Primeira versão escrita |
+| 3 | Mundo: boneco de pano com luta | Ragdoll Arena, em `projeto/ragdoll/` | Primeira versão escrita |
 | 4 | Mundo: pescar | Fish for Rare Creatures / Pesque Bichos Raros | Código pronto no motor (`Pescaria`) |
 | 5 | Brasil: incremental | +1 Aura de Herói | Código pronto no motor (`MaisUmAnime`) |
 | 6 | Brasil: anime | Mesmo jogo do 5, com heróis originais (sem marca de terceiros) | Junto com o 5 |
@@ -21,6 +21,7 @@ Atualizado em 01/12/2026. Código em `projeto/motor/` (Luau, formato Rojo). **Ai
 - Bichos aparecem no lote; o bicho fala uma frase curta ao ser alimentado.
 - Salvamento, renda fora do jogo (até 4 horas, a 25%), placar de renascimentos.
 - Interface em inglês e português, escolhida pelo idioma da conta, feita para celular e computador.
+- Tutorial, presente diário com sequência de 7 dias e missões do dia.
 - Venda em Robux preparada (2 passes e 3 pacotes de moedas), **sem sorteio pago**. Os ids ficam em 0 até criar os itens.
 - Proteção contra spam de pedidos; toda regra de dinheiro roda no servidor.
 
