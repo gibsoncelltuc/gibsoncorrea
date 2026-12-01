@@ -110,6 +110,11 @@ local function criarLote(plr: Player): Model
 	return m
 end
 
+-- avisa outros scripts do servidor (missões) do que o jogador fez
+local Evento = Instance.new("BindableEvent")
+Evento.Name = "EventoJogador"
+Evento.Parent = game:GetService("ServerScriptService")
+
 local function bicho(it, pos: Vector3): Model
 	local m = Instance.new("Model")
 	m.Name = it.id
@@ -146,6 +151,39 @@ local function bicho(it, pos: Vector3): Model
 		orelha.CanCollide = false
 		orelha.Position = cab.Position + Vector3.new(x * it.tam * 0.2, it.tam * 0.33, 0)
 		orelha.Parent = m
+	end
+	local function peca(nome: string, tam: Vector3, desloc: Vector3, cor: Color3, bola: boolean?)
+		local p = Instance.new("Part")
+		p.Name = nome
+		p.Shape = if bola then Enum.PartType.Ball else Enum.PartType.Block
+		p.Size = tam
+		p.Color = cor
+		p.Material = Enum.Material.SmoothPlastic
+		p.Anchored = true
+		p.CanCollide = false
+		p.Position = corpo.Position + desloc
+		p.Parent = m
+	end
+	local t = it.tam
+	local escuro = it.cor:Lerp(Color3.new(0, 0, 0), 0.3)
+	peca(
+		"Focinho",
+		Vector3.one * t * 0.26,
+		Vector3.new(0, t * 0.48, t * 0.7),
+		it.cor:Lerp(Color3.new(1, 1, 1), 0.45),
+		true
+	)
+	peca("Nariz", Vector3.one * t * 0.1, Vector3.new(0, t * 0.52, t * 0.83), Color3.new(0, 0, 0), true)
+	peca("Rabo", Vector3.new(t * 0.14, t * 0.14, t * 0.5), Vector3.new(0, t * 0.15, -t * 0.62), escuro)
+	for _, x in { -1, 1 } do
+		for _, z in { -1, 1 } do
+			peca(
+				"Pata",
+				Vector3.new(t * 0.2, t * 0.4, t * 0.2),
+				Vector3.new(x * t * 0.25, -t * 0.5, z * t * 0.22),
+				escuro
+			)
+		end
 	end
 	m.PrimaryPart = corpo
 	return m
@@ -322,6 +360,7 @@ Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 		if d.moedas >= c then
 			d.moedas -= c
 			d.itens[arg] = (d.itens[arg] or 0) + 1
+			Evento:Fire(plr, "comprar")
 			redesenhar(plr)
 			enviar(plr)
 			return true
@@ -329,6 +368,7 @@ Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 	elseif tipo == "alimentar" then
 		if os.time() >= d.boostAte then
 			d.boostAte = os.time() + Cfg.BoostSegundos
+			Evento:Fire(plr, "alimentar")
 			local pt = string.sub(plr.LocaleId, 1, 2) == "pt"
 			local lista = if pt then Cfg.Falas.pt else Cfg.Falas.en
 			Fala:FireClient(plr, lista[math.random(#lista)])
@@ -340,6 +380,7 @@ Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 		if d.moedas >= c then
 			d.moedas, d.itens, d.boostAte = 25, {}, 0
 			d.renascimentos += 1
+			Evento:Fire(plr, "renascer")
 			local ls = plr:FindFirstChild("leaderstats")
 			local v = ls and ls:FindFirstChild(Cfg.Renascer.en)
 			if v then
