@@ -184,6 +184,52 @@ Soco.OnServerEvent:Connect(function(plr)
 	end
 end)
 
+-- Poder especial (a partir do poder 3): pisão que derruba todos em volta; espera de 12 segundos
+local Especial = Instance.new("RemoteEvent")
+Especial.Name = "Especial"
+Especial.Parent = RS
+local ultimoEspecial: { [Player]: number } = {}
+Especial.OnServerEvent:Connect(function(plr)
+	local d, ch = dados[plr], plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not d or not raiz or d.poder < 3 or os.clock() - (ultimoEspecial[plr] or 0) < 12 then
+		return
+	end
+	ultimoEspecial[plr] = os.clock()
+	local onda = Instance.new("Part")
+	onda.Shape = Enum.PartType.Cylinder
+	onda.Size = Vector3.new(0.4, 44, 44)
+	onda.CFrame = CFrame.new(raiz.Position - Vector3.new(0, 2.6, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	onda.Material = Enum.Material.Neon
+	onda.Color = Color3.fromRGB(129, 212, 250)
+	onda.Transparency = 0.4
+	onda.Anchored, onda.CanCollide = true, false
+	onda.Parent = workspace
+	Debris:AddItem(onda, 0.3)
+	local alvos = {}
+	for _, p in Players:GetPlayers() do
+		if p ~= plr and p.Character then
+			table.insert(alvos, p.Character)
+		end
+	end
+	for _, b in bonecos:GetChildren() do
+		table.insert(alvos, b)
+	end
+	local n = 0
+	for _, m in alvos do
+		local r = m:FindFirstChild("HumanoidRootPart")
+		if r and r:IsA("BasePart") and (r.Position - raiz.Position).Magnitude < 22 then
+			local dir = (r.Position - raiz.Position).Unit
+			if derrubar(m :: Model, dir * 60 + Vector3.new(0, 55, 0)) then
+				n += 1
+			end
+		end
+	end
+	d.nocautes += n
+	d.moedas += n * (5 + d.poder * 2)
+	enviar(plr)
+end)
+
 Comprar.OnServerInvoke = function(plr: Player): any
 	local d = dados[plr]
 	if d and d.moedas >= custoPoder(d) then

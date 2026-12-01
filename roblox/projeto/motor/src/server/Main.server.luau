@@ -348,6 +348,51 @@ game:BindToClose(function()
 	end
 end)
 
+-- Fala do bicho: tenta a geração de texto do Roblox (resposta curta, sem texto do jogador); se falhar, usa a frase fixa.
+local gerador: any = nil
+pcall(function()
+	gerador = Instance.new("TextGenerator")
+	gerador.SystemPrompt =
+		"You are a cute wild animal in a kids game. Reply with ONE short, friendly sentence of at most 10 words. No questions, no personal topics."
+	gerador.Temperature = 0.9
+	gerador.Parent = workspace
+end)
+local ultimaIA = 0
+local function falar(plr: Player, lista: { string }, pt: boolean)
+	local reserva = lista[math.random(#lista)]
+	if not gerador or os.clock() - ultimaIA < 1 then -- no máximo 1 pedido por segundo no servidor
+		Fala:FireClient(plr, reserva)
+		return
+	end
+	ultimaIA = os.clock()
+	task.spawn(function()
+		local d = dados[plr]
+		local total = 0
+		if d then
+			for _, q in d.itens do
+				total += q
+			end
+		end
+		local ok, r = pcall(function()
+			return gerador:GenerateTextAsync({
+				UserPrompt = "The player just fed the group. The group has "
+					.. total
+					.. " members. Say thanks in "
+					.. (if pt then "Brazilian Portuguese" else "English")
+					.. ".",
+				MaxTokens = 30,
+			})
+		end)
+		local txt = if ok and r and type(r.GeneratedText) == "string" then r.GeneratedText else ""
+		if #txt < 2 or #txt > 90 then
+			txt = reserva
+		end
+		if plr.Parent then
+			Fala:FireClient(plr, txt)
+		end
+	end)
+end
+
 Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 	local d = dados[plr]
 	local agora = os.clock()
@@ -371,7 +416,7 @@ Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
 			Evento:Fire(plr, "alimentar")
 			local pt = string.sub(plr.LocaleId, 1, 2) == "pt"
 			local lista = if pt then Cfg.Falas.pt else Cfg.Falas.en
-			Fala:FireClient(plr, lista[math.random(#lista)])
+			falar(plr, lista, pt)
 			enviar(plr)
 			return true
 		end

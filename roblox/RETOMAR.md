@@ -80,7 +80,8 @@ python3 benchmark_local.py   # referência de outros países
 **Trabalho que dá para fazer SEM o Studio (fazer nesta ordem, em sessão nova, sem esperar o Gibson):**
 
 1. FEITO em 01/12: tutorial (`client/Tutorial.client.luau`) e presente diário com sequência de 7 dias (`server/Diario.server.luau`). Missões do dia feitas (`server/Missoes.server.luau`, `client/Missoes.client.luau`).
-2. Fala do bicho por IA: ler a documentação atual da função de texto do Roblox antes de escrever; manter resposta curta e ter as frases fixas como reserva.
+2. FEITO em 01/12: fala por IA no motor (`TextGenerator:GenerateTextAsync`, resposta curta, sem texto do jogador, frase fixa de reserva). Som feito (`client/Som.client.luau`, sons padrão do Roblox). Luta: pisão especial e avanço no soco. Sobrevivência: o jogador vira bicho e muda de espécie com o nível (`server/Especie.server.luau`).
+   **Resta sem o Studio:** mapas da luta, bando na sobrevivência. **Todo o resto depende de rodar no Studio.**
 3. FEITO em 01/12: patas, rabo, focinho e pulinho. Falta som.
 4. PRIMEIRA VERSÃO FEITA em 01/12 em `projeto/ragdoll/`: arena, soco que derruba como boneco de pano, 8 bonecos de treino, moedas, poder, placar, salvamento. Falta: mapas, poderes especiais, animação de soco, loja em Robux.
 5. PRIMEIRA VERSÃO FEITA em 01/12 em `projeto/sobrevivencia/`: fome, sede, comida, lago, níveis com crescimento, predadores, dia e noite, salvamento. Falta: o jogador virar bicho de verdade (modelo e animação), espécies, bando, mapa bonito, loja.

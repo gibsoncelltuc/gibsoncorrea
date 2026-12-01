@@ -30,7 +30,7 @@ Atualizado em 01/12/2026. Código em `projeto/motor/` (Luau, formato Rojo). **Ai
 1. Rodar no Studio e corrigir o que aparecer.
 2. Modelos de bicho de verdade (hoje são bolas com cabeça, olhos e orelhas), animação e som.
 3. Mapa com cenário, ícone e miniaturas.
-4. Fala do bicho por IA (a função de texto do Roblox), com resposta curta.
+4. Conferir no Studio a fala do bicho por IA (já escrita; se a função não estiver liberada na conta, ele usa as frases fixas).
 5. Tutorial dos primeiros 60 segundos, missões diárias, eventos.
 6. Criar os passes e produtos e pôr os ids em `src/shared/jogos/<jogo>.luau`.
 7. Jogos 2 e 3, com código próprio.

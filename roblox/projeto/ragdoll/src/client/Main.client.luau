@@ -55,7 +55,28 @@ local ci = Instance.new("UICorner")
 ci.CornerRadius = UDim.new(0, 14)
 ci.Parent = info
 
+local especial = botao(
+	if PT then "PISÃO (poder 3)" else "SLAM (power 3)",
+	Color3.fromRGB(3, 169, 244),
+	UDim2.new(1, -160, 1, -90),
+	UDim2.fromOffset(130, 60)
+)
+especial.TextSize = 15
+especial.Activated:Connect(function()
+	(RS:WaitForChild("Especial") :: RemoteEvent):FireServer()
+end)
+
+-- animação simples do soco: o personagem dá um pequeno avanço
+local function avancar()
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if raiz then
+		raiz.AssemblyLinearVelocity += raiz.CFrame.LookVector * 22
+	end
+end
+
 local function socar()
+	avancar()
 	Soco:FireServer()
 end
 bater.Activated:Connect(socar)
