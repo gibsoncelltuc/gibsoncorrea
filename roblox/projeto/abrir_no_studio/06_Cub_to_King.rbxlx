@@ -1,0 +1,530 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX110"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX109"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX106"><Properties><string name="Name">Bando</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Bando e estações. Quem anda junto (até 45 studs) se cura e corre mais; o ano tem 4 estações de 5 minutos.
+-- Script separado: apagar desliga.
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+
+local ESTACOES = {
+	{ nome = "Spring", chao = Color3.fromRGB(96, 160, 84), nevoa = 0.25 },
+	{ nome = "Summer", chao = Color3.fromRGB(150, 160, 80), nevoa = 0.2 },
+	{ nome = "Autumn", chao = Color3.fromRGB(170, 120, 60), nevoa = 0.3 },
+	{ nome = "Winter", chao = Color3.fromRGB(225, 232, 240), nevoa = 0.45 },
+}
+local chao: BasePart? = nil
+for _, p in workspace:GetChildren() do
+	if p:IsA("BasePart") and p.Size.X >= 600 then
+		chao = p
+	end
+end
+local atm = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+atm.Parent = Lighting
+
+local function placa(ch: Model): TextLabel?
+	local raiz = ch:FindFirstChild("HumanoidRootPart")
+	if not raiz then
+		return nil
+	end
+	local bg = raiz:FindFirstChild("Bando") :: BillboardGui?
+	if not bg then
+		bg = Instance.new("BillboardGui")
+		bg.Name = "Bando"
+		bg.Size = UDim2.fromOffset(120, 26)
+		bg.StudsOffset = Vector3.new(0, 5, 0)
+		bg.Parent = raiz
+		local t = Instance.new("TextLabel")
+		t.Name = "T"
+		t.Size = UDim2.fromScale(1, 1)
+		t.BackgroundTransparency = 1
+		t.Font = Enum.Font.FredokaOne
+		t.TextScaled = true
+		t.TextColor3 = Color3.fromRGB(255, 221, 87)
+		t.TextStrokeTransparency = 0.3
+		t.Parent = bg
+	end
+	return (bg :: BillboardGui):FindFirstChild("T") :: TextLabel?
+end
+
+local t = 0
+while true do
+	task.wait(2)
+	t += 2
+	local e = ESTACOES[(t // 300) % 4 + 1]
+	workspace:SetAttribute("Estacao", e.nome)
+	if chao then
+		chao.Color = chao.Color:Lerp(e.chao, 0.05) -- troca devagar
+	end
+	atm.Density = e.nevoa
+	local vivos = {}
+	for _, p in Players:GetPlayers() do
+		local ch = p.Character
+		local r = ch and ch:FindFirstChild("HumanoidRootPart")
+		local h = ch and ch:FindFirstChildOfClass("Humanoid")
+		if ch and r and r:IsA("BasePart") and h and h.Health > 0 then
+			table.insert(vivos, { ch = ch, r = r, h = h })
+		end
+	end
+	for _, a in vivos do
+		local n = 0
+		for _, b in vivos do
+			if a ~= b and (a.r.Position - b.r.Position).Magnitude < 45 then
+				n += 1
+			end
+		end
+		local rot = placa(a.ch)
+		if rot then
+			rot.Text = if n > 0 then "Pack x" .. (n + 1) else ""
+		end
+		if n > 0 then
+			a.h.Health = math.min(a.h.MaxHealth, a.h.Health + 2 * n) -- o bando cura
+		end
+		a.ch:SetAttribute("Bando", n)
+	end
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX107"><Properties><string name="Name">Especie</string><ProtectedString name="Source"><![CDATA[--!strict
+-- O jogador vira bicho: o corpo do avatar fica invisível e um bicho feito por código anda no lugar. A espécie muda com o nível.
+local Players = game:GetService("Players")
+
+local ESPECIES = {
+	{ nivel = 1, en = "Rabbit", cor = Color3.fromRGB(230, 225, 215), orelha = 1.4 },
+	{ nivel = 4, en = "Fox", cor = Color3.fromRGB(214, 110, 50), orelha = 0.7 },
+	{ nivel = 8, en = "Wolf", cor = Color3.fromRGB(110, 115, 125), orelha = 0.6 },
+	{ nivel = 13, en = "Bear", cor = Color3.fromRGB(110, 74, 48), orelha = 0.35 },
+	{ nivel = 20, en = "Lion", cor = Color3.fromRGB(222, 176, 84), orelha = 0.4 },
+}
+
+local function especieDe(nivel: number)
+	local e = ESPECIES[1]
+	for _, x in ESPECIES do
+		if nivel >= x.nivel then
+			e = x
+		end
+	end
+	return e
+end
+
+local function vestir(plr: Player)
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local ls = plr:FindFirstChild("leaderstats")
+	local nv = ls and ls:FindFirstChild("Level") :: IntValue?
+	if not ch or not raiz or not nv then
+		return
+	end
+	local e = especieDe(nv.Value)
+	local velho = ch:FindFirstChild("Bicho")
+	if velho then
+		if velho:GetAttribute("Especie") == e.en then
+			return
+		end
+		velho:Destroy()
+	end
+	for _, p in ch:GetDescendants() do
+		if (p:IsA("BasePart") or p:IsA("Decal")) and p.Name ~= "HumanoidRootPart" then
+			p.Transparency = 1
+		end
+	end
+	local m = Instance.new("Model")
+	m.Name = "Bicho"
+	m:SetAttribute("Especie", e.en)
+	local s = raiz.Size.X / 2 -- acompanha o tamanho do personagem
+	local function peca(tam: Vector3, pos: Vector3, cor: Color3, bola: boolean)
+		local p = Instance.new("Part")
+		p.Shape = if bola then Enum.PartType.Ball else Enum.PartType.Block
+		p.Size = tam * s
+		p.Color = cor
+		p.Material = Enum.Material.SmoothPlastic
+		p.CanCollide = false
+		p.Massless = true
+		p.CFrame = raiz.CFrame * CFrame.new(pos * s)
+		local w = Instance.new("WeldConstraint")
+		w.Part0, w.Part1 = raiz, p
+		w.Parent = p
+		p.Parent = m
+	end
+	local escuro = e.cor:Lerp(Color3.new(0, 0, 0), 0.3)
+	peca(Vector3.new(2.6, 2.4, 4), Vector3.new(0, -0.6, 0.4), e.cor, false)
+	peca(Vector3.one * 2.4, Vector3.new(0, 0.6, -2), e.cor, true)
+	peca(Vector3.one * 0.9, Vector3.new(0, 0.3, -3.1), e.cor:Lerp(Color3.new(1, 1, 1), 0.45), true)
+	peca(Vector3.one * 0.35, Vector3.new(0, 0.45, -3.5), Color3.new(0, 0, 0), true)
+	peca(Vector3.new(0.5, 0.5, 1.8), Vector3.new(0, -0.2, 2.9), escuro, false)
+	for _, x in { -1, 1 } do
+		peca(Vector3.one * 0.35, Vector3.new(x * 0.6, 1, -2.9), Color3.new(0, 0, 0), true)
+		peca(Vector3.new(0.5, 1.6 * e.orelha, 0.3), Vector3.new(x * 0.7, 1.6 + 0.8 * e.orelha, -1.8), escuro, false)
+		for _, z in { -1, 1 } do
+			peca(Vector3.new(0.7, 1.8, 0.7), Vector3.new(x * 0.9, -2.1, 0.4 + z * 1.3), escuro, false)
+		end
+	end
+	m.Parent = ch
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	plr.CharacterAdded:Connect(function()
+		task.wait(1.2) -- depois do tamanho ser aplicado
+		vestir(plr)
+	end)
+	local ls = plr:WaitForChild("leaderstats", 10)
+	local nv = ls and ls:WaitForChild("Level", 10)
+	if nv then
+		(nv :: IntValue).Changed:Connect(function()
+			task.wait(0.3)
+			vestir(plr)
+		end)
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX108"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Wild Survival: fome, sede, crescer comendo e bebendo, fugir do predador, dia e noite. Sem sangue.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local DSS = game:GetService("DataStoreService")
+local Lighting = game:GetService("Lighting")
+
+local Estado = Instance.new("RemoteEvent")
+Estado.Name = "Estado"
+Estado.Parent = RS
+local Usar = Instance.new("RemoteEvent")
+Usar.Name = "Usar"
+Usar.Parent = RS
+
+local okStore, Store = pcall(function()
+	return DSS:GetDataStore("sobrevivencia_v1")
+end)
+
+type Dados = { fome: number, sede: number, xp: number, nivel: number, recorde: number, vivoDesde: number }
+local dados: { [Player]: Dados } = {}
+local MAPA = 400
+
+-- mundo
+local chao = Instance.new("Part")
+chao.Anchored = true
+chao.Size = Vector3.new(MAPA * 2, 4, MAPA * 2)
+chao.Position = Vector3.new(0, -2, 0)
+chao.Material = Enum.Material.Grass
+chao.Color = Color3.fromRGB(88, 140, 78)
+chao.Parent = workspace
+local lago = Instance.new("Part")
+lago.Name = "Lago"
+lago.Anchored = true
+lago.Shape = Enum.PartType.Cylinder
+lago.Size = Vector3.new(0.6, 110, 110)
+lago.CFrame = CFrame.new(120, 0.2, -80) * CFrame.Angles(0, 0, math.rad(90))
+lago.Material = Enum.Material.Glass
+lago.Color = Color3.fromRGB(70, 150, 220)
+lago.CanCollide = false
+lago.Parent = workspace
+local sp = Instance.new("SpawnLocation")
+sp.Anchored = true
+sp.Transparency = 1
+sp.CanCollide = false
+sp.Size = Vector3.new(10, 1, 10)
+sp.Position = Vector3.new(0, 0.5, 0)
+sp.Parent = workspace
+
+local comidas = Instance.new("Folder")
+comidas.Name = "Comidas"
+comidas.Parent = workspace
+local rng = Random.new()
+local function novaComida()
+	local p = Instance.new("Part")
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.one * 2.2
+	p.Anchored = true
+	p.CanCollide = false
+	p.Material = Enum.Material.SmoothPlastic
+	p.Color = Color3.fromRGB(220, 60, 90)
+	p.Position = Vector3.new(rng:NextNumber(-MAPA + 30, MAPA - 30), 1.4, rng:NextNumber(-MAPA + 30, MAPA - 30))
+	p.Parent = comidas
+end
+for _ = 1, 90 do
+	novaComida()
+end
+for _ = 1, 60 do -- árvores simples para o mapa não ficar vazio
+	local pos = Vector3.new(rng:NextNumber(-MAPA, MAPA), 0, rng:NextNumber(-MAPA, MAPA))
+	local tronco = Instance.new("Part")
+	tronco.Anchored = true
+	tronco.Size = Vector3.new(3, 16, 3)
+	tronco.Position = pos + Vector3.new(0, 8, 0)
+	tronco.Material = Enum.Material.Wood
+	tronco.Color = Color3.fromRGB(110, 80, 54)
+	tronco.Parent = workspace
+	local copa = Instance.new("Part")
+	copa.Anchored = true
+	copa.Shape = Enum.PartType.Ball
+	copa.Size = Vector3.one * 18
+	copa.Position = pos + Vector3.new(0, 20, 0)
+	copa.Material = Enum.Material.Grass
+	copa.Color = Color3.fromRGB(60, 120, 60)
+	copa.CanCollide = false
+	copa.Parent = workspace
+end
+
+local function xpDoNivel(n: number): number
+	return 40 * n * n
+end
+
+local function enviar(plr: Player)
+	local d = dados[plr]
+	if d then
+		Estado:FireClient(plr, {
+			fome = d.fome,
+			sede = d.sede,
+			xp = d.xp,
+			nivel = d.nivel,
+			prox = xpDoNivel(d.nivel),
+			recorde = d.recorde,
+			vivo = os.time() - d.vivoDesde,
+		})
+	end
+end
+
+local function aplicarTamanho(plr: Player)
+	local d, ch = dados[plr], plr.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if d and ch and hum then
+		ch:ScaleTo(math.min(0.7 + d.nivel * 0.06, 2.2)) -- cresce com o nível
+		hum.WalkSpeed = 18 + math.min(d.nivel, 15)
+		hum.MaxHealth = 100 + d.nivel * 15
+		hum.Health = hum.MaxHealth
+	end
+end
+
+local function ganhar(plr: Player, xp: number)
+	local d = dados[plr]
+	d.xp += xp
+	while d.xp >= xpDoNivel(d.nivel) do
+		d.xp -= xpDoNivel(d.nivel)
+		d.nivel += 1
+		aplicarTamanho(plr)
+		local ls = plr:FindFirstChild("leaderstats")
+		local v = ls and ls:FindFirstChild("Level")
+		if v then
+			(v :: IntValue).Value = d.nivel
+		end
+	end
+end
+
+-- comer e beber: o servidor confere a distância
+Usar.OnServerEvent:Connect(function(plr)
+	local d, ch = dados[plr], plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not d or not raiz then
+		return
+	end
+	if (raiz.Position - lago.Position).Magnitude < 62 then
+		d.sede = math.min(100, d.sede + 35)
+		ganhar(plr, 3)
+	end
+	for _, c in comidas:GetChildren() do
+		if c:IsA("BasePart") and (c.Position - raiz.Position).Magnitude < 9 then
+			c:Destroy()
+			d.fome = math.min(100, d.fome + 30)
+			ganhar(plr, 12)
+			task.delay(20, novaComida)
+			break
+		end
+	end
+	enviar(plr)
+end)
+
+-- predador: persegue o jogador mais próximo e menor que ele; tira vida ao encostar
+local predadores = Instance.new("Folder")
+predadores.Name = "Predadores"
+predadores.Parent = workspace
+for i = 1, 5 do
+	local p = Instance.new("Part")
+	p.Name = "Predador"
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.one * 7
+	p.Anchored = true
+	p.CanCollide = false
+	p.Material = Enum.Material.SmoothPlastic
+	p.Color = Color3.fromRGB(60, 50, 60)
+	p.Position = Vector3.new(rng:NextNumber(-300, 300), 3.5, rng:NextNumber(-300, 300))
+	p:SetAttribute("Nivel", 4 + i * 3)
+	p.Parent = predadores
+end
+
+local function salvar(plr: Player)
+	local d = dados[plr]
+	if d and okStore then
+		pcall(function()
+			Store:SetAsync("u" .. plr.UserId, { xp = d.xp, nivel = d.nivel, recorde = d.recorde })
+		end)
+	end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	local v
+	if okStore then
+		pcall(function()
+			v = Store:GetAsync("u" .. plr.UserId)
+		end)
+	end
+	local d: Dados = { fome = 100, sede = 100, xp = 0, nivel = 1, recorde = 0, vivoDesde = os.time() }
+	if type(v) == "table" then
+		d.xp, d.nivel, d.recorde = tonumber(v.xp) or 0, math.max(1, tonumber(v.nivel) or 1), tonumber(v.recorde) or 0
+	end
+	dados[plr] = d
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local n = Instance.new("IntValue")
+	n.Name = "Level"
+	n.Value = d.nivel
+	n.Parent = ls
+	ls.Parent = plr
+	plr.CharacterAdded:Connect(function(ch)
+		d.fome, d.sede, d.vivoDesde = 100, 100, os.time()
+		task.wait(0.5)
+		aplicarTamanho(plr)
+		local hum = ch:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.Died:Connect(function()
+				d.recorde = math.max(d.recorde, os.time() - d.vivoDesde)
+				d.nivel = math.max(1, d.nivel - 1) -- morrer custa um nível
+				d.xp = 0
+			end)
+		end
+	end)
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	dados[plr] = nil
+end)
+game:BindToClose(function()
+	for _, p in Players:GetPlayers() do
+		salvar(p)
+	end
+end)
+
+local t = 0
+while true do
+	task.wait(0.5)
+	t += 0.5
+	Lighting.ClockTime = (8 + t / 30) % 24 -- um dia a cada 12 minutos
+	for plr, d in dados do
+		local ch = plr.Character
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if hum and raiz and hum.Health > 0 then
+			d.fome = math.max(0, d.fome - 0.35)
+			d.sede = math.max(0, d.sede - 0.5)
+			if d.fome == 0 or d.sede == 0 then
+				hum:TakeDamage(4)
+			elseif d.fome > 60 and d.sede > 60 then
+				hum.Health = math.min(hum.MaxHealth, hum.Health + 2)
+			end
+			if t % 2 == 0 then
+				ganhar(plr, 1) -- sobreviver também dá experiência
+				enviar(plr)
+			end
+		end
+	end
+	for _, p in predadores:GetChildren() do
+		local pr = p :: BasePart
+		local alvo: BasePart?, dist = nil, 140
+		for plr, d in dados do
+			local raiz = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if raiz and d.nivel < (pr:GetAttribute("Nivel") :: number) then
+				local dd = (raiz.Position - pr.Position).Magnitude
+				if dd < dist then
+					alvo, dist = raiz, dd
+				end
+			end
+		end
+		if alvo then
+			local dir = (alvo.Position - pr.Position) * Vector3.new(1, 0, 1)
+			if dir.Magnitude > 1 then
+				pr.Position += dir.Unit * 8.5 -- um pouco mais lento que o jogador
+			end
+			if dist < 7 then
+				local hum = (alvo.Parent :: Model):FindFirstChildOfClass("Humanoid")
+				if hum then
+					hum:TakeDamage(18)
+				end
+			end
+		end
+	end
+	if t % 60 == 0 then
+		for _, p in Players:GetPlayers() do
+			task.spawn(salvar, p)
+		end
+	end
+end
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX114"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX113"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX112"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX111"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Barras de fome, sede e experiência, e o botão de comer/beber (toque, clique ou tecla E). Inglês e português.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService")
+
+local plr = Players.LocalPlayer
+local Estado = RS:WaitForChild("Estado") :: RemoteEvent
+local Usar = RS:WaitForChild("Usar") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Sobrevivencia"
+gui.ResetOnSpawn = false
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function barra(i: number, nome: string, cor: Color3): (Frame, TextLabel)
+	local fundo = Instance.new("Frame")
+	fundo.Position = UDim2.fromOffset(12, 60 + i * 30)
+	fundo.Size = UDim2.fromOffset(220, 22)
+	fundo.BackgroundColor3 = Color3.fromRGB(28, 32, 44)
+	fundo.Parent = gui
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 8)
+	c.Parent = fundo
+	local cheio = Instance.new("Frame")
+	cheio.Size = UDim2.fromScale(1, 1)
+	cheio.BackgroundColor3 = cor
+	cheio.Parent = fundo
+	local c2 = c:Clone()
+	c2.Parent = cheio
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextSize = 14
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.Text = nome
+	t.ZIndex = 2
+	t.Parent = fundo
+	return cheio, t
+end
+
+local fome = barra(0, if PT then "Fome" else "Hunger", Color3.fromRGB(239, 108, 0))
+local sede = barra(1, if PT then "Sede" else "Thirst", Color3.fromRGB(33, 150, 243))
+local xp, xpTxt = barra(2, "XP", Color3.fromRGB(124, 179, 66))
+
+local usar = Instance.new("TextButton")
+usar.AnchorPoint = Vector2.new(1, 1)
+usar.Position = UDim2.new(1, -16, 1, -90)
+usar.Size = UDim2.fromOffset(150, 110)
+usar.BackgroundColor3 = Color3.fromRGB(76, 175, 80)
+usar.Font = Enum.Font.FredokaOne
+usar.TextSize = 20
+usar.TextWrapped = true
+usar.TextColor3 = Color3.new(1, 1, 1)
+usar.Text = if PT then "COMER / BEBER" else "EAT / DRINK"
+usar.Parent = gui
+local cu = Instance.new("UICorner")
+cu.CornerRadius = UDim.new(0, 16)
+cu.Parent = usar
+
+local function agir()
+	Usar:FireServer()
+end
+usar.Activated:Connect(agir)
+UIS.InputBegan:Connect(function(i, processado)
+	if not processado and i.KeyCode == Enum.KeyCode.E then
+		agir()
+	end
+end)
+
+Estado.OnClientEvent:Connect(function(e)
+	fome.Size = UDim2.fromScale(e.fome / 100, 1)
+	sede.Size = UDim2.fromScale(e.sede / 100, 1)
+	xp.Size = UDim2.fromScale(math.clamp(e.xp / e.prox, 0, 1), 1)
+	xpTxt.Text = (if PT then "Nível " else "Level ") .. e.nivel
+end)
+]]></ProtectedString></Properties></Item></Item></Item></Item></roblox>

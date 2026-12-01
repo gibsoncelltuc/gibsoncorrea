@@ -111,6 +111,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **Conta do Roblox do Gibson (01/12):** já existe, com telefone e e-mail verificados. Falta ele verificar a identidade (18+, com documento) e ligar a verificação em duas etapas. Não precisa comprar Robux agora; só a taxa de 1.000 Robux por jogo (R$ 59,00 no site) na hora de abrir cada jogo ao público mais novo.
 
+**01/12: arquivos prontos para o Studio** em `projeto/abrir_no_studio/` (9 arquivos `.rbxlx`, um por jogo, gerados por `projeto/gerar_arquivos_studio.py`). O Gibson só precisa dar dois cliques e apertar Play. Sempre que mudar código, rodar o gerador de novo antes do commit.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

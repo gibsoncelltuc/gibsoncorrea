@@ -35,7 +35,18 @@ Atualizado em 01/12/2026. Código em `projeto/motor/` (Luau, formato Rojo). **Ai
 6. Criar os passes e produtos e pôr os ids em `src/shared/jogos/<jogo>.luau`.
 7. Jogos 2 e 3, com código próprio.
 
-## Amanhã, com o Studio instalado
+## Jeito mais fácil: abrir o arquivo pronto
+
+Em `projeto/abrir_no_studio/` há um arquivo `.rbxlx` por jogo, já com todo o código dentro. Não precisa de Rojo nem de copiar script.
+
+1. Instalar o Roblox Studio e entrar na conta.
+2. Dar dois cliques no arquivo do jogo (comece pelo `01_Raise_an_Alpha.rbxlx`).
+3. Apertar Play. Mandar para o Claude o que aparecer em vermelho na janela Output.
+4. Para o salvamento funcionar: File > Publish to Roblox As (cria o jogo na conta, privado) e depois Game Settings > Security > "Enable Studio Access to API Services".
+
+Quando o código mudar, rodar `python3 gerar_arquivos_studio.py` gera os arquivos de novo.
+
+## Jeito com Rojo (para o Claude editar ao vivo)
 
 1. Instalar o Roblox Studio e entrar com a conta.
 2. Criar um jogo novo (modelo Baseplate) e apagar a Baseplate e o SpawnLocation que vêm nele.
