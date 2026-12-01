@@ -380,6 +380,18 @@ MPS.PromptGamePassPurchaseFinished:Connect(function(plr, id, comprou)
 	end
 end)
 
+-- outros scripts do servidor dão moedas por aqui (minutos de renda, com piso)
+local Dar = Instance.new("BindableEvent")
+Dar.Name = "DarMinutos"
+Dar.Parent = game:GetService("ServerScriptService")
+Dar.Event:Connect(function(plr: Player, min: number)
+	local d = dados[plr]
+	if d then
+		d.moedas += math.max(100, math.floor(rendaPorSegundo(plr) * 60 * min))
+		enviar(plr)
+	end
+end)
+
 local tique = 0
 while true do
 	task.wait(1)
