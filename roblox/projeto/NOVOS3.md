@@ -61,5 +61,5 @@ Pelos campeões são **10**: 7 da lista (4 do mundo + 3 do Brasil) + terror + 2 
 | Jogo | Pasta | Estado |
 |---|---|---|
 | 8 Noites das Lendas | `projeto/terror/` | Primeira versão escrita, sintaxe conferida |
-| 9 Resgate Selvagem | a criar | Só desenho |
+| 9 Roubo Selvagem (Heist of the Wild) | `projeto/roubo/` | Primeira versão escrita. O roubo foi mantido, com flagrante e seguro; ver `APROVACAO_E_FALHAS.md` |
 | 10 Pequenas Lendas | a criar | Só desenho |

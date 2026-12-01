@@ -101,6 +101,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **Ordem do Gibson (01/12): mais 3 jogos.** Terror, um no caminho do Steal An Egg e um no caminho do Adopt Me. Desenho em `projeto/NOVOS3.md`. Terror já tem primeira versão em `projeto/terror/` (Noites das Lendas). **Próximo a escrever:** `projeto/resgate/` (Resgate Selvagem) e `projeto/lendas/` (Pequenas Lendas). São 10 pelos campeões, 9 projetos de jogo.
 
+**Decisão do Gibson (01/12): no jogo 9 o ROUBO fica**, com flagrante e seguro para a vítima. Primeira versão em `projeto/roubo/`. Tabela de aprovação, falhas e proposta dos 10 jogos em `projeto/APROVACAO_E_FALHAS.md`; seguir "O que falta para fechar tudo". Único jogo sem código: o 10, Pequenas Lendas (`projeto/lendas/`).
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---
