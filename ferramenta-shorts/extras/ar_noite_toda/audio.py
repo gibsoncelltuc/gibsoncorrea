@@ -36,12 +36,12 @@ def S(kind):
     if kind=='alarm': t=t_(.7); g=((t%.175)<.09)*np.minimum(1,(.7-t)/.02); return (np.sin(2*np.pi*2350*t)+.4*np.sin(2*np.pi*4700*t))*g*.6
     if kind=='creak': t=t_(.45); return np.sign(np.sin(2*np.pi*(180+420*t)*t))*(np.sin(2*np.pi*27*t)>-.2)*np.sin(np.pi*t/.45)*.3+hp(rng.normal(0,1,t.size),10)*np.sin(np.pi*t/.45)*.1
     if kind=='motor': t=t_(1.8); return (np.sign(np.sin(2*np.pi*(60+25*t)*t))*.3+np.sin(2*np.pi*(180+75*t)*t)*.3+hp(rng.normal(0,1,t.size),12)*.12)*np.sin(np.pi*t/1.8)**.5*(.7+.3*np.sin(2*np.pi*14*t))
-voz=load('work/voz_fit.wav'); dub=load('work/dub20.mp3'); mus=load('../../assets_audio/backfootextended.ogg')
+voz=load('work/voz_fit.wav'); dub=load('work/dub20.mp3'); mus=load('work/musica_original.m4a')   # mesma faixa do reel de referencia (nao vai para o git)
 voz*=0.16/rms(voz[np.abs(voz)>.01])            # nivel de referencia da voz
 dub*=0.17/rms(dub[np.abs(dub)>.01])
 mix=np.zeros(N); v0=int((H+.12)*SR); mix[v0:v0+voz.size]+=voz[:N-v0]; dub=dub[:int(3.75*SR)]; d0=int(.15*SR); mix[d0:d0+dub.size]+=dub
-mus=mus[int(2*SR):int(2*SR)+N]*(0.16/rms(mus))
-g=np.full(N,.07); h=int(H*SR); g[:h]=.30; g[int(3.65*SR):h]=np.linspace(.30,.75,h-int(3.65*SR)); k=int(.3*SR); g[h:h+k]=np.linspace(.75,.07,k)   # musica: cheia no gancho, baixa sob a voz
+mus=mus[int(10.5*SR):int(10.5*SR)+N]; mus=mus*(0.16/rms(mus))   # mesmo ponto de inicio do reel (10,5 s)
+g=np.full(N,.11); h=int(H*SR); g[:h]=.50; g[int(3.65*SR):h]=np.linspace(.50,.85,h-int(3.65*SR)); k=int(.35*SR); g[h:h+k]=np.linspace(.85,.11,k)   # musica: cheia no gancho, baixa sob a voz
 fo=int(1.2*SR); g[-fo:]*=np.linspace(1,0,fo); fi=int(.05*SR); g[:fi]*=np.linspace(0,1,fi); mix+=mus*g
 fx=np.zeros(N)
 def put(kind,t,gain=1.0):
@@ -49,7 +49,7 @@ def put(kind,t,gain=1.0):
     if i<N: fx[i:j]+=s[:j-i]
 G={'pop': 2.7, 'tick': 1.0, 'click': 1.34, 'ding': 2.34, 'cash': 1.84, 'boom': 1.15, 'thud': 1.78, 'whoosh': 0.36, 'cut': 0.38, 'zap': 1.99, 'alarm': 3.27, 'creak': 2.79, 'motor': 1.58}   # ganho por efeito (pico alvo: estalos ~0,4; impactos ~0,6; voz ~0,7)
 for e in json.load(open('sfx.json')): put(e['k'],H+e['t'],G[e['k']])
-put('pop',.02,G['pop']); put('whoosh',46/30-.25,G['whoosh']*.8); put('whoosh',H-.42,G['whoosh']*1.2); put('boom',H-.02,G['boom'])
+put('whoosh',H-.42,G['whoosh']*1.2); put('boom',H-.02,G['boom'])
 np.save('work/fx.npy',fx*0.16*1.05)
 mix+=np.tanh(fx*0.16*1.05/.7)*.7   # efeitos sobrepostos nao passam de 0,7                             # efeitos ~ metade do nivel da voz
 mix=np.tanh(mix*1.9)/np.tanh(1.9)*.89           # limitador suave
