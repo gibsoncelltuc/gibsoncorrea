@@ -1,6 +1,6 @@
 -- Jogo 1 (mundo): "Raise a Wild Pack". Crie um bando de bichos selvagens que respondem.
 return {
-	Titulo = { en = "Raise a Wild Pack", pt = "Crie um Bando Selvagem" },
+	Titulo = { en = "Raise an Alpha", pt = "Crie um Alfa" },
 	Moeda = { en = "Paws", pt = "Patas" },
 	Acao = { en = "Feed the pack", pt = "Alimentar o bando" },
 	Renascer = { en = "New territory", pt = "Novo território" },

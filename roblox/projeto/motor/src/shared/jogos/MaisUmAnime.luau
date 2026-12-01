@@ -1,6 +1,6 @@
 -- Jogo 5 (Brasil): incremental de anime em português. Heróis originais, sem marca de terceiros.
 return {
-	Titulo = { en = "+1 Aura Hero", pt = "+1 Aura de Herói" },
+	Titulo = { en = "+1 Aura Legends", pt = "+1 Aura Lendária" },
 	Moeda = { en = "Aura", pt = "Aura" },
 	Acao = { en = "Train", pt = "Treinar" },
 	Renascer = { en = "Awaken", pt = "Despertar" },

@@ -1,6 +1,6 @@
 -- Jogo 2 (mundo): pescar e juntar bichos raros do mar.
 return {
-	Titulo = { en = "Fish for Rare Creatures", pt = "Pesque Bichos Raros" },
+	Titulo = { en = "Catch the Kraken", pt = "Pesque o Kraken" },
 	Moeda = { en = "Pearls", pt = "Pérolas" },
 	Acao = { en = "Cast the net", pt = "Jogar a rede" },
 	Renascer = { en = "New sea", pt = "Novo mar" },

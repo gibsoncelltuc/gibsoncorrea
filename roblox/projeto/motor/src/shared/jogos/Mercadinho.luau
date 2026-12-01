@@ -1,6 +1,6 @@
 -- Jogo 7 (Brasil): magnata de comércio do dia a dia.
 return {
-	Titulo = { en = "My Corner Market", pt = "Meu Mercadinho" },
+	Titulo = { en = "Street Food Empire", pt = "Rei do Bairro" },
 	Moeda = { en = "Coins", pt = "Reais" },
 	Acao = { en = "Serve customers", pt = "Atender clientes" },
 	Renascer = { en = "Open a new branch", pt = "Abrir filial" },

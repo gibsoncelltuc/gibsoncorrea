@@ -6,13 +6,13 @@ Atualizado em 01/12/2026. Código em `projeto/motor/` (Luau, formato Rojo). **Ai
 
 | # | Campeão | Jogo | Estado |
 |---|---|---|---|
-| 1 | Mundo: "crie um…" | Raise a Wild Pack / Crie um Bando Selvagem | Código pronto no motor (`CrieUmBicho`) |
-| 2 | Mundo: sobrevivência animal | Wild Survival, em `projeto/sobrevivencia/` | Primeira versão escrita |
-| 3 | Mundo: boneco de pano com luta | Ragdoll Arena, em `projeto/ragdoll/` | Primeira versão escrita |
-| 4 | Mundo: pescar | Fish for Rare Creatures / Pesque Bichos Raros | Código pronto no motor (`Pescaria`) |
-| 5 | Brasil: incremental | +1 Aura de Herói | Código pronto no motor (`MaisUmAnime`) |
+| 1 | Mundo: "crie um…" | Raise an Alpha / Crie um Alfa | Código pronto no motor (`CrieUmBicho`) |
+| 2 | Mundo: sobrevivência animal | Cub to King / De Filhote a Rei, em `projeto/sobrevivencia/` | Primeira versão escrita |
+| 3 | Mundo: boneco de pano com luta | Flop Fighters, em `projeto/ragdoll/` | Primeira versão escrita |
+| 4 | Mundo: pescar | Catch the Kraken / Pesque o Kraken | Código pronto no motor (`Pescaria`) |
+| 5 | Brasil: incremental | +1 Aura Legends / +1 Aura Lendária | Código pronto no motor (`MaisUmAnime`) |
 | 6 | Brasil: anime | Mesmo jogo do 5, com heróis originais (sem marca de terceiros) | Junto com o 5 |
-| 7 | Brasil: magnata | Meu Mercadinho | Código pronto no motor (`Mercadinho`) |
+| 7 | Brasil: magnata | Street Food Empire / Rei do Bairro | Código pronto no motor (`Mercadinho`) |
 
 ## O que o motor já faz
 

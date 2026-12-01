@@ -93,6 +93,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **Exclusivos já escritos (01/12), em scripts separados que podem ser apagados sem quebrar o resto:** motor `server/Extras.server.luau` + `client/Extras.client.luau` (talento Instinto sem limite, +25% por nível; cruzamento que gera filhote único a cada 10 minutos); luta `server/Regras.server.luau` + `client/Regra.client.luau` (arena muda de regra a cada 3 minutos); sobrevivência `server/Bando.server.luau` (bando que cura, 4 estações). **Ainda sem código:** peixe do dia, fusão de heróis, rua viva, replay da queda, segunda camada de renascimento, papéis no bando, mapas extras da luta.
 
+**Nomes definidos (01/12), em `projeto/NOMES.md`:** Raise an Alpha / Crie um Alfa; Catch the Kraken / Pesque o Kraken; +1 Aura Legends / +1 Aura Lendária; Street Food Empire / Rei do Bairro; Flop Fighters; Cub to King / De Filhote a Rei.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---
