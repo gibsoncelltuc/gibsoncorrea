@@ -153,8 +153,9 @@ historia aventura mundo ilha floresta guerra batalha luta crie construa sobreviv
 adivinhe palavras adedonha truco sinuca pipa queimada novo nova atualizado carioca paulista mineiro baiano nordestino sertao
 vida cria magnata imperio governo presidente prefeito transporte brasileiras assalto roubo fuga ladrao bandido tiroteio
 troca faixas resenha tropa mano cria quebrada pancadao paredao som automotivo arrancada racha borracharia'''.split())
+PT_AMBIGUO = set('terror mundo nova novo vida mano torre guerra fuga historia aventura casas simulador mercado familia batalha transporte presidente floresta ilha luta festa pesca loja chefe dono trem estrada'.split())
 PT_FRACO = set('do da dos das um uma com para pra meu minha seu sua nao voce que em no na nos nas ao aos'.split())
-ES_FORTE = set('''el la los las del y juego juegos escuela ciudad con una simulador_de espanol mexico argentina colombia peru
+ES_FORTE = set('''el la los las del y gravedad bobinas juego juegos escuela ciudad con una simulador_de espanol mexico argentina colombia peru
 chile espana latino barrio calle pueblo granja tienda carrera futbol casa_de escapa roba construye sobrevive historia_de
 vecindad colegio hermanos amigos mundo_de'''.split())
 PT_DESC = [' voce ', ' nao ', ' para ', ' com ', ' jogo', ' seu ', ' sua ', ' um ', ' uma ', 'cao ', 'coes ', ' e ', ' os ', ' as ',
@@ -170,7 +171,9 @@ def eh_pt(j):
     dpt = sum(1 for w in PT_DESC if w in d); den = sum(1 for w in EN_DESC if w in d)
     if dpt >= 6 and dpt > den + 2:
         return True
-    return pt >= 2 and pt > es and not (den >= 6 and dpt <= 2 and pt < 4)
+    amb = sum(1 for t in toks if t in PT_AMBIGUO)
+    pt = pt - amb  # palavras que tambem existem em ingles ou espanhol valem 1, nao 2
+    return pt >= 2 and pt > es
 
 
 def idade_dias(j, hoje):
