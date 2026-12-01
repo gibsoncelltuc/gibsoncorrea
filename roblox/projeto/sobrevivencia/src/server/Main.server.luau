@@ -91,18 +91,15 @@ end
 local function enviar(plr: Player)
 	local d = dados[plr]
 	if d then
-		Estado:FireClient(
-			plr,
-			{
-				fome = d.fome,
-				sede = d.sede,
-				xp = d.xp,
-				nivel = d.nivel,
-				prox = xpDoNivel(d.nivel),
-				recorde = d.recorde,
-				vivo = os.time() - d.vivoDesde,
-			}
-		)
+		Estado:FireClient(plr, {
+			fome = d.fome,
+			sede = d.sede,
+			xp = d.xp,
+			nivel = d.nivel,
+			prox = xpDoNivel(d.nivel),
+			recorde = d.recorde,
+			vivo = os.time() - d.vivoDesde,
+		})
 	end
 end
 
