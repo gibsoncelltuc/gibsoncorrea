@@ -124,12 +124,12 @@ A nota é a minha avaliação para o nosso caso: trabalho todo com IA, pouco cap
 | 2 | Creator Rewards | Automático: engajamento + 35% do que gasta quem você traz | Programa oficial, sem teto | 8 |
 | 3 | Conteúdo sobre Roblox, como funil para o jogo | Anúncio do vídeo, patrocínio, programa Video Stars | Três dos criadores pequenos que acompanhei só tiveram jogadores por causa de Shorts | 7 |
 | 4 | Anúncios dentro do jogo | Vídeo premiado e outdoors | Steal an Egg teve receita de anúncio de sete dígitos; Roblox fala em 3 a 10% da receita | 6 |
-| 5 | Itens de avatar (UGC) | 30% no Marketplace, 70% dentro do próprio jogo | Topcat (baseado no Brasil): 1,5 milhão de vendas/mês. Cryptid_Desire: 30 milhões de itens | 6 |
+| 5 | Itens de avatar (UGC) | 30% no Marketplace, 70% dentro do próprio jogo | Topcat (baseado no Brasil): 1,5 milhão de vendas/mês. Cryptic_Desire: 30 milhões de itens | 6 |
 | 6 | Serviço sob encomenda | Por tarefa ou hora, em Robux ou dólar | US$ 5 a 40 por tarefa para iniciante; US$ 30 a 120 por hora para profissional. É o que o estúdio do Reel vende | 5 |
 | 7 | Experiências para marcas | A marca paga para aparecer | 6 dos 20 maiores jogos já receberam marcas; Globo fechou o BBB no Roblox | 5 |
 | 8 | Vender o jogo | Venda total ou parcial | Blue Lock: Rivals por mais de US$ 3 milhões; Bloxburg por cerca de US$ 100 milhões | 3 agora |
 | 9 | Ferramentas para desenvolvedores | Assinatura | Rebirth, Ropilot, Lemonade e mais de 15 concorrentes; o Roblox dá a dele de graça | 3 |
-| 10 | Licenciar marca famosa | Divide a receita, 10 a 25% para o dono | Netflix, Sega, Lionsgate no catálogo de licenças; um jogo licenciado de My Little Pony entrou nos mais lucrativos em três semanas | 3 agora |
+| 10 | Licenciar marca famosa | Divide a receita, 10 a 25% para o dono | Netflix, Sega, Lionsgate e Kodansha no catálogo de licenças | 3 agora |
 
 **Fechadas para quem mora no Brasil hoje:** Creator Store (plugins e modelos em dólar) e Roblox Wallet.
 
@@ -167,7 +167,7 @@ Todos criados entre agosto e novembro de 2026. "Solo" é quando o criador é uma
 | Lifeguard Sim | Palmside Games | 12/11 | 6,0 milhões | 22,4 mil |
 | Voxel Wars | Voxel Front | 28/10 | 39,0 milhões | 20,2 mil |
 | Silent Killer Simulator | RomeX Labs | 05/11 | 9,7 milhões | 18,7 mil |
-| Barber Empire | grupo sem nome conhecido | 31/10 | 15,2 milhões | 16,3 mil |
+| Barber Empire | grupo "had to get bro right" | 31/10 | 15,2 milhões | 16,3 mil |
 | **Raise a Baby (o bebê responde)** | **lj_dude (solo)** | 01/11 | 7,8 milhões | 14,8 mil |
 | Find The Anomaly | Rick X Coda | 01/11 | 12,5 milhões | 14,3 mil |
 | Stay the Night | Piroomuyo | 17/10 | 17,1 milhões | 13,9 mil |
@@ -181,7 +181,7 @@ Todos criados entre agosto e novembro de 2026. "Solo" é quando o criador é uma
 | Proof: Cryptid Cam | LittleB Studio | 28/10 | 669 mil | 3,6 mil |
 | **Cosmic Incremental** | **FrontierDudeHoly (solo)** | 14/10 | 2,3 milhões | 3,4 mil |
 | Sell Fries! [Anomaly] | Pharting | 21/09 | 132,9 milhões | 3,4 mil |
-| Undercroft: Deckbuilder | grupo pequeno | 24/10 | 1,0 milhão | 1,0 mil |
+| Undercroft: Deckbuilder | grupo "NEVER GIVE UP!!!!" | 24/10 | 1,0 milhão | 1,0 mil |
 | Night Shift at the Zoo | Thinking Statue Games | 09/10 | 2,8 milhões | 545 |
 
 Leitura: cinco criadores solo estão nessa lista. O teto internacional é de 10 a 30 vezes o dos jogos com tema brasileiro, que ficam entre 500 e 2.300 jogadores simultâneos.
@@ -193,7 +193,7 @@ Li a transcrição de dez vídeos. São relatos, não auditoria.
 | Criador | O que fez | Resultado |
 |---|---|---|
 | Kyblox, 18 anos (vídeo de 2025) | Vários jogos em vários grupos; esconde o nicho para não ser copiado | Sacou 11,59 milhões de Robux = **US$ 40.575** por dois meses; 55 milhões de Robux em um ano |
-| Criador do Ropilot (comentado por Ram Kold) | Jogo de moda "brainrot no trem", programado 100% por IA em 4 horas | Pico de 10 mil jogadores; ~US$ 650 por dia durante 8 dias; ~US$ 13 a 16 mil no total; **morreu em duas semanas** sem atualização |
+| Criador do Ropilot (comentado por Ram Kold) | Jogo de moda "brainrot no trem", programado 100% por IA (segundo ele, em 4 horas) | Pico de 10 mil jogadores; ~US$ 650 por dia durante 8 dias; ~US$ 13 a 16 mil no total; **caiu depois desses 8 dias**, sem atualização |
 | Tap (ItsTaptify) | Jogo incremental em 2D para público mais velho, feito com Claude | Pico de **100 jogadores**, 500 mil visitas, **1,9 milhão de Robux (~US$ 7.200)**; ainda rende 92 mil Robux por mês quase sem jogadores |
 | Perstile, 16 anos | Jogo bobo feito em 1 semana com IA | 1,45 milhão de visitas, 237 mil Robux = **US$ 824** em um ano |
 | Matt The Method | "Build the North Pole", 2 semanas, programado com Gemini; divulgado só por YouTube Shorts | Pico de 30 jogadores; ~45 mil Robux (~US$ 170); recusou oferta de compra de quatro dígitos |
@@ -218,7 +218,7 @@ Andrew Lo e o estúdio Unbox Games (seção 2). No TikTok, o vídeo mais visto q
 
 ## 7. Lacunas e carências, com dados
 
-Medições feitas na busca do próprio Roblox. Internacional: 01/12/2026, por volta de 21h40 de Nova York. Brasil: 30/11/2026, 23h15 de Brasília. "Online" é o número de jogadores simultâneos no instante.
+Medições feitas na busca do próprio Roblox. Internacional: 30/11/2026, por volta de 21h40 de Nova York. Brasil: 30/11/2026, 23h15 de Brasília. "Online" é o número de jogadores simultâneos no instante.
 
 ### 7.1 Internacional
 
@@ -231,7 +231,7 @@ Cada busca devolve cerca de 43 jogos na primeira página.
 | "folklore horror" | 16 | Todos são terror genérico. **Nenhum é de folclore** |
 | "urban legends" | 5 | Todos são jogos de rua ("urban"). **Nenhum é de lenda urbana** |
 | "cryptid" | 8 | Um único jogo de criatura lendária real: Proof: Cryptid Cam, criado em 28/10, 3,6 mil online |
-| "incremental" | 16 | Quente e já cheio; dois criadores solo entre os líderes |
+| "incremental" | 16 | Quente e já cheio; um criador solo entre os líderes |
 | "strategy" | 14 | Voxel Wars com 20 mil; vários de "conquistar o mundo" criados em outubro |
 | "deckbuilder roguelike" | 6 | Categoria nascendo: 4 jogos de cartas criados de agosto a outubro, o maior com 3,2 milhões de visitas |
 
