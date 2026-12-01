@@ -77,6 +77,17 @@ python3 benchmark_local.py   # referência de outros países
 5. Publicar o jogo 1, divulgar com shorts, acompanhar em `controle_faturamento.csv`.
 6. Antes de escolher o tema seguinte, rodar o radar de novo.
 
+**Trabalho que dá para fazer SEM o Studio (fazer nesta ordem, em sessão nova, sem esperar o Gibson):**
+
+1. Tutorial dos primeiros 60 segundos e missões diárias no motor (`projeto/motor/src`).
+2. Fala do bicho por IA: ler a documentação atual da função de texto do Roblox antes de escrever; manter resposta curta e ter as frases fixas como reserva.
+3. Bichos mais bonitos feitos por código (patas, rabo, focinho, animação de pulo) e som.
+4. Jogo "boneco de pano com luta", sem sangue, em `projeto/ragdoll/` (código próprio).
+5. Jogo de sobrevivência animal em `projeto/sobrevivencia/` (código próprio).
+6. `projeto/LOJA.md`: lista de passes e produtos com preço em Robux para cada jogo.
+7. Ícone, miniaturas e roteiros de shorts de divulgação, em inglês e português.
+8. Conferir sintaxe de tudo com `npx @johnnymorganz/stylua-bin --syntax Luau --check src`, commit e push a cada item.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---
