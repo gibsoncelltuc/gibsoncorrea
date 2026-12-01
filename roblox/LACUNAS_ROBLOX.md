@@ -1,6 +1,8 @@
 # Lacunas do Roblox: demanda, oferta, idade, dinheiro, volume e lucro no bolso
 
-Versão 4, de 01/12/2026. Medição das 03h04 UTC (22h em Nova York, meia-noite em Brasília). Fonte: API pública do próprio Roblox. Dados brutos e programas em `roblox/radar/`.
+Versão 5, de 01/12/2026. Medição das 03h04 UTC (22h em Nova York, meia-noite em Brasília). Fonte: API pública do próprio Roblox. Dados brutos e programas em `roblox/radar/`.
+
+**O que mudou na versão 5:** estudo de perto de três nichos (sobrevivência animal, defesa de torre, física com boneco de pano), na seção 9, com o que cada jogo vende, aparelho, país e idade indicada. Boneco de pano com luta entra na classe A; o tema animal entra no primeiro projeto.
 
 **O que mudou na versão 4:** entrou a conta do bruto até o bolso do criador, em dólar e em real, na seção 8. Todos os valores em dólar das outras seções são brutos.
 
@@ -202,17 +204,18 @@ A coluna de dinheiro é a estimativa pela posição no ranking oficial.
 | 1 | **"Crie um…" com personagem que responde** (bebê, bicho, colônia) | 18 | 7 a 14, celular | 4 dos 11 jogos novos já estão entre os 478 (36%, a melhor taxa): Raise a Baby (74º, cerca de US$ 190 mil/mês, criador solo), Raise A Catboy (79º, US$ 180 mil), Raise an Ant Colony (128º, US$ 110 mil) |
 | 2 | **Pescar e capturar bichos raros** | 60 | 7 a 14, celular | 6 dos 33 novos entraram (18%): Fish for Secret Animals (82º com 29 dias, US$ 170 mil), Net a Fish (122º com 47 dias, US$ 115 mil) |
 | 3 | **"Jogue X para…"** (comida para animais, semente, flecha) | 57 | 7 a 13, celular | 8 dos 52 novos entraram (15%), mediana de US$ 76 mil. Throw Food em 7º (US$ 2 milhões). Está enchendo: 52 jogos novos em 120 dias |
+| 4 | **Boneco de pano com luta, poderes ou progressão** | 24 | 8 a 15, celular e console | 4 dos 21 novos entraram (19%), entre US$ 53 mil e 286 mil brutos. Onda de poucas semanas; detalhes na seção 9 |
 
 ### Classe B: dinheiro alto por jogo, porta estreita e obra pesada
 
 | # | Nicho | Jogos ativos | Idade | Prova de dinheiro |
 |---|---|---|---|---|
-| 4 | Sobrevivência animal | 17 | 9 a 16 | FERAL, criado em 19/10, já é o 22º (US$ 640 mil/mês). Prior Extinction fatura US$ 330 mil com 2 mil jogadores. No subgênero inteiro, só 2 jogos novos entraram |
-| 5 | Defesa de torre | 69 | 12 a 20 | US$ 62 mil por jogo sem contar o líder, o melhor de todos. Só 2 novos entraram (Cameraman TD em 45º, US$ 310 mil) |
-| 6 | Tiro | 138 | 15 a 24+ | Maior gasto por pessoa, mas 89% é do RIVALS. Exige rede e antitrapaça |
-| 7 | Esporte de simulação | 15 no vôlei | 12 a 20 | Volleyball Legends em 26º (US$ 540 mil). A versão "com truque" rende pouco: Volley Bomb tem 12 mil jogadores e está em 450º. Em esportes, 5 de 98 novos entraram |
-| 8 | RPG por turnos | 17 | 13 a 24, computador | Gasta bem por pessoa, mas o gênero inteiro fatura US$ 232 mil/mês. 1 novo entrou (Fallen Lineage, 176º, US$ 80 mil) |
-| 9 | Moda com julgamento | 49 | meninas de 9 a 17 | 82% é do Dress To Impress. 1 de 22 novos entrou (Evermore High, 162º, US$ 86 mil) |
+| 5 | Sobrevivência animal | 69 com o subgênero inteiro | 9 a 16, console | O jogador que mais paga dos três estudados (US$ 28 mil por 1.000). FERAL, criado em 19/10, já é o 22º (US$ 640 mil/mês). 3 dos 13 novos entraram. Servidor de 55 jogadores e bichos animados: obra pesada |
+| 6 | Defesa de torre | 70 | 12 a 20, computador | US$ 61 mil por jogo sem contar o líder, o melhor de todos. Só 2 dos 21 novos entraram (Cameraman TD em 45º, US$ 310 mil). Vive de sorteio; fraco no Brasil |
+| 7 | Tiro | 138 | 15 a 24+ | Maior gasto por pessoa, mas 89% é do RIVALS. Exige rede e antitrapaça |
+| 8 | Esporte de simulação | 15 no vôlei | 12 a 20 | Volleyball Legends em 26º (US$ 540 mil). A versão "com truque" rende pouco: Volley Bomb tem 12 mil jogadores e está em 450º. Em esportes, 5 de 98 novos entraram |
+| 9 | RPG por turnos | 17 | 13 a 24, computador | Gasta bem por pessoa, mas o gênero inteiro fatura US$ 232 mil/mês. 1 novo entrou (Fallen Lineage, 176º, US$ 80 mil) |
+| 10 | Moda com julgamento | 49 | meninas de 9 a 17 | 82% é do Dress To Impress. 1 de 22 novos entrou (Evermore High, 162º, US$ 86 mil) |
 
 ### Classe B de volume: muito dinheiro, cópias demais
 
@@ -229,9 +232,11 @@ A coluna de dinheiro é a estimativa pela posição no ranking oficial.
 | Provador e compras de avatar | Nenhum jogo entre os 478, nem o de 61 mil jogadores. O ranking pode não contar a comissão de itens, então fica em dúvida |
 | Tabuleiro e cartas clássicos | Nenhum jogo entre os 478 |
 | Palavras e quiz | Nenhum jogo entre os 478 |
-| Física e boneco de pano | O jogador mais barato: US$ 2 mil por 1.000 simultâneos. 8 de 128 novos entraram; Hyper Realistic Ragdoll, com 68 mil jogadores, está em 64º (US$ 220 mil) |
+| Boneco de pano livre (playground) e outros de física | O jogador mais barato: US$ 1 mil a 3 mil por 1.000 simultâneos. 8 de 158 novos entraram; Hyper Realistic Ragdoll, com 72 mil jogadores, está em 64º (US$ 220 mil) |
 | Anomalia e turno da noite | Find The Anomaly tem 13 mil jogadores e está em 366º (US$ 38 mil) |
 | Obby, minijogos | Nenhum obby clássico entre os 478 |
+
+**Correção da versão 5:** eu tinha posto toda a física na classe C. Separando por tipo, o boneco de pano com luta ou poderes paga quase cinco vezes mais por jogador que o playground livre e tem 19% de entrada; sobe para a classe A.
 
 **Correções da versão 3, pela conta de volume:**
 
@@ -287,7 +292,7 @@ A concorrência nos itens 1 e 2 é o jogo estrangeiro, que em geral já chega co
 
 ### Frente internacional (é onde está o dinheiro)
 
-**Primeiro jogo: "Crie um…" com personagem que responde por IA.** Mantido, e a conta de volume reforça.
+**Primeiro jogo: "Crie um…" com personagem que responde por IA, com tema de bicho selvagem.** Mantido; a conta de volume reforça e o estudo da seção 9 aponta o tema.
 
 - É gênero de volume (magnata e roleplay de vida) e é o formato com a melhor taxa de entrada: 4 de 11 jogos novos já faturam entre US$ 30 mil e 190 mil por mês.
 - Poucos concorrentes (18). Público de 7 a 14 anos no celular, a maior massa do Roblox.
@@ -296,7 +301,7 @@ A concorrência nos itens 1 e 2 é o jogo estrangeiro, que em geral já chega co
 
 **Segundo jogo: outro formato de massa no mesmo motor.** Mudou. Antes era RPG por turnos.
 
-- Pescar e capturar bichos raros, ou "jogue X para…": o que estiver subindo no radar na semana do lançamento.
+- Pescar e capturar bichos raros, "jogue X para…" ou boneco de pano com luta: o que estiver subindo no radar na semana do lançamento.
 - Motivo: no gênero de volume o dinheiro troca de jogo a cada poucos meses. Ganha quem lança em série, com o mesmo motor (coletar, melhorar, renascer, trocar) e tema novo.
 - RPG por turnos fica para depois, como aposta de nicho.
 
@@ -403,7 +408,113 @@ Jogo mundial, US$ 55 mil brutos no mês, pessoa física.
 
 ---
 
-## 9. Sobre a meta de top 20 do mundo
+## 9. Três nichos de perto: sobrevivência animal, defesa de torre e física com boneco de pano
+
+Pergunta: esses três são os que mais pagam? **Dois sim, um não.** Sobrevivência animal e defesa de torre são os que mais pagam por jogador. Física com boneco de pano é o que menos paga por jogador, mas é onde mais jogo novo está entrando agora. Tabelas completas, com todos os jogos, em `radar/RELATORIO_3_NICHOS.md`.
+
+Aqui o nicho é o subgênero oficial mais os jogos cujo nome bate com o tema. Para cada jogo do ranking li, pela API pública, os passes e produtos à venda com preço e a idade indicada.
+
+### Comparação
+
+| | Sobrevivência animal | Defesa de torre | Física e boneco de pano | Magnata (referência) |
+|---|---|---|---|---|
+| Jogos ativos | 69 | 70 | 279 | 810 |
+| Jogos no ranking de faturamento | 12 | 15 | 17 | 62 |
+| Volume bruto por mês | US$ 2,1 mi | US$ 6,6 mi | US$ 1,8 mi | US$ 13,8 mi |
+| **Cada 1.000 jogadores valem** | **US$ 28 mil** | **US$ 23 mil** | **US$ 5 mil** | US$ 10 mil |
+| Por jogo ativo, sem o líder | US$ 22 mil | US$ 61 mil | US$ 5 mil | US$ 8 mil |
+| Jogos novos ativos (até 120 dias) | 13 | 21 | 197 | 479 |
+| **Novos que entraram no ranking** | **3 (23%)** | 2 (10%) | 15 (8%) | 42 (9%) |
+| Mediana bruta de quem entrou | US$ 109 mil | US$ 311 mil | US$ 54 mil | US$ 55 mil |
+| Mediana no bolso de quem entrou | US$ 77 mil = R$ 428 mil | US$ 218 mil = R$ 1,22 mi | US$ 38 mil = R$ 211 mil | US$ 39 mil = R$ 215 mil |
+| Dinheiro do nicho em jogo novo | 38% | 6% | 96% | 33% |
+| Dinheiro em jogos com 2+ anos | 61% | 71% | 4% | 2% |
+| Jogos do ranking com mais de 5 anos | 6 | 2 | 1 | 3 |
+| Aparelho em que fatura acima da média | console (2,0) | computador (1,8) | console (1,3) e celular (1,1) | celular (1,2) |
+| Brasil (1 = média do mundo) | 1,0 | 0,6 | 0,7 | 1,5 |
+| Jogadores por servidor | 55 | 30 | 6 | 6 |
+| Produtos à venda por jogo | 40 | 138 | 32 | 132 |
+| Preço mediano do produto | 197 Robux | 500 Robux | 99 Robux | 212 Robux |
+| Jogos com item de 5.000+ Robux | 33% | 87% | 29% | 59% |
+| Aprovação do público | 87% | 94% | 89% (81% no nicho todo) | 95% |
+| Idade indicada | leve 8, mínima 4 | mínima 14, leve 1 | leve 11, moderada 4, mínima 2 | mínima 17, leve 5 |
+
+As medianas de quem entrou saem de 3, 2 e 15 jogos. As duas primeiras são amostra pequena.
+
+### Sobrevivência animal
+
+| Posição | Jogo | Jogadores | Idade | Bruto por mês | No bolso | US$ por 1.000 jogadores |
+|---|---|---|---|---|---|---|
+| 22ª | FERAL | 11.897 | 43 dias | US$ 636 mil | US$ 446 mil = R$ 2,49 mi | US$ 53 mil |
+| 28ª | Creatures of Sonaria | 18.419 | 6 anos | US$ 500 mil | US$ 351 mil = R$ 1,95 mi | US$ 27 mil |
+| 42ª | Prior Extinction | 2.108 | 5 anos | US$ 333 mil | US$ 234 mil = R$ 1,30 mi | US$ 158 mil |
+| 124ª | Dinosaur Simulator | 774 | 11 anos | US$ 113 mil | US$ 79 mil = R$ 442 mil | US$ 146 mil |
+| 128ª | Raise an Ant Colony | 4.073 | 43 dias | US$ 109 mil | US$ 77 mil = R$ 428 mil | US$ 27 mil |
+| 250ª | Cambria - Creature Survival | 2.511 | 31 dias | US$ 56 mil | US$ 39 mil = R$ 220 mil | US$ 22 mil |
+
+- **Público pequeno e fiel, que paga muito.** Prior Extinction fatura com 2 mil jogadores o que um magnata precisa de 30 mil para faturar. Metade dos jogos do ranking tem mais de 5 anos.
+- **Console pesa:** FERAL é o 10º do ranking de console e Prior Extinction, o 8º.
+- **O que vendem:** espécies e peles de bicho (FERAL: nada acima de 799 Robux) e moeda do jogo. Os antigos têm pacotes de até 99.999 Robux para colecionador.
+- **Porta:** 3 dos 13 jogos novos entraram, a melhor taxa dos três nichos.
+- **Dificuldade alta:** servidor com 55 jogadores, mapa grande, bichos de quatro patas com animação. É o mais pesado dos três para um criador solo.
+
+### Defesa de torre
+
+| Posição | Jogo | Jogadores | Idade | Bruto por mês | No bolso |
+|---|---|---|---|---|---|
+| 6ª | Anime Adventures | 60.391 | 5 anos | US$ 2,33 mi | US$ 1,64 mi = R$ 9,11 mi |
+| 10ª | Anime Crusaders X | 108.917 | 1,5 ano | US$ 1,40 mi | US$ 982 mil = R$ 5,47 mi |
+| 15ª | Toilet Tower Defense | 38.915 | 3,5 anos | US$ 933 mil | US$ 654 mil = R$ 3,65 mi |
+| 17ª | Tower Defense Simulator | 13.918 | 7,5 anos | US$ 824 mil | US$ 577 mil = R$ 3,22 mi |
+| 45ª | Cameraman Tower Defense | 11.846 | 97 dias | US$ 311 mil | US$ 218 mil = R$ 1,22 mi |
+| 227ª | Dragon Tower Defense | 1.350 | 43 dias | US$ 62 mil | US$ 43 mil = R$ 242 mil |
+
+- **É o que mais sobra por jogo (US$ 61 mil sem o líder), e o mais fechado:** 71% do dinheiro está em jogos com mais de 2 anos e só 2 dos 21 novos entraram.
+- **Quem fatura são os de anime, de meme e os clássicos.** Os outros 46 jogos de defesa de torre juntos fazem US$ 129 mil por mês.
+- **Vive de sorteio e de baleia:** mediana de 138 produtos à venda por jogo, 87% têm item de 5.000 Robux ou mais (uns US$ 50), e o mais vendido é "reroll" de atributo e invocação de unidade. Todos os 15 vendem sorte.
+- **Fraco no Brasil (0,6) e forte no computador (1,8).** Duas explicações possíveis: o Brasil joga mais no celular, e a lei brasileira proíbe sorteio pago para menores.
+- **Dificuldade alta:** dezenas de unidades com modelo e animação, balanceamento e atualização toda semana.
+
+### Física e boneco de pano
+
+| Tipo | Jogos ativos | Jogadores | No ranking | Volume por mês | US$ por 1.000 jogadores | Novos ativos | Novos que entraram |
+|---|---|---|---|---|---|---|---|
+| **Boneco de pano com luta, poderes ou progressão** | 24 | 45 mil | 5 | US$ 615 mil | **US$ 14 mil** | 21 | **4 (19%)** |
+| Batida de carro e avião | 34 | 60 mil | 3 | US$ 585 mil | US$ 10 mil | 18 | 3 (17%) |
+| Boneco de pano livre (playground, experimento) | 136 | 205 mil | 8 | US$ 536 mil | US$ 3 mil | 114 | 8 (7%) |
+| Outros de física | 85 | 81 mil | 1 | US$ 46 mil | US$ 1 mil | 44 | 0 |
+
+| Posição | Jogo | Jogadores | Idade | Bruto por mês | No bolso | US$ por 1.000 jogadores |
+|---|---|---|---|---|---|---|
+| 29ª | BloxNG (batida de carro) | 24.605 | 49 dias | US$ 483 mil | US$ 339 mil = R$ 1,89 mi | US$ 20 mil |
+| 49ª | Mechs vs Kaiju's Ragdoll | 6.943 | 25 dias | US$ 286 mil | US$ 200 mil = R$ 1,12 mi | US$ 41 mil |
+| 64ª | Hyper Realistic Ragdoll | 71.823 | 33 dias | US$ 219 mil | US$ 154 mil = R$ 855 mil | US$ 3 mil |
+| 93ª | Realistic Ragdoll MMA | 7.680 | 26 dias | US$ 151 mil | US$ 106 mil = R$ 589 mil | US$ 20 mil |
+| 150ª | Defeat Ragdolls for Powers | 5.012 | 22 dias | US$ 93 mil | US$ 66 mil = R$ 365 mil | US$ 19 mil |
+| 346ª | Crash Engine | 19.349 | 14 dias | US$ 40 mil | US$ 29 mil = R$ 159 mil | US$ 2 mil |
+
+- **O jogador mais barato dos três:** US$ 5 mil por 1.000, metade do magnata. Os US$ 220 mil da tabela anterior são de um jogo só, com 72 mil jogadores.
+- **É uma onda de outubro e novembro.** Dos 17 jogos do ranking, 15 têm menos de 65 dias. 96% do dinheiro do nicho está em jogo novo.
+- **O tipo de jogo muda tudo.** Boneco de pano com luta ou poderes rende US$ 14 mil por 1.000 jogadores; o playground livre, US$ 3 mil. Mesmo boneco, quase cinco vezes mais dinheiro por jogador.
+- **Já está lotando:** 197 jogos novos em 120 dias, 114 deles playground livre. Há jogos com 6 mil a 11 mil jogadores fora do ranking.
+- **Sangue corta público.** 4 dos 17 têm idade indicada "moderada". Conta infantil (5 a 8 anos) e quem não fez a checagem de idade só abrem jogos "mínima" e "leve".
+- **É o mais fácil de fazer dos três:** servidor de 6 jogadores, 32 produtos, itens baratos.
+
+### Cruzamento com o primeiro projeto
+
+- Procurei jogos do formato "crie um…" com tema dos três nichos. **Só um está no ranking: Raise an Ant Colony**, com 43 dias, na 128ª posição (US$ 109 mil brutos, US$ 77 mil no bolso), com só 5 passes e 22 produtos.
+- Não achei "crie um…" de lobo, dinossauro, dragão ou felino com 300+ jogadores.
+- **Leitura:** o formato com a melhor taxa de entrada ("crie um…") e o público que mais paga por jogador (bicho selvagem, forte no console) quase não foram combinados. É um caso só; indica direção, não prova.
+
+### O que muda
+
+- **Primeiro projeto:** continua "crie um…" com personagem que responde por IA. O tema passa a ser bicho selvagem (matilha, dinossauro ou colônia). Fica com a facilidade do magnata e mira o público de sobrevivência animal.
+- **Candidato a segundo projeto:** boneco de pano com luta ou poderes, sem sangue (idade "leve"). É rápido de fazer e está com a porta aberta, mas a onda tem poucas semanas e pode fechar antes do lançamento.
+- **Defesa de torre e sobrevivência animal completa** ficam para quando houver equipe ou um motor pronto. Pagam bem porque são difíceis.
+
+---
+
+## 10. Sobre a meta de top 20 do mundo
 
 - Top 20 em jogadores hoje pede uns 45 mil simultâneos. Top 20 em faturamento pede a 20ª posição do ranking, algo como US$ 700 mil por mês.
 - Jogos novos chegaram lá em 2026: FERAL entrou em 22º de faturamento em seis semanas; Throw Food For Animals, em 7º em dez semanas.
@@ -412,7 +523,7 @@ Jogo mundial, US$ 55 mil brutos no mês, pessoa física.
 
 ---
 
-## 10. Limites
+## 11. Limites
 
 - O dólar por posição é estimativa minha a partir de totais oficiais; pode errar para mais ou para menos em 50%. A ordem das posições é do Roblox.
 - A calibração usa pagamento por criador, e um criador pode ter vários jogos. Por jogo, o valor tende a ser um pouco menor.
@@ -427,7 +538,7 @@ Jogo mundial, US$ 55 mil brutos no mês, pessoa física.
 
 ---
 
-## 11. Como repetir
+## 12. Como repetir
 
 ```
 cd roblox/radar
@@ -437,12 +548,13 @@ python3 dinheiro.py          # RELATORIO_DINHEIRO.md (ranking de faturamento)
 python3 volume.py            # RELATORIO_VOLUME.md (volume total, jogos novos, formatos de massa)
 python3 bolso.py             # RELATORIO_BOLSO.md (do bruto ao bolso, em dólar e em real)
 python3 bolso.py 5000        # a conta de um valor bruto qualquer, em dólar por mês
+python3 nichos.py coletar    # RELATORIO_3_NICHOS.md (lê passes, produtos e idade indicada; uns 5 minutos)
 python3 benchmark_local.py   # referência de outros países
 ```
 
 ---
 
-## 12. Fontes
+## 13. Fontes
 
 - Dados de jogos e rankings: APIs públicas do Roblox (apis.roblox.com/explore-api, apis.roblox.com/search-api, games.roblox.com), 01/12/2026.
 - Idade dos usuários: https://about.roblox.com/newsroom/2026/02/moving-beyond-self-reported-age
@@ -461,5 +573,7 @@ python3 benchmark_local.py   # referência de outros países
 - Simples Nacional, fator R e tabelas: https://www.barbieriadvogados.com/fator-r-no-simples-nacional-como-reduzir-a-tributacao-de-15-5-para-6/
 - Lucros acima de R$ 50 mil por mês no Simples: https://www.barbieriadvogados.com/simples-nacional-tributacao-dividendos/
 - IOF no câmbio em 2026: https://www.barbieriadvogados.com/iof/
+- Passes, produtos e idade indicada de cada jogo: apis.roblox.com (game-passes, developer-products, experience-guidelines-api), 01/12/2026.
+- Idade indicada e contas infantis: https://en.help.roblox.com/hc/en-us/articles/8862768451604-Content-Maturity-Ratings e https://about.roblox.com/newsroom/2026/04/introducing-roblox-kids-and-select-accounts
 - Dólar de 30/11/2026: https://www.infomoney.com.br/mercados/dolar-hoje-abertura-fechamento-comercial-turismo-30112026/
 - Dados do Brasil: https://www.bloomberglinea.com.br/tech/por-que-o-brasil-se-tornou-a-prioridade-global-da-roblox-depois-dos-estados-unidos/
