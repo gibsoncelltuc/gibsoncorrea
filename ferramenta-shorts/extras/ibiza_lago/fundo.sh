@@ -10,7 +10,7 @@ drone(){ ffmpeg -v error -y -ss $1 -i $D -vf "setpts=PTS/1.6,fps=30,$ZP" -frames
 her 0 5.2 150 b0
 drone 0 153 b1
 drone 19 171 b2
-drone 41 177 b3
+drone 41 186 b3
 # praia: fundo desfocado + cartao nitido (so a parte de cima do video, sem os adesivos do story)
 ffmpeg -v error -y -ss 2 -i $P -filter_complex "[0:v]fps=30,split[a][b];[a]scale=1080:1937:flags=lanczos,crop=1080:1920,gblur=sigma=24,eq=brightness=-0.10:saturation=1.2[bg];[b]crop=464:500:0:28,scale=980:1056:flags=lanczos,unsharp=5:5:0.8,eq=saturation=1.2:contrast=1.05[fg];[bg][fg]overlay=50:400,setsar=1" -frames:v 195 $ENC work/b4.mp4
 drone 51 78 b5

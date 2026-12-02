@@ -1,6 +1,6 @@
 // renderiza a camada (PNG com transparencia, 30 fps) e ja compoe sobre work/fundo.mp4 -> work/video.mp4 (sem audio); grava sfx.json
 import { chromium } from 'playwright'; import { spawn } from 'child_process'; import fs from 'fs';
-const N = 1464;
+const N = 1473;
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-i', 'work/fundo.mp4', '-f', 'image2pipe', '-c:v', 'png', '-framerate', '30', '-i', '-', '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]', '-map', '[v]', '-frames:v', String(N), '-r', '30', '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', 'work/video.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('pageerror', e => { console.log('ERRO', e.message); process.exit(1) });

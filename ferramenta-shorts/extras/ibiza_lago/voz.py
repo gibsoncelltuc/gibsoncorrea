@@ -4,8 +4,8 @@ os.environ.setdefault("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt")
 VOICE, RATE = "pt-BR-ThalitaMultilingualNeural", "+12%"
 async def one(f):
     kw = dict(rate=RATE, proxy=os.environ.get("HTTPS_PROXY"))
-    try: c = edge_tts.Communicate(f["txt"], VOICE, boundary="WordBoundary", **kw)
-    except TypeError: c = edge_tts.Communicate(f["txt"], VOICE, **kw)
+    try: c = edge_tts.Communicate(f.get("tts", f["txt"]), VOICE, boundary="WordBoundary", **kw)
+    except TypeError: c = edge_tts.Communicate(f.get("tts", f["txt"]), VOICE, **kw)
     words = []
     with open(f"work/{f['id']}.mp3", "wb") as out:
         async for ch in c.stream():

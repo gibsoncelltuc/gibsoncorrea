@@ -1,6 +1,6 @@
 # trilha do video Ibiza do Lago (48,8 s): voz real da Wellen (abertura e chamada) + bonequinha (voz neural) + musica + efeitos
 import json, subprocess, numpy as np, wave
-SR=48000; DUR=48.8; N=int(DUR*SR); D=json.load(open('work/d.json')); SEG=D['seg']; F0=D['f0']
+SR=48000; D=json.load(open('work/d.json')); SEG=D['seg']; F0=D['f0']; DUR=D['dur']; N=int(DUR*SR)
 def load(path,ss=None,t=None):
     cmd=['ffmpeg','-v','error']+(['-ss',str(ss)] if ss is not None else [])+(['-t',str(t)] if t else [])+['-i',path,'-f','f32le','-ac','1','-ar',str(SR),'-']
     return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout,dtype=np.float32).astype(np.float64)
@@ -23,8 +23,9 @@ for f,t0 in F0.items():
 mus=load('work/musica_original.m4a',10.5,DUR+1)[:N]; mus*=0.16/rms(mus)
 g=np.zeros(N); T=np.arange(N)/SR
 def ramp(t0,t1,a,b): m=(T>=t0)&(T<t1); g[m]=a+(b-a)*(T[m]-t0)/(t1-t0)
-ramp(4.7,5.2,0,.30); ramp(5.2,5.45,.30,.17); g[(T>=5.45)&(T<30.55)]=.17; ramp(30.55,30.95,.17,0)
-ramp(40.5,41.0,0,.17); g[(T>=41.0)&(T<46.8)]=.17; ramp(46.8,47.3,.17,.5); g[(T>=47.3)&(T<48.0)]=.5; ramp(48.0,48.8,.5,0)
+E=SEG['ela'][0]; Fm=SEG['fim'][0]
+ramp(4.7,5.2,0,.30); ramp(5.2,5.45,.30,.17); g[(T>=5.45)&(T<E-.25)]=.17; ramp(E-.25,E+.15,.17,0)
+ramp(Fm-.3,Fm+.2,0,.17); g[(T>=Fm+.2)&(T<Fm+6.2)]=.17; ramp(Fm+6.2,Fm+6.7,.17,.5); g[(T>=Fm+6.7)&(T<DUR-.8)]=.5; ramp(DUR-.8,DUR,.5,0)
 mix+=mus*g
 fx=np.zeros(N)
 for e in json.load(open('sfx.json')):
