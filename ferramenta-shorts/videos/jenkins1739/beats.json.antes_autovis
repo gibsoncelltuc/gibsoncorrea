@@ -239,7 +239,7 @@
   {
    "shot": "two",
    "who": [
-    "CAP:0:angry",
+    "CAP:0:angry:sword",
     "JEN:0:scared"
    ],
    "interacao": "empurrar",
@@ -271,8 +271,11 @@
     "sentido": "afirmativa",
     "passos": [
      {
-      "faz": "mostra",
-      "na": "cortou"
+      "quem": 0,
+      "faz": "golpe",
+      "alvo": 1,
+      "na": "cortou",
+      "forcar": true
      }
     ]
    },
@@ -509,8 +512,11 @@
    },
    "cx": 0.0,
    "cz": -0.6,
-   "d0": 12.1,
-   "d1": 11.5
+   "d0": 6.5,
+   "d1": 5.5,
+   "quadro_manual": true,
+   "impact": false,
+   "shot_lock": true
   },
   {
    "shot": "two",

@@ -271,11 +271,8 @@
     "sentido": "afirmativa",
     "passos": [
      {
-      "quem": 0,
-      "faz": "golpe",
-      "alvo": 1,
-      "na": "cortou",
-      "forcar": true
+      "faz": "mostra",
+      "na": "cortou"
      }
     ]
    },
@@ -514,7 +511,9 @@
    "cz": -0.6,
    "d0": 6.5,
    "d1": 5.5,
-   "quadro_manual": true
+   "quadro_manual": true,
+   "impact": false,
+   "shot_lock": true
   },
   {
    "shot": "two",
