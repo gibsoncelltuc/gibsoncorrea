@@ -58,27 +58,27 @@ Voz: pt-BR-AntonioNeural +20% | Clima do video: playful | Cenario base: loc_cida
 
 ## Cena b6  (~2.8 s)
 - Narracao: O nome disso é oidashi-beya: sala de expulsão.
-- Som ambiente: silencio/sala
+- Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
 - Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: -
 - Efeito visual marcado: -
 - Texto na tela: OIDASHI-BEYA
-- Funcao na historia: desenvolvimento
+- Funcao na historia: GRANDE MOMENTO
 
 ## Cena b7  (~3.8 s)
 - Narracao: A empresa não te demite. Ela espera você pedir pra sair.
-- Som ambiente: silencio/sala
+- Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
 - Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: -
 - Efeito visual marcado: -
 - Texto na tela: -
-- Funcao na historia: desenvolvimento
+- Funcao na historia: GRANDE MOMENTO
 
 ## Cena b8  (~4.1 s)
 - Narracao: Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: -
-- Efeito + som nas palavras-chave: -
+- Efeito + som nas palavras-chave: ilegal -> ring + som de alerta
 - Efeito visual marcado: -
 - Texto na tela: -
 - Funcao na historia: desenvolvimento

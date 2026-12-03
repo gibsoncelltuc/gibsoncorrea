@@ -1,9 +1,9 @@
-# LISTA UNICA DE REVISAO - salaexpulsao  (refacoes ate agora: 0; limite: 1)
+# LISTA UNICA DE REVISAO - salaexpulsao  (refacoes ate agora: 2; limite: 1)
 
 Regra: olhar o storyboard/frase_a_frase INTEIRO e completar esta lista toda ANTES de devolver. Quem refaz corrige todos os itens de uma vez.
 
 ## Achados automaticos (ferramenta)
-- nenhum
+1. SUSPEITA b5: a frase acontece AO AR LIVRE (na rua) e a cena esta dentro de uma sala
 
 ## Achados do olho (uma linha por frase: OK ou DEFEITO + o que fazer)
 - f0 "No Japão,": 

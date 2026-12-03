@@ -6,7 +6,7 @@ Raio-X do roteiro: o que este video precisa ter de referencia ANTES de modelar, 
 - Epoca: 2013 | Lugar: escritorios de grandes empresas japonesas (Toquio), anos 2010 | Quando: anos 2010, de dia, horario comercial
 - HEROIS (objeto): kit/mesa_vazia
 - HEROIS (personagens): KEN, CHE
-- Cenarios: interior escritorio, loc_cidade
+- Cenarios: interior escritorio, interior rua_toquio, interior tribunal
 - Proibido pela epoca: barril, caixote de madeira, canhao antigo, caravela, carro antigo, carro dos anos 50, carroca, castical, encouracado, escudo, feno/espantalho, fragata a vela, galera a remo, lampiao, navio a vapor, navio a vapor de guerra, navio a vela, tambor de guerra
 - Tamanho real aplicado: nenhum objeto precisou de ajuste
 
@@ -26,8 +26,6 @@ objeto | relogio de parede | office wall clock / relogio de parede / relogio de 
 objeto | caixa de papelao | cardboard box office belongings / caixa de papelao / caixa de papelao 2013 | Cardboard box with office supplies.jpg (referencias/salaexpulsao/prints/caixa_de_papelao_071870.jpg); The Sower - cardboard and Pencil - Vincent van Gog (referencias/salaexpulsao/prints/caixa_de_papelao_09d6da.jpg); The Cardboard Lover.jpg (referencias/salaexpulsao/prints/caixa_de_papelao_ffe834.jpg)
 objeto | livro da lei trabalhista | livro da lei trabalhista / livro da lei trabalhista 2013 | Cute little boy in Ekushe book fair Bangladesh.jpg (referencias/salaexpulsao/prints/livro_da_lei_trabalhista_d09dc5.jpg); Capa livro Direito Trabalhista.png (referencias/salaexpulsao/prints/livro_da_lei_trabalhista_0a1b75.jpg)
 objeto | computador | computador / computador 2013 | ATX Computer cases, back view.jpg (referencias/salaexpulsao/prints/computador_45a2ce.jpg); Camera zoom burst on a Microsoft computer keyboard (referencias/salaexpulsao/prints/computador_86ef0d.jpg); Computer (magazine) - Dec 1975 Byte advert.jpg (referencias/salaexpulsao/prints/computador_08f3b8.jpg)
-mecanismo | Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiç | demitir empresa precisa cumprir quatro exigencias justica / livro lei diagram | manual: Doutrina japonesa das 4 exigencias para demissao por necessidade da empresa (seiri kaiko): necessidade, esforco para evitar, criterio justo, consulta - JILPT; cena explicada com o livro da lei modelado (kit/livro_lei)
-mecanismo | Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair. | tribunal toquio chamou pressao ilegal / livro lei diagram | SEM REFERENCIA
 
 ## Explicacoes (como funciona, com fonte)
 - As 4 exigencias para demissao por necessidade da empresa no Japao (seiri kaiko no yonyouken): necessidade real, esforco para evitar a demissao, criterio justo de escolha e consulta aos trabalhadores - fonte: jurisprudencia japonesa / JILPT. Tribunal Distrital de Toquio considerou a transferencia para sala sem tarefa uma pressao ilegal para o pedido de demissao - fonte: reportagens NHK/Japan Times sobre oidashi-beya.

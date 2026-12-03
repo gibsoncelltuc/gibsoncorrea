@@ -34,6 +34,15 @@
     "hair"
    ],
    "tie": "#7a1f2b"
+  },
+  "JUI": {
+   "jacket": "#141418",
+   "pants": "#141418",
+   "boots": "#1b1b1f",
+   "hats": [
+    "hair"
+   ],
+   "tie": "#7a1f2b"
   }
  },
  "gancho_tipo": "segredo",
@@ -92,9 +101,9 @@
    "props": [
     [
      "kit/mesa_vazia",
-     1.5,
-     -0.8,
-     1.4,
+     1.1,
+     -0.2,
+     1.6,
      {
       "fixo": true
      }
@@ -131,8 +140,8 @@
    },
    "cx": 0.0,
    "cz": -0.6,
-   "d0": 6.5,
-   "d1": 5.8,
+   "d0": 4.6,
+   "d1": 4.0,
    "quadro_manual": true,
    "shot_lock": true
   },
@@ -196,31 +205,14 @@
     [
      "kit/livro_lei",
      0.0,
-     -1.2,
-     1.4,
+     1.0,
+     0.9,
      {
       "fixo": true
      }
     ]
    ],
    "say": "Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiça.",
-   "explica": {
-    "objeto": "kit/livro_lei",
-    "manobra": "gira",
-    "passos": [
-     "NECESSIDADE",
-     "ÚLTIMO RECURSO",
-     "CRITÉRIO JUSTO",
-     "CONVERSA"
-    ],
-    "rotulos": [
-     [
-      "LEI DO JAPÃO",
-      "topo",
-      "justiça"
-     ]
-    ]
-   },
    "encena": {
     "sentido": "fato",
     "passos": [
@@ -229,7 +221,29 @@
       "na": "quatro"
      }
     ]
-   }
+   },
+   "hud": {
+    "passos": [
+     "NECESSIDADE",
+     "ÚLTIMO RECURSO",
+     "CRITÉRIO JUSTO",
+     "CONVERSA"
+    ]
+   },
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano medio, 2 personagens de corpo inteiro",
+    "objetos": [
+     {
+      "objeto": "kit/livro_lei",
+      "lugar": "FRENTE, centro (objeto principal da cena)",
+      "tela": "3% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "detalhe": true
   },
   {
    "bloco": "prova",
@@ -246,7 +260,7 @@
      "kit/mesa_vazia",
      0.0,
      -1.2,
-     1.3,
+     1.5,
      {
       "fixo": true
      }
@@ -294,7 +308,7 @@
      "kit/mesa_vazia",
      2.4,
      0.2,
-     1.5,
+     1.3,
      {
       "fixo": true
      }
@@ -338,6 +352,7 @@
      }
     ]
    },
+   "detalhe": true,
    "cx": 1.2,
    "cz": 0.1,
    "d0": 8.4,
@@ -345,13 +360,12 @@
   },
   {
    "bloco": "escalada",
-   "shot": "two",
+   "shot": "wide",
    "who": [
     "KEN:0:sad",
     "COL:0:suspicious"
    ],
    "say": "Os colegas param de falar com você até na rua.",
-   "set": "loc_cidade",
    "crowd": {
     "n": 0,
     "outfits": [
@@ -359,7 +373,6 @@
     ],
     "march": false
    },
-   "shot_lock": true,
    "encena": {
     "sentido": "negativa",
     "passos": [
@@ -369,7 +382,8 @@
       "na": "param"
      }
     ]
-   }
+   },
+   "interior": "rua_toquio"
   },
   {
    "bloco": "escalada",
@@ -380,7 +394,6 @@
    ],
    "text": "OIDASHI-BEYA",
    "say": "O nome disso é oidashi-beya: sala de expulsão.",
-   "set": "loc_cidade",
    "crowd": {
     "n": 0,
     "outfits": [
@@ -401,7 +414,9 @@
    "shot_lock": true,
    "d0": 5.5,
    "d1": 4.8,
-   "quadro_manual": true
+   "quadro_manual": true,
+   "interior": "rua_toquio",
+   "impact": true
   },
   {
    "bloco": "pagamento",
@@ -422,10 +437,9 @@
     ]
    ],
    "say": "A empresa não te demite. Ela espera você pedir pra sair.",
-   "set": "loc_cidade",
    "_enq_shot": "two",
    "quadro": {
-    "local": "loc_cidade",
+    "local": "rua_toquio",
     "camera": "plano medio, 2 personagens de corpo inteiro",
     "objetos": [
      {
@@ -453,33 +467,19 @@
       "na": "espera"
      }
     ]
-   }
+   },
+   "interior": "rua_toquio",
+   "impact": true
   },
   {
    "bloco": "pagamento",
    "shot": "two",
-   "interior": "escritorio",
+   "interior": "tribunal",
    "who": [
-    "KEN:0:sad",
-    "COL:0:neutral"
+    "JUI:0:neutral",
+    "KEN:0:sad"
    ],
    "say": "Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.",
-   "explica": {
-    "objeto": "kit/livro_lei",
-    "manobra": "parado",
-    "rotulos": [
-     [
-      "TRIBUNAL DE TÓQUIO",
-      "topo",
-      "tribunal"
-     ],
-     [
-      "PRESSÃO",
-      "baixo",
-      "pressão"
-     ]
-    ]
-   },
    "encena": {
     "sentido": "fato",
     "passos": [
@@ -488,7 +488,8 @@
       "na": "tribunal"
      }
     ]
-   }
+   },
+   "classe": "simples"
   },
   {
    "bloco": "loop",
@@ -501,9 +502,9 @@
    "props": [
     [
      "kit/mesa_vazia",
-     1.5,
-     -0.8,
-     1.4,
+     1.1,
+     -0.2,
+     1.6,
      {
       "fixo": true
      }
@@ -535,8 +536,8 @@
    },
    "cx": 0.0,
    "cz": -0.6,
-   "d0": 6.5,
-   "d1": 5.8,
+   "d0": 4.6,
+   "d1": 4.0,
    "_auto_vis": 3,
    "detalhe": true,
    "quadro_manual": true,

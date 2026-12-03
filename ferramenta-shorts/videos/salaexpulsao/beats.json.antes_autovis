@@ -34,6 +34,15 @@
     "hair"
    ],
    "tie": "#7a1f2b"
+  },
+  "JUI": {
+   "jacket": "#141418",
+   "pants": "#141418",
+   "boots": "#1b1b1f",
+   "hats": [
+    "hair"
+   ],
+   "tie": "#7a1f2b"
   }
  },
  "gancho_tipo": "segredo",
@@ -86,7 +95,7 @@
    "shot": "two",
    "interior": "escritorio",
    "who": [
-    "KEN:0:grin",
+    "KEN:0:suspicious",
     "CHE:0:smug"
    ],
    "props": [
@@ -123,11 +132,11 @@
     "sentido": "afirmativa",
     "passos": [
      {
-      "faz": "mostra",
-      "na": "No"
+      "quem": 1,
+      "faz": "fala",
+      "na": "paga"
      }
-    ],
-    "rascunho": true
+    ]
    },
    "cx": 0.0,
    "cz": -0.6,
@@ -173,11 +182,11 @@
     "sentido": "afirmativa",
     "passos": [
      {
+      "quem": 0,
       "faz": "mostra",
-      "na": "E"
+      "na": "castigo"
      }
-    ],
-    "rascunho": true
+    ]
    },
    "cx": 0.0,
    "cz": -0.6,
@@ -195,42 +204,50 @@
    "props": [
     [
      "kit/livro_lei",
-     0.0,
-     -1.2,
-     1.4,
+     0.6,
+     1.0,
+     1.5,
      {
       "fixo": true
      }
     ]
    ],
    "say": "Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiça.",
-   "explica": {
-    "objeto": "kit/livro_lei",
-    "manobra": "gira",
+   "encena": {
+    "sentido": "fato",
+    "passos": [
+     {
+      "faz": "mostra",
+      "na": "quatro"
+     }
+    ]
+   },
+   "hud": {
     "passos": [
      "NECESSIDADE",
      "ÚLTIMO RECURSO",
      "CRITÉRIO JUSTO",
      "CONVERSA"
-    ],
-    "rotulos": [
-     [
-      "LEI DO JAPÃO",
-      "topo",
-      "justiça"
-     ]
     ]
    },
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
+   "cx": 0.0,
+   "cz": -0.6,
+   "d0": 12.1,
+   "d1": 11.5,
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e livro_lei juntos (camera a 11.5 m)",
+    "objetos": [
      {
-      "faz": "mostra",
-      "na": "Lá"
+      "objeto": "kit/livro_lei",
+      "lugar": "MEIO, centro (objeto principal da cena)",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
      }
-    ],
-    "rascunho": true
-   }
+    ]
+   },
+   "_auto_vis": 2
   },
   {
    "bloco": "prova",
@@ -244,10 +261,10 @@
    "say": "O jeito é te mudar de setor, pra uma sala sem computador.",
    "props": [
     [
-     "kit/phone",
-     0.0,
+     "kit/mesa_vazia",
+     0.6,
      1.0,
-     0.7,
+     1.5,
      {
       "fixo": true
      }
@@ -258,12 +275,12 @@
    "_enq_shot": "wide",
    "quadro": {
     "local": "escritorio",
-    "camera": "plano aberto (cenario inteiro)",
+    "camera": "plano aberto (cenario inteiro); plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)",
     "objetos": [
      {
-      "objeto": "kit/phone",
-      "lugar": "FRENTE, centro (objeto principal da cena)",
-      "tela": "11% da altura da tela",
+      "objeto": "kit/mesa_vazia",
+      "lugar": "MEIO, centro (objeto principal da cena)",
+      "tela": "32% da altura da tela",
       "estado": "parado"
      }
     ]
@@ -272,12 +289,17 @@
     "sentido": "afirmativa",
     "passos": [
      {
-      "faz": "mostra",
-      "na": "O"
+      "quem": 0,
+      "faz": "fala",
+      "na": "mudar"
      }
-    ],
-    "rascunho": true
-   }
+    ]
+   },
+   "cx": 0.0,
+   "cz": -0.6,
+   "d0": 12.1,
+   "d1": 11.5,
+   "_auto_vis": 2
   },
   {
    "bloco": "escalada",
@@ -331,25 +353,40 @@
     "passos": [
      {
       "faz": "mostra",
-      "na": "Só"
+      "na": "mesa"
      }
-    ],
-    "rascunho": true
+    ]
    },
    "cx": 1.2,
    "cz": 0.1,
    "d0": 8.4,
-   "d1": 8.0
+   "d1": 8.0,
+   "explica": {
+    "objeto": "kit/mesa_vazia",
+    "manobra": "gira",
+    "fundo": "cena",
+    "rotulos": [
+     [
+      "MESA VAZIA",
+      "topo",
+      "mesa"
+     ],
+     [
+      "SEM COMPUTADOR",
+      "frente",
+      "cadeira"
+     ]
+    ]
+   }
   },
   {
    "bloco": "escalada",
-   "shot": "two",
+   "shot": "wide",
    "who": [
     "KEN:0:sad",
     "COL:0:suspicious"
    ],
    "say": "Os colegas param de falar com você até na rua.",
-   "set": "loc_cidade",
    "crowd": {
     "n": 0,
     "outfits": [
@@ -357,17 +394,17 @@
     ],
     "march": false
    },
-   "shot_lock": true,
    "encena": {
-    "sentido": "afirmativa",
+    "sentido": "negativa",
     "passos": [
      {
+      "quem": 1,
       "faz": "mostra",
-      "na": "Os"
+      "na": "param"
      }
-    ],
-    "rascunho": true
-   }
+    ]
+   },
+   "interior": "rua_toquio"
   },
   {
    "bloco": "escalada",
@@ -378,7 +415,6 @@
    ],
    "text": "OIDASHI-BEYA",
    "say": "O nome disso é oidashi-beya: sala de expulsão.",
-   "set": "loc_cidade",
    "crowd": {
     "n": 0,
     "outfits": [
@@ -387,19 +423,20 @@
     "march": false
    },
    "encena": {
-    "sentido": "afirmativa",
+    "sentido": "fato",
     "passos": [
      {
+      "quem": 0,
       "faz": "mostra",
-      "na": "O"
+      "na": "oidashi-beya:"
      }
-    ],
-    "rascunho": true
+    ]
    },
    "shot_lock": true,
    "d0": 5.5,
    "d1": 4.8,
-   "quadro_manual": true
+   "quadro_manual": true,
+   "interior": "rua_toquio"
   },
   {
    "bloco": "pagamento",
@@ -420,10 +457,9 @@
     ]
    ],
    "say": "A empresa não te demite. Ela espera você pedir pra sair.",
-   "set": "loc_cidade",
    "_enq_shot": "two",
    "quadro": {
-    "local": "loc_cidade",
+    "local": "rua_toquio",
     "camera": "plano medio, 2 personagens de corpo inteiro",
     "objetos": [
      {
@@ -448,47 +484,32 @@
      {
       "quem": 0,
       "faz": "fala",
-      "na": "pedir"
+      "na": "espera"
      }
-    ],
-    "rascunho": true
-   }
+    ]
+   },
+   "interior": "rua_toquio",
+   "impact": true
   },
   {
    "bloco": "pagamento",
    "shot": "two",
-   "interior": "escritorio",
+   "interior": "tribunal",
    "who": [
-    "KEN:0:sad",
-    "COL:0:neutral"
+    "JUI:0:neutral",
+    "KEN:0:sad"
    ],
    "say": "Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.",
-   "explica": {
-    "objeto": "kit/livro_lei",
-    "manobra": "parado",
-    "rotulos": [
-     [
-      "TRIBUNAL DE TÓQUIO",
-      "topo",
-      "tribunal"
-     ],
-     [
-      "PRESSÃO",
-      "baixo",
-      "pressão"
-     ]
-    ]
-   },
    "encena": {
-    "sentido": "afirmativa",
+    "sentido": "fato",
     "passos": [
      {
       "faz": "mostra",
-      "na": "Um"
+      "na": "tribunal"
      }
-    ],
-    "rascunho": true
-   }
+    ]
+   },
+   "classe": "simples"
   },
   {
    "bloco": "loop",
@@ -496,7 +517,7 @@
    "interior": "escritorio",
    "who": [
     "KEN:0:nervous",
-    "CHE:0:grin"
+    "CHE:0:smug"
    ],
    "props": [
     [
@@ -527,11 +548,11 @@
     "sentido": "negativa",
     "passos": [
      {
+      "quem": 0,
       "faz": "mostra",
-      "na": "Por"
+      "na": "ninguém"
      }
-    ],
-    "rascunho": true
+    ]
    },
    "cx": 0.0,
    "cz": -0.6,

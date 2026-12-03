@@ -10,7 +10,7 @@
  ],
  "metricas": {
   "acoes_encenadas": 100,
-  "acoes_chave_com_efeito": 0,
+  "acoes_chave_com_efeito": 100,
   "explicacoes_cobertas": 100,
   "cenario_e_epoca_ok": 100
  },
@@ -55,7 +55,10 @@
   },
   {
    "camera": "two",
-   "personagens": [],
+   "personagens": [
+    "CHE",
+    "KEN"
+   ],
    "multidao": 0,
    "objetos": [
     "kit/livro_lei"
@@ -63,15 +66,9 @@
    "palavras": 11,
    "cena": "b2",
    "frase": "Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiça.",
-   "classe": "explicativa",
-   "sujeito": "objeto",
-   "briefing": {
-    "corpo": "kit/livro_lei (gira)",
-    "emissao": "rotulos/graficos",
-    "luz": "estudio",
-    "camera": "2 enquadramentos sem corte seco",
-    "som": "som em cada entrada"
-   },
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
    "acoes_faltando": [],
    "cenario": "interior escritorio"
   },
@@ -129,7 +126,7 @@
    "sujeito": "personagem",
    "briefing": {},
    "acoes_faltando": [],
-   "cenario": "loc_cidade"
+   "cenario": "interior rua_toquio"
   },
   {
    "camera": "close",
@@ -142,11 +139,17 @@
    "palavras": 8,
    "cena": "b6",
    "frase": "O nome disso é oidashi-beya: sala de expulsão.",
-   "classe": "simples",
+   "classe": "chave",
    "sujeito": "personagem",
-   "briefing": {},
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
    "acoes_faltando": [],
-   "cenario": "loc_cidade"
+   "cenario": "interior rua_toquio"
   },
   {
    "camera": "two",
@@ -161,31 +164,34 @@
    "palavras": 11,
    "cena": "b7",
    "frase": "A empresa não te demite. Ela espera você pedir pra sair.",
-   "classe": "simples",
+   "classe": "chave",
    "sujeito": "personagem",
-   "briefing": {},
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
    "acoes_faltando": [],
-   "cenario": "loc_cidade"
+   "cenario": "interior rua_toquio"
   },
   {
    "camera": "two",
-   "personagens": [],
+   "personagens": [
+    "JUI",
+    "KEN"
+   ],
    "multidao": 0,
    "objetos": [],
    "palavras": 12,
    "cena": "b8",
    "frase": "Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.",
-   "classe": "explicativa",
-   "sujeito": "objeto",
-   "briefing": {
-    "corpo": "kit/livro_lei (parado)",
-    "emissao": "rotulos/graficos",
-    "luz": "estudio",
-    "camera": "2 enquadramentos sem corte seco",
-    "som": "som em cada entrada"
-   },
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
    "acoes_faltando": [],
-   "cenario": "interior escritorio"
+   "cenario": "interior tribunal"
   },
   {
    "camera": "two",
