@@ -54,16 +54,30 @@ Se a conversa for sobre Roblox: **leia primeiro `roblox/RETOMAR.md` inteiro e co
 **Branch:** claude/great-hamilton-oq9k0b
 
 **Recent commits:**
-- 5ca2fba Roblox: idade e dinheiro por nicho; classificacao das lacunas revisada
-- bfb3c5e Roblox: lacunas classificadas nos dois mercados, com dados do radar
-- 0958805 radar Roblox: demanda por concorrente, garimpo por palavra e tabela de importacao BR
-- c6ff05e radar de nichos do Roblox: coleta por API publica e analise de oferta x demanda
-- 5dd5b0f catalogo Roblox: correcoes de nomes e datas
+- 9bc2c07 Roblox: skills de desenvolvimento de jogos instaladas no projeto; salvamento seguro nos 9 jogos
+- 346ec72 Roblox: onda de energia 3D (modelos no Blender + efeitos) no Flop Fighters
+- 9f833b2 Roblox: lojas no estilo dos 30 que mais faturam (oferta de entrada, turbo, boost do servidor, presente)
+- 57108e3 Roblox: loja de visual (UGC) com provador nos 9 jogos; analise do reel de UGC
+- 623db1b Roblox: relatorio de todos os reels analisados, com folhas de quadros
+
+**In-progress files (12):**
+- roblox/projeto/lendas/src/server/Cinema.server.luau
+- roblox/projeto/lendas/src/server/Construir.luau
+- roblox/projeto/motor/src/server/Cinema.server.luau
+- roblox/projeto/motor/src/server/Construir.luau
+- roblox/projeto/ragdoll/src/server/Cinema.server.luau
+- roblox/projeto/ragdoll/src/server/Construir.luau
+- roblox/projeto/roubo/src/server/Cinema.server.luau
+- roblox/projeto/roubo/src/server/Construir.luau
+- roblox/projeto/sobrevivencia/src/server/Cinema.server.luau
+- roblox/projeto/sobrevivencia/src/server/Construir.luau
+- roblox/projeto/terror/src/server/Cinema.server.luau
+- roblox/projeto/terror/src/server/Construir.luau
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-01 03:26:53 UTC
+**Hook generated:** 2026-12-03 03:57:12 UTC
 <!-- post-compact-recovery-end -->
