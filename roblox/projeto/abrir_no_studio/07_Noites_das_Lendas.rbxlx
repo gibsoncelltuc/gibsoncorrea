@@ -1,4 +1,220 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX138"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX137"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX135"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Lighting" referent="RBX153"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX159"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX158"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX154"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Acabamento de cinema (como o reel da ponte que se constrói sozinha): luz de fim de tarde, névoa com brilho,
+-- raios de sol, bloom, correção de cor, profundidade de campo leve e nuvens. Escolha o clima em CLIMA.
+-- Obs.: a tecnologia de luz "Future" já vem ligada no arquivo .rbxlx (no Studio: Lighting > Technology > Future).
+local CLIMA = "noite_terror" -- entardecer | dia | noite_terror | oceano
+
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+
+local PRESETS = {
+	entardecer = {
+		hora = 17.6,
+		brilho = 2.6,
+		ambiente = Color3.fromRGB(70, 60, 90),
+		externo = Color3.fromRGB(120, 100, 140),
+		nevoa = Color3.fromRGB(255, 190, 200),
+		decai = Color3.fromRGB(120, 90, 160),
+		densidade = 0.33,
+		brilhoNevoa = 1.2,
+		sat = 0.18,
+		tint = Color3.fromRGB(255, 236, 225),
+		raios = 0.12,
+		bloom = 1.1,
+	},
+	dia = {
+		hora = 14,
+		brilho = 3,
+		ambiente = Color3.fromRGB(90, 90, 100),
+		externo = Color3.fromRGB(140, 140, 150),
+		nevoa = Color3.fromRGB(200, 220, 255),
+		decai = Color3.fromRGB(120, 150, 200),
+		densidade = 0.25,
+		brilhoNevoa = 0.6,
+		sat = 0.12,
+		tint = Color3.fromRGB(255, 250, 245),
+		raios = 0.08,
+		bloom = 0.9,
+	},
+	noite_terror = {
+		hora = 0.3,
+		brilho = 0.6,
+		ambiente = Color3.fromRGB(10, 10, 20),
+		externo = Color3.fromRGB(20, 20, 40),
+		nevoa = Color3.fromRGB(40, 50, 70),
+		decai = Color3.fromRGB(10, 10, 20),
+		densidade = 0.48,
+		brilhoNevoa = 0.2,
+		sat = -0.15,
+		tint = Color3.fromRGB(200, 215, 255),
+		raios = 0.0,
+		bloom = 1.3,
+	},
+	oceano = {
+		hora = 16.5,
+		brilho = 2.8,
+		ambiente = Color3.fromRGB(70, 90, 110),
+		externo = Color3.fromRGB(110, 140, 170),
+		nevoa = Color3.fromRGB(190, 220, 255),
+		decai = Color3.fromRGB(80, 130, 190),
+		densidade = 0.3,
+		brilhoNevoa = 0.9,
+		sat = 0.15,
+		tint = Color3.fromRGB(240, 250, 255),
+		raios = 0.1,
+		bloom = 1.0,
+	},
+}
+local p = PRESETS[CLIMA] or PRESETS.entardecer
+
+Lighting.ClockTime = p.hora
+Lighting.Brightness = p.brilho
+Lighting.Ambient = p.ambiente
+Lighting.OutdoorAmbient = p.externo
+Lighting.EnvironmentDiffuseScale = 1
+Lighting.EnvironmentSpecularScale = 1
+Lighting.GlobalShadows = true
+Lighting.ShadowSoftness = 0.25
+Lighting.ExposureCompensation = 0.1
+
+local function efeito(classe: string, nome: string): any
+	local e = Lighting:FindFirstChild(nome) or Lighting:FindFirstChildOfClass(classe) or Instance.new(classe)
+	e.Name = nome
+	e.Parent = Lighting
+	return e
+end
+
+local atm = efeito("Atmosphere", "CinemaAtmosfera")
+atm.Density = p.densidade
+atm.Offset = 0.25
+atm.Color = p.nevoa
+atm.Decay = p.decai
+atm.Glare = p.brilhoNevoa
+atm.Haze = 1.6
+
+local bloom = efeito("BloomEffect", "CinemaBloom")
+bloom.Intensity = p.bloom
+bloom.Size = 36
+bloom.Threshold = 0.92
+
+local raios = efeito("SunRaysEffect", "CinemaRaios")
+raios.Intensity = p.raios
+raios.Spread = 0.6
+
+local cor = efeito("ColorCorrectionEffect", "CinemaCor")
+cor.Contrast = 0.12
+cor.Saturation = p.sat
+cor.TintColor = p.tint
+
+local dof = efeito("DepthOfFieldEffect", "CinemaFoco")
+dof.FarIntensity = 0.18
+dof.FocusDistance = 60
+dof.InFocusRadius = 70
+dof.NearIntensity = 0
+
+if Terrain and CLIMA ~= "noite_terror" then
+	local nuvens = Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds")
+	nuvens.Cover = 0.55
+	nuvens.Density = 0.6
+	nuvens.Color = p.tint
+	nuvens.Parent = Terrain
+end
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX155"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
+-- "Construção mágica" (como o reel da ponte que se monta sozinha): cópias brilhantes de cada peça voam do céu,
+-- giram e encaixam no lugar, de baixo para cima; no encaixe sai uma faísca e a peça real aparece.
+-- A peça real nunca sai do lugar (só fica invisível até a cópia chegar), então posições e colisões continuam certas.
+-- Uso: Construir.animar(modeloOuPeca, segundos)
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local Construir = {}
+local OURO = Color3.fromRGB(255, 236, 170)
+
+local function faisca(pos: Vector3)
+	local a = Instance.new("Part")
+	a.Anchored = true
+	a.CanCollide = false
+	a.CanQuery = false
+	a.Transparency = 1
+	a.Size = Vector3.one
+	a.Position = pos
+	local f = Instance.new("ParticleEmitter")
+	f.Color = ColorSequence.new(OURO)
+	f.LightEmission = 1
+	f.Size = NumberSequence.new(0.5, 0)
+	f.Lifetime = NumberRange.new(0.2, 0.45)
+	f.Speed = NumberRange.new(5, 11)
+	f.SpreadAngle = Vector2.new(180, 180)
+	f.Enabled = false
+	f.Parent = a
+	a.Parent = workspace
+	f:Emit(8)
+	Debris:AddItem(a, 0.7)
+end
+
+function Construir.animar(modelo: Instance, duracao: number?)
+	local partes: { BasePart } = {}
+	if modelo:IsA("BasePart") then
+		table.insert(partes, modelo)
+	end
+	for _, p in modelo:GetDescendants() do
+		if p:IsA("BasePart") then
+			table.insert(partes, p)
+		end
+	end
+	if #partes == 0 then
+		return
+	end
+	table.sort(partes, function(a, b)
+		return a.Position.Y < b.Position.Y
+	end)
+	local passo = (duracao or 1.6) / #partes
+	for i, p in partes do
+		local transp = p.Transparency
+		if transp >= 1 then
+			continue
+		end
+		p.LocalTransparencyModifier = 0
+		p.Transparency = 1
+		local final = p.CFrame
+		local voo = Instance.new("Part")
+		voo.Anchored = true
+		voo.CanCollide = false
+		voo.CanQuery = false
+		voo.CastShadow = false
+		voo.Shape = if p:IsA("Part") then p.Shape else Enum.PartType.Block
+		voo.Size = p.Size
+		voo.Material = Enum.Material.Neon
+		voo.Color = OURO
+		voo.Transparency = 1
+		voo.CFrame = final
+			* CFrame.new(math.random(-6, 6), 14 + math.random() * 8, math.random(-6, 6))
+			* CFrame.Angles(math.random() * 3, math.random() * 3, 0)
+		voo.Parent = workspace
+		task.delay(i * passo, function()
+			if not p.Parent then
+				voo:Destroy()
+				return
+			end
+			voo.Transparency = 0.2
+			local ida = TweenService:Create(
+				voo,
+				TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ CFrame = final }
+			)
+			ida:Play()
+			ida.Completed:Wait()
+			faisca(final.Position)
+			p.Transparency = transp
+			local some = TweenService:Create(voo, TweenInfo.new(0.5), { Transparency = 1, Size = p.Size * 1.08 })
+			some:Play()
+			Debris:AddItem(voo, 0.6)
+		end)
+	end
+end
+
+return Construir
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX156"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -90,7 +306,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX136"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX157"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Legend Nights / Noites das Lendas: de dia junte lenha; de noite a lenda da vez ataca quem sai da luz da fogueira.
 -- Cada noite é uma lenda com regra própria. Susto por tensão, sem sangue. Cooperativo.
 local Players = game:GetService("Players")
@@ -179,10 +395,7 @@ local recorde: { [Player]: number } = {}
 local carga: { [Player]: number } = {}
 local rng = Random.new()
 
-Lighting.Brightness = 2
-local atm = Instance.new("Atmosphere")
-atm.Density = 0.35
-atm.Parent = Lighting
+-- luz, névoa e pós-efeitos ficam no Cinema.server.luau
 local chao = Instance.new("Part")
 chao.Anchored = true
 chao.Size = Vector3.new(500, 4, 500)
@@ -402,7 +615,7 @@ while true do
 		enviar()
 	end
 end
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX143"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX142"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX141"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX139"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX164"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX163"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX162"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX160"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -540,7 +753,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX140"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX161"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Faixa da noite e da lenda, barra de lenha e botão de pegar/entregar (toque, clique ou tecla E).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

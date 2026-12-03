@@ -14,8 +14,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 6 | reel/DfaQGseR6-i | rapositia | Venda de itens de avatar (UGC) | Mostra saldo de 5.196 Robux e gráficos de venda | **Loja de visual nos 9 jogos** |
 | 7 | reel/DgI3-JGlF-K | yorusdevs | Onda de energia em 3D feita com Claude + Blender + Roblox Studio | Não (é técnica) | **Poder ONDA no Flop Fighters, com modelos feitos no Blender** |
 | 8 | reel/DfxTJEuyX99 | drcintas | Pacote aberto de skills de desenvolvimento de jogos para agentes de IA | Não (é ferramenta grátis) | **Skills instaladas no projeto; salvamento corrigido com elas** |
+| 9 | reel/Dfuxg5SCIh1 | ropilotai | Ponte que se constrói sozinha, com efeitos e luz de cinema | Não (é demonstração da ferramenta Ropilot) | **Luz de cinema e "construção mágica" nos 9 jogos** |
 
-**Veredito geral:** dos oito, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos nove, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -106,6 +107,23 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
   - se não carregar, o jogo não salva por cima;
   - a gravação usa o método mais seguro do Roblox (UpdateAsync), com até 3 tentativas.
 - **Quadros:** não foram necessários; a legenda e o repositório dizem tudo.
+
+## 9. Ponte que se constrói sozinha (acabamento de cinema)
+
+- **Perfil:** ropilotai (Ropilot AI). 14/11/2026. 12,8 s. 88 mil visualizações, 1,5 mil curtidas. Legenda: "Essa ponte SE CONSTRÓI sozinha no Roblox". Na tela: "Self Building Bridge, animações + efeitos, feito com Ropilot".
+- **O que mostra:** uma ponte de pedra que se monta sozinha. Os tijolos voam, brilham em branco-dourado ao encaixar e depois viram pedra; lanternas acendem e um boneco atravessa. O "cinema" vem da luz: pôr do sol roxo e rosa, raios de sol, névoa com profundidade, brilho (bloom), montanhas e rio ao fundo.
+- **O que não mostra:** nenhum jogo publicado nem ganho; é propaganda da ferramenta Ropilot.
+- **O que entrou no projeto (nos 9 jogos):**
+  - **Luz de cinema** (`Cinema.server.luau`): luz Future ligada no arquivo, névoa com brilho, raios de sol, bloom, correção de cor quente, profundidade de campo leve e nuvens. Cada jogo tem o seu clima:
+    - entardecer: Raise an Alpha, +1 Aura, Cub to King, Roubo Selvagem e Pequenas Lendas;
+    - oceano: Catch the Kraken;
+    - dia claro: Rei do Bairro e Flop Fighters;
+    - noite de terror: Noites das Lendas.
+  - **Construção mágica** (`Construir.luau`): cópias brilhantes de cada peça voam do céu, giram e encaixam de baixo para cima, com faísca no encaixe. A peça real fica parada e só aparece quando a cópia chega, então nada sai do lugar. Entra em três momentos:
+    - no lote de cada jogador (jogos 1 a 4), e em cada bicho ou item novo que ele compra;
+    - na casa (Pequenas Lendas);
+    - na base (Roubo Selvagem).
+- **Quadros:** `evidencias/reel_12_ponte_cinema_ropilotai.png`.
 
 ---
 

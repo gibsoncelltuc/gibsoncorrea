@@ -127,6 +127,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12: skills de jogo instaladas em `.claude/skills/`** (pacote aberto gamedev-skills, Apache 2.0; licença em `.claude/skills/_gamedev-skills-licenca/`). USAR SEMPRE ao mexer nos jogos: `router` escolhe; principais `roblox-luau`, `roblox-datastores`, `roblox-networking`, `roblox-ui`, `roblox-simulator-economy`, `roblox-studio-workflow`, `game-feel`. Já aplicado: salvamento seguro nos 9 jogos (UpdateAsync com tentativas e trava `SemSave_<script>` quando o carregamento falha). Próximas auditorias com as skills: `roblox-networking` (remotes), `roblox-simulator-economy` (curvas de preço), `game-feel`.
 
+**03/12/2026, acabamento de cinema (reel 9):** `Cinema.server.luau` (luz, névoa, bloom, raios, cor, foco e nuvens, com clima por jogo) e `Construir.luau` (peças brilhantes voam e encaixam; a peça real não se move) entraram nos 6 projetos. Lote, bicho novo, casa e base nascem "se construindo". O gerador põe a luz Future no Lighting do .rbxlx. A névoa duplicada que existia em motor/terror foi tirada.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

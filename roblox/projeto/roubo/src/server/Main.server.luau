@@ -2,6 +2,7 @@
 -- Heist of the Wild / Roubo Selvagem: pegue ovos no centro, leve para a base, ROUBE dos outros.
 -- Diferença: quem é roubado pode pegar o ladrão em flagrante e, se não conseguir, recebe um ovo reservado igual (seguro).
 local Players = game:GetService("Players")
+local Construir = require(script.Parent:WaitForChild("Construir"))
 local RS = game:GetService("ReplicatedStorage")
 local DSS = game:GetService("DataStoreService")
 
@@ -345,6 +346,7 @@ Players.PlayerAdded:Connect(function(plr)
 	base.Material = Enum.Material.WoodPlanks
 	base:SetAttribute("Vaga", idx)
 	base.Parent = workspace
+	Construir.animar(base, 0.8)
 	bases[plr] = base
 	escudo[plr] = os.time() + 60 -- quem acabou de entrar começa protegido
 	redesenhar(plr)

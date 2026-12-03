@@ -87,10 +87,7 @@ local recorde: { [Player]: number } = {}
 local carga: { [Player]: number } = {}
 local rng = Random.new()
 
-Lighting.Brightness = 2
-local atm = Instance.new("Atmosphere")
-atm.Density = 0.35
-atm.Parent = Lighting
+-- luz, névoa e pós-efeitos ficam no Cinema.server.luau
 local chao = Instance.new("Part")
 chao.Anchored = true
 chao.Size = Vector3.new(500, 4, 500)

@@ -1,11 +1,11 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ReplicatedStorage" referent="RBX62"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX61"><Properties><string name="Name">Shared</string></Properties><Item class="ModuleScript" referent="RBX55"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ReplicatedStorage" referent="RBX68"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX67"><Properties><string name="Name">Shared</string></Properties><Item class="ModuleScript" referent="RBX61"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Troque JOGO para publicar outro jogo com o mesmo motor.
 local JOGO = "MaisUmAnime" -- CrieUmBicho | Pescaria | MaisUmAnime | Mercadinho
 local jogos = script.Parent:WaitForChild("jogos")
 local cfg = require(jogos:WaitForChild(JOGO))
 cfg.Id = JOGO
 return cfg
-]]></ProtectedString></Properties></Item><Item class="Folder" referent="RBX60"><Properties><string name="Name">jogos</string></Properties><Item class="ModuleScript" referent="RBX56"><Properties><string name="Name">CrieUmBicho</string><ProtectedString name="Source"><![CDATA[-- Jogo 1 (mundo): "Raise a Wild Pack". Crie um bando de bichos selvagens que respondem.
+]]></ProtectedString></Properties></Item><Item class="Folder" referent="RBX66"><Properties><string name="Name">jogos</string></Properties><Item class="ModuleScript" referent="RBX62"><Properties><string name="Name">CrieUmBicho</string><ProtectedString name="Source"><![CDATA[-- Jogo 1 (mundo): "Raise a Wild Pack". Crie um bando de bichos selvagens que respondem.
 return {
 	Titulo = { en = "Raise an Alpha", pt = "Crie um Alfa" },
 	Moeda = { en = "Paws", pt = "Patas" },
@@ -127,7 +127,7 @@ return {
 		Presente = 0,
 	}, -- pacotes: 10, 60 e 400 minutos de renda
 }
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX57"><Properties><string name="Name">MaisUmAnime</string><ProtectedString name="Source"><![CDATA[-- Jogo 5 (Brasil): incremental de anime em português. Heróis originais, sem marca de terceiros.
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX63"><Properties><string name="Name">MaisUmAnime</string><ProtectedString name="Source"><![CDATA[-- Jogo 5 (Brasil): incremental de anime em português. Heróis originais, sem marca de terceiros.
 return {
 	Titulo = { en = "+1 Aura Legends", pt = "+1 Aura Lendária" },
 	Moeda = { en = "Aura", pt = "Aura" },
@@ -233,7 +233,7 @@ return {
 		Presente = 0,
 	},
 }
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX58"><Properties><string name="Name">Mercadinho</string><ProtectedString name="Source"><![CDATA[-- Jogo 7 (Brasil): magnata de comércio do dia a dia.
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX64"><Properties><string name="Name">Mercadinho</string><ProtectedString name="Source"><![CDATA[-- Jogo 7 (Brasil): magnata de comércio do dia a dia.
 return {
 	Titulo = { en = "Street Food Empire", pt = "Rei do Bairro" },
 	Moeda = { en = "Coins", pt = "Reais" },
@@ -339,7 +339,7 @@ return {
 		Presente = 0,
 	},
 }
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX59"><Properties><string name="Name">Pescaria</string><ProtectedString name="Source"><![CDATA[-- Jogo 2 (mundo): pescar e juntar bichos raros do mar.
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX65"><Properties><string name="Name">Pescaria</string><ProtectedString name="Source"><![CDATA[-- Jogo 2 (mundo): pescar e juntar bichos raros do mar.
 return {
 	Titulo = { en = "Catch the Kraken", pt = "Pesque o Kraken" },
 	Moeda = { en = "Pearls", pt = "Pérolas" },
@@ -445,7 +445,130 @@ return {
 		Presente = 0,
 	},
 }
-]]></ProtectedString></Properties></Item></Item></Item></Item><Item class="ServerScriptService" referent="RBX70"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX69"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX63"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item></Item><Item class="Lighting" referent="RBX69"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX79"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX78"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX70"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Acabamento de cinema (como o reel da ponte que se constrói sozinha): luz de fim de tarde, névoa com brilho,
+-- raios de sol, bloom, correção de cor, profundidade de campo leve e nuvens. Escolha o clima em CLIMA.
+-- Obs.: a tecnologia de luz "Future" já vem ligada no arquivo .rbxlx (no Studio: Lighting > Technology > Future).
+local Cfg = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+local CLIMA = ({ Pescaria = "oceano", MaisUmAnime = "entardecer", Mercadinho = "dia", CrieUmBicho = "entardecer" })[Cfg.Id]
+	or "entardecer" -- entardecer | dia | noite_terror | oceano
+
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+
+local PRESETS = {
+	entardecer = {
+		hora = 17.6,
+		brilho = 2.6,
+		ambiente = Color3.fromRGB(70, 60, 90),
+		externo = Color3.fromRGB(120, 100, 140),
+		nevoa = Color3.fromRGB(255, 190, 200),
+		decai = Color3.fromRGB(120, 90, 160),
+		densidade = 0.33,
+		brilhoNevoa = 1.2,
+		sat = 0.18,
+		tint = Color3.fromRGB(255, 236, 225),
+		raios = 0.12,
+		bloom = 1.1,
+	},
+	dia = {
+		hora = 14,
+		brilho = 3,
+		ambiente = Color3.fromRGB(90, 90, 100),
+		externo = Color3.fromRGB(140, 140, 150),
+		nevoa = Color3.fromRGB(200, 220, 255),
+		decai = Color3.fromRGB(120, 150, 200),
+		densidade = 0.25,
+		brilhoNevoa = 0.6,
+		sat = 0.12,
+		tint = Color3.fromRGB(255, 250, 245),
+		raios = 0.08,
+		bloom = 0.9,
+	},
+	noite_terror = {
+		hora = 0.3,
+		brilho = 0.6,
+		ambiente = Color3.fromRGB(10, 10, 20),
+		externo = Color3.fromRGB(20, 20, 40),
+		nevoa = Color3.fromRGB(40, 50, 70),
+		decai = Color3.fromRGB(10, 10, 20),
+		densidade = 0.48,
+		brilhoNevoa = 0.2,
+		sat = -0.15,
+		tint = Color3.fromRGB(200, 215, 255),
+		raios = 0.0,
+		bloom = 1.3,
+	},
+	oceano = {
+		hora = 16.5,
+		brilho = 2.8,
+		ambiente = Color3.fromRGB(70, 90, 110),
+		externo = Color3.fromRGB(110, 140, 170),
+		nevoa = Color3.fromRGB(190, 220, 255),
+		decai = Color3.fromRGB(80, 130, 190),
+		densidade = 0.3,
+		brilhoNevoa = 0.9,
+		sat = 0.15,
+		tint = Color3.fromRGB(240, 250, 255),
+		raios = 0.1,
+		bloom = 1.0,
+	},
+}
+local p = PRESETS[CLIMA] or PRESETS.entardecer
+
+Lighting.ClockTime = p.hora
+Lighting.Brightness = p.brilho
+Lighting.Ambient = p.ambiente
+Lighting.OutdoorAmbient = p.externo
+Lighting.EnvironmentDiffuseScale = 1
+Lighting.EnvironmentSpecularScale = 1
+Lighting.GlobalShadows = true
+Lighting.ShadowSoftness = 0.25
+Lighting.ExposureCompensation = 0.1
+
+local function efeito(classe: string, nome: string): any
+	local e = Lighting:FindFirstChild(nome) or Lighting:FindFirstChildOfClass(classe) or Instance.new(classe)
+	e.Name = nome
+	e.Parent = Lighting
+	return e
+end
+
+local atm = efeito("Atmosphere", "CinemaAtmosfera")
+atm.Density = p.densidade
+atm.Offset = 0.25
+atm.Color = p.nevoa
+atm.Decay = p.decai
+atm.Glare = p.brilhoNevoa
+atm.Haze = 1.6
+
+local bloom = efeito("BloomEffect", "CinemaBloom")
+bloom.Intensity = p.bloom
+bloom.Size = 36
+bloom.Threshold = 0.92
+
+local raios = efeito("SunRaysEffect", "CinemaRaios")
+raios.Intensity = p.raios
+raios.Spread = 0.6
+
+local cor = efeito("ColorCorrectionEffect", "CinemaCor")
+cor.Contrast = 0.12
+cor.Saturation = p.sat
+cor.TintColor = p.tint
+
+local dof = efeito("DepthOfFieldEffect", "CinemaFoco")
+dof.FarIntensity = 0.18
+dof.FocusDistance = 60
+dof.InFocusRadius = 70
+dof.NearIntensity = 0
+
+if Terrain and CLIMA ~= "noite_terror" then
+	local nuvens = Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds")
+	nuvens.Cover = 0.55
+	nuvens.Density = 0.6
+	nuvens.Color = p.tint
+	nuvens.Parent = Terrain
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX71"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Códigos de resgate (um uso por jogador) e passe VIP (+50% de renda e etiqueta no nome). Script separado: apagar desliga.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -553,7 +676,102 @@ Resgatar.OnServerInvoke = function(plr: Player, texto: any): any
 	end
 	return "ok"
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX64"><Properties><string name="Name">Diario</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX72"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
+-- "Construção mágica" (como o reel da ponte que se monta sozinha): cópias brilhantes de cada peça voam do céu,
+-- giram e encaixam no lugar, de baixo para cima; no encaixe sai uma faísca e a peça real aparece.
+-- A peça real nunca sai do lugar (só fica invisível até a cópia chegar), então posições e colisões continuam certas.
+-- Uso: Construir.animar(modeloOuPeca, segundos)
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local Construir = {}
+local OURO = Color3.fromRGB(255, 236, 170)
+
+local function faisca(pos: Vector3)
+	local a = Instance.new("Part")
+	a.Anchored = true
+	a.CanCollide = false
+	a.CanQuery = false
+	a.Transparency = 1
+	a.Size = Vector3.one
+	a.Position = pos
+	local f = Instance.new("ParticleEmitter")
+	f.Color = ColorSequence.new(OURO)
+	f.LightEmission = 1
+	f.Size = NumberSequence.new(0.5, 0)
+	f.Lifetime = NumberRange.new(0.2, 0.45)
+	f.Speed = NumberRange.new(5, 11)
+	f.SpreadAngle = Vector2.new(180, 180)
+	f.Enabled = false
+	f.Parent = a
+	a.Parent = workspace
+	f:Emit(8)
+	Debris:AddItem(a, 0.7)
+end
+
+function Construir.animar(modelo: Instance, duracao: number?)
+	local partes: { BasePart } = {}
+	if modelo:IsA("BasePart") then
+		table.insert(partes, modelo)
+	end
+	for _, p in modelo:GetDescendants() do
+		if p:IsA("BasePart") then
+			table.insert(partes, p)
+		end
+	end
+	if #partes == 0 then
+		return
+	end
+	table.sort(partes, function(a, b)
+		return a.Position.Y < b.Position.Y
+	end)
+	local passo = (duracao or 1.6) / #partes
+	for i, p in partes do
+		local transp = p.Transparency
+		if transp >= 1 then
+			continue
+		end
+		p.LocalTransparencyModifier = 0
+		p.Transparency = 1
+		local final = p.CFrame
+		local voo = Instance.new("Part")
+		voo.Anchored = true
+		voo.CanCollide = false
+		voo.CanQuery = false
+		voo.CastShadow = false
+		voo.Shape = if p:IsA("Part") then p.Shape else Enum.PartType.Block
+		voo.Size = p.Size
+		voo.Material = Enum.Material.Neon
+		voo.Color = OURO
+		voo.Transparency = 1
+		voo.CFrame = final
+			* CFrame.new(math.random(-6, 6), 14 + math.random() * 8, math.random(-6, 6))
+			* CFrame.Angles(math.random() * 3, math.random() * 3, 0)
+		voo.Parent = workspace
+		task.delay(i * passo, function()
+			if not p.Parent then
+				voo:Destroy()
+				return
+			end
+			voo.Transparency = 0.2
+			local ida = TweenService:Create(
+				voo,
+				TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ CFrame = final }
+			)
+			ida:Play()
+			ida.Completed:Wait()
+			faisca(final.Position)
+			p.Transparency = transp
+			local some = TweenService:Create(voo, TweenInfo.new(0.5), { Transparency = 1, Size = p.Size * 1.08 })
+			some:Play()
+			Debris:AddItem(voo, 0.6)
+		end)
+	end
+end
+
+return Construir
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX73"><Properties><string name="Name">Diario</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Presente diário: uma vez por dia, com sequência de até 7 dias (cada dia vale mais minutos de renda).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -618,7 +836,7 @@ Players.PlayerAdded:Connect(function(plr)
 		end
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX65"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX74"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Exclusivos do motor: talento sem limite (multiplica a renda para sempre) e cruzamento (filhote único de cor misturada).
 -- Script separado: apagar este arquivo desliga os dois recursos sem mexer no resto.
 local Players = game:GetService("Players")
@@ -805,7 +1023,7 @@ game:BindToClose(function()
 		salvar(p)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX66"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX75"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -897,7 +1115,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX67"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX76"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Motor de massa: comprar -> render -> alimentar (dobra) -> renascer. Um servidor, um lote por jogador.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -947,11 +1165,9 @@ for _, it in Cfg.Itens do
 end
 
 -- ---------- mundo ----------
-Lighting.ClockTime = 15
-Lighting.Brightness = 2.2
-local atm = Instance.new("Atmosphere")
-atm.Density = 0.28
-atm.Parent = Lighting
+-- luz, névoa e pós-efeitos ficam no Cinema.server.luau
+local _ = Lighting
+local Construir = require(script.Parent:WaitForChild("Construir"))
 local chao = Instance.new("Part")
 chao.Name = "Chao"
 chao.Anchored = true
@@ -1022,6 +1238,7 @@ local function criarLote(plr: Player): Model
 	t.Parent = placa
 	m.PrimaryPart = base
 	m.Parent = workspace
+	Construir.animar(m, 2.2)
 	return m
 end
 
@@ -1110,7 +1327,11 @@ local function redesenhar(plr: Player)
 		return
 	end
 	local velho = lote:FindFirstChild("Bichos")
+	local jaTinha: { [string]: boolean } = {}
 	if velho then
+		for _, b in velho:GetChildren() do
+			jaTinha[b.Name] = true
+		end
 		velho:Destroy()
 	end
 	local pasta = Instance.new("Folder")
@@ -1119,9 +1340,14 @@ local function redesenhar(plr: Player)
 	local base = lote.PrimaryPart :: BasePart
 	local n = 0
 	for _, it in Cfg.Itens do
-		for _ = 1, math.min(d.itens[it.id] or 0, 6) do -- ate 6 de cada aparecem; o resto conta na renda
+		for k = 1, math.min(d.itens[it.id] or 0, 6) do -- ate 6 de cada aparecem; o resto conta na renda
 			local col, lin = n % 7, n // 7
-			bicho(it, base.Position + Vector3.new(-24 + col * 8, 0, -24 + lin * 8)).Parent = pasta
+			local b = bicho(it, base.Position + Vector3.new(-24 + col * 8, 0, -24 + lin * 8))
+			b.Name = it.id .. "_" .. k
+			b.Parent = pasta
+			if velho and not jaTinha[b.Name] then
+				Construir.animar(b, 0.9) -- só o bicho novo chega montando
+			end
 			n += 1
 		end
 	end
@@ -1475,7 +1701,7 @@ while true do
 		end
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX68"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX77"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Missões do dia: três objetivos simples; cada um paga minutos de renda. O progresso vale para a sessão de jogo.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1530,7 +1756,7 @@ Evento.Event:Connect(function(plr: Player, tipo: string)
 		end
 	end
 end)
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX81"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX80"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX79"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX71"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX90"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX89"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX88"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX80"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Caixa para digitar código de resgate e botão do passe VIP (canto direito, abaixo dos outros).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1593,7 +1819,7 @@ if Cfg.Passes.VIP ~= 0 then
 		MPS:PromptGamePassPurchase(plr, Cfg.Passes.VIP)
 	end)
 end
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX72"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX81"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botões do talento sem limite e do cruzamento (canto direito, abaixo das missões).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1685,7 +1911,7 @@ task.spawn(function()
 		Pedido:InvokeServer("estado")
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX73"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX82"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja do jogo no estilo dos líderes: oferta de entrada, escada de pacotes, turbo, boost do servidor,
 -- presente para amigo, passes e VIP. Só aparece o que tiver id preenchido na configuração do jogo.
 local Players = game:GetService("Players")
@@ -1897,7 +2123,7 @@ Aviso.OnClientEvent:Connect(function(tipo: string, nome: string)
 		faixa.Visible = false
 	end)
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX74"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX83"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2035,7 +2261,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX75"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX84"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Interface feita em código: barra de moedas, loja, alimentar, renascer e fala do bicho. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2261,7 +2487,7 @@ Estado.OnClientEvent:Connect(function(e)
 end)
 
 Acao:InvokeServer("estado")
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX76"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX85"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Painel das missões do dia (canto direito) e pulinho dos bichos (só visual, feito no cliente).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2351,7 +2577,7 @@ RunService.Heartbeat:Connect(function()
 		end
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX77"><Properties><string name="Name">Som</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX86"><Properties><string name="Name">Som</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Sons de compra, de alimentar e de renascer. Usa sons que já vêm com o Roblox; trocar pelos ids próprios depois.
 local RS = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
@@ -2386,7 +2612,7 @@ Estado.OnClientEvent:Connect(function(e)
 	end
 	antes = { itens = n, boost = e.boost, ren = e.renascimentos }
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX78"><Properties><string name="Name">Tutorial</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX87"><Properties><string name="Name">Tutorial</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Tutorial dos primeiros 60 segundos (dica única na tela, muda conforme o progresso) e aviso do presente diário.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

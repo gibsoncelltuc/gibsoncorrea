@@ -10,9 +10,9 @@ SAIDA = os.path.join(AQUI, 'abrir_no_studio')
 n = [0]
 
 
-def item(classe, nome, filhos='', fonte=None):
+def item(classe, nome, filhos='', fonte=None, extra=''):
     n[0] += 1
-    props = f'<string name="Name">{escape(nome)}</string>'
+    props = f'<string name="Name">{escape(nome)}</string>' + extra
     if fonte is not None:
         assert ']]>' not in fonte
         props += f'<ProtectedString name="Source"><![CDATA[{fonte}]]></ProtectedString>'
@@ -43,6 +43,7 @@ def montar(projeto, arquivo, troca=None):
     corpo = ''
     if os.path.isdir(os.path.join(src, 'shared')):
         corpo += item('ReplicatedStorage', 'ReplicatedStorage', item('Folder', 'Shared', scripts(os.path.join(src, 'shared'), troca)))
+    corpo += item('Lighting', 'Lighting', extra='<token name="Technology">4</token>')  # luz Future (acabamento de cinema)
     corpo += item('ServerScriptService', 'ServerScriptService', item('Folder', 'Server', scripts(os.path.join(src, 'server'))))
     corpo += item('StarterPlayer', 'StarterPlayer', item('StarterPlayerScripts', 'StarterPlayerScripts', item('Folder', 'Client', scripts(os.path.join(src, 'client')))))
     xml = '<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">' + corpo + '</roblox>\n'

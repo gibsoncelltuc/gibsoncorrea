@@ -48,11 +48,9 @@ for _, it in Cfg.Itens do
 end
 
 -- ---------- mundo ----------
-Lighting.ClockTime = 15
-Lighting.Brightness = 2.2
-local atm = Instance.new("Atmosphere")
-atm.Density = 0.28
-atm.Parent = Lighting
+-- luz, névoa e pós-efeitos ficam no Cinema.server.luau
+local _ = Lighting
+local Construir = require(script.Parent:WaitForChild("Construir"))
 local chao = Instance.new("Part")
 chao.Name = "Chao"
 chao.Anchored = true
@@ -123,6 +121,7 @@ local function criarLote(plr: Player): Model
 	t.Parent = placa
 	m.PrimaryPart = base
 	m.Parent = workspace
+	Construir.animar(m, 2.2)
 	return m
 end
 
@@ -211,7 +210,11 @@ local function redesenhar(plr: Player)
 		return
 	end
 	local velho = lote:FindFirstChild("Bichos")
+	local jaTinha: { [string]: boolean } = {}
 	if velho then
+		for _, b in velho:GetChildren() do
+			jaTinha[b.Name] = true
+		end
 		velho:Destroy()
 	end
 	local pasta = Instance.new("Folder")
@@ -220,9 +223,14 @@ local function redesenhar(plr: Player)
 	local base = lote.PrimaryPart :: BasePart
 	local n = 0
 	for _, it in Cfg.Itens do
-		for _ = 1, math.min(d.itens[it.id] or 0, 6) do -- ate 6 de cada aparecem; o resto conta na renda
+		for k = 1, math.min(d.itens[it.id] or 0, 6) do -- ate 6 de cada aparecem; o resto conta na renda
 			local col, lin = n % 7, n // 7
-			bicho(it, base.Position + Vector3.new(-24 + col * 8, 0, -24 + lin * 8)).Parent = pasta
+			local b = bicho(it, base.Position + Vector3.new(-24 + col * 8, 0, -24 + lin * 8))
+			b.Name = it.id .. "_" .. k
+			b.Parent = pasta
+			if velho and not jaTinha[b.Name] then
+				Construir.animar(b, 0.9) -- só o bicho novo chega montando
+			end
 			n += 1
 		end
 	end

@@ -7,6 +7,7 @@ local SSS = game:GetService("ServerScriptService")
 local PetAtivo = SSS:WaitForChild("PetAtivo") :: BindableFunction
 local TrocarPets = SSS:WaitForChild("TrocarPets") :: BindableFunction
 local Cuidou = SSS:WaitForChild("Cuidou") :: BindableEvent
+local Construir = require(script.Parent:WaitForChild("Construir"))
 
 local Troca = Instance.new("RemoteEvent")
 Troca.Name = "Troca"
@@ -153,6 +154,7 @@ local function construir(plr: Player, cor: number)
 	t.Parent = placa
 	m.PrimaryPart = piso
 	m.Parent = workspace
+	Construir.animar(m, 2.4)
 	casas[plr] = m
 end
 
