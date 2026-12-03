@@ -176,6 +176,7 @@ python3 benchmark_local.py   # referência de outros países
   - preço "de" verdadeiro;
   - nada de sorte paga;
   - nada de recompensa por curtida.
+- **Para outra sessão:** está tudo em `roblox/pacotes/`. Lá estão a conversa em texto, as 5 partes da skill, um zip por jogo e o guia `COMO_PUXAR_NA_OUTRA_SESSAO.md`.
 - **Próximo passo:** o Gibson sobe os jogos seguindo o plano. Depois do dia 4, o anúncio vai só para os 3 ou 4 jogos com melhor retenção.
 
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
