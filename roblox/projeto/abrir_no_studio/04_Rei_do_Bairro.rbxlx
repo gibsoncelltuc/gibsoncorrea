@@ -1,11 +1,11 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ReplicatedStorage" referent="RBX86"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX85"><Properties><string name="Name">Shared</string></Properties><Item class="ModuleScript" referent="RBX79"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ReplicatedStorage" referent="RBX89"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX88"><Properties><string name="Name">Shared</string></Properties><Item class="ModuleScript" referent="RBX82"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Troque JOGO para publicar outro jogo com o mesmo motor.
 local JOGO = "Mercadinho" -- CrieUmBicho | Pescaria | MaisUmAnime | Mercadinho
 local jogos = script.Parent:WaitForChild("jogos")
 local cfg = require(jogos:WaitForChild(JOGO))
 cfg.Id = JOGO
 return cfg
-]]></ProtectedString></Properties></Item><Item class="Folder" referent="RBX84"><Properties><string name="Name">jogos</string></Properties><Item class="ModuleScript" referent="RBX80"><Properties><string name="Name">CrieUmBicho</string><ProtectedString name="Source"><![CDATA[-- Jogo 1 (mundo): "Raise a Wild Pack". Crie um bando de bichos selvagens que respondem.
+]]></ProtectedString></Properties></Item><Item class="Folder" referent="RBX87"><Properties><string name="Name">jogos</string></Properties><Item class="ModuleScript" referent="RBX83"><Properties><string name="Name">CrieUmBicho</string><ProtectedString name="Source"><![CDATA[-- Jogo 1 (mundo): "Raise a Wild Pack". Crie um bando de bichos selvagens que respondem.
 return {
 	Titulo = { en = "Raise an Alpha", pt = "Crie um Alfa" },
 	Moeda = { en = "Paws", pt = "Patas" },
@@ -114,9 +114,20 @@ return {
 	Avatar = {},
 	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
 	Codigos = { WELCOME = 10, BRASIL = 10 },
-	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 }, -- pacotes: 10, 60 e 400 minutos de renda
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	}, -- pacotes: 10, 60 e 400 minutos de renda
 }
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX81"><Properties><string name="Name">MaisUmAnime</string><ProtectedString name="Source"><![CDATA[-- Jogo 5 (Brasil): incremental de anime em português. Heróis originais, sem marca de terceiros.
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX84"><Properties><string name="Name">MaisUmAnime</string><ProtectedString name="Source"><![CDATA[-- Jogo 5 (Brasil): incremental de anime em português. Heróis originais, sem marca de terceiros.
 return {
 	Titulo = { en = "+1 Aura Legends", pt = "+1 Aura Lendária" },
 	Moeda = { en = "Aura", pt = "Aura" },
@@ -209,9 +220,20 @@ return {
 	Avatar = {},
 	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
 	Codigos = { WELCOME = 10, BRASIL = 10 },
-	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
 }
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX82"><Properties><string name="Name">Mercadinho</string><ProtectedString name="Source"><![CDATA[-- Jogo 7 (Brasil): magnata de comércio do dia a dia.
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX85"><Properties><string name="Name">Mercadinho</string><ProtectedString name="Source"><![CDATA[-- Jogo 7 (Brasil): magnata de comércio do dia a dia.
 return {
 	Titulo = { en = "Street Food Empire", pt = "Rei do Bairro" },
 	Moeda = { en = "Coins", pt = "Reais" },
@@ -304,9 +326,20 @@ return {
 	Avatar = {},
 	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
 	Codigos = { WELCOME = 10, BRASIL = 10 },
-	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
 }
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX83"><Properties><string name="Name">Pescaria</string><ProtectedString name="Source"><![CDATA[-- Jogo 2 (mundo): pescar e juntar bichos raros do mar.
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX86"><Properties><string name="Name">Pescaria</string><ProtectedString name="Source"><![CDATA[-- Jogo 2 (mundo): pescar e juntar bichos raros do mar.
 return {
 	Titulo = { en = "Catch the Kraken", pt = "Pesque o Kraken" },
 	Moeda = { en = "Pearls", pt = "Pérolas" },
@@ -399,9 +432,20 @@ return {
 	Avatar = {},
 	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
 	Codigos = { WELCOME = 10, BRASIL = 10 },
-	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
 }
-]]></ProtectedString></Properties></Item></Item></Item></Item><Item class="ServerScriptService" referent="RBX94"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX93"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX87"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item></Item><Item class="ServerScriptService" referent="RBX97"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX96"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX90"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Códigos de resgate (um uso por jogador) e passe VIP (+50% de renda e etiqueta no nome). Script separado: apagar desliga.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -488,7 +532,7 @@ Resgatar.OnServerInvoke = function(plr: Player, texto: any): any
 	end
 	return "ok"
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX88"><Properties><string name="Name">Diario</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX91"><Properties><string name="Name">Diario</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Presente diário: uma vez por dia, com sequência de até 7 dias (cada dia vale mais minutos de renda).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -532,7 +576,7 @@ Players.PlayerAdded:Connect(function(plr)
 		end)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX89"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX92"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Exclusivos do motor: talento sem limite (multiplica a renda para sempre) e cruzamento (filhote único de cor misturada).
 -- Script separado: apagar este arquivo desliga os dois recursos sem mexer no resto.
 local Players = game:GetService("Players")
@@ -698,7 +742,7 @@ game:BindToClose(function()
 		salvar(p)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX90"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX93"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -790,7 +834,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX91"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX94"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Motor de massa: comprar -> render -> alimentar (dobra) -> renascer. Um servidor, um lote por jogador.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1038,6 +1082,12 @@ local function rendaPorSegundo(plr: Player): number
 	if p and p.dobro then
 		r *= 2
 	end
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then -- turbo comprado: x2 por 10 minutos
+		r *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then -- alguém pagou x2 para o servidor todo
+		r *= 2
+	end
 	if os.time() < d.boostAte or (p and p.auto) then
 		r *= 2
 	end
@@ -1237,6 +1287,26 @@ end
 
 -- compras em Robux: pacotes de moedas valem minutos de renda (sem sorteio)
 local minutos = { Moedas0 = 3, Moedas1 = 10, Moedas2 = 60, Moedas3 = 400, Moedas4 = 1500, Moedas5 = 5000 }
+-- presente: o comprador escolhe antes quem recebe
+local PresenteAlvo = Instance.new("RemoteEvent")
+PresenteAlvo.Name = "PresenteAlvo"
+PresenteAlvo.Parent = RS
+local Avisar = Instance.new("RemoteEvent")
+Avisar.Name = "AvisoLoja"
+Avisar.Parent = RS
+local alvoPresente: { [Player]: number } = {}
+PresenteAlvo.OnServerEvent:Connect(function(plr, userId: any)
+	if type(userId) == "number" then
+		alvoPresente[plr] = userId
+	end
+end)
+
+local function dar(plr: Player, min: number)
+	dados[plr].moedas += math.max(500, math.floor(rendaPorSegundo(plr) * 60 * min))
+	enviar(plr)
+	salvar(plr)
+end
+
 MPS.ProcessReceipt = function(info)
 	local plr = Players:GetPlayerByUserId(info.PlayerId)
 	if not plr or not dados[plr] then
@@ -1244,9 +1314,32 @@ MPS.ProcessReceipt = function(info)
 	end
 	for nome, id in Cfg.Produtos do
 		if id ~= 0 and id == info.ProductId then
-			dados[plr].moedas += math.max(500, math.floor(rendaPorSegundo(plr) * 60 * minutos[nome]))
+			if minutos[nome] then
+				dar(plr, minutos[nome])
+			elseif nome == "Inicial" then -- oferta de entrada: 2 horas de renda + 25 minutos de turbo
+				dar(plr, 120)
+				plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + 1500)
+			elseif nome == "Turbo" then
+				plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + 600)
+			elseif nome == "BoostServidor" then
+				workspace:SetAttribute(
+					"BoostServidorAte",
+					math.max(os.time(), (workspace:GetAttribute("BoostServidorAte") :: number?) or 0) + 600
+				)
+				Avisar:FireAllClients("servidor", plr.DisplayName)
+			elseif nome == "Presente" then -- 90 minutos de renda para outro jogador
+				local alvo = Players:GetPlayerByUserId(alvoPresente[plr] or 0)
+				if alvo and alvo ~= plr and dados[alvo] then
+					dar(alvo, 90)
+					Avisar:FireClient(alvo, "recebeu", plr.DisplayName)
+					Avisar:FireClient(plr, "enviou", alvo.DisplayName)
+				else
+					dar(plr, 90) -- o amigo saiu: o presente fica com quem comprou
+				end
+			else
+				return Enum.ProductPurchaseDecision.NotProcessedYet
+			end
 			enviar(plr)
-			salvar(plr)
 			return Enum.ProductPurchaseDecision.PurchaseGranted
 		end
 	end
@@ -1297,7 +1390,7 @@ while true do
 		end
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX92"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX95"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Missões do dia: três objetivos simples; cada um paga minutos de renda. O progresso vale para a sessão de jogo.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1352,7 +1445,7 @@ Evento.Event:Connect(function(plr: Player, tipo: string)
 		end
 	end
 end)
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX104"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX103"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX102"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX95"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX108"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX107"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX106"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX98"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Caixa para digitar código de resgate e botão do passe VIP (canto direito, abaixo dos outros).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1415,7 +1508,7 @@ if Cfg.Passes.VIP ~= 0 then
 		MPS:PromptGamePassPurchase(plr, Cfg.Passes.VIP)
 	end)
 end
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX96"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX99"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botões do talento sem limite e do cruzamento (canto direito, abaixo das missões).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1507,7 +1600,219 @@ task.spawn(function()
 		Pedido:InvokeServer("estado")
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX97"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX100"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Loja do jogo no estilo dos líderes: oferta de entrada, escada de pacotes, turbo, boost do servidor,
+-- presente para amigo, passes e VIP. Só aparece o que tiver id preenchido na configuração do jogo.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local PresenteAlvo = RS:WaitForChild("PresenteAlvo") :: RemoteEvent
+local Aviso = RS:WaitForChild("AvisoLoja") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local function T(pt: string, en: string): string
+	return if PT then pt else en
+end
+
+local PRODUTOS = {
+	{
+		"Inicial",
+		T("🎁 OFERTA DE ENTRADA: 2 horas de renda + turbo", "🎁 STARTER OFFER: 2 hours of income + turbo"),
+		Color3.fromRGB(255, 87, 34),
+	},
+	{ "Turbo", T("⚡ Turbo x2 por 10 minutos", "⚡ x2 Turbo for 10 minutes"), Color3.fromRGB(3, 169, 244) },
+	{
+		"BoostServidor",
+		T("🌟 x2 para o SERVIDOR TODO (10 min)", "🌟 x2 for the WHOLE SERVER (10 min)"),
+		Color3.fromRGB(156, 39, 176),
+	},
+	{ "Moedas0", T("3 minutos de renda", "3 minutes of income"), Color3.fromRGB(76, 175, 80) },
+	{ "Moedas1", T("10 minutos de renda", "10 minutes of income"), Color3.fromRGB(76, 175, 80) },
+	{ "Moedas2", T("1 hora de renda", "1 hour of income"), Color3.fromRGB(67, 160, 71) },
+	{ "Moedas3", T("6 horas de renda", "6 hours of income"), Color3.fromRGB(56, 142, 60) },
+	{ "Moedas4", T("1 dia de renda", "1 day of income"), Color3.fromRGB(46, 125, 50) },
+	{ "Moedas5", T("3 dias de renda", "3 days of income"), Color3.fromRGB(27, 94, 32) },
+}
+local PASSES = {
+	{
+		"VIP",
+		T("👑 VIP: +50% de renda e nome dourado", "👑 VIP: +50% income and golden name"),
+		Color3.fromRGB(255, 193, 7),
+	},
+	{ "RendaDobrada", T("💰 Renda em dobro PARA SEMPRE", "💰 Double income FOREVER"), Color3.fromRGB(255, 160, 0) },
+	{ "AlimentarAutomatico", T("🤖 Ação automática", "🤖 Auto action"), Color3.fromRGB(0, 150, 136) },
+}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Loja"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 7
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 12)
+	c.Parent = o
+end
+local function botao(pai: Instance, txt: string, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 15
+	b.TextWrapped = true
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Text = txt
+	b.Parent = pai
+	cantos(b)
+	return b
+end
+
+local abrir = botao(gui, T("🛒 LOJA", "🛒 SHOP"), Color3.fromRGB(255, 87, 34))
+abrir.AnchorPoint = Vector2.new(0, 1)
+abrir.Position = UDim2.new(0, 190, 1, -16)
+abrir.Size = UDim2.fromOffset(110, 48)
+abrir.TextSize = 18
+
+local janela = Instance.new("ScrollingFrame")
+janela.AnchorPoint = Vector2.new(0.5, 0.5)
+janela.Position = UDim2.fromScale(0.5, 0.5)
+janela.Size = UDim2.new(0, 420, 0.75, 0)
+janela.BackgroundColor3 = Color3.fromRGB(24, 26, 36)
+janela.AutomaticCanvasSize = Enum.AutomaticSize.Y
+janela.CanvasSize = UDim2.new()
+janela.ScrollBarThickness = 6
+janela.Visible = false
+janela.Parent = gui
+cantos(janela)
+local lista = Instance.new("UIListLayout")
+lista.Padding = UDim.new(0, 8)
+lista.HorizontalAlignment = Enum.HorizontalAlignment.Center
+lista.Parent = janela
+local pad = Instance.new("UIPadding")
+pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 10), UDim.new(0, 10)
+pad.Parent = janela
+
+local function linha(txt: string, cor: Color3, preco: (TextButton) -> (), acao: () -> ())
+	local b = botao(janela, txt, cor)
+	b.Size = UDim2.new(1, -20, 0, 52)
+	task.spawn(preco, b)
+	b.Activated:Connect(acao)
+end
+
+local temAlgo = false
+for _, p in PRODUTOS do
+	local id = Cfg.Produtos[p[1]]
+	if id and id ~= 0 then
+		temAlgo = true
+		linha(p[2], p[3], function(b)
+			local ok, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.Product)
+			if ok and info and info.PriceInRobux then
+				b.Text = p[2] .. "   ⏣ " .. info.PriceInRobux
+			end
+		end, function()
+			MPS:PromptProductPurchase(plr, id)
+		end)
+	end
+end
+for _, p in PASSES do
+	local id = Cfg.Passes[p[1]]
+	if id and id ~= 0 then
+		temAlgo = true
+		linha(p[2], p[3], function(b)
+			local ok, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.GamePass)
+			if ok and info and info.PriceInRobux then
+				b.Text = p[2] .. "   ⏣ " .. info.PriceInRobux
+			end
+		end, function()
+			MPS:PromptGamePassPurchase(plr, id)
+		end)
+	end
+end
+
+-- presente: escolher o amigo e depois comprar
+local idPresente = Cfg.Produtos.Presente
+if idPresente and idPresente ~= 0 then
+	temAlgo = true
+	local titulo = Instance.new("TextLabel")
+	titulo.Size = UDim2.new(1, -20, 0, 26)
+	titulo.BackgroundTransparency = 1
+	titulo.Font = Enum.Font.FredokaOne
+	titulo.TextSize = 17
+	titulo.TextColor3 = Color3.fromRGB(255, 221, 87)
+	titulo.Text = T("🎀 Dar presente (90 min de renda) para:", "🎀 Gift (90 min of income) to:")
+	titulo.Parent = janela
+	local amigos = Instance.new("Frame")
+	amigos.Size = UDim2.new(1, -20, 0, 0)
+	amigos.AutomaticSize = Enum.AutomaticSize.Y
+	amigos.BackgroundTransparency = 1
+	amigos.Parent = janela
+	local la = Instance.new("UIListLayout")
+	la.Padding = UDim.new(0, 6)
+	la.Parent = amigos
+	local function montar()
+		for _, c in amigos:GetChildren() do
+			if c:IsA("TextButton") then
+				c:Destroy()
+			end
+		end
+		for _, o in Players:GetPlayers() do
+			if o ~= plr then
+				local b = botao(amigos, "🎁 " .. o.DisplayName, Color3.fromRGB(233, 30, 99))
+				b.Size = UDim2.new(1, 0, 0, 40)
+				b.Activated:Connect(function()
+					PresenteAlvo:FireServer(o.UserId)
+					MPS:PromptProductPurchase(plr, idPresente)
+				end)
+			end
+		end
+	end
+	Players.PlayerAdded:Connect(montar)
+	Players.PlayerRemoving:Connect(function()
+		task.defer(montar)
+	end)
+	montar()
+end
+
+abrir.Visible = temAlgo
+abrir.Activated:Connect(function()
+	janela.Visible = not janela.Visible
+end)
+
+-- oferta de entrada aparece sozinha para quem acabou de chegar
+local idInicial = Cfg.Produtos.Inicial
+if idInicial and idInicial ~= 0 then
+	task.delay(90, function()
+		MPS:PromptProductPurchase(plr, idInicial)
+	end)
+end
+
+local faixa = Instance.new("TextLabel")
+faixa.AnchorPoint = Vector2.new(0.5, 0)
+faixa.Position = UDim2.new(0.5, 0, 0, 160)
+faixa.Size = UDim2.fromOffset(440, 34)
+faixa.BackgroundColor3 = Color3.fromRGB(156, 39, 176)
+faixa.Font = Enum.Font.FredokaOne
+faixa.TextSize = 17
+faixa.TextColor3 = Color3.new(1, 1, 1)
+faixa.Visible = false
+faixa.Parent = gui
+cantos(faixa)
+Aviso.OnClientEvent:Connect(function(tipo: string, nome: string)
+	faixa.Text = if tipo == "servidor"
+		then T(
+			nome .. " ligou x2 para TODO MUNDO por 10 minutos! 🌟",
+			nome .. " turned on x2 for EVERYONE for 10 minutes! 🌟"
+		)
+		elseif tipo == "recebeu" then T(nome .. " te deu um presente! 🎁", nome .. " sent you a gift! 🎁")
+		else T("Presente entregue para " .. nome .. "! 🎁", "Gift delivered to " .. nome .. "! 🎁")
+	faixa.Visible = true
+	task.delay(6, function()
+		faixa.Visible = false
+	end)
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX101"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1645,7 +1950,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX98"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX102"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Interface feita em código: barra de moedas, loja, alimentar, renascer e fala do bicho. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1871,7 +2176,7 @@ Estado.OnClientEvent:Connect(function(e)
 end)
 
 Acao:InvokeServer("estado")
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX99"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX103"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Painel das missões do dia (canto direito) e pulinho dos bichos (só visual, feito no cliente).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1961,7 +2266,7 @@ RunService.Heartbeat:Connect(function()
 		end
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX100"><Properties><string name="Name">Som</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX104"><Properties><string name="Name">Som</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Sons de compra, de alimentar e de renascer. Usa sons que já vêm com o Roblox; trocar pelos ids próprios depois.
 local RS = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
@@ -1996,7 +2301,7 @@ Estado.OnClientEvent:Connect(function(e)
 	end
 	antes = { itens = n, boost = e.boost, ren = e.renascimentos }
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX101"><Properties><string name="Name">Tutorial</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX105"><Properties><string name="Name">Tutorial</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Tutorial dos primeiros 60 segundos (dica única na tela, muda conforme o progresso) e aviso do presente diário.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

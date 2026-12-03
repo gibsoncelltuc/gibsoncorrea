@@ -22,6 +22,27 @@ end)
 
 type Dados = { moedas: number, poder: number, nocautes: number }
 local dados: { [Player]: Dados } = {}
+
+-- loja: multiplicador (VIP, turbo, boost do servidor) e entrada de moedas compradas
+local function mult(plr: Player): number
+	local m = (plr:GetAttribute("MultVip") :: number?) or 1
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then
+		m *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then
+		m *= 2
+	end
+	return m
+end
+local DarMoedas = Instance.new("BindableEvent")
+DarMoedas.Name = "DarMoedas"
+DarMoedas.Parent = game:GetService("ServerScriptService")
+DarMoedas.Event:Connect(function(plr: Player, valor: number)
+	local d = dados[plr]
+	if d then
+		d.moedas += math.floor(valor)
+	end
+end)
 local ultimo: { [Player]: number } = {}
 local ALCANCE, ESPERA, CAIDO = 9, 0.45, 2.5
 
@@ -166,7 +187,7 @@ Soco.OnServerEvent:Connect(function(plr)
 	local forca = 45 + d.poder * 6
 	if derrubar(alvo, dir * forca + Vector3.new(0, forca * 0.6, 0)) then
 		d.nocautes += 1
-		d.moedas += 5 + d.poder * 2
+		d.moedas += math.floor((5 + d.poder * 2) * mult(plr))
 		local ls = plr:FindFirstChild("leaderstats")
 		local v = ls and ls:FindFirstChild("KOs")
 		if v then
@@ -214,7 +235,7 @@ Especial.OnServerEvent:Connect(function(plr)
 		end
 	end
 	d.nocautes += n
-	d.moedas += n * (5 + d.poder * 2)
+	d.moedas += math.floor(n * (5 + d.poder * 2) * mult(plr))
 	enviar(plr)
 end)
 

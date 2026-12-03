@@ -30,6 +30,27 @@ local RAROS = {
 }
 type Dados = { moedas: number, vel: number, ovos: { number } }
 local dados: { [Player]: Dados } = {}
+
+-- loja: multiplicador (VIP, turbo, boost do servidor) e entrada de moedas compradas
+local function mult(plr: Player): number
+	local m = (plr:GetAttribute("MultVip") :: number?) or 1
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then
+		m *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then
+		m *= 2
+	end
+	return m
+end
+local DarMoedas = Instance.new("BindableEvent")
+DarMoedas.Name = "DarMoedas"
+DarMoedas.Parent = game:GetService("ServerScriptService")
+DarMoedas.Event:Connect(function(plr: Player, valor: number)
+	local d = dados[plr]
+	if d then
+		d.moedas += math.floor(valor)
+	end
+end)
 local bases: { [Player]: Part } = {}
 local carregando: { [Player]: { raro: number, dono: Player?, parte: Part } } = {}
 local escudo: { [Player]: number } = {}
@@ -338,7 +359,7 @@ while true do
 	task.wait(1)
 	t += 1
 	for plr, d in dados do
-		d.moedas += renda(d)
+		d.moedas += math.floor(renda(d) * mult(plr))
 		if t % 5 == 0 then
 			redesenhar(plr) -- atualiza a cor do escudo
 		end

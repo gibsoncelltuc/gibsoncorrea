@@ -121,6 +121,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12: loja de visual (UGC) nos 9 jogos** (`LojaAvatar.server.luau`/`.client.luau` em cada projeto): provar e comprar itens de avatar dentro do jogo; dono do jogo ganha 40% de qualquer item vendido nele. Falta a lista de IDs dos itens; ideias por jogo em `projeto/UGC.md`.
 
+**03/12: loja no estilo dos líderes** (estudo em `projeto/LOJAS_DOS_LIDERES.md`, 3.861 itens dos 30 que mais faturam): oferta de entrada, turbo x2, boost do servidor, presente para amigo, pacotes e VIP no motor e em Flop Fighters, Roubo Selvagem e Pequenas Lendas. Cub to King e Noites das Lendas ainda sem moeda, então sem loja de Robux (só UGC).
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

@@ -91,5 +91,16 @@ return {
 	Avatar = {},
 	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
 	Codigos = { WELCOME = 10, BRASIL = 10 },
-	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
 }

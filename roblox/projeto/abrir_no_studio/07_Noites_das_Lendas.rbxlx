@@ -1,4 +1,4 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX132"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX131"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX129"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX138"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX137"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX135"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -90,7 +90,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX130"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX136"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Legend Nights / Noites das Lendas: de dia junte lenha; de noite a lenda da vez ataca quem sai da luz da fogueira.
 -- Cada noite é uma lenda com regra própria. Susto por tensão, sem sangue. Cooperativo.
 local Players = game:GetService("Players")
@@ -381,7 +381,7 @@ while true do
 		enviar()
 	end
 end
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX137"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX136"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX135"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX133"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX143"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX142"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX141"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX139"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -519,7 +519,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX134"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX140"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Faixa da noite e da lenda, barra de lenha e botão de pegar/entregar (toque, clique ou tecla E).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

@@ -1,0 +1,182 @@
+{
+ "Pacote inicial ou combo (bundle, starter)": {
+  "jogos": 29,
+  "itens": 655,
+  "preco_med": 777.0,
+  "ex": [
+   "Energy Bundle! (975)",
+   "Heavy Duty Bundle! (1425)",
+   "Exogun Bundle! (649)",
+   "Standard Weapons Bundle! (999)",
+   "Classic Bundle! (865)",
+   "Medkit Bundle! (249)"
+  ]
+ },
+ "Arma, ferramenta, veículo, unidade forte": {
+  "jogos": 18,
+  "itens": 162,
+  "preco_med": 299.5,
+  "ex": [
+   "Exogun Bundle! (649)",
+   "Standard Weapons Bundle! (999)",
+   "GIFT Exogun Bundle (649)",
+   "Balloon Bundle - Paintballoo (749)",
+   "GIFT Pixel Bundle - Pixel Ha (549)",
+   "GIFT Balloon Bundle - Paintb (599)"
+  ]
+ },
+ "Visual (skin, aura, emote, título, efeito)": {
+  "jogos": 20,
+  "itens": 142,
+  "preco_med": 289.0,
+  "ex": [
+   "Daily Skin A (Legendary) (599)",
+   "Daily Skin A (Common) (299)",
+   "Daily Skin A (Rare) (449)",
+   "Daily Skin B (Common) (299)",
+   "Daily Skin B (Rare) (449)",
+   "Daily Skin B (Legendary) (599)"
+  ]
+ },
+ "Presente para outro jogador": {
+  "jogos": 23,
+  "itens": 507,
+  "preco_med": 449.0,
+  "ex": [
+   "GIFT Heavy Duty Bundle (1899)",
+   "GIFT Classic Bundle (1149)",
+   "GIFT Exogun Bundle (649)",
+   "GIFT Medkit Bundle (249)",
+   "GIFT Key Bundle (49)",
+   "GIFT Mega Key Bundle (199)"
+  ]
+ },
+ "Item limitado ou de evento": {
+  "jogos": 20,
+  "itens": 403,
+  "preco_med": 499,
+  "ex": [
+   "+1 Season Pass Level (99)",
+   "+5 Season Pass Levels (499)",
+   "+10 Season Pass Levels (799)",
+   "+20 Season Pass Levels (1999)",
+   "+40 Season Pass Levels (3199)",
+   "+70 Season Pass Levels (6999)"
+  ]
+ },
+ "Sorteio (ovo, giro, invocação, reroll, caixa)": {
+  "jogos": 23,
+  "itens": 595,
+  "preco_med": 399.0,
+  "ex": [
+   "GIFT Lovely Bundle - Box of  (649)",
+   "GIFT Lucky Bundle (1111)",
+   "GIFT Lucky Bundle - Rainbowt (777)",
+   "GIFT Lucky Bundle - Lucky Ho (777)",
+   "GIFT Lucky Bundle - Caladbol (777)",
+   "GIFT Lucky Bundle - Pot o' K (777)"
+  ]
+ },
+ "Moeda do jogo (pacotes)": {
+  "jogos": 16,
+  "itens": 158,
+  "preco_med": 470.0,
+  "ex": [
+   "X2 MONEY! (299)",
+   "200k Money (99)",
+   "24k Money (49)",
+   "4m Money (499)",
+   "800k Money (249)",
+   "8m Money (799)"
+  ]
+ },
+ "Dobro ou multiplicador (x2 dinheiro, sorte, XP, velocidade)": {
+  "jogos": 22,
+  "itens": 270,
+  "preco_med": 249.0,
+  "ex": [
+   "X2 MONEY! (299)",
+   "X2 GROWTH SPEED! (467)",
+   "Speed Pack II (249)",
+   "Speed Pack III (699)",
+   "Speed Pack VI (2999)",
+   "Speed Pack I (79)"
+  ]
+ },
+ "Doação": {
+  "jogos": 11,
+  "itens": 50,
+  "preco_med": 387.0,
+  "ex": [
+   "SPEED MULTIPLIER (Tier 1) (3)",
+   "SPEED MULTIPLIER (Tier 10) (489)",
+   "SPEED MULTIPLIER (Tier 11) (715)",
+   "SPEED MULTIPLIER (Tier 12) (1035)",
+   "SPEED MULTIPLIER (Tier 2) (7)",
+   "SPEED MULTIPLIER (Tier 3) (20)"
+  ]
+ },
+ "Pular, terminar na hora, reviver": {
+  "jogos": 20,
+  "itens": 177,
+  "preco_med": 99.0,
+  "ex": [
+   "Instant Hatch (1) (9)",
+   "Instant Hatch (2) (19)",
+   "Instant Hatch (3) (29)",
+   "Instant Hatch (4) (39)",
+   "Instant Hatch (5) (69)",
+   "Instant Hatch (6) (99)"
+  ]
+ },
+ "Mais espaço (slots, inventário, base maior)": {
+  "jogos": 18,
+  "itens": 60,
+  "preco_med": 149.0,
+  "ex": [
+   "+1 Fruit Storage (400)",
+   "+1 Pet Pen Slot (295)",
+   "Count Slothula (99)",
+   "Unit Storage (99)",
+   "Unit Storage (Gift) (99)",
+   "Extra Slots (450)"
+  ]
+ },
+ "VIP": {
+  "jogos": 15,
+  "itens": 34,
+  "preco_med": 399.0,
+  "ex": [
+   "VIP (480)",
+   "VIP (299)",
+   "VIP (Gift) (299)",
+   "VIP (799)",
+   "VIP - Gift (799)",
+   "VIP (240)"
+  ]
+ },
+ "Servidor privado ou comando": {
+  "jogos": 10,
+  "itens": 39,
+  "preco_med": 399,
+  "ex": [
+   "Server Luck 2x (19)",
+   "Server Luck 4x (39)",
+   "Server Luck 8x (79)",
+   "Server Luck 16x (159)",
+   "Large Private Gym (299)",
+   "Large Private Gym - Gift (299)"
+  ]
+ },
+ "Automático (auto farm, auto coletar)": {
+  "jogos": 3,
+  "itens": 5,
+  "preco_med": 127.0,
+  "ex": [
+   "Auto Tap! ☝️ (350)",
+   "Auto Farm! ♻️ (175)",
+   "Auto Sell (79)",
+   "Auto Sell [ITEM] (79)"
+  ]
+ }
+}

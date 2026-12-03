@@ -246,6 +246,12 @@ local function rendaPorSegundo(plr: Player): number
 	if p and p.dobro then
 		r *= 2
 	end
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then -- turbo comprado: x2 por 10 minutos
+		r *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then -- alguém pagou x2 para o servidor todo
+		r *= 2
+	end
 	if os.time() < d.boostAte or (p and p.auto) then
 		r *= 2
 	end
@@ -445,6 +451,26 @@ end
 
 -- compras em Robux: pacotes de moedas valem minutos de renda (sem sorteio)
 local minutos = { Moedas0 = 3, Moedas1 = 10, Moedas2 = 60, Moedas3 = 400, Moedas4 = 1500, Moedas5 = 5000 }
+-- presente: o comprador escolhe antes quem recebe
+local PresenteAlvo = Instance.new("RemoteEvent")
+PresenteAlvo.Name = "PresenteAlvo"
+PresenteAlvo.Parent = RS
+local Avisar = Instance.new("RemoteEvent")
+Avisar.Name = "AvisoLoja"
+Avisar.Parent = RS
+local alvoPresente: { [Player]: number } = {}
+PresenteAlvo.OnServerEvent:Connect(function(plr, userId: any)
+	if type(userId) == "number" then
+		alvoPresente[plr] = userId
+	end
+end)
+
+local function dar(plr: Player, min: number)
+	dados[plr].moedas += math.max(500, math.floor(rendaPorSegundo(plr) * 60 * min))
+	enviar(plr)
+	salvar(plr)
+end
+
 MPS.ProcessReceipt = function(info)
 	local plr = Players:GetPlayerByUserId(info.PlayerId)
 	if not plr or not dados[plr] then
@@ -452,9 +478,32 @@ MPS.ProcessReceipt = function(info)
 	end
 	for nome, id in Cfg.Produtos do
 		if id ~= 0 and id == info.ProductId then
-			dados[plr].moedas += math.max(500, math.floor(rendaPorSegundo(plr) * 60 * minutos[nome]))
+			if minutos[nome] then
+				dar(plr, minutos[nome])
+			elseif nome == "Inicial" then -- oferta de entrada: 2 horas de renda + 25 minutos de turbo
+				dar(plr, 120)
+				plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + 1500)
+			elseif nome == "Turbo" then
+				plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + 600)
+			elseif nome == "BoostServidor" then
+				workspace:SetAttribute(
+					"BoostServidorAte",
+					math.max(os.time(), (workspace:GetAttribute("BoostServidorAte") :: number?) or 0) + 600
+				)
+				Avisar:FireAllClients("servidor", plr.DisplayName)
+			elseif nome == "Presente" then -- 90 minutos de renda para outro jogador
+				local alvo = Players:GetPlayerByUserId(alvoPresente[plr] or 0)
+				if alvo and alvo ~= plr and dados[alvo] then
+					dar(alvo, 90)
+					Avisar:FireClient(alvo, "recebeu", plr.DisplayName)
+					Avisar:FireClient(plr, "enviou", alvo.DisplayName)
+				else
+					dar(plr, 90) -- o amigo saiu: o presente fica com quem comprou
+				end
+			else
+				return Enum.ProductPurchaseDecision.NotProcessedYet
+			end
 			enviar(plr)
-			salvar(plr)
 			return Enum.ProductPurchaseDecision.PurchaseGranted
 		end
 	end

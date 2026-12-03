@@ -27,6 +27,27 @@ local FASES = { "Newborn", "Junior", "Teen", "Adult", "Legend", "Mythic" } -- de
 type Pet = { id: string, xp: number, fome: number, alegria: number }
 type Dados = { moedas: number, pets: { Pet }, ativo: number }
 local dados: { [Player]: Dados } = {}
+
+-- loja: multiplicador (VIP, turbo, boost do servidor) e entrada de moedas compradas
+local function mult(plr: Player): number
+	local m = (plr:GetAttribute("MultVip") :: number?) or 1
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then
+		m *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then
+		m *= 2
+	end
+	return m
+end
+local DarMoedas = Instance.new("BindableEvent")
+DarMoedas.Name = "DarMoedas"
+DarMoedas.Parent = game:GetService("ServerScriptService")
+DarMoedas.Event:Connect(function(plr: Player, valor: number)
+	local d = dados[plr]
+	if d then
+		d.moedas += math.floor(valor)
+	end
+end)
 local modelos: { [Player]: Part } = {}
 local porId = {}
 for _, e in ESPECIES do
@@ -219,7 +240,7 @@ while true do
 			p.alegria = math.max(0, p.alegria - 0.8)
 			local cuidado = (p.fome + p.alegria) / 200 -- bem cuidado cresce e rende mais
 			p.xp += 1 + 3 * cuidado
-			d.moedas += math.floor((1 + nivel(p)) * (0.5 + cuidado))
+			d.moedas += math.floor((1 + nivel(p)) * (0.5 + cuidado) * mult(plr))
 			if t % 20 == 0 then
 				vestir(plr)
 			end

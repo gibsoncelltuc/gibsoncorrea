@@ -1,4 +1,91 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX110"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX109"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX105"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX115"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX114"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX109"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Loja no estilo dos líderes (para jogos fora do motor): oferta de entrada, pacotes de moedas,
+-- turbo x2, boost do servidor, presente para amigo e VIP. Preencha os ids ao criar os itens no Creator Hub; 0 = escondido.
+local PRODUTOS = { Inicial = 0, Turbo = 0, BoostServidor = 0, Presente = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0 }
+local MOEDAS = { Inicial = 2500, Presente = 1500, Moedas1 = 500, Moedas2 = 3000, Moedas3 = 20000 }
+local VIP = 0 -- id do passe VIP
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+local SSS = game:GetService("ServerScriptService")
+local DarMoedas = SSS:WaitForChild("DarMoedas") :: BindableEvent
+
+local cfg = Instance.new("StringValue")
+cfg.Name = "LojaConfig"
+local partes = { "VIP=" .. VIP }
+for k, v in PRODUTOS do
+	table.insert(partes, k .. "=" .. v)
+end
+cfg.Value = table.concat(partes, ",")
+cfg.Parent = RS
+local PresenteAlvo = Instance.new("RemoteEvent")
+PresenteAlvo.Name = "PresenteAlvo"
+PresenteAlvo.Parent = RS
+local Aviso = Instance.new("RemoteEvent")
+Aviso.Name = "AvisoLoja"
+Aviso.Parent = RS
+local alvo: { [Player]: number } = {}
+PresenteAlvo.OnServerEvent:Connect(function(plr, id: any)
+	if type(id) == "number" then
+		alvo[plr] = id
+	end
+end)
+
+local function turbo(plr: Player, s: number)
+	plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + s)
+end
+local function vip(plr: Player)
+	if VIP ~= 0 then
+		local ok, tem = pcall(MPS.UserOwnsGamePassAsync, MPS, plr.UserId, VIP)
+		if ok and tem then
+			plr:SetAttribute("MultVip", 1.5)
+		end
+	end
+end
+Players.PlayerAdded:Connect(vip)
+MPS.PromptGamePassPurchaseFinished:Connect(function(plr, id, comprou)
+	if comprou and id == VIP then
+		plr:SetAttribute("MultVip", 1.5)
+	end
+end)
+
+MPS.ProcessReceipt = function(info)
+	local plr = Players:GetPlayerByUserId(info.PlayerId)
+	if not plr then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	for nome, id in PRODUTOS do
+		if id ~= 0 and id == info.ProductId then
+			if nome == "Turbo" then
+				turbo(plr, 600)
+			elseif nome == "BoostServidor" then
+				workspace:SetAttribute(
+					"BoostServidorAte",
+					math.max(os.time(), (workspace:GetAttribute("BoostServidorAte") :: number?) or 0) + 600
+				)
+				Aviso:FireAllClients("servidor", plr.DisplayName)
+			elseif nome == "Presente" then
+				local o = Players:GetPlayerByUserId(alvo[plr] or 0)
+				if o and o ~= plr then
+					DarMoedas:Fire(o, MOEDAS.Presente)
+					Aviso:FireClient(o, "recebeu", plr.DisplayName)
+					Aviso:FireClient(plr, "enviou", o.DisplayName)
+				else
+					DarMoedas:Fire(plr, MOEDAS.Presente)
+				end
+			else
+				DarMoedas:Fire(plr, MOEDAS[nome] or 0)
+				if nome == "Inicial" then
+					turbo(plr, 1500)
+				end
+			end
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+	end
+	return Enum.ProductPurchaseDecision.NotProcessedYet
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX110"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -90,7 +177,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX106"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX111"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Ragdoll Arena: soco derruba o alvo como boneco de pano. Sem sangue. Força cresce com o uso; moedas compram poder.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -114,6 +201,27 @@ end)
 
 type Dados = { moedas: number, poder: number, nocautes: number }
 local dados: { [Player]: Dados } = {}
+
+-- loja: multiplicador (VIP, turbo, boost do servidor) e entrada de moedas compradas
+local function mult(plr: Player): number
+	local m = (plr:GetAttribute("MultVip") :: number?) or 1
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then
+		m *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then
+		m *= 2
+	end
+	return m
+end
+local DarMoedas = Instance.new("BindableEvent")
+DarMoedas.Name = "DarMoedas"
+DarMoedas.Parent = game:GetService("ServerScriptService")
+DarMoedas.Event:Connect(function(plr: Player, valor: number)
+	local d = dados[plr]
+	if d then
+		d.moedas += math.floor(valor)
+	end
+end)
 local ultimo: { [Player]: number } = {}
 local ALCANCE, ESPERA, CAIDO = 9, 0.45, 2.5
 
@@ -258,7 +366,7 @@ Soco.OnServerEvent:Connect(function(plr)
 	local forca = 45 + d.poder * 6
 	if derrubar(alvo, dir * forca + Vector3.new(0, forca * 0.6, 0)) then
 		d.nocautes += 1
-		d.moedas += 5 + d.poder * 2
+		d.moedas += math.floor((5 + d.poder * 2) * mult(plr))
 		local ls = plr:FindFirstChild("leaderstats")
 		local v = ls and ls:FindFirstChild("KOs")
 		if v then
@@ -306,7 +414,7 @@ Especial.OnServerEvent:Connect(function(plr)
 		end
 	end
 	d.nocautes += n
-	d.moedas += n * (5 + d.poder * 2)
+	d.moedas += math.floor(n * (5 + d.poder * 2) * mult(plr))
 	enviar(plr)
 end)
 
@@ -367,7 +475,7 @@ while true do
 		task.spawn(salvar, p)
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX107"><Properties><string name="Name">Regras</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX112"><Properties><string name="Name">Regras</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Arena que muda de regra a cada 3 minutos. Script separado: apagar desliga.
 local RS = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
@@ -438,7 +546,7 @@ while true do
 	n += 1
 	task.wait(180)
 end
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX108"><Properties><string name="Name">VFX</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX113"><Properties><string name="Name">VFX</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Efeito de golpe em camadas, como os criadores de VFX ensinam: clarão, anel 3D que cresce (onda de choque),
 -- faíscas, poeira no chão e tremida de câmera em quem está perto. Tudo some sozinho. Sem sangue.
 local TweenService = game:GetService("TweenService")
@@ -548,7 +656,200 @@ function VFX.rastro(braco: BasePart, cor: Color3)
 end
 
 return VFX
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX117"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX116"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX115"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX111"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX123"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX122"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX121"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX116"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Botão LOJA e janela de compras (jogos fora do motor). Só mostra o que tiver id preenchido no Loja.server.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local function T(a: string, b: string): string
+	return if PT then a else b
+end
+local cfg = RS:WaitForChild("LojaConfig", 10) :: StringValue?
+if not cfg then
+	return
+end
+local ids: { [string]: number } = {}
+for k, v in string.gmatch(cfg.Value, "(%w+)=(%d+)") do
+	ids[k] = tonumber(v) :: number
+end
+local PresenteAlvo = RS:WaitForChild("PresenteAlvo") :: RemoteEvent
+local Aviso = RS:WaitForChild("AvisoLoja") :: RemoteEvent
+
+local ITENS = {
+	{
+		"Inicial",
+		T("🎁 OFERTA DE ENTRADA: moedas + turbo", "🎁 STARTER OFFER: coins + turbo"),
+		Color3.fromRGB(255, 87, 34),
+		"produto",
+	},
+	{
+		"Turbo",
+		T("⚡ Turbo x2 por 10 minutos", "⚡ x2 Turbo for 10 minutes"),
+		Color3.fromRGB(3, 169, 244),
+		"produto",
+	},
+	{
+		"BoostServidor",
+		T("🌟 x2 para o SERVIDOR TODO (10 min)", "🌟 x2 for the WHOLE SERVER (10 min)"),
+		Color3.fromRGB(156, 39, 176),
+		"produto",
+	},
+	{ "Moedas1", T("Pacote pequeno de moedas", "Small coin pack"), Color3.fromRGB(76, 175, 80), "produto" },
+	{ "Moedas2", T("Pacote médio de moedas", "Medium coin pack"), Color3.fromRGB(56, 142, 60), "produto" },
+	{ "Moedas3", T("Pacote grande de moedas", "Big coin pack"), Color3.fromRGB(27, 94, 32), "produto" },
+	{ "VIP", T("👑 VIP: +50% para sempre", "👑 VIP: +50% forever"), Color3.fromRGB(255, 193, 7), "passe" },
+}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Loja"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 7
+gui.Parent = plr:WaitForChild("PlayerGui")
+local function cantos(o: Instance)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 12)
+	c.Parent = o
+end
+local function botao(pai: Instance, txt: string, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 15
+	b.TextWrapped = true
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Text = txt
+	b.Parent = pai
+	cantos(b)
+	return b
+end
+
+local abrir = botao(gui, T("🛒 LOJA", "🛒 SHOP"), Color3.fromRGB(255, 87, 34))
+abrir.AnchorPoint = Vector2.new(0, 1)
+abrir.Position = UDim2.new(0, 190, 1, -16)
+abrir.Size = UDim2.fromOffset(110, 48)
+abrir.TextSize = 18
+local janela = Instance.new("ScrollingFrame")
+janela.AnchorPoint = Vector2.new(0.5, 0.5)
+janela.Position = UDim2.fromScale(0.5, 0.5)
+janela.Size = UDim2.new(0, 420, 0.75, 0)
+janela.BackgroundColor3 = Color3.fromRGB(24, 26, 36)
+janela.AutomaticCanvasSize = Enum.AutomaticSize.Y
+janela.CanvasSize = UDim2.new()
+janela.ScrollBarThickness = 6
+janela.Visible = false
+janela.Parent = gui
+cantos(janela)
+local lista = Instance.new("UIListLayout")
+lista.Padding = UDim.new(0, 8)
+lista.HorizontalAlignment = Enum.HorizontalAlignment.Center
+lista.Parent = janela
+local pad = Instance.new("UIPadding")
+pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 10), UDim.new(0, 10)
+pad.Parent = janela
+
+local tem = false
+for _, it in ITENS do
+	local id = ids[it[1]]
+	if id and id ~= 0 then
+		tem = true
+		local b = botao(janela, it[2], it[3])
+		b.Size = UDim2.new(1, -20, 0, 52)
+		task.spawn(function()
+			local ok, info = pcall(
+				MPS.GetProductInfo,
+				MPS,
+				id,
+				if it[4] == "passe" then Enum.InfoType.GamePass else Enum.InfoType.Product
+			)
+			if ok and info and info.PriceInRobux then
+				b.Text = it[2] .. "   ⏣ " .. info.PriceInRobux
+			end
+		end)
+		b.Activated:Connect(function()
+			if it[4] == "passe" then
+				MPS:PromptGamePassPurchase(plr, id)
+			else
+				MPS:PromptProductPurchase(plr, id)
+			end
+		end)
+	end
+end
+local idPresente = ids.Presente
+if idPresente and idPresente ~= 0 then
+	tem = true
+	local amigos = Instance.new("Frame")
+	amigos.Size = UDim2.new(1, -20, 0, 0)
+	amigos.AutomaticSize = Enum.AutomaticSize.Y
+	amigos.BackgroundTransparency = 1
+	amigos.Parent = janela
+	local la = Instance.new("UIListLayout")
+	la.Padding = UDim.new(0, 6)
+	la.Parent = amigos
+	local function montar()
+		for _, c in amigos:GetChildren() do
+			if c:IsA("TextButton") then
+				c:Destroy()
+			end
+		end
+		for _, o in Players:GetPlayers() do
+			if o ~= plr then
+				local b = botao(
+					amigos,
+					T("🎁 Dar presente para ", "🎁 Gift to ") .. o.DisplayName,
+					Color3.fromRGB(233, 30, 99)
+				)
+				b.Size = UDim2.new(1, 0, 0, 40)
+				b.Activated:Connect(function()
+					PresenteAlvo:FireServer(o.UserId)
+					MPS:PromptProductPurchase(plr, idPresente)
+				end)
+			end
+		end
+	end
+	Players.PlayerAdded:Connect(montar)
+	Players.PlayerRemoving:Connect(function()
+		task.defer(montar)
+	end)
+	montar()
+end
+abrir.Visible = tem
+abrir.Activated:Connect(function()
+	janela.Visible = not janela.Visible
+end)
+if ids.Inicial and ids.Inicial ~= 0 then
+	task.delay(90, function()
+		MPS:PromptProductPurchase(plr, ids.Inicial)
+	end)
+end
+
+local faixa = Instance.new("TextLabel")
+faixa.AnchorPoint = Vector2.new(0.5, 0)
+faixa.Position = UDim2.new(0.5, 0, 0, 160)
+faixa.Size = UDim2.fromOffset(440, 34)
+faixa.BackgroundColor3 = Color3.fromRGB(156, 39, 176)
+faixa.Font = Enum.Font.FredokaOne
+faixa.TextSize = 17
+faixa.TextColor3 = Color3.new(1, 1, 1)
+faixa.Visible = false
+faixa.Parent = gui
+cantos(faixa)
+Aviso.OnClientEvent:Connect(function(tipo: string, nome: string)
+	faixa.Text = if tipo == "servidor"
+		then T(
+			nome .. " ligou x2 para TODO MUNDO por 10 minutos! 🌟",
+			nome .. " turned on x2 for EVERYONE for 10 minutes! 🌟"
+		)
+		elseif tipo == "recebeu" then T(nome .. " te deu um presente! 🎁", nome .. " sent you a gift! 🎁")
+		else T("Presente entregue para " .. nome .. "! 🎁", "Gift delivered to " .. nome .. "! 🎁")
+	faixa.Visible = true
+	task.delay(6, function()
+		faixa.Visible = false
+	end)
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX117"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -686,7 +987,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX112"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX118"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão de soco (toque, clique ou tecla F), moedas e compra de poder. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -782,7 +1083,7 @@ Estado.OnClientEvent:Connect(function(e)
 	poder.Text = (if PT then "Poder " else "Power ") .. e.poder .. "  →  " .. (e.poder + 1) .. "\n" .. e.custo
 	poder.BackgroundColor3 = if e.moedas >= e.custo then Color3.fromRGB(76, 175, 80) else Color3.fromRGB(96, 104, 122)
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX113"><Properties><string name="Name">Regra</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX119"><Properties><string name="Name">Regra</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Faixa no alto da tela com a regra atual da arena.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -808,7 +1109,7 @@ t.Parent = gui
 RS:WaitForChild("Regra").OnClientEvent:Connect(function(r)
 	t.Text = if PT then r.pt else r.en
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX114"><Properties><string name="Name">Tremer</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX120"><Properties><string name="Name">Tremer</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Tremida curta de câmera quando um golpe acontece perto do jogador.
 local RS = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
