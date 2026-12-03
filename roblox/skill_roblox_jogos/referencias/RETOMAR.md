@@ -141,6 +141,13 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12 — Skill própria (reel 13, luisgroblox):** pasta `skill_roblox_jogos/` e `skill_roblox_jogos.zip` (3,2 MB), com 3 frentes: modelagem, interface e efeitos. Traz o código pronto, o Blender, os vídeos, os 9 `.rbxlx` e as skills de apoio. Foi entregue pelo chat. Por e-mail não deu: o envio pelo Gmail daqui exige o arquivo inteiro dentro da mensagem e não cabe. Para atualizar, refaça o zip com `zip -qr -9 skill_roblox_jogos.zip skill_roblox_jogos`.
 
+**03/12 — Jogo 10, Estúdio Borrão (reel 14, TINTA):** é o terror P&B em `projeto/borrao/`, com o arquivo `abrir_no_studio/10_Estudio_Borrao.rbxlx`.
+- Código: Mapa (36 salas geradas), Monstro (Borrão animado por Welds), servidor (rodadas, IA, caçada, armários, chaves, DataStore) e cliente (filme antigo, medo, susto). Conferido com stylua e com `luau-analyze`; ainda não rodou no Studio.
+- Cabeça 3D: `modelos3d/fazer_borrao.py` gera `Borrao.fbx`. Para usar, importe em ReplicatedStorage/VFXMeshes com o nome Borrao.
+- Prévia em vídeo: `previas/previa_terror.mp4`.
+- Sons: preencher a tabela `SOM` no topo do Main com IDs da Creator Store.
+- A skill foi refeita com terror, catálogo de todos os efeitos, os 10 jogos completos e as folhas dos reels. Remonte com `bash montar_skill.sh`.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

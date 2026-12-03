@@ -33,3 +33,13 @@ Seguem a lição do reel: uma peça por arquivo e nada de fumaça ou brilho no m
 
 Para usar: importar os dois `.fbx` e pôr os MeshParts em **ReplicatedStorage > VFXMeshes** com os nomes `Katana` e `Pedestal`.
 Entram no Flop Fighters (katana na arena) e no +1 Aura Legends (relíquia). Sem a importação, os dois jogos montam a espada e o pedestal com peças.
+
+## Cabeça do Borrão (jogo 10, Estúdio Borrão)
+
+Feita em `fazer_borrao.py` (`blender -b -P fazer_borrao.py`). Prévia: `previa_borrao.png`.
+É uma peça só, com 6.996 triângulos: cabeça de tinta, máscara branca, olhos de torta, sorriso de dentes, cartola torta e gotas escorrendo.
+
+Para usar: importar `Borrao.fbx` e pôr o MeshPart em **ReplicatedStorage > VFXMeshes** com o nome `Borrao`.
+O jogo troca só a cabeça; o corpo continua de peças, para balançar como desenho antigo.
+Se a cara aparecer virada para trás, mude `GIRO_MALHA` para `math.pi` no começo do bloco da malha em `Monstro.luau`.
+Sem a importação, o monstro é montado inteiro com peças.

@@ -1,0 +1,8 @@
+{
+  "name": "EstudioBorrao",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "Client": { "$path": "src/client" } } }
+  }
+}
