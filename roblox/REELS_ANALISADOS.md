@@ -19,8 +19,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 11 | reel/Dfe1AVct7Ro | jaosalgado_ | Roleta de picaretas com revelação de cinema, feita com Claude no Studio | Não (jogo em desenvolvimento) | **Roleta com revelação lendária nos 9 jogos** |
 | 12 | reel/DecJavJp0j- | rateblox | "Copie um jogo viral, recrie com a nossa IA e publique" | Não (é propaganda; o "ganho" é conta na calculadora) | **Mundos novos com portais e baús nos jogos 1 a 4** |
 | 13 | reel/Df7gLY1hupp | luisgroblox | "3 skills: modelagem, interface e efeitos" (comente SKILLS) | Não (é funil para mandar as skills) | **Skill própria `skill_roblox_jogos/` com as 3 frentes e todo o código da sessão** |
+| 14 | reel/DgdJCjQJitg | vixyblox_ (Vixy Blox) | Jogo de terror "TINTA": desenho antigo que virou pesadelo, em preto e branco | Mostra "3.625 Robux" na tela, sem dizer de onde vêm (não é prova) | **Jogo 10, Estúdio Borrão: terror P&B com monstro original, chaves, armários, caçada de 5 s e susto** |
 
-**Veredito geral:** dos treze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos catorze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -210,6 +211,30 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
   - O código pronto (Cinema, Construir, VFX, Giro, Mundos, Relíquia), os scripts Blender com os FBX, os vídeos de prévia, os 9 jogos `.rbxlx` e as skills roblox-* de apoio.
   - Também em zip, `skill_roblox_jogos.zip` (3,2 MB), para levar a outra sessão do Claude.
 - **Quadros:** `evidencias/reel_16_tres_skills_luisgroblox.png`.
+
+---
+
+## 14. "Transformaram um desenho antigo num pesadelo no Roblox" (TINTA, vixyblox_)
+
+- **Perfil:** Vixy Blox (@vixyblox_). 02/12/2026. 51 s. 252 mil reproduções, 19 mil curtidas, 80 comentários.
+- **O que mostra (quadro a quadro):**
+  - Imagem toda em preto e branco com vinheta forte.
+  - Um personagem de desenho dos anos 30, de luvas brancas e sorriso enorme, parado no fim de corredores de escritório velho (lambri escuro, lâmpada de teto).
+  - Jogadores com lanterna e o HUD "chaves 0/3" e "você carrega 1 chave".
+  - Armário com frestas e o aviso "YOU HAVE FIVE SECONDS TO HIDE." com o número 5 grande.
+  - Jumpscare do monstro com as mãos no rosto e tinta espirrada na parede.
+  - No fim, um criador mostrando "3.625 Robux" e a página do jogo "Tinta.".
+- **O que confere:** o jogo existe e o formato prende (252 mil views em 1 dia). O valor em Robux aparece sem extrato, então não serve de prova de ganho.
+- **Cuidado:** o monstro do reel lembra um personagem famoso de desenho. Nós **não copiamos**: o nosso é o Borrão, com cartola torta, cabeça de tinta, máscara branca, olhos de torta e sorriso de dentes, num estúdio de animação abandonado.
+- **O que entrou no projeto:** o **jogo 10, Estúdio Borrão** (`projeto/borrao/`, `abrir_no_studio/10_Estudio_Borrao.rbxlx`).
+  - Mapa gerado de 36 salas, com 3 chaves que se carrega uma por vez, painel e porta de saída.
+  - Lanterna com bateria e correr com fôlego.
+  - Armários com visão pelas frestas.
+  - Monstro com IA (patrulha, persegue o que vê e abre o armário se viu você entrar) e caçada a cada 60 a 90 s com o aviso de 5 segundos e apagão.
+  - Susto com zoom, tremor e borrões de tinta.
+  - Filme antigo: preto e branco, granulado, riscos e coração na vinheta.
+  - A cabeça do Borrão também foi feita no Blender (`modelos3d/fazer_borrao.py`), e há uma prévia em vídeo (`projeto/previas/previa_terror.mp4`).
+- **Quadros:** `evidencias/reel_17_tinta_terror_vixyblox.png`.
 
 ---
 

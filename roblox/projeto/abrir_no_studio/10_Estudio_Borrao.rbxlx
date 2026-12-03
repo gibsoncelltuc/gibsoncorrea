@@ -1,0 +1,3105 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Lighting" referent="RBX221"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX229"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX228"><Properties><string name="Name">Server</string></Properties><Item class="ModuleScript" referent="RBX222"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
+-- "Construção mágica" (como o reel da ponte que se monta sozinha): cópias brilhantes de cada peça voam do céu,
+-- giram e encaixam no lugar, de baixo para cima; no encaixe sai uma faísca e a peça real aparece.
+-- A peça real nunca sai do lugar (só fica invisível até a cópia chegar), então posições e colisões continuam certas.
+-- Uso: Construir.animar(modeloOuPeca, segundos)
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local Construir = {}
+local OURO = Color3.fromRGB(255, 236, 170)
+
+local function faisca(pos: Vector3)
+	local a = Instance.new("Part")
+	a.Anchored = true
+	a.CanCollide = false
+	a.CanQuery = false
+	a.Transparency = 1
+	a.Size = Vector3.one
+	a.Position = pos
+	local f = Instance.new("ParticleEmitter")
+	f.Color = ColorSequence.new(OURO)
+	f.LightEmission = 1
+	f.Size = NumberSequence.new(0.5, 0)
+	f.Lifetime = NumberRange.new(0.2, 0.45)
+	f.Speed = NumberRange.new(5, 11)
+	f.SpreadAngle = Vector2.new(180, 180)
+	f.Enabled = false
+	f.Parent = a
+	a.Parent = workspace
+	f:Emit(8)
+	Debris:AddItem(a, 0.7)
+end
+
+function Construir.animar(modelo: Instance, duracao: number?)
+	local partes: { BasePart } = {}
+	if modelo:IsA("BasePart") then
+		table.insert(partes, modelo)
+	end
+	for _, p in modelo:GetDescendants() do
+		if p:IsA("BasePart") then
+			table.insert(partes, p)
+		end
+	end
+	if #partes == 0 then
+		return
+	end
+	table.sort(partes, function(a, b)
+		return a.Position.Y < b.Position.Y
+	end)
+	local passo = (duracao or 1.6) / #partes
+	for i, p in partes do
+		local transp = p.Transparency
+		if transp >= 1 then
+			continue
+		end
+		p.LocalTransparencyModifier = 0
+		p.Transparency = 1
+		local final = p.CFrame
+		local voo = Instance.new("Part")
+		voo.Anchored = true
+		voo.CanCollide = false
+		voo.CanQuery = false
+		voo.CastShadow = false
+		voo.Shape = if p:IsA("Part") then p.Shape else Enum.PartType.Block
+		voo.Size = p.Size
+		voo.Material = Enum.Material.Neon
+		voo.Color = OURO
+		voo.Transparency = 1
+		voo.CFrame = final
+			* CFrame.new(math.random(-6, 6), 14 + math.random() * 8, math.random(-6, 6))
+			* CFrame.Angles(math.random() * 3, math.random() * 3, 0)
+		voo.Parent = workspace
+		task.delay(i * passo, function()
+			if not p.Parent then
+				voo:Destroy()
+				return
+			end
+			voo.Transparency = 0.2
+			local ida = TweenService:Create(
+				voo,
+				TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ CFrame = final }
+			)
+			ida:Play()
+			ida.Completed:Wait()
+			faisca(final.Position)
+			p.Transparency = transp
+			local some = TweenService:Create(voo, TweenInfo.new(0.5), { Transparency = 1, Size = p.Size * 1.08 })
+			some:Play()
+			Debris:AddItem(voo, 0.6)
+		end)
+	end
+end
+
+return Construir
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX223"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+-- ROLETA COM REVELAÇÃO DE CINEMA (do reel "Opus 5.5 criando animações no Roblox Studio", de jaosalgado_):
+-- uma fita de prêmios corre e desacelera; prêmio lendário ou mítico ganha uma cena de revelação.
+-- 1 giro grátis a cada 4 horas; pacote de 3 giros por Robux (PRODUTO_GIROS); lendário garantido a cada 50 giros.
+-- O servidor sorteia e entrega; o cliente só mostra a animação.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local DSS = game:GetService("DataStoreService")
+local MPS = game:GetService("MarketplaceService")
+
+local PRODUTO_GIROS = 0 -- id do produto "3 giros" (criar no painel do jogo e colar aqui)
+local CUIDA_DO_RECIBO = true -- true só nos jogos sem loja própria (aí este script processa a compra)
+local GRATIS_A_CADA = 4 * 3600
+local GARANTIA = 50
+
+-- prêmios: moedas (onde o jogo tem moedas) e auras que ficam no personagem para sempre
+local PREMIOS = {
+	{ id = "moedas1", pt = "Saco de Moedas", en = "Coin Bag", rar = "Comum", peso = 400, moedas = 1 },
+	{ id = "rastroAzul", pt = "Rastro Azul", en = "Blue Trail", rar = "Comum", peso = 260, aura = "rastroAzul" },
+	{ id = "moedas2", pt = "Baú de Moedas", en = "Coin Chest", rar = "Incomum", peso = 170, moedas = 4 },
+	{ id = "auraGelo", pt = "Aura de Gelo", en = "Frost Aura", rar = "Raro", peso = 90, aura = "gelo" },
+	{ id = "auraRaio", pt = "Aura do Raio", en = "Thunder Aura", rar = "Épico", peso = 50, aura = "raio" },
+	{ id = "serpente", pt = "Serpente de Fogo", en = "Fire Serpent", rar = "Lendário", peso = 9, aura = "fogo" },
+	{ id = "dragao", pt = "Dragão Celestial", en = "Celestial Dragon", rar = "Mítico", peso = 1, aura = "celestial" },
+}
+local AURAS = {
+	rastroAzul = { cor = Color3.fromRGB(80, 170, 255), rastro = true },
+	gelo = { cor = Color3.fromRGB(150, 230, 255) },
+	raio = { cor = Color3.fromRGB(190, 120, 255) },
+	fogo = { cor = Color3.fromRGB(255, 90, 30), fogo = true },
+	celestial = { cor = Color3.fromRGB(255, 230, 140), fogo = true },
+}
+
+local ok, Store = pcall(function()
+	return DSS:GetDataStore("giro_v1")
+end)
+local function gravar(chave: string, valor: any)
+	for tentativa = 1, 3 do
+		if pcall(function()
+			Store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end) then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+end
+
+type D = { prox: number, giros: number, pity: number, auras: { [string]: boolean }, ativa: string? }
+local dados: { [Player]: D } = {}
+local semSave: { [Player]: boolean } = {}
+
+local function vestir(plr: Player)
+	local d, ch = dados[plr], plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not d or not raiz then
+		return
+	end
+	local velha = raiz:FindFirstChild("AuraGiro")
+	if velha then
+		velha:Destroy()
+	end
+	local a = d.ativa and AURAS[d.ativa]
+	if not a then
+		return
+	end
+	local pasta = Instance.new("Folder")
+	pasta.Name = "AuraGiro"
+	pasta.Parent = raiz
+	local at0 = Instance.new("Attachment")
+	at0.Position = Vector3.new(0, 1.2, 0)
+	at0.Parent = raiz
+	at0:SetAttribute("Giro", true)
+	local at1 = Instance.new("Attachment")
+	at1.Position = Vector3.new(0, -1.6, 0)
+	at1.Parent = raiz
+	at1:SetAttribute("Giro", true)
+	if a.rastro then
+		local t = Instance.new("Trail")
+		t.Attachment0, t.Attachment1 = at0, at1
+		t.Color = ColorSequence.new(a.cor)
+		t.LightEmission = 1
+		t.Lifetime = 0.5
+		t.Transparency = NumberSequence.new(0.2, 1)
+		t.Parent = pasta
+		return
+	end
+	local p = Instance.new("ParticleEmitter")
+	p.Color = ColorSequence.new(a.cor, Color3.new(1, 1, 1))
+	p.LightEmission = 1
+	p.Size = if a.fogo then NumberSequence.new(1.4, 0) else NumberSequence.new(0.5, 0)
+	p.Transparency = NumberSequence.new(0.2, 1)
+	p.Lifetime = NumberRange.new(0.6, 1.1)
+	p.Rate = if a.fogo then 45 else 25
+	p.Speed = if a.fogo then NumberRange.new(3, 6) else NumberRange.new(1, 2.5)
+	p.Acceleration = if a.fogo then Vector3.new(0, 6, 0) else Vector3.zero
+	p.SpreadAngle = Vector2.new(180, 180)
+	p.Parent = at1
+	local l = Instance.new("PointLight")
+	l.Color, l.Range, l.Brightness = a.cor, 12, 2
+	l.Parent = at0
+	-- limpa os pedaços presos à raiz quando trocar de aura
+	pasta.Destroying:Connect(function()
+		at0:Destroy()
+		at1:Destroy()
+	end)
+end
+
+local Giro = Instance.new("RemoteFunction")
+Giro.Name = "Giro"
+Giro.Parent = RS
+local EstadoGiro = Instance.new("RemoteEvent")
+EstadoGiro.Name = "EstadoGiro"
+EstadoGiro.Parent = RS
+
+local function info(plr: Player): any
+	local d = dados[plr]
+	if not d then
+		return nil
+	end
+	local lista = {}
+	for id in d.auras do
+		table.insert(lista, id)
+	end
+	return {
+		giros = d.giros,
+		prox = d.prox,
+		agora = os.time(),
+		pity = d.pity,
+		garantia = GARANTIA,
+		auras = lista,
+		ativa = d.ativa,
+		produto = PRODUTO_GIROS,
+	}
+end
+local function salvar(plr: Player)
+	local d = dados[plr]
+	if d and ok and not semSave[plr] then
+		gravar("u" .. plr.UserId, d)
+	end
+end
+
+local function sortear(d: D)
+	d.pity += 1
+	if d.pity >= GARANTIA then
+		d.pity = 0
+		return PREMIOS[6]
+	end
+	local total = 0
+	for _, p in PREMIOS do
+		total += p.peso
+	end
+	local r = math.random() * total
+	for _, p in PREMIOS do
+		r -= p.peso
+		if r <= 0 then
+			if p.rar == "Lendário" or p.rar == "Mítico" then
+				d.pity = 0
+			end
+			return p
+		end
+	end
+	return PREMIOS[1]
+end
+
+local ultimo: { [Player]: number } = {}
+Giro.OnServerInvoke = function(plr: Player, acao: string, arg: any): any
+	local d = dados[plr]
+	if not d then
+		return nil
+	end
+	if acao == "info" then
+		return info(plr)
+	elseif acao == "vestir" then
+		if type(arg) == "string" and (d.auras[arg] or arg == "") then
+			d.ativa = if arg == "" then nil else arg
+			vestir(plr)
+		end
+		return info(plr)
+	elseif acao == "girar" then
+		if os.clock() - (ultimo[plr] or 0) < 6 then -- a animação dura uns 6 segundos
+			return nil
+		end
+		local agora = os.time()
+		if agora >= d.prox then
+			d.prox = agora + GRATIS_A_CADA
+		elseif d.giros > 0 then
+			d.giros -= 1
+		else
+			return nil
+		end
+		ultimo[plr] = os.clock()
+		local p = sortear(d)
+		if p.moedas then
+			local dm = SSS:FindFirstChild("DarMinutos") :: BindableEvent?
+			local dc = SSS:FindFirstChild("DarMoedas") :: BindableEvent?
+			if dm then
+				dm:Fire(plr, p.moedas * 5) -- motor: minutos de renda
+			elseif dc then
+				dc:Fire(plr, p.moedas * 150)
+			else
+				d.giros += 1 -- jogo sem moedas: o prêmio vira mais um giro
+			end
+		elseif p.aura then
+			d.auras[p.aura] = true
+			if p.rar ~= "Comum" or not d.ativa then
+				d.ativa = p.aura
+			end
+			task.delay(if p.rar == "Lendário" or p.rar == "Mítico" then 7 else 5, vestir, plr)
+		end
+		task.spawn(salvar, plr)
+		local i = table.find(PREMIOS, p)
+		return { premio = i, lista = PREMIOS, estado = info(plr) }
+	end
+	return nil
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	local d: D = { prox = 0, giros = 0, pity = 0, auras = {}, ativa = nil }
+	if ok then
+		local v
+		local okc = pcall(function()
+			v = Store:GetAsync("u" .. plr.UserId)
+		end)
+		semSave[plr] = not okc
+		if type(v) == "table" then
+			d.prox = tonumber(v.prox) or 0
+			d.giros = tonumber(v.giros) or 0
+			d.pity = tonumber(v.pity) or 0
+			d.auras = if type(v.auras) == "table" then v.auras else {}
+			d.ativa = if type(v.ativa) == "string" then v.ativa else nil
+		end
+	end
+	dados[plr] = d
+	plr.CharacterAdded:Connect(function()
+		task.wait(0.5)
+		vestir(plr)
+	end)
+	if plr.Character then
+		vestir(plr)
+	end
+	EstadoGiro:FireClient(plr, info(plr))
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	dados[plr], semSave[plr], ultimo[plr] = nil, nil, nil
+end)
+
+-- compra de giros: o script da loja (que cuida dos recibos) chama DarGiros quando o produto é este
+SSS:SetAttribute("ProdutoGiros", PRODUTO_GIROS)
+local DarGiros = Instance.new("BindableEvent")
+DarGiros.Name = "DarGiros"
+DarGiros.Parent = SSS
+DarGiros.Event:Connect(function(plr: Player, n: number)
+	local d = dados[plr]
+	if d then
+		d.giros += n
+		task.spawn(salvar, plr)
+		EstadoGiro:FireClient(plr, info(plr))
+	end
+end)
+
+if CUIDA_DO_RECIBO then
+	MPS.ProcessReceipt = function(rec)
+		local plr = Players:GetPlayerByUserId(rec.PlayerId)
+		if not plr or not dados[plr] then
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+		if PRODUTO_GIROS ~= 0 and rec.ProductId == PRODUTO_GIROS then
+			DarGiros:Fire(plr, 3)
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX224"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
+-- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
+-- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
+-- Lista: ponha os IDs dos itens (o número no link do item no Mercado). Lista vazia = botão da loja não aparece.
+local ITENS: { number } = {
+	-- exemplo: 1234567890,
+}
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local ok, Cfg = pcall(function()
+	return require(RS:WaitForChild("Shared", 2):WaitForChild("Config", 2))
+end)
+if ok and type(Cfg) == "table" and type(Cfg.Avatar) == "table" and #Cfg.Avatar > 0 then
+	ITENS = Cfg.Avatar
+end
+
+local Provar = Instance.new("RemoteEvent")
+Provar.Name = "Provador"
+Provar.Parent = RS
+local lista = Instance.new("StringValue")
+lista.Name = "LojaAvatarItens"
+lista.Value = table.concat(ITENS, ",")
+lista.Parent = RS
+
+local permitido: { [number]: boolean } = {}
+for _, id in ITENS do
+	permitido[id] = true
+end
+-- tipo do item -> campo da HumanoidDescription
+local CAMPO = {
+	[8] = "HatAccessory",
+	[41] = "HairAccessory",
+	[42] = "FaceAccessory",
+	[43] = "NeckAccessory",
+	[44] = "ShouldersAccessory",
+	[45] = "FrontAccessory",
+	[46] = "BackAccessory",
+	[47] = "WaistAccessory",
+	[11] = "Shirt",
+	[12] = "Pants",
+	[2] = "GraphicTShirt",
+}
+local tipos: { [number]: number } = {}
+local original: { [Player]: HumanoidDescription } = {}
+local ultimo: { [Player]: number } = {}
+
+Provar.OnServerEvent:Connect(function(plr, id: any)
+	local hum = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
+	if not hum or os.clock() - (ultimo[plr] or 0) < 0.6 then
+		return
+	end
+	ultimo[plr] = os.clock()
+	if id == "tirar" then
+		if original[plr] then
+			pcall(hum.ApplyDescription, hum, original[plr])
+		end
+		return
+	end
+	if type(id) ~= "number" or not permitido[id] then
+		return
+	end
+	if not tipos[id] then
+		local okInfo, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.Asset)
+		tipos[id] = if okInfo and info then info.AssetTypeId else 0
+	end
+	local campo = CAMPO[tipos[id]]
+	if not campo then
+		return
+	end
+	local okD, desc = pcall(hum.GetAppliedDescription, hum)
+	if not okD or not desc then
+		return
+	end
+	original[plr] = original[plr] or desc:Clone()
+	if campo == "Shirt" or campo == "Pants" or campo == "GraphicTShirt" then
+		(desc :: any)[campo] = id
+	else
+		local atual = (desc :: any)[campo] :: string
+		if not string.find("," .. atual .. ",", "," .. id .. ",", 1, true) then
+			(desc :: any)[campo] = if atual == "" then tostring(id) else atual .. "," .. id
+		end
+	end
+	pcall(hum.ApplyDescription, hum, desc)
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+	original[plr], ultimo[plr] = nil, nil
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX225"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[-- Estúdio Borrão (jogo 10): terror em preto e branco num estúdio de desenho animado abandonado.
+-- Inspirado no formato do reel do jogo "TINTA" (vixyblox_): personagem de desenho antigo que virou pesadelo.
+-- Tudo aqui é original: o monstro (Borrão), o mapa, as regras e os textos.
+-- Rodada: ache as 3 chaves (carrega 1 por vez), entregue no painel, a porta abre, fuja. O Borrão patrulha,
+-- assobia, persegue quem ele vê (lanterna acesa chama atenção) e de tempos em tempos vem a CAÇADA:
+-- "VOCÊ TEM 5 SEGUNDOS PARA SE ESCONDER" -> as luzes apagam e ele sabe onde está quem ficou fora do armário.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local Lighting = game:GetService("Lighting")
+local DSS = game:GetService("DataStoreService")
+local PathfindingService = game:GetService("PathfindingService")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local pastaServer = script.Parent
+local Mapa = require(pastaServer:WaitForChild("Mapa"))
+local Monstro = require(pastaServer:WaitForChild("Monstro"))
+
+-- sons: cole aqui IDs de áudio da Creator Store (Studio > Toolbox > Audio). 0 = sem som.
+local SOM = {
+	assobio = 0, -- assobio de desenho antigo, em loop (o jogador ouve ele chegando)
+	passos = 0,
+	cacada = 0, -- sirene/acorde grave no início da caçada
+	susto = 0, -- grito do jumpscare
+	porta = 0,
+	chave = 0,
+}
+
+local TEMPO_RODADA = 420
+local INTERVALO = 15
+local NUM_CHAVES = 3
+
+local function remoto(nome: string, classe: string?): any
+	local r = Instance.new(classe or "RemoteEvent")
+	r.Name = nome
+	r.Parent = RS
+	return r
+end
+local Estado = remoto("EstadoBorrao")
+local Susto = remoto("Susto")
+local LanternaEv = remoto("Lanterna")
+local SairArmario = remoto("SairArmario")
+local DarMoedas = Instance.new("BindableEvent")
+DarMoedas.Name = "DarMoedas"
+DarMoedas.Parent = SSS
+
+local function som(id: number, pai: Instance, volume: number?, loop: boolean?): Sound?
+	if id == 0 then
+		return nil
+	end
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://" .. id
+	s.Volume = volume or 0.8
+	s.Looped = loop or false
+	s.RollOffMaxDistance = 90
+	s.Parent = pai
+	s:Play()
+	if not loop then
+		Debris:AddItem(s, 8)
+	end
+	return s
+end
+
+-- luz do mundo: noite total, névoa cinza (o preto e branco é feito no cliente)
+Lighting.ClockTime = 0
+Lighting.Brightness = 0
+Lighting.Ambient = Color3.fromRGB(18, 18, 18)
+Lighting.OutdoorAmbient = Color3.fromRGB(12, 12, 12)
+Lighting.GlobalShadows = true
+Lighting.EnvironmentDiffuseScale = 0.2
+Lighting.EnvironmentSpecularScale = 0.4
+local atm = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+atm.Density = 0.45
+atm.Haze = 2
+atm.Color = Color3.fromRGB(60, 60, 60)
+atm.Decay = Color3.fromRGB(20, 20, 20)
+atm.Glare = 0
+atm.Parent = Lighting
+local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
+bloom.Intensity = 1.2
+bloom.Size = 30
+bloom.Threshold = 0.9
+bloom.Parent = Lighting
+
+local mapa = Mapa.gerar()
+
+-- dados salvos (padrão seguro: UpdateAsync com 3 tentativas; não salva se o carregamento falhou)
+local okStore, Store = pcall(function()
+	return DSS:GetDataStore("borrao_v1")
+end)
+local dados: { [Player]: any } = {}
+local semSave: { [Player]: boolean } = {}
+
+local function carregar(plr: Player)
+	local d = { tinta = 0, fugas = 0 }
+	if okStore then
+		local ok, v = false, nil
+		for _ = 1, 3 do
+			ok, v = pcall(function()
+				return Store:GetAsync("p_" .. plr.UserId)
+			end)
+			if ok then
+				break
+			end
+			task.wait(1)
+		end
+		if not ok then
+			semSave[plr] = true
+		elseif type(v) == "table" then
+			d.tinta = v.tinta or 0
+			d.fugas = v.fugas or 0
+		end
+	end
+	dados[plr] = d
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local t = Instance.new("IntValue")
+	t.Name = "Tinta"
+	t.Value = d.tinta
+	t.Parent = ls
+	local f = Instance.new("IntValue")
+	f.Name = "Fugas"
+	f.Value = d.fugas
+	f.Parent = ls
+	ls.Parent = plr
+end
+
+local function salvar(plr: Player)
+	local d = dados[plr]
+	if not d or not okStore or semSave[plr] then
+		return
+	end
+	for _ = 1, 3 do
+		local ok = pcall(function()
+			Store:UpdateAsync("p_" .. plr.UserId, function()
+				return { tinta = d.tinta, fugas = d.fugas }
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(1)
+	end
+end
+
+local function darTinta(plr: Player, n: number)
+	local d = dados[plr]
+	if not d then
+		return
+	end
+	d.tinta += n
+	local ls = plr:FindFirstChild("leaderstats")
+	local v = ls and ls:FindFirstChild("Tinta") :: IntValue?
+	if v then
+		v.Value = d.tinta
+	end
+end
+DarMoedas.Event:Connect(darTinta)
+
+Players.PlayerAdded:Connect(function(plr)
+	carregar(plr)
+	plr.CharacterAdded:Connect(function(ch)
+		-- lanterna no peito (todo mundo vê o facho; a do Borrão "vê" também)
+		local raiz = ch:WaitForChild("HumanoidRootPart", 5)
+		if raiz then
+			local foco = Instance.new("SpotLight")
+			foco.Name = "Lanterna"
+			foco.Angle = 50
+			foco.Range = 48
+			foco.Brightness = 3.2
+			foco.Color = Color3.fromRGB(255, 250, 235)
+			foco.Shadows = true
+			foco.Face = Enum.NormalId.Front
+			foco.Enabled = false
+			foco.Parent = raiz
+		end
+		ch:SetAttribute("Bateria", 100)
+	end)
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	dados[plr] = nil
+	semSave[plr] = nil
+end)
+game:BindToClose(function()
+	for _, p in Players:GetPlayers() do
+		salvar(p)
+	end
+end)
+task.spawn(function()
+	while true do
+		task.wait(90)
+		for _, p in Players:GetPlayers() do
+			salvar(p)
+		end
+	end
+end)
+
+-- lanterna: liga/desliga no servidor, gasta bateria ligada e recarrega devagar desligada
+LanternaEv.OnServerEvent:Connect(function(plr, ligar: any)
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart")
+	local foco = raiz and raiz:FindFirstChild("Lanterna") :: SpotLight?
+	if not foco or ch:GetAttribute("Escondido") then
+		return
+	end
+	foco.Enabled = ligar == true and (ch:GetAttribute("Bateria") or 0) > 3
+end)
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		for _, p in Players:GetPlayers() do
+			local ch = p.Character
+			local raiz = ch and ch:FindFirstChild("HumanoidRootPart")
+			local foco = raiz and raiz:FindFirstChild("Lanterna") :: SpotLight?
+			if foco then
+				local b = ch:GetAttribute("Bateria") or 100
+				b = if foco.Enabled then b - 1.1 else math.min(100, b + 0.35)
+				if b <= 0 then
+					foco.Enabled = false
+					b = 0
+				end
+				ch:SetAttribute("Bateria", b)
+				-- pisca quando está acabando
+				if foco.Enabled and b < 15 and math.random() < 0.3 then
+					foco.Enabled = false
+					task.delay(0.08, function()
+						foco.Enabled = true
+					end)
+				end
+			end
+		end
+	end
+end)
+
+-- ===== estado da rodada =====
+local rodada = {
+	ativa = false,
+	participantes = {} :: { [Player]: string }, -- "vivo" | "pego" | "fugiu"
+	entregues = 0,
+	chaves = {} :: { Model },
+	monstro = nil :: Model?,
+	cacada = false,
+	inicio = 0,
+}
+
+local function avisar(t: { [string]: any }, plr: Player?)
+	if plr then
+		Estado:FireClient(plr, t)
+	else
+		Estado:FireAllClients(t)
+	end
+end
+
+local function lampadas(ligadas: boolean)
+	for _, l in mapa.lampadas do
+		l.Enabled = ligadas
+		local c = l.Parent :: BasePart
+		c.Material = if ligadas then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		c.Color = if ligadas then Color3.fromRGB(240, 236, 220) else Color3.fromRGB(50, 50, 50)
+	end
+end
+
+-- lâmpadas piscando ao acaso (mais perto do Borrão, mais piscam)
+task.spawn(function()
+	while true do
+		task.wait(0.15)
+		if not rodada.cacada then
+			local m = rodada.monstro
+			local mpos = m and m.PrimaryPart and m.PrimaryPart.Position
+			for _, l in mapa.lampadas do
+				local c = l.Parent :: BasePart
+				local perto = mpos and (c.Position - mpos).Magnitude < 40
+				if math.random() < (if perto then 0.25 else 0.01) then
+					l.Enabled = false
+					c.Material = Enum.Material.SmoothPlastic
+					task.delay(math.random() * 0.12 + 0.04, function()
+						if not rodada.cacada then
+							l.Enabled = true
+							c.Material = Enum.Material.Neon
+						end
+					end)
+				end
+			end
+		end
+	end
+end)
+
+local function chaveModelo(pos: Vector3): Model
+	local m = Instance.new("Model")
+	m.Name = "Chave"
+	local function p(tam: Vector3, cf: CFrame, forma: Enum.PartType?): Part
+		local x = Instance.new("Part")
+		x.Anchored = true
+		x.CanCollide = false
+		x.Size = tam
+		x.CFrame = cf
+		x.Shape = forma or Enum.PartType.Block
+		x.Color = Color3.fromRGB(245, 240, 225)
+		x.Material = Enum.Material.Neon
+		x.Parent = m
+		return x
+	end
+	local base = CFrame.new(pos + Vector3.new(0, 3.8, 0))
+	local argola = p(Vector3.new(0.3, 1.3, 1.3), base * CFrame.new(0, 0.9, 0), Enum.PartType.Cylinder)
+	p(Vector3.new(0.25, 1.8, 0.25), base * CFrame.new(0, -0.4, 0))
+	p(Vector3.new(0.25, 0.25, 0.6), base * CFrame.new(0, -1.1, 0.3))
+	p(Vector3.new(0.25, 0.25, 0.45), base * CFrame.new(0, -0.7, 0.25))
+	local luz = Instance.new("PointLight")
+	luz.Range = 9
+	luz.Brightness = 1.2
+	luz.Parent = argola
+	local pp = Instance.new("ProximityPrompt")
+	pp.ActionText = "Pegar chave"
+	pp.ObjectText = "Chave"
+	pp.HoldDuration = 0.4
+	pp.RequiresLineOfSight = false
+	pp.Parent = argola
+	m.PrimaryPart = argola
+	m.Parent = workspace
+	-- gira e flutua
+	task.spawn(function()
+		local t = 0
+		while m.Parent do
+			t += task.wait()
+			local cf = CFrame.new(pos + Vector3.new(0, 3.8 + math.sin(t * 2) * 0.25, 0)) * CFrame.Angles(0, t * 1.5, 0)
+			m:PivotTo(cf)
+		end
+	end)
+	pp.Triggered:Connect(function(plr)
+		local ch = plr.Character
+		if not rodada.ativa or rodada.participantes[plr] ~= "vivo" or not ch or ch:GetAttribute("Carregando") then
+			return
+		end
+		ch:SetAttribute("Carregando", true)
+		som(SOM.chave, argola)
+		local i = table.find(rodada.chaves, m)
+		if i then
+			table.remove(rodada.chaves, i)
+		end
+		m:Destroy()
+		avisar({ tipo = "texto", texto = "você carrega 1 chave" }, plr)
+	end)
+	table.insert(rodada.chaves, m)
+	return m
+end
+
+local function poca(pos: Vector3, tam: number)
+	local p = Instance.new("Part")
+	p.Shape = Enum.PartType.Cylinder
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.Size = Vector3.new(0.08, tam, tam * (0.7 + math.random() * 0.6))
+	p.CFrame = CFrame.new(pos.X, 0.05, pos.Z) * CFrame.Angles(0, math.random() * 6.28, math.rad(90))
+	p.Color = Color3.fromRGB(5, 5, 5)
+	p.Material = Enum.Material.Glass
+	p.Reflectance = 0.15
+	p.Parent = workspace
+	Debris:AddItem(p, 25)
+end
+
+-- respingo de tinta na parede mais próxima (fica marcado onde alguém foi pego)
+local function respingo(origem: Vector3)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { workspace:FindFirstChild("Estudio") :: Instance }
+	for _ = 1, 4 do
+		local dir = Vector3.new(math.random() - 0.5, math.random() * 0.4, math.random() - 0.5).Unit * 30
+		local r = workspace:Raycast(origem + Vector3.new(0, 4, 0), dir, params)
+		if r then
+			for k = 1, 6 do
+				local g = Instance.new("Part")
+				g.Shape = Enum.PartType.Cylinder
+				g.Anchored = true
+				g.CanCollide = false
+				g.CanQuery = false
+				local s = if k == 1 then 3.2 else math.random() * 1.2 + 0.3
+				g.Size = Vector3.new(0.06, s, s)
+				local off = if k == 1
+					then Vector3.zero
+					else Vector3.new(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 4
+				g.CFrame = CFrame.lookAt(r.Position + r.Normal * 0.05 + off, r.Position + r.Normal * 2 + off)
+					* CFrame.Angles(0, math.rad(90), 0)
+				g.Color = Color3.fromRGB(5, 5, 5)
+				g.Material = Enum.Material.SmoothPlastic
+				g.Parent = workspace
+				Debris:AddItem(g, 60)
+			end
+			return
+		end
+	end
+end
+
+local function vivos(): { Player }
+	local l = {}
+	for p, st in rodada.participantes do
+		if st == "vivo" and p.Parent then
+			table.insert(l, p)
+		end
+	end
+	return l
+end
+
+local function irParaLobby(plr: Player)
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if raiz then
+		raiz.Anchored = false
+		ch:SetAttribute("Escondido", nil)
+		ch:SetAttribute("Carregando", nil)
+		raiz.CFrame = CFrame.new(mapa.lobby + Vector3.new(math.random(-8, 8), 4, math.random(-8, 8)))
+		local foco = raiz:FindFirstChild("Lanterna") :: SpotLight?
+		if foco then
+			foco.Enabled = false
+		end
+	end
+end
+
+-- jogador pego: susto no cliente, tinta na parede, a chave cai no chão, vira espectador
+local function pegar(plr: Player)
+	if rodada.participantes[plr] ~= "vivo" then
+		return
+	end
+	rodada.participantes[plr] = "pego"
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local m = rodada.monstro
+	local cab = m and m:FindFirstChild("Cabeca") :: BasePart?
+	if raiz then
+		raiz.Anchored = true
+		if ch:GetAttribute("Carregando") then
+			chaveModelo(raiz.Position - Vector3.new(0, raiz.Position.Y, 0))
+		end
+		respingo(raiz.Position)
+		poca(raiz.Position, 7)
+	end
+	if cab then
+		Susto:FireClient(plr, cab.CFrame)
+		som(SOM.susto, cab, 1.2)
+	end
+	avisar({ tipo = "aviso", texto = plr.DisplayName .. " foi pego pelo Borrão" })
+	task.delay(2.2, function()
+		irParaLobby(plr)
+		avisar({ tipo = "pego" }, plr)
+	end)
+end
+
+-- esconder/sair do armário
+for _, a in mapa.armarios do
+	local porta = a:FindFirstChild("Porta") :: BasePart
+	local pp = porta:FindFirstChildOfClass("ProximityPrompt") :: ProximityPrompt
+	pp.Triggered:Connect(function(plr)
+		local ch = plr.Character
+		local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if not raiz or rodada.participantes[plr] ~= "vivo" or a:GetAttribute("Ocupado") then
+			return
+		end
+		a:SetAttribute("Ocupado", plr.UserId)
+		ch:SetAttribute("Escondido", true)
+		ch:SetAttribute("EntrouEm", os.clock())
+		ch:SetAttribute("Armario", a:GetFullName())
+		local foco = raiz:FindFirstChild("Lanterna") :: SpotLight?
+		if foco then
+			foco.Enabled = false
+		end
+		raiz.Anchored = true
+		raiz.CFrame = a:GetAttribute("Dentro") :: CFrame
+		pp.Enabled = false
+		-- porta bate
+		local cf0 = porta.CFrame
+		TweenService:Create(porta, TweenInfo.new(0.12), { CFrame = cf0 * CFrame.new(0, 0, 0.1) }):Play()
+		task.delay(0.12, function()
+			porta.CFrame = cf0
+		end)
+	end)
+end
+local function sairDoArmario(plr: Player)
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not raiz or not ch:GetAttribute("Escondido") then
+		return
+	end
+	for _, a in mapa.armarios do
+		if a:GetAttribute("Ocupado") == plr.UserId then
+			a:SetAttribute("Ocupado", nil)
+			local pp = (a:FindFirstChild("Porta") :: BasePart):FindFirstChildOfClass(
+					"ProximityPrompt"
+				) :: ProximityPrompt
+			pp.Enabled = true
+			local frente = (a:GetAttribute("Dentro") :: CFrame) * CFrame.new(0, 1.2, -4.5)
+			raiz.CFrame = frente
+		end
+	end
+	ch:SetAttribute("Escondido", nil)
+	raiz.Anchored = false
+end
+SairArmario.OnServerEvent:Connect(sairDoArmario)
+
+-- painel: entrega uma chave por vez; com 3 a porta abre
+local painelPP = mapa.painel:FindFirstChildOfClass("ProximityPrompt") :: ProximityPrompt
+painelPP.Triggered:Connect(function(plr)
+	local ch = plr.Character
+	if not rodada.ativa or not ch or not ch:GetAttribute("Carregando") then
+		return
+	end
+	ch:SetAttribute("Carregando", nil)
+	rodada.entregues += 1
+	darTinta(plr, 15)
+	local slot = mapa.slots[rodada.entregues]
+	if slot then
+		slot.Color = Color3.fromRGB(250, 250, 245)
+		local l = Instance.new("PointLight")
+		l.Range = 8
+		l.Parent = slot
+	end
+	avisar({ tipo = "chaves", n = rodada.entregues, total = NUM_CHAVES })
+	if rodada.entregues >= NUM_CHAVES then
+		som(SOM.porta, mapa.portaSaida, 1)
+		TweenService:Create(mapa.portaSaida, TweenInfo.new(2.5, Enum.EasingStyle.Quad), {
+			CFrame = mapa.portaSaida.CFrame * CFrame.new(0, 12.5, 0),
+		}):Play()
+		mapa.portaSaida.CanCollide = false
+		avisar({ tipo = "grande", texto = "A PORTA ABRIU. FUJA." })
+	end
+end)
+
+mapa.fuga.Touched:Connect(function(hit)
+	local ch = hit.Parent
+	local plr = ch and Players:GetPlayerFromCharacter(ch)
+	if not plr or not rodada.ativa or rodada.participantes[plr] ~= "vivo" or rodada.entregues < NUM_CHAVES then
+		return
+	end
+	rodada.participantes[plr] = "fugiu"
+	local d = dados[plr]
+	if d then
+		d.fugas += 1
+		local v = plr:FindFirstChild("leaderstats") and (plr :: any).leaderstats:FindFirstChild("Fugas")
+		if v then
+			v.Value = d.fugas
+		end
+	end
+	darTinta(plr, 60)
+	avisar({ tipo = "fugiu" }, plr)
+	avisar({ tipo = "aviso", texto = plr.DisplayName .. " escapou do estúdio!" })
+	task.delay(1.5, function()
+		irParaLobby(plr)
+	end)
+end)
+
+-- ===== IA do Borrão =====
+local VISTA_ESCURO, VISTA_LANTERNA = 42, 95
+local function enxerga(m: Model, alvo: BasePart): boolean
+	local cab = m:FindFirstChild("Cabeca") :: BasePart?
+	if not cab then
+		return false
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { workspace:FindFirstChild("Estudio") :: Instance }
+	local dir = alvo.Position - cab.Position
+	local hit = workspace:Raycast(cab.Position, dir, params)
+	return hit == nil
+end
+
+local function cicloMonstro(m: Model)
+	local hum = m:FindFirstChildOfClass("Humanoid") :: Humanoid
+	local raiz = m.PrimaryPart :: BasePart
+	local caminho: { PathWaypoint } = {}
+	local idx = 1
+	local destino: Vector3? = nil
+	local ultimoCalc = 0
+	local alvoVisto: Player? = nil
+	local vistoEm = 0
+	local ultimaPoca = 0
+	local assobio = som(SOM.assobio, raiz, 0.9, true)
+	local passos = som(SOM.passos, raiz, 0.6, true)
+	local conAnim = RunService.Heartbeat:Connect(function(dt)
+		if m.Parent then
+			Monstro.animar(m, dt, raiz.AssemblyLinearVelocity.Magnitude)
+		end
+	end)
+
+	local function calcular(pos: Vector3)
+		local path = PathfindingService:CreatePath({ AgentRadius = 2.2, AgentHeight = 11, AgentCanJump = false })
+		local ok = pcall(function()
+			path:ComputeAsync(raiz.Position, pos)
+		end)
+		if ok and path.Status == Enum.PathStatus.Success then
+			caminho = path:GetWaypoints()
+			idx = math.min(2, #caminho)
+		else
+			caminho = { PathWaypoint.new(pos) }
+			idx = 1
+		end
+		destino = pos
+		ultimoCalc = os.clock()
+	end
+
+	while m.Parent and rodada.ativa do
+		local dt = task.wait(0.15)
+		-- 1) escolher alvo
+		local melhor: Player? = nil
+		local melhorD = math.huge
+		for _, p in vivos() do
+			local ch = p.Character
+			local r = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if r then
+				local d = (r.Position - raiz.Position).Magnitude
+				local escondido = ch:GetAttribute("Escondido")
+				local foco = r:FindFirstChild("Lanterna") :: SpotLight?
+				local alcance = if foco and foco.Enabled then VISTA_LANTERNA else VISTA_ESCURO
+				if escondido then
+					-- viu entrar no armário há pouco? vai lá e abre
+					local entrou = ch:GetAttribute("EntrouEm") or 0
+					if alvoVisto == p and entrou > vistoEm - 0.2 and os.clock() - vistoEm < 2.5 and d < melhorD then
+						melhor, melhorD = p, d
+					end
+				elseif rodada.cacada or (d < alcance and enxerga(m, r)) then
+					if d < melhorD then
+						melhor, melhorD = p, d
+					end
+				end
+			end
+		end
+
+		if melhor then
+			alvoVisto = melhor
+			if not (melhor.Character :: Model):GetAttribute("Escondido") then
+				vistoEm = os.clock()
+			end
+			hum.WalkSpeed = if rodada.cacada then 20 else 17
+			local r = (melhor.Character :: Model).HumanoidRootPart :: BasePart
+			if melhorD < 5.5 then
+				if (melhor.Character :: Model):GetAttribute("Escondido") then
+					sairDoArmario(melhor) -- arranca do armário
+				end
+				pegar(melhor)
+			elseif os.clock() - ultimoCalc > 0.6 or not destino or (destino - r.Position).Magnitude > 6 then
+				-- linha reta se vê o alvo, caminho se não vê
+				if enxerga(m, r) then
+					caminho = { PathWaypoint.new(r.Position) }
+					idx = 1
+					destino = r.Position
+					ultimoCalc = os.clock()
+				else
+					calcular(r.Position)
+				end
+			end
+		else
+			hum.WalkSpeed = 11
+			if not destino or (raiz.Position - destino).Magnitude < 6 or os.clock() - ultimoCalc > 14 then
+				-- patrulha: sala aleatória, com 40% de chance de ir para perto de alguém (ele "ouve")
+				local alvoSala = mapa.celulas[math.random(1, #mapa.celulas)]
+				local vs = vivos()
+				if #vs > 0 and math.random() < 0.4 then
+					local ch = vs[math.random(1, #vs)].Character
+					local r = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+					if r then
+						alvoSala = r.Position + Vector3.new(math.random(-25, 25), 0, math.random(-25, 25))
+					end
+				end
+				calcular(alvoSala)
+			end
+		end
+
+		-- 2) seguir o caminho
+		local wp = caminho[idx]
+		if wp then
+			hum:MoveTo(wp.Position)
+			local plano = Vector3.new(wp.Position.X - raiz.Position.X, 0, wp.Position.Z - raiz.Position.Z)
+			if plano.Magnitude < 3 and idx < #caminho then
+				idx += 1
+			end
+		end
+		-- 3) poças de tinta e som
+		if os.clock() - ultimaPoca > 1.4 and raiz.AssemblyLinearVelocity.Magnitude > 2 then
+			ultimaPoca = os.clock()
+			poca(raiz.Position, 2 + math.random() * 1.5)
+		end
+		if passos then
+			passos.PlaybackSpeed = 0.6 + raiz.AssemblyLinearVelocity.Magnitude / 30
+		end
+		local _ = dt
+	end
+	conAnim:Disconnect()
+	if assobio then
+		assobio:Destroy()
+	end
+end
+
+-- caçada: aviso de 5 segundos, luzes apagam, ele sabe onde todo mundo está por 14 s
+local function cacada()
+	if rodada.cacada or not rodada.ativa then
+		return
+	end
+	avisar({ tipo = "cacada", seg = 5 })
+	if rodada.monstro and rodada.monstro.PrimaryPart then
+		som(SOM.cacada, rodada.monstro.PrimaryPart, 1)
+	end
+	task.wait(5)
+	if not rodada.ativa then
+		return
+	end
+	rodada.cacada = true
+	lampadas(false)
+	task.wait(14)
+	rodada.cacada = false
+	if rodada.ativa then
+		lampadas(true)
+		avisar({ tipo = "fimcacada" })
+	end
+end
+
+-- ===== laço das rodadas =====
+local function sorteiaSalas(n: number): { Vector3 }
+	local l = table.clone(mapa.celulas)
+	local r = {}
+	while #r < n and #l > 0 do
+		local c = table.remove(l, math.random(1, #l)) :: Vector3
+		if (c - mapa.inicio).Magnitude > mapa.C * 1.5 then
+			table.insert(r, c)
+		end
+	end
+	return r
+end
+
+local function rodar()
+	-- espera ter alguém
+	while #Players:GetPlayers() == 0 do
+		task.wait(1)
+	end
+	for t = INTERVALO, 1, -1 do
+		avisar({ tipo = "intervalo", t = t })
+		task.wait(1)
+	end
+	-- prepara
+	rodada.ativa = true
+	rodada.participantes = {}
+	rodada.entregues = 0
+	rodada.cacada = false
+	rodada.inicio = os.clock()
+	lampadas(true)
+	for _, s in mapa.slots do
+		s.Color = Color3.fromRGB(20, 20, 20)
+		for _, l in s:GetChildren() do
+			l:Destroy()
+		end
+	end
+	mapa.portaSaida.CFrame =
+		CFrame.new(mapa.inicio - Vector3.new(mapa.C / 2, 0, 0) + Vector3.new(0, mapa.portaSaida.Size.Y / 2, 0))
+	mapa.portaSaida.CanCollide = true
+	for _, k in sorteiaSalas(NUM_CHAVES) do
+		chaveModelo(k + Vector3.new(math.random(-8, 8), 0, math.random(-8, 8)))
+	end
+	for _, p in Players:GetPlayers() do
+		local ch = p.Character
+		local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if raiz then
+			rodada.participantes[p] = "vivo"
+			ch:SetAttribute("Carregando", nil)
+			ch:SetAttribute("Bateria", 100)
+			raiz.Anchored = false
+			raiz.CFrame = CFrame.new(mapa.inicio + Vector3.new(math.random(-6, 6), 4, math.random(-6, 6)))
+		end
+	end
+	avisar({ tipo = "inicio", total = NUM_CHAVES })
+	task.wait(8)
+	if rodada.ativa then
+		local m = Monstro.criar(mapa.fim)
+		rodada.monstro = m
+		avisar({ tipo = "grande", texto = "ELE ACORDOU." })
+		task.spawn(cicloMonstro, m)
+	end
+	local proxCacada = os.clock() + math.random(55, 80)
+	-- acompanha
+	while true do
+		task.wait(1)
+		local restam = 0
+		for p, st in rodada.participantes do
+			if st == "vivo" and p.Parent then
+				restam += 1
+			end
+		end
+		local tempo = os.clock() - rodada.inicio
+		avisar({ tipo = "tempo", resta = math.max(0, math.floor(TEMPO_RODADA - tempo)) })
+		if restam == 0 or tempo > TEMPO_RODADA then
+			break
+		end
+		if os.clock() > proxCacada then
+			proxCacada = os.clock() + math.random(60, 90)
+			task.spawn(cacada)
+		end
+	end
+	-- fim
+	rodada.ativa = false
+	rodada.cacada = false
+	local fugiram = 0
+	for p, st in rodada.participantes do
+		if st == "fugiu" then
+			fugiram += 1
+		elseif st == "vivo" and p.Parent then
+			irParaLobby(p)
+		end
+		if p.Parent then
+			darTinta(p, 5) -- participação
+		end
+	end
+	avisar({ tipo = "fim", fugiram = fugiram })
+	if rodada.monstro then
+		Monstro.remover(rodada.monstro)
+		rodada.monstro = nil
+	end
+	for _, k in rodada.chaves do
+		k:Destroy()
+	end
+	rodada.chaves = {}
+	-- destrava armários que ficaram ocupados (gente que saiu do jogo ou rodada que acabou com alguém dentro)
+	for _, a in mapa.armarios do
+		a:SetAttribute("Ocupado", nil)
+		local pp = (a:FindFirstChild("Porta") :: BasePart):FindFirstChildOfClass("ProximityPrompt") :: ProximityPrompt
+		pp.Enabled = true
+	end
+	lampadas(true)
+	task.wait(4)
+end
+
+task.spawn(function()
+	while true do
+		local ok, err = pcall(rodar)
+		if not ok then
+			warn("[Borrao] rodada falhou:", err)
+			rodada.ativa = false
+			task.wait(3)
+		end
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX226"><Properties><string name="Name">Mapa</string><ProtectedString name="Source"><![CDATA[-- Estúdio Borrão: gera o estúdio de animação abandonado (corredores e salas em grade, tudo em tons de cinza).
+-- Labirinto com laços (não é corredor único), portas com batente, rodapé e lambri, lâmpadas de teto que piscam,
+-- armários para se esconder, mesas, quadros e rolos de filme. Uso: local m = Mapa.gerar()
+local Mapa = {}
+
+local C = 36 -- tamanho de cada sala (studs)
+local H = 16 -- pé-direito
+local PA = 13 -- altura da porta (o Borrão é alto)
+local W, D = 6, 6 -- salas em X e em Z
+local PORTA = 8
+
+local CINZA_PAREDE = Color3.fromRGB(150, 148, 142)
+local CINZA_LAMBRI = Color3.fromRGB(70, 68, 64)
+local CHAO = Color3.fromRGB(88, 80, 72)
+local TETO = Color3.fromRGB(60, 60, 60)
+
+local pasta: Folder
+
+local function bloco(tam: Vector3, cf: CFrame, cor: Color3, mat: Enum.Material?, pai: Instance?): Part
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.Size = tam
+	p.CFrame = cf
+	p.Color = cor
+	p.Material = mat or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = pai or pasta
+	return p
+end
+
+-- parede reta com lambri (faixa escura embaixo) e rodapé; eixo "x" ou "z" diz para onde ela corre
+local function parede(centro: Vector3, comprimento: number, eixo: string, altura: number?)
+	local h = altura or H
+	local tam = if eixo == "x" then Vector3.new(comprimento, h, 1) else Vector3.new(1, h, comprimento)
+	local cf = CFrame.new(centro + Vector3.new(0, h / 2, 0))
+	bloco(tam, cf, CINZA_PAREDE, Enum.Material.Plaster)
+	local lam = if eixo == "x" then Vector3.new(comprimento, 4.5, 1.3) else Vector3.new(1.3, 4.5, comprimento)
+	bloco(lam, CFrame.new(centro + Vector3.new(0, 2.25, 0)), CINZA_LAMBRI, Enum.Material.Wood)
+	local fri = if eixo == "x" then Vector3.new(comprimento, 0.3, 1.5) else Vector3.new(1.5, 0.3, comprimento)
+	bloco(fri, CFrame.new(centro + Vector3.new(0, 4.6, 0)), Color3.fromRGB(40, 40, 40), Enum.Material.Wood)
+end
+
+-- parede com vão de porta no meio e batente
+local function paredeComPorta(centro: Vector3, eixo: string)
+	local lado = (C - PORTA) / 2
+	local dir = if eixo == "x" then Vector3.xAxis else Vector3.zAxis
+	parede(centro - dir * (PORTA / 2 + lado / 2), lado, eixo)
+	parede(centro + dir * (PORTA / 2 + lado / 2), lado, eixo)
+	local verga = if eixo == "x" then Vector3.new(PORTA, H - PA, 1) else Vector3.new(1, H - PA, PORTA)
+	bloco(verga, CFrame.new(centro + Vector3.new(0, PA + (H - PA) / 2, 0)), CINZA_PAREDE, Enum.Material.Plaster)
+	for _, s in { -1, 1 } do
+		local tb = if eixo == "x" then Vector3.new(0.6, PA, 1.6) else Vector3.new(1.6, PA, 0.6)
+		bloco(
+			tb,
+			CFrame.new(centro + dir * s * (PORTA / 2) + Vector3.new(0, PA / 2, 0)),
+			CINZA_LAMBRI,
+			Enum.Material.Wood
+		)
+	end
+end
+
+local function centroCelula(i: number, j: number): Vector3
+	return Vector3.new(i * C, 0, j * C)
+end
+
+local function armario(pos: Vector3, olhaPara: Vector3): Model
+	local m = Instance.new("Model")
+	m.Name = "Armario"
+	local cf = CFrame.lookAt(pos + Vector3.new(0, 4.5, 0), Vector3.new(olhaPara.X, pos.Y + 4.5, olhaPara.Z))
+	local corpo = bloco(Vector3.new(4.4, 9, 3.4), cf, Color3.fromRGB(95, 95, 98), Enum.Material.DiamondPlate, m)
+	corpo.Name = "Corpo"
+	local porta = bloco(
+		Vector3.new(4, 8.4, 0.3),
+		cf * CFrame.new(0, 0, -1.75),
+		Color3.fromRGB(120, 120, 124),
+		Enum.Material.Metal,
+		m
+	)
+	porta.Name = "Porta"
+	for k = 0, 2 do -- frestas por onde se espia
+		bloco(Vector3.new(2.6, 0.18, 0.1), cf * CFrame.new(0, 2.6 - k * 0.5, -1.95), Color3.new(0, 0, 0), nil, m)
+	end
+	local pp = Instance.new("ProximityPrompt")
+	pp.ActionText = "Esconder"
+	pp.ObjectText = "Armário"
+	pp.HoldDuration = 0.25
+	pp.MaxActivationDistance = 8
+	pp.RequiresLineOfSight = false
+	pp.Parent = porta
+	m:SetAttribute("Dentro", cf * CFrame.new(0, -1.2, 0.2)) -- de frente para a porta
+	m.PrimaryPart = corpo
+	m.Parent = pasta
+	return m
+end
+
+local function mesa(pos: Vector3, giro: number)
+	local cf = CFrame.new(pos) * CFrame.Angles(0, giro, 0)
+	bloco(Vector3.new(7, 0.5, 3.6), cf * CFrame.new(0, 3, 0), Color3.fromRGB(78, 66, 56), Enum.Material.Wood)
+	for _, x in { -3, 3 } do
+		for _, z in { -1.5, 1.5 } do
+			bloco(Vector3.new(0.4, 3, 0.4), cf * CFrame.new(x, 1.5, z), Color3.fromRGB(50, 44, 40), Enum.Material.Wood)
+		end
+	end
+	-- prancheta de animador e rolo de filme em cima
+	bloco(
+		Vector3.new(2.4, 0.1, 1.8),
+		cf * CFrame.new(-1.6, 3.3, 0) * CFrame.Angles(0, 0.2, math.rad(12)),
+		Color3.fromRGB(220, 218, 210)
+	)
+	local rolo = bloco(
+		Vector3.new(0.4, 2, 2),
+		cf * CFrame.new(2, 4.3, 0) * CFrame.Angles(0, 0, 0),
+		Color3.fromRGB(35, 35, 35),
+		Enum.Material.Metal
+	)
+	rolo.Shape = Enum.PartType.Cylinder
+end
+
+local function quadro(pos: Vector3, normal: Vector3)
+	local cf = CFrame.lookAt(pos, pos + normal)
+	bloco(Vector3.new(4.4, 3.4, 0.2), cf, Color3.fromRGB(30, 30, 30), Enum.Material.Wood)
+	local tela = bloco(Vector3.new(3.8, 2.8, 0.1), cf * CFrame.new(0, 0, -0.12), Color3.fromRGB(205, 200, 190))
+	-- rabisco do monstro (círculo preto e sorriso branco) no quadro
+	local cab = bloco(
+		Vector3.new(0.05, 1.5, 1.5),
+		cf * CFrame.new(0, 0.1, -0.2) * CFrame.Angles(0, math.rad(90), 0),
+		Color3.new(0, 0, 0),
+		nil,
+		tela.Parent
+	)
+	cab.Shape = Enum.PartType.Cylinder
+	bloco(Vector3.new(0.9, 0.12, 0.06), cf * CFrame.new(0, -0.15, -0.25), Color3.new(1, 1, 1))
+end
+
+function Mapa.gerar(): any
+	pasta = Instance.new("Folder")
+	pasta.Name = "Estudio"
+	pasta.Parent = workspace
+	local rng = Random.new()
+
+	-- piso e teto únicos
+	local tamTotal = Vector3.new(W * C, 1, D * C)
+	local meio = Vector3.new((W - 1) * C / 2, 0, (D - 1) * C / 2)
+	bloco(tamTotal, CFrame.new(meio - Vector3.new(0, 0.5, 0)), CHAO, Enum.Material.WoodPlanks)
+	bloco(tamTotal, CFrame.new(meio + Vector3.new(0, H + 0.5, 0)), TETO, Enum.Material.Plaster)
+
+	-- labirinto: busca em profundidade + 35% de paredes extras abertas (para ter rotas de fuga)
+	local abertoL: { [string]: boolean } = {} -- parede entre (i,j) e (i+1,j)
+	local abertoS: { [string]: boolean } = {} -- parede entre (i,j) e (i,j+1)
+	local visto: { [string]: boolean } = {}
+	local pilha = { { 0, 0 } }
+	visto["0,0"] = true
+	while #pilha > 0 do
+		local c = pilha[#pilha]
+		local viz = {}
+		for _, d in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
+			local ni, nj = c[1] + d[1], c[2] + d[2]
+			if ni >= 0 and nj >= 0 and ni < W and nj < D and not visto[ni .. "," .. nj] then
+				table.insert(viz, { ni, nj, d })
+			end
+		end
+		if #viz == 0 then
+			table.remove(pilha)
+		else
+			local v = viz[rng:NextInteger(1, #viz)]
+			local d = v[3]
+			if d[1] ~= 0 then
+				abertoL[math.min(c[1], v[1]) .. "," .. c[2]] = true
+			else
+				abertoS[c[1] .. "," .. math.min(c[2], v[2])] = true
+			end
+			visto[v[1] .. "," .. v[2]] = true
+			table.insert(pilha, { v[1], v[2] })
+		end
+	end
+	for i = 0, W - 1 do
+		for j = 0, D - 1 do
+			if rng:NextNumber() < 0.35 then
+				abertoL[i .. "," .. j] = true
+			end
+			if rng:NextNumber() < 0.35 then
+				abertoS[i .. "," .. j] = true
+			end
+		end
+	end
+
+	-- paredes internas
+	for i = 0, W - 1 do
+		for j = 0, D - 1 do
+			local c = centroCelula(i, j)
+			if i < W - 1 then
+				local p = c + Vector3.new(C / 2, 0, 0)
+				if abertoL[i .. "," .. j] then
+					paredeComPorta(p, "z")
+				else
+					parede(p, C, "z")
+				end
+			end
+			if j < D - 1 then
+				local p = c + Vector3.new(0, 0, C / 2)
+				if abertoS[i .. "," .. j] then
+					paredeComPorta(p, "x")
+				else
+					parede(p, C, "x")
+				end
+			end
+		end
+	end
+	-- paredes de borda (a saída fica na parede oeste da sala 0,0)
+	local saidaPos = centroCelula(0, 0) - Vector3.new(C / 2, 0, 0)
+	for j = 0, D - 1 do
+		local p = centroCelula(0, j) - Vector3.new(C / 2, 0, 0)
+		if j == 0 then
+			paredeComPorta(p, "z")
+		else
+			parede(p, C, "z")
+		end
+		parede(centroCelula(W - 1, j) + Vector3.new(C / 2, 0, 0), C, "z")
+	end
+	for i = 0, W - 1 do
+		parede(centroCelula(i, 0) - Vector3.new(0, 0, C / 2), C, "x")
+		parede(centroCelula(i, D - 1) + Vector3.new(0, 0, C / 2), C, "x")
+	end
+
+	-- porta de saída trancada e painel das 3 chaves
+	local portaSaida = bloco(
+		Vector3.new(1.2, PA, PORTA),
+		CFrame.new(saidaPos + Vector3.new(0, PA / 2, 0)),
+		Color3.fromRGB(40, 36, 34),
+		Enum.Material.Wood
+	)
+	portaSaida.Name = "PortaSaida"
+	local sg = Instance.new("SurfaceGui")
+	sg.Face = Enum.NormalId.Right
+	sg.Parent = portaSaida
+	local tl = Instance.new("TextLabel")
+	tl.Size = UDim2.fromScale(1, 0.3)
+	tl.BackgroundTransparency = 1
+	tl.Text = "SAÍDA"
+	tl.TextScaled = true
+	tl.Font = Enum.Font.Antique
+	tl.TextColor3 = Color3.new(1, 1, 1)
+	tl.Parent = sg
+	local painel = bloco(
+		Vector3.new(0.6, 3, 4.6),
+		CFrame.new(saidaPos + Vector3.new(1, 5, PORTA / 2 + 4)),
+		Color3.fromRGB(55, 55, 55),
+		Enum.Material.Metal
+	)
+	painel.Name = "PainelChaves"
+	local slots = {}
+	for k = 1, 3 do
+		local s = bloco(
+			Vector3.new(0.3, 0.8, 0.8),
+			painel.CFrame * CFrame.new(0.4, 0, (k - 2) * 1.4),
+			Color3.fromRGB(20, 20, 20),
+			Enum.Material.Neon
+		)
+		s.Shape = Enum.PartType.Ball
+		slots[k] = s
+	end
+	local pp = Instance.new("ProximityPrompt")
+	pp.ActionText = "Entregar chave"
+	pp.ObjectText = "Painel"
+	pp.HoldDuration = 0.6
+	pp.RequiresLineOfSight = false
+	pp.Parent = painel
+	local fuga = bloco(Vector3.new(6, 10, PORTA + 4), CFrame.new(saidaPos - Vector3.new(6, -5, 0)), Color3.new(1, 1, 1))
+	fuga.Transparency = 1
+	fuga.CanCollide = false
+	fuga.Name = "ZonaFuga"
+	-- corredor de fuga com luz forte do lado de fora (a "luz do dia" depois do pesadelo)
+	bloco(Vector3.new(14, 1, PORTA + 4), CFrame.new(saidaPos - Vector3.new(7, 0.5, 0)), CHAO, Enum.Material.WoodPlanks)
+	local sol = bloco(
+		Vector3.new(1, 12, PORTA + 4),
+		CFrame.new(saidaPos - Vector3.new(14, -6, 0)),
+		Color3.new(1, 1, 1),
+		Enum.Material.Neon
+	)
+	local ls = Instance.new("SurfaceLight")
+	ls.Face = Enum.NormalId.Right
+	ls.Range = 30
+	ls.Brightness = 4
+	ls.Parent = sol
+
+	-- lâmpadas, armários e móveis por sala
+	local lampadas: { PointLight } = {}
+	local armarios: { Model } = {}
+	local celulas: { Vector3 } = {}
+	for i = 0, W - 1 do
+		for j = 0, D - 1 do
+			local c = centroCelula(i, j)
+			table.insert(celulas, c)
+			local fio = bloco(Vector3.new(0.1, 1, 0.1), CFrame.new(c + Vector3.new(0, H - 0.5, 0)), Color3.new(0, 0, 0))
+			fio.CanCollide = false
+			local cupula = bloco(
+				Vector3.new(1.4, 2.4, 2.4),
+				CFrame.new(c + Vector3.new(0, H - 1.4, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+				Color3.fromRGB(240, 236, 220),
+				Enum.Material.Neon
+			)
+			cupula.Shape = Enum.PartType.Cylinder
+			cupula.Name = "Lampada"
+			cupula.CanCollide = false
+			local luz = Instance.new("PointLight")
+			luz.Range = 26
+			luz.Brightness = 1.6
+			luz.Color = Color3.fromRGB(255, 244, 220)
+			luz.Shadows = true
+			luz.Parent = cupula
+			table.insert(lampadas, luz)
+			if not (i == 0 and j == 0) then
+				local q = rng:NextInteger(1, 4)
+				local cantos =
+					{ Vector3.new(-1, 0, -1), Vector3.new(1, 0, -1), Vector3.new(-1, 0, 1), Vector3.new(1, 0, 1) }
+				if rng:NextNumber() < 0.55 then
+					local k = cantos[q] * (C / 2 - 3)
+					table.insert(armarios, armario(c + k, c))
+				end
+				if rng:NextNumber() < 0.6 then
+					local k = cantos[(q % 4) + 1] * (C / 2 - 7)
+					mesa(c + k, rng:NextNumber() * math.pi)
+				end
+				if rng:NextNumber() < 0.5 then
+					quadro(c + Vector3.new(0, 7.5, -C / 2 + 0.7), Vector3.new(0, 0, 1))
+				end
+			end
+		end
+	end
+
+	-- lobby (sala clara separada, onde se nasce e espera a próxima rodada)
+	local lobby = Vector3.new(-90, 0, (D - 1) * C / 2)
+	bloco(
+		Vector3.new(50, 1, 50),
+		CFrame.new(lobby - Vector3.new(0, 0.5, 0)),
+		Color3.fromRGB(120, 116, 110),
+		Enum.Material.WoodPlanks
+	)
+	for _, d in { Vector3.new(25, 0, 0), Vector3.new(-25, 0, 0) } do
+		parede(lobby + d, 50, "z")
+	end
+	for _, d in { Vector3.new(0, 0, 25), Vector3.new(0, 0, -25) } do
+		parede(lobby + d, 50, "x")
+	end
+	local sp = Instance.new("SpawnLocation")
+	sp.Anchored = true
+	sp.Size = Vector3.new(10, 1, 10)
+	sp.CFrame = CFrame.new(lobby + Vector3.new(0, 0.1, 0))
+	sp.Color = Color3.fromRGB(200, 200, 200)
+	sp.Material = Enum.Material.SmoothPlastic
+	sp.Duration = 0
+	sp.Parent = pasta
+	local lampLobby = bloco(
+		Vector3.new(4, 0.6, 4),
+		CFrame.new(lobby + Vector3.new(0, H - 0.5, 0)),
+		Color3.new(1, 1, 1),
+		Enum.Material.Neon
+	)
+	local ll = Instance.new("SurfaceLight")
+	ll.Face = Enum.NormalId.Bottom
+	ll.Range = 40
+	ll.Brightness = 3
+	ll.Parent = lampLobby
+	bloco(Vector3.new(50, 1, 50), CFrame.new(lobby + Vector3.new(0, H + 0.5, 0)), TETO, Enum.Material.Plaster)
+
+	return {
+		celulas = celulas,
+		inicio = centroCelula(0, 0),
+		fim = centroCelula(W - 1, D - 1),
+		lampadas = lampadas,
+		armarios = armarios,
+		portaSaida = portaSaida,
+		painel = painel,
+		slots = slots,
+		fuga = fuga,
+		lobby = lobby,
+		C = C,
+		H = H,
+	}
+end
+
+return Mapa
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX227"><Properties><string name="Name">Monstro</string><ProtectedString name="Source"><![CDATA[-- O Borrão: personagem original de desenho animado dos anos 30 (estilo "mangueira de borracha"),
+-- cabeça de tinta preta com cartola torta, máscara branca, olhos de "torta" e sorriso largo de dentes,
+-- braços finos e compridos demais, luvas brancas e sapatões. Escorre tinta e deixa poças por onde passa.
+-- Montado com peças (funciona sem importar nada). Se existir ReplicatedStorage.VFXMeshes.Borrao (o FBX do
+-- Blender, modelos3d/fazer_borrao.py), a cabeça usa a malha dele.
+-- Uso: local m = Monstro.criar(posicao); Monstro.animar(m, dt, velocidade)
+local Monstro = {}
+
+local PRETO = Color3.fromRGB(12, 12, 12)
+local BRANCO = Color3.fromRGB(235, 232, 225)
+local CINZA = Color3.fromRGB(120, 118, 115)
+
+local function peca(m: Model, nome: string, forma: Enum.PartType, tam: Vector3, cor: Color3): Part
+	local p = Instance.new("Part")
+	p.Name = nome
+	p.Shape = forma
+	p.Size = tam
+	p.Color = cor
+	p.Material = Enum.Material.SmoothPlastic
+	p.CanCollide = false
+	p.CanQuery = false
+	p.Massless = true
+	p.CastShadow = true
+	p.Parent = m
+	return p
+end
+
+-- solda com C0 que pode ser animado depois
+local function soldar(a: BasePart, b: BasePart, c0: CFrame, nome: string?): Weld
+	local w = Instance.new("Weld")
+	w.Name = nome or (b.Name .. "Solda")
+	w.Part0 = a
+	w.Part1 = b
+	w.C0 = c0
+	w.Parent = a
+	return w
+end
+
+function Monstro.criar(pos: Vector3): Model
+	local m = Instance.new("Model")
+	m.Name = "Borrao"
+	local raiz = Instance.new("Part")
+	raiz.Name = "HumanoidRootPart"
+	raiz.Size = Vector3.new(3, 4, 2)
+	raiz.Transparency = 1
+	raiz.CanCollide = true
+	raiz.CFrame = CFrame.new(pos + Vector3.new(0, 5, 0))
+	raiz.Parent = m
+
+	-- tronco em forma de pera e calção cinza com dois botões
+	local tronco = peca(m, "Tronco", Enum.PartType.Ball, Vector3.new(3.4, 4.2, 2.8), PRETO)
+	soldar(raiz, tronco, CFrame.new(0, 0.6, 0))
+	local calcao = peca(m, "Calcao", Enum.PartType.Ball, Vector3.new(3.8, 2.6, 3.1), CINZA)
+	soldar(tronco, calcao, CFrame.new(0, -1.6, 0))
+	for _, x in { -0.7, 0.7 } do
+		local b = peca(m, "Botao", Enum.PartType.Ball, Vector3.new(0.6, 0.8, 0.3), BRANCO)
+		soldar(calcao, b, CFrame.new(x, 0.1, -1.45))
+	end
+
+	-- pescoço fino e cabeça grande
+	local pesc = peca(m, "Pescoco", Enum.PartType.Cylinder, Vector3.new(1.4, 0.6, 0.6), PRETO)
+	soldar(tronco, pesc, CFrame.new(0, 2.4, 0) * CFrame.Angles(0, 0, math.rad(90)))
+	local cab = peca(m, "Cabeca", Enum.PartType.Ball, Vector3.new(4.4, 4.2, 4.2), PRETO)
+	cab:SetAttribute("Cabeca", true)
+	local soldaCab = soldar(tronco, cab, CFrame.new(0, 4.0, 0), "Pescoco")
+	local mascara = peca(m, "Mascara", Enum.PartType.Ball, Vector3.new(3.6, 2.8, 1.4), BRANCO)
+	soldar(cab, mascara, CFrame.new(0, -0.5, -1.65))
+	-- olhos de "torta": oval preto com um corte branco
+	for _, x in { -0.75, 0.75 } do
+		local o = peca(m, "Olho", Enum.PartType.Ball, Vector3.new(0.75, 1.5, 0.4), PRETO)
+		soldar(mascara, o, CFrame.new(x, 0.55, -0.6))
+		local brilho = peca(m, "Brilho", Enum.PartType.Block, Vector3.new(0.18, 0.5, 0.1), BRANCO)
+		soldar(o, brilho, CFrame.new(x * 0.15, 0.2, -0.2) * CFrame.Angles(0, 0, math.rad(25)))
+	end
+	-- sorriso: boca preta larga e uma fileira de dentes
+	local boca = peca(m, "Boca", Enum.PartType.Ball, Vector3.new(3, 0.95, 0.5), PRETO)
+	soldar(mascara, boca, CFrame.new(0, -0.6, -0.5))
+	for k = -3, 3 do
+		local d = peca(m, "Dente", Enum.PartType.Block, Vector3.new(0.32, 0.42, 0.12), BRANCO)
+		soldar(boca, d, CFrame.new(k * 0.38, 0.12 - math.abs(k) * 0.03, -0.22) * CFrame.Angles(0, 0, math.rad(k * 3)))
+	end
+	-- cartola torta
+	local aba = peca(m, "Aba", Enum.PartType.Cylinder, Vector3.new(0.25, 4, 4), PRETO)
+	soldar(cab, aba, CFrame.new(0.4, 2, 0) * CFrame.Angles(0, 0, math.rad(90 + 14)))
+	local copa = peca(m, "Copa", Enum.PartType.Cylinder, Vector3.new(1.8, 2.4, 2.4), PRETO)
+	soldar(aba, copa, CFrame.new(0.9, 0, 0))
+	local fita = peca(m, "Fita", Enum.PartType.Cylinder, Vector3.new(0.45, 2.5, 2.5), BRANCO)
+	soldar(aba, fita, CFrame.new(0.5, 0, 0))
+	-- tinta escorrendo da cabeça
+	for k, x in { -1.4, 0.2, 1.2 } do
+		local g = peca(m, "Gota", Enum.PartType.Cylinder, Vector3.new(1.2 + k * 0.6, 0.35, 0.35), PRETO)
+		soldar(cab, g, CFrame.new(x, -1.8 - k * 0.3, 0.6) * CFrame.Angles(0, 0, math.rad(90)))
+	end
+
+	-- braços compridos (mangueira) com luvas de 3 dedos; ombro é o ponto da solda animada
+	local bracos = {}
+	for _, s in { -1, 1 } do
+		local ombro = peca(m, "Ombro", Enum.PartType.Ball, Vector3.new(0.7, 0.7, 0.7), PRETO)
+		local w = soldar(tronco, ombro, CFrame.new(s * 1.6, 1.2, 0), s < 0 and "OmbroE" or "OmbroD")
+		local braco = peca(m, "Braco", Enum.PartType.Cylinder, Vector3.new(6.2, 0.45, 0.45), PRETO)
+		soldar(ombro, braco, CFrame.new(s * 0.4, -3.1, 0) * CFrame.Angles(0, 0, math.rad(90 + s * 6)))
+		local luva = peca(m, "Luva", Enum.PartType.Ball, Vector3.new(1.5, 1.4, 1.3), BRANCO)
+		soldar(ombro, luva, CFrame.new(s * 0.75, -6.3, 0))
+		for f = -1, 1 do
+			local dedo = peca(m, "Dedo", Enum.PartType.Cylinder, Vector3.new(0.9, 0.42, 0.42), BRANCO)
+			soldar(luva, dedo, CFrame.new(f * 0.42, -0.75, -0.2) * CFrame.Angles(0, 0, math.rad(90)))
+		end
+		table.insert(bracos, w)
+	end
+
+	-- pernas finas e sapatões
+	local pernas = {}
+	for _, s in { -1, 1 } do
+		local quadril = peca(m, "Quadril", Enum.PartType.Ball, Vector3.new(0.6, 0.6, 0.6), PRETO)
+		local w = soldar(calcao, quadril, CFrame.new(s * 0.9, -1, 0), s < 0 and "QuadrilE" or "QuadrilD")
+		local perna = peca(m, "Perna", Enum.PartType.Cylinder, Vector3.new(2.2, 0.45, 0.45), PRETO)
+		soldar(quadril, perna, CFrame.new(0, -1.1, 0) * CFrame.Angles(0, 0, math.rad(90)))
+		local sapato = peca(m, "Sapato", Enum.PartType.Ball, Vector3.new(1.7, 1.2, 2.8), CINZA)
+		soldar(quadril, sapato, CFrame.new(0, -2.4, -0.6))
+		table.insert(pernas, w)
+	end
+
+	-- malha do Blender (opcional): ReplicatedStorage.VFXMeshes.Borrao troca só a CABEÇA (o corpo segue animado)
+	local GIRO_MALHA = 0 -- se a cara aparecer virada para trás no Studio, troque para math.pi
+	local rs = game:GetService("ReplicatedStorage")
+	local pastaMesh = rs:FindFirstChild("VFXMeshes")
+	local malha = pastaMesh and pastaMesh:FindFirstChild("Borrao")
+	if malha and malha:IsA("MeshPart") then
+		local c = malha:Clone()
+		c.Name = "CabecaMalha"
+		c.Anchored = false
+		c.CanCollide = false
+		c.CanQuery = false
+		c.Massless = true
+		c.Parent = m
+		soldar(cab, c, CFrame.Angles(0, GIRO_MALHA, 0))
+		local daCabeca = {
+			Cabeca = true,
+			Mascara = true,
+			Olho = true,
+			Brilho = true,
+			Boca = true,
+			Dente = true,
+			Aba = true,
+			Copa = true,
+			Fita = true,
+			Gota = true,
+		}
+		for _, d in m:GetChildren() do
+			if d:IsA("Part") and daCabeca[d.Name] then
+				d.Transparency = 1
+			end
+		end
+	end
+
+	local hum = Instance.new("Humanoid")
+	hum.HipHeight = 3
+	hum.WalkSpeed = 11
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+	hum.MaxHealth = math.huge
+	hum.Health = math.huge
+	hum.BreakJointsOnDeath = false
+	hum.Parent = m
+	m.PrimaryPart = raiz
+	m.Parent = workspace
+	raiz:SetNetworkOwner(nil)
+
+	m:SetAttribute("Fase", 0)
+	local dados = { bracos = bracos, pernas = pernas, cabeca = soldaCab, c0 = {} }
+	for _, w in { bracos[1], bracos[2], pernas[1], pernas[2], soldaCab } do
+		dados.c0[w] = w.C0
+	end
+	Monstro[m] = dados
+	return m
+end
+
+-- andar de desenho antigo: braços balançando muito, pernas em tesoura, cabeça quicando e inclinando
+function Monstro.animar(m: Model, dt: number, vel: number)
+	local d = Monstro[m]
+	if not d then
+		return
+	end
+	local f = (m:GetAttribute("Fase") :: number) + dt * (2 + vel * 0.35)
+	m:SetAttribute("Fase", f)
+	local amp = math.clamp(vel / 14, 0.15, 1.2)
+	d.bracos[1].C0 = d.c0[d.bracos[1]] * CFrame.Angles(math.sin(f) * 0.9 * amp, 0, -0.15)
+	d.bracos[2].C0 = d.c0[d.bracos[2]] * CFrame.Angles(-math.sin(f) * 0.9 * amp, 0, 0.15)
+	d.pernas[1].C0 = d.c0[d.pernas[1]] * CFrame.Angles(-math.sin(f) * 0.7 * amp, 0, 0)
+	d.pernas[2].C0 = d.c0[d.pernas[2]] * CFrame.Angles(math.sin(f) * 0.7 * amp, 0, 0)
+	d.cabeca.C0 = d.c0[d.cabeca]
+		* CFrame.new(0, math.abs(math.sin(f)) * 0.5 * amp, 0)
+		* CFrame.Angles(0, 0, math.sin(f * 0.5) * 0.18)
+end
+
+function Monstro.remover(m: Model)
+	Monstro[m] = nil
+	m:Destroy()
+end
+
+return Monstro
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX235"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX234"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX233"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX230"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Tela da ROLETA: fita de prêmios que corre e desacelera até o prêmio sorteado pelo servidor.
+-- Raro e Épico: clarão e cartão pulando. Lendário e Mítico: cena de cinema (tela tinge, faixas pretas,
+-- câmera girando, serpente de luz saindo do chão, raio de luz e o nome do prêmio gigante).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local Giro = RS:WaitForChild("Giro") :: RemoteFunction
+local EstadoGiro = RS:WaitForChild("EstadoGiro") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+
+local RAR = {
+	["Comum"] = { cor = Color3.fromRGB(170, 180, 195), en = "Common" },
+	["Incomum"] = { cor = Color3.fromRGB(90, 210, 110), en = "Uncommon" },
+	["Raro"] = { cor = Color3.fromRGB(70, 160, 255), en = "Rare" },
+	["Épico"] = { cor = Color3.fromRGB(180, 90, 255), en = "Epic" },
+	["Lendário"] = { cor = Color3.fromRGB(255, 80, 40), en = "Legendary" },
+	["Mítico"] = { cor = Color3.fromRGB(255, 220, 90), en = "Mythic" },
+}
+local function nomeRar(r: string): string
+	return if PT then string.upper(r) else string.upper(RAR[r].en)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Roleta"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 20
+gui.IgnoreGuiInset = true
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = o
+end
+local function borda(o: Instance, cor: Color3, g: number)
+	local s = Instance.new("UIStroke")
+	s.Color, s.Thickness = cor, g
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = o
+	return s
+end
+local function texto(pai: Instance, t: string, tam: number, cor: Color3?): TextLabel
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.FredokaOne
+	l.TextSize = tam
+	l.TextColor3 = cor or Color3.new(1, 1, 1)
+	l.TextStrokeTransparency = 0.4
+	l.Text = t
+	l.Parent = pai
+	return l
+end
+
+-- botão de abrir (canto de cima, à esquerda)
+local abrir = Instance.new("TextButton")
+abrir.Position = UDim2.new(0, 12, 0, 64)
+abrir.Size = UDim2.fromOffset(120, 46)
+abrir.BackgroundColor3 = Color3.fromRGB(255, 70, 90)
+abrir.Font = Enum.Font.FredokaOne
+abrir.TextSize = 20
+abrir.TextColor3 = Color3.new(1, 1, 1)
+abrir.Text = if PT then "GIRAR" else "SPIN"
+abrir.Parent = gui
+cantos(abrir, 14)
+borda(abrir, Color3.fromRGB(120, 20, 40), 2)
+local selo = texto(abrir, "", 14, Color3.fromRGB(255, 240, 120))
+selo.AnchorPoint = Vector2.new(1, 0)
+selo.Position = UDim2.new(1, 6, 0, -10)
+selo.Size = UDim2.fromOffset(60, 18)
+
+-- painel
+local painel = Instance.new("Frame")
+painel.AnchorPoint = Vector2.new(0.5, 0.5)
+painel.Position = UDim2.fromScale(0.5, 0.5)
+painel.Size = UDim2.new(0.92, 0, 0, 330)
+painel.BackgroundColor3 = Color3.fromRGB(22, 24, 36)
+painel.Visible = false
+painel.Parent = gui
+cantos(painel, 18)
+borda(painel, Color3.fromRGB(255, 70, 90), 3)
+local lim = Instance.new("UISizeConstraint")
+lim.MaxSize = Vector2.new(640, 330)
+lim.Parent = painel
+local titulo = texto(painel, if PT then "ROLETA DA SORTE" else "LUCKY SPIN", 30, Color3.fromRGB(255, 220, 90))
+titulo.Size = UDim2.new(1, 0, 0, 44)
+local fechar = Instance.new("TextButton")
+fechar.AnchorPoint = Vector2.new(1, 0)
+fechar.Position = UDim2.new(1, -8, 0, 8)
+fechar.Size = UDim2.fromOffset(36, 36)
+fechar.BackgroundColor3 = Color3.fromRGB(60, 64, 84)
+fechar.Text = "X"
+fechar.Font = Enum.Font.FredokaOne
+fechar.TextSize = 20
+fechar.TextColor3 = Color3.new(1, 1, 1)
+fechar.Parent = painel
+cantos(fechar, 10)
+
+local janela = Instance.new("Frame")
+janela.Position = UDim2.new(0, 12, 0, 54)
+janela.Size = UDim2.new(1, -24, 0, 130)
+janela.BackgroundColor3 = Color3.fromRGB(12, 13, 20)
+janela.ClipsDescendants = true
+janela.Parent = painel
+cantos(janela, 12)
+local fita = Instance.new("Frame")
+fita.BackgroundTransparency = 1
+fita.Size = UDim2.new(0, 0, 1, 0)
+fita.Parent = janela
+local agulha = Instance.new("Frame")
+agulha.AnchorPoint = Vector2.new(0.5, 0)
+agulha.Position = UDim2.fromScale(0.5, 0)
+agulha.Size = UDim2.new(0, 4, 1, 0)
+agulha.BackgroundColor3 = Color3.fromRGB(255, 230, 90)
+agulha.ZIndex = 5
+agulha.Parent = janela
+
+local info = texto(painel, "", 18)
+info.Position = UDim2.new(0, 0, 0, 190)
+info.Size = UDim2.new(1, 0, 0, 24)
+local girar = Instance.new("TextButton")
+girar.AnchorPoint = Vector2.new(0.5, 0)
+girar.Position = UDim2.new(0.5, -80, 0, 220)
+girar.Size = UDim2.fromOffset(150, 48)
+girar.BackgroundColor3 = Color3.fromRGB(76, 175, 80)
+girar.Font = Enum.Font.FredokaOne
+girar.TextSize = 22
+girar.TextColor3 = Color3.new(1, 1, 1)
+girar.Text = if PT then "GIRAR!" else "SPIN!"
+girar.Parent = painel
+cantos(girar, 12)
+local comprar = girar:Clone()
+comprar.Position = UDim2.new(0.5, 80, 0, 220)
+comprar.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+comprar.TextSize = 18
+comprar.Text = if PT then "+3 GIROS (R$)" else "+3 SPINS (R$)"
+comprar.Parent = painel
+local auras = Instance.new("Frame")
+auras.Position = UDim2.new(0, 12, 0, 278)
+auras.Size = UDim2.new(1, -24, 0, 40)
+auras.BackgroundTransparency = 1
+auras.Parent = painel
+local la = Instance.new("UIListLayout")
+la.FillDirection = Enum.FillDirection.Horizontal
+la.Padding = UDim.new(0, 6)
+la.HorizontalAlignment = Enum.HorizontalAlignment.Center
+la.Parent = auras
+
+local estado: any = nil
+local girando = false
+local NOMES_AURA = {
+	rastroAzul = { "Rastro Azul", "Blue Trail" },
+	gelo = { "Gelo", "Frost" },
+	raio = { "Raio", "Thunder" },
+	fogo = { "Fogo", "Fire" },
+	celestial = { "Celestial", "Celestial" },
+}
+local function desenharAuras()
+	for _, c in auras:GetChildren() do
+		if c:IsA("TextButton") then
+			c:Destroy()
+		end
+	end
+	if not estado then
+		return
+	end
+	local lista = { "" }
+	for _, a in estado.auras do
+		table.insert(lista, a)
+	end
+	for _, a in lista do
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.fromOffset(96, 34)
+		b.BackgroundColor3 = if estado.ativa == a or (a == "" and not estado.ativa)
+			then Color3.fromRGB(255, 160, 40)
+			else Color3.fromRGB(50, 54, 74)
+		b.Font = Enum.Font.FredokaOne
+		b.TextSize = 14
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.Text = if a == "" then (if PT then "Sem aura" else "No aura") else NOMES_AURA[a][if PT then 1 else 2]
+		b.Parent = auras
+		cantos(b, 10)
+		b.Activated:Connect(function()
+			estado = Giro:InvokeServer("vestir", a) or estado
+			desenharAuras()
+		end)
+	end
+end
+local function atualizar()
+	if not estado then
+		return
+	end
+	local falta = estado.prox - (estado.agora + (os.clock() - (estado._t or os.clock())))
+	local gratis = falta <= 0
+	selo.Text = if gratis
+		then (if PT then "GRÁTIS" else "FREE")
+		elseif estado.giros > 0 then "x" .. estado.giros
+		else ""
+	local h, m = math.floor(falta / 3600), math.floor(falta % 3600 / 60)
+	info.Text = (
+		if gratis
+			then (if PT then "Giro grátis pronto!" else "Free spin ready!")
+			else (if PT then "Grátis em " else "Free in ") .. h .. "h" .. string.format("%02d", m) .. "m"
+	)
+		.. "   •   "
+		.. (if PT then "Giros: " else "Spins: ")
+		.. estado.giros
+		.. "   •   "
+		.. (if PT then "Lendário garantido em " else "Legendary guaranteed in ")
+		.. (estado.garantia - estado.pity)
+	comprar.Visible = estado.produto ~= 0
+	girar.BackgroundColor3 = if (gratis or estado.giros > 0) and not girando
+		then Color3.fromRGB(76, 175, 80)
+		else Color3.fromRGB(96, 104, 122)
+end
+local function receber(e: any)
+	if e then
+		estado = e
+		estado._t = os.clock()
+		atualizar()
+		desenharAuras()
+	end
+end
+EstadoGiro.OnClientEvent:Connect(receber)
+task.spawn(function()
+	receber(Giro:InvokeServer("info"))
+	while true do
+		task.wait(1)
+		atualizar()
+	end
+end)
+
+-- cartões da fita
+local LARG, ESP = 104, 8
+local function cartao(p: any, i: number): Frame
+	local r = RAR[p.rar]
+	local f = Instance.new("Frame")
+	f.Position = UDim2.fromOffset((i - 1) * (LARG + ESP), 8)
+	f.Size = UDim2.fromOffset(LARG, 114)
+	f.BackgroundColor3 = r.cor:Lerp(Color3.new(0, 0, 0), 0.65)
+	f.Parent = fita
+	cantos(f, 10)
+	borda(f, r.cor, 3)
+	local g = Instance.new("UIGradient")
+	g.Rotation = 90
+	g.Color = ColorSequence.new(Color3.new(1, 1, 1), r.cor)
+	g.Parent = f
+	local icone = Instance.new("Frame")
+	icone.AnchorPoint = Vector2.new(0.5, 0)
+	icone.Position = UDim2.new(0.5, 0, 0, 10)
+	icone.Size = UDim2.fromOffset(44, 44)
+	icone.Rotation = 45
+	icone.BackgroundColor3 = r.cor
+	icone.Parent = f
+	cantos(icone, 8)
+	local n = texto(f, if PT then p.pt else p.en, 14)
+	n.Position = UDim2.new(0, 4, 0, 60)
+	n.Size = UDim2.new(1, -8, 0, 32)
+	n.TextWrapped = true
+	local rr = texto(f, nomeRar(p.rar), 11, r.cor:Lerp(Color3.new(1, 1, 1), 0.4))
+	rr.Position = UDim2.new(0, 0, 1, -20)
+	rr.Size = UDim2.new(1, 0, 0, 16)
+	return f
+end
+
+local function sortearVisual(lista: any): any
+	local total = 0
+	for _, p in lista do
+		total += if p.rar == "Comum" then p.peso else p.peso * 2.5 -- a fita mostra mais raros que a chance real (só visual)
+	end
+	local r = math.random() * total
+	for _, p in lista do
+		r -= if p.rar == "Comum" then p.peso else p.peso * 2.5
+		if r <= 0 then
+			return p
+		end
+	end
+	return lista[1]
+end
+
+-- ---------- efeitos de revelação ----------
+local function clarao(cor: Color3, forca: number)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.fromScale(1, 1)
+	f.BackgroundColor3 = cor
+	f.BackgroundTransparency = 1 - forca
+	f.ZIndex = 50
+	f.Parent = gui
+	TweenService:Create(f, TweenInfo.new(0.6), { BackgroundTransparency = 1 }):Play()
+	task.delay(0.7, function()
+		f:Destroy()
+	end)
+end
+
+local function cartaoGrande(p: any, dur: number)
+	local r = RAR[p.rar]
+	local f = Instance.new("Frame")
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Position = UDim2.fromScale(0.5, 0.42)
+	f.Size = UDim2.fromOffset(520, 170)
+	f.BackgroundTransparency = 1
+	f.ZIndex = 60
+	f.Parent = gui
+	local esc = Instance.new("UIScale")
+	esc.Scale = 3
+	esc.Parent = f
+	local a = texto(f, nomeRar(p.rar), 34, r.cor)
+	a.Size = UDim2.new(1, 0, 0, 44)
+	a.ZIndex = 61
+	a.TextStrokeTransparency = 0
+	local b = texto(f, string.upper(if PT then p.pt else p.en), 58, Color3.new(1, 1, 1))
+	b.Position = UDim2.fromOffset(0, 46)
+	b.Size = UDim2.new(1, 0, 0, 80)
+	b.ZIndex = 61
+	b.TextStrokeTransparency = 0
+	local g = Instance.new("UIGradient")
+	g.Color = ColorSequence.new(Color3.new(1, 1, 1), r.cor)
+	g.Rotation = 90
+	g.Parent = b
+	TweenService:Create(esc, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	task.delay(dur, function()
+		TweenService:Create(esc, TweenInfo.new(0.3), { Scale = 0.2 }):Play()
+		TweenService:Create(a, TweenInfo.new(0.3), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+		TweenService:Create(b, TweenInfo.new(0.3), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+		task.delay(0.35, function()
+			f:Destroy()
+		end)
+	end)
+end
+
+-- cena de cinema: dura uns 6,5 segundos
+local function cinema(p: any)
+	local r = RAR[p.rar]
+	local cor = r.cor
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not raiz then
+		clarao(cor, 0.8)
+		cartaoGrande(p, 2.5)
+		return
+	end
+	local cam = workspace.CurrentCamera
+	local centro = raiz.Position - Vector3.new(0, 3, 0)
+	-- tela tinge e escurece
+	local cc = Instance.new("ColorCorrectionEffect")
+	cc.Name = "RoletaCinema"
+	cc.Parent = Lighting
+	TweenService:Create(cc, TweenInfo.new(0.6), {
+		TintColor = Color3.new(1, 1, 1):Lerp(cor, 0.55),
+		Contrast = 0.35,
+		Brightness = -0.12,
+		Saturation = 0.3,
+	}):Play()
+	-- faixas pretas de cinema
+	local faixas = {}
+	for _, cima in { true, false } do
+		local f = Instance.new("Frame")
+		f.AnchorPoint = Vector2.new(0, if cima then 0 else 1)
+		f.Position = UDim2.fromScale(0, if cima then 0 else 1)
+		f.Size = UDim2.fromScale(1, 0)
+		f.BackgroundColor3 = Color3.new(0, 0, 0)
+		f.BorderSizePixel = 0
+		f.ZIndex = 40
+		f.Parent = gui
+		TweenService:Create(f, TweenInfo.new(0.5), { Size = UDim2.fromScale(1, 0.12) }):Play()
+		table.insert(faixas, f)
+	end
+	-- serpente de luz: cabeça sai do chão e sobe em espiral, o corpo segue o mesmo caminho
+	local pasta = Instance.new("Folder")
+	pasta.Name = "RoletaCinema"
+	pasta.Parent = workspace
+	local N = 30
+	local gomos: { Part } = {}
+	for i = 1, N do
+		local g = Instance.new("Part")
+		g.Shape = Enum.PartType.Ball
+		g.Size = Vector3.one * (2.6 - i / N * 1.8)
+		g.Material = Enum.Material.Neon
+		g.Color = if i % 4 == 0 then Color3.new(1, 1, 1) else cor
+		g.Anchored, g.CanCollide, g.CanQuery, g.CastShadow = true, false, false, false
+		g.CFrame = CFrame.new(centro - Vector3.new(0, 20, 0))
+		g.Parent = pasta
+		gomos[i] = g
+	end
+	local luz = Instance.new("PointLight")
+	luz.Color, luz.Range, luz.Brightness = cor, 40, 4
+	luz.Parent = gomos[1]
+	-- buraco no chão com faíscas e anel
+	local buraco = Instance.new("Part")
+	buraco.Anchored, buraco.CanCollide, buraco.CanQuery = true, false, false
+	buraco.Transparency = 1
+	buraco.Size = Vector3.one
+	buraco.CFrame = CFrame.new(centro + Vector3.new(0, 0.3, 10))
+	buraco.Parent = pasta
+	local fa = Instance.new("ParticleEmitter")
+	fa.Color = ColorSequence.new(cor, Color3.new(1, 1, 1))
+	fa.LightEmission = 1
+	fa.Size = NumberSequence.new(0.8, 0)
+	fa.Lifetime = NumberRange.new(0.6, 1.2)
+	fa.Speed = NumberRange.new(12, 26)
+	fa.SpreadAngle = Vector2.new(35, 35)
+	fa.Acceleration = Vector3.new(0, -20, 0)
+	fa.Rate = 0
+	fa.Parent = buraco
+	local anel = Instance.new("Part")
+	anel.Shape = Enum.PartType.Cylinder
+	anel.Material = Enum.Material.Neon
+	anel.Color = cor
+	anel.Anchored, anel.CanCollide, anel.CanQuery = true, false, false
+	anel.Size = Vector3.new(0.3, 2, 2)
+	anel.CFrame = buraco.CFrame * CFrame.Angles(0, 0, math.rad(90))
+	anel.Transparency = 0.2
+	anel.Parent = pasta
+
+	local caminho: { Vector3 } = {}
+	local t0 = os.clock()
+	local raioDeLuz: Part? = nil
+	local tipoAntigo = cam.CameraType
+	cam.CameraType = Enum.CameraType.Scriptable
+	local con
+	con = RunService.RenderStepped:Connect(function()
+		local t = os.clock() - t0
+		-- câmera girando devagar e subindo
+		local ang = t * 0.45
+		local alvo = centro + Vector3.new(0, 6 + t * 1.6, 10)
+		cam.CFrame = CFrame.lookAt(alvo + Vector3.new(math.sin(ang) * 34, 4 + t * 1.2, math.cos(ang) * 34), alvo)
+		-- serpente
+		if t < 4.2 then
+			local s = math.min(t / 3.2, 1)
+			local cab = buraco.Position
+				+ Vector3.new(math.sin(t * 3) * 7 * s, -6 + s * 30 + math.sin(t * 5) * 1.5, math.cos(t * 3) * 7 * s)
+			table.insert(caminho, 1, cab)
+			if #caminho > N * 3 then
+				table.remove(caminho)
+			end
+			for i, g in gomos do
+				local pos = caminho[math.min(i * 3 - 2, #caminho)]
+				g.CFrame = CFrame.new(pos)
+			end
+			fa.Rate = if t < 3 then 120 else 0
+			anel.Size = Vector3.new(0.3, 2 + t * 10, 2 + t * 10)
+			anel.Transparency = math.min(0.2 + t / 4, 1)
+		end
+		-- raio de luz e clarão quando a serpente termina de subir
+		if t >= 3.3 and not raioDeLuz then
+			local rl = Instance.new("Part")
+			rl.Shape = Enum.PartType.Cylinder
+			rl.Material = Enum.Material.Neon
+			rl.Color = Color3.new(1, 1, 1):Lerp(cor, 0.3)
+			rl.Anchored, rl.CanCollide, rl.CanQuery, rl.CastShadow = true, false, false, false
+			rl.Size = Vector3.new(220, 1, 1)
+			rl.CFrame = CFrame.new(buraco.Position + Vector3.new(0, 110, 0)) * CFrame.Angles(0, 0, math.rad(90))
+			rl.Parent = pasta
+			TweenService:Create(
+				rl,
+				TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Size = Vector3.new(220, 14, 14) }
+			):Play()
+			raioDeLuz = rl
+			for _, g in gomos do
+				TweenService:Create(g, TweenInfo.new(0.5), { Size = Vector3.zero, Transparency = 1 }):Play()
+			end
+			clarao(Color3.new(1, 1, 1), 0.9)
+			cartaoGrande(p, 2.6)
+		end
+		if t > 6.4 then
+			con:Disconnect()
+			cam.CameraType = if tipoAntigo == Enum.CameraType.Scriptable then Enum.CameraType.Custom else tipoAntigo
+			TweenService:Create(
+				cc,
+				TweenInfo.new(0.6),
+				{ TintColor = Color3.new(1, 1, 1), Contrast = 0, Brightness = 0, Saturation = 0 }
+			):Play()
+			for _, f in faixas do
+				TweenService:Create(f, TweenInfo.new(0.5), { Size = UDim2.fromScale(1, 0) }):Play()
+			end
+			if raioDeLuz then
+				TweenService
+					:Create(raioDeLuz, TweenInfo.new(0.5), { Size = Vector3.new(220, 0.2, 0.2), Transparency = 1 })
+					:Play()
+			end
+			task.delay(0.7, function()
+				cc:Destroy()
+				pasta:Destroy()
+				for _, f in faixas do
+					f:Destroy()
+				end
+			end)
+		end
+	end)
+end
+
+local function revelar(p: any, cartaoFita: Frame)
+	local esc = Instance.new("UIScale")
+	esc.Parent = cartaoFita
+	TweenService:Create(esc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.12 })
+		:Play()
+	if p.rar == "Lendário" or p.rar == "Mítico" then
+		task.wait(0.5)
+		painel.Visible = false
+		cinema(p)
+		task.wait(7)
+	elseif p.rar == "Raro" or p.rar == "Épico" then
+		clarao(RAR[p.rar].cor, 0.6)
+		cartaoGrande(p, 1.6)
+		task.wait(2.2)
+	else
+		cartaoGrande(p, 1.1)
+		task.wait(1.5)
+	end
+end
+
+local function rodar()
+	if girando then
+		return
+	end
+	girando = true
+	atualizar()
+	local res = Giro:InvokeServer("girar")
+	if not res then
+		girando = false
+		atualizar()
+		if estado and estado.produto ~= 0 then
+			MPS:PromptProductPurchase(plr, estado.produto)
+		end
+		return
+	end
+	for _, c in fita:GetChildren() do
+		c:Destroy()
+	end
+	local ALVO, TOTAL = 34, 40
+	local cartoes = {}
+	for i = 1, TOTAL do
+		local p = if i == ALVO then res.lista[res.premio] else sortearVisual(res.lista)
+		cartoes[i] = cartao(p, i)
+	end
+	fita.Size = UDim2.fromOffset(TOTAL * (LARG + ESP), 130)
+	fita.Position = UDim2.fromOffset(janela.AbsoluteSize.X / 2 - LARG / 2, 0)
+	local desvio = math.random(-36, 36)
+	local fim = janela.AbsoluteSize.X / 2 - ((ALVO - 1) * (LARG + ESP) + LARG / 2) + desvio
+	local tw = TweenService:Create(
+		fita,
+		TweenInfo.new(5.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+		{ Position = UDim2.fromOffset(fim, 0) }
+	)
+	-- a agulha pula a cada cartão que passa
+	local ultimoIdx = -1
+	local con = RunService.RenderStepped:Connect(function()
+		local idx = math.floor((janela.AbsoluteSize.X / 2 - fita.Position.X.Offset) / (LARG + ESP))
+		if idx ~= ultimoIdx then
+			ultimoIdx = idx
+			agulha.Size = UDim2.new(0, 8, 1, 0)
+			TweenService:Create(agulha, TweenInfo.new(0.08), { Size = UDim2.new(0, 4, 1, 0) }):Play()
+		end
+	end)
+	tw:Play()
+	tw.Completed:Wait()
+	con:Disconnect()
+	revelar(res.lista[res.premio], cartoes[ALVO])
+	receber(res.estado)
+	girando = false
+	atualizar()
+	if not painel.Visible then
+		painel.Visible = true
+	end
+end
+
+abrir.Activated:Connect(function()
+	painel.Visible = not painel.Visible
+end)
+fechar.Activated:Connect(function()
+	if not girando then
+		painel.Visible = false
+	end
+end)
+girar.Activated:Connect(rodar)
+comprar.Activated:Connect(function()
+	if estado and estado.produto ~= 0 then
+		MPS:PromptProductPurchase(plr, estado.produto)
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX231"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local lista = RS:WaitForChild("LojaAvatarItens", 10) :: StringValue?
+local Provar = RS:WaitForChild("Provador", 10) :: RemoteEvent?
+if not lista or not Provar or lista.Value == "" then
+	return
+end
+local ids = {}
+for s in string.gmatch(lista.Value, "%d+") do
+	table.insert(ids, tonumber(s) :: number)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "LojaAvatar"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 6
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = o
+end
+local function botao(pai: Instance, txt: string, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 14
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Text = txt
+	b.Parent = pai
+	cantos(b, 10)
+	return b
+end
+
+local abrir = botao(gui, if PT then "👕 LOJA DE VISUAL" else "👕 AVATAR SHOP", Color3.fromRGB(156, 39, 176))
+abrir.AnchorPoint = Vector2.new(0, 1)
+abrir.Position = UDim2.new(0, 12, 1, -16)
+abrir.Size = UDim2.fromOffset(170, 48)
+abrir.TextSize = 16
+
+local janela = Instance.new("Frame")
+janela.AnchorPoint = Vector2.new(0.5, 0.5)
+janela.Position = UDim2.fromScale(0.5, 0.5)
+janela.Size = UDim2.new(0.7, 0, 0.7, 0)
+janela.BackgroundColor3 = Color3.fromRGB(24, 26, 36)
+janela.Visible = false
+janela.Parent = gui
+cantos(janela, 18)
+local titulo = Instance.new("TextLabel")
+titulo.Size = UDim2.new(1, -120, 0, 40)
+titulo.Position = UDim2.fromOffset(16, 6)
+titulo.BackgroundTransparency = 1
+titulo.Font = Enum.Font.FredokaOne
+titulo.TextSize = 22
+titulo.TextXAlignment = Enum.TextXAlignment.Left
+titulo.TextColor3 = Color3.new(1, 1, 1)
+titulo.Text = if PT then "Prove antes de comprar" else "Try before you buy"
+titulo.Parent = janela
+local fechar = botao(janela, "X", Color3.fromRGB(244, 67, 54))
+fechar.Size = UDim2.fromOffset(36, 36)
+fechar.Position = UDim2.new(1, -46, 0, 8)
+local tirar = botao(janela, if PT then "TIRAR TUDO" else "REMOVE ALL", Color3.fromRGB(96, 104, 122))
+tirar.Size = UDim2.fromOffset(110, 36)
+tirar.Position = UDim2.new(1, -164, 0, 8)
+
+local grade = Instance.new("ScrollingFrame")
+grade.Position = UDim2.fromOffset(12, 54)
+grade.Size = UDim2.new(1, -24, 1, -66)
+grade.BackgroundTransparency = 1
+grade.ScrollBarThickness = 6
+grade.AutomaticCanvasSize = Enum.AutomaticSize.Y
+grade.CanvasSize = UDim2.new()
+grade.Parent = janela
+local layout = Instance.new("UIGridLayout")
+layout.CellSize = UDim2.fromOffset(150, 220)
+layout.CellPadding = UDim2.fromOffset(10, 10)
+layout.Parent = grade
+
+for _, id in ids do
+	local card = Instance.new("Frame")
+	card.BackgroundColor3 = Color3.fromRGB(40, 44, 60)
+	card.Parent = grade
+	cantos(card, 12)
+	local foto = Instance.new("ImageLabel")
+	foto.Size = UDim2.fromOffset(110, 110)
+	foto.Position = UDim2.fromOffset(20, 8)
+	foto.BackgroundTransparency = 1
+	foto.Image = "rbxthumb://type=Asset&id=" .. id .. "&w=150&h=150"
+	foto.Parent = card
+	local nome = Instance.new("TextLabel")
+	nome.Size = UDim2.new(1, -12, 0, 34)
+	nome.Position = UDim2.fromOffset(6, 120)
+	nome.BackgroundTransparency = 1
+	nome.Font = Enum.Font.GothamMedium
+	nome.TextSize = 12
+	nome.TextWrapped = true
+	nome.TextColor3 = Color3.new(1, 1, 1)
+	nome.Text = "..."
+	nome.Parent = card
+	local provar = botao(card, if PT then "PROVAR" else "TRY ON", Color3.fromRGB(0, 150, 136))
+	provar.Size = UDim2.new(1, -16, 0, 26)
+	provar.Position = UDim2.fromOffset(8, 156)
+	local comprar = botao(card, "...", Color3.fromRGB(76, 175, 80))
+	comprar.Size = UDim2.new(1, -16, 0, 26)
+	comprar.Position = UDim2.fromOffset(8, 188)
+	task.spawn(function()
+		local ok, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.Asset)
+		if ok and info then
+			nome.Text = info.Name
+			comprar.Text = if info.IsForSale and info.PriceInRobux
+				then "⏣ " .. info.PriceInRobux
+				else (if PT then "indisponível" else "off sale")
+		end
+	end)
+	provar.Activated:Connect(function()
+		(Provar :: RemoteEvent):FireServer(id)
+	end)
+	comprar.Activated:Connect(function()
+		MPS:PromptPurchase(plr, id)
+	end)
+end
+
+abrir.Activated:Connect(function()
+	janela.Visible = not janela.Visible
+end)
+fechar.Activated:Connect(function()
+	janela.Visible = false
+end)
+tirar.Activated:Connect(function()
+	(Provar :: RemoteEvent):FireServer("tirar")
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX232"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[-- Estúdio Borrão: tudo o que o jogador vê e sente.
+-- Filme antigo (preto e branco, granulado, riscos, tremulação, vinheta), HUD de chaves com letra serifada,
+-- lanterna (F), correr (Shift) com fôlego, coração batendo quando o Borrão chega perto,
+-- "VOCÊ TEM CINCO SEGUNDOS PARA SE ESCONDER" com contagem, visão pelas frestas do armário e o susto (jumpscare).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+
+local plr = Players.LocalPlayer
+local cam = workspace.CurrentCamera
+local Estado = RS:WaitForChild("EstadoBorrao")
+local Susto = RS:WaitForChild("Susto")
+local LanternaEv = RS:WaitForChild("Lanterna")
+local SairArmario = RS:WaitForChild("SairArmario")
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local function tr(pt: string, en: string): string
+	return if PT then pt else en
+end
+
+local SERIFA = Enum.Font.Antique
+local CONDENSADA = Enum.Font.Oswald
+
+-- ===== filme antigo =====
+local cc = Instance.new("ColorCorrectionEffect")
+cc.Name = "FilmeAntigo"
+cc.Saturation = -1
+cc.Contrast = 0.32
+cc.Brightness = 0.02
+cc.Parent = Lighting
+local desfoque = Instance.new("BlurEffect")
+desfoque.Size = 0
+desfoque.Parent = Lighting
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Borrao"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 5
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function frame(pai: Instance, cor: Color3, z: number?): Frame
+	local f = Instance.new("Frame")
+	f.BackgroundColor3 = cor
+	f.BorderSizePixel = 0
+	f.ZIndex = z or 1
+	f.Parent = pai
+	return f
+end
+local function rotulo(pai: Instance, txt: string, fonte: Enum.Font, z: number?): TextLabel
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.Text = txt
+	l.Font = fonte
+	l.TextColor3 = Color3.new(1, 1, 1)
+	l.TextStrokeTransparency = 0.4
+	l.TextScaled = true
+	l.ZIndex = z or 10
+	l.Parent = pai
+	return l
+end
+
+-- vinheta: 4 faixas com degradê do preto para o transparente (força muda com o medo)
+local vinheta = {}
+for k, d in { { 0, 0, 1, 0.32, 90 }, { 0, 0.68, 1, 0.32, -90 }, { 0, 0, 0.32, 1, 0 }, { 0.68, 0, 0.32, 1, 180 } } do
+	local f = frame(gui, Color3.new(0, 0, 0), 2)
+	f.Position = UDim2.fromScale(d[1], d[2])
+	f.Size = UDim2.fromScale(d[3], d[4])
+	local g = Instance.new("UIGradient")
+	g.Rotation = d[5]
+	g.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.05),
+		NumberSequenceKeypoint.new(0.55, 0.75),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	g.Parent = f
+	vinheta[k] = g
+end
+local function forcaVinheta(x: number) -- 0 normal, 1 pânico
+	for _, g in vinheta do
+		g.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05 - x * 0.05),
+			NumberSequenceKeypoint.new(0.55 + x * 0.3, 0.75 - x * 0.45),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+	end
+end
+
+-- granulado, poeira e riscos de película
+local graos: { Frame } = {}
+for i = 1, 70 do
+	local g = frame(gui, if i % 2 == 0 then Color3.new(1, 1, 1) else Color3.new(0, 0, 0), 3)
+	g.Size = UDim2.fromOffset(2, 2)
+	g.BackgroundTransparency = 0.55
+	graos[i] = g
+end
+local riscos: { Frame } = {}
+for i = 1, 2 do
+	local r = frame(gui, Color3.new(1, 1, 1), 3)
+	r.Size = UDim2.new(0, 1, 1, 0)
+	r.BackgroundTransparency = 1
+	riscos[i] = r
+end
+local poeira = frame(gui, Color3.new(0, 0, 0), 3)
+poeira.Size = UDim2.fromOffset(9, 6)
+poeira.BackgroundTransparency = 1
+Instance.new("UICorner", poeira).CornerRadius = UDim.new(1, 0)
+
+local medo = 0 -- 0..1, sobe com o Borrão por perto
+local acumulado = 0
+RunService.RenderStepped:Connect(function(dt)
+	acumulado += dt
+	if acumulado < 1 / 24 then -- 24 quadros por segundo, como filme
+		return
+	end
+	acumulado = 0
+	for _, g in graos do
+		g.Position = UDim2.fromScale(math.random(), math.random())
+	end
+	for _, r in riscos do
+		if math.random() < 0.12 then
+			r.Position = UDim2.fromScale(math.random(), 0)
+			r.BackgroundTransparency = 0.35 + math.random() * 0.4
+		else
+			r.BackgroundTransparency = 1
+		end
+	end
+	if math.random() < 0.05 then
+		poeira.Position = UDim2.fromScale(math.random(), math.random())
+		poeira.BackgroundTransparency = 0.2
+	else
+		poeira.BackgroundTransparency = 1
+	end
+	-- tremulação de projetor
+	cc.Brightness = 0.02 + (math.random() - 0.5) * 0.05 - medo * 0.05
+	cc.Contrast = 0.32 + medo * 0.2
+end)
+
+-- ===== HUD =====
+local hudChaves = rotulo(gui, tr("chaves 0/3", "keys 0/3"), SERIFA)
+hudChaves.AnchorPoint = Vector2.new(0.5, 0)
+hudChaves.Position = UDim2.new(0.5, 0, 0, 44)
+hudChaves.Size = UDim2.new(0.4, 0, 0, 22)
+local hudCarrega = rotulo(gui, "", SERIFA)
+hudCarrega.AnchorPoint = Vector2.new(0.5, 0)
+hudCarrega.Position = UDim2.new(0.5, 0, 0, 68)
+hudCarrega.Size = UDim2.new(0.4, 0, 0, 16)
+hudCarrega.TextTransparency = 0.2
+local hudTempo = rotulo(gui, "", SERIFA)
+hudTempo.AnchorPoint = Vector2.new(1, 0)
+hudTempo.Position = UDim2.new(1, -14, 0, 44)
+hudTempo.Size = UDim2.new(0, 90, 0, 20)
+
+local centro = rotulo(gui, "", CONDENSADA, 20)
+centro.AnchorPoint = Vector2.new(0.5, 0.5)
+centro.Position = UDim2.fromScale(0.5, 0.62)
+centro.Size = UDim2.fromScale(0.7, 0.06)
+centro.TextTransparency = 1
+centro.TextStrokeTransparency = 1
+local legenda = rotulo(gui, "", SERIFA, 20)
+legenda.AnchorPoint = Vector2.new(0.5, 1)
+legenda.Position = UDim2.new(0.5, 0, 1, -120)
+legenda.Size = UDim2.fromScale(0.8, 0.035)
+legenda.TextTransparency = 1
+legenda.TextStrokeTransparency = 1
+local numero = rotulo(gui, "", SERIFA, 20)
+numero.AnchorPoint = Vector2.new(0.5, 0)
+numero.Position = UDim2.fromScale(0.5, 0.1)
+numero.Size = UDim2.fromScale(0.2, 0.1)
+numero.TextTransparency = 1
+local escalaNum = Instance.new("UIScale")
+escalaNum.Parent = numero
+
+local function mostrar(l: TextLabel, txt: string, dur: number)
+	l.Text = txt
+	TweenService:Create(l, TweenInfo.new(0.4), { TextTransparency = 0, TextStrokeTransparency = 0.4 }):Play()
+	task.delay(dur, function()
+		if l.Text == txt then
+			TweenService:Create(l, TweenInfo.new(0.8), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+		end
+	end)
+end
+
+-- botões (celular) e teclado
+local function botao(txt: string, pos: UDim2): TextButton
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.fromOffset(96, 56)
+	b.Position = pos
+	b.AnchorPoint = Vector2.new(1, 1)
+	b.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+	b.BackgroundTransparency = 0.25
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = SERIFA
+	b.TextScaled = true
+	b.Text = txt
+	b.ZIndex = 15
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 10)
+	local s = Instance.new("UIStroke")
+	s.Color = Color3.new(1, 1, 1)
+	s.Thickness = 1.5
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = b
+	b.Parent = gui
+	return b
+end
+local bLanterna = botao(tr("LANTERNA", "LIGHT"), UDim2.new(1, -14, 1, -190))
+local bCorrer = botao(tr("CORRER", "RUN"), UDim2.new(1, -118, 1, -190))
+local bSair = botao(tr("SAIR (E)", "LEAVE (E)"), UDim2.new(0.5, 48, 1, -40))
+bSair.Visible = false
+
+-- bateria e fôlego
+local barra = frame(gui, Color3.fromRGB(30, 30, 30), 14)
+barra.AnchorPoint = Vector2.new(1, 1)
+barra.Position = UDim2.new(1, -14, 1, -254)
+barra.Size = UDim2.fromOffset(200, 8)
+local barraLuz = frame(barra, Color3.new(1, 1, 1), 15)
+barraLuz.Size = UDim2.fromScale(1, 1)
+local barraFolego = frame(gui, Color3.fromRGB(30, 30, 30), 14)
+barraFolego.AnchorPoint = Vector2.new(1, 1)
+barraFolego.Position = UDim2.new(1, -14, 1, -268)
+barraFolego.Size = UDim2.fromOffset(200, 5)
+local folegoFill = frame(barraFolego, Color3.fromRGB(170, 170, 170), 15)
+folegoFill.Size = UDim2.fromScale(1, 1)
+
+local lanternaLigada = false
+local function alternarLanterna()
+	lanternaLigada = not lanternaLigada
+	LanternaEv:FireServer(lanternaLigada)
+end
+bLanterna.Activated:Connect(alternarLanterna)
+
+local correndo = false
+local folego = 1
+local function setCorrer(v: boolean)
+	correndo = v
+end
+bCorrer.MouseButton1Down:Connect(function()
+	setCorrer(true)
+end)
+bCorrer.MouseButton1Up:Connect(function()
+	setCorrer(false)
+end)
+bSair.Activated:Connect(function()
+	SairArmario:FireServer()
+end)
+UIS.InputBegan:Connect(function(i, gp)
+	if gp then
+		return
+	end
+	if i.KeyCode == Enum.KeyCode.F then
+		alternarLanterna()
+	elseif i.KeyCode == Enum.KeyCode.LeftShift then
+		setCorrer(true)
+	elseif i.KeyCode == Enum.KeyCode.E and bSair.Visible then
+		SairArmario:FireServer()
+	end
+end)
+UIS.InputEnded:Connect(function(i)
+	if i.KeyCode == Enum.KeyCode.LeftShift then
+		setCorrer(false)
+	end
+end)
+
+-- ===== armário: visão pelas frestas =====
+local frestas = Instance.new("Frame")
+frestas.BackgroundTransparency = 1
+frestas.Size = UDim2.fromScale(1, 1)
+frestas.Visible = false
+frestas.ZIndex = 12
+frestas.Parent = gui
+do
+	-- preto em cima e embaixo, 3 frestas finas no meio separadas por tiras pretas
+	local y = 0
+	local faixas = {
+		{ 0.4, true },
+		{ 0.04, false },
+		{ 0.035, true },
+		{ 0.04, false },
+		{ 0.035, true },
+		{ 0.04, false },
+		{ 0.41, true },
+	}
+	for _, f in faixas do
+		if f[2] then
+			local p = frame(frestas, Color3.fromRGB(6, 6, 6), 12)
+			p.Position = UDim2.fromScale(0, y)
+			p.Size = UDim2.fromScale(1, f[1] + 0.002)
+		end
+		y += f[1]
+	end
+end
+
+-- ===== susto (jumpscare) =====
+local susto = false
+local function borroes(n: number, dur: number)
+	for _ = 1, n do
+		local b = frame(gui, Color3.new(0, 0, 0), 30)
+		local s = math.random(120, 380)
+		b.AnchorPoint = Vector2.new(0.5, 0.5)
+		b.Position = UDim2.fromScale(math.random(), math.random())
+		b.Size = UDim2.fromOffset(s, s * (0.6 + math.random() * 0.6))
+		b.Rotation = math.random(0, 180)
+		Instance.new("UICorner", b).CornerRadius = UDim.new(0.5, 0)
+		local esc = Instance.new("UIScale")
+		esc.Scale = 0.1
+		esc.Parent = b
+		TweenService:Create(esc, TweenInfo.new(0.12, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		task.delay(dur, function()
+			TweenService:Create(b, TweenInfo.new(0.6), { BackgroundTransparency = 1 }):Play()
+			task.delay(0.65, function()
+				b:Destroy()
+			end)
+		end)
+	end
+end
+
+Susto.OnClientEvent:Connect(function(cabCF: CFrame)
+	if susto then
+		return
+	end
+	susto = true
+	local tipo = cam.CameraType
+	cam.CameraType = Enum.CameraType.Scriptable
+	local fov0 = cam.FieldOfView
+	-- rosto do Borrão colado na tela, zoom rápido e tremor forte
+	local frente = cabCF * CFrame.new(0, -0.3, -7)
+	local olhar = cabCF.Position
+	cam.CFrame = CFrame.lookAt(frente.Position, olhar)
+	cam.FieldOfView = 70
+	TweenService:Create(cam, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { FieldOfView = 34 })
+		:Play()
+	local flash = frame(gui, Color3.new(1, 1, 1), 29)
+	flash.Size = UDim2.fromScale(1, 1)
+	TweenService:Create(flash, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
+	cc.Contrast = 0.9
+	local t0 = os.clock()
+	local con
+	con = RunService.RenderStepped:Connect(function()
+		local t = os.clock() - t0
+		local f = math.max(0, 1 - t / 1.4)
+		cam.CFrame = CFrame.lookAt(frente.Position, olhar)
+			* CFrame.new((math.random() - 0.5) * f * 1.2, (math.random() - 0.5) * f * 1.2, 0)
+			* CFrame.Angles(0, 0, (math.random() - 0.5) * f * 0.15)
+		if t > 1.6 then
+			con:Disconnect()
+		end
+	end)
+	task.delay(0.55, function()
+		borroes(9, 1.2)
+	end)
+	task.delay(1.6, function()
+		local preto = frame(gui, Color3.new(0, 0, 0), 31)
+		preto.Size = UDim2.fromScale(1, 1)
+		task.delay(0.7, function()
+			cam.FieldOfView = fov0
+			cam.CameraType = if tipo == Enum.CameraType.Scriptable then Enum.CameraType.Custom else tipo
+			TweenService:Create(preto, TweenInfo.new(1.2), { BackgroundTransparency = 1 }):Play()
+			task.delay(1.3, function()
+				preto:Destroy()
+				flash:Destroy()
+				susto = false
+			end)
+		end)
+	end)
+end)
+
+-- ===== mensagens do servidor =====
+local carregando = false
+Estado.OnClientEvent:Connect(function(e: any)
+	if e.tipo == "intervalo" then
+		hudTempo.Text = ""
+		legenda.Text = tr("próxima rodada em ", "next round in ") .. e.t
+		legenda.TextTransparency = 0
+		legenda.TextStrokeTransparency = 0.4
+		if e.t <= 1 then
+			task.delay(1, function()
+				legenda.TextTransparency = 1
+				legenda.TextStrokeTransparency = 1
+			end)
+		end
+	elseif e.tipo == "inicio" then
+		hudChaves.Text = tr("chaves 0/", "keys 0/") .. e.total
+		hudCarrega.Text = ""
+		mostrar(legenda, tr("ache as chaves. não faça barulho.", "find the keys. stay quiet."), 4)
+	elseif e.tipo == "texto" then
+		carregando = true
+		hudCarrega.Text = tr("você carrega 1 chave", "you carry 1 key")
+	elseif e.tipo == "chaves" then
+		carregando = false
+		hudCarrega.Text = ""
+		hudChaves.Text = tr("chaves ", "keys ") .. e.n .. "/" .. e.total
+	elseif e.tipo == "grande" then
+		mostrar(centro, e.texto, 2.5)
+	elseif e.tipo == "aviso" then
+		mostrar(legenda, e.texto, 3)
+	elseif e.tipo == "tempo" then
+		hudTempo.Text = string.format("%d:%02d", e.resta // 60, e.resta % 60)
+	elseif e.tipo == "cacada" then
+		mostrar(legenda, tr("VOCÊ TEM CINCO SEGUNDOS PARA SE ESCONDER.", "YOU HAVE FIVE SECONDS TO HIDE."), 5)
+		task.spawn(function()
+			for n = e.seg, 1, -1 do
+				numero.Text = tostring(n)
+				numero.TextTransparency = 0
+				escalaNum.Scale = 1.6
+				TweenService:Create(escalaNum, TweenInfo.new(0.5, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+				TweenService:Create(numero, TweenInfo.new(0.9), { TextTransparency = 0.6 }):Play()
+				task.wait(1)
+			end
+			numero.TextTransparency = 1
+		end)
+	elseif e.tipo == "fimcacada" then
+		mostrar(legenda, tr("as luzes voltaram...", "the lights are back..."), 2.5)
+	elseif e.tipo == "pego" then
+		carregando = false
+		hudCarrega.Text = ""
+		mostrar(centro, tr("VOCÊ VIROU TINTA.", "YOU BECAME INK."), 3)
+	elseif e.tipo == "fugiu" then
+		carregando = false
+		local f = frame(gui, Color3.new(1, 1, 1), 29)
+		f.Size = UDim2.fromScale(1, 1)
+		TweenService:Create(f, TweenInfo.new(1.5), { BackgroundTransparency = 1 }):Play()
+		task.delay(1.6, function()
+			f:Destroy()
+		end)
+		mostrar(centro, tr("VOCÊ ESCAPOU.", "YOU ESCAPED."), 3)
+	elseif e.tipo == "fim" then
+		hudTempo.Text = ""
+		hudChaves.Text = tr("chaves 0/3", "keys 0/3")
+		mostrar(legenda, tr("fim da rodada. escaparam: ", "round over. escaped: ") .. e.fugiram, 4)
+	end
+end)
+
+-- ===== quadro a quadro: medo, coração, câmera no armário, correr =====
+local batida = 0
+local cameraDoArmario = false
+RunService.RenderStepped:Connect(function(dt)
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if not raiz or not hum then
+		return
+	end
+	-- medo pela distância do Borrão
+	local m = workspace:FindFirstChild("Borrao")
+	local alvo = 0
+	if m and m:IsA("Model") and m.PrimaryPart then
+		local d = (m.PrimaryPart.Position - raiz.Position).Magnitude
+		alvo = math.clamp(1 - (d - 12) / 45, 0, 1)
+	end
+	medo += (alvo - medo) * math.min(1, dt * 3)
+	-- coração: pulso na vinheta, mais rápido com mais medo
+	batida += dt * (1.1 + medo * 2.4)
+	local pulso = math.max(0, math.sin(batida * math.pi * 2)) ^ 6
+	forcaVinheta(math.clamp(medo * 0.7 + pulso * medo * 0.5, 0, 1))
+	desfoque.Size = medo * 3 + pulso * medo * 4
+	if not susto and medo > 0.4 then
+		hum.CameraOffset = Vector3.new((math.random() - 0.5) * medo * 0.25, (math.random() - 0.5) * medo * 0.25, 0)
+	else
+		hum.CameraOffset = Vector3.zero
+	end
+
+	-- armário
+	local escondido = ch:GetAttribute("Escondido") == true
+	frestas.Visible = escondido and not susto
+	bSair.Visible = escondido and not susto
+	if escondido and not susto then
+		cameraDoArmario = true
+		cam.CameraType = Enum.CameraType.Scriptable
+		local cabeca = raiz.CFrame * CFrame.new(0, 2.2, 0)
+		local resp = math.sin(os.clock() * 1.6) * 0.04
+		cam.CFrame = cabeca * CFrame.new(0, resp, 0)
+		lanternaLigada = false
+	elseif cameraDoArmario and not susto then
+		-- só devolve a câmera se fomos nós que pegamos (a roleta também usa câmera de cinema)
+		cameraDoArmario = false
+		cam.CameraType = Enum.CameraType.Custom
+	end
+
+	-- correr com fôlego
+	if correndo and folego > 0 and hum.MoveDirection.Magnitude > 0 then
+		hum.WalkSpeed = 22
+		folego = math.max(0, folego - dt / 4)
+	else
+		hum.WalkSpeed = if carregando then 14 else 16
+		if not correndo then
+			folego = math.min(1, folego + dt / 7)
+		end
+	end
+	folegoFill.Size = UDim2.fromScale(folego, 1)
+	barraLuz.Size = UDim2.fromScale((ch:GetAttribute("Bateria") or 100) / 100, 1)
+end)
+]]></ProtectedString></Properties></Item></Item></Item></Item></roblox>

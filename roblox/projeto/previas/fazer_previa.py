@@ -75,6 +75,12 @@ def render(nome, quadros, res=(540, 960)):
     s.frame_start, s.frame_end = 1, quadros
     s.render.image_settings.file_format = 'PNG'
     s.render.filepath = os.path.join(AQUI, 'quadros', nome, 'q_')
+    teste = os.environ.get('SO_QUADROS')  # ex.: SO_QUADROS=100,240 renderiza só esses quadros (conferência rápida)
+    if teste:
+        for f in map(int, teste.split(',')):
+            s.frame_set(f); s.render.filepath = os.path.join(AQUI, 'quadros', nome, 'teste_%04d.png' % f)
+            bpy.ops.render.render(write_still=True)
+        return
     bpy.ops.render.render(animation=True)
 
 def importar(nome):
@@ -251,4 +257,96 @@ def cena_mundos():
     chave(c, 96, location=(X + 8, 6, 5)); chave(t, 96, location=(X, -6, 1.5))
     render('d_mundos', 96)
 
-{'construir': cena_construir, 'mundos': cena_mundos, 'katana': cena_katana, 'roleta': cena_roleta}[CENA]()
+# ---------------- E: terror (jogo 10, Estúdio Borrão) ----------------
+def cena_terror():
+    limpar(); mundo((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0)
+    parede, lambri = mat('parede', (0.55, 0.54, 0.51), rug=0.9), mat('lambri', (0.16, 0.15, 0.14), rug=0.8)
+    piso, teto = mat('piso', (0.22, 0.19, 0.16), rug=0.7), mat('teto', (0.12, 0.12, 0.12), rug=1)
+    L = 70
+    caixa('piso', (10, L, 1), (0, L / 2, -0.5), piso); caixa('teto', (10, L, 1), (0, L / 2, 16.5), teto)
+    for x in (-5, 5):
+        caixa('parede', (1, L, 16), (x, L / 2, 8), parede); caixa('lambri', (1.3, L, 4.5), (x, L / 2, 2.25), lambri)
+    caixa('fundo', (10, 1, 16), (0, L, 8), parede)
+    # porta aberta no fim e quadros na parede
+    caixa('porta', (4, 0.5, 9), (0, L - 0.6, 4.5), mat('vao', (0.0, 0.0, 0.0)))
+    for y in (14, 34):
+        caixa('quadro', (0.2, 4.4, 3.4), (4.4, y, 8), mat('moldura', (0.05, 0.05, 0.05)))
+        caixa('tela', (0.1, 3.8, 2.8), (4.3, y, 8), mat('papelq', (0.75, 0.73, 0.68)))
+    # lâmpadas de teto que piscam (chaves de energia)
+    luzes = []
+    for y in (10, 26, 42, 56):
+        mv = mat('vidro%d' % y, (1, 0.95, 0.85), emis=6)
+        lamp = cilindro('lamp', 1.2, 1.2, (0, y, 14.6), mv, v=16)
+        bpy.ops.object.light_add(type='POINT', location=(0, y, 13.5)); l = bpy.context.active_object.data
+        l.energy = 900; l.color = (1, 0.95, 0.85); l.shadow_soft_size = 0.4
+        luzes.append((l, mv, y))
+    random.seed(7)
+    for f in range(1, 265):
+        for l, lamp, y in luzes:
+            if f >= 190: e = 0
+            elif f > 72 and random.random() < 0.35: e = random.choice((0, 150))
+            elif random.random() < 0.04: e = 0
+            else: e = 900
+            l.energy = e; l.keyframe_insert('energy', frame=f)
+            em = lamp.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+            em.default_value = e / 900 * 6; em.keyframe_insert('default_value', frame=f)
+    for l, lamp, y in luzes:
+        for dono in (l, lamp.node_tree):
+            for fc in dono.animation_data.action.fcurves:
+                for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+    # o Borrão: cabeça do Blender (Borrao.fbx) + corpo de peças, igual ao jogo
+    preto, branco, cinza = mat('tinta', (0.01, 0.01, 0.01), rug=0.25), mat('papel', (0.85, 0.83, 0.78)), mat('calcao', (0.35, 0.34, 0.33))
+    bpy.ops.object.empty_add(location=(0, 52, 0)); corpo = bpy.context.active_object
+    def filho(o):
+        o.parent = corpo; o.location = (o.location[0], o.location[1] - 52, o.location[2]); return o
+    filho(bola('tronco', 1.7, (0, 52, 6.4), preto)).scale = (1, 0.8, 1.25)
+    filho(bola('calcao', 1.9, (0, 52, 4.4), cinza)).scale = (1, 0.82, 0.68)
+    cab = importar('Borrao'); print('CAB', tuple(cab.rotation_euler), tuple(cab.scale), tuple(cab.dimensions))
+    cab.parent = corpo; cab.location = (0, 0, 10.0)
+    bracos = []
+    for s in (-1, 1):
+        bpy.ops.object.empty_add(location=(s * 1.7, 52, 7.6)); ombro = bpy.context.active_object; filho(ombro)
+        b = cilindro('braco', 0.22, 6.2, (s * 1.9, 52, 4.5), preto, v=12); b.parent = ombro; b.location = (s * 0.2, 0, -3.1)
+        g = bola('luva', 0.75, (0, 0, 0), branco); g.parent = ombro; g.location = (s * 0.4, 0, -6.3)
+        bracos.append((ombro, s))
+        p = cilindro('perna', 0.22, 2.2, (0, 0, 0), preto, v=12); p.parent = corpo; p.location = (s * 0.9, 0, 2.2)
+        sp = bola('sapato', 0.9, (0, 0, 0), cinza); sp.parent = corpo; sp.location = (s * 0.9, -0.6, 0.6); sp.scale = (1, 1.6, 0.7)
+    # câmera em primeira pessoa com lanterna
+    c, t = camera((0, 2, 5.6), (0, 30, 5.2), 24)
+    bpy.ops.object.light_add(type='SPOT', location=(0.6, 2, 4.8)); lan = bpy.context.active_object
+    lan.data.energy = 2600; lan.data.spot_size = math.radians(48); lan.data.spot_blend = 0.6; lan.data.shadow_soft_size = 0.2
+    k = lan.constraints.new('TRACK_TO'); k.target = t; k.track_axis = 'TRACK_NEGATIVE_Z'; k.up_axis = 'UP_Y'
+    for f in range(1, 265):
+        if f <= 72: y = 2 + f / 72 * 12
+        else: y = 14
+        bob = math.sin(f * 0.45) * 0.12 if f <= 72 else 0
+        cz = 5.6 + bob if f < 228 else 9.0  # no susto a câmera fica na altura do rosto
+        c.location = (0, y, cz); c.keyframe_insert('location', frame=f)
+        lan.location = (0.6, y, 4.8 + bob); lan.keyframe_insert('location', frame=f)
+        # o monstro: parado inclinando a cabeça, depois corre e pula na câmera
+        if f < 192:
+            my = 52; vel = 0
+        elif f < 228:
+            my = 52 - (f - 192) / 36 * 31.5; vel = 1
+        else:
+            my = 20.5; vel = 0.3
+        corpo.location = (0, my, 0); corpo.keyframe_insert('location', frame=f)
+        corpo.rotation_euler = (0, math.sin(f * 0.08) * 0.1 if f < 192 else 0, 0); corpo.keyframe_insert('rotation_euler', frame=f)
+        for ombro, s in bracos:
+            ombro.rotation_euler = (math.sin(f * 0.9) * 0.9 * s * vel, (-s * 1.4 if f >= 228 else 0), 0)
+            ombro.keyframe_insert('rotation_euler', frame=f)
+        if f >= 228:
+            tremor = max(0, 1 - (f - 228) / 24)
+            t.location = (random.uniform(-1, 1) * tremor * 0.5, 20.5, 10.2 + random.uniform(-1, 1) * tremor * 0.5)
+            c.data.lens = 18 + min(1, (f - 228) / 8) * 6
+        else:
+            t.location = (0, 30, 5.2 + (0.4 if f > 192 else 0))
+            c.data.lens = 24
+        t.keyframe_insert('location', frame=f); c.data.keyframe_insert('lens', frame=f)
+    # tela preta no fim
+    cortina = caixa('cortina', (3, 0.05, 3), (0, 3, 5.6), mat('preta', (0, 0, 0)))
+    cortina.parent = c; cortina.location = (0, 0, -0.6); cortina.rotation_euler = (math.radians(90), 0, 0)
+    cortina.hide_render = True; cortina.keyframe_insert('hide_render', frame=1); cortina.hide_render = False; cortina.keyframe_insert('hide_render', frame=252)
+    render('e_terror', 264)
+
+{'terror': cena_terror, 'construir': cena_construir, 'mundos': cena_mundos, 'katana': cena_katana, 'roleta': cena_roleta}[CENA]()

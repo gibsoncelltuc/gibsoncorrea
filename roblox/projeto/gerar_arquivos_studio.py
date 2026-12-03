@@ -55,7 +55,8 @@ def montar(projeto, arquivo, troca=None):
 JOGOS = [('motor', '01_Raise_an_Alpha.rbxlx', 'CrieUmBicho'), ('motor', '02_Catch_the_Kraken.rbxlx', 'Pescaria'),
          ('motor', '03_Mais1_Aura_Legends.rbxlx', 'MaisUmAnime'), ('motor', '04_Rei_do_Bairro.rbxlx', 'Mercadinho'),
          ('ragdoll', '05_Flop_Fighters.rbxlx', None), ('sobrevivencia', '06_Cub_to_King.rbxlx', None),
-         ('terror', '07_Noites_das_Lendas.rbxlx', None), ('roubo', '08_Roubo_Selvagem.rbxlx', None), ('lendas', '09_Pequenas_Lendas.rbxlx', None)]
+         ('terror', '07_Noites_das_Lendas.rbxlx', None), ('roubo', '08_Roubo_Selvagem.rbxlx', None), ('lendas', '09_Pequenas_Lendas.rbxlx', None),
+         ('borrao', '10_Estudio_Borrao.rbxlx', None)]
 if __name__ == '__main__':
     for p, a, t in JOGOS:
         montar(p, a, t)
