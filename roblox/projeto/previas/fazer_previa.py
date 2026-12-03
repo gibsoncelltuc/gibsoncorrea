@@ -205,4 +205,50 @@ def cena_roleta():
     chave(c, 86, location=(0, -38, 11)); chave(t, 86, location=(0, 0, 11)); chave(c, 150, location=(0, -36, 11)); chave(t, 150, location=(0, 0, 11))
     render('c_roleta', 150)
 
-{'construir': cena_construir, 'katana': cena_katana, 'roleta': cena_roleta}[CENA]()
+# ---------------- D: mundos (portais no início e a ilha nova com baú) ----------------
+def cena_mundos():
+    limpar()
+    mundo((0.3, 0.45, 0.9), (1.0, 0.7, 0.55), 0.6); sol((math.radians(50), 0, math.radians(-30)), 4.5, (1, 0.9, 0.75))
+    chao((0.25, 0.45, 0.2), 120)
+    cores = [(0.05, 0.6, 0.15), (0.2, 0.55, 1.0), (1.0, 0.25, 0.05)]
+    marmore = mat('marm', (0.92, 0.92, 0.95), rug=0.4)
+    for i, cor in enumerate(cores):
+        x = (i - 1) * 9
+        caixa('colE', (1, 1, 8), (x - 3, 15, 4), marmore); caixa('colD', (1, 1, 8), (x + 3, 15, 4), marmore); caixa('topo', (7, 1, 1), (x, 15, 8.5), marmore)
+        caixa('veu', (5, 0.3, 7.5), (x, 15, 4.2), mat('veu%d' % i, cor, emis=1.2))
+    h1, _ = boneco((0, 4, 0), (0.9, 0.2, 0.25), math.radians(180))
+    chave(h1, 1, location=(0, 4, 0)); chave(h1, 30, location=(0, 15, 0))  # caminha para dentro do portal
+    for ch in [h1] + list(h1.children):
+        ch.hide_render = False; ch.keyframe_insert('hide_render', frame=1); ch.hide_render = True; ch.keyframe_insert('hide_render', frame=31)
+    # ilha nova longe, com árvores do tema vulcão e baú
+    X = 400
+    caixa('ilha', (120, 120, 1), (X, 0, -0.45), mat('basalto', (0.22, 0.13, 0.11), rug=0.95))
+    tronco, copa = mat('tronco', (0.12, 0.07, 0.05)), mat('copa', (0.9, 0.2, 0.04), emis=0.8)
+    for _ in range(40):
+        x, y = random.uniform(-55, 55), random.uniform(-55, 55)
+        if (abs(x) < 10 and abs(y) < 14) or y > 4: continue
+        h = random.uniform(5, 12)
+        caixa('t', (1, 1, h), (X + x, y, h / 2), tronco); bola('c', random.uniform(2.5, 4.5), (X + x, y, h + 2), copa)
+    bau = caixa('bau', (2, 1.5, 1.5), (X, -6, 0.75), mat('mad', (0.55, 0.35, 0.15)))
+    tampa = caixa('tampa', (2.1, 1.6, 0.5), (X, -6, 1.75), mat('ouroB', (0.95, 0.72, 0.2), metal=1, rug=0.3))
+    chave(tampa, 70, location=(X, -6, 1.75), rotation_euler=(0, 0, 0)); chave(tampa, 76, location=(X, -6.6, 2.4), rotation_euler=(math.radians(-60), 0, 0))
+    moeda = mat('moeda', (1, 0.8, 0.2), emis=4)
+    for k in range(12):
+        m = cilindro('m', 0.35, 0.1, (X, -6, 1.5), moeda, rot=(math.radians(90), 0, 0), v=16)
+        a = k / 12 * 6.28
+        m.hide_render = True; m.keyframe_insert('hide_render', frame=1); m.hide_render = False; m.keyframe_insert('hide_render', frame=75)
+        chave(m, 75, location=(X, -6, 1.5)); chave(m, 90, location=(X + math.cos(a) * 3, -6 + math.sin(a) * 3, 5 + k % 3))
+    heroi2, _ = boneco((X, 2, 0), (0.9, 0.2, 0.25), math.radians(180))
+    c, t = camera((0, -16, 7), (0, 15, 5), 28)
+    chave(c, 1, location=(0, -14, 7)); chave(t, 1, location=(0, 15, 5))
+    chave(c, 40, location=(0, 10, 4.5)); chave(t, 40, location=(0, 20, 4.5))
+    # corte: depois do portal, a câmera já está na ilha nova
+    c.location = (X + 14, 16, 9); c.keyframe_insert('location', frame=41); t.location = (X, -4, 2); t.keyframe_insert('location', frame=41)
+    for o in (c, t):
+        for fc in o.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                if kp.co[0] in (40, 41): kp.interpolation = 'CONSTANT'
+    chave(c, 96, location=(X + 8, 6, 5)); chave(t, 96, location=(X, -6, 1.5))
+    render('d_mundos', 96)
+
+{'construir': cena_construir, 'mundos': cena_mundos, 'katana': cena_katana, 'roleta': cena_roleta}[CENA]()

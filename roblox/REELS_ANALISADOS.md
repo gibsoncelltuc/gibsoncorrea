@@ -17,8 +17,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 9 | reel/Dfuxg5SCIh1 | ropilotai | Ponte que se constrói sozinha, com efeitos e luz de cinema | Não (é demonstração da ferramenta Ropilot) | **Luz de cinema e "construção mágica" nos 9 jogos** |
 | 10 | reel/Dfaw3GfGQcd | yorusdevs | Da foto para uma espada 3D de Roblox, com IA | Não (é técnica) | **Katana lendária no Flop Fighters e relíquia no pedestal nos jogos 1 a 4** |
 | 11 | reel/Dfe1AVct7Ro | jaosalgado_ | Roleta de picaretas com revelação de cinema, feita com Claude no Studio | Não (jogo em desenvolvimento) | **Roleta com revelação lendária nos 9 jogos** |
+| 12 | reel/DecJavJp0j- | rateblox | "Copie um jogo viral, recrie com a nossa IA e publique" | Não (é propaganda; o "ganho" é conta na calculadora) | **Mundos novos com portais e baús nos jogos 1 a 4** |
 
-**Veredito geral:** dos onze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos doze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -169,6 +170,26 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
     - Lendário e Mítico: cena de cinema com tela tingida, faixas pretas, câmera girando, serpente de luz saindo do chão, raio de luz e nome gigante.
 - **Prévia em vídeo:** `projeto/previas/previa_efeitos.mp4` (construção mágica, katana e roleta). Foi feita no Blender com o mesmo desenho do código, porque o Roblox não roda no servidor da nuvem.
 - **Quadros:** `evidencias/reel_14_roleta_animacao_jaosalgado.png`.
+
+## 12. "Ganhe dinheiro com mapas" (Rateblox)
+
+- **Perfil:** rateblox (a própria empresa). 13/10/2026. 34 s. 118 mil visualizações, 3,2 mil curtidas, 993 comentários. Legenda: "método IA + jogos de Roblox: copie o jogo, recrie com Rateblox, publique".
+- **O que mostra:**
+  - Um rapaz falando "IA + mapas de Roblox = dinheiro".
+  - A página do Steal An Egg e uma conta na calculadora (99.750 × 470.250).
+  - O site rateblox.com criando um mapa, o Studio com um jogo de ovos e uma tela de DevEx com 473 mil Robux.
+  - Termina pedindo "comente GAME" para receber um guia grátis.
+- **O que confere:** é funil de venda de ferramenta. A calculadora não é ganho, e a tela de DevEx não mostra de quem é nem de qual jogo veio.
+- **Cuidado:** copiar o mapa ou o jogo de outro criador viola as regras do Roblox, e o dono pode derrubar o jogo por direitos autorais. O caminho certo, que já seguimos, é pegar a ideia que está dando certo e fazer uma versão original. O Roubo Selvagem nasceu assim, a partir do Steal An Egg.
+- **O que entrou no projeto (jogos 1 a 4):** mundos novos que se destravam, como nos simuladores do top 20 (`Mundos.server.luau`).
+  - Três portais perto do início levam a ilhas com tema próprio. Exemplos:
+    - Raise an Alpha: Floresta Sombria, Montanha Gelada e Vulcão do Alfa;
+    - Catch the Kraken: Recife, Mar Congelado e Fossa Abissal.
+  - Cada mundo pede mais renascimentos (1, 3 e 6) e dá **+25% de renda para sempre**.
+  - Cada ilha tem 5 baús que cada jogador pode abrir a cada 10 minutos. Eles dão 30, 60 ou 120 minutos de renda, conforme o mundo.
+  - Mundos novos dão motivo para renascer e voltar todo dia. É assim que os mapas viram dinheiro: o jogador fica mais tempo e compra os atalhos da loja.
+- **Prévia em vídeo:** `projeto/previas/previa_mundos.mp4`.
+- **Quadros:** `evidencias/reel_15_mapas_rateblox.png`.
 
 ---
 

@@ -137,6 +137,8 @@ python3 benchmark_local.py   # referência de outros países
 - Falta o ID do produto "3 giros" (`PRODUTO_GIROS = 0`).
 - Vídeos de prévia: `projeto/previas/fazer_previa.py` (Blender). Gravação real só no Studio do Gibson.
 
+**03/12/2026, reel 12 (mapas):** `Mundos.server.luau` no motor: 3 ilhas por jogo em x = 1500, 3000 e 4500, com portais em z = 30 perto do início. Destravam com 1, 3 e 6 renascimentos e dão o atributo `MultMundo` (+0,25 por mundo), multiplicado na renda. Os baús usam `DarMinutos`. Prévia em `previas/previa_mundos.mp4`.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

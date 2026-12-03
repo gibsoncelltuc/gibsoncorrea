@@ -1,4 +1,4 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Lighting" referent="RBX199"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX208"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX207"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX200"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Lighting" referent="RBX203"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX212"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX211"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX204"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Acabamento de cinema (como o reel da ponte que se constrói sozinha): luz de fim de tarde, névoa com brilho,
 -- raios de sol, bloom, correção de cor, profundidade de campo leve e nuvens. Escolha o clima em CLIMA.
 -- Obs.: a tecnologia de luz "Future" já vem ligada no arquivo .rbxlx (no Studio: Lighting > Technology > Future).
@@ -119,7 +119,7 @@ if Terrain and CLIMA ~= "noite_terror" then
 	nuvens.Color = p.tint
 	nuvens.Parent = Terrain
 end
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX201"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX205"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
 -- "Construção mágica" (como o reel da ponte que se monta sozinha): cópias brilhantes de cada peça voam do céu,
 -- giram e encaixam no lugar, de baixo para cima; no encaixe sai uma faísca e a peça real aparece.
 -- A peça real nunca sai do lugar (só fica invisível até a cópia chegar), então posições e colisões continuam certas.
@@ -214,7 +214,7 @@ function Construir.animar(modelo: Instance, duracao: number?)
 end
 
 return Construir
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX202"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX206"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
 -- ROLETA COM REVELAÇÃO DE CINEMA (do reel "Opus 5.5 criando animações no Roblox Studio", de jaosalgado_):
 -- uma fita de prêmios corre e desacelera; prêmio lendário ou mítico ganha uma cena de revelação.
 -- 1 giro grátis a cada 4 horas; pacote de 3 giros por Robux (PRODUTO_GIROS); lendário garantido a cada 50 giros.
@@ -491,7 +491,7 @@ if CUIDA_DO_RECIBO then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX203"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX207"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja no estilo dos líderes (para jogos fora do motor): oferta de entrada, pacotes de moedas,
 -- turbo x2, boost do servidor, presente para amigo e VIP. Preencha os ids ao criar os itens no Creator Hub; 0 = escondido.
 local PRODUTOS = { Inicial = 0, Turbo = 0, BoostServidor = 0, Presente = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0 }
@@ -583,7 +583,7 @@ MPS.ProcessReceipt = function(info)
 	end
 	return Enum.ProductPurchaseDecision.NotProcessedYet
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX204"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX208"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -675,7 +675,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX205"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX209"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Little Legends / Pequenas Lendas: adote um filhote de lenda, cuide e ele cresce. Raridade vem de cuidado e tempo, não de sorteio.
 -- Núcleo: adotar, alimentar, brincar, crescer, pet seguindo o dono. Troca segura entra na próxima versão.
 local Players = game:GetService("Players")
@@ -949,7 +949,7 @@ while true do
 		end
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX206"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX210"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Troca segura (dupla confirmação e aviso de troca desigual), casa de cada jogador e fala do pet.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1211,7 +1211,7 @@ Cuidou.Event:Connect(function(plr: Player, tipo: string)
 		balao(plr, txt)
 	end)
 end)
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX216"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX215"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX214"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX209"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX220"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX219"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX218"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX213"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Tela da ROLETA: fita de prêmios que corre e desacelera até o prêmio sorteado pelo servidor.
 -- Raro e Épico: clarão e cartão pulando. Lendário e Mítico: cena de cinema (tela tinge, faixas pretas,
 -- câmera girando, serpente de luz saindo do chão, raio de luz e o nome do prêmio gigante).
@@ -1797,7 +1797,7 @@ comprar.Activated:Connect(function()
 		MPS:PromptProductPurchase(plr, estado.produto)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX210"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX214"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão LOJA e janela de compras (jogos fora do motor). Só mostra o que tiver id preenchido no Loja.server.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1990,7 +1990,7 @@ Aviso.OnClientEvent:Connect(function(tipo: string, nome: string)
 		faixa.Visible = false
 	end)
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX211"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX215"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2128,7 +2128,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX212"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX216"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Painel do pet (fome, alegria, nível), botões de cuidar e lista de adoção. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2251,7 +2251,7 @@ Estado.OnClientEvent:Connect(function(e)
 			else Color3.fromRGB(96, 104, 122)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX213"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX217"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botões de casa e de troca, e a janela da troca segura (duas confirmações, aviso de troca desigual).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

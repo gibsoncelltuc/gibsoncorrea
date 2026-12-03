@@ -1,4 +1,4 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Lighting" referent="RBX133"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX143"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX142"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX134"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="Lighting" referent="RBX137"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX147"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX146"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX138"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Acabamento de cinema (como o reel da ponte que se constrói sozinha): luz de fim de tarde, névoa com brilho,
 -- raios de sol, bloom, correção de cor, profundidade de campo leve e nuvens. Escolha o clima em CLIMA.
 -- Obs.: a tecnologia de luz "Future" já vem ligada no arquivo .rbxlx (no Studio: Lighting > Technology > Future).
@@ -119,7 +119,7 @@ if Terrain and CLIMA ~= "noite_terror" then
 	nuvens.Color = p.tint
 	nuvens.Parent = Terrain
 end
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX135"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX139"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
 -- "Construção mágica" (como o reel da ponte que se monta sozinha): cópias brilhantes de cada peça voam do céu,
 -- giram e encaixam no lugar, de baixo para cima; no encaixe sai uma faísca e a peça real aparece.
 -- A peça real nunca sai do lugar (só fica invisível até a cópia chegar), então posições e colisões continuam certas.
@@ -214,7 +214,7 @@ function Construir.animar(modelo: Instance, duracao: number?)
 end
 
 return Construir
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX136"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX140"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
 -- ROLETA COM REVELAÇÃO DE CINEMA (do reel "Opus 5.5 criando animações no Roblox Studio", de jaosalgado_):
 -- uma fita de prêmios corre e desacelera; prêmio lendário ou mítico ganha uma cena de revelação.
 -- 1 giro grátis a cada 4 horas; pacote de 3 giros por Robux (PRODUTO_GIROS); lendário garantido a cada 50 giros.
@@ -491,7 +491,7 @@ if CUIDA_DO_RECIBO then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX137"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX141"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja no estilo dos líderes (para jogos fora do motor): oferta de entrada, pacotes de moedas,
 -- turbo x2, boost do servidor, presente para amigo e VIP. Preencha os ids ao criar os itens no Creator Hub; 0 = escondido.
 local PRODUTOS = { Inicial = 0, Turbo = 0, BoostServidor = 0, Presente = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0 }
@@ -583,7 +583,7 @@ MPS.ProcessReceipt = function(info)
 	end
 	return Enum.ProductPurchaseDecision.NotProcessedYet
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX138"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX142"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
 -- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
 -- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
@@ -675,7 +675,7 @@ end)
 Players.PlayerRemoving:Connect(function(plr)
 	original[plr], ultimo[plr] = nil, nil
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX139"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX143"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Ragdoll Arena: soco derruba o alvo como boneco de pano. Sem sangue. Força cresce com o uso; moedas compram poder.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -1299,7 +1299,7 @@ while true do
 		task.spawn(salvar, p)
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX140"><Properties><string name="Name">Regras</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX144"><Properties><string name="Name">Regras</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Arena que muda de regra a cada 3 minutos. Script separado: apagar desliga.
 local RS = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
@@ -1370,7 +1370,7 @@ while true do
 	n += 1
 	task.wait(180)
 end
-]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX141"><Properties><string name="Name">VFX</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX145"><Properties><string name="Name">VFX</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Efeito de golpe em camadas, como os criadores de VFX ensinam: clarão, anel 3D que cresce (onda de choque),
 -- faíscas, poeira no chão e tremida de câmera em quem está perto. Tudo some sozinho. Sem sangue.
 local TweenService = game:GetService("TweenService")
@@ -1632,7 +1632,7 @@ function VFX.corte(cf: CFrame, cor: Color3, raio: number)
 end
 
 return VFX
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX152"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX151"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX150"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX144"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX156"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX155"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX154"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX148"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Tela da ROLETA: fita de prêmios que corre e desacelera até o prêmio sorteado pelo servidor.
 -- Raro e Épico: clarão e cartão pulando. Lendário e Mítico: cena de cinema (tela tinge, faixas pretas,
 -- câmera girando, serpente de luz saindo do chão, raio de luz e o nome do prêmio gigante).
@@ -2218,7 +2218,7 @@ comprar.Activated:Connect(function()
 		MPS:PromptProductPurchase(plr, estado.produto)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX145"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX149"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão LOJA e janela de compras (jogos fora do motor). Só mostra o que tiver id preenchido no Loja.server.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2411,7 +2411,7 @@ Aviso.OnClientEvent:Connect(function(tipo: string, nome: string)
 		faixa.Visible = false
 	end)
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX146"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX150"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2549,7 +2549,7 @@ end)
 tirar.Activated:Connect(function()
 	(Provar :: RemoteEvent):FireServer("tirar")
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX147"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX151"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botão de soco (toque, clique ou tecla F), moedas e compra de poder. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2693,7 +2693,7 @@ Estado.OnClientEvent:Connect(function(e)
 	poder.Text = (if PT then "Poder " else "Power ") .. e.poder .. "  →  " .. (e.poder + 1) .. "\n" .. e.custo
 	poder.BackgroundColor3 = if e.moedas >= e.custo then Color3.fromRGB(76, 175, 80) else Color3.fromRGB(96, 104, 122)
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX148"><Properties><string name="Name">Regra</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX152"><Properties><string name="Name">Regra</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Faixa no alto da tela com a regra atual da arena.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2719,7 +2719,7 @@ t.Parent = gui
 RS:WaitForChild("Regra").OnClientEvent:Connect(function(r)
 	t.Text = if PT then r.pt else r.en
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX149"><Properties><string name="Name">Tremer</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX153"><Properties><string name="Name">Tremer</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Tremida curta de câmera quando um golpe acontece perto do jogador.
 local RS = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
