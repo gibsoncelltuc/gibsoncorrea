@@ -87,45 +87,18 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/bold-sagan-dskrsj
 
 **Recent commits:**
-- 208c59b97 entregas jenkins1739
-- af1e811c2 EP12 Jenkins estilo Ricks + globo: entregue
-- 630af7f81 ckpt(jenkins1739): pronto
-- c192e2b1a ckpt(jenkins1739): trecho 6
-- e4eeebc35 ckpt(jenkins1739): trecho 5
-
-**In-progress files (31):**
-- ferramenta-shorts/mkvideo.py
-- ferramenta-shorts/blender/objetos_escritorio.py
-- ferramenta-shorts/neon/cena.py
-- ferramenta-shorts/neon/post.py
-- ferramenta-shorts/referencias/salaexpulsao/DOSSIE.json
-- ferramenta-shorts/referencias/salaexpulsao/FICHA.md
-- ferramenta-shorts/referencias/salaexpulsao/plano_pesquisa.json
-- ferramenta-shorts/stories/salaexpulsao/cronograma.md
-- ferramenta-shorts/stories/salaexpulsao/cues.py
-- ferramenta-shorts/stories/salaexpulsao/encenacao_falta.txt
-- ferramenta-shorts/stories/salaexpulsao/folha1_roteiro.md
-- ferramenta-shorts/stories/salaexpulsao/folha2_producao.md
-- ferramenta-shorts/stories/salaexpulsao/folha3_acao.md
-- ferramenta-shorts/stories/salaexpulsao/folha4_pesquisa.md
-- ferramenta-shorts/stories/salaexpulsao/folhas.json
-- ferramenta-shorts/stories/salaexpulsao/hero_manifest.json
-- ferramenta-shorts/stories/salaexpulsao/meta.json
-- ferramenta-shorts/stories/salaexpulsao/orquestracao.json
-- ferramenta-shorts/stories/salaexpulsao/plano.md
-- ferramenta-shorts/stories/salaexpulsao/preproducao.md
-- ferramenta-shorts/stories/salaexpulsao/riscos.txt
-- ferramenta-shorts/stories/salaexpulsao/script.txt
-- ferramenta-shorts/stories/salaexpulsao/spec.js
-- ferramenta-shorts/videos/salaexpulsao/beats.json
-- [truncated — 7 more files]
+- 08bdcc9a9 sala de expulsao: cenario todo no Blender (escritorio com teto, rua de Toquio, tribunal) e interiores novos no motor
+- ca22ba79e ckpt(salaexpulsao): pronto
+- 954dd2bda ckpt(salaexpulsao): trecho 5
+- fc24a369a ckpt(salaexpulsao): trecho 4
+- f7fee7e29 ckpt(salaexpulsao): trecho 3
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-03 03:50:43 UTC
+**Hook generated:** 2026-12-03 12:11:19 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
