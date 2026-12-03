@@ -86,22 +86,22 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**Recent commits:**
-- 2cdbe7aa4 guerras: 3 shorts (Pearl Harbor, Doolittle, Coral Sea) + bandeiras au/pg/cn
-- eb2cea896 guerras: Pearl Harbor, Doolittle Raid, Mar de Coral (roteiros + lote)
-- af510609f doc.html: modelos reais sem emissivo falso + tinta; dumbo = Flapjack real; titulo cabe; fila2
-- 5a8c2a447 guerra: SEM_LEGENDA para capas; kit de publicacao do Midway
-- 615ddddc9 criaturas remodeladas a partir de fotos de referencia (Wikimedia): 12 bichos; fila mar+croc
-
-**In-progress files (1):**
-- ferramenta-shorts/geo/bolas.py
+**In-progress files (8):**
+- ferramenta-shorts/geo/blender/rifle3d.py
+- ferramenta-shorts/geo/bolas2/jenkins1739.json
+- ferramenta-shorts/geo/bolas2/jenkins1739_mapa.png
+- ferramenta-shorts/geo/dados/armas/rifle.png
+- ferramenta-shorts/geo/dados/armas/rifle_contorno.png
+- ferramenta-shorts/geo/globo.py
+- production/jenkins1739/production.json
+- production/jenkins1739/research/fact-check.md
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-11-27 03:42:13 UTC
+**Hook generated:** 2026-12-03 03:12:52 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
