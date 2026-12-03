@@ -40,7 +40,7 @@ NOVOS = {  # jogo: (função da cena, quadro, câmera, alvo, lente, exposição)
     'luz': ('cena_luz', 125, (6, -12, 8.5), (-1, 0, 3.6), 22, -0.3),
     'mina': ('cena_mina', 160, (10, -18, 8), (0, 4, 4), 26, -1.6),
     'jardim': ('cena_jardim', 150, (2, -30, 18), (6, -6, 1), 28, -0.8),
-    'duelo': ('cena_duelo', 126, (16, -16, 6), (4, 0, 3), 26, -0.1),
+    'duelo': ('cena_duelo', 126, (20, -10, 12), (3, -1, 2), 24, -0.1),
     'ladeira': ('cena_ladeira', 96, None, None, 30, -0.6),
 }
 

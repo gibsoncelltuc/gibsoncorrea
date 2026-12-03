@@ -1,5 +1,5 @@
 #!/bin/bash
-# Monta a pasta skill_roblox_jogos/ e o zip skill_roblox_jogos.zip (para levar a outra sessão do Claude).
+# Monta a pasta skill_roblox_jogos/ e os zips skill_roblox_jogos_parteN.zip (até ~23 MB cada; para levar a outra sessão do Claude).
 # Uso: cd roblox && bash montar_skill.sh
 set -e
 cd "$(dirname "$0")"
@@ -19,7 +19,7 @@ cp $P/previas/*.py $P/previas/*.mp4 $S/videos/
 # código-fonte completo dos 10 jogos (sem os quadros soltos das prévias)
 rm -rf $S/projeto_completo
 cp -r $P $S/projeto_completo
-rm -rf $S/projeto_completo/previas/quadros $S/projeto_completo/previas/capas_cruas $S/projeto_completo/abrir_no_studio
+rm -rf $S/projeto_completo/previas/quadros $S/projeto_completo/abrir_no_studio
 # referências: guias, reels analisados e folhas de quadros em resolução cheia
 cp REELS_ANALISADOS.md RETOMAR.md CATALOGO_ROBLOX.md LACUNAS_ROBLOX.md $S/referencias/
 rm -f $S/referencias/*.jpg
@@ -27,6 +27,8 @@ cp evidencias/*.png $S/referencias/quadros_dos_reels/
 # os 10 jogos do estudo do top 10 (documentos; os vídeos vão no zip de cada jogo)
 mkdir -p $S/referencias/jogos_do_top10
 cp jogos_novos/ESTUDO_TOP10_DEZ2026.md jogos_novos/*/*_DOCUMENTO.md $S/referencias/jogos_do_top10/
+# lançamento dos 19 jogos: plano, textos, capas e ícones
+rm -rf $S/lancamento; cp -r lancamento $S/lancamento; rm -rf $S/lancamento/__pycache__
 # skills de apoio
 for k in router roblox-luau roblox-ui roblox-datastores roblox-networking roblox-simulator-economy roblox-studio-workflow \
 	roblox-characters roblox-physics game-feel game-ui-ux game-ai audio-design camera-systems level-design procedural-gen \
@@ -35,5 +37,4 @@ for k in router roblox-luau roblox-ui roblox-datastores roblox-networking roblox
 	cp -r ../.claude/skills/$k $S/skills_extras/ 2>/dev/null || true
 done
 rm -f $S.zip
-zip -qr -9 $S.zip $S
-ls -la $S.zip
+python3 montar_partes.py

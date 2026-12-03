@@ -14,7 +14,7 @@ def _render_8(nome, quadros):  # igual ao render() da fazer_previa.py, com 8 amo
     s.eevee.use_soft_shadows = True; s.eevee.taa_render_samples = 8
     s.view_settings.view_transform = 'Standard'
     s.render.resolution_x, s.render.resolution_y = 540, 960; s.render.fps = FPS
-    s.frame_start, s.frame_end = 1, quadros
+    s.frame_start, s.frame_end = int(os.environ.get('INICIO', 1)), quadros  # INICIO=140 refaz só do quadro 140 em diante
     s.render.image_settings.file_format = 'PNG'
     s.render.filepath = os.path.join(AQUI, 'quadros', nome, 'q_')
     teste = os.environ.get('SO_QUADROS')
@@ -27,7 +27,7 @@ def _render_8(nome, quadros):  # igual ao render() da fazer_previa.py, com 8 amo
 def render(nome, quadros):
     sc = bpy.context.scene; sc.view_settings.exposure = EXPO.get(nome, -0.9)
     _render_8(nome, quadros)
-EXPO = {'j5_luz': 0.4, 'j8_duelo': -0.1, 'j9_ladeira': -0.6, 'j3_vila': -0.5}
+EXPO = {'j5_luz': -0.5, 'j8_duelo': -0.1, 'j9_ladeira': -0.6, 'j3_vila': -0.5}
 
 def cone(nome, r1, r2, h, pos, m, rot=(0, 0, 0), v=24):
     bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=h, location=pos, rotation=rot)
@@ -195,7 +195,7 @@ def esquisito(tipo):
 def cena_esteira():
     limpar(); random.seed(2)
     mundo((0.35, 0.6, 1.0), (0.85, 0.92, 1.0), 0.8); sol((R(55), 0, R(-25)), 4.5, (1, 0.95, 0.85))
-    chao((0.35, 0.62, 0.3))
+    chao((0.35, 0.62, 0.3), 700)
     caixa('esteira', (300, 6, 0.6), (0, 0, 0.3), mat('tapete', (0.7, 0.08, 0.1)))
     for x in (-150, 150):
         pass
@@ -224,7 +224,8 @@ def cena_esteira():
     chave(e, 1, location=(-6.9, 0, 0.6)); chave(e, 34, location=(0, 0, 0.6))
     chave(e, 37, location=(0, -2, 3)); chave(e, 40, location=(0, -4, 0))
     chave(e, 70, location=(0, -17, 1.5)); chave(e, 118, location=(0, -17, 1.5))
-    chave(e, 124, location=(1.5, -15.5, 5.6)); chave(e, 165, location=(32, -5, 5.6)); chave(e, N, location=(40, -5, 5.6))
+    chave(e, 124, location=(1.5, -15.5, 5.6)); chave(e, 165, location=(30, -5, 5.6))
+    chave(e, 172, location=(29, -5.5, 5.6)); chave(e, N, location=(23, -9, 5.6))  # o herói pega de volta
     linear(e)
     for j in range(7):  # moedas saindo do esquisito no pedestal
         f0 = 74 + j * 6; m = cilindro('moeda', 0.5, 0.12, (0, -17, 4.5), mat('moedaM', (1, 0.8, 0.2), emis=3), rot=(R(90), 0, 0), v=16)
@@ -235,17 +236,21 @@ def cena_esteira():
     chave(heroi, 68, location=(-3, -12, 0)); chave(heroi, 80, location=(-3, -12, 0), rotation_euler=(0, 0, 0))
     chave(heroi, 84, rotation_euler=(0, 0, R(160))); chave(heroi, 110, location=(-9, -5, 0))
     chave(heroi, 122, location=(-9, -5, 0), rotation_euler=(0, 0, R(160))); chave(heroi, 126, rotation_euler=(0, 0, R(-70)))
-    chave(heroi, N, location=(26, -6, 0))
-    passos(ph, 1, 30); passos(ph, 40, 68); passos(ph, 84, 110); passos(ph, 126, N, 0.9, 0.8)
+    chave(heroi, 168, location=(28.5, -5.5, 0)); chave(heroi, 172, location=(28.5, -5.5, 0), rotation_euler=(0, 0, R(-70)))
+    chave(heroi, 176, rotation_euler=(0, 0, R(120))); chave(heroi, N, location=(23, -9, 0))
+    for b in (ph[2], ph[3]):  # braços para cima segurando o abacaxi recuperado
+        chave(b, 170, rotation_euler=(0, 0, 0)); chave(b, 173, rotation_euler=(R(180), 0, 0)); chave(b, N, rotation_euler=(R(180), 0, 0))
+    passos(ph, 1, 30); passos(ph, 40, 68); passos(ph, 84, 110); passos(ph, 126, 168, 0.9, 0.8)
     rival, pr = boneco((34, -6, 0), (0.25, 0.85, 0.35), R(110))
     chave(rival, 1, location=(40, -6, 0)); chave(rival, 90, location=(40, -6, 0)); chave(rival, 118, location=(1.5, -14, 0))
-    chave(rival, 122, rotation_euler=(0, 0, R(110))); chave(rival, 126, rotation_euler=(0, 0, R(-80))); chave(rival, 165, location=(32, -5, 0))
-    chave(rival, N, location=(40, -5, 0))
-    passos(pr, 90, 118, 0.7, 0.7); passos(pr, 126, N, 0.9, 0.8)
+    chave(rival, 122, rotation_euler=(0, 0, R(110))); chave(rival, 126, rotation_euler=(0, 0, R(-80))); chave(rival, 165, location=(30, -5, 0))
+    chave(rival, 170, location=(30.5, -5, 0), rotation_euler=(0, 0, R(-80))); chave(rival, 174, location=(32, -4.5, 0.6), rotation_euler=(R(-90), 0, R(-80)))  # derrubado
+    passos(pr, 90, 118, 0.7, 0.7); passos(pr, 126, 165, 0.9, 0.8)
     for b in (pr[2], pr[3]):  # braços para cima segurando o roubo
-        chave(b, 120, rotation_euler=(0, 0, 0)); chave(b, 124, rotation_euler=(R(180), 0, 0)); chave(b, N, rotation_euler=(R(180), 0, 0))
+        chave(b, 120, rotation_euler=(0, 0, 0)); chave(b, 124, rotation_euler=(R(180), 0, 0)); chave(b, 168, rotation_euler=(R(180), 0, 0)); chave(b, 172, rotation_euler=(0, 0, 0))
     c, t = camera((14, -36, 15), (1, -8, 1.5), 30)
-    chave(c, 1, location=(13, -36, 16)); chave(t, 1, location=(0, -8, 1.5)); chave(c, N, location=(20, -34, 13)); chave(t, N, location=(10, -8, 2.5))
+    chave(c, 1, location=(13, -36, 16)); chave(t, 1, location=(0, -8, 1.5)); chave(c, 120, location=(14, -35, 15)); chave(t, 120, location=(4, -9, 2))
+    chave(c, 168, location=(24, -27, 17)); chave(t, 168, location=(28, -5, 1.5)); chave(c, N, location=(23, -26, 16)); chave(t, N, location=(27, -6, 1.5))
     render('j2_esteira', N)
 
 # ================= 3. VILA MARÉ (cidade para viver papéis, como Brookhaven) =================
@@ -434,6 +439,7 @@ def cena_luz():
         q.data.materials.clear(); q.data.materials.append(pedra)
     pe[2].rotation_euler = (R(-150), 0, 0); pe[3].rotation_euler = (R(-150), 0, 0); est.rotation_euler = (0, R(-8), R(-90))
     vis(est, 112)
+    explosao((-4.2, 0, 3), (0.85, 0.85, 0.9), 112, 16, 4, 0.3, 2)  # poeira de pedra
     for i, (h, p) in enumerate(convidados):
         if i == 1: continue
         for b in (p[2], p[3]):
@@ -447,8 +453,9 @@ def cena_luz():
     for j, (x, y) in enumerate(((4.2, -5), (-4.2, -5), (4.2, 5), (-4.2, 5), (4.2, 0))):
         chave(alvoH, 126 + j * 12, location=(x, y, 3)); chave(alvoH, 132 + j * 12, location=(x, y, 3))
     c, t = camera((8.5, -14, 11), (0, 0, 3), 24)
-    chave(c, 1, location=(8.5, -14, 11)); chave(c, 70, location=(8.5, 8, 11)); chave(t, 1, location=(0, -4, 3)); chave(t, 70, location=(0, 4, 3))
-    chave(c, 71, location=(0, -15.5, 8.5)); chave(t, 71, location=(0, 0, 3)); chave(c, 112, location=(0, -15.5, 8.5))
+    chave(c, 1, location=(0, -16, 13)); chave(c, 70, location=(0, -7, 12)); chave(t, 1, location=(0, 0, 3)); chave(t, 70, location=(0, 6, 3))
+    chave(c, 71, location=(0, -15.5, 8.5)); chave(t, 71, location=(0, 0, 3)); chave(c, 112, location=(0, -15.5, 8.5)); chave(t, 112, location=(0, 0, 3))
+    chave(c, 120, location=(0.5, -6, 8)); chave(t, 120, location=(-4.2, 0, 3.2)); chave(c, 146, location=(0.5, -6, 8)); chave(t, 146, location=(-4.2, 0, 3.2))  # close na estátua
     chave(c, 175, location=(1, -13, 6.5)); chave(t, 175, location=(2.5, 0, 3.5)); chave(c, N, location=(3, -9, 5.5)); chave(t, N, location=(4.2, 0, 4.2))
     for o in (c, t):
         for fc in o.animation_data.action.fcurves:
@@ -581,7 +588,7 @@ def cena_jardim():
         g = gs[i]; chave(g, f - 6, scale=(1, 1, 1)); chave(g, f - 4, scale=(1.2, 1.2, 0.85)); chave(g, f - 1, scale=(1, 1, 1))
     vel = 0.5
     for i in range(10):
-        bz = besouro(); f0 = 2 + i * 8; d_pop = 28 + (i % 4) * 14
+        bz = besouro(); f0 = 2 + i * 8; d_pop = min(28 + (i % 4) * 14, (170 - f0) * vel)  # todos caem antes da vitória
         fp = f0 + int(d_pop / vel)
         for f in range(f0, fp + 1, 3):
             (x, y), ang = pos((f - f0) * vel)
@@ -599,10 +606,10 @@ def cena_jardim():
         (x, y), _ = pos(s0 + (fh - f0) * vR); tiro(fh, (x, y), 2.5)
     (x, y), _ = pos(s0 + (176 - f0) * vR)
     explosao((x, y, 2), (0.6, 1, 0.3), 176, 30, 10, 0.5, 3); explosao((x, y, 2), (1, 0.85, 0.2), 177, 20, 8, 0.4, 5)
-    lz = luz_ponto((x, y, 6), (0.8, 1, 0.5), 0, 2); chave(lz.data, 175, energy=0); chave(lz.data, 177, energy=80000); chave(lz.data, N, energy=0)
+    lz = luz_ponto((x, y, 6), (0.8, 1, 0.5), 0, 2); chave(lz.data, 175, energy=0); chave(lz.data, 177, energy=6000); chave(lz.data, N, energy=0)
     c, t = camera((0, -64, 58), (0, -3, 0), 30)
     chave(c, 1, location=(-14, -36, 28)); chave(t, 1, location=(-16, -6, 0)); chave(c, 96, location=(-4, -34, 27)); chave(t, 96, location=(-4, -3, 0))
-    chave(c, 150, location=(-6, -26, 20)); chave(t, 150, location=(-6, 0, 0)); chave(c, 176, location=(2, -24, 18)); chave(t, 176, location=(2, -4, 0))
+    chave(c, 150, location=(-2, -26, 20)); chave(t, 150, location=(-1, 0, 0)); chave(c, 176, location=(2, -24, 18)); chave(t, 176, location=(2, -4, 0))
     chave(c, N, location=(4, -22, 16)); chave(t, N, location=(2, -4, 0))
     render('j7_jardim', N)
 

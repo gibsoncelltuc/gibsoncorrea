@@ -43,7 +43,7 @@ def montar(cena):
     pasta, arq, tit, sub, textos = JOGOS[cena]
     base = f"drawtext=fontfile={F}:fontcolor=white:borderw=4:bordercolor=black"
     fil = ["eq=saturation=1.35:contrast=1.22:brightness=-0.03", "vignette=angle=PI/5"]
-    fil.append(f"{base}:text='{esc(tit)}':fontsize=40:x=(w-tw)/2:y=70:enable='lt(t,3.2)'")
+    fil.append(f"{base}:text='{esc(tit)}':fontsize={min(40, int(470 / (len(tit) * 0.72)))}:x=(w-tw)/2:y=70:enable='lt(t,3.2)'")
     fil.append(f"{base}:text='{esc(sub)}':fontsize=20:x=(w-tw)/2:y=122:enable='lt(t,3.2)'")
     fil.append(f"{base}:text='{esc(tit)}':fontsize=22:fontcolor=white@0.85:x=(w-tw)/2:y=36:enable='gte(t,3.2)'")
     for (tx, a, b, tam, y) in textos:
