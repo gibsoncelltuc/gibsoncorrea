@@ -1,0 +1,210 @@
+{
+ "id": "salaexpulsao",
+ "ano": 2013,
+ "cenarios_trocados": [
+  [
+   "video",
+   "street",
+   "loc_cidade"
+  ]
+ ],
+ "metricas": {
+  "acoes_encenadas": 100,
+  "acoes_chave_com_efeito": 0,
+  "explicacoes_cobertas": 100,
+  "cenario_e_epoca_ok": 100
+ },
+ "cenas": [
+  {
+   "camera": "two",
+   "personagens": [
+    "KEN",
+    "CHE"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/mesa_vazia"
+   ],
+   "palavras": 11,
+   "cena": "b0",
+   "frase": "No Japão, tem empresa que paga você pra não fazer nada.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  },
+  {
+   "camera": "group",
+   "personagens": [
+    "KEN",
+    "CHE"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/relogio_parede"
+   ],
+   "palavras": 8,
+   "cena": "b1",
+   "frase": "E isso é um castigo, não um prêmio.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  },
+  {
+   "camera": "two",
+   "personagens": [],
+   "multidao": 0,
+   "objetos": [
+    "kit/livro_lei"
+   ],
+   "palavras": 11,
+   "cena": "b2",
+   "frase": "Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiça.",
+   "classe": "explicativa",
+   "sujeito": "objeto",
+   "briefing": {
+    "corpo": "kit/livro_lei (gira)",
+    "emissao": "rotulos/graficos",
+    "luz": "estudio",
+    "camera": "2 enquadramentos sem corte seco",
+    "som": "som em cada entrada"
+   },
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  },
+  {
+   "camera": "group",
+   "personagens": [
+    "CHE",
+    "KEN"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/mesa_vazia"
+   ],
+   "palavras": 12,
+   "cena": "b3",
+   "frase": "O jeito é te mudar de setor, pra uma sala sem computador.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "KEN"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/mesa_vazia",
+    "kit/relogio_parede",
+    "mk/Chair_1"
+   ],
+   "palavras": 11,
+   "cena": "b4",
+   "frase": "Só uma mesa vazia, uma cadeira e um relógio na parede.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "KEN",
+    "COL"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b5",
+   "frase": "Os colegas param de falar com você até na rua.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "loc_cidade"
+  },
+  {
+   "camera": "close",
+   "personagens": [
+    "KEN",
+    "CHE"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 8,
+   "cena": "b6",
+   "frase": "O nome disso é oidashi-beya: sala de expulsão.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "loc_cidade"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "CHE",
+    "KEN"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/caixa_papelao"
+   ],
+   "palavras": 11,
+   "cena": "b7",
+   "frase": "A empresa não te demite. Ela espera você pedir pra sair.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "loc_cidade"
+  },
+  {
+   "camera": "two",
+   "personagens": [],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 12,
+   "cena": "b8",
+   "frase": "Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.",
+   "classe": "explicativa",
+   "sujeito": "objeto",
+   "briefing": {
+    "corpo": "kit/livro_lei (parado)",
+    "emissao": "rotulos/graficos",
+    "luz": "estudio",
+    "camera": "2 enquadramentos sem corte seco",
+    "som": "som em cada entrada"
+   },
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "KEN",
+    "CHE"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/mesa_vazia"
+   ],
+   "palavras": 7,
+   "cena": "b9",
+   "frase": "Por isso, ninguém comemora quando descobre que...",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior escritorio"
+  }
+ ]
+}

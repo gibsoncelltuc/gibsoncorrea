@@ -1,0 +1,546 @@
+{
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+20%",
+ "serie": "Curiosidades do Mundo",
+ "ep": 1,
+ "title": "A Sala Que Te Faz Pedir Demissão",
+ "titulo_base": "A Sala Que Te Faz Pedir Demissão",
+ "set": "street",
+ "light": "day",
+ "mood": "playful",
+ "heroi": "kit/mesa_vazia",
+ "ano": 2013,
+ "regiao": "japao",
+ "outfits": {
+  "KEN": {
+   "jacket": "#f4f4f0",
+   "pants": "#2a2d33",
+   "boots": "#1b1b1f",
+   "hat": "hair",
+   "hair": "#1b1b1f",
+   "tie": "#2a4a8a"
+  },
+  "CHE": {
+   "profissao": "empresario",
+   "hat": "hair",
+   "hair": "#2a2a2a",
+   "glasses": true
+  },
+  "COL": {
+   "jacket": "#3b3f52",
+   "pants": "#2a2d33",
+   "boots": "#1b1b1f",
+   "hats": [
+    "hair"
+   ],
+   "tie": "#7a1f2b"
+  }
+ },
+ "gancho_tipo": "segredo",
+ "gancho_cumprido": "Gancho: empresa japonesa que paga pra nao fazer nada e isso e castigo. Pagamento: a sala de expulsao (oidashi-beya), sem tarefa e sem colegas, feita para o funcionario pedir demissao sozinho.",
+ "loop_frase_ok": true,
+ "visual": {
+  "local": "escritorios de grandes empresas japonesas (Toquio), anos 2010",
+  "quando": "anos 2010, de dia, horario comercial",
+  "participantes": [
+   "funcionario transferido",
+   "chefe",
+   "colegas de escritorio"
+  ],
+  "roupas": {
+   "KEN": "camisa social branca, gravata azul, calca escura (salaryman)",
+   "CHE": "terno escuro e oculos",
+   "COL": "terno escuro e gravata"
+  },
+  "cenario": "escritorio moderno com carpete, baias, computadores, janela com persiana e predios; a sala de expulsao: mesa vazia, cadeira, relogio de parede",
+  "objetos": [
+   "mesa vazia",
+   "relogio de parede",
+   "caixa de papelao",
+   "livro da lei trabalhista",
+   "computador"
+  ],
+  "fontes_visuais": [
+   "https://www.wearethepractitioners.com/index.php/topics/leadership/labor/oidashibeya-explusion-room",
+   "https://www.jupiteram.com/hk/en/individual/insights/the-hitachi-blueprint-corporate-restructuring-in-japan/"
+  ],
+  "buscas": {
+   "sala de expulsao": "oidashibeya expulsion room japan office",
+   "escritorio japones": "japanese office salaryman desks",
+   "relogio de parede": "office wall clock",
+   "escritorios de grandes empresas japonesas (Toquio), anos 2010": "Japanese office interior Tokyo",
+   "funcionario transferido": "Japanese salaryman office desk",
+   "mesa vazia": "empty office desk",
+   "caixa de papelao": "cardboard box office belongings"
+  },
+  "explicacoes": [
+   "As 4 exigencias para demissao por necessidade da empresa no Japao (seiri kaiko no yonyouken): necessidade real, esforco para evitar a demissao, criterio justo de escolha e consulta aos trabalhadores - fonte: jurisprudencia japonesa / JILPT. Tribunal Distrital de Toquio considerou a transferencia para sala sem tarefa uma pressao ilegal para o pedido de demissao - fonte: reportagens NHK/Japan Times sobre oidashi-beya."
+  ],
+  "referencias": {
+   "Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiç": "Doutrina japonesa das 4 exigencias para demissao por necessidade da empresa (seiri kaiko): necessidade, esforco para evitar, criterio justo, consulta - JILPT; cena explicada com o livro da lei modelado (kit/livro_lei)"
+  }
+ },
+ "beats": [
+  {
+   "bloco": "gancho",
+   "shot": "two",
+   "interior": "escritorio",
+   "who": [
+    "KEN:0:grin",
+    "CHE:0:smug"
+   ],
+   "props": [
+    [
+     "kit/mesa_vazia",
+     1.5,
+     -0.8,
+     1.4,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "text": "PAGO PRA NADA",
+   "titulo": true,
+   "sfx": [
+    "ding@20"
+   ],
+   "say": "No Japão, tem empresa que paga você pra não fazer nada.",
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)",
+    "objetos": [
+     {
+      "objeto": "kit/mesa_vazia",
+      "lugar": "MEIO, centro (objeto principal da cena)",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "encena": {
+    "sentido": "afirmativa",
+    "passos": [
+     {
+      "quem": 1,
+      "faz": "fala",
+      "na": "paga"
+     }
+    ]
+   },
+   "cx": 0.0,
+   "cz": -0.6,
+   "d0": 6.5,
+   "d1": 5.8,
+   "quadro_manual": true,
+   "shot_lock": true
+  },
+  {
+   "bloco": "promessa",
+   "shot": "two",
+   "interior": "escritorio",
+   "who": [
+    "KEN:0:shock",
+    "CHE:0:smug"
+   ],
+   "props": [
+    [
+     "kit/relogio_parede",
+     0.0,
+     -1.2,
+     1.3,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "say": "E isso é um castigo, não um prêmio.",
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e relogio_parede juntos (camera a 11.5 m)",
+    "objetos": [
+     {
+      "objeto": "kit/relogio_parede",
+      "lugar": "MEIO, centro (objeto principal da cena)",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "encena": {
+    "sentido": "afirmativa",
+    "passos": [
+     {
+      "quem": 0,
+      "faz": "mostra",
+      "na": "castigo"
+     }
+    ]
+   },
+   "cx": 0.0,
+   "cz": -0.6,
+   "d0": 12.1,
+   "d1": 11.5
+  },
+  {
+   "bloco": "prova",
+   "shot": "two",
+   "interior": "escritorio",
+   "who": [
+    "CHE:0:suspicious:book",
+    "KEN:0:neutral"
+   ],
+   "props": [
+    [
+     "kit/livro_lei",
+     0.0,
+     -1.2,
+     1.4,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "say": "Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiça.",
+   "explica": {
+    "objeto": "kit/livro_lei",
+    "manobra": "gira",
+    "passos": [
+     "NECESSIDADE",
+     "ÚLTIMO RECURSO",
+     "CRITÉRIO JUSTO",
+     "CONVERSA"
+    ],
+    "rotulos": [
+     [
+      "LEI DO JAPÃO",
+      "topo",
+      "justiça"
+     ]
+    ]
+   },
+   "encena": {
+    "sentido": "fato",
+    "passos": [
+     {
+      "faz": "mostra",
+      "na": "quatro"
+     }
+    ]
+   }
+  },
+  {
+   "bloco": "prova",
+   "shot": "wide",
+   "interior": "escritorio",
+   "who": [
+    "CHE:0:smile",
+    "KEN:0:nervous"
+   ],
+   "acao": "anda_ate",
+   "say": "O jeito é te mudar de setor, pra uma sala sem computador.",
+   "props": [
+    [
+     "kit/mesa_vazia",
+     0.0,
+     -1.2,
+     1.3,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "_susp_tela": true,
+   "_susp_ok": true,
+   "_enq_shot": "wide",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano aberto (cenario inteiro); plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)",
+    "objetos": [
+     {
+      "objeto": "kit/mesa_vazia",
+      "lugar": "MEIO, centro (objeto principal da cena)",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "encena": {
+    "sentido": "afirmativa",
+    "passos": [
+     {
+      "quem": 0,
+      "faz": "fala",
+      "na": "mudar"
+     }
+    ]
+   },
+   "cx": 0.0,
+   "cz": -0.6,
+   "d0": 12.1,
+   "d1": 11.5
+  },
+  {
+   "bloco": "escalada",
+   "shot": "two",
+   "interior": "escritorio",
+   "who": [
+    "KEN:0:sad"
+   ],
+   "props": [
+    [
+     "kit/mesa_vazia",
+     2.4,
+     0.2,
+     1.5,
+     {
+      "fixo": true
+     }
+    ],
+    [
+     "kit/relogio_parede",
+     3.6,
+     -2.0,
+     1.3,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "say": "Só uma mesa vazia, uma cadeira e um relógio na parede.",
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 8.0 m)",
+    "objetos": [
+     {
+      "objeto": "kit/mesa_vazia",
+      "lugar": "MEIO, direita (objeto principal da cena)",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
+     },
+     {
+      "objeto": "kit/relogio_parede",
+      "lugar": "MEIO, direita",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "encena": {
+    "sentido": "afirmativa",
+    "passos": [
+     {
+      "faz": "mostra",
+      "na": "mesa"
+     }
+    ]
+   },
+   "cx": 1.2,
+   "cz": 0.1,
+   "d0": 8.4,
+   "d1": 8.0
+  },
+  {
+   "bloco": "escalada",
+   "shot": "two",
+   "who": [
+    "KEN:0:sad",
+    "COL:0:suspicious"
+   ],
+   "say": "Os colegas param de falar com você até na rua.",
+   "set": "loc_cidade",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "KEN"
+    ],
+    "march": false
+   },
+   "shot_lock": true,
+   "encena": {
+    "sentido": "negativa",
+    "passos": [
+     {
+      "quem": 1,
+      "faz": "mostra",
+      "na": "param"
+     }
+    ]
+   }
+  },
+  {
+   "bloco": "escalada",
+   "shot": "close",
+   "who": [
+    "KEN:0:shock",
+    "CHE:0:smug"
+   ],
+   "text": "OIDASHI-BEYA",
+   "say": "O nome disso é oidashi-beya: sala de expulsão.",
+   "set": "loc_cidade",
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "KEN"
+    ],
+    "march": false
+   },
+   "encena": {
+    "sentido": "fato",
+    "passos": [
+     {
+      "quem": 0,
+      "faz": "mostra",
+      "na": "oidashi-beya:"
+     }
+    ]
+   },
+   "shot_lock": true,
+   "d0": 5.5,
+   "d1": 4.8,
+   "quadro_manual": true
+  },
+  {
+   "bloco": "pagamento",
+   "shot": "two",
+   "who": [
+    "CHE:0:smug",
+    "KEN:0:sad:paper"
+   ],
+   "props": [
+    [
+     "kit/caixa_papelao",
+     0.0,
+     1.0,
+     1.4,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "say": "A empresa não te demite. Ela espera você pedir pra sair.",
+   "set": "loc_cidade",
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "loc_cidade",
+    "camera": "plano medio, 2 personagens de corpo inteiro",
+    "objetos": [
+     {
+      "objeto": "kit/caixa_papelao",
+      "lugar": "FRENTE, centro (objeto principal da cena)",
+      "tela": "12% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "crowd": {
+    "n": 0,
+    "outfits": [
+     "KEN"
+    ],
+    "march": false
+   },
+   "shot_lock": true,
+   "encena": {
+    "sentido": "afirmativa",
+    "passos": [
+     {
+      "quem": 0,
+      "faz": "fala",
+      "na": "espera"
+     }
+    ]
+   }
+  },
+  {
+   "bloco": "pagamento",
+   "shot": "two",
+   "interior": "escritorio",
+   "who": [
+    "KEN:0:sad",
+    "COL:0:neutral"
+   ],
+   "say": "Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.",
+   "explica": {
+    "objeto": "kit/livro_lei",
+    "manobra": "parado",
+    "rotulos": [
+     [
+      "TRIBUNAL DE TÓQUIO",
+      "topo",
+      "tribunal"
+     ],
+     [
+      "PRESSÃO",
+      "baixo",
+      "pressão"
+     ]
+    ]
+   },
+   "encena": {
+    "sentido": "fato",
+    "passos": [
+     {
+      "faz": "mostra",
+      "na": "tribunal"
+     }
+    ]
+   }
+  },
+  {
+   "bloco": "loop",
+   "shot": "two",
+   "interior": "escritorio",
+   "who": [
+    "KEN:0:nervous",
+    "CHE:0:smug"
+   ],
+   "props": [
+    [
+     "kit/mesa_vazia",
+     1.5,
+     -0.8,
+     1.4,
+     {
+      "fixo": true
+     }
+    ]
+   ],
+   "say": "Por isso, ninguém comemora quando descobre que...",
+   "_enq_shot": "two",
+   "quadro": {
+    "local": "escritorio",
+    "camera": "plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)",
+    "objetos": [
+     {
+      "objeto": "kit/mesa_vazia",
+      "lugar": "MEIO, centro (objeto principal da cena)",
+      "tela": "32% da altura da tela",
+      "estado": "parado"
+     }
+    ]
+   },
+   "encena": {
+    "sentido": "negativa",
+    "passos": [
+     {
+      "quem": 0,
+      "faz": "mostra",
+      "na": "ninguém"
+     }
+    ]
+   },
+   "cx": 0.0,
+   "cz": -0.6,
+   "d0": 6.5,
+   "d1": 5.8,
+   "_auto_vis": 3,
+   "detalhe": true,
+   "quadro_manual": true,
+   "shot_lock": true
+  }
+ ]
+}

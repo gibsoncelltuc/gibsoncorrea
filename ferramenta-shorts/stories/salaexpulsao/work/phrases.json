@@ -1,0 +1,180 @@
+{
+ "duration": 30.024,
+ "frames30": 901,
+ "source": "silence-align (cost 0.24)",
+ "segments": [
+  [
+   0.0,
+   0.4785
+  ],
+  [
+   0.750208,
+   2.65608
+  ],
+  [
+   3.03308,
+   3.96437
+  ],
+  [
+   4.16342,
+   4.79042
+  ],
+  [
+   5.16854,
+   5.37429
+  ],
+  [
+   5.61004,
+   6.13646
+  ],
+  [
+   6.33437,
+   8.76025
+  ],
+  [
+   9.13746,
+   10.4502
+  ],
+  [
+   10.6676,
+   11.9498
+  ],
+  [
+   12.319,
+   13.2675
+  ],
+  [
+   13.569,
+   15.0622
+  ],
+  [
+   15.435,
+   17.6747
+  ],
+  [
+   18.0542,
+   19.3742
+  ],
+  [
+   19.6003,
+   20.4606
+  ],
+  [
+   20.8391,
+   21.9395
+  ],
+  [
+   22.3165,
+   23.7312
+  ],
+  [
+   24.1083,
+   26.9578
+  ],
+  [
+   27.3329,
+   27.7347
+  ],
+  [
+   27.9201,
+   29.5862
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "No Jap\u00e3o,",
+   "s": 0.0,
+   "e": 0.478
+  },
+  {
+   "text": "tem empresa que paga voc\u00ea pra n\u00e3o fazer nada.",
+   "s": 0.75,
+   "e": 2.656
+  },
+  {
+   "text": "E isso \u00e9 um castigo,",
+   "s": 3.033,
+   "e": 3.964
+  },
+  {
+   "text": "n\u00e3o um pr\u00eamio.",
+   "s": 4.163,
+   "e": 4.79
+  },
+  {
+   "text": "L\u00e1,",
+   "s": 5.169,
+   "e": 5.374
+  },
+  {
+   "text": "pra demitir,",
+   "s": 5.61,
+   "e": 6.136
+  },
+  {
+   "text": "a empresa precisa cumprir quatro exig\u00eancias da Justi\u00e7a.",
+   "s": 6.334,
+   "e": 8.76
+  },
+  {
+   "text": "O jeito \u00e9 te mudar de setor,",
+   "s": 9.137,
+   "e": 10.45
+  },
+  {
+   "text": "pra uma sala sem computador.",
+   "s": 10.668,
+   "e": 11.95
+  },
+  {
+   "text": "S\u00f3 uma mesa vazia,",
+   "s": 12.319,
+   "e": 13.268
+  },
+  {
+   "text": "uma cadeira e um rel\u00f3gio na parede.",
+   "s": 13.569,
+   "e": 15.062
+  },
+  {
+   "text": "Os colegas param de falar com voc\u00ea at\u00e9 na rua.",
+   "s": 15.435,
+   "e": 17.675
+  },
+  {
+   "text": "O nome disso \u00e9 oidashi-beya:",
+   "s": 18.054,
+   "e": 19.374
+  },
+  {
+   "text": "sala de expuls\u00e3o.",
+   "s": 19.6,
+   "e": 20.461
+  },
+  {
+   "text": "A empresa n\u00e3o te demite.",
+   "s": 20.839,
+   "e": 21.939
+  },
+  {
+   "text": "Ela espera voc\u00ea pedir pra sair.",
+   "s": 22.317,
+   "e": 23.731
+  },
+  {
+   "text": "Um tribunal de T\u00f3quio j\u00e1 chamou isso de press\u00e3o ilegal pra sair.",
+   "s": 24.108,
+   "e": 26.958
+  },
+  {
+   "text": "Por isso,",
+   "s": 27.333,
+   "e": 27.735
+  },
+  {
+   "text": "ningu\u00e9m comemora quando descobre que...",
+   "s": 27.92,
+   "e": 29.586
+  }
+ ]
+}
