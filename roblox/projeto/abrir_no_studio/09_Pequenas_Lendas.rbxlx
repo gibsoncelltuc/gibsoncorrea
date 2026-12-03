@@ -1,4 +1,4 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX132"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX131"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX129"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX134"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX133"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX131"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Little Legends / Pequenas Lendas: adote um filhote de lenda, cuide e ele cresce. Raridade vem de cuidado e tempo, não de sorteio.
 -- Núcleo: adotar, alimentar, brincar, crescer, pet seguindo o dono. Troca segura entra na próxima versão.
 local Players = game:GetService("Players")
@@ -230,7 +230,7 @@ while true do
 		end
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX130"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX132"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Troca segura (dupla confirmação e aviso de troca desigual), casa de cada jogador e fala do pet.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -490,7 +490,7 @@ Cuidou.Event:Connect(function(plr: Player, tipo: string)
 		balao(plr, txt)
 	end)
 end)
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX137"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX136"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX135"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX133"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX139"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX138"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX137"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX135"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Painel do pet (fome, alegria, nível), botões de cuidar e lista de adoção. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -613,7 +613,7 @@ Estado.OnClientEvent:Connect(function(e)
 			else Color3.fromRGB(96, 104, 122)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX134"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX136"><Properties><string name="Name">Social</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Botões de casa e de troca, e a janela da troca segura (duas confirmações, aviso de troca desigual).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

@@ -1,4 +1,4 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX124"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX123"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX122"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX126"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX125"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX124"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Heist of the Wild / Roubo Selvagem: pegue ovos no centro, leve para a base, ROUBE dos outros.
 -- Diferença: quem é roubado pode pegar o ladrão em flagrante e, se não conseguir, recebe um ovo reservado igual (seguro).
 local Players = game:GetService("Players")
@@ -348,7 +348,7 @@ while true do
 		end
 	end
 end
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX128"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX127"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX126"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX125"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX130"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX129"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX128"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX127"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Um botão de ação (pegar, roubar, entregar, flagrante), botão de velocidade e avisos. Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

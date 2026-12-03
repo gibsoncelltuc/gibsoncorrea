@@ -115,6 +115,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **CAMINHO PARA O CLAUDE MEXER NO STUDIO (03/12):** o Roblox Studio tem servidor MCP embutido (create.roblox.com/docs/studio/mcp). No Studio: Assistant > "..." > Manage MCP Servers > ligar "Enable Studio as MCP server" > em Quick connect ligar Claude Desktop e Claude Code > reiniciar o Claude. Depois, numa sessão LOCAL do Claude Code no notebook (não na nuvem), aberta na pasta do repositório: "leia roblox/RETOMAR.md e continue". Essa sessão cria partes e scripts dentro do Studio, roda o teste e lê os erros sozinha. Primeiro jogo a montar: abrir `projeto/abrir_no_studio/01_Raise_an_Alpha.rbxlx` e testar.
 
+**03/12: efeito de golpe em camadas no Flop Fighters** (`ragdoll/src/server/VFX.luau`: clarão, anel de onda de choque, faíscas, poeira, rastro no braço, tremida de câmera em `client/Tremer.client.luau`). Ideia tirada de reels de VFX que o Gibson mandou. O módulo serve para os outros jogos (pisão, poderes do +1 Aura, sustos do terror).
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

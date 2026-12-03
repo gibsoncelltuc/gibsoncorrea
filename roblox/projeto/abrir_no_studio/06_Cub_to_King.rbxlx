@@ -1,4 +1,4 @@
-<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX110"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX109"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX106"><Properties><string name="Name">Bando</string><ProtectedString name="Source"><![CDATA[--!strict
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ServerScriptService" referent="RBX112"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX111"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX108"><Properties><string name="Name">Bando</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Bando e estações. Quem anda junto (até 45 studs) se cura e corre mais; o ano tem 4 estações de 5 minutos.
 -- Script separado: apagar desliga.
 local Players = game:GetService("Players")
@@ -80,7 +80,7 @@ while true do
 		a.ch:SetAttribute("Bando", n)
 	end
 end
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX107"><Properties><string name="Name">Especie</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX109"><Properties><string name="Name">Especie</string><ProtectedString name="Source"><![CDATA[--!strict
 -- O jogador vira bicho: o corpo do avatar fica invisível e um bicho feito por código anda no lugar. A espécie muda com o nível.
 local Players = game:GetService("Players")
 
@@ -171,7 +171,7 @@ Players.PlayerAdded:Connect(function(plr)
 		end)
 	end
 end)
-]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX108"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX110"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Wild Survival: fome, sede, crescer comendo e bebendo, fugir do predador, dia e noite. Sem sangue.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -449,7 +449,7 @@ while true do
 		end
 	end
 end
-]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX114"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX113"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX112"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX111"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX116"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX115"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX114"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX113"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Barras de fome, sede e experiência, e o botão de comer/beber (toque, clique ou tecla E). Inglês e português.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")

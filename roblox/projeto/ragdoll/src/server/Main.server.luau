@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local DSS = game:GetService("DataStoreService")
 local Debris = game:GetService("Debris")
+local VFX = require(script.Parent:WaitForChild("VFX"))
 
 local Soco = Instance.new("RemoteEvent")
 Soco.Name = "Soco"
@@ -171,15 +172,11 @@ Soco.OnServerEvent:Connect(function(plr)
 		if v then
 			(v :: IntValue).Value = d.nocautes
 		end
-		local e = Instance.new("Part") -- estrelinha de impacto, sem sangue
-		e.Shape = Enum.PartType.Ball
-		e.Size = Vector3.one * 2.5
-		e.Material = Enum.Material.Neon
-		e.Color = Color3.fromRGB(255, 221, 87)
-		e.Anchored, e.CanCollide = true, false
-		e.Position = ar.Position
-		e.Parent = workspace
-		Debris:AddItem(e, 0.15)
+		VFX.golpe(ar.Position, Color3.fromRGB(255, 210, 80), d.poder / 15)
+		local braco = (ch :: Model):FindFirstChild("RightHand") or (ch :: Model):FindFirstChild("Right Arm")
+		if braco and braco:IsA("BasePart") then
+			VFX.rastro(braco, Color3.fromRGB(255, 210, 80))
+		end
 		enviar(plr)
 	end
 end)
@@ -196,16 +193,7 @@ Especial.OnServerEvent:Connect(function(plr)
 		return
 	end
 	ultimoEspecial[plr] = os.clock()
-	local onda = Instance.new("Part")
-	onda.Shape = Enum.PartType.Cylinder
-	onda.Size = Vector3.new(0.4, 44, 44)
-	onda.CFrame = CFrame.new(raiz.Position - Vector3.new(0, 2.6, 0)) * CFrame.Angles(0, 0, math.rad(90))
-	onda.Material = Enum.Material.Neon
-	onda.Color = Color3.fromRGB(129, 212, 250)
-	onda.Transparency = 0.4
-	onda.Anchored, onda.CanCollide = true, false
-	onda.Parent = workspace
-	Debris:AddItem(onda, 0.3)
+	VFX.golpe(raiz.Position - Vector3.new(0, 2.5, 0), Color3.fromRGB(129, 212, 250), 1)
 	local alvos = {}
 	for _, p in Players:GetPlayers() do
 		if p ~= plr and p.Character then
