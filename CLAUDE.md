@@ -54,16 +54,16 @@ Se a conversa for sobre Roblox: **leia primeiro `roblox/RETOMAR.md` inteiro e co
 **Branch:** claude/great-hamilton-oq9k0b
 
 **Recent commits:**
+- 96f3540 Roblox: previa em video do terror, skill remontada (10 jogos, terror, catalogo de efeitos, folhas dos reels) com zip de 27 MB
+- 84c4fb8 Roblox: jogo 10 Estudio Borrao (terror P&B com monstro original, caçada, armarios, susto), cabeca no Blender, previa de terror, skill com terror e catalogo de efeitos; reel 14 analisado
+- 0ba52f3 CLAUDE.md: nota de retomada atualizada pelo hook
+- 1f98def Roblox: skill propria (modelagem, interface, efeitos) com codigo, Blender, videos e jogos; zip de 3 MB; reel 13 analisado
 - 92ee736 Roblox: legenda da previa dos mundos corrigida
-- 79c9ad2 Roblox: mundos que se destravam com portais e baus nos jogos 1-4; previa em video; reel 12 analisado
-- 7f2aa63 Roblox: roleta com revelacao de cinema nos 9 jogos; video de previa dos efeitos; reel 11 analisado
-- bf0d2fc Roblox: katana lendaria com corte no Flop Fighters, reliquia no pedestal nos jogos 1-4, katana e pedestal no Blender; reel 10 analisado
-- e148aaf CLAUDE.md: nota de retomada atualizada pelo hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-03 11:00:12 UTC
+**Hook generated:** 2026-12-03 11:43:10 UTC
 <!-- post-compact-recovery-end -->
