@@ -123,6 +123,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12: loja no estilo dos líderes** (estudo em `projeto/LOJAS_DOS_LIDERES.md`, 3.861 itens dos 30 que mais faturam): oferta de entrada, turbo x2, boost do servidor, presente para amigo, pacotes e VIP no motor e em Flop Fighters, Roubo Selvagem e Pequenas Lendas. Cub to King e Noites das Lendas ainda sem moeda, então sem loja de Robux (só UGC).
 
+**03/12: Claude + Blender + Studio.** Blender existe neste ambiente (`/usr/bin/blender`). Modelos da onda em `projeto/modelos3d/` (gerados por `fazer_modelos.py`). Poder ONDA (tecla Q, poder 5+) no Flop Fighters via `VFX.onda` em `ragdoll/src/server/VFX.luau`; usa MeshParts de ReplicatedStorage/VFXMeshes se importados.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

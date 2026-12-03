@@ -12,8 +12,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 4 | reel/DfqHPntqHV8 | duart.hc | Aula de efeito de golpe em camadas | Não (é aula) | **Efeitos no Flop Fighters** |
 | 5 | reel/Dfk8A68qKU5 | kyr.odev | Poderes de personagem feitos com Claude + ForgeGUI no Studio | Não | Confirma a conexão do item 3 |
 | 6 | reel/DfaQGseR6-i | rapositia | Venda de itens de avatar (UGC) | Mostra saldo de 5.196 Robux e gráficos de venda | **Loja de visual nos 9 jogos** |
+| 7 | reel/DgI3-JGlF-K | yorusdevs | Onda de energia em 3D feita com Claude + Blender + Roblox Studio | Não (é técnica) | **Poder ONDA no Flop Fighters, com modelos feitos no Blender** |
 
-**Veredito geral:** dos seis, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos sete, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -73,6 +74,22 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 - **Conferido no Roblox:** item vendido no Mercado dá 30% ao criador. Vendido dentro de um jogo, dá 30% ao criador e **40% ao dono do jogo**. Criar item exige identidade verificada e taxa de 80 Robux por envio.
 - **O que entrou no projeto:** loja de visual com provador e compra dentro dos 9 jogos, e a lista de itens com o tema de cada jogo em `projeto/UGC.md`. Com item próprio vendido no próprio jogo, ficamos com 70% da venda.
 - **Quadros:** `evidencias/reel_10_ugc_rapositia.png`.
+
+## 7. Onda de energia em 3D (Claude + Blender + Roblox Studio)
+
+- **Perfil:** yorusdevs. 24/11/2026. 71 s. 25 mil visualizações. Legenda: "minha IA fez essa onda de energia para meu jogo, em 3D de verdade".
+- **O que mostra:** a combinação Claude + Blender + Roblox Studio. O Claude modela no Blender a cabeça da onda em 3D e monta no Studio o resto:
+  - uma bola branca quente atrás da cabeça;
+  - uma casca que troca de forma a cada poucos quadros;
+  - efeitos menores: anéis de choque, poeira, linhas de vento e faíscas.
+  
+  Ele fez seis ondas (energia, gelo e outras).
+- **O que entrou no projeto:**
+  - Modelos 3D feitos no Blender aqui mesmo: cabeça da onda, anel de choque e cabeça de gelo (`projeto/modelos3d/`, com prévia).
+  - Poder **ONDA** no Flop Fighters (tecla Q, a partir do poder 5). A onda atravessa a arena com núcleo branco, cabeça pulsando, rastro, faíscas, luz e anéis de choque, e derruba quem estiver no caminho.
+  - Seis tipos (energia, gelo, fogo, raio, sombra, aura), que mudam conforme o poder sobe.
+  - Usa os modelos do Blender quando estiverem importados; sem eles, monta a onda com peças simples.
+- **Quadros:** `evidencias/reel_11_onda_3d_yorusdevs.png`.
 
 ---
 

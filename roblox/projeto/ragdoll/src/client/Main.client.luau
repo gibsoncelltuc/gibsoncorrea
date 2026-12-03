@@ -75,6 +75,22 @@ local function avancar()
 	end
 end
 
+local onda = botao(
+	if PT then "ONDA (poder 5)" else "WAVE (power 5)",
+	Color3.fromRGB(255, 193, 7),
+	UDim2.new(1, -160, 1, -156),
+	UDim2.fromOffset(130, 60)
+)
+onda.TextSize = 15
+onda.Activated:Connect(function()
+	(RS:WaitForChild("Onda") :: RemoteEvent):FireServer()
+end)
+UIS.InputBegan:Connect(function(i, processado)
+	if not processado and i.KeyCode == Enum.KeyCode.Q then
+		(RS:WaitForChild("Onda") :: RemoteEvent):FireServer()
+	end
+end)
+
 local function socar()
 	avancar()
 	Soco:FireServer()

@@ -239,6 +239,40 @@ Especial.OnServerEvent:Connect(function(plr)
 	enviar(plr)
 end)
 
+-- ONDA DE ENERGIA (a partir do poder 5): atravessa a arena derrubando quem estiver no caminho. Espera de 8 s.
+-- O tipo da onda muda com o poder: energia, gelo, fogo, raio, sombra, aura.
+local OndaEv = Instance.new("RemoteEvent")
+OndaEv.Name = "Onda"
+OndaEv.Parent = RS
+local ultimaOnda: { [Player]: number } = {}
+local ORDEM = { "energia", "gelo", "fogo", "raio", "sombra", "aura" }
+OndaEv.OnServerEvent:Connect(function(plr)
+	local d, ch = dados[plr], plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not d or not raiz or d.poder < 5 or os.clock() - (ultimaOnda[plr] or 0) < 8 then
+		return
+	end
+	ultimaOnda[plr] = os.clock()
+	local tipo = ORDEM[math.min((d.poder - 5) // 3 + 1, #ORDEM)]
+	local alvos = {}
+	for _, p in Players:GetPlayers() do
+		if p ~= plr and p.Character then
+			table.insert(alvos, p.Character)
+		end
+	end
+	for _, b in bonecos:GetChildren() do
+		table.insert(alvos, b :: Model)
+	end
+	VFX.onda(raiz.CFrame * CFrame.new(0, 0.5, -3), tipo, 90, function(m)
+		local r = m:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if r and derrubar(m, raiz.CFrame.LookVector * 80 + Vector3.new(0, 50, 0)) then
+			d.nocautes += 1
+			d.moedas += math.floor((5 + d.poder * 2) * mult(plr))
+			enviar(plr)
+		end
+	end, alvos)
+end)
+
 Comprar.OnServerInvoke = function(plr: Player): any
 	local d = dados[plr]
 	if d and d.moedas >= custoPoder(d) then

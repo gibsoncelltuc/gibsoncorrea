@@ -107,4 +107,122 @@ function VFX.rastro(braco: BasePart, cor: Color3)
 	Debris:AddItem(a1, 0.3)
 end
 
+-- ---------- ONDA DE ENERGIA EM 3D ----------
+-- Combina modelo 3D (feito no Blender: projeto/modelos3d) com efeitos do Roblox, como no reel de yorusdevs.
+-- Se os modelos importados estiverem em ReplicatedStorage > VFXMeshes (MeshParts "CabecaOnda", "AnelChoque",
+-- "CabecaGelo"), eles são usados; se não, a onda é montada com peças simples e funciona igual.
+VFX.TIPOS = {
+	energia = { cor = Color3.fromRGB(255, 214, 90), cabeca = "CabecaOnda" },
+	gelo = { cor = Color3.fromRGB(160, 230, 255), cabeca = "CabecaGelo" },
+	fogo = { cor = Color3.fromRGB(255, 110, 40), cabeca = "CabecaOnda" },
+	raio = { cor = Color3.fromRGB(140, 160, 255), cabeca = "CabecaOnda" },
+	sombra = { cor = Color3.fromRGB(150, 70, 220), cabeca = "CabecaOnda" },
+	aura = { cor = Color3.fromRGB(255, 120, 200), cabeca = "CabecaOnda" },
+}
+
+local function modelo(nome: string): BasePart?
+	local pasta = RS:FindFirstChild("VFXMeshes")
+	local m = pasta and pasta:FindFirstChild(nome)
+	if m and m:IsA("BasePart") then
+		local c = m:Clone()
+		c.Anchored, c.CanCollide, c.CanQuery, c.CastShadow = true, false, false, false
+		c.Material = Enum.Material.Neon
+		return c
+	end
+	return nil
+end
+
+-- dispara a onda; quando ela passa perto de um alvo, chama aoAcertar(alvoModel). Devolve logo.
+function VFX.onda(origem: CFrame, tipo: string, alcance: number, aoAcertar: ((Model) -> ())?, alvos: { Model }?)
+	local t = VFX.TIPOS[tipo] or VFX.TIPOS.energia
+	local cor = t.cor
+	local grupo = Instance.new("Folder")
+	grupo.Name = "Onda"
+	grupo.Parent = workspace
+	-- núcleo branco quente
+	local nucleo = peca(Enum.PartType.Ball, Vector3.one * 3, origem, Color3.new(1, 1, 1))
+	nucleo.Parent = grupo
+	-- cabeça 3D (modelo do Blender ou bola de reserva)
+	local cabeca = modelo(t.cabeca) or peca(Enum.PartType.Ball, Vector3.new(5, 5, 7), origem, cor)
+	cabeca.Color = cor
+	cabeca.Transparency = 0.15
+	cabeca.Parent = grupo
+	-- rastro que fica para trás
+	local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+	a0.Position, a1.Position = Vector3.new(0, 1.6, 0), Vector3.new(0, -1.6, 0)
+	a0.Parent, a1.Parent = nucleo, nucleo
+	local rastro = Instance.new("Trail")
+	rastro.Attachment0, rastro.Attachment1 = a0, a1
+	rastro.Color = ColorSequence.new(Color3.new(1, 1, 1), cor)
+	rastro.Transparency = NumberSequence.new(0, 1)
+	rastro.LightEmission = 1
+	rastro.Lifetime = 0.35
+	rastro.WidthScale = NumberSequence.new(1, 0.2)
+	rastro.Parent = nucleo
+	-- faíscas e linhas de vento saindo da cabeça
+	local fa = Instance.new("ParticleEmitter")
+	fa.Color = ColorSequence.new(Color3.new(1, 1, 1), cor)
+	fa.LightEmission = 1
+	fa.Size = NumberSequence.new(0.6, 0)
+	fa.Lifetime = NumberRange.new(0.15, 0.35)
+	fa.Speed = NumberRange.new(10, 25)
+	fa.SpreadAngle = Vector2.new(60, 60)
+	fa.Rate = 120
+	fa.Parent = a0
+	local luz = Instance.new("PointLight")
+	luz.Color, luz.Range, luz.Brightness = cor, 22, 4
+	luz.Parent = nucleo
+
+	local acertados: { [Model]: boolean } = {}
+	task.spawn(function()
+		local dist, vel, ultimoAnel, quadro = 0, 120, 0, 0
+		local RunService = game:GetService("RunService")
+		while dist < alcance do
+			local dt = RunService.Heartbeat:Wait()
+			dist += vel * dt
+			quadro += 1
+			local cf = origem * CFrame.new(0, 0, -dist)
+			nucleo.CFrame = cf
+			-- a cabeça "pisca" de forma a cada poucos quadros, como no vídeo
+			local pulso = 1 + 0.15 * math.sin(quadro * 1.7)
+			cabeca.CFrame = cf * CFrame.new(0, 0, -1.5) * CFrame.Angles(math.rad(-90), quadro * 0.4, 0)
+			if cabeca:IsA("MeshPart") then
+				cabeca.Size = Vector3.new(4, 6, 4) * pulso
+			else
+				cabeca.Size = Vector3.new(5, 5, 7) * pulso
+			end
+			-- anéis de choque deixados no caminho
+			if dist - ultimoAnel > 9 then
+				ultimoAnel = dist
+				local anel = modelo("AnelChoque") or peca(Enum.PartType.Cylinder, Vector3.new(0.3, 4, 4), cf, cor)
+				anel.Color = cor
+				anel.CFrame = cf
+					* (
+						if anel:IsA("MeshPart")
+							then CFrame.Angles(math.rad(90), 0, 0)
+							else CFrame.Angles(0, math.rad(90), 0)
+					)
+				anel.Parent = workspace
+				sumir(anel, if anel:IsA("MeshPart") then Vector3.new(12, 1, 12) else Vector3.new(0.1, 12, 12), 0.3)
+			end
+			-- acerto
+			if aoAcertar and alvos then
+				for _, m in alvos do
+					local r = m:FindFirstChild("HumanoidRootPart") :: BasePart?
+					if r and not acertados[m] and (r.Position - cf.Position).Magnitude < 7 then
+						acertados[m] = true
+						VFX.golpe(r.Position, cor, 0.8)
+						task.spawn(aoAcertar, m)
+					end
+				end
+			end
+		end
+		VFX.golpe(nucleo.Position, cor, 1)
+		fa.Enabled = false
+		sumir(cabeca, cabeca.Size * 1.8, 0.2)
+		sumir(nucleo, Vector3.one * 8, 0.2)
+		Debris:AddItem(grupo, 0.6)
+	end)
+end
+
 return VFX
