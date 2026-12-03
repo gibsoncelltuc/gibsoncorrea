@@ -5,7 +5,7 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 ## b0: "No Japão, tem empresa que paga você pra não fazer nada."
 - LOCAL: escritorio; hora: day
 - CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)
-- PERSONAGENS: KEN na esquerda, expressao grin; CHE (empresario) na direita, expressao smug; sem multidao; acao: fala/gesto
+- PERSONAGENS: KEN na esquerda, expressao suspicious; CHE (empresario) na direita, expressao smug; sem multidao; acao: fala/gesto
 - OBJETO kit/mesa_vazia: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 1.1 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 - SOM: ding@20
 - TEXTO NA TELA: "PAGO PRA NADA" flutuando no alto, na palavra 1 da frase

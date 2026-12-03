@@ -6,22 +6,11 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Cenario: interior escritorio | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
-- Personagens principais (2): KEN (variante 0, expressao grin); CHE (variante 0, expressao smug)
+- Personagens principais (2): KEN (variante 0, expressao suspicious); CHE (variante 0, expressao smug)
 - Animacao: conversar | interacao: insiste
 - Objetos/modelos: kit/mesa_vazia
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): japao
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: escritorio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)
-- PERSONAGENS: KEN na esquerda, expressao grin; CHE (empresario) na direita, expressao smug; sem multidao; acao: fala/gesto
-- OBJETO kit/mesa_vazia: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 1.1 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
-- SOM: ding@20
-- TEXTO NA TELA: "PAGO PRA NADA" flutuando no alto, na palavra 1 da frase
-- TAKES: 1 take continuo (2.4 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
 
 ## Cena b1 - E isso é um castigo, não um prêmio.
 - Cenario: interior escritorio | luz: day | clima: limpo
@@ -32,15 +21,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: kit/relogio_parede
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): castigo, premio
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: escritorio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e relogio_parede juntos (camera a 11.5 m)
-- PERSONAGENS: KEN na esquerda, expressao shock; CHE (empresario) na direita, expressao smug; sem multidao; acao: fala/gesto
-- OBJETO kit/relogio_parede: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 3.1 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
-- TAKES: 1 take continuo (1.6 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
 
 ## Cena b2 - Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiç...
 - Cenario: interior escritorio | luz: day | clima: limpo
@@ -51,14 +31,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: kit/livro_lei
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): empresa, justica
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: estudio de explicacao (fundo azul quadriculado, sem personagens)
-- OBJETO: kit/livro_lei no centro, manobra "gira"
-- PASSOS NA TELA: NECESSIDADE -> ÚLTIMO RECURSO -> CRITÉRIO JUSTO -> CONVERSA
-- TAKES: 1 take de explicacao (3.3 s): objeto no centro do estudio, rotulos entrando nas palavras
-<!-- /FICHA -->
 
 ## Cena b3 - O jeito é te mudar de setor, pra uma sala sem computador.
 - Cenario: interior escritorio | luz: day | clima: limpo
@@ -69,15 +41,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: kit/mesa_vazia
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): jeito, sala, setor
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: escritorio; hora: day
-- CAMERA: plano aberto (cenario inteiro); plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)
-- PERSONAGENS: CHE (empresario) na esquerda, expressao smile; KEN na direita, expressao nervous; sem multidao; acao: anda_ate
-- OBJETO kit/mesa_vazia: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 1.0 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
-- TAKES: 1 take continuo (2.3 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
 
 ## Cena b4 - Só uma mesa vazia, uma cadeira e um relógio na parede.
 - Cenario: interior escritorio | luz: day | clima: limpo
@@ -88,16 +51,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: kit/mesa_vazia, kit/relogio_parede, mk/Chair_1
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cadeira, mesa, parede, relogio
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: escritorio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 8.0 m)
-- PERSONAGENS: KEN no centro, expressao sad; sem multidao; acao: fala/gesto
-- OBJETO kit/mesa_vazia: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 1.2 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
-- OBJETO kit/relogio_parede: MEIO, direita; tamanho na tela: 32% da altura da tela; estado: PARADO; 3.1 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
-- TAKES: 1 take continuo (2.5 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
 
 ## Cena b5 - Os colegas param de falar com você até na rua.
 - Cenario: loc_cidade | luz: day | clima: limpo
@@ -108,15 +61,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): colegas, falar, voce
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: loc_cidade; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
-- PERSONAGENS: KEN na esquerda, expressao sad; COL na direita, expressao suspicious; sem multidao; acao: fala/gesto
-- OBJETOS: so cenario (nenhum objeto da historia nesta cena)
-- TAKES: 1 take continuo (2.1 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
 
 ## Cena b6 - O nome disso é oidashi-beya: sala de expulsão.
 - Cenario: loc_cidade | luz: day | clima: limpo
@@ -127,16 +71,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): expulsao
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: loc_cidade; hora: day
-- CAMERA: close (rosto e ombros)
-- PERSONAGENS: KEN na esquerda, expressao shock; CHE (empresario) na direita, expressao smug; sem multidao; acao: fala/gesto
-- OBJETOS: so cenario (nenhum objeto da historia nesta cena)
-- TEXTO NA TELA: "OIDASHI-BEYA" numa placa atras dos personagens, na palavra 1 da frase
-- TAKES: 1 take continuo (1.9 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
 
 ## Cena b7 - A empresa não te demite. Ela espera você pedir pra sair.
 - Cenario: loc_cidade | luz: day | clima: limpo
@@ -147,17 +81,6 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: kit/caixa_papelao
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): empresa
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: loc_cidade; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
-- PERSONAGENS: CHE (empresario) na esquerda, expressao smug; KEN na direita, expressao sad, segura paper; sem multidao; acao: fala/gesto
-- OBJETO kit/caixa_papelao: FRENTE, centro (objeto principal da cena); tamanho na tela: 12% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.9 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
-- TAKES: 2 takes (troca de angulo a cada ~1.4 s, sem corte seco):
-  - take 1 (20.8-22.2 s): gira 12 graus para a direita, camera mais baixa, olhando um pouco de baixo
-  - take 2 (22.2-23.6 s): mesmo angulo
-<!-- /FICHA -->
 
 ## Cena b8 - Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.
 - Cenario: interior escritorio | luz: day | clima: limpo
@@ -168,21 +91,13 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): pressao, toquio, tribunal
 - RISCOS: nenhum
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: estudio de explicacao (fundo azul quadriculado, sem personagens)
-- OBJETO: kit/livro_lei no centro, manobra "parado"
-- PASSOS NA TELA: -
-- TAKES: 1 take de explicacao (2.7 s): objeto no centro do estudio, rotulos entrando nas palavras
-<!-- /FICHA -->
 
 ## Cena b9 - Por isso, ninguém comemora quando descobre que...
 - Cenario: interior escritorio | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 1 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto
-- Personagens principais (2): KEN (variante 0, expressao grin); CHE (variante 0, expressao smug)
-- Animacao: comemorar | interacao: pular
+- Personagens principais (2): KEN (variante 0, expressao suspicious); CHE (variante 0, expressao smug)
+- Animacao: conversar | interacao: o outro se aproxima
 - Objetos/modelos: kit/mesa_vazia
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
@@ -201,7 +116,7 @@ kit/caixa_papelao | b7 | pronto | conferir na folha de contato se le bem; se par
 
 ## Video inteiro
 - Objeto heroi: kit/mesa_vazia | grandes momentos: - | planos abertos: 0 | mistura: close 8% | medio 89% | aberto 0% | detalhe 3%
-- Interacoes: b0 insiste, b1 vai ate o outro, b3 susto, b5 aproxima-se, b6 empurrar, b7 avanca e o outro recua, b9 pular
+- Interacoes: b0 insiste, b1 vai ate o outro, b3 susto, b5 aproxima-se, b6 empurrar, b7 avanca e o outro recua, b9 o outro se aproxima
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar
@@ -210,13 +125,3 @@ kit/caixa_papelao | b7 | pronto | conferir na folha de contato se le bem; se par
 - Defeito em poucas cenas e narracao igual: corrija o beats.json e `./refazer.sh salaexpulsao bN bM` (so essas cenas).
 - Mudou narracao, ferramenta ou muitas cenas: `./refazer_tudo.sh salaexpulsao` (render completo).
 - Personagem cortado: tire gente do "who" ou use "shot": "group". Cena vazia: confira "who". Objeto fora do quadro: ponha em "props" com x entre -2 e 2. Luz estourada: "hora"/"clima" na cena.
-<!-- FICHA -->
-
-### FICHA TECNICA DA CENA (lugar, camera, personagens, objetos, efeitos, texto)
-- LOCAL: escritorio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 11.5 m)
-- PERSONAGENS: KEN na esquerda, expressao nervous; CHE (empresario) na direita, expressao smug; sem multidao; acao: fala/gesto
-- OBJETO kit/mesa_vazia: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 1.1 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
-- TAKES: 1 take continuo (2.1 s), a camera desliza devagar do enquadramento inicial ao final
-<!-- /FICHA -->
-

@@ -285,4 +285,5 @@ grep -q "a volta do detalhe (camera saindo do objeto) era reprovada no gate" qa_
 grep -q "som que nao existe ('boing') derrubava o audio" mkvideo.py || f "sfx inexistente derruba o audio do video"
 # ---- marca de pronto: so' vale a da v13 (DONE vazio de versao antiga = refazer) ----
 grep -q 'grep -q "^motor v13" stories/$id/DONE' run_queue.sh && grep -q 'echo "motor v13' make_video.sh || f "DONE antigo faria a fila pular video que precisa ser refeito na v13"
+grep -q "(ninguem|nunca|nao|nem|jamais)" mkvideo.py || f "frase negada (ninguem comemora) faz os bonecos comemorarem (sala de expulsao 03/12)"
 [ $ok = 0 ] && echo "TESTE DA FERRAMENTA: OK" || { echo "TESTE DA FERRAMENTA: FALHOU"; exit 1; }
