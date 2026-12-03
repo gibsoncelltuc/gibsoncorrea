@@ -35,6 +35,12 @@ caixa((3.4, 3.2, zb + 0.05), (2.6, 1.6, 0.08), CINZA); caixa((3.4, 3.2, zb + 0.0
 caixa((-1.9, 3.5, zb + 0.05), (1.2, 1.6, 0.06), '#d8282f'); caixa((-1.9, 3.5, zb + 0.08), (0.5, 0.5, 0.04), BRANCO)
 # divisorias de baia nas laterais
 for sx in (-1, 1): caixa((sx * 11.5, 0.75, zb + 3.0), (0.1, 1.5, 4.0), '#9fb4c8'); caixa((sx * 11.5, 1.52, zb + 3.0), (0.14, 0.06, 4.0), CINZA)
+# teto com luminarias (sala fechada: nada de ceu aparecendo)
+caixa((0, H + 0.1, zb + D / 2), (W + 0.6, 0.2, D), '#eeeeea')
+luz(True)
+for lx in (-10, -5, 0, 5, 10):
+    for lz in (2.0, 6.0, 10.0): caixa((lx, H - 0.02, zb + lz), (2.4, 0.04, 0.5), '#fbfbff')
+luz(False)
 fim(0.01)
 
 # ---------------- mesa com computador ----------------

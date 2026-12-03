@@ -8,7 +8,7 @@ b0 | interior escritorio | two | 2 | conversar, INTERAGEM: insiste | kit/mesa_va
 b1 | interior escritorio | group | 2 | reagir, INTERAGEM: vai ate o outro | kit/relogio_parede | - | -
 b2 | interior escritorio | two | 2 | conversar, INTERAGEM: aproxima-se | kit/livro_lei | book | -
 b3 | interior escritorio | group | 2 | anda_ate, INTERAGEM: susto | kit/mesa_vazia | - | -
-b4 | interior escritorio | two | 1 | conversar | kit/mesa_vazia, kit/relogio_parede, mk/Chair_1 | - | -
+b4 | interior escritorio | two | 1 | conversar | kit/mesa_vazia, kit/cadeira_escritorio, kit/relogio_parede, mk/Chair_1 | - | -
 b5 | interior rua_toquio | two | 2 | conversar, INTERAGEM: avanca e o outro recua | - | - | -
 b6 | interior rua_toquio | close | 2 | reagir, INTERAGEM: empurrar, batalha | - | - | -
 b7 | interior rua_toquio | two | 2 | conversar, INTERAGEM: o outro se aproxima, batalha | kit/caixa_papelao | paper | -

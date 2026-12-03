@@ -7,7 +7,7 @@
 - Roupas: {'KEN': 'camisa social branca, gravata azul, calca escura (salaryman)', 'CHE': 'terno escuro e oculos', 'COL': 'terno escuro e gravata'}
 - Cenario real: escritorio moderno com carpete, baias, computadores, janela com persiana e predios; a sala de expulsao: mesa vazia, cadeira, relogio de parede
 - Objetos: ['mesa vazia', 'relogio de parede', 'caixa de papelao', 'livro da lei trabalhista', 'computador']
-- Cenarios usados no video: interior escritorio, loc_cidade
+- Cenarios usados no video: interior escritorio, interior rua_toquio, interior tribunal
 - PROIBIDO pela epoca (a ferramenta bloqueia): barril, caixote de madeira, canhao antigo, caravela, carro antigo, carro dos anos 50, carroca, castical, encouracado, escudo, feno/espantalho, fragata a vela, galera a remo, lampiao, navio a vapor, navio a vapor de guerra, navio a vela, tambor de guerra
 - Proibido pelo roteiro: -
 

@@ -98,6 +98,7 @@
    ],
    "multidao": 0,
    "objetos": [
+    "kit/cadeira_escritorio",
     "kit/mesa_vazia",
     "kit/relogio_parede",
     "mk/Chair_1"

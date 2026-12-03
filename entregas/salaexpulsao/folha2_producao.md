@@ -24,10 +24,10 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b2 - Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiç...
 - Cenario: interior escritorio | luz: day | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
-- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
-- Personagens principais (0): - | multidao: 0 de COL
-- Animacao: -
+- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
+- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
+- Personagens principais (2): CHE (variante 0, expressao suspicious, segura book); KEN (variante 0, expressao neutral)
+- Animacao: conversar | interacao: aproxima-se
 - Objetos/modelos: kit/livro_lei
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): empresa, justica
 - RISCOS: nenhum
@@ -44,50 +44,50 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 
 ## Cena b4 - Só uma mesa vazia, uma cadeira e um relógio na parede.
 - Cenario: interior escritorio | luz: day | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
-- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
+- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
+- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
 - Personagens principais (1): KEN (variante 0, expressao sad)
 - Animacao: conversar
-- Objetos/modelos: kit/mesa_vazia, kit/relogio_parede, mk/Chair_1
+- Objetos/modelos: kit/mesa_vazia, kit/cadeira_escritorio, kit/relogio_parede, mk/Chair_1
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): cadeira, mesa, parede, relogio
 - RISCOS: nenhum
 
 ## Cena b5 - Os colegas param de falar com você até na rua.
-- Cenario: loc_cidade | luz: day | clima: limpo
+- Cenario: interior rua_toquio | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
-- Personagens principais (2): KEN (variante 0, expressao sad); COL (variante 0, expressao suspicious) | multidao: 0 de COL
-- Animacao: conversar | interacao: aproxima-se
+- Personagens principais (2): KEN (variante 0, expressao sad); COL (variante 0, expressao suspicious) | multidao: 0 de COL/JUI
+- Animacao: conversar | interacao: avanca e o outro recua
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): colegas, falar, voce
 - RISCOS: nenhum
 
 ## Cena b6 - O nome disso é oidashi-beya: sala de expulsão.
-- Cenario: loc_cidade | luz: day | clima: limpo
+- Cenario: interior rua_toquio | luz: day | clima: limpo
 - Camera: close = close no rosto; empurra devagar
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
-- Personagens principais (2): KEN (variante 0, expressao shock); CHE (variante 0, expressao smug) | multidao: 0 de COL
-- Animacao: reagir | interacao: empurrar
+- Personagens principais (2): KEN (variante 0, expressao shock); CHE (variante 0, expressao smug) | multidao: 0 de COL/JUI
+- Animacao: reagir | interacao: empurrar | grande momento (efeito + som, sem tiro)
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): expulsao
 - RISCOS: nenhum
 
 ## Cena b7 - A empresa não te demite. Ela espera você pedir pra sair.
-- Cenario: loc_cidade | luz: day | clima: limpo
-- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s + CLOSE NO OBJETO no meio da cena (vai e volta)
-- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto | no meio: desliza ate o objeto (close), segura ~1,5 s e volta
-- Personagens principais (2): CHE (variante 0, expressao smug); KEN (variante 0, expressao sad, segura paper) | multidao: 0 de COL
-- Animacao: conversar | interacao: avanca e o outro recua
+- Cenario: interior rua_toquio | luz: day | clima: limpo
+- Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
+- Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
+- Personagens principais (2): CHE (variante 0, expressao smug); KEN (variante 0, expressao sad, segura paper) | multidao: 0 de COL/JUI
+- Animacao: conversar | interacao: o outro se aproxima | grande momento (efeito + som, sem tiro)
 - Objetos/modelos: kit/caixa_papelao
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): empresa
 - RISCOS: nenhum
 
 ## Cena b8 - Um tribunal de Tóquio já chamou isso de pressão ilegal pra sair.
-- Cenario: interior escritorio | luz: day | clima: limpo
+- Cenario: interior tribunal | luz: day | clima: limpo
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 2 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto -> leve direita, perto
-- Personagens principais (0): - | multidao: 0 de COL
-- Animacao: -
+- Personagens principais (2): JUI (variante 0, expressao neutral); KEN (variante 0, expressao sad)
+- Animacao: conversar | interacao: discutir
 - Objetos/modelos: -
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): pressao, toquio, tribunal
 - RISCOS: nenhum
@@ -97,7 +97,7 @@ Coordenadas de cada cena para modelagem, animacao e camera, com os RISCOS que o 
 - Camera: two = plano medio nos dois; camera empurra devagar e muda de angulo a cada ~2 s
 - Takes: 1 take(s) de ~1,8 s, deslizando de um para o outro: 3/4 pela esquerda, mais alto e aberto
 - Personagens principais (2): KEN (variante 0, expressao suspicious); CHE (variante 0, expressao smug)
-- Animacao: comemorar | interacao: pular
+- Animacao: conversar | interacao: cochichar
 - Objetos/modelos: kit/mesa_vazia
 - CONFERIR NA FOLHA DE CONTATO (o que a narracao cita tem que aparecer): -
 - RISCOS: nenhum
@@ -110,13 +110,14 @@ Objeto | Cenas | Situacao | O que fazer
 kit/mesa_vazia | b0, b3, b4, b9 | pronto (HEROI: aparece em close) | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/relogio_parede | b1, b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/livro_lei | b2 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
+kit/cadeira_escritorio | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 mk/Chair_1 | b4 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 kit/caixa_papelao | b7 | pronto | conferir na folha de contato se le bem; se parecer caixote, refazer com formas.py
 
 
 ## Video inteiro
-- Objeto heroi: kit/mesa_vazia | grandes momentos: - | planos abertos: 0 | mistura: close 8% | medio 89% | aberto 0% | detalhe 3%
-- Interacoes: b0 insiste, b1 vai ate o outro, b3 susto, b5 aproxima-se, b6 empurrar, b7 avanca e o outro recua, b9 pular
+- Objeto heroi: kit/mesa_vazia | grandes momentos: b6, b7 | planos abertos: 0 | mistura: close 8% | medio 87% | aberto 0% | detalhe 5%
+- Interacoes: b0 insiste, b1 vai ate o outro, b2 aproxima-se, b3 susto, b5 avanca e o outro recua, b6 empurrar, b7 o outro se aproxima, b8 discutir, b9 cochichar
 - RISCOS GERAIS: nenhum
 
 ## RESUMO: 0 risco(s) em aberto - pode renderizar

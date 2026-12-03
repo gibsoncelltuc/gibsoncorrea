@@ -33,7 +33,8 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 - CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e mesa_vazia juntos (camera a 8.0 m)
 - PERSONAGENS: KEN no centro, expressao sad; sem multidao; acao: fala/gesto
 - OBJETO kit/mesa_vazia: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 1.0 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
-- OBJETO kit/relogio_parede: MEIO, direita; tamanho na tela: 32% da altura da tela; estado: PARADO; 3.1 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
+- OBJETO kit/cadeira_escritorio: MEIO, direita; tamanho na tela: 32% da altura da tela; estado: PARADO; 1.8 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
+- OBJETO kit/relogio_parede: MEIO, esquerda; tamanho na tela: 32% da altura da tela; estado: PARADO; 3.1 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 
 ## b5: "Os colegas param de falar com você até na rua."
 - LOCAL: rua_toquio; hora: day

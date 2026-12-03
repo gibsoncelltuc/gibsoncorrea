@@ -10,7 +10,7 @@ b0 | simples | interior escritorio | two | KEN, CHE | - | mesa_vazia | - | No Ja
 b1 | simples | interior escritorio | group | KEN, CHE | - | relogio_parede | - | E isso é um castigo, não um prêmio.
 b2 | simples | interior escritorio | two | CHE, KEN | - | livro_lei | - | Lá, pra demitir, a empresa precisa cumprir quatro exigências da Justiç
 b3 | simples | interior escritorio | group | CHE, KEN | - | mesa_vazia | - | O jeito é te mudar de setor, pra uma sala sem computador.
-b4 | simples | interior escritorio | two | KEN | - | mesa_vazia, relogio_parede, Chair_1 | - | Só uma mesa vazia, uma cadeira e um relógio na parede.
+b4 | simples | interior escritorio | two | KEN | - | cadeira_escritorio, mesa_vazia, relogio_parede, Chair_1 | - | Só uma mesa vazia, uma cadeira e um relógio na parede.
 b5 | simples | interior rua_toquio | two | KEN, COL | - | - | - | Os colegas param de falar com você até na rua.
 b6 | chave | interior rua_toquio | close | KEN, CHE | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O nome disso é oidashi-beya: sala de expulsão.
 b7 | chave | interior rua_toquio | two | CHE, KEN | - | caixa_papelao | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | A empresa não te demite. Ela espera você pedir pra sair.
@@ -29,12 +29,12 @@ N | Etapa | O que confere | Estado | Proximo passo
 6 | Estilo e enquadramento | autoajuste de luz/cor e ajuste de camera de cada tomada | FEITO | 
 7 | Gates | camera OK, todas as tomadas OK, estilo OK | FEITO | 
 8 | Storyboard e grade de acoes | video inteiro em quadros + 1 quadro no instante de cada acao | FEITO | 
-9 | Revisao escrita e aprovacao | uma linha por frase conferindo com a folha 3 e com o quadro da pesquisa | FEITO | 
-10 | Render | todos os quadros renderizados nesta versao das folhas | FEITO | 
-11 | Montagem e som | trechos + voz + musica + efeitos; volume normalizado | FEITO | 
-12 | Conferencia | conferir.sh sem falha e folha de contato olhada | FEITO | 
-13 | Auditoria das acoes | 1 quadro do mp4 em cada palavra de acao | PENDENTE | bash auditar_acoes.sh local salaexpulsao <mp4>
+9 | Revisao escrita e aprovacao | uma linha por frase conferindo com a folha 3 e com o quadro da pesquisa | PENDENTE | ./aprovar_storyboard.sh salaexpulsao
+10 | Render | todos os quadros renderizados nesta versao das folhas | REFAZER (a etapa anterior mudou) | 
+11 | Montagem e som | trechos + voz + musica + efeitos; volume normalizado | REFAZER (a etapa anterior mudou) | 
+12 | Conferencia | conferir.sh sem falha e folha de contato olhada | REFAZER (a etapa anterior mudou) | ./conferir.sh salaexpulsao
+13 | Auditoria das acoes | 1 quadro do mp4 em cada palavra de acao | BLOQUEADO (etapa anterior pendente) | bash auditar_acoes.sh local salaexpulsao <mp4>
 14 | Entrega | mp4 original 1080x1920 enviado; commit e push | BLOQUEADO (etapa anterior pendente) | 
 
-**Etapa atual:** 13. Auditoria das acoes
+**Etapa atual:** 9. Revisao escrita e aprovacao
 

@@ -8,7 +8,8 @@
   "luz_base": "day",
   "cenarios": [
    "interior escritorio",
-   "loc_cidade"
+   "interior rua_toquio",
+   "interior tribunal"
   ],
   "cenarios_trocados": [
    [
@@ -47,6 +48,8 @@
   "kit/mesa_vazia",
   "kit/relogio_parede",
   "kit/room_escritorio",
+  "kit/room_rua_toquio",
+  "kit/room_tribunal",
   "mk/Chair_1"
  ],
  "pesquisa_visual": {
