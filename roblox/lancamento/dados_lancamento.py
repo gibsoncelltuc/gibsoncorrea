@@ -111,7 +111,7 @@ JOGOS = [
       dpt="Os besouros querem a sua horta! Ponha GNOMOS-TORRE na trilha! 🍄\n• Gnomo Atirador, Girassol Laser, Gnomo Mago, Abóbora Bomba e Gnomo Rei\n• Ondas, chefes e o BESOURO REI\n• Modo infinito e desafio diário com amigos\nDefesa de torre, tower defense e estratégia.",
       den="The beetles want your garden! Place GNOME TOWERS on the path! 🍄\n• Shooter Gnome, Laser Sunflower, Wizard Gnome, Pumpkin Bomb and Gnome King\n• Waves, bosses and the BEETLE KING\n• Endless mode and daily challenge with friends\nA tower defense and strategy game.",
       kw='tower defense, TD, waves, strategy, defesa de torre, gnomo'),
- dict(n=18, id='duelo', pasta='18_Duelo_Relampago', genero='Tiro > Duelo', cor=(90, 220, 255), foco=0.42,
+ dict(n=18, id='duelo', pasta='18_Duelo_Relampago', genero='Tiro > Duelo', cor=(90, 220, 255), foco=0.2,
       icone=('1v1', '1v1'), pt='Duelo Relâmpago 1v1', en='Flash Duel 1v1', emoji='🎯',
       sub=('arena de tinta', 'paint arena'),
       dpt="1 contra 1 numa arena de NEON. Quem fizer 5 pontos vence! 🎯\n• Lançadores de tinta, cobertura, pulo duplo e deslizar\n• Ranque: Bronze até Liga Trovão\n• Pagar nunca dá vantagem: só visuais\nDuelo 1v1, tiro em arena, competitivo e PvP.",

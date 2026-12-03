@@ -27,7 +27,7 @@ def _render_8(nome, quadros):  # igual ao render() da fazer_previa.py, com 8 amo
 def render(nome, quadros):
     sc = bpy.context.scene; sc.view_settings.exposure = EXPO.get(nome, -0.9)
     _render_8(nome, quadros)
-EXPO = {'j5_luz': -0.5, 'j8_duelo': -0.1, 'j9_ladeira': -0.6, 'j3_vila': -0.5}
+EXPO = {'j5_luz': -0.5, 'j8_duelo': 0.2, 'j9_ladeira': -0.6, 'j3_vila': -0.5}
 
 def cone(nome, r1, r2, h, pos, m, rot=(0, 0, 0), v=24):
     bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=h, location=pos, rotation=rot)
@@ -668,10 +668,12 @@ def cena_duelo():
     chave(azul, 150, rotation_euler=(0, 0, R(180))); chave(azul, 156, rotation_euler=(0, 0, R(0)))
     c, t = camera((0, -26, 6), (0, 0, 3), 26)
     for f in range(1, 101, 4):
-        p = pa(f); c.location = p + V((3, -7.5, 5.5)); t.location = p + V((0, 12, 3))
+        p = pa(f); c.location = p + V((4, -11, 9)); t.location = p + V((0, 10, 1))  # terceira pessoa alta: vê a arena, não as costas
         c.keyframe_insert('location', frame=f); t.keyframe_insert('location', frame=f)
-    chave(c, 104, location=(26, -8, 13)); chave(t, 104, location=(1, 0, 2)); chave(c, 148, location=(24, -2, 12)); chave(t, 148, location=(0, 2, 2))
-    chave(c, 152, location=(8, -3, 5)); chave(t, 152, location=(8, -12, 3.5)); chave(c, N, location=(8, -5, 4.8)); chave(t, N, location=(8, -12, 3.6))
+    chave(c, 104, location=(12, -2, 11)); chave(t, 104, location=(-2, 10, 2.5)); chave(c, 126, location=(3, 5, 7.5)); chave(t, 126, location=(-4, 14, 3))
+    chave(c, 148, location=(2.5, 6, 7)); chave(t, 148, location=(-4, 14, 2.5))  # close no acerto
+    chave(c, 152, location=(8, -1, 6.5)); chave(t, 152, location=(8, -12, 3)); chave(c, N, location=(8, -2.5, 6)); chave(t, N, location=(8, -12, 3.2))
+    lv = luz_ponto((8, -6, 7), (0.6, 0.85, 1), 0, 1); chave(lv.data, 149, energy=0); chave(lv.data, 152, energy=1500)  # luz da vitória
     for o in (c, t):
         for fc in o.animation_data.action.fcurves:
             for kp in fc.keyframe_points:
