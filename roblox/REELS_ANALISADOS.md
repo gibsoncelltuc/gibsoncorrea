@@ -16,8 +16,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 8 | reel/DfxTJEuyX99 | drcintas | Pacote aberto de skills de desenvolvimento de jogos para agentes de IA | Não (é ferramenta grátis) | **Skills instaladas no projeto; salvamento corrigido com elas** |
 | 9 | reel/Dfuxg5SCIh1 | ropilotai | Ponte que se constrói sozinha, com efeitos e luz de cinema | Não (é demonstração da ferramenta Ropilot) | **Luz de cinema e "construção mágica" nos 9 jogos** |
 | 10 | reel/Dfaw3GfGQcd | yorusdevs | Da foto para uma espada 3D de Roblox, com IA | Não (é técnica) | **Katana lendária no Flop Fighters e relíquia no pedestal nos jogos 1 a 4** |
+| 11 | reel/Dfe1AVct7Ro | jaosalgado_ | Roleta de picaretas com revelação de cinema, feita com Claude no Studio | Não (jogo em desenvolvimento) | **Roleta com revelação lendária nos 9 jogos** |
 
-**Veredito geral:** dos dez, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos onze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -148,6 +149,26 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
     - Katana Lendária (+1 Aura);
     - Espátula de Ouro (Rei do Bairro).
 - **Quadros:** `evidencias/reel_13_espada_3d_yorusdevs.png`.
+
+## 11. Roleta com revelação de cinema (jaosalgado_)
+
+- **Perfil:** jaosalgado_ (brasileiro). 08/11/2026. 29 s. 16 mil visualizações, 642 curtidas. Legenda: "Claude Code + Roblox Studio, animação e sistema de spin perfeitos". O jogo está em desenvolvimento (ID 94926987975653).
+- **O que mostra:**
+  - Uma roleta de picaretas: a fita de cartões com moldura por raridade corre e desacelera.
+  - No prêmio raro, a tela fica vermelha com lua cheia.
+  - Uma minhoca de luz sai do chão e sobe em espiral; cai um raio de luz e aparece "WORM PICKAXE" com a raridade.
+- **O que não mostra:** ganho nem jogo publicado.
+- **O que entrou no projeto (nos 9 jogos):** roleta da sorte (`Giro.server.luau` e `Giro.client.luau`).
+  - **Como funciona:**
+    - 1 giro grátis a cada 4 horas e pacote de 3 giros por Robux;
+    - lendário garantido a cada 50 giros;
+    - o servidor sorteia; a tela só anima.
+  - **Prêmios:** moedas (nos jogos 1 a 5, 8 e 9) e auras que ficam no personagem: rastro azul, gelo, raio, fogo e celestial. Elas são salvas e o jogador escolhe qual usar.
+  - **Revelação por raridade:**
+    - Raro e Épico: clarão e nome pulando.
+    - Lendário e Mítico: cena de cinema com tela tingida, faixas pretas, câmera girando, serpente de luz saindo do chão, raio de luz e nome gigante.
+- **Prévia em vídeo:** `projeto/previas/previa_efeitos.mp4` (construção mágica, katana e roleta). Foi feita no Blender com o mesmo desenho do código, porque o Roblox não roda no servidor da nuvem.
+- **Quadros:** `evidencias/reel_14_roleta_animacao_jaosalgado.png`.
 
 ---
 

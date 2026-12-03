@@ -131,6 +131,12 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12/2026, reel 10 (espada 3D):** `modelos3d/fazer_armas.py` gera Katana e Pedestal. No Flop Fighters, a katana fica no pedestal da arena; com poder 4 o jogador puxa e ganha o CORTE (tecla E, remote `Corte`, salvo em `dados.katana`). No motor, `Reliquia.server.luau` põe uma relíquia por jogo: depois do 1º renascimento, dá `MultReliquia` 1,5, salvo no DataStore `reliquia_v1_<Id>`.
 
+**03/12/2026, reel 11 (roleta):** a roleta da sorte entrou nos 6 projetos.
+- `Giro.server.luau`: DataStore `giro_v1`, remotes `Giro` e `EstadoGiro`, bindable `DarGiros`. O atributo `ProdutoGiros` é lido pelas lojas; em sobrevivência e terror, quem processa a compra é o próprio Giro (`CUIDA_DO_RECIBO`).
+- `Giro.client.luau`: a fita de prêmios e a cena de cinema.
+- Falta o ID do produto "3 giros" (`PRODUTO_GIROS = 0`).
+- Vídeos de prévia: `projeto/previas/fazer_previa.py` (Blender). Gravação real só no Studio do Gibson.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

@@ -55,6 +55,11 @@ MPS.ProcessReceipt = function(info)
 	if not plr then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
+	local sss = game:GetService("ServerScriptService")
+	if info.ProductId ~= 0 and info.ProductId == sss:GetAttribute("ProdutoGiros") then -- 3 giros da roleta
+		(sss:WaitForChild("DarGiros") :: BindableEvent):Fire(plr, 3)
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
 	for nome, id in PRODUTOS do
 		if id ~= 0 and id == info.ProductId then
 			if nome == "Turbo" then
