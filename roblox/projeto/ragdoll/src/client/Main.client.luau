@@ -91,6 +91,38 @@ UIS.InputBegan:Connect(function(i, processado)
 	end
 end)
 
+local katana = botao(
+	if PT then "CORTE (E)" else "SLASH (E)",
+	Color3.fromRGB(40, 110, 230),
+	UDim2.new(1, -212, 1, -230),
+	UDim2.fromOffset(130, 60)
+)
+katana.TextSize = 15
+local function cortar()
+	if plr:GetAttribute("Katana") then
+		avancar()(RS:WaitForChild("Corte") :: RemoteEvent):FireServer()
+	end
+end
+katana.Activated:Connect(cortar)
+UIS.InputBegan:Connect(function(i, processado)
+	if not processado and i.KeyCode == Enum.KeyCode.E then
+		cortar()
+	end
+end)
+local function verKatana()
+	katana.Visible = plr:GetAttribute("Katana") == true
+end
+plr:GetAttributeChangedSignal("Katana"):Connect(verKatana)
+verKatana()
+task.spawn(function()
+	local aviso = RS:WaitForChild("AvisoKatana") :: RemoteEvent
+	aviso.OnClientEvent:Connect(function(precisa: number)
+		info.Text = if PT
+			then "A katana só sai com poder " .. precisa .. "!"
+			else "You need power " .. precisa .. " to pull the katana!"
+	end)
+end)
+
 local function socar()
 	avancar()
 	Soco:FireServer()

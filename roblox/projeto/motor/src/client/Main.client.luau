@@ -193,6 +193,21 @@ Fala.OnClientEvent:Connect(function(txt: string)
 	end)
 end)
 
+task.spawn(function()
+	local aviso = RS:WaitForChild("AvisoReliquia", 30) :: RemoteEvent?
+	if aviso then
+		aviso.OnClientEvent:Connect(function(txt: string)
+			balao.Text = txt
+			balao.TextTransparency = 0
+			balao.TextStrokeTransparency = 0.4
+			task.delay(2.5, function()
+				TweenService:Create(balao, TweenInfo.new(0.6), { TextTransparency = 1, TextStrokeTransparency = 1 })
+					:Play()
+			end)
+		end)
+	end
+end)
+
 Estado.OnClientEvent:Connect(function(e)
 	moedas.Text = curto(e.moedas) .. " " .. L(Cfg.Moeda)
 	renda.Text = "+"

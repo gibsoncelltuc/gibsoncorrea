@@ -36,8 +36,9 @@ local function gravar(store: any, chave: string, valor: any)
 	error("falha ao salvar " .. chave)
 end
 
-type Dados = { moedas: number, poder: number, nocautes: number }
+type Dados = { moedas: number, poder: number, nocautes: number, katana: boolean? }
 local dados: { [Player]: Dados } = {}
+local empunhar: (Model) -> () -- definida na parte da katana
 
 -- loja: multiplicador (VIP, turbo, boost do servidor) e entrada de moedas compradas
 local function mult(plr: Player): number
@@ -289,6 +290,268 @@ OndaEv.OnServerEvent:Connect(function(plr)
 	end, alvos)
 end)
 
+-- KATANA LENDÁRIA (como o reel "da foto para espada"): fica cravada num pedestal na arena.
+-- A partir do poder 4, o jogador puxa a espada (fica salva) e ganha o CORTE (tecla E): meia-lua que derruba
+-- quem estiver na frente. Modelo e pedestal vêm do Blender (ReplicatedStorage/VFXMeshes: Katana, Pedestal);
+-- sem eles, são montados com peças. O brilho, a aura e o corte são efeitos do Roblox, nunca do modelo.
+local PODER_KATANA = 4
+local AZUL = Color3.fromRGB(90, 170, 255)
+local function malha(nome: string): BasePart?
+	local pasta = RS:FindFirstChild("VFXMeshes")
+	local m = pasta and pasta:FindFirstChild(nome)
+	return if m and m:IsA("BasePart") then m:Clone() else nil
+end
+local function bloco(
+	pai: Instance,
+	forma: Enum.PartType,
+	tam: Vector3,
+	cf: CFrame,
+	cor: Color3,
+	mat: Enum.Material?
+): Part
+	local p = Instance.new("Part")
+	p.Shape, p.Size, p.CFrame, p.Color = forma, tam, cf, cor
+	p.Material = mat or Enum.Material.SmoothPlastic
+	p.Anchored = true
+	p.Parent = pai
+	return p
+end
+-- espada montada com peças, com a ponta em -Y (cabo em cima) a partir de "base" (a guarda)
+local function espadaDePecas(pai: Instance, base: CFrame, escala: number): BasePart
+	local e = escala
+	local guarda = bloco(
+		pai,
+		Enum.PartType.Cylinder,
+		Vector3.new(0.12, 0.9, 0.9) * e,
+		base * CFrame.Angles(0, 0, math.rad(90)),
+		Color3.fromRGB(220, 170, 60),
+		Enum.Material.Metal
+	)
+	bloco(
+		pai,
+		Enum.PartType.Block,
+		Vector3.new(0.45, 5.2, 0.1) * e,
+		base * CFrame.new(0, -2.66 * e, 0),
+		Color3.fromRGB(215, 225, 240),
+		Enum.Material.Metal
+	)
+	bloco(
+		pai,
+		Enum.PartType.Block,
+		Vector3.new(0.28, 1.9, 0.28) * e,
+		base * CFrame.new(0, 1.0 * e, 0),
+		Color3.fromRGB(25, 35, 90),
+		Enum.Material.Fabric
+	)
+	return guarda
+end
+
+local pedestal = Instance.new("Model")
+pedestal.Name = "PedestalKatana"
+local PED = CFrame.new(0, 0, -78)
+local pm = malha("Pedestal")
+if pm then
+	pm.Anchored = true
+	pm.Size *= 5 / pm.Size.Y
+	pm.CFrame = PED * CFrame.new(0, pm.Size.Y / 2, 0)
+	pm.Parent = pedestal
+else
+	for i, r in { 13, 10.5, 8 } do
+		bloco(
+			pedestal,
+			Enum.PartType.Cylinder,
+			Vector3.new(1.6, r * 2, r * 2),
+			PED * CFrame.new(0, 0.8 + (i - 1) * 1.6, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(225, 230, 240),
+			Enum.Material.Marble
+		)
+	end
+	for k = 0, 3 do
+		local a = math.rad(45 + k * 90)
+		local pos = PED * CFrame.new(math.cos(a) * 6, 0, math.sin(a) * 6)
+		bloco(
+			pedestal,
+			Enum.PartType.Cylinder,
+			Vector3.new(11, 1.2, 1.2),
+			pos * CFrame.new(0, 10.3, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(40, 100, 230),
+			Enum.Material.SmoothPlastic
+		)
+		bloco(
+			pedestal,
+			Enum.PartType.Ball,
+			Vector3.one * 1.6,
+			pos * CFrame.new(0, 16.3, 0),
+			Color3.fromRGB(230, 180, 60),
+			Enum.Material.Metal
+		)
+	end
+	bloco(
+		pedestal,
+		Enum.PartType.Block,
+		Vector3.new(4, 2.4, 4),
+		PED * CFrame.new(0, 6, 0),
+		Color3.fromRGB(225, 230, 240),
+		Enum.Material.Marble
+	)
+end
+-- espada cravada: ponta para baixo, entrando no bloco do meio
+local exibida: BasePart
+local km = malha("Katana")
+if km then
+	km.Anchored = true
+	km.Size *= 9 / km.Size.Y
+	km.CFrame = PED * CFrame.new(0, 7.2 + km.Size.Y * 0.28, 0) * CFrame.Angles(0, 0, math.rad(180))
+	km.Parent = pedestal
+	exibida = km
+else
+	exibida = espadaDePecas(pedestal, PED * CFrame.new(0, 12.5, 0), 1.6)
+end
+-- aura e luz feitas no Roblox
+local aura = Instance.new("ParticleEmitter")
+aura.Color = ColorSequence.new(AZUL, Color3.new(1, 1, 1))
+aura.LightEmission = 1
+aura.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(1, 0) })
+aura.Transparency = NumberSequence.new(0.2, 1)
+aura.Lifetime = NumberRange.new(0.8, 1.4)
+aura.Rate = 30
+aura.Speed = NumberRange.new(1, 3)
+aura.SpreadAngle = Vector2.new(180, 180)
+aura.Parent = exibida
+local luz = Instance.new("PointLight")
+luz.Color = AZUL
+luz.Range = 22
+luz.Brightness = 3
+luz.Parent = exibida
+local placa = Instance.new("BillboardGui")
+placa.Size = UDim2.fromOffset(260, 46)
+placa.StudsOffset = Vector3.new(0, 9, 0)
+placa.Parent = exibida
+local tp = Instance.new("TextLabel")
+tp.Size = UDim2.fromScale(1, 1)
+tp.BackgroundTransparency = 1
+tp.Font = Enum.Font.FredokaOne
+tp.TextScaled = true
+tp.TextColor3 = Color3.fromRGB(180, 220, 255)
+tp.TextStrokeTransparency = 0.3
+tp.Text = "KATANA LENDÁRIA • " .. PODER_KATANA .. "+"
+tp.Parent = placa
+pedestal.Parent = workspace
+
+-- a espada aparece na mão de quem já puxou (cópia leve, só visual)
+empunhar = function(ch: Model)
+	local mao = ch:FindFirstChild("RightHand") or ch:FindFirstChild("Right Arm")
+	if not mao or not mao:IsA("BasePart") or ch:FindFirstChild("KatanaNaMao") then
+		return
+	end
+	local m = Instance.new("Model")
+	m.Name = "KatanaNaMao"
+	local base = mao.CFrame
+		* CFrame.new(0, -mao.Size.Y / 2, 0)
+		* CFrame.Angles(math.rad(-90), 0, 0)
+		* CFrame.new(0, 0.6, 0)
+		* CFrame.Angles(0, 0, math.rad(180))
+	local guarda: BasePart
+	local k = malha("Katana")
+	if k then
+		k.Size *= 4.2 / k.Size.Y
+		k.CFrame = base
+		k.Parent = m
+		guarda = k
+	else
+		guarda = espadaDePecas(m, base, 0.7)
+	end
+	for _, p in m:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.Anchored, p.CanCollide, p.Massless = false, false, true
+			if p ~= guarda then
+				local w = Instance.new("WeldConstraint")
+				w.Part0, w.Part1 = guarda, p
+				w.Parent = p
+			end
+		end
+	end
+	local w = Instance.new("WeldConstraint")
+	w.Part0, w.Part1 = mao, guarda
+	w.Parent = guarda
+	m.Parent = ch
+end
+
+local prompt = Instance.new("ProximityPrompt")
+prompt.ActionText = "Puxar a espada"
+prompt.ObjectText = "Katana Lendária"
+prompt.HoldDuration = 1.2
+prompt.MaxActivationDistance = 16
+prompt.RequiresLineOfSight = false
+prompt.Parent = exibida
+local Aviso = Instance.new("RemoteEvent")
+Aviso.Name = "AvisoKatana"
+Aviso.Parent = RS
+prompt.Triggered:Connect(function(plr)
+	local d = dados[plr]
+	if not d or not plr.Character then
+		return
+	end
+	if d.poder < PODER_KATANA then
+		Aviso:FireClient(plr, PODER_KATANA)
+		return
+	end
+	if not d.katana then
+		d.katana = true
+		plr:SetAttribute("Katana", true)
+		VFX.golpe(exibida.Position, AZUL, 1)
+	end
+	empunhar(plr.Character)
+end)
+
+local CorteEv = Instance.new("RemoteEvent")
+CorteEv.Name = "Corte"
+CorteEv.Parent = RS
+local ultimoCorte: { [Player]: number } = {}
+CorteEv.OnServerEvent:Connect(function(plr)
+	local d, ch = dados[plr], plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if
+		not d
+		or not d.katana
+		or not raiz
+		or (ch :: Model):GetAttribute("Caido")
+		or os.clock() - (ultimoCorte[plr] or 0) < 1.1
+	then
+		return
+	end
+	ultimoCorte[plr] = os.clock()
+	local raio = 16 + math.min(d.poder, 30) * 0.3
+	VFX.corte(raiz.CFrame, AZUL, raio)
+	local alvos: { Model } = {}
+	for _, p in Players:GetPlayers() do
+		if p ~= plr and p.Character then
+			table.insert(alvos, p.Character)
+		end
+	end
+	for _, b in bonecos:GetChildren() do
+		table.insert(alvos, b :: Model)
+	end
+	local n = 0
+	for _, m in alvos do
+		local r = m:FindFirstChild("HumanoidRootPart")
+		if r and r:IsA("BasePart") then
+			local para = r.Position - raiz.Position
+			-- só quem está na frente (cone de uns 140 graus) e dentro do alcance
+			if para.Magnitude < raio and raiz.CFrame.LookVector:Dot(para.Unit) > 0.35 then
+				if derrubar(m, para.Unit * 70 + Vector3.new(0, 45, 0)) then
+					n += 1
+				end
+			end
+		end
+	end
+	if n > 0 then
+		d.nocautes += n
+		d.moedas += math.floor(n * (6 + d.poder * 2) * mult(plr))
+		enviar(plr)
+	end
+end)
+
 Comprar.OnServerInvoke = function(plr: Player): any
 	local d = dados[plr]
 	if d and d.moedas >= custoPoder(d) then
@@ -325,8 +588,16 @@ Players.PlayerAdded:Connect(function(plr)
 	if type(v) == "table" then
 		d.moedas, d.poder, d.nocautes =
 			tonumber(v.moedas) or 0, math.max(1, tonumber(v.poder) or 1), tonumber(v.nocautes) or 0
+		d.katana = v.katana == true
 	end
 	dados[plr] = d
+	plr:SetAttribute("Katana", d.katana == true)
+	plr.CharacterAdded:Connect(function(ch)
+		if d.katana then
+			task.wait(0.5)
+			empunhar(ch)
+		end
+	end)
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
 	local k = Instance.new("IntValue")

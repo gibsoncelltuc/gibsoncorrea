@@ -129,6 +129,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12/2026, acabamento de cinema (reel 9):** `Cinema.server.luau` (luz, névoa, bloom, raios, cor, foco e nuvens, com clima por jogo) e `Construir.luau` (peças brilhantes voam e encaixam; a peça real não se move) entraram nos 6 projetos. Lote, bicho novo, casa e base nascem "se construindo". O gerador põe a luz Future no Lighting do .rbxlx. A névoa duplicada que existia em motor/terror foi tirada.
 
+**03/12/2026, reel 10 (espada 3D):** `modelos3d/fazer_armas.py` gera Katana e Pedestal. No Flop Fighters, a katana fica no pedestal da arena; com poder 4 o jogador puxa e ganha o CORTE (tecla E, remote `Corte`, salvo em `dados.katana`). No motor, `Reliquia.server.luau` põe uma relíquia por jogo: depois do 1º renascimento, dá `MultReliquia` 1,5, salvo no DataStore `reliquia_v1_<Id>`.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

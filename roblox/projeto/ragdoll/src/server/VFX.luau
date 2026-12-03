@@ -225,4 +225,38 @@ function VFX.onda(origem: CFrame, tipo: string, alcance: number, aoAcertar: ((Mo
 	end)
 end
 
+-- CORTE DE KATANA: meia-lua azul brilhante na frente do jogador, faíscas e linhas de vento.
+-- O brilho é feito aqui, no Roblox, e não no modelo 3D (lição do reel "da foto para espada").
+function VFX.corte(cf: CFrame, cor: Color3, raio: number)
+	local n = 9
+	for i = 0, n - 1 do
+		local a = math.rad(-70 + i * (140 / (n - 1)))
+		local seg = peca(
+			Enum.PartType.Block,
+			Vector3.new(0.25, 0.35 + 0.5 * math.sin(math.pi * i / (n - 1)), raio * 0.32),
+			cf * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -raio * 0.6) * CFrame.Angles(0, math.rad(90), math.rad(12)),
+			if i % 3 == 0 then Color3.new(1, 1, 1) else cor
+		)
+		seg.Transparency = 1
+		task.delay(i * 0.012, function()
+			seg.Transparency = 0.05
+			sumir(seg, seg.Size * Vector3.new(0.2, 0.4, 1.6), 0.28)
+		end)
+	end
+	local a = Instance.new("Attachment")
+	a.WorldCFrame = cf * CFrame.new(0, 0, -raio * 0.6)
+	a.Parent = workspace.Terrain
+	local f = Instance.new("ParticleEmitter")
+	f.Color = ColorSequence.new(cor, Color3.new(1, 1, 1))
+	f.LightEmission = 1
+	f.Size = NumberSequence.new(0.35, 0)
+	f.Lifetime = NumberRange.new(0.2, 0.4)
+	f.Speed = NumberRange.new(18, 34)
+	f.SpreadAngle = Vector2.new(70, 20)
+	f.Enabled = false
+	f.Parent = a
+	f:Emit(26)
+	Debris:AddItem(a, 0.6)
+end
+
 return VFX

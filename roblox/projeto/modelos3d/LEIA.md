@@ -19,3 +19,17 @@ Também em `.obj`, se o importador pedir.
 Sem esse passo a onda também funciona, montada com peças simples do Roblox. Com os modelos, fica com a forma do vídeo.
 
 Para mudar a forma: editar `fazer_modelos.py` e rodar `blender -b -P fazer_modelos.py`.
+
+## Katana e pedestal (reel "da foto para espada")
+
+Feitos em `fazer_armas.py` (`blender -b -P fazer_armas.py`). Prévia em fundo branco: `previa_armas.png`.
+
+| Arquivo | O que é |
+|---|---|
+| `Katana.fbx` | Katana com lâmina curva, guarda dourada e cabo amarrado |
+| `Pedestal.fbx` | Pedestal de três degraus com quatro colunas azuis e bloco onde a espada fica cravada |
+
+Seguem a lição do reel: uma peça por arquivo e nada de fumaça ou brilho no modelo. A aura, a luz e o corte são efeitos do Roblox.
+
+Para usar: importar os dois `.fbx` e pôr os MeshParts em **ReplicatedStorage > VFXMeshes** com os nomes `Katana` e `Pedestal`.
+Entram no Flop Fighters (katana na arena) e no +1 Aura Legends (relíquia). Sem a importação, os dois jogos montam a espada e o pedestal com peças.

@@ -266,6 +266,7 @@ local function rendaPorSegundo(plr: Player): number
 	end
 	r *= 1 + d.renascimentos * Cfg.BonusRenascer
 	r *= ((plr:GetAttribute("Mult") :: number?) or 1) * ((plr:GetAttribute("MultVip") :: number?) or 1) -- talentos e outros bônus externos
+	r *= (plr:GetAttribute("MultReliquia") :: number?) or 1 -- relíquia do pedestal (Reliquia.server.luau)
 	local p = passeCache[plr]
 	if p and p.dobro then
 		r *= 2

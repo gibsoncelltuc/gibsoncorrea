@@ -15,8 +15,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 7 | reel/DgI3-JGlF-K | yorusdevs | Onda de energia em 3D feita com Claude + Blender + Roblox Studio | Não (é técnica) | **Poder ONDA no Flop Fighters, com modelos feitos no Blender** |
 | 8 | reel/DfxTJEuyX99 | drcintas | Pacote aberto de skills de desenvolvimento de jogos para agentes de IA | Não (é ferramenta grátis) | **Skills instaladas no projeto; salvamento corrigido com elas** |
 | 9 | reel/Dfuxg5SCIh1 | ropilotai | Ponte que se constrói sozinha, com efeitos e luz de cinema | Não (é demonstração da ferramenta Ropilot) | **Luz de cinema e "construção mágica" nos 9 jogos** |
+| 10 | reel/Dfaw3GfGQcd | yorusdevs | Da foto para uma espada 3D de Roblox, com IA | Não (é técnica) | **Katana lendária no Flop Fighters e relíquia no pedestal nos jogos 1 a 4** |
 
-**Veredito geral:** dos nove, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos dez, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -124,6 +125,29 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
     - na casa (Pequenas Lendas);
     - na base (Roubo Selvagem).
 - **Quadros:** `evidencias/reel_12_ponte_cinema_ropilotai.png`.
+
+## 10. Da foto para uma espada 3D (yorusdevs)
+
+- **Perfil:** yorusdevs (o mesmo da onda de energia). 06/11/2026. 39 s. 30 mil visualizações, 716 curtidas. Legenda: "da foto para uma espada de Roblox com IA", com #claude e #ai3d.
+- **O que ensina:** a foto é o passo mais importante, porque a IA de 3D copia a imagem.
+  - A IA não lê intenção: foto ruim dá modelo "mais ou menos".
+  - Uma peça por foto (a espada sozinha, o pedestal sozinho), em fundo branco liso.
+  - Tirar a "mágica" da foto: sem fumaça, faísca ou aura brilhando, porque a IA transforma tudo isso em caroços sólidos.
+  - Depois, no Roblox, monta a cena: katana cravada num pedestal azul, e o boneco com a espada dando um corte azul brilhante.
+  - No fim, divulga o vídeo completo, em que fez 232 modelos 3D com IA.
+- **O que não mostra:** ganho nem jogo publicado.
+- **O que entrou no projeto:**
+  - **Katana e pedestal modelados no Blender** pela mesma regra: peças separadas, sem brilho no modelo (`projeto/modelos3d/fazer_armas.py`, prévia `previa_armas.png`).
+  - **Flop Fighters, katana lendária:**
+    - fica cravada no pedestal da arena, com aura e luz azuis feitas no Roblox;
+    - a partir do poder 4, o jogador segura E para puxar a espada; ela fica salva e aparece na mão;
+    - ganha o golpe **CORTE** (tecla E ou botão): uma meia-lua azul que derruba todos à frente e dá moedas.
+  - **Jogos 1 a 4, relíquia no pedestal:** um objeto lendário gira sobre um pedestal perto do início. Depois do 1º renascimento, o jogador pega a relíquia, que vai para a mão, fica salva e dá **+50% de renda para sempre**. Cada jogo tem a sua:
+    - Presa do Alfa (Raise an Alpha);
+    - Tridente do Kraken (Catch the Kraken);
+    - Katana Lendária (+1 Aura);
+    - Espátula de Ouro (Rei do Bairro).
+- **Quadros:** `evidencias/reel_13_espada_3d_yorusdevs.png`.
 
 ---
 
