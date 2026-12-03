@@ -103,6 +103,8 @@ return {
 	},
 	-- Preencha os ids depois de criar os itens no Creator Hub (0 = desligado). Nada de sorteio pago.
 	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- loja de visual: IDs dos itens de avatar (UGC) vendidos no jogo. Vazio = loja escondida.
+	Avatar = {},
 	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
 	Codigos = { WELCOME = 10, BRASIL = 10 },
 	Produtos = { Moedas0 = 0, Moedas1 = 0, Moedas2 = 0, Moedas3 = 0, Moedas4 = 0, Moedas5 = 0 }, -- pacotes: 10, 60 e 400 minutos de renda

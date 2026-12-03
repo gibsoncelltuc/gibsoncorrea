@@ -11,8 +11,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 3 | reel/Dd89quGSfAE | sandeshyaar | IA conectada ao Roblox Studio criando e publicando um jogo | Não (mostra a ferramenta) | **A conexão do Claude com o Studio** |
 | 4 | reel/DfqHPntqHV8 | duart.hc | Aula de efeito de golpe em camadas | Não (é aula) | **Efeitos no Flop Fighters** |
 | 5 | reel/Dfk8A68qKU5 | kyr.odev | Poderes de personagem feitos com Claude + ForgeGUI no Studio | Não | Confirma a conexão do item 3 |
+| 6 | reel/DfaQGseR6-i | rapositia | Venda de itens de avatar (UGC) | Mostra saldo de 5.196 Robux e gráficos de venda | **Loja de visual nos 9 jogos** |
 
-**Veredito geral:** nenhum dos cinco mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos seis, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -63,6 +64,15 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 - **O que mostra:** "parte 2 de fazer habilidades no meu Roblox (Claude + ForgeGUI MCP)": um boneco solta uma explosão de energia e um raio azul num mapa de teste.
 - **O que entrou no projeto:** confirma o caminho do item 3 e a ideia dos efeitos do item 4.
 - **Quadros:** linha de baixo de `evidencias/reel_08_09_vfx_duarthc_kyrodev.png`.
+
+## 6. Venda de itens de avatar (UGC)
+
+- **Perfil:** rapositia (rapozitia). 07/11/2026. 58 s. 62 mil visualizações, 3,9 mil curtidas. Legenda: "FIZ 10K+ ROBUX VENDENDO UGC NO ROBLOX?!".
+- **O que mostra:** um avatar com bigode e roupa de época; o Mercado do Roblox com itens de Minion; os dados de venda de um item ("Silkie Shoulder Pet"): mapa de países (EUA na frente, Brasil em segundo), gráficos diários e um saldo de 5.196 Robux.
+- **O que confere:** é o único dos links com algo parecido com prova. 10 mil Robux valem uns US$ 38 no saque, e o saldo que aparece (5.196) vale uns US$ 20.
+- **Conferido no Roblox:** item vendido no Mercado dá 30% ao criador. Vendido dentro de um jogo, dá 30% ao criador e **40% ao dono do jogo**. Criar item exige identidade verificada e taxa de 80 Robux por envio.
+- **O que entrou no projeto:** loja de visual com provador e compra dentro dos 9 jogos, e a lista de itens com o tema de cada jogo em `projeto/UGC.md`. Com item próprio vendido no próprio jogo, ficamos com 70% da venda.
+- **Quadros:** `evidencias/reel_10_ugc_rapositia.png`.
 
 ---
 

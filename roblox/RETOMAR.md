@@ -119,6 +119,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **Links de vídeo que o Gibson manda:** analisar quadro a quadro (Firecrawl influencers-club + HCTI com `<video>` e canvas), salvar a folha em `evidencias/`, registrar em `roblox/REELS_ANALISADOS.md` e aplicar no projeto o que for útil.
 
+**03/12: loja de visual (UGC) nos 9 jogos** (`LojaAvatar.server.luau`/`.client.luau` em cada projeto): provar e comprar itens de avatar dentro do jogo; dono do jogo ganha 40% de qualquer item vendido nele. Falta a lista de IDs dos itens; ideias por jogo em `projeto/UGC.md`.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---
