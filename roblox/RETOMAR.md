@@ -117,6 +117,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12: efeito de golpe em camadas no Flop Fighters** (`ragdoll/src/server/VFX.luau`: clarão, anel de onda de choque, faíscas, poeira, rastro no braço, tremida de câmera em `client/Tremer.client.luau`). Ideia tirada de reels de VFX que o Gibson mandou. O módulo serve para os outros jogos (pisão, poderes do +1 Aura, sustos do terror).
 
+**Links de vídeo que o Gibson manda:** analisar quadro a quadro (Firecrawl influencers-club + HCTI com `<video>` e canvas), salvar a folha em `evidencias/`, registrar em `roblox/REELS_ANALISADOS.md` e aplicar no projeto o que for útil.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

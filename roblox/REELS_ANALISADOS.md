@@ -1,0 +1,71 @@
+# Reels analisados: o resultado de todos os links
+
+Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de quadros estão em `roblox/evidencias/`. Os números (visualizações, curtidas) vêm do Instagram no dia da análise.
+
+## Resumo
+
+| # | Link | Perfil | O que é | Prova de ganho? | O que aproveitamos |
+|---|---|---|---|---|---|
+| 1 | reel/DeWLsJIRTBn | notlovelo (Andrew Lo) | Propaganda do site Rebirth e do estúdio Unbox Games | Não | Nada de técnico; serviu de alerta |
+| 2 | reel/De2uYHAsusk | cubzyforge | Propaganda da ForgeGUI ("US$ 3.000 em 24h") | Não | Possível uso para ícone, miniatura e modelos 3D |
+| 3 | reel/Dd89quGSfAE | sandeshyaar | IA conectada ao Roblox Studio criando e publicando um jogo | Não (mostra a ferramenta) | **A conexão do Claude com o Studio** |
+| 4 | reel/DfqHPntqHV8 | duart.hc | Aula de efeito de golpe em camadas | Não (é aula) | **Efeitos no Flop Fighters** |
+| 5 | reel/Dfk8A68qKU5 | kyr.odev | Poderes de personagem feitos com Claude + ForgeGUI no Studio | Não | Confirma a conexão do item 3 |
+
+**Veredito geral:** nenhum dos cinco mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+
+---
+
+## 1. Rebirth e Unbox Games (o primeiro link)
+
+- **Perfil:** Andrew Lo (@notlovelo), com @aberrationtechnolgies. 12/10/2026. 654 mil reproduções, 35 mil curtidas, 246 comentários. Legenda "lock in ez".
+- **O que mostra (22 s, 35 cortes):** programação de madrugada; o site Rebirth ("faça jogos de Roblox sem programar"); joias, carros de luxo, barco, balada; um app de corretora com US$ 228 mil e um perfil cheio de itens raros.
+- **O que não mostra:** painel de ganhos, extrato de saque, nome de jogo faturando.
+- **Comentários mais curtidos:** "holy larp" (é teatro), "o Roblox fica com 80%, por que mentir?".
+- **Conferido:** o próprio site do Rebirth diz que todos os jogos feitos nele somaram 5 milhões de Robux, uns US$ 19 mil no total, para 236 mil usuários. Andrew Lo aparece no site do estúdio como "Social Media Marketer".
+- **Veredito:** funil de venda de assinatura (US$ 8,99 a 29,99 por mês) e de serviço do estúdio.
+- **Quadros:** `evidencias/reel_quadros_01` a `05`.
+
+## 2. ForgeGUI ("US$ 3.000 em 24h")
+
+- **Perfil:** cubzyforge. 23/10/2026. 13,6 s. 34,5 mil visualizações, 1 mil curtidas.
+- **O que mostra:** o site ForgeGUI com chat de IA (vários modelos, inclusive Claude), pedido de "miniatura de Steal a Brainrot", bonecos 3D, ícone gerado e dois jogos rodando.
+- **O que não mostra:** nenhuma prova dos US$ 3.000.
+- **Conferido:** plano grátis com créditos; pagos de US$ 6 a 200 por mês (outubro de 2026). O que se gera no plano grátis pode ficar público no catálogo deles. Há um tópico no Reddit chamando de golpe (não verifiquei o que alega).
+- **Veredito:** propaganda. Pode servir para arte (ícone, miniatura, modelo 3D), testando só o plano grátis.
+- **Quadros:** `evidencias/reel_06_forgegui_cubzyforge.png`.
+
+## 3. IA criando o jogo dentro do Studio
+
+- **Perfil:** sandeshyaar (Sandesh Agrawal). 01/10/2026. 65 s. 194 mil visualizações, 8,6 mil curtidas, 2,5 mil comentários. Legenda "Make Roblox games using AI".
+- **O que mostra:** um app de IA que diz "estou vendo o seu Studio", cria projeto, escreve scripts, monta mapa (um jogo de fuga com obstáculos) e o jogo é publicado e liberado ao público.
+- **Conferido no site do Roblox:** o Studio tem um servidor de conexão para IA embutido desde março de 2026, e o Roblox lista **Claude Desktop e Claude Code** como compatíveis. Com ele, o Claude cria peças e scripts, roda o teste e lê os erros sozinho.
+- **O que entrou no projeto:** o passo a passo para ligar isso está no `RETOMAR.md`:
+  1. No Studio: Assistant > "..." > Manage MCP Servers > Enable Studio as MCP server > Quick connect: Claude.
+  2. Abrir o Claude Code no notebook (não na nuvem), na pasta do projeto.
+- **Quadros:** `evidencias/reel_07_ia_no_studio_sandeshyaar.png`.
+
+## 4. Efeito de golpe em camadas (aula)
+
+- **Perfil:** duart.hc (brasileiro). 12/11/2026. 47 s. 32 mil visualizações, 1,5 mil curtidas.
+- **O que ensina:** um golpe bonito é feito de camadas simples sincronizadas: carga, raios, rastro no braço, clarão, anel 3D que cresce (onda de choque), chão e câmera. Também vende a ideia de fazer efeitos para clientes de fora do Brasil.
+- **O que entrou no projeto:** módulo de efeitos no Flop Fighters (`projeto/ragdoll/src/server/VFX.luau`):
+  - clarão, anel de onda de choque, faíscas e poeira em cada soco;
+  - rastro no braço;
+  - tremida de câmera em quem está perto;
+  - efeito maior conforme o poder do jogador.
+- **Outra forma de ganhar:** vender efeitos e sistemas para estúdios de fora já está no catálogo como uma das 10 formas validadas.
+- **Quadros:** linha de cima de `evidencias/reel_08_09_vfx_duarthc_kyrodev.png`.
+
+## 5. Poderes feitos com Claude no Studio
+
+- **Perfil:** kyr.odev. 10/11/2026. 11,5 s. 171 mil visualizações, 4,8 mil curtidas. Legenda: "adicionei habilidades no personagem", com #claude e #forgegui.
+- **O que mostra:** "parte 2 de fazer habilidades no meu Roblox (Claude + ForgeGUI MCP)": um boneco solta uma explosão de energia e um raio azul num mapa de teste.
+- **O que entrou no projeto:** confirma o caminho do item 3 e a ideia dos efeitos do item 4.
+- **Quadros:** linha de baixo de `evidencias/reel_08_09_vfx_duarthc_kyrodev.png`.
+
+---
+
+## Para os próximos links
+
+Para cada link novo, uma linha entra no resumo e uma seção é escrita aqui: dados, quadros, o que mostra, o que não mostra, conferência e o que entrou no projeto.
