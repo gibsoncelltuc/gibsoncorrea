@@ -17,6 +17,22 @@ local okStore, Store = pcall(function()
 	return DSS:GetDataStore("lendas_v1")
 end)
 
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
 -- cada lenda muda a regra da noite
 local LENDAS = {
 	{
@@ -206,9 +222,12 @@ end
 Players.PlayerAdded:Connect(function(plr)
 	carga[plr] = 0
 	if okStore then
-		pcall(function()
+		local okCarga = pcall(function()
 			recorde[plr] = tonumber(Store:GetAsync("u" .. plr.UserId)) or 0
 		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
 	end
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
@@ -220,9 +239,11 @@ Players.PlayerAdded:Connect(function(plr)
 end)
 Players.PlayerRemoving:Connect(function(plr)
 	if okStore and recorde[plr] then
-		pcall(function()
-			Store:SetAsync("u" .. plr.UserId, recorde[plr])
-		end)
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, recorde[plr])
+			end)
+		end
 	end
 	carga[plr], recorde[plr] = nil, nil
 end)

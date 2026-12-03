@@ -11,6 +11,22 @@ local ok, Store = pcall(function()
 	return DSS:GetDataStore("diario_v1_" .. Cfg.Id)
 end)
 
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
 local Aviso = Instance.new("RemoteEvent")
 Aviso.Name = "Diario"
 Aviso.Parent = RS
@@ -22,12 +38,15 @@ Players.PlayerAdded:Connect(function(plr)
 	local hoje = os.time() // 86400
 	local reg = { dia = 0, seq = 0 }
 	if ok then
-		pcall(function()
+		local okCarga = pcall(function()
 			local v = Store:GetAsync("u" .. plr.UserId)
 			if type(v) == "table" then
 				reg.dia, reg.seq = tonumber(v.dia) or 0, tonumber(v.seq) or 0
 			end
 		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
 	end
 	if reg.dia == hoje or not plr.Parent then
 		return
@@ -37,8 +56,10 @@ Players.PlayerAdded:Connect(function(plr)
 	Dar:Fire(plr, MINUTOS[reg.seq])
 	Aviso:FireClient(plr, reg.seq, MINUTOS[reg.seq])
 	if ok then
-		pcall(function()
-			Store:SetAsync("u" .. plr.UserId, reg)
-		end)
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, reg)
+			end)
+		end
 	end
 end)

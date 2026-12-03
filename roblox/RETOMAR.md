@@ -125,6 +125,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12: Claude + Blender + Studio.** Blender existe neste ambiente (`/usr/bin/blender`). Modelos da onda em `projeto/modelos3d/` (gerados por `fazer_modelos.py`). Poder ONDA (tecla Q, poder 5+) no Flop Fighters via `VFX.onda` em `ragdoll/src/server/VFX.luau`; usa MeshParts de ReplicatedStorage/VFXMeshes se importados.
 
+**03/12: skills de jogo instaladas em `.claude/skills/`** (pacote aberto gamedev-skills, Apache 2.0; licença em `.claude/skills/_gamedev-skills-licenca/`). USAR SEMPRE ao mexer nos jogos: `router` escolhe; principais `roblox-luau`, `roblox-datastores`, `roblox-networking`, `roblox-ui`, `roblox-simulator-economy`, `roblox-studio-workflow`, `game-feel`. Já aplicado: salvamento seguro nos 9 jogos (UpdateAsync com tentativas e trava `SemSave_<script>` quando o carregamento falha). Próximas auditorias com as skills: `roblox-networking` (remotes), `roblox-simulator-economy` (curvas de preço), `game-feel`.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

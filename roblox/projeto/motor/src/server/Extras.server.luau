@@ -13,6 +13,22 @@ local ok, Store = pcall(function()
 	return DSS:GetDataStore("extras_v1_" .. Cfg.Id)
 end)
 
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
 local Pedido = Instance.new("RemoteFunction")
 Pedido.Name = "Extras"
 Pedido.Parent = RS
@@ -87,9 +103,11 @@ end
 local function salvar(plr: Player)
 	local r = reg[plr]
 	if r and ok then
-		pcall(function()
-			Store:SetAsync("u" .. plr.UserId, r)
-		end)
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, r)
+			end)
+		end
 	end
 end
 
@@ -139,7 +157,7 @@ end)
 Players.PlayerAdded:Connect(function(plr)
 	local r: Reg = { talento = 0, filhotes = {}, cruzou = 0 }
 	if ok then
-		pcall(function()
+		local okCarga = pcall(function()
 			local v = Store:GetAsync("u" .. plr.UserId)
 			if type(v) == "table" then
 				r.talento = tonumber(v.talento) or 0
@@ -149,6 +167,9 @@ Players.PlayerAdded:Connect(function(plr)
 				end
 			end
 		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
 	end
 	reg[plr] = r
 	task.wait(3)

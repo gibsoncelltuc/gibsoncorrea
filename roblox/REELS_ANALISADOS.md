@@ -13,8 +13,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 5 | reel/Dfk8A68qKU5 | kyr.odev | Poderes de personagem feitos com Claude + ForgeGUI no Studio | Não | Confirma a conexão do item 3 |
 | 6 | reel/DfaQGseR6-i | rapositia | Venda de itens de avatar (UGC) | Mostra saldo de 5.196 Robux e gráficos de venda | **Loja de visual nos 9 jogos** |
 | 7 | reel/DgI3-JGlF-K | yorusdevs | Onda de energia em 3D feita com Claude + Blender + Roblox Studio | Não (é técnica) | **Poder ONDA no Flop Fighters, com modelos feitos no Blender** |
+| 8 | reel/DfxTJEuyX99 | drcintas | Pacote aberto de skills de desenvolvimento de jogos para agentes de IA | Não (é ferramenta grátis) | **Skills instaladas no projeto; salvamento corrigido com elas** |
 
-**Veredito geral:** dos sete, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos oito, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -90,6 +91,21 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
   - Seis tipos (energia, gelo, fogo, raio, sombra, aura), que mudam conforme o poder sobe.
   - Usa os modelos do Blender quando estiverem importados; sem eles, monta a onda com peças simples.
 - **Quadros:** `evidencias/reel_11_onda_3d_yorusdevs.png`.
+
+## 8. Pacote de skills de desenvolvimento de jogos
+
+- **Perfil:** drcintas (Dr. Alvaro Cintas). 15/11/2026. 30 s. 20 mil visualizações.
+- **O que é:** o pacote aberto `gamedev-skills/awesome-gamedev-agent-skills` (licença Apache 2.0). São 79 skills para 12 motores de jogo, inclusive Roblox, com um roteador que escolhe a skill certa. Cada skill foi escrita a partir da documentação oficial e conferida em 11/11/2026.
+- **O que foi instalado no projeto** (`.claude/skills/`, vale para toda sessão aberta neste repositório, inclusive no seu notebook):
+  - **Roblox (8):** programação Luau, salvamento (DataStore), interface, rede e proteção contra trapaça, personagens, física, economia de simulador e magnata, e como editar o Studio pela IA.
+  - **Ofício (11):** sensação de jogo (tremida, pausa no impacto), interface, salvamento, fases, inteligência dos inimigos, áudio, arte, câmera, geração procedural, desempenho e física.
+  - **Gêneros (3):** defesa de torre, sobrevivência e crafting, RPG.
+  - **Processo (2):** protótipo rápido e documento do jogo.
+  - O roteador e a licença também foram copiados.
+- **Primeira correção feita com elas:** pela skill de salvamento, nossos 9 jogos tinham um risco de perder progresso. Se o carregamento falhasse, o jogo começava do zero e depois **salvava o zero por cima** dos dados reais. Corrigido em todos:
+  - se não carregar, o jogo não salva por cima;
+  - a gravação usa o método mais seguro do Roblox (UpdateAsync), com até 3 tentativas.
+- **Quadros:** não foram necessários; a legenda e o repositório dizem tudo.
 
 ---
 

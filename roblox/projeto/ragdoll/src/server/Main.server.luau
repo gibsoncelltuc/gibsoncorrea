@@ -20,6 +20,22 @@ local okStore, Store = pcall(function()
 	return DSS:GetDataStore("ragdoll_v1")
 end)
 
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
 type Dados = { moedas: number, poder: number, nocautes: number }
 local dados: { [Player]: Dados } = {}
 
@@ -287,18 +303,23 @@ end
 local function salvar(plr: Player)
 	local d = dados[plr]
 	if d and okStore then
-		pcall(function()
-			Store:SetAsync("u" .. plr.UserId, d)
-		end)
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, d)
+			end)
+		end
 	end
 end
 
 Players.PlayerAdded:Connect(function(plr)
 	local v
 	if okStore then
-		pcall(function()
+		local okCarga = pcall(function()
 			v = Store:GetAsync("u" .. plr.UserId)
 		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
 	end
 	local d: Dados = { moedas = 0, poder = 1, nocautes = 0 }
 	if type(v) == "table" then

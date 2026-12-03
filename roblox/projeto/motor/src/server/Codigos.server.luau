@@ -12,6 +12,22 @@ local ok, Store = pcall(function()
 	return DSS:GetDataStore("codigos_v1_" .. Cfg.Id)
 end)
 
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
 local Resgatar = Instance.new("RemoteFunction")
 Resgatar.Name = "Resgatar"
 Resgatar.Parent = RS
@@ -34,12 +50,15 @@ end
 Players.PlayerAdded:Connect(function(plr)
 	local u = {}
 	if ok then
-		pcall(function()
+		local okCarga = pcall(function()
 			local v = Store:GetAsync("u" .. plr.UserId)
 			if type(v) == "table" then
 				u = v
 			end
 		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
 	end
 	usados[plr] = u
 	vip(plr)
@@ -79,9 +98,11 @@ Resgatar.OnServerInvoke = function(plr: Player, texto: any): any
 	u[cod] = true
 	Dar:Fire(plr, min)
 	if ok then
-		pcall(function()
-			Store:SetAsync("u" .. plr.UserId, u)
-		end)
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, u)
+			end)
+		end
 	end
 	return "ok"
 end

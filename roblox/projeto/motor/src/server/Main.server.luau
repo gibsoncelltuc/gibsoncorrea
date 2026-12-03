@@ -22,6 +22,22 @@ local okStore, Store = pcall(function()
 	return DSS:GetDataStore("save_v1_" .. Cfg.Id)
 end)
 
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
 type Dados = { moedas: number, renascimentos: number, itens: { [string]: number }, boostAte: number, visto: number }
 local dados: { [Player]: Dados } = {}
 local lotes: { [Player]: Model } = {}
@@ -293,21 +309,27 @@ local function salvar(plr: Player)
 	local d = dados[plr]
 	if d and okStore then
 		d.visto = os.time()
-		pcall(function()
-			Store:SetAsync(
-				"u" .. plr.UserId,
-				{ moedas = d.moedas, renascimentos = d.renascimentos, itens = d.itens, visto = d.visto }
-			)
-		end)
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(
+					Store,
+					"u" .. plr.UserId,
+					{ moedas = d.moedas, renascimentos = d.renascimentos, itens = d.itens, visto = d.visto }
+				)
+			end)
+		end
 	end
 end
 
 Players.PlayerAdded:Connect(function(plr)
 	local salvo
 	if okStore then
-		pcall(function()
+		local okCarga = pcall(function()
 			salvo = Store:GetAsync("u" .. plr.UserId)
 		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
 	end
 	local d = limpo(salvo)
 	dados[plr] = d
