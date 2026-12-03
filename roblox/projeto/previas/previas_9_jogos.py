@@ -306,8 +306,8 @@ def cena_vila():
     car = carro((0.9, 0.15, 0.2)); car.rotation_euler = (0, 0, R(-90))
     def cx(f): return -90 + f * 0.8
     chave(car, 1, location=(cx(1), 8.5, 0)); chave(car, N, location=(cx(N), 8.5, 0)); linear(car)
-    car2 = carro((0.2, 0.5, 0.95)); car2.rotation_euler = (0, 0, R(90))
-    chave(car2, 1, location=(60, 11.8, 0)); chave(car2, N, location=(-40, 11.8, 0)); linear(car2)
+    car2 = carro((0.2, 0.5, 0.95)); car2.rotation_euler = (0, 0, R(-90))  # mesmo sentido, à frente: nunca cruza a câmera
+    chave(car2, 1, location=(-60, 11.8, 0)); chave(car2, N, location=(-60 + 0.7 * N, 11.8, 0)); linear(car2)
     for k, (x0, cor) in enumerate(((-30, (0.95, 0.6, 0.1)), (-6, (0.5, 0.3, 0.9)), (18, (0.2, 0.75, 0.55)))):
         h, p = boneco((x0, 4.8, 0), cor, R(-90) if k != 1 else R(90))
         d = 0.08 if k != 1 else -0.08
@@ -315,7 +315,7 @@ def cena_vila():
     c, t = camera((0, 90, 30), (0, 0, 3), 26)
     chave(c, 1, location=(-6, 70, 22)); chave(c, 80, location=(10, 34, 11)); chave(t, 1, location=(0, 0, 3)); chave(t, 80, location=(4, 4, 3))
     for f in range(81, N + 1, 6):
-        chave(c, f, location=(cx(f) - 14, 24, 6.5)); chave(t, f, location=(cx(f) + 2, 6, 2.5))
+        chave(c, f, location=(cx(f) - 13, 15.5, 5.5)); chave(t, f, location=(cx(f) + 2, 5, 2.5))  # entre a rua e as palmeiras: nada na frente
     for o in (c, t):
         for fc in o.animation_data.action.fcurves:
             for kp in fc.keyframe_points:
@@ -524,7 +524,7 @@ def cena_mina():
         f0 = 152 + random.randint(0, 34); x, y = random.uniform(-14, 14), random.uniform(-8, 14)
         vis(m, f0, f0 + 14); chave(m, f0, location=(x, y, 20)); chave(m, f0 + 13, location=(x, y, 0.2))
     lz = luz_ponto((0, 2, 8), (1, 0.85, 0.4), 0, 2)
-    chave(lz.data, 149, energy=0); chave(lz.data, 151, energy=60000); chave(lz.data, 170, energy=4000)
+    chave(lz.data, 149, energy=0); chave(lz.data, 151, energy=8000); chave(lz.data, 170, energy=3000)
     for b in (ph[2], ph[3]):
         chave(b, 150, rotation_euler=(0, 0, 0)); chave(b, 156, rotation_euler=(R(180), 0, 0))
     c, t = camera((12, -22, 12), (0, 3, 2), 30)
@@ -758,7 +758,8 @@ def cena_ladeira():
     c, t = camera((0, -16, 8), (0, 10, 0), 30)
     for f in range(1, N + 1, 2):
         p = pos_verm.get(f) or pos_verm[f - 1]
-        c.location = p + V((2.5, -15, 7.5)); t.location = p + V((0, 14, -1))
+        w = math.sin(math.pi * min(1, max(0, (f - 76) / 64)))  # 76-140: vira para o capotamento do amarelo
+        c.location = p + V((2.5 + 5 * w, -15, 7.5 + 2 * w)); t.location = p + V((9 * w, 14, -1))
         c.keyframe_insert('location', frame=f); t.keyframe_insert('location', frame=f)
     render('j9_ladeira', N)
 
