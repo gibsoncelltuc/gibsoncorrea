@@ -25,7 +25,7 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 ## b3: "O comandante espanhol cortou a orelha dele com a espada."
 - LOCAL: rua de cidade (predios dos dois lados); hora: day
 - CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e ear_jar juntos (camera a 11.5 m)
-- PERSONAGENS: CAP (capitao) na esquerda, expressao angry; JEN na direita, expressao scared; sem multidao; acao: golpe
+- PERSONAGENS: CAP (capitao) na esquerda, expressao angry, segura sword; JEN na direita, expressao scared; sem multidao; acao: golpe
 - OBJETO kit/ear_jar: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 2.4 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 - EFEITO estrelinhas sobre a cabeca (susto/tontura): acima da cabeca; entra no quadro +40 da cena
 - SOM: whoosh@70

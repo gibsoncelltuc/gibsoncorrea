@@ -5,7 +5,7 @@ Cena | Plano | Luz/clima | O que aparece | Palavras-chave com efeito + som | Pal
 b0 | two | -  | placa: ORELHA = GUERRA | - | -
 b1 | two | -  | tropa | - | -
 b2 | wide | -  | tropa, mapa | - | -
-b3 | two | -  | batalha aberta com tiros | - | -
+b3 | two | -  | batalha aberta com tiros, objeto na mao | - | -
 b4 | group | -  | - | encena: fala (point) @6 (acao + som de efeito) | -
 b5 | two | -  | interior, placa: PARLAMENTO, objeto na mao | - | -
 b6 | group | -  | interior | - | -

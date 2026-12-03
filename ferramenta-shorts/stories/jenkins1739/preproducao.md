@@ -7,7 +7,7 @@ Cena | Cenario | Plano | Personagens | Acao dos personagens | Objetos em cena | 
 b0 | harbor | two | 2 | discutir, INTERAGEM: discutir | kit/ear_jar | - | -
 b1 | street | two | 14 | conversar, INTERAGEM: avanca e o outro recua | kit/ear_jar | - | -
 b2 | harbor | wide | 1 | reagir | ship, navios de guerra ao fundo, no tamanho real | - | -
-b3 | harbor | two | 2 | golpe, INTERAGEM: empurrar, batalha | kit/ear_jar | - | -
+b3 | harbor | two | 2 | golpe, INTERAGEM: empurrar, batalha | kit/ear_jar | sword | -
 b4 | harbor | group | 2 | discutir, INTERAGEM: cochichar | - | - | -
 b5 | interior pedra | two | 2 | conversar, INTERAGEM: susto | kit/ear_jar | paper | -
 b6 | interior pedra | group | 2 | conversar, INTERAGEM: cochichar | - | - | -
