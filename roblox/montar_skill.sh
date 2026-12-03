@@ -24,6 +24,9 @@ rm -rf $S/projeto_completo/previas/quadros $S/projeto_completo/abrir_no_studio
 cp REELS_ANALISADOS.md RETOMAR.md CATALOGO_ROBLOX.md LACUNAS_ROBLOX.md $S/referencias/
 rm -f $S/referencias/*.jpg
 cp evidencias/*.png $S/referencias/quadros_dos_reels/
+# os 10 jogos do estudo do top 10 (documentos; os vídeos vão no zip de cada jogo)
+mkdir -p $S/referencias/jogos_do_top10
+cp jogos_novos/ESTUDO_TOP10_DEZ2026.md jogos_novos/*/*_DOCUMENTO.md $S/referencias/jogos_do_top10/
 # skills de apoio
 for k in router roblox-luau roblox-ui roblox-datastores roblox-networking roblox-simulator-economy roblox-studio-workflow \
 	roblox-characters roblox-physics game-feel game-ui-ux game-ai audio-design camera-systems level-design procedural-gen \

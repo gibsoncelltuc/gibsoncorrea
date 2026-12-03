@@ -148,6 +148,17 @@ python3 benchmark_local.py   # referência de outros países
 - Sons: preencher a tabela `SOM` no topo do Main com IDs da Creator Store.
 - A skill foi refeita com terror, catálogo de todos os efeitos, os 10 jogos completos e as folhas dos reels. Remonte com `bash montar_skill.sh`.
 
+**03/12 — Estudo do top 10 e mais 9 jogos (um por gênero):** os arquivos estão em `jogos_novos/`.
+- `ESTUDO_TOP10_DEZ2026.md`: os 10 mais jogados em 01/12, o que eles têm em comum e quem faz o quê (Blender ou código).
+- Cada jogo tem uma pasta com `<Nome>_DOCUMENTO.md` (história, enredo, cenário, laço, raridade, dinheiro e passo a passo com a skill) e `<Nome>.mp4` (prévia no Blender).
+- Os jogos: Ninho das Nuvens, Esteira dos Esquisitos, Vila Maré, Mares de Âmbar, Quem Apagou a Luz?, Mina dos Bichinhos, Jardim em Guerra, Duelo Relâmpago, Ladeira Louca e Estúdio Borrão.
+- Os 9 novos são **só documento e prévia**: o código Luau deles ainda não foi escrito. O Estúdio Borrão já tem código.
+- Prévias:
+  - cenas: `projeto/previas/previas_9_jogos.py -- <ninho|esteira|vila|mares|luz|mina|jardim|duelo|ladeira>`;
+  - textos e vídeo: `montar_videos_jogos.py`.
+- Zips por jogo: `bash montar_skill.sh && bash montar_zips_jogos.sh` gera `entregas/<Nome>.zip`. Cada zip tem menos de 30 MB e leva vídeo, documento, estudo, script do Blender e a skill universal. Os zips não vão para o git.
+- **Próximo passo:** o Gibson escolhe qual dos 9 vira código primeiro. A sugestão é a Esteira dos Esquisitos, porque "roube um…" é o maior gasto do Brasil e já temos a base no jogo 8.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

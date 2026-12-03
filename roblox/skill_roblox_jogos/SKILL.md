@@ -28,6 +28,7 @@ Nenhum script foi rodado no Roblox Studio ao montar a skill: teste com F5 antes 
 | `jogos_prontos/` | 10 arquivos `.rbxlx` para abrir no Studio com dois cliques |
 | `blender/` | Scripts que geram os modelos (katana, pedestal, efeitos da onda e cabeça do Borrão), os FBX e as imagens de prévia |
 | `videos/` | Prévias em vídeo: construção, katana, roleta com serpente, mundos e terror, mais o script que as faz |
+| `referencias/jogos_do_top10/` | Estudo dos 10 jogos mais jogados do Roblox (dez/2026) e o documento de 10 jogos originais, um por gênero: Ninho das Nuvens, Esteira dos Esquisitos, Vila Maré, Mares de Âmbar, Quem Apagou a Luz?, Mina dos Bichinhos, Jardim em Guerra, Duelo Relâmpago, Ladeira Louca e Estúdio Borrão |
 | `referencias/` | Os 5 guias, `REELS_ANALISADOS.md`, `RETOMAR.md` e as folhas de quadros de cada reel estudado |
 | `skills_extras/` | Skills de gamedev usadas junto (veja o fim deste arquivo) |
 
@@ -43,6 +44,9 @@ Nenhum script foi rodado no Roblox Studio ao montar a skill: teste com F5 antes 
 8. **Roubo Selvagem:** roubar ovos.
 9. **Pequenas Lendas:** social, com casa que se constrói.
 10. **Estúdio Borrão:** terror P&B com monstro, inspirado no formato do reel do "TINTA".
+
+## A skill é universal
+A mesma skill monta qualquer um dos 10 gêneros. O documento de cada jogo (`referencias/jogos_do_top10/`) diz quais arquivos daqui usar, passo a passo. A prévia em vídeo de cada jogo está em `videos/previas_9_jogos.py`.
 
 ## As 12 regras que deixaram o resultado bom
 1. **Uma peça por modelo 3D.** Arma, suporte e efeito são arquivos separados.
