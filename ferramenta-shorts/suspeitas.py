@@ -21,7 +21,8 @@ for k, b in enumerate(BT):
         out.append((k, 'a frase fala de MUITA GENTE e a cena tem ' + str(len(who)) + ' pessoa(s) e nenhuma multidao'))
     TELA = r'\b(aplicativo|app|site|internet|e-?mail|tweet\w*|postou|postava|perfil|redes sociais|celular|online|computador|videogame|transmissao|ao vivo na tv|televisao)\b'
     _tem_tela = any(re.search(r'phone|tv|telao|computer|pc|laptop|monitor|screen|pong|chess_pc|tablet', str(p_[0])) for p_ in (b.get('props') or []) if isinstance(p_, list))
-    if re.search(TELA, s) and not _tem_tela and b.get('tela') is not False and not b.get('explica') and not b.get('mapa') and not b.get('_cta'):
+    _tela_neg = bool(re.search(r'\b(sem|nem|nenhum\w*|nao tem)\s+(\w+\s+)?' + TELA[2:], s))   # 03/12 'sala sem computador' = NAO por tela (achado na sala de expulsao)
+    if re.search(TELA, s) and not _tela_neg and not _tem_tela and b.get('tela') is not False and not b.get('explica') and not b.get('mapa') and not b.get('_cta'):
         out.append((k, 'a frase fala de CELULAR/INTERNET/TELA e a cena nao tem celular nem tela'))
     _cr_ok = r'candidat|hussard|infantaria|acampamento|cavalaria|regimento|marinha|plenario|todos|teceloes|homens|mil |voluntari|milicia|competidor|atleta|estadio|jogo|venceu|copa|nobel|premio|cerimonia|operarios|engenheiros|funcionarios|cientistas|comemor|festa|aplaud|assist|public|plateia|torcid|lotar|lotou|lotaram|multidao|milhares|centenas|todo mundo|mundo inteiro|cidade|povo|pais|rua|marcha|protest|fila|compr|vend|esgot|celebr|desfile|convidad|leilao|mercado|feira|jornais|imprensa|noticia|viral|rodou o mundo|eleic|urna|vot|assunto|soldad|tropa|exercito|guerra|batalha|invad|atac|frota|navios|marinheiros|tripula|dancar|danc'
     if cr > 0 and not re.search(MUITA, s) and not re.search(_cr_ok, s) and not b.get('batalha') and not b.get('emus') and not b.get('_cta') and not b.get('mapa'):
