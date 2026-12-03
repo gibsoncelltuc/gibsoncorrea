@@ -1,0 +1,4221 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4"><Item class="ReplicatedStorage" referent="RBX110"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="Folder" referent="RBX109"><Properties><string name="Name">Shared</string></Properties><Item class="ModuleScript" referent="RBX103"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Troque JOGO para publicar outro jogo com o mesmo motor.
+local JOGO = "Mercadinho" -- CrieUmBicho | Pescaria | MaisUmAnime | Mercadinho
+local jogos = script.Parent:WaitForChild("jogos")
+local cfg = require(jogos:WaitForChild(JOGO))
+cfg.Id = JOGO
+return cfg
+]]></ProtectedString></Properties></Item><Item class="Folder" referent="RBX108"><Properties><string name="Name">jogos</string></Properties><Item class="ModuleScript" referent="RBX104"><Properties><string name="Name">CrieUmBicho</string><ProtectedString name="Source"><![CDATA[-- Jogo 1 (mundo): "Raise a Wild Pack". Crie um bando de bichos selvagens que respondem.
+return {
+	Titulo = { en = "Raise an Alpha", pt = "Crie um Alfa" },
+	Moeda = { en = "Paws", pt = "Patas" },
+	Acao = { en = "Feed the pack", pt = "Alimentar o bando" },
+	Renascer = { en = "New territory", pt = "Novo território" },
+	RenascerBase = 50000, -- custo do 1o renascimento; multiplica por 4 a cada um
+	BonusRenascer = 0.5, -- +50% de renda por renascimento
+	BoostSegundos = 45, -- alimentar dobra a renda por este tempo
+	Chao = Color3.fromRGB(96, 150, 84),
+	Itens = {
+		{
+			id = "cub",
+			en = "Wolf Cub",
+			pt = "Filhote de Lobo",
+			custo = 25,
+			renda = 1,
+			cor = Color3.fromRGB(150, 150, 160),
+			tam = 2,
+		},
+		{
+			id = "fox",
+			en = "Red Fox",
+			pt = "Raposa",
+			custo = 200,
+			renda = 6,
+			cor = Color3.fromRGB(214, 110, 50),
+			tam = 2.4,
+		},
+		{
+			id = "wolf",
+			en = "Grey Wolf",
+			pt = "Lobo Cinzento",
+			custo = 1500,
+			renda = 35,
+			cor = Color3.fromRGB(110, 115, 125),
+			tam = 3,
+		},
+		{
+			id = "lynx",
+			en = "Lynx",
+			pt = "Lince",
+			custo = 9000,
+			renda = 160,
+			cor = Color3.fromRGB(196, 160, 110),
+			tam = 3.2,
+		},
+		{
+			id = "bear",
+			en = "Brown Bear",
+			pt = "Urso Pardo",
+			custo = 60000,
+			renda = 800,
+			cor = Color3.fromRGB(110, 74, 48),
+			tam = 4.5,
+		},
+		{
+			id = "lion",
+			en = "Lion",
+			pt = "Leão",
+			custo = 400000,
+			renda = 4200,
+			cor = Color3.fromRGB(222, 176, 84),
+			tam = 4.2,
+		},
+		{
+			id = "raptor",
+			en = "Raptor",
+			pt = "Raptor",
+			custo = 3000000,
+			renda = 24000,
+			cor = Color3.fromRGB(70, 140, 110),
+			tam = 4.8,
+		},
+		{
+			id = "alpha",
+			en = "Alpha Direwolf",
+			pt = "Lobo Alfa Gigante",
+			custo = 25000000,
+			renda = 150000,
+			cor = Color3.fromRGB(40, 44, 60),
+			tam = 6,
+		},
+	},
+	-- Falas curtas do bicho ao ser alimentado (sem conversa livre: mantem a idade indicada baixa).
+	Falas = {
+		en = {
+			"Thanks, boss!",
+			"More, please!",
+			"The pack is strong today.",
+			"I smell a new territory...",
+			"Awoo!",
+			"You are the best alpha.",
+		},
+		pt = {
+			"Valeu, chefe!",
+			"Quero mais!",
+			"O bando está forte hoje.",
+			"Sinto cheiro de território novo...",
+			"Auuu!",
+			"Você é o melhor alfa.",
+		},
+	},
+	-- Preencha os ids depois de criar os itens no Creator Hub (0 = desligado). Nada de sorteio pago.
+	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- loja de visual: IDs dos itens de avatar (UGC) vendidos no jogo. Vazio = loja escondida.
+	Avatar = {},
+	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
+	Codigos = { WELCOME = 10, BRASIL = 10 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	}, -- pacotes: 10, 60 e 400 minutos de renda
+}
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX105"><Properties><string name="Name">MaisUmAnime</string><ProtectedString name="Source"><![CDATA[-- Jogo 5 (Brasil): incremental de anime em português. Heróis originais, sem marca de terceiros.
+return {
+	Titulo = { en = "+1 Aura Legends", pt = "+1 Aura Lendária" },
+	Moeda = { en = "Aura", pt = "Aura" },
+	Acao = { en = "Train", pt = "Treinar" },
+	Renascer = { en = "Awaken", pt = "Despertar" },
+	RenascerBase = 50000,
+	BonusRenascer = 0.5,
+	BoostSegundos = 45,
+	Chao = Color3.fromRGB(70, 60, 110),
+	Itens = {
+		{
+			id = "i1",
+			en = "Rookie",
+			pt = "Novato",
+			custo = 25,
+			renda = 1,
+			cor = Color3.fromRGB(230, 230, 240),
+			tam = 2.0,
+		},
+		{
+			id = "i2",
+			en = "Swordsman",
+			pt = "Espadachim",
+			custo = 187,
+			renda = 5,
+			cor = Color3.fromRGB(80, 120, 220),
+			tam = 2.5,
+		},
+		{
+			id = "i3",
+			en = "Fire Mage",
+			pt = "Mago de Fogo",
+			custo = 1406,
+			renda = 31,
+			cor = Color3.fromRGB(230, 90, 50),
+			tam = 3.0,
+		},
+		{
+			id = "i4",
+			en = "Shadow Ninja",
+			pt = "Ninja das Sombras",
+			custo = 10546,
+			renda = 175,
+			cor = Color3.fromRGB(50, 50, 70),
+			tam = 3.5,
+		},
+		{
+			id = "i5",
+			en = "Thunder Monk",
+			pt = "Monge do Trovão",
+			custo = 79101,
+			renda = 983,
+			cor = Color3.fromRGB(240, 210, 70),
+			tam = 4.0,
+		},
+		{
+			id = "i6",
+			en = "Dragon Knight",
+			pt = "Cavaleiro Dragão",
+			custo = 593261,
+			renda = 5507,
+			cor = Color3.fromRGB(200, 60, 60),
+			tam = 4.5,
+		},
+		{
+			id = "i7",
+			en = "Star Sage",
+			pt = "Sábio Estelar",
+			custo = 4449462,
+			renda = 30840,
+			cor = Color3.fromRGB(150, 110, 230),
+			tam = 5.0,
+		},
+		{
+			id = "i8",
+			en = "Legend",
+			pt = "Lenda",
+			custo = 33370971,
+			renda = 172709,
+			cor = Color3.fromRGB(255, 240, 160),
+			tam = 5.5,
+		},
+	},
+	Falas = {
+		en = { "My power is rising!", "One more round!", "I can feel the aura.", "Stronger every day!" },
+		pt = { "Meu poder está subindo!", "Mais uma rodada!", "Sinto a aura.", "Mais forte a cada dia!" },
+	},
+	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- loja de visual: IDs dos itens de avatar (UGC) vendidos no jogo. Vazio = loja escondida.
+	Avatar = {},
+	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
+	Codigos = { WELCOME = 10, BRASIL = 10 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
+}
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX106"><Properties><string name="Name">Mercadinho</string><ProtectedString name="Source"><![CDATA[-- Jogo 7 (Brasil): magnata de comércio do dia a dia.
+return {
+	Titulo = { en = "Street Food Empire", pt = "Rei do Bairro" },
+	Moeda = { en = "Coins", pt = "Reais" },
+	Acao = { en = "Serve customers", pt = "Atender clientes" },
+	Renascer = { en = "Open a new branch", pt = "Abrir filial" },
+	RenascerBase = 50000,
+	BonusRenascer = 0.5,
+	BoostSegundos = 45,
+	Chao = Color3.fromRGB(200, 180, 140),
+	Itens = {
+		{
+			id = "i1",
+			en = "Popsicle Cart",
+			pt = "Carrinho de Picolé",
+			custo = 25,
+			renda = 1,
+			cor = Color3.fromRGB(120, 200, 230),
+			tam = 2.0,
+		},
+		{
+			id = "i2",
+			en = "Pastel Stand",
+			pt = "Barraca de Pastel",
+			custo = 187,
+			renda = 5,
+			cor = Color3.fromRGB(230, 180, 80),
+			tam = 2.5,
+		},
+		{
+			id = "i3",
+			en = "Açaí Shop",
+			pt = "Loja de Açaí",
+			custo = 1406,
+			renda = 31,
+			cor = Color3.fromRGB(110, 50, 130),
+			tam = 3.0,
+		},
+		{
+			id = "i4",
+			en = "Bakery",
+			pt = "Padaria",
+			custo = 10546,
+			renda = 175,
+			cor = Color3.fromRGB(210, 160, 110),
+			tam = 3.5,
+		},
+		{
+			id = "i5",
+			en = "Snack Bar",
+			pt = "Lanchonete",
+			custo = 79101,
+			renda = 983,
+			cor = Color3.fromRGB(220, 70, 60),
+			tam = 4.0,
+		},
+		{
+			id = "i6",
+			en = "Mini Market",
+			pt = "Mercadinho",
+			custo = 593261,
+			renda = 5507,
+			cor = Color3.fromRGB(80, 170, 90),
+			tam = 4.5,
+		},
+		{
+			id = "i7",
+			en = "Barbecue House",
+			pt = "Churrascaria",
+			custo = 4449462,
+			renda = 30840,
+			cor = Color3.fromRGB(150, 70, 50),
+			tam = 5.0,
+		},
+		{
+			id = "i8",
+			en = "Shopping Center",
+			pt = "Shopping",
+			custo = 33370971,
+			renda = 172709,
+			cor = Color3.fromRGB(90, 110, 190),
+			tam = 5.5,
+		},
+	},
+	Falas = {
+		en = { "Come back soon!", "Fresh today!", "Busy day!", "Customers love it here." },
+		pt = { "Volte sempre!", "Fresquinho hoje!", "Movimento bom!", "A freguesia adora aqui." },
+	},
+	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- loja de visual: IDs dos itens de avatar (UGC) vendidos no jogo. Vazio = loja escondida.
+	Avatar = {},
+	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
+	Codigos = { WELCOME = 10, BRASIL = 10 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
+}
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX107"><Properties><string name="Name">Pescaria</string><ProtectedString name="Source"><![CDATA[-- Jogo 2 (mundo): pescar e juntar bichos raros do mar.
+return {
+	Titulo = { en = "Catch the Kraken", pt = "Pesque o Kraken" },
+	Moeda = { en = "Pearls", pt = "Pérolas" },
+	Acao = { en = "Cast the net", pt = "Jogar a rede" },
+	Renascer = { en = "New sea", pt = "Novo mar" },
+	RenascerBase = 50000,
+	BonusRenascer = 0.5,
+	BoostSegundos = 45,
+	Chao = Color3.fromRGB(70, 150, 190),
+	Itens = {
+		{
+			id = "i1",
+			en = "Sardine",
+			pt = "Sardinha",
+			custo = 25,
+			renda = 1,
+			cor = Color3.fromRGB(170, 190, 210),
+			tam = 2.0,
+		},
+		{
+			id = "i2",
+			en = "Clownfish",
+			pt = "Peixe-palhaço",
+			custo = 187,
+			renda = 5,
+			cor = Color3.fromRGB(240, 130, 50),
+			tam = 2.5,
+		},
+		{
+			id = "i3",
+			en = "Tuna",
+			pt = "Atum",
+			custo = 1406,
+			renda = 31,
+			cor = Color3.fromRGB(70, 100, 150),
+			tam = 3.0,
+		},
+		{
+			id = "i4",
+			en = "Octopus",
+			pt = "Polvo",
+			custo = 10546,
+			renda = 175,
+			cor = Color3.fromRGB(190, 80, 120),
+			tam = 3.5,
+		},
+		{
+			id = "i5",
+			en = "Swordfish",
+			pt = "Peixe-espada",
+			custo = 79101,
+			renda = 983,
+			cor = Color3.fromRGB(90, 120, 170),
+			tam = 4.0,
+		},
+		{
+			id = "i6",
+			en = "Shark",
+			pt = "Tubarão",
+			custo = 593261,
+			renda = 5507,
+			cor = Color3.fromRGB(110, 120, 130),
+			tam = 4.5,
+		},
+		{
+			id = "i7",
+			en = "Orca",
+			pt = "Orca",
+			custo = 4449462,
+			renda = 30840,
+			cor = Color3.fromRGB(30, 30, 40),
+			tam = 5.0,
+		},
+		{
+			id = "i8",
+			en = "Kraken",
+			pt = "Kraken",
+			custo = 33370971,
+			renda = 172709,
+			cor = Color3.fromRGB(120, 40, 90),
+			tam = 5.5,
+		},
+	},
+	Falas = {
+		en = { "Splash!", "Nice catch!", "The sea is generous.", "Something big is down there..." },
+		pt = { "Splash!", "Boa pescaria!", "O mar está generoso.", "Tem algo grande lá embaixo..." },
+	},
+	Passes = { RendaDobrada = 0, AlimentarAutomatico = 0, VIP = 0 },
+	-- loja de visual: IDs dos itens de avatar (UGC) vendidos no jogo. Vazio = loja escondida.
+	Avatar = {},
+	-- códigos de resgate: nome = minutos de renda. Trocar a cada meta de curtidas.
+	Codigos = { WELCOME = 10, BRASIL = 10 },
+	Produtos = {
+		Moedas0 = 0,
+		Moedas1 = 0,
+		Moedas2 = 0,
+		Moedas3 = 0,
+		Moedas4 = 0,
+		Moedas5 = 0,
+		Inicial = 0,
+		Turbo = 0,
+		BoostServidor = 0,
+		Presente = 0,
+	},
+}
+]]></ProtectedString></Properties></Item></Item></Item></Item><Item class="Lighting" referent="RBX111"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX124"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Folder" referent="RBX123"><Properties><string name="Name">Server</string></Properties><Item class="Script" referent="RBX112"><Properties><string name="Name">Cinema</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Acabamento de cinema (como o reel da ponte que se constrói sozinha): luz de fim de tarde, névoa com brilho,
+-- raios de sol, bloom, correção de cor, profundidade de campo leve e nuvens. Escolha o clima em CLIMA.
+-- Obs.: a tecnologia de luz "Future" já vem ligada no arquivo .rbxlx (no Studio: Lighting > Technology > Future).
+local Cfg = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+local CLIMA = ({ Pescaria = "oceano", MaisUmAnime = "entardecer", Mercadinho = "dia", CrieUmBicho = "entardecer" })[Cfg.Id]
+	or "entardecer" -- entardecer | dia | noite_terror | oceano
+
+local Lighting = game:GetService("Lighting")
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+
+local PRESETS = {
+	entardecer = {
+		hora = 17.6,
+		brilho = 2.6,
+		ambiente = Color3.fromRGB(70, 60, 90),
+		externo = Color3.fromRGB(120, 100, 140),
+		nevoa = Color3.fromRGB(255, 190, 200),
+		decai = Color3.fromRGB(120, 90, 160),
+		densidade = 0.33,
+		brilhoNevoa = 1.2,
+		sat = 0.18,
+		tint = Color3.fromRGB(255, 236, 225),
+		raios = 0.12,
+		bloom = 1.1,
+	},
+	dia = {
+		hora = 14,
+		brilho = 3,
+		ambiente = Color3.fromRGB(90, 90, 100),
+		externo = Color3.fromRGB(140, 140, 150),
+		nevoa = Color3.fromRGB(200, 220, 255),
+		decai = Color3.fromRGB(120, 150, 200),
+		densidade = 0.25,
+		brilhoNevoa = 0.6,
+		sat = 0.12,
+		tint = Color3.fromRGB(255, 250, 245),
+		raios = 0.08,
+		bloom = 0.9,
+	},
+	noite_terror = {
+		hora = 0.3,
+		brilho = 0.6,
+		ambiente = Color3.fromRGB(10, 10, 20),
+		externo = Color3.fromRGB(20, 20, 40),
+		nevoa = Color3.fromRGB(40, 50, 70),
+		decai = Color3.fromRGB(10, 10, 20),
+		densidade = 0.48,
+		brilhoNevoa = 0.2,
+		sat = -0.15,
+		tint = Color3.fromRGB(200, 215, 255),
+		raios = 0.0,
+		bloom = 1.3,
+	},
+	oceano = {
+		hora = 16.5,
+		brilho = 2.8,
+		ambiente = Color3.fromRGB(70, 90, 110),
+		externo = Color3.fromRGB(110, 140, 170),
+		nevoa = Color3.fromRGB(190, 220, 255),
+		decai = Color3.fromRGB(80, 130, 190),
+		densidade = 0.3,
+		brilhoNevoa = 0.9,
+		sat = 0.15,
+		tint = Color3.fromRGB(240, 250, 255),
+		raios = 0.1,
+		bloom = 1.0,
+	},
+}
+local p = PRESETS[CLIMA] or PRESETS.entardecer
+
+Lighting.ClockTime = p.hora
+Lighting.Brightness = p.brilho
+Lighting.Ambient = p.ambiente
+Lighting.OutdoorAmbient = p.externo
+Lighting.EnvironmentDiffuseScale = 1
+Lighting.EnvironmentSpecularScale = 1
+Lighting.GlobalShadows = true
+Lighting.ShadowSoftness = 0.25
+Lighting.ExposureCompensation = 0.1
+
+local function efeito(classe: string, nome: string): any
+	local e = Lighting:FindFirstChild(nome) or Lighting:FindFirstChildOfClass(classe) or Instance.new(classe)
+	e.Name = nome
+	e.Parent = Lighting
+	return e
+end
+
+local atm = efeito("Atmosphere", "CinemaAtmosfera")
+atm.Density = p.densidade
+atm.Offset = 0.25
+atm.Color = p.nevoa
+atm.Decay = p.decai
+atm.Glare = p.brilhoNevoa
+atm.Haze = 1.6
+
+local bloom = efeito("BloomEffect", "CinemaBloom")
+bloom.Intensity = p.bloom
+bloom.Size = 36
+bloom.Threshold = 0.92
+
+local raios = efeito("SunRaysEffect", "CinemaRaios")
+raios.Intensity = p.raios
+raios.Spread = 0.6
+
+local cor = efeito("ColorCorrectionEffect", "CinemaCor")
+cor.Contrast = 0.12
+cor.Saturation = p.sat
+cor.TintColor = p.tint
+
+local dof = efeito("DepthOfFieldEffect", "CinemaFoco")
+dof.FarIntensity = 0.18
+dof.FocusDistance = 60
+dof.InFocusRadius = 70
+dof.NearIntensity = 0
+
+if Terrain and CLIMA ~= "noite_terror" then
+	local nuvens = Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds")
+	nuvens.Cover = 0.55
+	nuvens.Density = 0.6
+	nuvens.Color = p.tint
+	nuvens.Parent = Terrain
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX113"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Códigos de resgate (um uso por jogador) e passe VIP (+50% de renda e etiqueta no nome). Script separado: apagar desliga.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local DSS = game:GetService("DataStoreService")
+local MPS = game:GetService("MarketplaceService")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Dar = SSS:WaitForChild("DarMinutos") :: BindableEvent
+local ok, Store = pcall(function()
+	return DSS:GetDataStore("codigos_v1_" .. Cfg.Id)
+end)
+
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
+local Resgatar = Instance.new("RemoteFunction")
+Resgatar.Name = "Resgatar"
+Resgatar.Parent = RS
+
+local usados: { [Player]: { [string]: boolean } } = {}
+local ultimo: { [Player]: number } = {}
+
+local function vip(plr: Player)
+	local id = Cfg.Passes.VIP
+	if id == 0 then
+		return
+	end
+	local tem, r = pcall(MPS.UserOwnsGamePassAsync, MPS, plr.UserId, id)
+	if tem and r then
+		plr:SetAttribute("MultVip", 1.5)
+		plr:SetAttribute("VIP", true)
+	end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	local u = {}
+	if ok then
+		local okCarga = pcall(function()
+			local v = Store:GetAsync("u" .. plr.UserId)
+			if type(v) == "table" then
+				u = v
+			end
+		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
+	end
+	usados[plr] = u
+	vip(plr)
+	plr.CharacterAdded:Connect(function(ch)
+		if plr:GetAttribute("VIP") then
+			local hum = ch:WaitForChild("Humanoid", 5)
+			if hum and hum:IsA("Humanoid") then
+				hum.DisplayName = "[VIP] " .. plr.DisplayName
+			end
+		end
+	end)
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	usados[plr], ultimo[plr] = nil, nil
+end)
+MPS.PromptGamePassPurchaseFinished:Connect(function(plr, id, comprou)
+	if comprou and id == Cfg.Passes.VIP then
+		plr:SetAttribute("MultVip", 1.5)
+		plr:SetAttribute("VIP", true)
+	end
+end)
+
+Resgatar.OnServerInvoke = function(plr: Player, texto: any): any
+	local u = usados[plr]
+	if not u or type(texto) ~= "string" or os.clock() - (ultimo[plr] or 0) < 2 then
+		return "espera"
+	end
+	ultimo[plr] = os.clock()
+	local cod = string.upper(string.sub(texto, 1, 24))
+	local min = Cfg.Codigos[cod]
+	if not min then
+		return "invalido"
+	end
+	if u[cod] then
+		return "usado"
+	end
+	u[cod] = true
+	Dar:Fire(plr, min)
+	if ok then
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, u)
+			end)
+		end
+	end
+	return "ok"
+end
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX114"><Properties><string name="Name">Construir</string><ProtectedString name="Source"><![CDATA[--!strict
+-- "Construção mágica" (como o reel da ponte que se monta sozinha): cópias brilhantes de cada peça voam do céu,
+-- giram e encaixam no lugar, de baixo para cima; no encaixe sai uma faísca e a peça real aparece.
+-- A peça real nunca sai do lugar (só fica invisível até a cópia chegar), então posições e colisões continuam certas.
+-- Uso: Construir.animar(modeloOuPeca, segundos)
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local Construir = {}
+local OURO = Color3.fromRGB(255, 236, 170)
+
+local function faisca(pos: Vector3)
+	local a = Instance.new("Part")
+	a.Anchored = true
+	a.CanCollide = false
+	a.CanQuery = false
+	a.Transparency = 1
+	a.Size = Vector3.one
+	a.Position = pos
+	local f = Instance.new("ParticleEmitter")
+	f.Color = ColorSequence.new(OURO)
+	f.LightEmission = 1
+	f.Size = NumberSequence.new(0.5, 0)
+	f.Lifetime = NumberRange.new(0.2, 0.45)
+	f.Speed = NumberRange.new(5, 11)
+	f.SpreadAngle = Vector2.new(180, 180)
+	f.Enabled = false
+	f.Parent = a
+	a.Parent = workspace
+	f:Emit(8)
+	Debris:AddItem(a, 0.7)
+end
+
+function Construir.animar(modelo: Instance, duracao: number?)
+	local partes: { BasePart } = {}
+	if modelo:IsA("BasePart") then
+		table.insert(partes, modelo)
+	end
+	for _, p in modelo:GetDescendants() do
+		if p:IsA("BasePart") then
+			table.insert(partes, p)
+		end
+	end
+	if #partes == 0 then
+		return
+	end
+	table.sort(partes, function(a, b)
+		return a.Position.Y < b.Position.Y
+	end)
+	local passo = (duracao or 1.6) / #partes
+	for i, p in partes do
+		local transp = p.Transparency
+		if transp >= 1 then
+			continue
+		end
+		p.LocalTransparencyModifier = 0
+		p.Transparency = 1
+		local final = p.CFrame
+		local voo = Instance.new("Part")
+		voo.Anchored = true
+		voo.CanCollide = false
+		voo.CanQuery = false
+		voo.CastShadow = false
+		voo.Shape = if p:IsA("Part") then p.Shape else Enum.PartType.Block
+		voo.Size = p.Size
+		voo.Material = Enum.Material.Neon
+		voo.Color = OURO
+		voo.Transparency = 1
+		voo.CFrame = final
+			* CFrame.new(math.random(-6, 6), 14 + math.random() * 8, math.random(-6, 6))
+			* CFrame.Angles(math.random() * 3, math.random() * 3, 0)
+		voo.Parent = workspace
+		task.delay(i * passo, function()
+			if not p.Parent then
+				voo:Destroy()
+				return
+			end
+			voo.Transparency = 0.2
+			local ida = TweenService:Create(
+				voo,
+				TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ CFrame = final }
+			)
+			ida:Play()
+			ida.Completed:Wait()
+			faisca(final.Position)
+			p.Transparency = transp
+			local some = TweenService:Create(voo, TweenInfo.new(0.5), { Transparency = 1, Size = p.Size * 1.08 })
+			some:Play()
+			Debris:AddItem(voo, 0.6)
+		end)
+	end
+end
+
+return Construir
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX115"><Properties><string name="Name">Diario</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Presente diário: uma vez por dia, com sequência de até 7 dias (cada dia vale mais minutos de renda).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local DSS = game:GetService("DataStoreService")
+local SSS = game:GetService("ServerScriptService")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Dar = SSS:WaitForChild("DarMinutos") :: BindableEvent
+local ok, Store = pcall(function()
+	return DSS:GetDataStore("diario_v1_" .. Cfg.Id)
+end)
+
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
+local Aviso = Instance.new("RemoteEvent")
+Aviso.Name = "Diario"
+Aviso.Parent = RS
+
+local MINUTOS = { 5, 8, 12, 16, 20, 25, 40 }
+
+Players.PlayerAdded:Connect(function(plr)
+	task.wait(4) -- espera o salvamento principal carregar
+	local hoje = os.time() // 86400
+	local reg = { dia = 0, seq = 0 }
+	if ok then
+		local okCarga = pcall(function()
+			local v = Store:GetAsync("u" .. plr.UserId)
+			if type(v) == "table" then
+				reg.dia, reg.seq = tonumber(v.dia) or 0, tonumber(v.seq) or 0
+			end
+		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
+	end
+	if reg.dia == hoje or not plr.Parent then
+		return
+	end
+	reg.seq = if reg.dia == hoje - 1 then math.min(reg.seq + 1, 7) else 1
+	reg.dia = hoje
+	Dar:Fire(plr, MINUTOS[reg.seq])
+	Aviso:FireClient(plr, reg.seq, MINUTOS[reg.seq])
+	if ok then
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, reg)
+			end)
+		end
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX116"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Exclusivos do motor: talento sem limite (multiplica a renda para sempre) e cruzamento (filhote único de cor misturada).
+-- Script separado: apagar este arquivo desliga os dois recursos sem mexer no resto.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local DSS = game:GetService("DataStoreService")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Gastar = SSS:WaitForChild("Gastar") :: BindableFunction
+local Dar = SSS:WaitForChild("DarMinutos") :: BindableEvent
+local ok, Store = pcall(function()
+	return DSS:GetDataStore("extras_v1_" .. Cfg.Id)
+end)
+
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
+local Pedido = Instance.new("RemoteFunction")
+Pedido.Name = "Extras"
+Pedido.Parent = RS
+local Aviso = Instance.new("RemoteEvent")
+Aviso.Name = "ExtrasEstado"
+Aviso.Parent = RS
+
+type Reg = { talento: number, filhotes: { { r: number, g: number, b: number, nome: string } }, cruzou: number }
+local reg: { [Player]: Reg } = {}
+local SILABAS = { "lu", "ka", "ro", "mi", "zu", "ta", "bo", "ne", "fi", "ra", "po", "ko", "sa", "ti", "mo" }
+local rng = Random.new()
+
+local function custoTalento(n: number): number
+	return math.floor(1000 * 3 ^ n)
+end
+
+local function mandar(plr: Player)
+	local r = reg[plr]
+	if r then
+		plr:SetAttribute("Mult", 1 + r.talento * 0.25)
+		Aviso:FireClient(plr, {
+			talento = r.talento,
+			custo = custoTalento(r.talento),
+			filhotes = #r.filhotes,
+			espera = math.max(0, 600 - (os.time() - r.cruzou)),
+		})
+	end
+end
+
+local function desenhar(plr: Player)
+	local r = reg[plr]
+	local lote = workspace:FindFirstChild("Lote_" .. plr.UserId)
+	local base = lote and (lote :: Model).PrimaryPart
+	if not r or not base then
+		return
+	end
+	local velho = lote:FindFirstChild("Filhotes")
+	if velho then
+		velho:Destroy()
+	end
+	local pasta = Instance.new("Folder")
+	pasta.Name = "Filhotes"
+	pasta.Parent = lote
+	for i, f in r.filhotes do
+		if i > 12 then
+			break
+		end
+		local p = Instance.new("Part")
+		p.Shape = Enum.PartType.Ball
+		p.Size = Vector3.one * 2.2
+		p.Color = Color3.new(f.r, f.g, f.b)
+		p.Material = Enum.Material.SmoothPlastic
+		p.Anchored, p.CanCollide = true, false
+		p.Position = base.Position + Vector3.new(-26 + (i - 1) * 4.6, 2.2, 27)
+		p.Parent = pasta
+		local bg = Instance.new("BillboardGui")
+		bg.Size = UDim2.fromOffset(110, 26)
+		bg.StudsOffset = Vector3.new(0, 2.2, 0)
+		bg.Parent = p
+		local t = Instance.new("TextLabel")
+		t.Size = UDim2.fromScale(1, 1)
+		t.BackgroundTransparency = 1
+		t.Font = Enum.Font.FredokaOne
+		t.TextScaled = true
+		t.TextColor3 = Color3.new(1, 1, 1)
+		t.TextStrokeTransparency = 0.3
+		t.Text = f.nome
+		t.Parent = bg
+	end
+end
+
+local function salvar(plr: Player)
+	local r = reg[plr]
+	if r and ok then
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(Store, "u" .. plr.UserId, r)
+			end)
+		end
+	end
+end
+
+Pedido.OnServerInvoke = function(plr: Player, tipo: any): any
+	local r = reg[plr]
+	if not r then
+		return false
+	end
+	if tipo == "talento" then
+		if Gastar:Invoke(plr, custoTalento(r.talento)) then
+			r.talento += 1
+			mandar(plr)
+			return true
+		end
+	elseif tipo == "cruzar" then
+		if os.time() - r.cruzou >= 600 then -- um filhote a cada 10 minutos
+			r.cruzou = os.time()
+			local a, b = Cfg.Itens[rng:NextInteger(1, #Cfg.Itens)].cor, Cfg.Itens[rng:NextInteger(1, #Cfg.Itens)].cor
+			local c = a:Lerp(b, rng:NextNumber(0.25, 0.75))
+			local nome = SILABAS[rng:NextInteger(1, #SILABAS)] .. SILABAS[rng:NextInteger(1, #SILABAS)]
+			nome = string.upper(string.sub(nome, 1, 1)) .. string.sub(nome, 2)
+			table.insert(r.filhotes, 1, { r = c.R, g = c.G, b = c.B, nome = nome })
+			while #r.filhotes > 60 do
+				table.remove(r.filhotes)
+			end
+			Dar:Fire(plr, 5 + math.min(#r.filhotes, 30)) -- quanto maior a coleção, maior o prêmio
+			desenhar(plr)
+			mandar(plr)
+			return nome
+		end
+	elseif tipo == "estado" then
+		mandar(plr)
+		return true
+	end
+	return false
+end
+
+-- Item do dia (peixe do dia, herói do dia, prato do dia): rende o triplo; igual para o mundo todo, troca à meia-noite UTC
+task.spawn(function()
+	while true do
+		local dia = os.time() // 86400
+		workspace:SetAttribute("ItemDoDia", Cfg.Itens[dia % #Cfg.Itens + 1].id)
+		task.wait(60)
+	end
+end)
+
+Players.PlayerAdded:Connect(function(plr)
+	local r: Reg = { talento = 0, filhotes = {}, cruzou = 0 }
+	if ok then
+		local okCarga = pcall(function()
+			local v = Store:GetAsync("u" .. plr.UserId)
+			if type(v) == "table" then
+				r.talento = tonumber(v.talento) or 0
+				r.cruzou = tonumber(v.cruzou) or 0
+				if type(v.filhotes) == "table" then
+					r.filhotes = v.filhotes
+				end
+			end
+		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
+	end
+	reg[plr] = r
+	task.wait(3)
+	mandar(plr)
+	desenhar(plr)
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	reg[plr] = nil
+end)
+game:BindToClose(function()
+	for _, p in Players:GetPlayers() do
+		salvar(p)
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX117"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+-- ROLETA COM REVELAÇÃO DE CINEMA (do reel "Opus 5.5 criando animações no Roblox Studio", de jaosalgado_):
+-- uma fita de prêmios corre e desacelera; prêmio lendário ou mítico ganha uma cena de revelação.
+-- 1 giro grátis a cada 4 horas; pacote de 3 giros por Robux (PRODUTO_GIROS); lendário garantido a cada 50 giros.
+-- O servidor sorteia e entrega; o cliente só mostra a animação.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local DSS = game:GetService("DataStoreService")
+local MPS = game:GetService("MarketplaceService")
+
+local PRODUTO_GIROS = 0 -- id do produto "3 giros" (criar no painel do jogo e colar aqui)
+local CUIDA_DO_RECIBO = false -- true só nos jogos sem loja própria (aí este script processa a compra)
+local GRATIS_A_CADA = 4 * 3600
+local GARANTIA = 50
+
+-- prêmios: moedas (onde o jogo tem moedas) e auras que ficam no personagem para sempre
+local PREMIOS = {
+	{ id = "moedas1", pt = "Saco de Moedas", en = "Coin Bag", rar = "Comum", peso = 400, moedas = 1 },
+	{ id = "rastroAzul", pt = "Rastro Azul", en = "Blue Trail", rar = "Comum", peso = 260, aura = "rastroAzul" },
+	{ id = "moedas2", pt = "Baú de Moedas", en = "Coin Chest", rar = "Incomum", peso = 170, moedas = 4 },
+	{ id = "auraGelo", pt = "Aura de Gelo", en = "Frost Aura", rar = "Raro", peso = 90, aura = "gelo" },
+	{ id = "auraRaio", pt = "Aura do Raio", en = "Thunder Aura", rar = "Épico", peso = 50, aura = "raio" },
+	{ id = "serpente", pt = "Serpente de Fogo", en = "Fire Serpent", rar = "Lendário", peso = 9, aura = "fogo" },
+	{ id = "dragao", pt = "Dragão Celestial", en = "Celestial Dragon", rar = "Mítico", peso = 1, aura = "celestial" },
+}
+local AURAS = {
+	rastroAzul = { cor = Color3.fromRGB(80, 170, 255), rastro = true },
+	gelo = { cor = Color3.fromRGB(150, 230, 255) },
+	raio = { cor = Color3.fromRGB(190, 120, 255) },
+	fogo = { cor = Color3.fromRGB(255, 90, 30), fogo = true },
+	celestial = { cor = Color3.fromRGB(255, 230, 140), fogo = true },
+}
+
+local ok, Store = pcall(function()
+	return DSS:GetDataStore("giro_v1")
+end)
+local function gravar(chave: string, valor: any)
+	for tentativa = 1, 3 do
+		if pcall(function()
+			Store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end) then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+end
+
+type D = { prox: number, giros: number, pity: number, auras: { [string]: boolean }, ativa: string? }
+local dados: { [Player]: D } = {}
+local semSave: { [Player]: boolean } = {}
+
+local function vestir(plr: Player)
+	local d, ch = dados[plr], plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not d or not raiz then
+		return
+	end
+	local velha = raiz:FindFirstChild("AuraGiro")
+	if velha then
+		velha:Destroy()
+	end
+	local a = d.ativa and AURAS[d.ativa]
+	if not a then
+		return
+	end
+	local pasta = Instance.new("Folder")
+	pasta.Name = "AuraGiro"
+	pasta.Parent = raiz
+	local at0 = Instance.new("Attachment")
+	at0.Position = Vector3.new(0, 1.2, 0)
+	at0.Parent = raiz
+	at0:SetAttribute("Giro", true)
+	local at1 = Instance.new("Attachment")
+	at1.Position = Vector3.new(0, -1.6, 0)
+	at1.Parent = raiz
+	at1:SetAttribute("Giro", true)
+	if a.rastro then
+		local t = Instance.new("Trail")
+		t.Attachment0, t.Attachment1 = at0, at1
+		t.Color = ColorSequence.new(a.cor)
+		t.LightEmission = 1
+		t.Lifetime = 0.5
+		t.Transparency = NumberSequence.new(0.2, 1)
+		t.Parent = pasta
+		return
+	end
+	local p = Instance.new("ParticleEmitter")
+	p.Color = ColorSequence.new(a.cor, Color3.new(1, 1, 1))
+	p.LightEmission = 1
+	p.Size = if a.fogo then NumberSequence.new(1.4, 0) else NumberSequence.new(0.5, 0)
+	p.Transparency = NumberSequence.new(0.2, 1)
+	p.Lifetime = NumberRange.new(0.6, 1.1)
+	p.Rate = if a.fogo then 45 else 25
+	p.Speed = if a.fogo then NumberRange.new(3, 6) else NumberRange.new(1, 2.5)
+	p.Acceleration = if a.fogo then Vector3.new(0, 6, 0) else Vector3.zero
+	p.SpreadAngle = Vector2.new(180, 180)
+	p.Parent = at1
+	local l = Instance.new("PointLight")
+	l.Color, l.Range, l.Brightness = a.cor, 12, 2
+	l.Parent = at0
+	-- limpa os pedaços presos à raiz quando trocar de aura
+	pasta.Destroying:Connect(function()
+		at0:Destroy()
+		at1:Destroy()
+	end)
+end
+
+local Giro = Instance.new("RemoteFunction")
+Giro.Name = "Giro"
+Giro.Parent = RS
+local EstadoGiro = Instance.new("RemoteEvent")
+EstadoGiro.Name = "EstadoGiro"
+EstadoGiro.Parent = RS
+
+local function info(plr: Player): any
+	local d = dados[plr]
+	if not d then
+		return nil
+	end
+	local lista = {}
+	for id in d.auras do
+		table.insert(lista, id)
+	end
+	return {
+		giros = d.giros,
+		prox = d.prox,
+		agora = os.time(),
+		pity = d.pity,
+		garantia = GARANTIA,
+		auras = lista,
+		ativa = d.ativa,
+		produto = PRODUTO_GIROS,
+	}
+end
+local function salvar(plr: Player)
+	local d = dados[plr]
+	if d and ok and not semSave[plr] then
+		gravar("u" .. plr.UserId, d)
+	end
+end
+
+local function sortear(d: D)
+	d.pity += 1
+	if d.pity >= GARANTIA then
+		d.pity = 0
+		return PREMIOS[6]
+	end
+	local total = 0
+	for _, p in PREMIOS do
+		total += p.peso
+	end
+	local r = math.random() * total
+	for _, p in PREMIOS do
+		r -= p.peso
+		if r <= 0 then
+			if p.rar == "Lendário" or p.rar == "Mítico" then
+				d.pity = 0
+			end
+			return p
+		end
+	end
+	return PREMIOS[1]
+end
+
+local ultimo: { [Player]: number } = {}
+Giro.OnServerInvoke = function(plr: Player, acao: string, arg: any): any
+	local d = dados[plr]
+	if not d then
+		return nil
+	end
+	if acao == "info" then
+		return info(plr)
+	elseif acao == "vestir" then
+		if type(arg) == "string" and (d.auras[arg] or arg == "") then
+			d.ativa = if arg == "" then nil else arg
+			vestir(plr)
+		end
+		return info(plr)
+	elseif acao == "girar" then
+		if os.clock() - (ultimo[plr] or 0) < 6 then -- a animação dura uns 6 segundos
+			return nil
+		end
+		local agora = os.time()
+		if agora >= d.prox then
+			d.prox = agora + GRATIS_A_CADA
+		elseif d.giros > 0 then
+			d.giros -= 1
+		else
+			return nil
+		end
+		ultimo[plr] = os.clock()
+		local p = sortear(d)
+		if p.moedas then
+			local dm = SSS:FindFirstChild("DarMinutos") :: BindableEvent?
+			local dc = SSS:FindFirstChild("DarMoedas") :: BindableEvent?
+			if dm then
+				dm:Fire(plr, p.moedas * 5) -- motor: minutos de renda
+			elseif dc then
+				dc:Fire(plr, p.moedas * 150)
+			else
+				d.giros += 1 -- jogo sem moedas: o prêmio vira mais um giro
+			end
+		elseif p.aura then
+			d.auras[p.aura] = true
+			if p.rar ~= "Comum" or not d.ativa then
+				d.ativa = p.aura
+			end
+			task.delay(if p.rar == "Lendário" or p.rar == "Mítico" then 7 else 5, vestir, plr)
+		end
+		task.spawn(salvar, plr)
+		local i = table.find(PREMIOS, p)
+		return { premio = i, lista = PREMIOS, estado = info(plr) }
+	end
+	return nil
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	local d: D = { prox = 0, giros = 0, pity = 0, auras = {}, ativa = nil }
+	if ok then
+		local v
+		local okc = pcall(function()
+			v = Store:GetAsync("u" .. plr.UserId)
+		end)
+		semSave[plr] = not okc
+		if type(v) == "table" then
+			d.prox = tonumber(v.prox) or 0
+			d.giros = tonumber(v.giros) or 0
+			d.pity = tonumber(v.pity) or 0
+			d.auras = if type(v.auras) == "table" then v.auras else {}
+			d.ativa = if type(v.ativa) == "string" then v.ativa else nil
+		end
+	end
+	dados[plr] = d
+	plr.CharacterAdded:Connect(function()
+		task.wait(0.5)
+		vestir(plr)
+	end)
+	if plr.Character then
+		vestir(plr)
+	end
+	EstadoGiro:FireClient(plr, info(plr))
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	dados[plr], semSave[plr], ultimo[plr] = nil, nil, nil
+end)
+
+-- compra de giros: o script da loja (que cuida dos recibos) chama DarGiros quando o produto é este
+SSS:SetAttribute("ProdutoGiros", PRODUTO_GIROS)
+local DarGiros = Instance.new("BindableEvent")
+DarGiros.Name = "DarGiros"
+DarGiros.Parent = SSS
+DarGiros.Event:Connect(function(plr: Player, n: number)
+	local d = dados[plr]
+	if d then
+		d.giros += n
+		task.spawn(salvar, plr)
+		EstadoGiro:FireClient(plr, info(plr))
+	end
+end)
+
+if CUIDA_DO_RECIBO then
+	MPS.ProcessReceipt = function(rec)
+		local plr = Players:GetPlayerByUserId(rec.PlayerId)
+		if not plr or not dados[plr] then
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+		if PRODUTO_GIROS ~= 0 and rec.ProductId == PRODUTO_GIROS then
+			DarGiros:Fire(plr, 3)
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX118"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Loja de visual dentro do jogo: o jogador PROVA e COMPRA itens de avatar (UGC) sem sair do jogo.
+-- O dono do jogo recebe 40% de comissão de todo item de avatar vendido dentro dele (regra do Roblox),
+-- mesmo que o item seja de outro criador. Itens próprios com o tema do jogo rendem a comissão + a parte do criador.
+-- Lista: ponha os IDs dos itens (o número no link do item no Mercado). Lista vazia = botão da loja não aparece.
+local ITENS: { number } = {
+	-- exemplo: 1234567890,
+}
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local ok, Cfg = pcall(function()
+	return require(RS:WaitForChild("Shared", 2):WaitForChild("Config", 2))
+end)
+if ok and type(Cfg) == "table" and type(Cfg.Avatar) == "table" and #Cfg.Avatar > 0 then
+	ITENS = Cfg.Avatar
+end
+
+local Provar = Instance.new("RemoteEvent")
+Provar.Name = "Provador"
+Provar.Parent = RS
+local lista = Instance.new("StringValue")
+lista.Name = "LojaAvatarItens"
+lista.Value = table.concat(ITENS, ",")
+lista.Parent = RS
+
+local permitido: { [number]: boolean } = {}
+for _, id in ITENS do
+	permitido[id] = true
+end
+-- tipo do item -> campo da HumanoidDescription
+local CAMPO = {
+	[8] = "HatAccessory",
+	[41] = "HairAccessory",
+	[42] = "FaceAccessory",
+	[43] = "NeckAccessory",
+	[44] = "ShouldersAccessory",
+	[45] = "FrontAccessory",
+	[46] = "BackAccessory",
+	[47] = "WaistAccessory",
+	[11] = "Shirt",
+	[12] = "Pants",
+	[2] = "GraphicTShirt",
+}
+local tipos: { [number]: number } = {}
+local original: { [Player]: HumanoidDescription } = {}
+local ultimo: { [Player]: number } = {}
+
+Provar.OnServerEvent:Connect(function(plr, id: any)
+	local hum = plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
+	if not hum or os.clock() - (ultimo[plr] or 0) < 0.6 then
+		return
+	end
+	ultimo[plr] = os.clock()
+	if id == "tirar" then
+		if original[plr] then
+			pcall(hum.ApplyDescription, hum, original[plr])
+		end
+		return
+	end
+	if type(id) ~= "number" or not permitido[id] then
+		return
+	end
+	if not tipos[id] then
+		local okInfo, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.Asset)
+		tipos[id] = if okInfo and info then info.AssetTypeId else 0
+	end
+	local campo = CAMPO[tipos[id]]
+	if not campo then
+		return
+	end
+	local okD, desc = pcall(hum.GetAppliedDescription, hum)
+	if not okD or not desc then
+		return
+	end
+	original[plr] = original[plr] or desc:Clone()
+	if campo == "Shirt" or campo == "Pants" or campo == "GraphicTShirt" then
+		(desc :: any)[campo] = id
+	else
+		local atual = (desc :: any)[campo] :: string
+		if not string.find("," .. atual .. ",", "," .. id .. ",", 1, true) then
+			(desc :: any)[campo] = if atual == "" then tostring(id) else atual .. "," .. id
+		end
+	end
+	pcall(hum.ApplyDescription, hum, desc)
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+	original[plr], ultimo[plr] = nil, nil
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX119"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Motor de massa: comprar -> render -> alimentar (dobra) -> renascer. Um servidor, um lote por jogador.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local DSS = game:GetService("DataStoreService")
+local MPS = game:GetService("MarketplaceService")
+local Lighting = game:GetService("Lighting")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+
+local Acao = Instance.new("RemoteFunction")
+Acao.Name = "Acao"
+Acao.Parent = RS
+local Estado = Instance.new("RemoteEvent")
+Estado.Name = "Estado"
+Estado.Parent = RS
+local Fala = Instance.new("RemoteEvent")
+Fala.Name = "Fala"
+Fala.Parent = RS
+
+local okStore, Store = pcall(function()
+	return DSS:GetDataStore("save_v1_" .. Cfg.Id)
+end)
+
+-- salvamento seguro (regras da skill roblox-datastores): UpdateAsync com até 3 tentativas
+local function gravar(store: any, chave: string, valor: any)
+	for tentativa = 1, 3 do
+		local ok = pcall(function()
+			store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end)
+		if ok then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+	error("falha ao salvar " .. chave)
+end
+
+type Dados = { moedas: number, renascimentos: number, itens: { [string]: number }, boostAte: number, visto: number }
+local dados: { [Player]: Dados } = {}
+local lotes: { [Player]: Model } = {}
+local ultimoPedido: { [Player]: number } = {}
+local porId = {}
+for _, it in Cfg.Itens do
+	porId[it.id] = it
+end
+
+-- ---------- mundo ----------
+-- luz, névoa e pós-efeitos ficam no Cinema.server.luau
+local _ = Lighting
+local Construir = require(script.Parent:WaitForChild("Construir"))
+local chao = Instance.new("Part")
+chao.Name = "Chao"
+chao.Anchored = true
+chao.Size = Vector3.new(700, 4, 700)
+chao.Position = Vector3.new(0, -2, 0)
+chao.Material = Enum.Material.Grass
+chao.Color = Cfg.Chao
+chao.Parent = workspace
+local spawnLoc = Instance.new("SpawnLocation")
+spawnLoc.Anchored = true
+spawnLoc.Size = Vector3.new(12, 1, 12)
+spawnLoc.Position = Vector3.new(0, 0.5, 0)
+spawnLoc.Material = Enum.Material.SmoothPlastic
+spawnLoc.Color = Color3.fromRGB(245, 245, 245)
+spawnLoc.Parent = workspace
+
+local LADO = 60
+local vagas: { Player? } = table.create(12)
+
+local function centroDoLote(i: number): Vector3
+	local ang = (i - 1) / 12 * math.pi * 2
+	return Vector3.new(math.cos(ang) * 170, 0, math.sin(ang) * 170)
+end
+
+local function criarLote(plr: Player): Model
+	local idx = 1
+	for i = 1, 12 do
+		if vagas[i] == nil then
+			idx = i
+			break
+		end
+	end
+	vagas[idx] = plr
+	local m = Instance.new("Model")
+	m.Name = "Lote_" .. plr.UserId
+	m:SetAttribute("Vaga", idx)
+	local base = Instance.new("Part")
+	base.Name = "Base"
+	base.Anchored = true
+	base.Size = Vector3.new(LADO, 1, LADO)
+	base.Position = centroDoLote(idx) + Vector3.new(0, 0.5, 0)
+	base.Material = Enum.Material.Ground
+	base.Color = Cfg.Chao:Lerp(Color3.new(1, 1, 1), 0.18)
+	base.Parent = m
+	for _, d in { Vector3.new(1, 0, 0), Vector3.new(-1, 0, 0), Vector3.new(0, 0, 1), Vector3.new(0, 0, -1) } do
+		local c = Instance.new("Part")
+		c.Anchored = true
+		c.Material = Enum.Material.Wood
+		c.Color = Color3.fromRGB(120, 84, 56)
+		c.Size = if d.X ~= 0 then Vector3.new(1, 3, LADO) else Vector3.new(LADO, 3, 1)
+		c.Position = base.Position + d * (LADO / 2) + Vector3.new(0, 2, 0)
+		c.CanCollide = false
+		c.Parent = m
+	end
+	local placa = Instance.new("BillboardGui")
+	placa.Size = UDim2.fromOffset(240, 50)
+	placa.StudsOffset = Vector3.new(0, 14, 0)
+	placa.AlwaysOnTop = false
+	placa.Parent = base
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = true
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextStrokeTransparency = 0.3
+	t.Text = plr.DisplayName
+	t.Parent = placa
+	m.PrimaryPart = base
+	m.Parent = workspace
+	Construir.animar(m, 2.2)
+	return m
+end
+
+-- avisa outros scripts do servidor (missões) do que o jogador fez
+local Evento = Instance.new("BindableEvent")
+Evento.Name = "EventoJogador"
+Evento.Parent = game:GetService("ServerScriptService")
+
+local function bicho(it, pos: Vector3): Model
+	local m = Instance.new("Model")
+	m.Name = it.id
+	local corpo = Instance.new("Part")
+	corpo.Name = "Corpo"
+	corpo.Shape = Enum.PartType.Ball
+	corpo.Size = Vector3.one * it.tam
+	corpo.Color = it.cor
+	corpo.Material = Enum.Material.SmoothPlastic
+	corpo.Anchored = true
+	corpo.CanCollide = false
+	corpo.Position = pos + Vector3.new(0, it.tam / 2 + 1, 0)
+	corpo.Parent = m
+	local cab = corpo:Clone()
+	cab.Name = "Cabeca"
+	cab.Size = Vector3.one * it.tam * 0.62
+	cab.Position = corpo.Position + Vector3.new(0, it.tam * 0.55, it.tam * 0.38)
+	cab.Parent = m
+	for _, x in { -1, 1 } do
+		local olho = Instance.new("Part")
+		olho.Shape = Enum.PartType.Ball
+		olho.Size = Vector3.one * it.tam * 0.13
+		olho.Color = Color3.new(0, 0, 0)
+		olho.Material = Enum.Material.SmoothPlastic
+		olho.Anchored = true
+		olho.CanCollide = false
+		olho.Position = cab.Position + Vector3.new(x * it.tam * 0.15, it.tam * 0.06, it.tam * 0.27)
+		olho.Parent = m
+		local orelha = Instance.new("Part")
+		orelha.Size = Vector3.new(it.tam * 0.18, it.tam * 0.26, it.tam * 0.1)
+		orelha.Color = it.cor:Lerp(Color3.new(0, 0, 0), 0.25)
+		orelha.Material = Enum.Material.SmoothPlastic
+		orelha.Anchored = true
+		orelha.CanCollide = false
+		orelha.Position = cab.Position + Vector3.new(x * it.tam * 0.2, it.tam * 0.33, 0)
+		orelha.Parent = m
+	end
+	local function peca(nome: string, tam: Vector3, desloc: Vector3, cor: Color3, bola: boolean?)
+		local p = Instance.new("Part")
+		p.Name = nome
+		p.Shape = if bola then Enum.PartType.Ball else Enum.PartType.Block
+		p.Size = tam
+		p.Color = cor
+		p.Material = Enum.Material.SmoothPlastic
+		p.Anchored = true
+		p.CanCollide = false
+		p.Position = corpo.Position + desloc
+		p.Parent = m
+	end
+	local t = it.tam
+	local escuro = it.cor:Lerp(Color3.new(0, 0, 0), 0.3)
+	peca(
+		"Focinho",
+		Vector3.one * t * 0.26,
+		Vector3.new(0, t * 0.48, t * 0.7),
+		it.cor:Lerp(Color3.new(1, 1, 1), 0.45),
+		true
+	)
+	peca("Nariz", Vector3.one * t * 0.1, Vector3.new(0, t * 0.52, t * 0.83), Color3.new(0, 0, 0), true)
+	peca("Rabo", Vector3.new(t * 0.14, t * 0.14, t * 0.5), Vector3.new(0, t * 0.15, -t * 0.62), escuro)
+	for _, x in { -1, 1 } do
+		for _, z in { -1, 1 } do
+			peca(
+				"Pata",
+				Vector3.new(t * 0.2, t * 0.4, t * 0.2),
+				Vector3.new(x * t * 0.25, -t * 0.5, z * t * 0.22),
+				escuro
+			)
+		end
+	end
+	m.PrimaryPart = corpo
+	return m
+end
+
+local function redesenhar(plr: Player)
+	local lote, d = lotes[plr], dados[plr]
+	if not lote or not d then
+		return
+	end
+	local velho = lote:FindFirstChild("Bichos")
+	local jaTinha: { [string]: boolean } = {}
+	if velho then
+		for _, b in velho:GetChildren() do
+			jaTinha[b.Name] = true
+		end
+		velho:Destroy()
+	end
+	local pasta = Instance.new("Folder")
+	pasta.Name = "Bichos"
+	pasta.Parent = lote
+	local base = lote.PrimaryPart :: BasePart
+	local n = 0
+	for _, it in Cfg.Itens do
+		for k = 1, math.min(d.itens[it.id] or 0, 6) do -- ate 6 de cada aparecem; o resto conta na renda
+			local col, lin = n % 7, n // 7
+			local b = bicho(it, base.Position + Vector3.new(-24 + col * 8, 0, -24 + lin * 8))
+			b.Name = it.id .. "_" .. k
+			b.Parent = pasta
+			if velho and not jaTinha[b.Name] then
+				Construir.animar(b, 0.9) -- só o bicho novo chega montando
+			end
+			n += 1
+		end
+	end
+end
+
+-- ---------- regras ----------
+local function custoDe(it, tenho: number): number
+	return math.floor(it.custo * 1.15 ^ tenho)
+end
+
+local function custoRenascer(d: Dados): number
+	return Cfg.RenascerBase * 4 ^ d.renascimentos
+end
+
+local function temPasse(plr: Player, id: number): boolean
+	if id == 0 then
+		return false
+	end
+	local ok, tem = pcall(MPS.UserOwnsGamePassAsync, MPS, plr.UserId, id)
+	return ok and tem
+end
+
+local passeCache: { [Player]: { dobro: boolean, auto: boolean } } = {}
+
+local function rendaPorSegundo(plr: Player): number
+	local d = dados[plr]
+	local r = 0
+	for id, q in d.itens do
+		local it = porId[id]
+		if it then
+			r += it.renda * q * 2 ^ (q // 25) * (if workspace:GetAttribute("ItemDoDia") == id then 3 else 1) -- marco: a cada 25 do mesmo, a renda dele dobra, sem limite
+		end
+	end
+	r *= 1 + d.renascimentos * Cfg.BonusRenascer
+	r *= ((plr:GetAttribute("Mult") :: number?) or 1) * ((plr:GetAttribute("MultVip") :: number?) or 1) -- talentos e outros bônus externos
+	r *= (plr:GetAttribute("MultReliquia") :: number?) or 1 -- relíquia do pedestal (Reliquia.server.luau)
+	r *= (plr:GetAttribute("MultMundo") :: number?) or 1 -- mundos destravados (Mundos.server.luau)
+	local p = passeCache[plr]
+	if p and p.dobro then
+		r *= 2
+	end
+	if os.time() < ((plr:GetAttribute("TurboAte") :: number?) or 0) then -- turbo comprado: x2 por 10 minutos
+		r *= 2
+	end
+	if os.time() < ((workspace:GetAttribute("BoostServidorAte") :: number?) or 0) then -- alguém pagou x2 para o servidor todo
+		r *= 2
+	end
+	if os.time() < d.boostAte or (p and p.auto) then
+		r *= 2
+	end
+	return r
+end
+
+local function enviar(plr: Player)
+	local d = dados[plr]
+	if d then
+		Estado:FireClient(plr, {
+			moedas = d.moedas,
+			renascimentos = d.renascimentos,
+			itens = d.itens,
+			boost = math.max(0, d.boostAte - os.time()),
+			renda = rendaPorSegundo(plr),
+			custoRenascer = custoRenascer(d),
+		})
+	end
+end
+
+local function limpo(v: any): Dados
+	local d: Dados = { moedas = 25, renascimentos = 0, itens = {}, boostAte = 0, visto = os.time() }
+	if type(v) == "table" then
+		d.moedas = tonumber(v.moedas) or 25
+		d.renascimentos = tonumber(v.renascimentos) or 0
+		d.visto = tonumber(v.visto) or os.time()
+		if type(v.itens) == "table" then
+			for id, q in v.itens do
+				if porId[id] and type(q) == "number" then
+					d.itens[id] = math.floor(q)
+				end
+			end
+		end
+	end
+	return d
+end
+
+local function salvar(plr: Player)
+	local d = dados[plr]
+	if d and okStore then
+		d.visto = os.time()
+		if not plr:GetAttribute("SemSave_" .. script.Name) then
+			pcall(function()
+				gravar(
+					Store,
+					"u" .. plr.UserId,
+					{ moedas = d.moedas, renascimentos = d.renascimentos, itens = d.itens, visto = d.visto }
+				)
+			end)
+		end
+	end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	local salvo
+	if okStore then
+		local okCarga = pcall(function()
+			salvo = Store:GetAsync("u" .. plr.UserId)
+		end)
+		if not okCarga then
+			plr:SetAttribute("SemSave_" .. script.Name, true) -- não salvar por cima do que não carregou
+		end
+	end
+	local d = limpo(salvo)
+	dados[plr] = d
+	passeCache[plr] =
+		{ dobro = temPasse(plr, Cfg.Passes.RendaDobrada), auto = temPasse(plr, Cfg.Passes.AlimentarAutomatico) }
+	local fora = math.clamp(os.time() - d.visto, 0, 4 * 3600) -- renda fora do jogo: ate 4 horas, a 25%
+	d.moedas += math.floor(rendaPorSegundo(plr) * fora * 0.25)
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local a = Instance.new("NumberValue")
+	a.Name = Cfg.Renascer.en
+	a.Value = d.renascimentos
+	a.Parent = ls
+	ls.Parent = plr
+	lotes[plr] = criarLote(plr)
+	redesenhar(plr)
+	plr.CharacterAdded:Connect(function(ch)
+		task.wait(0.2)
+		local base = lotes[plr] and lotes[plr].PrimaryPart
+		if base then
+			ch:PivotTo(CFrame.new(base.Position + Vector3.new(0, 6, LADO / 2 - 6)))
+		end
+	end)
+	if plr.Character then
+		plr.Character:PivotTo(
+			CFrame.new((lotes[plr].PrimaryPart :: BasePart).Position + Vector3.new(0, 6, LADO / 2 - 6))
+		)
+	end
+	enviar(plr)
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+	salvar(plr)
+	local lote = lotes[plr]
+	if lote then
+		vagas[lote:GetAttribute("Vaga")] = nil
+		lote:Destroy()
+	end
+	dados[plr], lotes[plr], passeCache[plr], ultimoPedido[plr] = nil, nil, nil, nil
+end)
+
+game:BindToClose(function()
+	for _, plr in Players:GetPlayers() do
+		salvar(plr)
+	end
+end)
+
+-- Fala do bicho: tenta a geração de texto do Roblox (resposta curta, sem texto do jogador); se falhar, usa a frase fixa.
+local gerador: any = nil
+pcall(function()
+	gerador = Instance.new("TextGenerator")
+	gerador.SystemPrompt =
+		"You are a cute wild animal in a kids game. Reply with ONE short, friendly sentence of at most 10 words. No questions, no personal topics."
+	gerador.Temperature = 0.9
+	gerador.Parent = workspace
+end)
+local ultimaIA = 0
+local function falar(plr: Player, lista: { string }, pt: boolean)
+	local reserva = lista[math.random(#lista)]
+	if not gerador or os.clock() - ultimaIA < 1 then -- no máximo 1 pedido por segundo no servidor
+		Fala:FireClient(plr, reserva)
+		return
+	end
+	ultimaIA = os.clock()
+	task.spawn(function()
+		local d = dados[plr]
+		local total = 0
+		if d then
+			for _, q in d.itens do
+				total += q
+			end
+		end
+		local ok, r = pcall(function()
+			return gerador:GenerateTextAsync({
+				UserPrompt = "The player just fed the group. The group has "
+					.. total
+					.. " members. Say thanks in "
+					.. (if pt then "Brazilian Portuguese" else "English")
+					.. ".",
+				MaxTokens = 30,
+			})
+		end)
+		local txt = if ok and r and type(r.GeneratedText) == "string" then r.GeneratedText else ""
+		if #txt < 2 or #txt > 90 then
+			txt = reserva
+		end
+		if plr.Parent then
+			Fala:FireClient(plr, txt)
+		end
+	end)
+end
+
+Acao.OnServerInvoke = function(plr: Player, tipo: any, arg: any): any
+	local d = dados[plr]
+	local agora = os.clock()
+	if not d or agora - (ultimoPedido[plr] or 0) < 0.08 then -- trava contra spam
+		return false
+	end
+	ultimoPedido[plr] = agora
+	if tipo == "comprar" and type(arg) == "string" and porId[arg] then
+		local c = custoDe(porId[arg], d.itens[arg] or 0)
+		if d.moedas >= c then
+			d.moedas -= c
+			d.itens[arg] = (d.itens[arg] or 0) + 1
+			Evento:Fire(plr, "comprar")
+			redesenhar(plr)
+			enviar(plr)
+			return true
+		end
+	elseif tipo == "alimentar" then
+		if os.time() >= d.boostAte then
+			d.boostAte = os.time() + Cfg.BoostSegundos
+			Evento:Fire(plr, "alimentar")
+			local pt = string.sub(plr.LocaleId, 1, 2) == "pt"
+			local lista = if pt then Cfg.Falas.pt else Cfg.Falas.en
+			falar(plr, lista, pt)
+			enviar(plr)
+			return true
+		end
+	elseif tipo == "renascer" then
+		local c = custoRenascer(d)
+		if d.moedas >= c then
+			d.moedas, d.itens, d.boostAte = 25, {}, 0
+			d.renascimentos += 1
+			Evento:Fire(plr, "renascer")
+			local ls = plr:FindFirstChild("leaderstats")
+			local v = ls and ls:FindFirstChild(Cfg.Renascer.en)
+			if v then
+				(v :: NumberValue).Value = d.renascimentos
+			end
+			redesenhar(plr)
+			enviar(plr)
+			return true
+		end
+	elseif tipo == "estado" then
+		enviar(plr)
+		return true
+	end
+	return false
+end
+
+-- compras em Robux: pacotes de moedas valem minutos de renda (sem sorteio)
+local minutos = { Moedas0 = 3, Moedas1 = 10, Moedas2 = 60, Moedas3 = 400, Moedas4 = 1500, Moedas5 = 5000 }
+-- presente: o comprador escolhe antes quem recebe
+local PresenteAlvo = Instance.new("RemoteEvent")
+PresenteAlvo.Name = "PresenteAlvo"
+PresenteAlvo.Parent = RS
+local Avisar = Instance.new("RemoteEvent")
+Avisar.Name = "AvisoLoja"
+Avisar.Parent = RS
+local alvoPresente: { [Player]: number } = {}
+PresenteAlvo.OnServerEvent:Connect(function(plr, userId: any)
+	if type(userId) == "number" then
+		alvoPresente[plr] = userId
+	end
+end)
+
+local function dar(plr: Player, min: number)
+	dados[plr].moedas += math.max(500, math.floor(rendaPorSegundo(plr) * 60 * min))
+	enviar(plr)
+	salvar(plr)
+end
+
+MPS.ProcessReceipt = function(info)
+	local plr = Players:GetPlayerByUserId(info.PlayerId)
+	if not plr or not dados[plr] then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local sss = game:GetService("ServerScriptService")
+	if info.ProductId ~= 0 and info.ProductId == sss:GetAttribute("ProdutoGiros") then -- 3 giros da roleta
+		(sss:WaitForChild("DarGiros") :: BindableEvent):Fire(plr, 3)
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+	for nome, id in Cfg.Produtos do
+		if id ~= 0 and id == info.ProductId then
+			if minutos[nome] then
+				dar(plr, minutos[nome])
+			elseif nome == "Inicial" then -- oferta de entrada: 2 horas de renda + 25 minutos de turbo
+				dar(plr, 120)
+				plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + 1500)
+			elseif nome == "Turbo" then
+				plr:SetAttribute("TurboAte", math.max(os.time(), (plr:GetAttribute("TurboAte") :: number?) or 0) + 600)
+			elseif nome == "BoostServidor" then
+				workspace:SetAttribute(
+					"BoostServidorAte",
+					math.max(os.time(), (workspace:GetAttribute("BoostServidorAte") :: number?) or 0) + 600
+				)
+				Avisar:FireAllClients("servidor", plr.DisplayName)
+			elseif nome == "Presente" then -- 90 minutos de renda para outro jogador
+				local alvo = Players:GetPlayerByUserId(alvoPresente[plr] or 0)
+				if alvo and alvo ~= plr and dados[alvo] then
+					dar(alvo, 90)
+					Avisar:FireClient(alvo, "recebeu", plr.DisplayName)
+					Avisar:FireClient(plr, "enviou", alvo.DisplayName)
+				else
+					dar(plr, 90) -- o amigo saiu: o presente fica com quem comprou
+				end
+			else
+				return Enum.ProductPurchaseDecision.NotProcessedYet
+			end
+			enviar(plr)
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+	end
+	return Enum.ProductPurchaseDecision.NotProcessedYet
+end
+MPS.PromptGamePassPurchaseFinished:Connect(function(plr, id, comprou)
+	if comprou and passeCache[plr] then
+		passeCache[plr].dobro = passeCache[plr].dobro or id == Cfg.Passes.RendaDobrada
+		passeCache[plr].auto = passeCache[plr].auto or id == Cfg.Passes.AlimentarAutomatico
+	end
+end)
+
+-- outros scripts do servidor dão moedas por aqui (minutos de renda, com piso)
+-- outros scripts gastam moedas por aqui (devolve true se tinha saldo)
+local Gastar = Instance.new("BindableFunction")
+Gastar.Name = "Gastar"
+Gastar.Parent = game:GetService("ServerScriptService")
+Gastar.OnInvoke = function(plr: Player, valor: number): boolean
+	local d = dados[plr]
+	if d and valor > 0 and d.moedas >= valor then
+		d.moedas -= valor
+		enviar(plr)
+		return true
+	end
+	return false
+end
+
+local Dar = Instance.new("BindableEvent")
+Dar.Name = "DarMinutos"
+Dar.Parent = game:GetService("ServerScriptService")
+Dar.Event:Connect(function(plr: Player, min: number)
+	local d = dados[plr]
+	if d then
+		d.moedas += math.max(100, math.floor(rendaPorSegundo(plr) * 60 * min))
+		enviar(plr)
+	end
+end)
+
+local tique = 0
+while true do
+	task.wait(1)
+	tique += 1
+	for plr, d in dados do
+		d.moedas += rendaPorSegundo(plr)
+		enviar(plr)
+		if tique % 60 == 0 then
+			task.spawn(salvar, plr)
+		end
+	end
+end
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX120"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Missões do dia: três objetivos simples; cada um paga minutos de renda. O progresso vale para a sessão de jogo.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+
+local Dar = SSS:WaitForChild("DarMinutos") :: BindableEvent
+local Evento = SSS:WaitForChild("EventoJogador") :: BindableEvent
+local Aviso = Instance.new("RemoteEvent")
+Aviso.Name = "Missoes"
+Aviso.Parent = RS
+
+local LISTA = {
+	{ tipo = "comprar", meta = 10, minutos = 6 },
+	{ tipo = "alimentar", meta = 5, minutos = 8 },
+	{ tipo = "renascer", meta = 1, minutos = 20 },
+}
+local prog: { [Player]: { [string]: number } } = {}
+
+local function mandar(plr: Player)
+	local p = prog[plr]
+	if p then
+		local out = {}
+		for i, m in LISTA do
+			out[i] = { tipo = m.tipo, meta = m.meta, minutos = m.minutos, feito = math.min(p[m.tipo] or 0, m.meta) }
+		end
+		Aviso:FireClient(plr, out)
+	end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+	prog[plr] = {}
+	task.wait(5)
+	mandar(plr)
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	prog[plr] = nil
+end)
+
+Evento.Event:Connect(function(plr: Player, tipo: string)
+	local p = prog[plr]
+	if not p then
+		return
+	end
+	for _, m in LISTA do
+		if m.tipo == tipo then
+			local antes = p[tipo] or 0
+			p[tipo] = antes + 1
+			if antes < m.meta and antes + 1 >= m.meta then
+				Dar:Fire(plr, m.minutos)
+			end
+			mandar(plr)
+		end
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX121"><Properties><string name="Name">Mundos</string><ProtectedString name="Source"><![CDATA[--!strict
+-- MUNDOS (mapas novos que se destravam), como fazem os simuladores do top 20: cada mundo novo pede mais
+-- renascimentos, dá +25% de renda para sempre e tem baús que reaparecem a cada 10 minutos com horas de renda.
+-- Os portais ficam perto do início. Cada jogo tem seus próprios temas. Mapas originais, feitos com peças.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local TweenService = game:GetService("TweenService")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Dar = SSS:WaitForChild("DarMinutos") :: BindableEvent
+
+type Mundo = { pt: string, en: string, chao: Color3, detalhe: Color3, material: Enum.Material, pede: number }
+local TEMAS: { [string]: { Mundo } } = {
+	CrieUmBicho = {
+		{
+			pt = "Floresta Sombria",
+			en = "Dark Forest",
+			chao = Color3.fromRGB(40, 80, 45),
+			detalhe = Color3.fromRGB(25, 50, 30),
+			material = Enum.Material.Grass,
+			pede = 1,
+		},
+		{
+			pt = "Montanha Gelada",
+			en = "Frozen Peak",
+			chao = Color3.fromRGB(220, 235, 245),
+			detalhe = Color3.fromRGB(150, 200, 235),
+			material = Enum.Material.Snow,
+			pede = 3,
+		},
+		{
+			pt = "Vulcão do Alfa",
+			en = "Alpha Volcano",
+			chao = Color3.fromRGB(60, 35, 30),
+			detalhe = Color3.fromRGB(255, 90, 30),
+			material = Enum.Material.Basalt,
+			pede = 6,
+		},
+	},
+	Pescaria = {
+		{
+			pt = "Recife de Coral",
+			en = "Coral Reef",
+			chao = Color3.fromRGB(240, 220, 170),
+			detalhe = Color3.fromRGB(255, 120, 140),
+			material = Enum.Material.Sand,
+			pede = 1,
+		},
+		{
+			pt = "Mar Congelado",
+			en = "Frozen Sea",
+			chao = Color3.fromRGB(210, 235, 250),
+			detalhe = Color3.fromRGB(120, 190, 240),
+			material = Enum.Material.Ice,
+			pede = 3,
+		},
+		{
+			pt = "Fossa Abissal",
+			en = "Abyss Trench",
+			chao = Color3.fromRGB(20, 30, 60),
+			detalhe = Color3.fromRGB(80, 255, 200),
+			material = Enum.Material.Slate,
+			pede = 6,
+		},
+	},
+	MaisUmAnime = {
+		{
+			pt = "Vila Ninja",
+			en = "Ninja Village",
+			chao = Color3.fromRGB(120, 150, 90),
+			detalhe = Color3.fromRGB(200, 60, 60),
+			material = Enum.Material.Grass,
+			pede = 1,
+		},
+		{
+			pt = "Templo das Cerejeiras",
+			en = "Sakura Temple",
+			chao = Color3.fromRGB(235, 200, 215),
+			detalhe = Color3.fromRGB(255, 150, 190),
+			material = Enum.Material.SmoothPlastic,
+			pede = 3,
+		},
+		{
+			pt = "Dimensão da Aura",
+			en = "Aura Dimension",
+			chao = Color3.fromRGB(40, 20, 70),
+			detalhe = Color3.fromRGB(180, 90, 255),
+			material = Enum.Material.Glass,
+			pede = 6,
+		},
+	},
+	Mercadinho = {
+		{
+			pt = "Feira da Praia",
+			en = "Beach Market",
+			chao = Color3.fromRGB(240, 220, 170),
+			detalhe = Color3.fromRGB(255, 170, 60),
+			material = Enum.Material.Sand,
+			pede = 1,
+		},
+		{
+			pt = "Centro da Cidade",
+			en = "Downtown",
+			chao = Color3.fromRGB(120, 120, 130),
+			detalhe = Color3.fromRGB(80, 170, 255),
+			material = Enum.Material.Concrete,
+			pede = 3,
+		},
+		{
+			pt = "Shopping de Ouro",
+			en = "Golden Mall",
+			chao = Color3.fromRGB(245, 235, 210),
+			detalhe = Color3.fromRGB(255, 200, 60),
+			material = Enum.Material.Marble,
+			pede = 6,
+		},
+	},
+}
+local MUNDOS = TEMAS[Cfg.Id] or TEMAS.CrieUmBicho
+local BONUS = 0.25
+local BAU_MINUTOS = { 30, 60, 120 } -- minutos de renda por baú, por mundo
+local BAU_ESPERA = 600
+
+local function peca(
+	pai: Instance,
+	tam: Vector3,
+	cf: CFrame,
+	cor: Color3,
+	mat: Enum.Material,
+	forma: Enum.PartType?
+): Part
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.Size, p.CFrame, p.Color, p.Material = tam, cf, cor, mat
+	p.Shape = forma or Enum.PartType.Block
+	p.Parent = pai
+	return p
+end
+local function placa(pai: BasePart, txt: string, cor: Color3, altura: number)
+	local b = Instance.new("BillboardGui")
+	b.Size = UDim2.fromOffset(280, 60)
+	b.StudsOffset = Vector3.new(0, altura, 0)
+	b.MaxDistance = 250
+	b.Parent = pai
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextScaled = true
+	t.TextColor3 = cor
+	t.TextStrokeTransparency = 0.2
+	t.Text = txt
+	t.Parent = b
+	return t
+end
+
+local function nivelDe(plr: Player): number
+	local ls = plr:FindFirstChild("leaderstats")
+	local v = ls and ls:FindFirstChild(Cfg.Renascer.en)
+	return if v then (v :: NumberValue).Value else 0
+end
+
+-- cada mundo é uma ilha longe do mapa principal, com árvores/pilares/rochas no tema, baús e portal de volta
+local chegadas: { CFrame } = {}
+local pasta = Instance.new("Folder")
+pasta.Name = "Mundos"
+pasta.Parent = workspace
+local rng = Random.new(7)
+for i, m in MUNDOS do
+	local c = CFrame.new(i * 1500, 0, 0)
+	chegadas[i] = c * CFrame.new(0, 4, 0)
+	local mp = Instance.new("Model")
+	mp.Name = m.pt
+	peca(mp, Vector3.new(420, 4, 420), c * CFrame.new(0, -2, 0), m.chao, m.material)
+	for _ = 1, 60 do -- enfeites espalhados: troncos com copa, pilares ou cristais conforme o tema
+		local x, z = rng:NextNumber(-190, 190), rng:NextNumber(-190, 190)
+		if math.abs(x) < 30 and math.abs(z) < 30 then
+			continue
+		end
+		local h = rng:NextNumber(10, 26)
+		local base = c * CFrame.new(x, 0, z)
+		peca(
+			mp,
+			Vector3.new(2.5, h, 2.5),
+			base * CFrame.new(0, h / 2, 0),
+			m.chao:Lerp(Color3.new(0, 0, 0), 0.45),
+			Enum.Material.Wood
+		)
+		local topo = peca(
+			mp,
+			Vector3.one * rng:NextNumber(8, 14),
+			base * CFrame.new(0, h + 3, 0),
+			m.detalhe,
+			Enum.Material.SmoothPlastic,
+			Enum.PartType.Ball
+		)
+		if i == #MUNDOS then
+			topo.Material = Enum.Material.Neon
+		end
+	end
+	-- portal de volta
+	local volta =
+		peca(mp, Vector3.new(10, 14, 1), c * CFrame.new(0, 7, 24), Color3.fromRGB(120, 200, 255), Enum.Material.Neon)
+	volta.Transparency = 0.3
+	volta.CanCollide = false
+	placa(volta, "Voltar / Back", Color3.new(1, 1, 1), 9)
+	volta.Touched:Connect(function(h)
+		local plr = Players:GetPlayerFromCharacter(h.Parent)
+		if plr and plr.Character and not plr.Character:GetAttribute("Teleportando") then
+			plr.Character:SetAttribute("Teleportando", true)
+			plr.Character:PivotTo(CFrame.new(0, 5, 0))
+			task.delay(1, function()
+				if plr.Character then
+					plr.Character:SetAttribute("Teleportando", nil)
+				end
+			end)
+		end
+	end)
+	-- baús: um por jogador a cada 10 minutos (cada um vê o seu próprio tempo)
+	for k = 1, 5 do
+		local a = k / 5 * math.pi * 2
+		local bau = peca(
+			mp,
+			Vector3.new(4, 3, 3),
+			c * CFrame.new(math.cos(a) * 120, 1.5, math.sin(a) * 120),
+			Color3.fromRGB(150, 95, 40),
+			Enum.Material.WoodPlanks
+		)
+		local tampa = peca(
+			mp,
+			Vector3.new(4.2, 1, 3.2),
+			bau.CFrame * CFrame.new(0, 2, 0),
+			Color3.fromRGB(230, 180, 60),
+			Enum.Material.Metal
+		)
+		local luz = Instance.new("PointLight")
+		luz.Color, luz.Range, luz.Brightness = Color3.fromRGB(255, 210, 90), 14, 2
+		luz.Parent = tampa
+		placa(bau, "+" .. BAU_MINUTOS[i] .. " min", Color3.fromRGB(255, 230, 120), 4)
+		local pegou: { [Player]: number } = {}
+		local pp = Instance.new("ProximityPrompt")
+		pp.ActionText = "Abrir / Open"
+		pp.ObjectText = "Baú / Chest"
+		pp.HoldDuration = 0.6
+		pp.Parent = bau
+		pp.Triggered:Connect(function(plr)
+			if os.time() - (pegou[plr] or 0) < BAU_ESPERA then
+				return
+			end
+			pegou[plr] = os.time()
+			Dar:Fire(plr, BAU_MINUTOS[i])
+			local t = TweenService:Create(
+				tampa,
+				TweenInfo.new(0.25, Enum.EasingStyle.Back),
+				{ CFrame = tampa.CFrame * CFrame.new(0, 0.8, -1) * CFrame.Angles(math.rad(-60), 0, 0) }
+			)
+			t:Play()
+			task.delay(1.2, function()
+				TweenService:Create(tampa, TweenInfo.new(0.3), { CFrame = bau.CFrame * CFrame.new(0, 2, 0) }):Play()
+			end)
+		end)
+		Players.PlayerRemoving:Connect(function(plr)
+			pegou[plr] = nil
+		end)
+	end
+	mp.Parent = pasta
+end
+
+-- portais no mapa principal, em arco atrás do início
+for i, m in MUNDOS do
+	local x = (i - (#MUNDOS + 1) / 2) * 18
+	local cf = CFrame.new(x, 0, 30)
+	local moldura = Instance.new("Model")
+	moldura.Name = "Portal_" .. i
+	peca(moldura, Vector3.new(2, 16, 2), cf * CFrame.new(-6, 8, 0), m.detalhe, Enum.Material.Marble)
+	peca(moldura, Vector3.new(2, 16, 2), cf * CFrame.new(6, 8, 0), m.detalhe, Enum.Material.Marble)
+	peca(moldura, Vector3.new(14, 2, 2), cf * CFrame.new(0, 17, 0), m.detalhe, Enum.Material.Marble)
+	local veu = peca(moldura, Vector3.new(10, 15, 0.6), cf * CFrame.new(0, 8.5, 0), m.detalhe, Enum.Material.Neon)
+	veu.Transparency = 0.35
+	veu.CanCollide = false
+	local brilho = Instance.new("ParticleEmitter")
+	brilho.Color = ColorSequence.new(m.detalhe, Color3.new(1, 1, 1))
+	brilho.LightEmission = 1
+	brilho.Size = NumberSequence.new(0.5, 0)
+	brilho.Rate = 20
+	brilho.Speed = NumberRange.new(1, 3)
+	brilho.Lifetime = NumberRange.new(1, 2)
+	brilho.Parent = veu
+	placa(veu, m.pt .. " / " .. m.en .. "\n🔒 " .. m.pede .. " renasc. • +25%", Color3.new(1, 1, 1), 11)
+	veu.Touched:Connect(function(h)
+		local plr = Players:GetPlayerFromCharacter(h.Parent)
+		local ch = plr and plr.Character
+		if not plr or not ch or ch:GetAttribute("Teleportando") then
+			return
+		end
+		ch:SetAttribute("Teleportando", true)
+		task.delay(1.5, function()
+			ch:SetAttribute("Teleportando", nil)
+		end)
+		if nivelDe(plr) < m.pede then
+			local Aviso = RS:FindFirstChild("AvisoReliquia") :: RemoteEvent?
+			if Aviso then
+				Aviso:FireClient(
+					plr,
+					if string.sub(plr.LocaleId, 1, 2) == "pt"
+						then "Precisa de " .. m.pede .. " renascimentos para " .. m.pt
+						else "You need " .. m.pede .. " rebirths for " .. m.en
+				)
+			end
+			return
+		end
+		ch:PivotTo(chegadas[i])
+	end)
+	moldura.Parent = pasta
+end
+
+-- bônus permanente de renda: +25% por mundo destravado (conta direto dos renascimentos, nada novo para salvar)
+local function atualizar(plr: Player)
+	local n = 0
+	for _, m in MUNDOS do
+		if nivelDe(plr) >= m.pede then
+			n += 1
+		end
+	end
+	plr:SetAttribute("MultMundo", 1 + n * BONUS)
+end
+Players.PlayerAdded:Connect(function(plr)
+	local ls = plr:WaitForChild("leaderstats", 30)
+	local v = ls and ls:WaitForChild(Cfg.Renascer.en, 10)
+	if v then
+		atualizar(plr)(v :: NumberValue).Changed:Connect(function()
+			atualizar(plr)
+		end)
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX122"><Properties><string name="Name">Reliquia</string><ProtectedString name="Source"><![CDATA[--!strict
+-- RELÍQUIA NO PEDESTAL (do reel "da foto para espada", de yorusdevs): um objeto lendário gira sobre um pedestal
+-- perto do início. Depois do 1º renascimento, o jogador segura E para pegar: a relíquia vai para a mão dele
+-- (fica salva) e a renda sobe 50% para sempre. Cada jogo tem a sua relíquia.
+-- Os modelos do Blender (ReplicatedStorage/VFXMeshes: Katana, Pedestal) são usados se existirem; sem eles,
+-- tudo é montado com peças. O brilho e a aura são efeitos do Roblox, nunca do modelo.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local DSS = game:GetService("DataStoreService")
+local RunService = game:GetService("RunService")
+
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local BONUS = 1.5
+
+local RELIQUIAS = {
+	CrieUmBicho = { pt = "Presa do Alfa", en = "Alpha Fang", cor = Color3.fromRGB(255, 200, 80) },
+	Pescaria = { pt = "Tridente do Kraken", en = "Kraken Trident", cor = Color3.fromRGB(80, 220, 255) },
+	MaisUmAnime = { pt = "Katana Lendária", en = "Legendary Katana", cor = Color3.fromRGB(90, 170, 255) },
+	Mercadinho = { pt = "Espátula de Ouro", en = "Golden Spatula", cor = Color3.fromRGB(255, 215, 90) },
+}
+local R = RELIQUIAS[Cfg.Id] or RELIQUIAS.CrieUmBicho
+
+local ok, Store = pcall(function()
+	return DSS:GetDataStore("reliquia_v1_" .. Cfg.Id)
+end)
+local function gravar(chave: string, valor: any)
+	for tentativa = 1, 3 do
+		if pcall(function()
+			Store:UpdateAsync(chave, function()
+				return valor
+			end)
+		end) then
+			return
+		end
+		task.wait(2 ^ tentativa + math.random())
+	end
+end
+
+local function malha(nome: string): BasePart?
+	local pasta = RS:FindFirstChild("VFXMeshes")
+	local m = pasta and pasta:FindFirstChild(nome)
+	return if m and m:IsA("BasePart") then m:Clone() else nil
+end
+local function peca(
+	pai: Instance,
+	forma: Enum.PartType,
+	tam: Vector3,
+	cf: CFrame,
+	cor: Color3,
+	mat: Enum.Material
+): Part
+	local p = Instance.new("Part")
+	p.Shape, p.Size, p.CFrame, p.Color, p.Material = forma, tam, cf, cor, mat
+	p.Anchored, p.CanCollide = true, false
+	p.Parent = pai
+	return p
+end
+
+-- monta a relíquia com o cabo em "base" e a ponta para +Y; devolve a peça do cabo (a que vai na mão)
+local OURO, METAL = Color3.fromRGB(230, 180, 60), Enum.Material.Metal
+local function montar(pai: Instance, base: CFrame, e: number): BasePart
+	local cabo = peca(
+		pai,
+		Enum.PartType.Block,
+		Vector3.new(0.3, 1.8, 0.3) * e,
+		base,
+		Color3.fromRGB(70, 45, 30),
+		Enum.Material.Wood
+	)
+	if Cfg.Id == "MaisUmAnime" then
+		local k = malha("Katana")
+		if k then
+			k.Size *= 5.6 * e / k.Size.Y
+			k.CFrame = base * CFrame.new(0, k.Size.Y * 0.32, 0)
+			k.Anchored, k.CanCollide = true, false
+			k.Parent = pai
+			cabo.Transparency = 1
+		else
+			cabo.Color = Color3.fromRGB(25, 35, 90)
+			peca(
+				pai,
+				Enum.PartType.Cylinder,
+				Vector3.new(0.12, 0.9, 0.9) * e,
+				base * CFrame.new(0, 0.95 * e, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				OURO,
+				METAL
+			)
+			peca(
+				pai,
+				Enum.PartType.Block,
+				Vector3.new(0.4, 4.2, 0.1) * e,
+				base * CFrame.new(0, 3.1 * e, 0),
+				Color3.fromRGB(215, 225, 240),
+				METAL
+			)
+		end
+	elseif Cfg.Id == "Pescaria" then
+		cabo.Size = Vector3.new(0.25, 4, 0.25) * e
+		cabo.CFrame = base * CFrame.new(0, 1.1 * e, 0)
+		peca(pai, Enum.PartType.Block, Vector3.new(1.6, 0.25, 0.25) * e, base * CFrame.new(0, 3.1 * e, 0), R.cor, METAL)
+		for _, x in { -0.7, 0, 0.7 } do
+			peca(
+				pai,
+				Enum.PartType.Block,
+				Vector3.new(0.18, if x == 0 then 1.6 else 1.2, 0.18) * e,
+				base * CFrame.new(x * e, (if x == 0 then 4 else 3.8) * e, 0),
+				R.cor,
+				METAL
+			)
+		end
+	elseif Cfg.Id == "Mercadinho" then
+		peca(pai, Enum.PartType.Block, Vector3.new(1.4, 1.6, 0.12) * e, base * CFrame.new(0, 1.8 * e, 0), R.cor, METAL)
+	else -- presa: dente grande e curvo de ouro
+		cabo.Transparency = 1
+		for i = 0, 4 do
+			local t = i / 4
+			peca(
+				pai,
+				Enum.PartType.Ball,
+				Vector3.one * (1.1 - t * 0.85) * e,
+				base * CFrame.new(t * t * 0.8 * e, (0.3 + t * 2.6) * e, 0),
+				R.cor,
+				METAL
+			)
+		end
+	end
+	return cabo
+end
+
+-- pedestal
+local CENTRO = CFrame.new(0, 0, -42)
+local ped = Instance.new("Model")
+ped.Name = "PedestalReliquia"
+local pm = malha("Pedestal")
+if pm then
+	pm.Anchored = true
+	pm.Size *= 4 / pm.Size.Y
+	pm.CFrame = CENTRO * CFrame.new(0, pm.Size.Y / 2, 0)
+	pm.Parent = ped
+else
+	for i, r in { 8, 6.5, 5 } do
+		peca(
+			ped,
+			Enum.PartType.Cylinder,
+			Vector3.new(1.2, r * 2, r * 2),
+			CENTRO * CFrame.new(0, 0.6 + (i - 1) * 1.2, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Color3.fromRGB(230, 232, 240),
+			Enum.Material.Marble
+		).CanCollide =
+			true
+	end
+	for k = 0, 3 do
+		local a = math.rad(45 + k * 90)
+		local pos = CENTRO * CFrame.new(math.cos(a) * 3.8, 0, math.sin(a) * 3.8)
+		peca(
+			ped,
+			Enum.PartType.Cylinder,
+			Vector3.new(7, 0.9, 0.9),
+			pos * CFrame.new(0, 7, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			R.cor:Lerp(Color3.new(0, 0, 0.4), 0.4),
+			Enum.Material.SmoothPlastic
+		)
+		peca(ped, Enum.PartType.Ball, Vector3.one * 1.2, pos * CFrame.new(0, 10.8, 0), OURO, METAL)
+	end
+end
+ped.Parent = workspace
+
+-- relíquia flutuando e girando, com aura e luz
+local vitrine = Instance.new("Model")
+vitrine.Name = "Reliquia"
+local ALTO = CENTRO * CFrame.new(0, 6.5, 0)
+local cabo = montar(vitrine, ALTO, 1.3)
+vitrine.PrimaryPart = cabo
+vitrine.Parent = ped
+local aura = Instance.new("ParticleEmitter")
+aura.Color = ColorSequence.new(R.cor, Color3.new(1, 1, 1))
+aura.LightEmission = 1
+aura.Size = NumberSequence.new(0.5, 0)
+aura.Transparency = NumberSequence.new(0.2, 1)
+aura.Lifetime = NumberRange.new(0.8, 1.4)
+aura.Rate = 25
+aura.Speed = NumberRange.new(1, 3)
+aura.SpreadAngle = Vector2.new(180, 180)
+aura.Parent = cabo
+local luz = Instance.new("PointLight")
+luz.Color, luz.Range, luz.Brightness = R.cor, 20, 3
+luz.Parent = cabo
+local placa = Instance.new("BillboardGui")
+placa.Size = UDim2.fromOffset(260, 44)
+placa.StudsOffset = Vector3.new(0, 7, 0)
+placa.Parent = cabo
+local tp = Instance.new("TextLabel")
+tp.Size = UDim2.fromScale(1, 1)
+tp.BackgroundTransparency = 1
+tp.Font = Enum.Font.FredokaOne
+tp.TextScaled = true
+tp.TextColor3 = R.cor
+tp.TextStrokeTransparency = 0.3
+tp.Text = R.pt .. " / " .. R.en .. " • +50%"
+tp.Parent = placa
+local t0 = os.clock()
+RunService.Heartbeat:Connect(function()
+	local t = os.clock() - t0
+	vitrine:PivotTo(ALTO * CFrame.new(0, math.sin(t * 1.6) * 0.6, 0) * CFrame.Angles(0, t * 0.9, 0))
+end)
+
+-- na mão do jogador
+local function segurar(ch: Model)
+	local mao = ch:WaitForChild("RightHand", 5) or ch:FindFirstChild("Right Arm")
+	if not mao or not mao:IsA("BasePart") or ch:FindFirstChild("ReliquiaNaMao") then
+		return
+	end
+	local m = Instance.new("Model")
+	m.Name = "ReliquiaNaMao"
+	local base = mao.CFrame * CFrame.new(0, -mao.Size.Y / 2, 0) * CFrame.Angles(math.rad(-90), 0, 0)
+	local c = montar(m, base, 0.55)
+	for _, p in m:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.Anchored, p.CanCollide, p.Massless = false, false, true
+			local w = Instance.new("WeldConstraint")
+			w.Part0, w.Part1 = if p == c then mao else c, p
+			w.Parent = p
+		end
+	end
+	m.Parent = ch
+end
+
+local tem: { [Player]: boolean } = {}
+local semSave: { [Player]: boolean } = {}
+local function ativar(plr: Player)
+	tem[plr] = true
+	plr:SetAttribute("MultReliquia", BONUS)
+	if plr.Character then
+		task.spawn(segurar, plr.Character)
+	end
+end
+Players.PlayerAdded:Connect(function(plr)
+	plr.CharacterAdded:Connect(function(ch)
+		if tem[plr] then
+			segurar(ch)
+		end
+	end)
+	if ok then
+		local v
+		local okCarga = pcall(function()
+			v = Store:GetAsync("u" .. plr.UserId)
+		end)
+		semSave[plr] = not okCarga
+		if v == true then
+			ativar(plr)
+		end
+	end
+end)
+Players.PlayerRemoving:Connect(function(plr)
+	tem[plr], semSave[plr] = nil, nil
+end)
+
+local Aviso = Instance.new("RemoteEvent")
+Aviso.Name = "AvisoReliquia"
+Aviso.Parent = RS
+local prompt = Instance.new("ProximityPrompt")
+prompt.ActionText = "Pegar / Take"
+prompt.ObjectText = R.pt
+prompt.HoldDuration = 1.2
+prompt.MaxActivationDistance = 14
+prompt.RequiresLineOfSight = false
+prompt.Parent = cabo
+prompt.Triggered:Connect(function(plr)
+	if tem[plr] then
+		return
+	end
+	local ls = plr:FindFirstChild("leaderstats")
+	local rn = ls and ls:FindFirstChild(Cfg.Renascer.en)
+	if not rn or (rn :: NumberValue).Value < 1 then
+		Aviso:FireClient(
+			plr,
+			(
+				if string.sub(plr.LocaleId, 1, 2) == "pt"
+					then "Renasça 1 vez para pegar a " .. R.pt
+					else "Rebirth once to take the " .. R.en
+			)
+		)
+		return
+	end
+	ativar(plr)
+	if ok and not semSave[plr] then
+		task.spawn(gravar, "u" .. plr.UserId, true)
+	end
+end)
+]]></ProtectedString></Properties></Item></Item></Item><Item class="StarterPlayer" referent="RBX136"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX135"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="Folder" referent="RBX134"><Properties><string name="Name">Client</string></Properties><Item class="LocalScript" referent="RBX125"><Properties><string name="Name">Codigos</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Caixa para digitar código de resgate e botão do passe VIP (canto direito, abaixo dos outros).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Resgatar = RS:WaitForChild("Resgatar") :: RemoteFunction
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Codigos"
+gui.ResetOnSpawn = false
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local caixa = Instance.new("TextBox")
+caixa.AnchorPoint = Vector2.new(1, 0)
+caixa.Position = UDim2.new(1, -12, 0, 304)
+caixa.Size = UDim2.fromOffset(220, 36)
+caixa.BackgroundColor3 = Color3.fromRGB(28, 32, 44)
+caixa.Font = Enum.Font.GothamMedium
+caixa.TextSize = 15
+caixa.TextColor3 = Color3.new(1, 1, 1)
+caixa.PlaceholderText = if PT then "Código de prêmio" else "Reward code"
+caixa.Text = ""
+caixa.ClearTextOnFocus = true
+caixa.Parent = gui
+local c = Instance.new("UICorner")
+c.CornerRadius = UDim.new(0, 10)
+c.Parent = caixa
+
+local MSG = {
+	ok = if PT then "Prêmio recebido!" else "Reward claimed!",
+	usado = if PT then "Você já usou esse código" else "Code already used",
+	invalido = if PT then "Código inválido" else "Invalid code",
+	espera = if PT then "Espere um pouco" else "Wait a moment",
+}
+caixa.FocusLost:Connect(function(enter)
+	if enter and #caixa.Text > 0 then
+		local r = Resgatar:InvokeServer(caixa.Text)
+		caixa.Text = ""
+		caixa.PlaceholderText = MSG[r] or MSG.invalido
+	end
+end)
+
+if Cfg.Passes.VIP ~= 0 then
+	local b = Instance.new("TextButton")
+	b.AnchorPoint = Vector2.new(1, 0)
+	b.Position = UDim2.new(1, -12, 0, 346)
+	b.Size = UDim2.fromOffset(220, 40)
+	b.BackgroundColor3 = Color3.fromRGB(255, 193, 7)
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 16
+	b.TextColor3 = Color3.fromRGB(40, 30, 0)
+	b.Text = if PT then "VIP: +50% de renda" else "VIP: +50% income"
+	b.Parent = gui
+	local cb = c:Clone()
+	cb.Parent = b
+	b.Activated:Connect(function()
+		MPS:PromptGamePassPurchase(plr, Cfg.Passes.VIP)
+	end)
+end
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX126"><Properties><string name="Name">Extras</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Botões do talento sem limite e do cruzamento (canto direito, abaixo das missões).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+
+local plr = Players.LocalPlayer
+local Pedido = RS:WaitForChild("Extras") :: RemoteFunction
+local Aviso = RS:WaitForChild("ExtrasEstado") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Extras"
+gui.ResetOnSpawn = false
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function botao(y: number, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.AnchorPoint = Vector2.new(1, 0)
+	b.Position = UDim2.new(1, -12, 0, y)
+	b.Size = UDim2.fromOffset(220, 50)
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 15
+	b.TextWrapped = true
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Parent = gui
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 12)
+	c.Parent = b
+	return b
+end
+
+local talento = botao(192, Color3.fromRGB(0, 150, 136))
+local cruzar = botao(248, Color3.fromRGB(233, 30, 99))
+talento.Activated:Connect(function()
+	Pedido:InvokeServer("talento")
+end)
+cruzar.Activated:Connect(function()
+	Pedido:InvokeServer("cruzar")
+end)
+
+local function curto(n: number): string
+	local s = { "", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc" }
+	local i = 1
+	while n >= 1000 and i < #s do
+		n /= 1000
+		i += 1
+	end
+	return if i == 1 then tostring(math.floor(n)) else string.format("%.1f%s", n, s[i])
+end
+
+Aviso.OnClientEvent:Connect(function(e)
+	talento.Text = (if PT then "Instinto nível " else "Instinct level ") .. e.talento .. "  (+25%)\n" .. curto(e.custo)
+	if e.espera > 0 then
+		cruzar.Text = (if PT then "Filhote em " else "Cub in ")
+			.. math.ceil(e.espera / 60)
+			.. " min  •  "
+			.. e.filhotes
+		cruzar.BackgroundColor3 = Color3.fromRGB(96, 104, 122)
+	else
+		cruzar.Text = (if PT then "CRUZAR: filhote único!" else "BREED: unique cub!") .. "  •  " .. e.filhotes
+		cruzar.BackgroundColor3 = Color3.fromRGB(233, 30, 99)
+	end
+end)
+local doDia = Instance.new("TextLabel")
+doDia.AnchorPoint = Vector2.new(0.5, 0)
+doDia.Position = UDim2.new(0.5, 0, 0, 132)
+doDia.Size = UDim2.fromOffset(360, 24)
+doDia.BackgroundTransparency = 1
+doDia.Font = Enum.Font.FredokaOne
+doDia.TextSize = 16
+doDia.TextColor3 = Color3.fromRGB(129, 212, 250)
+doDia.TextStrokeTransparency = 0.4
+doDia.Parent = gui
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local function mostrarDoDia()
+	local id = workspace:GetAttribute("ItemDoDia")
+	for _, it in Cfg.Itens do
+		if it.id == id then
+			doDia.Text = (if PT then "Destaque de hoje (x3): " .. it.pt else "Today's pick (x3): " .. it.en)
+		end
+	end
+end
+workspace:GetAttributeChangedSignal("ItemDoDia"):Connect(mostrarDoDia)
+mostrarDoDia()
+
+Pedido:InvokeServer("estado")
+task.spawn(function()
+	while task.wait(30) do
+		Pedido:InvokeServer("estado")
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX127"><Properties><string name="Name">Giro</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Tela da ROLETA: fita de prêmios que corre e desacelera até o prêmio sorteado pelo servidor.
+-- Raro e Épico: clarão e cartão pulando. Lendário e Mítico: cena de cinema (tela tinge, faixas pretas,
+-- câmera girando, serpente de luz saindo do chão, raio de luz e o nome do prêmio gigante).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local Giro = RS:WaitForChild("Giro") :: RemoteFunction
+local EstadoGiro = RS:WaitForChild("EstadoGiro") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+
+local RAR = {
+	["Comum"] = { cor = Color3.fromRGB(170, 180, 195), en = "Common" },
+	["Incomum"] = { cor = Color3.fromRGB(90, 210, 110), en = "Uncommon" },
+	["Raro"] = { cor = Color3.fromRGB(70, 160, 255), en = "Rare" },
+	["Épico"] = { cor = Color3.fromRGB(180, 90, 255), en = "Epic" },
+	["Lendário"] = { cor = Color3.fromRGB(255, 80, 40), en = "Legendary" },
+	["Mítico"] = { cor = Color3.fromRGB(255, 220, 90), en = "Mythic" },
+}
+local function nomeRar(r: string): string
+	return if PT then string.upper(r) else string.upper(RAR[r].en)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Roleta"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 20
+gui.IgnoreGuiInset = true
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = o
+end
+local function borda(o: Instance, cor: Color3, g: number)
+	local s = Instance.new("UIStroke")
+	s.Color, s.Thickness = cor, g
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = o
+	return s
+end
+local function texto(pai: Instance, t: string, tam: number, cor: Color3?): TextLabel
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.FredokaOne
+	l.TextSize = tam
+	l.TextColor3 = cor or Color3.new(1, 1, 1)
+	l.TextStrokeTransparency = 0.4
+	l.Text = t
+	l.Parent = pai
+	return l
+end
+
+-- botão de abrir (canto de cima, à esquerda)
+local abrir = Instance.new("TextButton")
+abrir.Position = UDim2.new(0, 12, 0, 64)
+abrir.Size = UDim2.fromOffset(120, 46)
+abrir.BackgroundColor3 = Color3.fromRGB(255, 70, 90)
+abrir.Font = Enum.Font.FredokaOne
+abrir.TextSize = 20
+abrir.TextColor3 = Color3.new(1, 1, 1)
+abrir.Text = if PT then "GIRAR" else "SPIN"
+abrir.Parent = gui
+cantos(abrir, 14)
+borda(abrir, Color3.fromRGB(120, 20, 40), 2)
+local selo = texto(abrir, "", 14, Color3.fromRGB(255, 240, 120))
+selo.AnchorPoint = Vector2.new(1, 0)
+selo.Position = UDim2.new(1, 6, 0, -10)
+selo.Size = UDim2.fromOffset(60, 18)
+
+-- painel
+local painel = Instance.new("Frame")
+painel.AnchorPoint = Vector2.new(0.5, 0.5)
+painel.Position = UDim2.fromScale(0.5, 0.5)
+painel.Size = UDim2.new(0.92, 0, 0, 330)
+painel.BackgroundColor3 = Color3.fromRGB(22, 24, 36)
+painel.Visible = false
+painel.Parent = gui
+cantos(painel, 18)
+borda(painel, Color3.fromRGB(255, 70, 90), 3)
+local lim = Instance.new("UISizeConstraint")
+lim.MaxSize = Vector2.new(640, 330)
+lim.Parent = painel
+local titulo = texto(painel, if PT then "ROLETA DA SORTE" else "LUCKY SPIN", 30, Color3.fromRGB(255, 220, 90))
+titulo.Size = UDim2.new(1, 0, 0, 44)
+local fechar = Instance.new("TextButton")
+fechar.AnchorPoint = Vector2.new(1, 0)
+fechar.Position = UDim2.new(1, -8, 0, 8)
+fechar.Size = UDim2.fromOffset(36, 36)
+fechar.BackgroundColor3 = Color3.fromRGB(60, 64, 84)
+fechar.Text = "X"
+fechar.Font = Enum.Font.FredokaOne
+fechar.TextSize = 20
+fechar.TextColor3 = Color3.new(1, 1, 1)
+fechar.Parent = painel
+cantos(fechar, 10)
+
+local janela = Instance.new("Frame")
+janela.Position = UDim2.new(0, 12, 0, 54)
+janela.Size = UDim2.new(1, -24, 0, 130)
+janela.BackgroundColor3 = Color3.fromRGB(12, 13, 20)
+janela.ClipsDescendants = true
+janela.Parent = painel
+cantos(janela, 12)
+local fita = Instance.new("Frame")
+fita.BackgroundTransparency = 1
+fita.Size = UDim2.new(0, 0, 1, 0)
+fita.Parent = janela
+local agulha = Instance.new("Frame")
+agulha.AnchorPoint = Vector2.new(0.5, 0)
+agulha.Position = UDim2.fromScale(0.5, 0)
+agulha.Size = UDim2.new(0, 4, 1, 0)
+agulha.BackgroundColor3 = Color3.fromRGB(255, 230, 90)
+agulha.ZIndex = 5
+agulha.Parent = janela
+
+local info = texto(painel, "", 18)
+info.Position = UDim2.new(0, 0, 0, 190)
+info.Size = UDim2.new(1, 0, 0, 24)
+local girar = Instance.new("TextButton")
+girar.AnchorPoint = Vector2.new(0.5, 0)
+girar.Position = UDim2.new(0.5, -80, 0, 220)
+girar.Size = UDim2.fromOffset(150, 48)
+girar.BackgroundColor3 = Color3.fromRGB(76, 175, 80)
+girar.Font = Enum.Font.FredokaOne
+girar.TextSize = 22
+girar.TextColor3 = Color3.new(1, 1, 1)
+girar.Text = if PT then "GIRAR!" else "SPIN!"
+girar.Parent = painel
+cantos(girar, 12)
+local comprar = girar:Clone()
+comprar.Position = UDim2.new(0.5, 80, 0, 220)
+comprar.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+comprar.TextSize = 18
+comprar.Text = if PT then "+3 GIROS (R$)" else "+3 SPINS (R$)"
+comprar.Parent = painel
+local auras = Instance.new("Frame")
+auras.Position = UDim2.new(0, 12, 0, 278)
+auras.Size = UDim2.new(1, -24, 0, 40)
+auras.BackgroundTransparency = 1
+auras.Parent = painel
+local la = Instance.new("UIListLayout")
+la.FillDirection = Enum.FillDirection.Horizontal
+la.Padding = UDim.new(0, 6)
+la.HorizontalAlignment = Enum.HorizontalAlignment.Center
+la.Parent = auras
+
+local estado: any = nil
+local girando = false
+local NOMES_AURA = {
+	rastroAzul = { "Rastro Azul", "Blue Trail" },
+	gelo = { "Gelo", "Frost" },
+	raio = { "Raio", "Thunder" },
+	fogo = { "Fogo", "Fire" },
+	celestial = { "Celestial", "Celestial" },
+}
+local function desenharAuras()
+	for _, c in auras:GetChildren() do
+		if c:IsA("TextButton") then
+			c:Destroy()
+		end
+	end
+	if not estado then
+		return
+	end
+	local lista = { "" }
+	for _, a in estado.auras do
+		table.insert(lista, a)
+	end
+	for _, a in lista do
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.fromOffset(96, 34)
+		b.BackgroundColor3 = if estado.ativa == a or (a == "" and not estado.ativa)
+			then Color3.fromRGB(255, 160, 40)
+			else Color3.fromRGB(50, 54, 74)
+		b.Font = Enum.Font.FredokaOne
+		b.TextSize = 14
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.Text = if a == "" then (if PT then "Sem aura" else "No aura") else NOMES_AURA[a][if PT then 1 else 2]
+		b.Parent = auras
+		cantos(b, 10)
+		b.Activated:Connect(function()
+			estado = Giro:InvokeServer("vestir", a) or estado
+			desenharAuras()
+		end)
+	end
+end
+local function atualizar()
+	if not estado then
+		return
+	end
+	local falta = estado.prox - (estado.agora + (os.clock() - (estado._t or os.clock())))
+	local gratis = falta <= 0
+	selo.Text = if gratis
+		then (if PT then "GRÁTIS" else "FREE")
+		elseif estado.giros > 0 then "x" .. estado.giros
+		else ""
+	local h, m = math.floor(falta / 3600), math.floor(falta % 3600 / 60)
+	info.Text = (
+		if gratis
+			then (if PT then "Giro grátis pronto!" else "Free spin ready!")
+			else (if PT then "Grátis em " else "Free in ") .. h .. "h" .. string.format("%02d", m) .. "m"
+	)
+		.. "   •   "
+		.. (if PT then "Giros: " else "Spins: ")
+		.. estado.giros
+		.. "   •   "
+		.. (if PT then "Lendário garantido em " else "Legendary guaranteed in ")
+		.. (estado.garantia - estado.pity)
+	comprar.Visible = estado.produto ~= 0
+	girar.BackgroundColor3 = if (gratis or estado.giros > 0) and not girando
+		then Color3.fromRGB(76, 175, 80)
+		else Color3.fromRGB(96, 104, 122)
+end
+local function receber(e: any)
+	if e then
+		estado = e
+		estado._t = os.clock()
+		atualizar()
+		desenharAuras()
+	end
+end
+EstadoGiro.OnClientEvent:Connect(receber)
+task.spawn(function()
+	receber(Giro:InvokeServer("info"))
+	while true do
+		task.wait(1)
+		atualizar()
+	end
+end)
+
+-- cartões da fita
+local LARG, ESP = 104, 8
+local function cartao(p: any, i: number): Frame
+	local r = RAR[p.rar]
+	local f = Instance.new("Frame")
+	f.Position = UDim2.fromOffset((i - 1) * (LARG + ESP), 8)
+	f.Size = UDim2.fromOffset(LARG, 114)
+	f.BackgroundColor3 = r.cor:Lerp(Color3.new(0, 0, 0), 0.65)
+	f.Parent = fita
+	cantos(f, 10)
+	borda(f, r.cor, 3)
+	local g = Instance.new("UIGradient")
+	g.Rotation = 90
+	g.Color = ColorSequence.new(Color3.new(1, 1, 1), r.cor)
+	g.Parent = f
+	local icone = Instance.new("Frame")
+	icone.AnchorPoint = Vector2.new(0.5, 0)
+	icone.Position = UDim2.new(0.5, 0, 0, 10)
+	icone.Size = UDim2.fromOffset(44, 44)
+	icone.Rotation = 45
+	icone.BackgroundColor3 = r.cor
+	icone.Parent = f
+	cantos(icone, 8)
+	local n = texto(f, if PT then p.pt else p.en, 14)
+	n.Position = UDim2.new(0, 4, 0, 60)
+	n.Size = UDim2.new(1, -8, 0, 32)
+	n.TextWrapped = true
+	local rr = texto(f, nomeRar(p.rar), 11, r.cor:Lerp(Color3.new(1, 1, 1), 0.4))
+	rr.Position = UDim2.new(0, 0, 1, -20)
+	rr.Size = UDim2.new(1, 0, 0, 16)
+	return f
+end
+
+local function sortearVisual(lista: any): any
+	local total = 0
+	for _, p in lista do
+		total += if p.rar == "Comum" then p.peso else p.peso * 2.5 -- a fita mostra mais raros que a chance real (só visual)
+	end
+	local r = math.random() * total
+	for _, p in lista do
+		r -= if p.rar == "Comum" then p.peso else p.peso * 2.5
+		if r <= 0 then
+			return p
+		end
+	end
+	return lista[1]
+end
+
+-- ---------- efeitos de revelação ----------
+local function clarao(cor: Color3, forca: number)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.fromScale(1, 1)
+	f.BackgroundColor3 = cor
+	f.BackgroundTransparency = 1 - forca
+	f.ZIndex = 50
+	f.Parent = gui
+	TweenService:Create(f, TweenInfo.new(0.6), { BackgroundTransparency = 1 }):Play()
+	task.delay(0.7, function()
+		f:Destroy()
+	end)
+end
+
+local function cartaoGrande(p: any, dur: number)
+	local r = RAR[p.rar]
+	local f = Instance.new("Frame")
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Position = UDim2.fromScale(0.5, 0.42)
+	f.Size = UDim2.fromOffset(520, 170)
+	f.BackgroundTransparency = 1
+	f.ZIndex = 60
+	f.Parent = gui
+	local esc = Instance.new("UIScale")
+	esc.Scale = 3
+	esc.Parent = f
+	local a = texto(f, nomeRar(p.rar), 34, r.cor)
+	a.Size = UDim2.new(1, 0, 0, 44)
+	a.ZIndex = 61
+	a.TextStrokeTransparency = 0
+	local b = texto(f, string.upper(if PT then p.pt else p.en), 58, Color3.new(1, 1, 1))
+	b.Position = UDim2.fromOffset(0, 46)
+	b.Size = UDim2.new(1, 0, 0, 80)
+	b.ZIndex = 61
+	b.TextStrokeTransparency = 0
+	local g = Instance.new("UIGradient")
+	g.Color = ColorSequence.new(Color3.new(1, 1, 1), r.cor)
+	g.Rotation = 90
+	g.Parent = b
+	TweenService:Create(esc, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	task.delay(dur, function()
+		TweenService:Create(esc, TweenInfo.new(0.3), { Scale = 0.2 }):Play()
+		TweenService:Create(a, TweenInfo.new(0.3), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+		TweenService:Create(b, TweenInfo.new(0.3), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+		task.delay(0.35, function()
+			f:Destroy()
+		end)
+	end)
+end
+
+-- cena de cinema: dura uns 6,5 segundos
+local function cinema(p: any)
+	local r = RAR[p.rar]
+	local cor = r.cor
+	local ch = plr.Character
+	local raiz = ch and ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not raiz then
+		clarao(cor, 0.8)
+		cartaoGrande(p, 2.5)
+		return
+	end
+	local cam = workspace.CurrentCamera
+	local centro = raiz.Position - Vector3.new(0, 3, 0)
+	-- tela tinge e escurece
+	local cc = Instance.new("ColorCorrectionEffect")
+	cc.Name = "RoletaCinema"
+	cc.Parent = Lighting
+	TweenService:Create(cc, TweenInfo.new(0.6), {
+		TintColor = Color3.new(1, 1, 1):Lerp(cor, 0.55),
+		Contrast = 0.35,
+		Brightness = -0.12,
+		Saturation = 0.3,
+	}):Play()
+	-- faixas pretas de cinema
+	local faixas = {}
+	for _, cima in { true, false } do
+		local f = Instance.new("Frame")
+		f.AnchorPoint = Vector2.new(0, if cima then 0 else 1)
+		f.Position = UDim2.fromScale(0, if cima then 0 else 1)
+		f.Size = UDim2.fromScale(1, 0)
+		f.BackgroundColor3 = Color3.new(0, 0, 0)
+		f.BorderSizePixel = 0
+		f.ZIndex = 40
+		f.Parent = gui
+		TweenService:Create(f, TweenInfo.new(0.5), { Size = UDim2.fromScale(1, 0.12) }):Play()
+		table.insert(faixas, f)
+	end
+	-- serpente de luz: cabeça sai do chão e sobe em espiral, o corpo segue o mesmo caminho
+	local pasta = Instance.new("Folder")
+	pasta.Name = "RoletaCinema"
+	pasta.Parent = workspace
+	local N = 30
+	local gomos: { Part } = {}
+	for i = 1, N do
+		local g = Instance.new("Part")
+		g.Shape = Enum.PartType.Ball
+		g.Size = Vector3.one * (2.6 - i / N * 1.8)
+		g.Material = Enum.Material.Neon
+		g.Color = if i % 4 == 0 then Color3.new(1, 1, 1) else cor
+		g.Anchored, g.CanCollide, g.CanQuery, g.CastShadow = true, false, false, false
+		g.CFrame = CFrame.new(centro - Vector3.new(0, 20, 0))
+		g.Parent = pasta
+		gomos[i] = g
+	end
+	local luz = Instance.new("PointLight")
+	luz.Color, luz.Range, luz.Brightness = cor, 40, 4
+	luz.Parent = gomos[1]
+	-- buraco no chão com faíscas e anel
+	local buraco = Instance.new("Part")
+	buraco.Anchored, buraco.CanCollide, buraco.CanQuery = true, false, false
+	buraco.Transparency = 1
+	buraco.Size = Vector3.one
+	buraco.CFrame = CFrame.new(centro + Vector3.new(0, 0.3, 10))
+	buraco.Parent = pasta
+	local fa = Instance.new("ParticleEmitter")
+	fa.Color = ColorSequence.new(cor, Color3.new(1, 1, 1))
+	fa.LightEmission = 1
+	fa.Size = NumberSequence.new(0.8, 0)
+	fa.Lifetime = NumberRange.new(0.6, 1.2)
+	fa.Speed = NumberRange.new(12, 26)
+	fa.SpreadAngle = Vector2.new(35, 35)
+	fa.Acceleration = Vector3.new(0, -20, 0)
+	fa.Rate = 0
+	fa.Parent = buraco
+	local anel = Instance.new("Part")
+	anel.Shape = Enum.PartType.Cylinder
+	anel.Material = Enum.Material.Neon
+	anel.Color = cor
+	anel.Anchored, anel.CanCollide, anel.CanQuery = true, false, false
+	anel.Size = Vector3.new(0.3, 2, 2)
+	anel.CFrame = buraco.CFrame * CFrame.Angles(0, 0, math.rad(90))
+	anel.Transparency = 0.2
+	anel.Parent = pasta
+
+	local caminho: { Vector3 } = {}
+	local t0 = os.clock()
+	local raioDeLuz: Part? = nil
+	local tipoAntigo = cam.CameraType
+	cam.CameraType = Enum.CameraType.Scriptable
+	local con
+	con = RunService.RenderStepped:Connect(function()
+		local t = os.clock() - t0
+		-- câmera girando devagar e subindo
+		local ang = t * 0.45
+		local alvo = centro + Vector3.new(0, 6 + t * 1.6, 10)
+		cam.CFrame = CFrame.lookAt(alvo + Vector3.new(math.sin(ang) * 34, 4 + t * 1.2, math.cos(ang) * 34), alvo)
+		-- serpente
+		if t < 4.2 then
+			local s = math.min(t / 3.2, 1)
+			local cab = buraco.Position
+				+ Vector3.new(math.sin(t * 3) * 7 * s, -6 + s * 30 + math.sin(t * 5) * 1.5, math.cos(t * 3) * 7 * s)
+			table.insert(caminho, 1, cab)
+			if #caminho > N * 3 then
+				table.remove(caminho)
+			end
+			for i, g in gomos do
+				local pos = caminho[math.min(i * 3 - 2, #caminho)]
+				g.CFrame = CFrame.new(pos)
+			end
+			fa.Rate = if t < 3 then 120 else 0
+			anel.Size = Vector3.new(0.3, 2 + t * 10, 2 + t * 10)
+			anel.Transparency = math.min(0.2 + t / 4, 1)
+		end
+		-- raio de luz e clarão quando a serpente termina de subir
+		if t >= 3.3 and not raioDeLuz then
+			local rl = Instance.new("Part")
+			rl.Shape = Enum.PartType.Cylinder
+			rl.Material = Enum.Material.Neon
+			rl.Color = Color3.new(1, 1, 1):Lerp(cor, 0.3)
+			rl.Anchored, rl.CanCollide, rl.CanQuery, rl.CastShadow = true, false, false, false
+			rl.Size = Vector3.new(220, 1, 1)
+			rl.CFrame = CFrame.new(buraco.Position + Vector3.new(0, 110, 0)) * CFrame.Angles(0, 0, math.rad(90))
+			rl.Parent = pasta
+			TweenService:Create(
+				rl,
+				TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Size = Vector3.new(220, 14, 14) }
+			):Play()
+			raioDeLuz = rl
+			for _, g in gomos do
+				TweenService:Create(g, TweenInfo.new(0.5), { Size = Vector3.zero, Transparency = 1 }):Play()
+			end
+			clarao(Color3.new(1, 1, 1), 0.9)
+			cartaoGrande(p, 2.6)
+		end
+		if t > 6.4 then
+			con:Disconnect()
+			cam.CameraType = if tipoAntigo == Enum.CameraType.Scriptable then Enum.CameraType.Custom else tipoAntigo
+			TweenService:Create(
+				cc,
+				TweenInfo.new(0.6),
+				{ TintColor = Color3.new(1, 1, 1), Contrast = 0, Brightness = 0, Saturation = 0 }
+			):Play()
+			for _, f in faixas do
+				TweenService:Create(f, TweenInfo.new(0.5), { Size = UDim2.fromScale(1, 0) }):Play()
+			end
+			if raioDeLuz then
+				TweenService
+					:Create(raioDeLuz, TweenInfo.new(0.5), { Size = Vector3.new(220, 0.2, 0.2), Transparency = 1 })
+					:Play()
+			end
+			task.delay(0.7, function()
+				cc:Destroy()
+				pasta:Destroy()
+				for _, f in faixas do
+					f:Destroy()
+				end
+			end)
+		end
+	end)
+end
+
+local function revelar(p: any, cartaoFita: Frame)
+	local esc = Instance.new("UIScale")
+	esc.Parent = cartaoFita
+	TweenService:Create(esc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.12 })
+		:Play()
+	if p.rar == "Lendário" or p.rar == "Mítico" then
+		task.wait(0.5)
+		painel.Visible = false
+		cinema(p)
+		task.wait(7)
+	elseif p.rar == "Raro" or p.rar == "Épico" then
+		clarao(RAR[p.rar].cor, 0.6)
+		cartaoGrande(p, 1.6)
+		task.wait(2.2)
+	else
+		cartaoGrande(p, 1.1)
+		task.wait(1.5)
+	end
+end
+
+local function rodar()
+	if girando then
+		return
+	end
+	girando = true
+	atualizar()
+	local res = Giro:InvokeServer("girar")
+	if not res then
+		girando = false
+		atualizar()
+		if estado and estado.produto ~= 0 then
+			MPS:PromptProductPurchase(plr, estado.produto)
+		end
+		return
+	end
+	for _, c in fita:GetChildren() do
+		c:Destroy()
+	end
+	local ALVO, TOTAL = 34, 40
+	local cartoes = {}
+	for i = 1, TOTAL do
+		local p = if i == ALVO then res.lista[res.premio] else sortearVisual(res.lista)
+		cartoes[i] = cartao(p, i)
+	end
+	fita.Size = UDim2.fromOffset(TOTAL * (LARG + ESP), 130)
+	fita.Position = UDim2.fromOffset(janela.AbsoluteSize.X / 2 - LARG / 2, 0)
+	local desvio = math.random(-36, 36)
+	local fim = janela.AbsoluteSize.X / 2 - ((ALVO - 1) * (LARG + ESP) + LARG / 2) + desvio
+	local tw = TweenService:Create(
+		fita,
+		TweenInfo.new(5.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+		{ Position = UDim2.fromOffset(fim, 0) }
+	)
+	-- a agulha pula a cada cartão que passa
+	local ultimoIdx = -1
+	local con = RunService.RenderStepped:Connect(function()
+		local idx = math.floor((janela.AbsoluteSize.X / 2 - fita.Position.X.Offset) / (LARG + ESP))
+		if idx ~= ultimoIdx then
+			ultimoIdx = idx
+			agulha.Size = UDim2.new(0, 8, 1, 0)
+			TweenService:Create(agulha, TweenInfo.new(0.08), { Size = UDim2.new(0, 4, 1, 0) }):Play()
+		end
+	end)
+	tw:Play()
+	tw.Completed:Wait()
+	con:Disconnect()
+	revelar(res.lista[res.premio], cartoes[ALVO])
+	receber(res.estado)
+	girando = false
+	atualizar()
+	if not painel.Visible then
+		painel.Visible = true
+	end
+end
+
+abrir.Activated:Connect(function()
+	painel.Visible = not painel.Visible
+end)
+fechar.Activated:Connect(function()
+	if not girando then
+		painel.Visible = false
+	end
+end)
+girar.Activated:Connect(rodar)
+comprar.Activated:Connect(function()
+	if estado and estado.produto ~= 0 then
+		MPS:PromptProductPurchase(plr, estado.produto)
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX128"><Properties><string name="Name">Loja</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Loja do jogo no estilo dos líderes: oferta de entrada, escada de pacotes, turbo, boost do servidor,
+-- presente para amigo, passes e VIP. Só aparece o que tiver id preenchido na configuração do jogo.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local PresenteAlvo = RS:WaitForChild("PresenteAlvo") :: RemoteEvent
+local Aviso = RS:WaitForChild("AvisoLoja") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local function T(pt: string, en: string): string
+	return if PT then pt else en
+end
+
+local PRODUTOS = {
+	{
+		"Inicial",
+		T("🎁 OFERTA DE ENTRADA: 2 horas de renda + turbo", "🎁 STARTER OFFER: 2 hours of income + turbo"),
+		Color3.fromRGB(255, 87, 34),
+	},
+	{ "Turbo", T("⚡ Turbo x2 por 10 minutos", "⚡ x2 Turbo for 10 minutes"), Color3.fromRGB(3, 169, 244) },
+	{
+		"BoostServidor",
+		T("🌟 x2 para o SERVIDOR TODO (10 min)", "🌟 x2 for the WHOLE SERVER (10 min)"),
+		Color3.fromRGB(156, 39, 176),
+	},
+	{ "Moedas0", T("3 minutos de renda", "3 minutes of income"), Color3.fromRGB(76, 175, 80) },
+	{ "Moedas1", T("10 minutos de renda", "10 minutes of income"), Color3.fromRGB(76, 175, 80) },
+	{ "Moedas2", T("1 hora de renda", "1 hour of income"), Color3.fromRGB(67, 160, 71) },
+	{ "Moedas3", T("6 horas de renda", "6 hours of income"), Color3.fromRGB(56, 142, 60) },
+	{ "Moedas4", T("1 dia de renda", "1 day of income"), Color3.fromRGB(46, 125, 50) },
+	{ "Moedas5", T("3 dias de renda", "3 days of income"), Color3.fromRGB(27, 94, 32) },
+}
+local PASSES = {
+	{
+		"VIP",
+		T("👑 VIP: +50% de renda e nome dourado", "👑 VIP: +50% income and golden name"),
+		Color3.fromRGB(255, 193, 7),
+	},
+	{ "RendaDobrada", T("💰 Renda em dobro PARA SEMPRE", "💰 Double income FOREVER"), Color3.fromRGB(255, 160, 0) },
+	{ "AlimentarAutomatico", T("🤖 Ação automática", "🤖 Auto action"), Color3.fromRGB(0, 150, 136) },
+}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Loja"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 7
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 12)
+	c.Parent = o
+end
+local function botao(pai: Instance, txt: string, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 15
+	b.TextWrapped = true
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Text = txt
+	b.Parent = pai
+	cantos(b)
+	return b
+end
+
+local abrir = botao(gui, T("🛒 LOJA", "🛒 SHOP"), Color3.fromRGB(255, 87, 34))
+abrir.AnchorPoint = Vector2.new(0, 1)
+abrir.Position = UDim2.new(0, 190, 1, -16)
+abrir.Size = UDim2.fromOffset(110, 48)
+abrir.TextSize = 18
+
+local janela = Instance.new("ScrollingFrame")
+janela.AnchorPoint = Vector2.new(0.5, 0.5)
+janela.Position = UDim2.fromScale(0.5, 0.5)
+janela.Size = UDim2.new(0, 420, 0.75, 0)
+janela.BackgroundColor3 = Color3.fromRGB(24, 26, 36)
+janela.AutomaticCanvasSize = Enum.AutomaticSize.Y
+janela.CanvasSize = UDim2.new()
+janela.ScrollBarThickness = 6
+janela.Visible = false
+janela.Parent = gui
+cantos(janela)
+local lista = Instance.new("UIListLayout")
+lista.Padding = UDim.new(0, 8)
+lista.HorizontalAlignment = Enum.HorizontalAlignment.Center
+lista.Parent = janela
+local pad = Instance.new("UIPadding")
+pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 10), UDim.new(0, 10)
+pad.Parent = janela
+
+local function linha(txt: string, cor: Color3, preco: (TextButton) -> (), acao: () -> ())
+	local b = botao(janela, txt, cor)
+	b.Size = UDim2.new(1, -20, 0, 52)
+	task.spawn(preco, b)
+	b.Activated:Connect(acao)
+end
+
+local temAlgo = false
+for _, p in PRODUTOS do
+	local id = Cfg.Produtos[p[1]]
+	if id and id ~= 0 then
+		temAlgo = true
+		linha(p[2], p[3], function(b)
+			local ok, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.Product)
+			if ok and info and info.PriceInRobux then
+				b.Text = p[2] .. "   ⏣ " .. info.PriceInRobux
+			end
+		end, function()
+			MPS:PromptProductPurchase(plr, id)
+		end)
+	end
+end
+for _, p in PASSES do
+	local id = Cfg.Passes[p[1]]
+	if id and id ~= 0 then
+		temAlgo = true
+		linha(p[2], p[3], function(b)
+			local ok, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.GamePass)
+			if ok and info and info.PriceInRobux then
+				b.Text = p[2] .. "   ⏣ " .. info.PriceInRobux
+			end
+		end, function()
+			MPS:PromptGamePassPurchase(plr, id)
+		end)
+	end
+end
+
+-- presente: escolher o amigo e depois comprar
+local idPresente = Cfg.Produtos.Presente
+if idPresente and idPresente ~= 0 then
+	temAlgo = true
+	local titulo = Instance.new("TextLabel")
+	titulo.Size = UDim2.new(1, -20, 0, 26)
+	titulo.BackgroundTransparency = 1
+	titulo.Font = Enum.Font.FredokaOne
+	titulo.TextSize = 17
+	titulo.TextColor3 = Color3.fromRGB(255, 221, 87)
+	titulo.Text = T("🎀 Dar presente (90 min de renda) para:", "🎀 Gift (90 min of income) to:")
+	titulo.Parent = janela
+	local amigos = Instance.new("Frame")
+	amigos.Size = UDim2.new(1, -20, 0, 0)
+	amigos.AutomaticSize = Enum.AutomaticSize.Y
+	amigos.BackgroundTransparency = 1
+	amigos.Parent = janela
+	local la = Instance.new("UIListLayout")
+	la.Padding = UDim.new(0, 6)
+	la.Parent = amigos
+	local function montar()
+		for _, c in amigos:GetChildren() do
+			if c:IsA("TextButton") then
+				c:Destroy()
+			end
+		end
+		for _, o in Players:GetPlayers() do
+			if o ~= plr then
+				local b = botao(amigos, "🎁 " .. o.DisplayName, Color3.fromRGB(233, 30, 99))
+				b.Size = UDim2.new(1, 0, 0, 40)
+				b.Activated:Connect(function()
+					PresenteAlvo:FireServer(o.UserId)
+					MPS:PromptProductPurchase(plr, idPresente)
+				end)
+			end
+		end
+	end
+	Players.PlayerAdded:Connect(montar)
+	Players.PlayerRemoving:Connect(function()
+		task.defer(montar)
+	end)
+	montar()
+end
+
+abrir.Visible = temAlgo
+abrir.Activated:Connect(function()
+	janela.Visible = not janela.Visible
+end)
+
+-- oferta de entrada aparece sozinha para quem acabou de chegar
+local idInicial = Cfg.Produtos.Inicial
+if idInicial and idInicial ~= 0 then
+	task.delay(90, function()
+		MPS:PromptProductPurchase(plr, idInicial)
+	end)
+end
+
+local faixa = Instance.new("TextLabel")
+faixa.AnchorPoint = Vector2.new(0.5, 0)
+faixa.Position = UDim2.new(0.5, 0, 0, 160)
+faixa.Size = UDim2.fromOffset(440, 34)
+faixa.BackgroundColor3 = Color3.fromRGB(156, 39, 176)
+faixa.Font = Enum.Font.FredokaOne
+faixa.TextSize = 17
+faixa.TextColor3 = Color3.new(1, 1, 1)
+faixa.Visible = false
+faixa.Parent = gui
+cantos(faixa)
+Aviso.OnClientEvent:Connect(function(tipo: string, nome: string)
+	faixa.Text = if tipo == "servidor"
+		then T(
+			nome .. " ligou x2 para TODO MUNDO por 10 minutos! 🌟",
+			nome .. " turned on x2 for EVERYONE for 10 minutes! 🌟"
+		)
+		elseif tipo == "recebeu" then T(nome .. " te deu um presente! 🎁", nome .. " sent you a gift! 🎁")
+		else T("Presente entregue para " .. nome .. "! 🎁", "Gift delivered to " .. nome .. "! 🎁")
+	faixa.Visible = true
+	task.delay(6, function()
+		faixa.Visible = false
+	end)
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX129"><Properties><string name="Name">LojaAvatar</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Botão "LOJA DE VISUAL": vitrine com foto, nome e preço; PROVAR veste na hora, COMPRAR abre a compra do Roblox.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local lista = RS:WaitForChild("LojaAvatarItens", 10) :: StringValue?
+local Provar = RS:WaitForChild("Provador", 10) :: RemoteEvent?
+if not lista or not Provar or lista.Value == "" then
+	return
+end
+local ids = {}
+for s in string.gmatch(lista.Value, "%d+") do
+	table.insert(ids, tonumber(s) :: number)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "LojaAvatar"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 6
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = o
+end
+local function botao(pai: Instance, txt: string, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 14
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Text = txt
+	b.Parent = pai
+	cantos(b, 10)
+	return b
+end
+
+local abrir = botao(gui, if PT then "👕 LOJA DE VISUAL" else "👕 AVATAR SHOP", Color3.fromRGB(156, 39, 176))
+abrir.AnchorPoint = Vector2.new(0, 1)
+abrir.Position = UDim2.new(0, 12, 1, -16)
+abrir.Size = UDim2.fromOffset(170, 48)
+abrir.TextSize = 16
+
+local janela = Instance.new("Frame")
+janela.AnchorPoint = Vector2.new(0.5, 0.5)
+janela.Position = UDim2.fromScale(0.5, 0.5)
+janela.Size = UDim2.new(0.7, 0, 0.7, 0)
+janela.BackgroundColor3 = Color3.fromRGB(24, 26, 36)
+janela.Visible = false
+janela.Parent = gui
+cantos(janela, 18)
+local titulo = Instance.new("TextLabel")
+titulo.Size = UDim2.new(1, -120, 0, 40)
+titulo.Position = UDim2.fromOffset(16, 6)
+titulo.BackgroundTransparency = 1
+titulo.Font = Enum.Font.FredokaOne
+titulo.TextSize = 22
+titulo.TextXAlignment = Enum.TextXAlignment.Left
+titulo.TextColor3 = Color3.new(1, 1, 1)
+titulo.Text = if PT then "Prove antes de comprar" else "Try before you buy"
+titulo.Parent = janela
+local fechar = botao(janela, "X", Color3.fromRGB(244, 67, 54))
+fechar.Size = UDim2.fromOffset(36, 36)
+fechar.Position = UDim2.new(1, -46, 0, 8)
+local tirar = botao(janela, if PT then "TIRAR TUDO" else "REMOVE ALL", Color3.fromRGB(96, 104, 122))
+tirar.Size = UDim2.fromOffset(110, 36)
+tirar.Position = UDim2.new(1, -164, 0, 8)
+
+local grade = Instance.new("ScrollingFrame")
+grade.Position = UDim2.fromOffset(12, 54)
+grade.Size = UDim2.new(1, -24, 1, -66)
+grade.BackgroundTransparency = 1
+grade.ScrollBarThickness = 6
+grade.AutomaticCanvasSize = Enum.AutomaticSize.Y
+grade.CanvasSize = UDim2.new()
+grade.Parent = janela
+local layout = Instance.new("UIGridLayout")
+layout.CellSize = UDim2.fromOffset(150, 220)
+layout.CellPadding = UDim2.fromOffset(10, 10)
+layout.Parent = grade
+
+for _, id in ids do
+	local card = Instance.new("Frame")
+	card.BackgroundColor3 = Color3.fromRGB(40, 44, 60)
+	card.Parent = grade
+	cantos(card, 12)
+	local foto = Instance.new("ImageLabel")
+	foto.Size = UDim2.fromOffset(110, 110)
+	foto.Position = UDim2.fromOffset(20, 8)
+	foto.BackgroundTransparency = 1
+	foto.Image = "rbxthumb://type=Asset&id=" .. id .. "&w=150&h=150"
+	foto.Parent = card
+	local nome = Instance.new("TextLabel")
+	nome.Size = UDim2.new(1, -12, 0, 34)
+	nome.Position = UDim2.fromOffset(6, 120)
+	nome.BackgroundTransparency = 1
+	nome.Font = Enum.Font.GothamMedium
+	nome.TextSize = 12
+	nome.TextWrapped = true
+	nome.TextColor3 = Color3.new(1, 1, 1)
+	nome.Text = "..."
+	nome.Parent = card
+	local provar = botao(card, if PT then "PROVAR" else "TRY ON", Color3.fromRGB(0, 150, 136))
+	provar.Size = UDim2.new(1, -16, 0, 26)
+	provar.Position = UDim2.fromOffset(8, 156)
+	local comprar = botao(card, "...", Color3.fromRGB(76, 175, 80))
+	comprar.Size = UDim2.new(1, -16, 0, 26)
+	comprar.Position = UDim2.fromOffset(8, 188)
+	task.spawn(function()
+		local ok, info = pcall(MPS.GetProductInfo, MPS, id, Enum.InfoType.Asset)
+		if ok and info then
+			nome.Text = info.Name
+			comprar.Text = if info.IsForSale and info.PriceInRobux
+				then "⏣ " .. info.PriceInRobux
+				else (if PT then "indisponível" else "off sale")
+		end
+	end)
+	provar.Activated:Connect(function()
+		(Provar :: RemoteEvent):FireServer(id)
+	end)
+	comprar.Activated:Connect(function()
+		MPS:PromptPurchase(plr, id)
+	end)
+end
+
+abrir.Activated:Connect(function()
+	janela.Visible = not janela.Visible
+end)
+fechar.Activated:Connect(function()
+	janela.Visible = false
+end)
+tirar.Activated:Connect(function()
+	(Provar :: RemoteEvent):FireServer("tirar")
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX130"><Properties><string name="Name">Main</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Interface feita em código: barra de moedas, loja, alimentar, renascer e fala do bicho. Inglês e português.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local MPS = game:GetService("MarketplaceService")
+
+local plr = Players.LocalPlayer
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Acao = RS:WaitForChild("Acao") :: RemoteFunction
+local Estado = RS:WaitForChild("Estado") :: RemoteEvent
+local Fala = RS:WaitForChild("Fala") :: RemoteEvent
+
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local function L(t): string
+	return if PT then t.pt else t.en
+end
+local TXT = {
+	porSeg = if PT then "/s" else "/s",
+	comprar = if PT then "Comprar" else "Buy",
+	tem = if PT then "Tem" else "Owned",
+	dobro = if PT then "RENDA EM DOBRO" else "DOUBLE INCOME",
+	loja = if PT then "Loja" else "Shop",
+}
+
+local function curto(n: number): string
+	local s = { "", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid" }
+	local i = 1
+	while n >= 1000 and i < #s do
+		n /= 1000
+		i += 1
+	end
+	return if i == 1 then tostring(math.floor(n)) else string.format("%.2f%s", n, s[i])
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Jogo"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = false
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local function cantos(o: Instance, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = o
+end
+
+local function rotulo(pai: Instance, txt: string, tam: number): TextLabel
+	local t = Instance.new("TextLabel")
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextSize = tam
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextStrokeTransparency = 0.5
+	t.Text = txt
+	t.Parent = pai
+	return t
+end
+
+local function botao(pai: Instance, txt: string, cor: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.AutoButtonColor = true
+	b.BackgroundColor3 = cor
+	b.Font = Enum.Font.FredokaOne
+	b.TextSize = 20
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Text = txt
+	b.Parent = pai
+	cantos(b, 12)
+	local s = Instance.new("UIStroke")
+	s.Thickness = 2
+	s.Color = cor:Lerp(Color3.new(0, 0, 0), 0.35)
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = b
+	return b
+end
+
+-- barra de cima
+local topo = Instance.new("Frame")
+topo.AnchorPoint = Vector2.new(0.5, 0)
+topo.Position = UDim2.new(0.5, 0, 0, 8)
+topo.Size = UDim2.fromOffset(300, 64)
+topo.BackgroundColor3 = Color3.fromRGB(28, 32, 44)
+topo.BackgroundTransparency = 0.15
+topo.Parent = gui
+cantos(topo, 16)
+local moedas = rotulo(topo, "0", 30)
+moedas.Size = UDim2.new(1, 0, 0, 36)
+moedas.TextColor3 = Color3.fromRGB(255, 221, 87)
+local renda = rotulo(topo, "", 16)
+renda.Position = UDim2.fromOffset(0, 36)
+renda.Size = UDim2.new(1, 0, 0, 22)
+
+-- loja (lado esquerdo; em telas pequenas ocupa menos)
+local loja = Instance.new("ScrollingFrame")
+loja.Position = UDim2.new(0, 8, 0.5, 0)
+loja.AnchorPoint = Vector2.new(0, 0.5)
+loja.Size = UDim2.new(0, 250, 0.62, 0)
+loja.BackgroundColor3 = Color3.fromRGB(28, 32, 44)
+loja.BackgroundTransparency = 0.15
+loja.ScrollBarThickness = 6
+loja.AutomaticCanvasSize = Enum.AutomaticSize.Y
+loja.CanvasSize = UDim2.new()
+loja.Parent = gui
+cantos(loja, 16)
+local lista = Instance.new("UIListLayout")
+lista.Padding = UDim.new(0, 6)
+lista.HorizontalAlignment = Enum.HorizontalAlignment.Center
+lista.Parent = loja
+local pad = Instance.new("UIPadding")
+pad.PaddingTop = UDim.new(0, 8)
+pad.PaddingBottom = UDim.new(0, 8)
+pad.Parent = loja
+
+local linhas: { [string]: { btn: TextButton, qtd: TextLabel, it: any } } = {}
+for _, it in Cfg.Itens do
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, -16, 0, 62)
+	f.BackgroundColor3 = Color3.fromRGB(44, 50, 68)
+	f.Parent = loja
+	cantos(f, 12)
+	local bola = Instance.new("Frame")
+	bola.Size = UDim2.fromOffset(40, 40)
+	bola.Position = UDim2.fromOffset(8, 11)
+	bola.BackgroundColor3 = it.cor
+	bola.Parent = f
+	cantos(bola, 20)
+	local nome = rotulo(f, L(it), 16)
+	nome.Position = UDim2.fromOffset(56, 4)
+	nome.Size = UDim2.new(1, -60, 0, 20)
+	nome.TextXAlignment = Enum.TextXAlignment.Left
+	local qtd = rotulo(f, "", 13)
+	qtd.Position = UDim2.fromOffset(56, 24)
+	qtd.Size = UDim2.new(0, 80, 0, 16)
+	qtd.TextXAlignment = Enum.TextXAlignment.Left
+	qtd.TextColor3 = Color3.fromRGB(190, 200, 220)
+	local b = botao(f, "", Color3.fromRGB(76, 175, 80))
+	b.TextSize = 15
+	b.Size = UDim2.fromOffset(96, 26)
+	b.Position = UDim2.new(1, -104, 1, -32)
+	b.Activated:Connect(function()
+		Acao:InvokeServer("comprar", it.id)
+	end)
+	linhas[it.id] = { btn = b, qtd = qtd, it = it }
+end
+
+-- botões de baixo
+local alimentar = botao(gui, L(Cfg.Acao), Color3.fromRGB(255, 152, 0))
+alimentar.AnchorPoint = Vector2.new(0.5, 1)
+alimentar.Position = UDim2.new(0.5, 0, 1, -16)
+alimentar.Size = UDim2.fromOffset(250, 56)
+alimentar.TextSize = 22
+local renascer = botao(gui, "", Color3.fromRGB(156, 39, 176))
+renascer.AnchorPoint = Vector2.new(1, 1)
+renascer.Position = UDim2.new(1, -12, 1, -16)
+renascer.Size = UDim2.fromOffset(210, 56)
+renascer.TextSize = 16
+renascer.TextWrapped = true
+
+-- balão de fala
+local balao = rotulo(gui, "", 24)
+balao.AnchorPoint = Vector2.new(0.5, 0)
+balao.Position = UDim2.new(0.5, 0, 0, 84)
+balao.Size = UDim2.fromOffset(420, 44)
+balao.BackgroundTransparency = 1
+balao.TextTransparency = 1
+
+alimentar.Activated:Connect(function()
+	Acao:InvokeServer("alimentar")
+end)
+renascer.Activated:Connect(function()
+	Acao:InvokeServer("renascer")
+end)
+
+-- compra em Robux quando os ids estiverem preenchidos na configuração
+local function pedirProduto(id: number)
+	if id ~= 0 then
+		MPS:PromptProductPurchase(plr, id)
+	end
+end
+moedas.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+		pedirProduto(Cfg.Produtos.Moedas1)
+	end
+end)
+
+Fala.OnClientEvent:Connect(function(txt: string)
+	balao.Text = "“" .. txt .. "”"
+	balao.TextTransparency = 0
+	balao.TextStrokeTransparency = 0.4
+	task.delay(2.2, function()
+		TweenService:Create(balao, TweenInfo.new(0.6), { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+	end)
+end)
+
+task.spawn(function()
+	local aviso = RS:WaitForChild("AvisoReliquia", 30) :: RemoteEvent?
+	if aviso then
+		aviso.OnClientEvent:Connect(function(txt: string)
+			balao.Text = txt
+			balao.TextTransparency = 0
+			balao.TextStrokeTransparency = 0.4
+			task.delay(2.5, function()
+				TweenService:Create(balao, TweenInfo.new(0.6), { TextTransparency = 1, TextStrokeTransparency = 1 })
+					:Play()
+			end)
+		end)
+	end
+end)
+
+Estado.OnClientEvent:Connect(function(e)
+	moedas.Text = curto(e.moedas) .. " " .. L(Cfg.Moeda)
+	renda.Text = "+"
+		.. curto(e.renda)
+		.. TXT.porSeg
+		.. (if e.boost > 0 then "  •  " .. TXT.dobro .. " " .. e.boost .. "s" else "")
+	renda.TextColor3 = if e.boost > 0 then Color3.fromRGB(255, 183, 77) else Color3.new(1, 1, 1)
+	for id, l in linhas do
+		local tenho = e.itens[id] or 0
+		local custo = math.floor(l.it.custo * 1.15 ^ tenho)
+		l.qtd.Text = "x2 @"
+			.. ((tenho // 25 + 1) * 25)
+			.. "  "
+			.. TXT.tem
+			.. ": "
+			.. tenho
+			.. "  (+"
+			.. curto(l.it.renda)
+			.. TXT.porSeg
+			.. ")"
+		l.btn.Text = curto(custo)
+		l.btn.BackgroundColor3 = if e.moedas >= custo then Color3.fromRGB(76, 175, 80) else Color3.fromRGB(96, 104, 122)
+	end
+	alimentar.BackgroundColor3 = if e.boost > 0 then Color3.fromRGB(96, 104, 122) else Color3.fromRGB(255, 152, 0)
+	renascer.Text = L(Cfg.Renascer) .. "\n" .. curto(e.custoRenascer)
+	renascer.BackgroundColor3 = if e.moedas >= e.custoRenascer
+		then Color3.fromRGB(156, 39, 176)
+		else Color3.fromRGB(96, 104, 122)
+end)
+
+Acao:InvokeServer("estado")
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX131"><Properties><string name="Name">Missoes</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Painel das missões do dia (canto direito) e pulinho dos bichos (só visual, feito no cliente).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local plr = Players.LocalPlayer
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local NOME = {
+	comprar = if PT then "Comprar" else "Buy",
+	alimentar = if PT then Cfg.Acao.pt else Cfg.Acao.en,
+	renascer = if PT then Cfg.Renascer.pt else Cfg.Renascer.en,
+}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Missoes"
+gui.ResetOnSpawn = false
+gui.Parent = plr:WaitForChild("PlayerGui")
+local caixa = Instance.new("Frame")
+caixa.AnchorPoint = Vector2.new(1, 0)
+caixa.Position = UDim2.new(1, -12, 0, 80)
+caixa.Size = UDim2.fromOffset(220, 104)
+caixa.BackgroundColor3 = Color3.fromRGB(28, 32, 44)
+caixa.BackgroundTransparency = 0.15
+caixa.Visible = false
+caixa.Parent = gui
+local canto = Instance.new("UICorner")
+canto.CornerRadius = UDim.new(0, 14)
+canto.Parent = caixa
+local titulo = Instance.new("TextLabel")
+titulo.Size = UDim2.new(1, 0, 0, 24)
+titulo.BackgroundTransparency = 1
+titulo.Font = Enum.Font.FredokaOne
+titulo.TextSize = 16
+titulo.TextColor3 = Color3.fromRGB(255, 221, 87)
+titulo.Text = if PT then "Missões do dia" else "Daily quests"
+titulo.Parent = caixa
+local linhas: { TextLabel } = {}
+for i = 1, 3 do
+	local t = Instance.new("TextLabel")
+	t.Position = UDim2.fromOffset(10, 2 + i * 24)
+	t.Size = UDim2.new(1, -20, 0, 22)
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.GothamMedium
+	t.TextSize = 14
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.Parent = caixa
+	linhas[i] = t
+end
+
+RS:WaitForChild("Missoes").OnClientEvent:Connect(function(lista)
+	caixa.Visible = true
+	for i, m in lista do
+		local ok = m.feito >= m.meta
+		linhas[i].Text = (if ok then "✔ " else "• ")
+			.. NOME[m.tipo]
+			.. "  "
+			.. m.feito
+			.. "/"
+			.. m.meta
+			.. "  (+"
+			.. m.minutos
+			.. " min)"
+		linhas[i].TextColor3 = if ok then Color3.fromRGB(129, 199, 132) else Color3.new(1, 1, 1)
+	end
+end)
+
+-- pulinho: cada bicho sobe e desce com fase própria
+local base: { [Model]: CFrame } = setmetatable({}, { __mode = "k" }) :: any
+RunService.Heartbeat:Connect(function()
+	local agora = os.clock()
+	for _, lote in workspace:GetChildren() do
+		local pasta = lote:IsA("Model") and lote:FindFirstChild("Bichos")
+		if pasta then
+			for n, b in pasta:GetChildren() do
+				if b:IsA("Model") and b.PrimaryPart then
+					local cf = base[b]
+					if not cf then
+						cf = b:GetPivot()
+						base[b] = cf
+					end
+					local alto = math.abs(math.sin(agora * 3 + n * 0.9)) * 0.6
+					b:PivotTo(cf * CFrame.new(0, alto, 0) * CFrame.Angles(0, math.sin(agora + n) * 0.35, 0))
+				end
+			end
+		end
+	end
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX132"><Properties><string name="Name">Som</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Sons de compra, de alimentar e de renascer. Usa sons que já vêm com o Roblox; trocar pelos ids próprios depois.
+local RS = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+
+local Estado = RS:WaitForChild("Estado") :: RemoteEvent
+
+local function som(id: string, volume: number): Sound
+	local s = Instance.new("Sound")
+	s.SoundId = id
+	s.Volume = volume
+	s.Parent = SoundService
+	return s
+end
+local comprar = som("rbxasset://sounds/electronicpingshort.wav", 0.5)
+local alimentar = som("rbxasset://sounds/button.wav", 0.6)
+local renascer = som("rbxasset://sounds/victory.wav", 0.7)
+
+local antes: { itens: number, boost: number, ren: number }? = nil
+Estado.OnClientEvent:Connect(function(e)
+	local n = 0
+	for _, q in e.itens do
+		n += q
+	end
+	if antes then
+		if e.renascimentos > antes.ren then
+			renascer:Play()
+		elseif n > antes.itens then
+			comprar:Play()
+		elseif e.boost > antes.boost + 5 then
+			alimentar:Play()
+		end
+	end
+	antes = { itens = n, boost = e.boost, ren = e.renascimentos }
+end)
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX133"><Properties><string name="Name">Tutorial</string><ProtectedString name="Source"><![CDATA[--!strict
+-- Tutorial dos primeiros 60 segundos (dica única na tela, muda conforme o progresso) e aviso do presente diário.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local plr = Players.LocalPlayer
+local Cfg = require(RS:WaitForChild("Shared"):WaitForChild("Config"))
+local Estado = RS:WaitForChild("Estado") :: RemoteEvent
+local PT = string.sub(plr.LocaleId, 1, 2) == "pt"
+local primeiro = Cfg.Itens[1]
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Tutorial"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 5
+gui.Parent = plr:WaitForChild("PlayerGui")
+
+local dica = Instance.new("TextLabel")
+dica.AnchorPoint = Vector2.new(0.5, 1)
+dica.Position = UDim2.new(0.5, 0, 1, -84)
+dica.Size = UDim2.fromOffset(440, 46)
+dica.BackgroundColor3 = Color3.fromRGB(33, 150, 243)
+dica.Font = Enum.Font.FredokaOne
+dica.TextSize = 18
+dica.TextWrapped = true
+dica.TextColor3 = Color3.new(1, 1, 1)
+dica.Visible = false
+dica.Parent = gui
+local c = Instance.new("UICorner")
+c.CornerRadius = UDim.new(0, 12)
+c.Parent = dica
+
+local function total(itens): number
+	local n = 0
+	for _, q in itens do
+		n += q
+	end
+	return n
+end
+
+local alimentou = false
+local fim = false
+Estado.OnClientEvent:Connect(function(e)
+	if fim then
+		return
+	end
+	if e.boost > 0 then
+		alimentou = true
+	end
+	local n = total(e.itens)
+	local txt: string?
+	if e.renascimentos > 0 then
+		txt = nil
+	elseif n == 0 then
+		txt = if PT
+			then "Compre seu primeiro: " .. primeiro.pt .. " (loja à esquerda)"
+			else "Buy your first " .. primeiro.en .. " (shop on the left)"
+	elseif not alimentou then
+		txt = if PT
+			then "Toque no botão laranja para dobrar a renda!"
+			else "Tap the orange button to double your income!"
+	elseif n < 5 then
+		txt = if PT then "Junte 5 para crescer mais rápido (" .. n .. "/5)" else "Get 5 to grow faster (" .. n .. "/5)"
+	elseif e.moedas < e.custoRenascer then
+		txt = if PT then "Meta: juntar o bastante para o botão roxo" else "Goal: save enough for the purple button"
+	else
+		txt = if PT
+			then "Agora! Toque no botão roxo e ganhe bônus para sempre"
+			else "Now! Tap the purple button for a permanent bonus"
+	end
+	if txt then
+		dica.Text = txt
+		dica.Visible = true
+	else
+		fim = true
+		dica.Visible = false
+	end
+end)
+
+RS:WaitForChild("Diario").OnClientEvent:Connect(function(dia: number, min: number)
+	local t = dica:Clone()
+	t.Visible = true
+	t.BackgroundColor3 = Color3.fromRGB(76, 175, 80)
+	t.AnchorPoint = Vector2.new(0.5, 0)
+	t.Position = UDim2.new(0.5, 0, 0, 136)
+	t.Text = if PT
+		then "Presente do dia " .. dia .. "/7: +" .. min .. " minutos de renda!"
+		else "Day " .. dia .. "/7 gift: +" .. min .. " minutes of income!"
+	t.Parent = gui
+	task.delay(5, function()
+		TweenService:Create(t, TweenInfo.new(0.6), { BackgroundTransparency = 1, TextTransparency = 1 }):Play()
+		task.wait(0.7)
+		t:Destroy()
+	end)
+end)
+]]></ProtectedString></Properties></Item></Item></Item></Item></roblox>

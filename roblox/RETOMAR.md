@@ -139,6 +139,8 @@ python3 benchmark_local.py   # referência de outros países
 
 **03/12/2026, reel 12 (mapas):** `Mundos.server.luau` no motor: 3 ilhas por jogo em x = 1500, 3000 e 4500, com portais em z = 30 perto do início. Destravam com 1, 3 e 6 renascimentos e dão o atributo `MultMundo` (+0,25 por mundo), multiplicado na renda. Os baús usam `DarMinutos`. Prévia em `previas/previa_mundos.mp4`.
 
+**03/12 — Skill própria (reel 13, luisgroblox):** pasta `skill_roblox_jogos/` e `skill_roblox_jogos.zip` (3,2 MB), com 3 frentes: modelagem, interface e efeitos. Traz o código pronto, o Blender, os vídeos, os 9 `.rbxlx` e as skills de apoio. Foi entregue pelo chat. Por e-mail não deu: o envio pelo Gmail daqui exige o arquivo inteiro dentro da mensagem e não cabe. Para atualizar, refaça o zip com `zip -qr -9 skill_roblox_jogos.zip skill_roblox_jogos`.
+
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
 ---

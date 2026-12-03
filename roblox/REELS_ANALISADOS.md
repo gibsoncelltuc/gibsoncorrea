@@ -18,8 +18,9 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
 | 10 | reel/Dfaw3GfGQcd | yorusdevs | Da foto para uma espada 3D de Roblox, com IA | Não (é técnica) | **Katana lendária no Flop Fighters e relíquia no pedestal nos jogos 1 a 4** |
 | 11 | reel/Dfe1AVct7Ro | jaosalgado_ | Roleta de picaretas com revelação de cinema, feita com Claude no Studio | Não (jogo em desenvolvimento) | **Roleta com revelação lendária nos 9 jogos** |
 | 12 | reel/DecJavJp0j- | rateblox | "Copie um jogo viral, recrie com a nossa IA e publique" | Não (é propaganda; o "ganho" é conta na calculadora) | **Mundos novos com portais e baús nos jogos 1 a 4** |
+| 13 | reel/Df7gLY1hupp | luisgroblox | "3 skills: modelagem, interface e efeitos" (comente SKILLS) | Não (é funil para mandar as skills) | **Skill própria `skill_roblox_jogos/` com as 3 frentes e todo o código da sessão** |
 
-**Veredito geral:** dos doze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
+**Veredito geral:** dos treze, só o 6 mostra algum ganho real (um saldo de 5.196 Robux, uns US$ 20). Nenhum dos outros mostra painel de ganhos ou extrato do Roblox. Os dois que prometem dinheiro (1 e 2) vendem ferramenta ou serviço. Os três úteis (3, 4 e 5) mostram técnica, e as três técnicas já entraram no projeto.
 
 ---
 
@@ -190,6 +191,25 @@ Atualizado em 03/12/2026. Cada vídeo foi visto quadro a quadro; as folhas de qu
   - Mundos novos dão motivo para renascer e voltar todo dia. É assim que os mapas viram dinheiro: o jogador fica mais tempo e compra os atalhos da loja.
 - **Prévia em vídeo:** `projeto/previas/previa_mundos.mp4`.
 - **Quadros:** `evidencias/reel_15_mapas_rateblox.png`.
+
+---
+
+## 13. "3 skills pro seu jogo: modelagem, interface e efeitos" (luisgroblox)
+
+- **Perfil:** luisgroblox. 19/11/2026. 54 s. 3,9 mil reproduções, 167 curtidas, 34 comentários. Legenda: "Comenta 'SKILLS' que eu te mando as 3 skills: modelagem, interface e efeitos".
+- **O que mostra:**
+  - Começa com um jogo "de 8 mil dólares" contra um mapa vazio com botão cinza "Buy". A mensagem: não é culpa da IA, a diferença está nas skills.
+  - Skill 1, modelagem: a IA pesquisa a referência, faz o plano e o Blender modela o objeto (um baú).
+  - Skill 2, interface: loja colorida com cartões (PET, inventário 500, espada 250, aura 999), em vez de menu cinza.
+  - Skill 3, efeitos: impacto, aura, rastro e poder.
+  - Diz que você instala uma vez e vale para todo jogo.
+- **O que confere:** é funil de comentário. As 3 skills não aparecem por dentro; o vídeo só mostra o resultado.
+- **O que entrou no projeto:** montamos a nossa versão, `skill_roblox_jogos/`, com as mesmas 3 frentes.
+  - `SKILL.md` com as regras e a tabela de arquivos.
+  - `referencias/1_MODELAGEM.md`, `2_INTERFACE.md` e `3_EFEITOS.md`, com o passo a passo de como foi feita a luz de cinema, a construção animada, o corte da katana e a revelação com a serpente de luz.
+  - O código pronto (Cinema, Construir, VFX, Giro, Mundos, Relíquia), os scripts Blender com os FBX, os vídeos de prévia, os 9 jogos `.rbxlx` e as skills roblox-* de apoio.
+  - Também em zip, `skill_roblox_jogos.zip` (3,2 MB), para levar a outra sessão do Claude.
+- **Quadros:** `evidencias/reel_16_tres_skills_luisgroblox.png`.
 
 ---
 
