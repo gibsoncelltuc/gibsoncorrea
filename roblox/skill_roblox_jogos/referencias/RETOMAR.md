@@ -61,6 +61,10 @@ python3 benchmark_local.py   # referência de outros países
 4. Defesa de torre, sobrevivência animal completa e RPG por turnos ficam para depois.
 5. **Recebimento:** começar pela transferência local em reais (Tipalti). No CPF para jogo mundial; empresa no Simples só compensa para jogo de público brasileiro acima de uns US$ 1.500 por mês. Cripto só depois de receber.
 6. Regra de bolso: sobra cerca de 70% do bruto (80% abaixo de US$ 1.000 por mês).
+7. **Lançamento (03/12):** os 19 jogos saem juntos com a "Black Friday de Lançamento".
+   - Durante 7 dias: -50% nos passes, 2x recompensas, código LAUNCH/LANCAMENTO e selo de Fundador.
+   - O inglês é o idioma principal e o português vai como tradução.
+   - O anúncio pago vai só para os 3 ou 4 melhores pela retenção.
 
 ---
 
@@ -147,6 +151,32 @@ python3 benchmark_local.py   # referência de outros países
 - Prévia em vídeo: `previas/previa_terror.mp4`.
 - Sons: preencher a tabela `SOM` no topo do Main com IDs da Creator Store.
 - A skill foi refeita com terror, catálogo de todos os efeitos, os 10 jogos completos e as folhas dos reels. Remonte com `bash montar_skill.sh`.
+
+**03/12 — Estudo do top 10 e mais 9 jogos (um por gênero):** os arquivos estão em `jogos_novos/`.
+- `ESTUDO_TOP10_DEZ2026.md`: os 10 mais jogados em 01/12, o que eles têm em comum e quem faz o quê (Blender ou código).
+- Cada jogo tem uma pasta com `<Nome>_DOCUMENTO.md` (história, enredo, cenário, laço, raridade, dinheiro e passo a passo com a skill) e `<Nome>.mp4` (prévia no Blender).
+- Os jogos: Ninho das Nuvens, Esteira dos Esquisitos, Vila Maré, Mares de Âmbar, Quem Apagou a Luz?, Mina dos Bichinhos, Jardim em Guerra, Duelo Relâmpago, Ladeira Louca e Estúdio Borrão.
+- Os 9 novos são **só documento e prévia**: o código Luau deles ainda não foi escrito. O Estúdio Borrão já tem código.
+- Prévias:
+  - cenas: `projeto/previas/previas_9_jogos.py -- <ninho|esteira|vila|mares|luz|mina|jardim|duelo|ladeira>`;
+  - textos e vídeo: `montar_videos_jogos.py`.
+- Zips por jogo: `bash montar_skill.sh && bash montar_zips_jogos.sh` gera `entregas/<Nome>.zip`. Cada zip tem menos de 30 MB e leva vídeo, documento, estudo, script do Blender e a skill universal. Os zips não vão para o git.
+- **Próximo passo:** o Gibson escolhe qual dos 9 vira código primeiro. A sugestão é a Esteira dos Esquisitos, porque "roube um…" é o maior gasto do Brasil e já temos a base no jogo 8.
+
+**03/12 — Lançamento dos 19 jogos com "Black Friday de Lançamento":** está tudo em `lancamento/`.
+- Os 19 jogos: os 9 do projeto, o Borrão e os 9 novos. Supus que os "9 do computador da empresa" são os jogos 1 a 9; se forem outros, ponha nomes e imagens no `dados_lancamento.py`.
+- `dados_lancamento.py`: nome, título (até 50 caracteres) e descrição (até 1000) em inglês e português, palavras-chave, gênero e palavra do ícone.
+- `gerar_plano.py` gera:
+  - `PLANO_LANCAMENTO_19_JOGOS.md`: promoção, passo a passo no Creator Hub, anúncios e calendário;
+  - o `textos.md` de cada pasta.
+- Capas:
+  - `projeto/previas/capas_19.py -- <id>` faz a imagem crua no Blender (1920x1080);
+  - `montar_capas.py` gera, em cada pasta, o ícone com e sem a faixa -50%, a capa com o selo Black Friday e a capa "NOVO!", em PT e EN.
+- Regras da promoção:
+  - preço "de" verdadeiro;
+  - nada de sorte paga;
+  - nada de recompensa por curtida.
+- **Próximo passo:** o Gibson sobe os jogos seguindo o plano. Depois do dia 4, o anúncio vai só para os 3 ou 4 jogos com melhor retenção.
 
 **Pendências sem resposta (só confirmam na prática):** taxa fixa de cada forma de saque; se o portal aceita conta em dólar nos EUA para quem mora no Brasil; data do Roblox Wallet no Brasil; enquadramento fiscal final (contador).
 
