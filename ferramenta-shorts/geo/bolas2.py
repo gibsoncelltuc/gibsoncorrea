@@ -102,6 +102,9 @@ def sprite(flag, r, humor, chapeu, olha):
         boca({'bravo': 'dentes', 'furioso': 'dentes', 'choque': 'grito', 'triste': 'triste', 'convencido': 'sorrisinho'}.get(h, None) or '')
         if h == 'triste':
             for kx in (-1, 1): x0 = cx + kx * ex + s * R2 * .13; d.ellipse([x0 - er * .25, cy + ey + er * 1.1, x0 + er * .25, cy + ey + er * 1.7], fill=(90, 170, 255), outline=B, width=lw2 // 2)
+    if chapeu and '+tapa' in chapeu:   # tapa-olho (almirante caolho)
+        chapeu = chapeu.replace('+tapa', ''); x0 = cx - s * ex + s * R2 * .13; y0 = cy + ey
+        d.line([cx - R2 * .95, cy - R2 * .55, cx + R2 * .95, cy + R2 * .05], fill=B, width=int(R2 * .05)); d.ellipse([x0 - er * 1.15, y0 - er * 1.2, x0 + er * 1.15, y0 + er * 1.25], fill=(18, 18, 18))
     # chapeus (desenhados, autorais)
     top = cy - R2 * .82
     if chapeu == 'cartola':
@@ -122,14 +125,10 @@ def sprite(flag, r, humor, chapeu, olha):
     out = im.resize((T // SS, T // SS), Image.LANCZOS); _BC[k] = out; return out
 
 _RC = {}
-def rifle_spr(r):
-    if r in _RC: return _RC[r]
-    L = int(r * 2.3 * SS); h = int(r * .5 * SS); im = Image.new('RGBA', (L, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); B = (0, 0, 0); lw = int(r * .035 * SS)
-    d.polygon([(0, h * .35), (L * .3, h * .3), (L * .32, h * .62), (L * .05, h * .95), (0, h * .9)], fill=(150, 92, 44), outline=B, width=lw)   # coronha
-    d.rectangle([L * .28, h * .3, L * .62, h * .6], fill=(126, 78, 36), outline=B, width=lw)
-    d.rectangle([L * .55, h * .36, L * .99, h * .5], fill=(52, 54, 60), outline=B, width=lw); d.rectangle([L * .4, h * .55, L * .46, h * .8], fill=(40, 40, 44), outline=B, width=lw // 2)
-    d.rectangle([L * .9, h * .22, L * .94, h * .37], fill=(40, 40, 44))
-    out = im.resize((L // SS, h // SS), Image.LANCZOS); _RC[r] = out; return out
+RIFLE_PNG = Image.open('dados/armas/rifle_contorno.png').convert('RGBA')
+def rifle_spr(r):   # rifle de ferrolho modelado no Blender (blender/rifle3d.py), com contorno de desenho
+    if r not in _RC: L = int(r * 2.6); _RC[r] = RIFLE_PNG.resize((L, int(L * RIFLE_PNG.height / RIFLE_PNG.width)), Image.LANCZOS)
+    return _RC[r]
 
 def estrela(d, x, y, r1, r2, n, cor, borda=None, rot=0, w=6):
     pts = [(x + math.cos(rot + k * math.pi / n) * (r1 if k % 2 == 0 else r2), y + math.sin(rot + k * math.pi / n) * (r1 if k % 2 == 0 else r2)) for k in range(2 * n)]
@@ -154,6 +153,22 @@ def balao(img, x, y, c, u, lado):
 
 # ---------------- cena / linha do tempo ----------------
 CENAS = R['cenas']; t = 0.
+def _voz():
+    import asyncio, edge_tts
+    os.makedirs(f'{OUT}/voz', exist_ok=True)
+    async def um(txt, mp3):
+        c = edge_tts.Communicate(txt, R.get('voz', 'en-US-AndrewNeural'), rate=R.get('rate', '+8%'), proxy=os.environ.get('HTTPS_PROXY'))
+        await c.save(mp3)
+    for k, c in enumerate(CENAS):
+        if c.get('say'):
+            f = f'{OUT}/voz/s{k:02d}.mp3'
+            if not os.path.exists(f) or open(f + '.txt').read() != c['say'] if os.path.exists(f + '.txt') else True:
+                for _ in range(4):
+                    try: asyncio.run(um(c['say'], f)); open(f + '.txt', 'w').write(c['say']); break
+                    except Exception as e: print('voz retry', e)
+            c['voz'] = f; c['voz_d'] = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
+            c['dur'] = max(c.get('dur', 0), c['voz_d'] + .45)
+if any(c.get('say') for c in CENAS): _voz()
 for c in CENAS: c['a'] = t; t += c['dur']; c['b'] = t
 TOTAL = t
 FORA = {'esq': (-.45, 0), 'dir': (1.45, 0), 'cima': (0, -.4), 'baixo': (0, 1.4)}
@@ -211,10 +226,20 @@ def quadro(fi):
         dt = u - e['t'] - (.12 if e['tipo'] == 'tiro' else 0)
         if 0 <= dt < .45 and e['tipo'] in ('tiro', 'explode', 'canhao', 'soco', 'pancada'): k = math.exp(-dt * 9) * (2. if e['tipo'] in ('explode', 'canhao') else 1.); sh += 22 * k; pz += .05 * k
     jx, jy = sh * math.sin(tt * 97), sh * math.cos(tt * 83)
-    if c.get('fundo') == 'ilha':
+    if c.get('fundo') == 'globo':
+        import globo; globo.carregar(); (la0, lo0, k0), (la1, lo1, k1) = c['globo']; e = ease(clamp(u / c.get('voo', min(c['dur'], 2.2))))
+        la, lo = la0 + (la1 - la0) * e, lo0 + (lo1 - lo0) * e; kk = math.exp(math.log(k0) + (math.log(k1) - math.log(k0)) * e); ss = globo.km2s(kk) * (1 + pz)
+        img = Image.fromarray(globo.terra(la, lo, ss)).convert('RGBA'); d0 = ImageDraw.Draw(img)
+        for pn in c.get('pinos', []):   # alfinete pulsando + nome do lugar
+            px, py = globo.projetar(pn[1], pn[0], la, lo, ss); pu = (u * 1.6) % 1; rr = 30 + 90 * pu
+            d0.ellipse([px - rr, py - rr * .5, px + rr, py + rr * .5], outline=(255, 60, 60, int(255 * (1 - pu))), width=8)
+            pe = emoji('📍', 120); img.alpha_composite(pe, (int(px - 60), int(py - 118)))
+            if len(pn) > 2: texto(img, pn[2], clamp(px, 300, W - 300), py + 70, 64, (255, 255, 255), esc=back((u - .3) / .3))
+    elif c.get('fundo') == 'ilha':
         z = 1.04 + .03 * u / c['dur'] + pz; bw, bh = W / z, H / z; img = ILHA.crop((int((W - bw) / 2 + jx), int((H - bh) / 2 + jy), int((W + bw) / 2 + jx), int((H + bh) / 2 + jy))).resize((W, H), Image.BILINEAR)
     else:
-        lon, lat, z0 = c['cam']; cx, cy = xy(lon, lat); z = z0 * (1 + .05 * u / c['dur'] + pz); vw, vh = W / z, H / z
+        lon, lat, z0 = c['cam']; cx, cy = xy(lon, lat); z = max(z0 * (1 + .05 * u / c['dur'] + pz), W / MW * 1.02, H / MH * 1.02); vw, vh = W / z, H / z
+        cx = clamp(cx, vw / 2 + 30, MW - vw / 2 - 30); cy = clamp(cy, vh / 2 + 30, MH - vh / 2 - 30)   # camera nunca sai do mapa (sem faixa preta)
         img = MAPA.crop((int(cx - vw / 2 + jx), int(cy - vh / 2 + jy), int(cx + vw / 2 + jx), int(cy + vh / 2 + jy))).resize((W, H), Image.BILINEAR).convert('RGBA')
     d = ImageDraw.Draw(img)
     # sombras no chao + personagens/objetos (de tras para frente pelo y)
@@ -230,14 +255,16 @@ def quadro(fi):
             cola(img, spr, x, y, rot, sx, sy, flash)
         else:
             olha = a.get('olha', 1); r = a.get('r', 230)
-            if a.get('arma') == 'rifle':   # rifle atras do corpo na mao do lado que olha
+            cola(img, sprite(a['flag'], r, humor, a.get('chapeu'), olha), x, y, rot, sx, sy, flash)
+            if a.get('arma') == 'rifle':   # rifle GRANDE na frente do corpo: em pe na diagonal, ou na horizontal mirando
                 tiro = [e for e in c.get('acoes', []) if e['tipo'] == 'tiro' and e.get('a') == nome and 0 <= u - e['t'] < .35]
                 kick = math.exp(-(u - tiro[0]['t']) * 10) if tiro else 0
-                ang = a.get('mira', 0) + 14 * kick; rs = rifle_spr(r); rs = rs if olha > 0 else rs.transpose(Image.FLIP_LEFT_RIGHT)
-                rr = rs.rotate(ang * olha, expand=True, resample=Image.BICUBIC); gx = x + olha * (r * .55 - 30 * kick); gy = y + r * .42
+                mirando = humor == 'mira' or any(e['tipo'] == 'tiro' and e.get('a') == nome for e in c.get('acoes', [])) or 'mira' in a
+                ang = (a.get('mira', 0) if mirando else 38) + 14 * kick; rs = rifle_spr(r); rs = rs if olha > 0 else rs.transpose(Image.FLIP_LEFT_RIGHT)
+                rr = rs.rotate(ang * olha, expand=True, resample=Image.BICUBIC); gx = x + olha * (r * (.45 if mirando else .1) - 30 * kick); gy = y + r * (.38 if mirando else .3)
                 img.alpha_composite(rr, (int(gx - rr.width / 2), int(gy - rr.height / 2)))
-                pos[nome + ':cano'] = (gx + olha * rs.width * .5 * math.cos(math.radians(ang)), gy - rs.width * .5 * math.sin(math.radians(ang)) - r * .05)
-            cola(img, sprite(a['flag'], r, humor, a.get('chapeu'), olha), x, y, rot, sx, sy, flash)
+                ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+                pos[nome + ':cano'] = (gx + olha * (rs.width * .5 * ca + rs.height * .3 * sa), gy - rs.width * .5 * sa + rs.height * .0 * ca - rs.height * .25)
     # efeitos
     for e in c.get('acoes', []):
         dt = u - e['t']; tp = e['tipo']
@@ -305,7 +332,7 @@ def sfx(nome):
     if nome not in SFX: SFX[nome] = [ler('dados/sfx/' + f) for f in fs]
     return random.choice(SFX[nome])
 def som():
-    random.seed(7); n = int(TOTAL * SR); fx = np.zeros(n)
+    random.seed(7); n = int(TOTAL * SR); fx = np.zeros(n); VOZ = np.zeros(n)
     def put(s, t, g=1.):
         a = int(t * SR)
         if a < n: L = min(len(s), n - a); fx[a:a + L] += s[:L] * g
@@ -327,10 +354,12 @@ def som():
             if tp == 'aparece': put(sfx('pizzi'), t0, .7)
             if tp == 'vitoria': put(sfx('nes'), t0, .8)
         for bl in c.get('baloes', []): put(sfx('pizzi'), c['a'] + bl.get('t', .2), .45)
+        if c.get('voz'): v = ler(c['voz']); a0 = int((c['a'] + .15) * SR); L = min(len(v), n - a0); VOZ[a0:a0 + L] += v[:L] * 1.6
     mus = ler(R['musica']); off = int(R.get('musica_ini', 0) * SR); mus = np.tile(mus, 3)[off:off + n]
     env = np.minimum(1, np.minimum(np.arange(n) / (SR * .3), (n - np.arange(n)) / (SR * 1.2)))
     duck = np.convolve(np.abs(fx), np.ones(4800) / 4800, 'same'); duck = 1 - .5 * np.clip(duck * 6, 0, 1)
-    out = mus * .55 * duck * env + fx * env; out = np.tanh(out * 1.3) / np.tanh(1.3)
+    dv = np.convolve(np.abs(VOZ), np.ones(9600) / 9600, 'same'); dv = 1 - .6 * np.clip(dv * 8, 0, 1)
+    out = mus * .5 * duck * dv * env + fx * env * (.75 if VOZ.any() else 1) + VOZ; out = np.tanh(out * 1.3) / np.tanh(1.3)
     w = wave.open(f'{OUT}/audio.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 
 if __name__ == '__main__':

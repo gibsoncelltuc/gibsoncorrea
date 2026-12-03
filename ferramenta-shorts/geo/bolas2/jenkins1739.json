@@ -1,0 +1,673 @@
+{
+ "id": "jenkins1739",
+ "mapa": [
+  -98,
+  -54,
+  -4,
+  34
+ ],
+ "mapa_png": "bolas2/jenkins1739_mapa.png",
+ "cores": {
+  "CUB": [
+   246,
+   196,
+   40
+  ],
+  "COL": [
+   246,
+   196,
+   40
+  ],
+  "VEN": [
+   246,
+   196,
+   40
+  ],
+  "PAN": [
+   246,
+   196,
+   40
+  ],
+  "MEX": [
+   246,
+   196,
+   40
+  ],
+  "GTM": [
+   246,
+   196,
+   40
+  ],
+  "HND": [
+   246,
+   196,
+   40
+  ],
+  "NIC": [
+   246,
+   196,
+   40
+  ],
+  "CRI": [
+   246,
+   196,
+   40
+  ],
+  "SLV": [
+   246,
+   196,
+   40
+  ],
+  "DOM": [
+   246,
+   196,
+   40
+  ],
+  "PRI": [
+   246,
+   196,
+   40
+  ],
+  "ECU": [
+   246,
+   196,
+   40
+  ],
+  "JAM": [
+   228,
+   60,
+   60
+  ],
+  "HTI": [
+   120,
+   140,
+   230
+  ]
+ },
+ "cor_mar": [
+  62,
+  150,
+  228
+ ],
+ "relevo": 0.25,
+ "musica": "dados/musica/spazzmatica_polka.mp3",
+ "musica_ini": 0.0,
+ "voz": "en-US-AndrewNeural",
+ "rate": "+8%",
+ "cenas": [
+  {
+   "dur": 3.2,
+   "fundo": "globo",
+   "globo": [
+    [
+     20,
+     -40,
+     16000
+    ],
+    [
+     22,
+     -80,
+     3200
+    ]
+   ],
+   "voo": 2.8,
+   "titulo": [
+    "A WAR OVER",
+    "ONE EAR?"
+   ],
+   "say": "Britain once went to war with Spain... over one ear.",
+   "pinos": [
+    [
+     23.1,
+     -82.4,
+     "CUBA"
+    ]
+   ]
+  },
+  {
+   "dur": 3.0,
+   "cam": [
+    -80,
+    21.5,
+    1.0
+   ],
+   "ano": "1731",
+   "txt": "OFF THE COAST OF CUBA",
+   "say": "In 1731, a Spanish patrol stopped a British ship off Cuba.",
+   "ents": {
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.3,
+      0.62
+     ],
+     "chapeu": "cartola",
+     "humor": "normal",
+     "entra": "esq"
+    },
+    "es": {
+     "flag": "es",
+     "em": [
+      0.72,
+      0.62
+     ],
+     "chapeu": "bicorne",
+     "humor": "bravo",
+     "olha": -1,
+     "entra": "dir",
+     "t_in": 0.4
+    }
+   },
+   "acoes": [
+    {
+     "t": 1.4,
+     "tipo": "treme",
+     "a": "es",
+     "d": 0.8
+    },
+    {
+     "t": 1.5,
+     "tipo": "humor",
+     "a": "uk",
+     "h": "choque"
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "cam": [
+    -80,
+    21.5,
+    1.2
+   ],
+   "txt": "AND CUT OFF HIS EAR",
+   "destaque": true,
+   "say": "They searched it, and cut off Captain Jenkins' ear.",
+   "ents": {
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.3,
+      0.62
+     ],
+     "chapeu": "cartola",
+     "humor": "choque"
+    },
+    "es": {
+     "flag": "es",
+     "em": [
+      0.72,
+      0.62
+     ],
+     "chapeu": "bicorne",
+     "humor": "convencido",
+     "olha": -1
+    },
+    "ear": {
+     "tipo": "emoji",
+     "e": "👂",
+     "em": [
+      0.5,
+      0.38
+     ],
+     "tam": 200
+    }
+   },
+   "acoes": [
+    {
+     "t": 0.9,
+     "tipo": "soco",
+     "a": "es",
+     "b": "uk",
+     "som": "SLASH!",
+     "h": "dor"
+    },
+    {
+     "t": 0,
+     "tipo": "aparece",
+     "a": "ear"
+    },
+    {
+     "t": 1.15,
+     "tipo": "aparece",
+     "a": "ear"
+    },
+    {
+     "t": 1.2,
+     "tipo": "pulo",
+     "a": "ear"
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "cam": [
+    -80,
+    21.5,
+    1.4
+   ],
+   "txt": "\"GO TELL YOUR KING...\"",
+   "sub": "\"...I'LL DO THE SAME TO HIM\"",
+   "say": "The story goes he said: go tell your king I'll do the same to him.",
+   "ents": {
+    "es": {
+     "flag": "es",
+     "em": [
+      0.5,
+      0.62
+     ],
+     "chapeu": "bicorne",
+     "humor": "convencido",
+     "r": 260
+    },
+    "ear": {
+     "tipo": "emoji",
+     "e": "👂",
+     "em": [
+      0.82,
+      0.5
+     ],
+     "tam": 170
+    }
+   },
+   "acoes": [
+    {
+     "t": 0.8,
+     "tipo": "pulo",
+     "a": "es"
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "cam": [
+    -80,
+    21.5,
+    1.0
+   ],
+   "ano": "1738",
+   "txt": "JENKINS TELLS PARLIAMENT",
+   "say": "Seven years later, Jenkins told his story to Parliament.",
+   "ents": {
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.5,
+      0.62
+     ],
+     "chapeu": "cartola",
+     "humor": "triste",
+     "r": 250,
+     "entra": "baixo"
+    }
+   },
+   "baloes": [
+    {
+     "a": "uk",
+     "c": "👂",
+     "t": 0.6
+    }
+   ],
+   "acoes": [
+    {
+     "t": 1.6,
+     "tipo": "humor",
+     "a": "uk",
+     "h": "furioso"
+    },
+    {
+     "t": 1.6,
+     "tipo": "fumaca",
+     "a": "uk"
+    },
+    {
+     "t": 1.6,
+     "tipo": "treme",
+     "a": "uk",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "cam": [
+    -80,
+    21.5,
+    1.3
+   ],
+   "ano": "1739",
+   "txt": "BRITAIN DECLARES WAR",
+   "sub": "OVER ONE EAR",
+   "say": "And in 1739, Britain declared war on Spain. Over one ear.",
+   "ents": {
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.27,
+      0.64
+     ],
+     "chapeu": "bicorne",
+     "humor": "furioso",
+     "arma": "rifle"
+    },
+    "es": {
+     "flag": "es",
+     "em": [
+      0.73,
+      0.64
+     ],
+     "chapeu": "bicorne",
+     "humor": "bravo",
+     "olha": -1,
+     "arma": "rifle"
+    }
+   },
+   "acoes": [
+    {
+     "t": 1.0,
+     "tipo": "pulo",
+     "a": "uk"
+    },
+    {
+     "t": 1.2,
+     "tipo": "pulo",
+     "a": "es"
+    },
+    {
+     "t": 1.8,
+     "tipo": "tiro",
+     "a": "uk",
+     "b": "es",
+     "som": "BANG!"
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "fundo": "globo",
+   "globo": [
+    [
+     22,
+     -80,
+     3200
+    ],
+    [
+     10.4,
+     -75.5,
+     2200
+    ]
+   ],
+   "voo": 2.0,
+   "say": "In 1741 they attacked Cartagena, in today's Colombia.",
+   "pinos": [
+    [
+     10.4,
+     -75.5,
+     "CARTAGENA"
+    ]
+   ]
+  },
+  {
+   "dur": 3.2,
+   "cam": [
+    -76,
+    11.5,
+    1.0
+   ],
+   "txt": "186 SHIPS",
+   "sub": "27,000 MEN",
+   "say": "One hundred eighty six ships. Twenty seven thousand men.",
+   "ents": {
+    "n1": {
+     "tipo": "emoji",
+     "e": "⛵",
+     "em": [
+      0.25,
+      0.45
+     ],
+     "tam": 240,
+     "entra": "esq",
+     "ritmo": 3
+    },
+    "n2": {
+     "tipo": "emoji",
+     "e": "⛵",
+     "em": [
+      0.6,
+      0.4
+     ],
+     "tam": 240,
+     "entra": "esq",
+     "t_in": 0.3,
+     "ritmo": 3
+    },
+    "n3": {
+     "tipo": "emoji",
+     "e": "⛵",
+     "em": [
+      0.45,
+      0.58
+     ],
+     "tam": 240,
+     "entra": "esq",
+     "t_in": 0.6,
+     "ritmo": 3
+    },
+    "n4": {
+     "tipo": "emoji",
+     "e": "⛵",
+     "em": [
+      0.8,
+      0.55
+     ],
+     "tam": 240,
+     "entra": "esq",
+     "t_in": 0.9,
+     "ritmo": 3
+    },
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.3,
+      0.8
+     ],
+     "r": 190,
+     "chapeu": "bicorne",
+     "humor": "convencido",
+     "entra": "baixo",
+     "t_in": 1.0
+    }
+   }
+  },
+  {
+   "dur": 3.2,
+   "cam": [
+    -75.5,
+    10.4,
+    1.4
+   ],
+   "txt": "DEFENDING IT: BLAS DE LEZO",
+   "sub": "ONE EYE. ONE GOOD HAND.",
+   "say": "Defending it: Admiral Blas de Lezo. One eye, one good hand.",
+   "ents": {
+    "es": {
+     "flag": "es",
+     "em": [
+      0.5,
+      0.62
+     ],
+     "r": 280,
+     "chapeu": "bicorne+tapa",
+     "humor": "bravo",
+     "entra": "cima",
+     "arma": "rifle"
+    }
+   },
+   "acoes": [
+    {
+     "t": 1.4,
+     "tipo": "pulo",
+     "a": "es"
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "cam": [
+    -75.5,
+    10.4,
+    1.2
+   ],
+   "txt": "THE SIEGE",
+   "say": "For weeks, the cannons did not stop.",
+   "ents": {
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.25,
+      0.64
+     ],
+     "r": 200,
+     "chapeu": "bicorne",
+     "humor": "mira",
+     "arma": "rifle"
+    },
+    "es": {
+     "flag": "es",
+     "em": [
+      0.75,
+      0.64
+     ],
+     "r": 200,
+     "chapeu": "bicorne+tapa",
+     "humor": "mira",
+     "arma": "rifle",
+     "olha": -1
+    }
+   },
+   "acoes": [
+    {
+     "t": 0.4,
+     "tipo": "tiro",
+     "a": "uk",
+     "b": "es",
+     "som": "BANG!",
+     "h": "bravo"
+    },
+    {
+     "t": 1.1,
+     "tipo": "tiro",
+     "a": "es",
+     "b": "uk",
+     "som": "BANG!"
+    },
+    {
+     "t": 1.8,
+     "tipo": "canhao",
+     "em": [
+      0.5,
+      0.4
+     ],
+     "tam": 200
+    },
+    {
+     "t": 2.5,
+     "tipo": "tiro",
+     "a": "es",
+     "b": "uk",
+     "som": "BAM!"
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "cam": [
+    -75.5,
+    10.4,
+    1.4
+   ],
+   "txt": "BRITAIN LOSES",
+   "destaque": true,
+   "sub": "THOUSANDS DIE, MOSTLY OF DISEASE",
+   "say": "Britain lost. Thousands died, most of them from disease.",
+   "ents": {
+    "uk": {
+     "flag": "gb",
+     "em": [
+      0.5,
+      0.64
+     ],
+     "r": 250,
+     "chapeu": "bicorne",
+     "humor": "triste",
+     "sai": "esq",
+     "t_out": 2.3
+    }
+   },
+   "acoes": [
+    {
+     "t": 0.3,
+     "tipo": "treme",
+     "a": "uk",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "fundo": "globo",
+   "globo": [
+    [
+     10.4,
+     -75.5,
+     2200
+    ],
+    [
+     20,
+     -40,
+     16000
+    ]
+   ],
+   "voo": 2.6,
+   "ano": "1748",
+   "txt": "THE WAR ENDS",
+   "sub": "NOTHING REALLY CHANGES",
+   "say": "The war dragged on until 1748, and nothing really changed."
+  },
+  {
+   "dur": 3.2,
+   "cam": [
+    -80,
+    21.5,
+    1.5
+   ],
+   "txt": "ALL BECAUSE OF",
+   "sub": "ONE EAR.",
+   "say": "All because of one ear.",
+   "ents": {
+    "ear": {
+     "tipo": "emoji",
+     "e": "👂",
+     "em": [
+      0.5,
+      0.6
+     ],
+     "tam": 360,
+     "entra": "baixo"
+    }
+   },
+   "acoes": [
+    {
+     "t": 0.6,
+     "tipo": "halo",
+     "a": "ear"
+    },
+    {
+     "t": 0.9,
+     "tipo": "pulo",
+     "a": "ear"
+    }
+   ]
+  }
+ ]
+}
