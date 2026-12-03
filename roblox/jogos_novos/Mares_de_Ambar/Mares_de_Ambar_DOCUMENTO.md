@@ -45,7 +45,7 @@ O **Leviatã de Jade**, uma serpente marinha gigante, protege as frutas mais rar
 
 ## Dinheiro (Robux)
 - **Passes:** Bolsa de Frutas (guardar 3), 2x Ouro, Navio Rápido, 2x XP e Espada Lendária.
-- **Produtos:** Fruta Aleatória (a roleta com serpente), reset de estatística e Baú do Mar.
+- **Produtos:** fruta escolhida na vitrine do Mercador (que muda a cada 4 horas e vende direto, sem sorteio), reset de estatística e Baú do Mar com conteúdo mostrado antes. As frutas que nascem no mapa continuam de graça e aleatórias.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)
 1. **Golpes de fruta:**

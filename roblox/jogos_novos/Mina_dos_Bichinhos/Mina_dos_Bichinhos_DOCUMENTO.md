@@ -37,8 +37,8 @@ O jogador é o novo dono da mina e começa com 1 bichinho. Quanto mais cristal e
 - **O Ovo Dourado:** cai do céu, treme, explode e o pet gigante pula fora (está na prévia).
 
 ## Dinheiro (Robux)
-- **Passes:** +2 bichinhos equipados, Moedas 2x, Ovo Triplo (choca 3 de uma vez), Auto-Quebrar e Sorte 2x.
-- **Produtos:** Ovo Exclusivo da semana e poção de sorte.
+- **Passes:** +2 bichinhos equipados, Moedas 2x, Ovo Triplo (choca 3 de uma vez, pagando com moedas do jogo) e Auto-Quebrar.
+- **Produtos:** Bichinho Exclusivo da semana vendido direto, sem sorteio, e poção de moedas. Ovos só com moedas ganhas jogando: **sem sorteio pago**.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)
 1. **Motor de simulador:** `projeto_completo/motor/`, que já tem moedas, renascimento, mundos, baús, relíquia e roleta (é o motor dos jogos 1 a 4).

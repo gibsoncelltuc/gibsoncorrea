@@ -19,7 +19,7 @@ cp $P/previas/*.py $P/previas/*.mp4 $S/videos/
 # código-fonte completo dos 10 jogos (sem os quadros soltos das prévias)
 rm -rf $S/projeto_completo
 cp -r $P $S/projeto_completo
-rm -rf $S/projeto_completo/previas/quadros $S/projeto_completo/abrir_no_studio
+rm -rf $S/projeto_completo/previas/quadros $S/projeto_completo/previas/capas_cruas $S/projeto_completo/abrir_no_studio
 # referências: guias, reels analisados e folhas de quadros em resolução cheia
 cp REELS_ANALISADOS.md RETOMAR.md CATALOGO_ROBLOX.md LACUNAS_ROBLOX.md $S/referencias/
 rm -f $S/referencias/*.jpg

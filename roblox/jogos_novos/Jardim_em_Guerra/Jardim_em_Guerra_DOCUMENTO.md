@@ -44,7 +44,7 @@ Cada torre sobe 5 níveis com moedas da partida e tem visual **Brilhante** raro.
 
 ## Dinheiro (Robux)
 - **Passes:** velocidade 2x/3x da partida, +1 espaço de torre, Auto-Colocar e VIP (recompensa diária maior).
-- **Produtos:** caixas de torres (a roleta com serpente para o Mítico) e Gnomo Rei exclusivo do evento.
+- **Produtos:** torres vendidas direto, com a vitrine da semana, e o Gnomo Rei exclusivo do evento. A roleta com serpente só gira com giros ganhos jogando, **nunca vendidos**.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)
 1. **Trilha:** uma pasta de `Waypoints` (Parts). O inimigo anda de ponto em ponto com `CFrame` e lerp no servidor (é mais barato que Humanoid). A função `pos(s)` da prévia é a mesma conta.

@@ -54,16 +54,35 @@ Se a conversa for sobre Roblox: **leia primeiro `roblox/RETOMAR.md` inteiro e co
 **Branch:** claude/great-hamilton-oq9k0b
 
 **Recent commits:**
+- 2d7a799 CLAUDE.md: nota de retomada atualizada pelo hook
+- 5b1110b Roblox: estudo do top 10 (dez/2026), documentos de 9 jogos novos por genero + Borrao, cenas de previa no Blender e montadores de video e zip
 - 96f3540 Roblox: previa em video do terror, skill remontada (10 jogos, terror, catalogo de efeitos, folhas dos reels) com zip de 27 MB
 - 84c4fb8 Roblox: jogo 10 Estudio Borrao (terror P&B com monstro original, caçada, armarios, susto), cabeca no Blender, previa de terror, skill com terror e catalogo de efeitos; reel 14 analisado
 - 0ba52f3 CLAUDE.md: nota de retomada atualizada pelo hook
-- 1f98def Roblox: skill propria (modelagem, interface, efeitos) com codigo, Blender, videos e jogos; zip de 3 MB; reel 13 analisado
-- 92ee736 Roblox: legenda da previa dos mundos corrigida
+
+**In-progress files (18):**
+- roblox/jogos_novos/Duelo_Relampago/Duelo_Relampago_DOCUMENTO.md
+- roblox/jogos_novos/Jardim_em_Guerra/Jardim_em_Guerra_DOCUMENTO.md
+- roblox/jogos_novos/Ladeira_Louca/Ladeira_Louca_DOCUMENTO.md
+- roblox/jogos_novos/Mares_de_Ambar/Mares_de_Ambar_DOCUMENTO.md
+- roblox/jogos_novos/Mina_dos_Bichinhos/Mina_dos_Bichinhos_DOCUMENTO.md
+- roblox/jogos_novos/Ninho_das_Nuvens/Ninho_das_Nuvens_DOCUMENTO.md
+- roblox/jogos_novos/Quem_Apagou_a_Luz/Quem_Apagou_a_Luz_DOCUMENTO.md
+- roblox/jogos_novos/Mares_de_Ambar/Mares_de_Ambar.mp4
+- roblox/lancamento/01_Crie_um_Alfa/capa1_promo_EN.jpg
+- roblox/lancamento/01_Crie_um_Alfa/capa1_promo_PT.jpg
+- roblox/lancamento/01_Crie_um_Alfa/capa2_EN.jpg
+- roblox/lancamento/01_Crie_um_Alfa/capa2_PT.jpg
+- roblox/lancamento/01_Crie_um_Alfa/icone_EN.png
+- roblox/lancamento/01_Crie_um_Alfa/icone_PT.png
+- roblox/lancamento/dados_lancamento.py
+- roblox/lancamento/montar_capas.py
+- [truncated — 2 more files]
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-03 11:43:10 UTC
+**Hook generated:** 2026-12-03 12:04:59 UTC
 <!-- post-compact-recovery-end -->

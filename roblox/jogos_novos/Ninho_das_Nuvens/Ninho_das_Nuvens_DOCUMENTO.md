@@ -39,7 +39,7 @@ Pedidos do Nuvlin (fome, sujeira, tédio) → atender dá **Gotas** (moeda) → 
 
 ## Dinheiro (Robux)
 - **Passes:** Voo Duplo (2 jogadores no mesmo Nuvlin), Ninho Turbo (choca 2x mais rápido) e Casa Grande.
-- **Produtos:** ovos premium por temporada (Ovo de Natal das Nuvens) e poção de crescer.
+- **Produtos:** Nuvlin da temporada vendido direto (você vê qual vem), por exemplo o Nuvlin de Natal, e poção de crescer. Ovos só se compram com Gotas ganhas jogando: **sem sorteio pago**.
 - **Loja de avatar (UGC):** chapéu de Nuvlin e mochila de nuvem.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)

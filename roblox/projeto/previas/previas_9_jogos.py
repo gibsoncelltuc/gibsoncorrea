@@ -554,7 +554,7 @@ def besouro(s=1.0, coroa=False):
 def cena_jardim():
     limpar(); random.seed(7)
     mundo((0.4, 0.65, 1.0), (0.9, 0.95, 1.0), 0.8); sol((R(55), 0, R(-30)), 4.5)
-    chao((0.3, 0.68, 0.28))
+    chao((0.3, 0.68, 0.28), 700)
     P = [(-36, -18), (-18, -18), (-18, 2), (2, 2), (2, -12), (20, -12), (20, 10), (36, 10)]
     terra = mat('trilha', (0.6, 0.45, 0.3), rug=0.95)
     seg = []
@@ -589,20 +589,21 @@ def cena_jardim():
             bz.keyframe_insert('location', frame=f); bz.keyframe_insert('rotation_euler', frame=f)
         vis(bz, f0, fp + 1)
         (x, y), _ = pos((fp - f0) * vel); tiro(fp, (x, y)); explosao((x, y, 1), (0.5, 1, 0.3), fp, 10, 3, 0.25, 1)
-    rei = besouro(2.6, True); f0 = 96; vR = 0.32
+    rei = besouro(2.6, True); f0 = 96; vR = 0.32; s0 = 40  # o chefe entra já no meio da trilha, dentro do quadro
     for f in range(f0, 177, 3):
-        (x, y), ang = pos((f - f0) * vR)
+        (x, y), ang = pos(s0 + (f - f0) * vR)
         rei.location = (x, y, 0.3); rei.rotation_euler = (0, 0, ang + R(90))
         rei.keyframe_insert('location', frame=f); rei.keyframe_insert('rotation_euler', frame=f)
     vis(rei, f0, 177)
     for fh in (128, 138, 146, 154, 161, 167, 172, 176):
-        (x, y), _ = pos((fh - f0) * vR); tiro(fh, (x, y), 2.5)
-    (x, y), _ = pos((176 - f0) * vR)
+        (x, y), _ = pos(s0 + (fh - f0) * vR); tiro(fh, (x, y), 2.5)
+    (x, y), _ = pos(s0 + (176 - f0) * vR)
     explosao((x, y, 2), (0.6, 1, 0.3), 176, 30, 10, 0.5, 3); explosao((x, y, 2), (1, 0.85, 0.2), 177, 20, 8, 0.4, 5)
     lz = luz_ponto((x, y, 6), (0.8, 1, 0.5), 0, 2); chave(lz.data, 175, energy=0); chave(lz.data, 177, energy=80000); chave(lz.data, N, energy=0)
     c, t = camera((0, -64, 58), (0, -3, 0), 30)
     chave(c, 1, location=(-14, -36, 28)); chave(t, 1, location=(-16, -6, 0)); chave(c, 96, location=(-4, -34, 27)); chave(t, 96, location=(-4, -3, 0))
-    chave(c, 150, location=(12, -28, 21)); chave(t, 150, location=(12, -6, 0)); chave(c, N, location=(16, -25, 18)); chave(t, N, location=(16, -6, 0))
+    chave(c, 150, location=(-6, -26, 20)); chave(t, 150, location=(-6, 0, 0)); chave(c, 176, location=(2, -24, 18)); chave(t, 176, location=(2, -4, 0))
+    chave(c, N, location=(4, -22, 16)); chave(t, N, location=(2, -4, 0))
     render('j7_jardim', N)
 
 # ================= 8. DUELO RELÂMPAGO (tiro 1 contra 1 com tinta, como RIVALS) =================

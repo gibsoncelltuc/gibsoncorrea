@@ -37,7 +37,7 @@ O mordomo entrega a um convidado a **Lanterna da Verdade**: quem a tem é o **De
   - Papel de Detetive mais vezes (só aumenta a chance, sem pagar para ganhar);
   - Efeitos de Estátua (ouro, cristal, chocolate);
   - Lanternas e Castiçais com visual especial.
-- **Coleção:** caixas de efeitos com raridade (a roleta da skill).
+- **Coleção:** efeitos vendidos direto na vitrine. A roleta da skill só gira com giros ganhos jogando, **nunca vendidos**.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)
 1. **Rodadas:**

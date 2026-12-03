@@ -44,7 +44,7 @@ Cada lançador tem **visuais** (tinta arco-íris, tinta de estrelas) que não mu
 
 ## Dinheiro (Robux)
 - **Passe de Temporada:** visuais, rastros e poses de vitória.
-- **Produtos:** caixas de visuais (a roleta), lançadores visuais exclusivos e emotes.
+- **Produtos:** visuais vendidos direto (você vê o que compra), lançadores visuais exclusivos e emotes. A roleta só dá giros ganhos jogando, **nunca vendidos**.
 - **Pagar nunca dá vantagem de dano.** É o que mantém o jogo justo e o ranque respeitado.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)

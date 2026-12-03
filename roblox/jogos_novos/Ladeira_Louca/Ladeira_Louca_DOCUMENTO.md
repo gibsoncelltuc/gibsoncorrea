@@ -48,7 +48,7 @@ Ganha quem chega primeiro, mas a torcida ama mesmo quem **capota com estilo**. P
 
 ## Dinheiro (Robux)
 - **Passes:** Turbo Duplo, Kart Foguete, Asa-Delta (planar depois do voo) e Garagem VIP.
-- **Produtos:** caixas de pinturas e adesivos (a roleta) e pacote de pistas da semana.
+- **Produtos:** pinturas e adesivos vendidos direto e pacote de pistas da semana. Não existe sorteio pago.
 
 ## Como fazer com a skill (`skill_roblox_jogos/`)
 1. **Boneco de pano:** comece do jogo 5 (Flop Fighters) em `projeto_completo/ragdoll/`. Ele já transforma o Motor6D em `BallSocketConstraint` e levanta o jogador de volta.
