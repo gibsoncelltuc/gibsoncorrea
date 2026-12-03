@@ -86,22 +86,46 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**In-progress files (8):**
-- ferramenta-shorts/geo/blender/rifle3d.py
-- ferramenta-shorts/geo/bolas2/jenkins1739.json
-- ferramenta-shorts/geo/bolas2/jenkins1739_mapa.png
-- ferramenta-shorts/geo/dados/armas/rifle.png
-- ferramenta-shorts/geo/dados/armas/rifle_contorno.png
-- ferramenta-shorts/geo/globo.py
-- production/jenkins1739/production.json
-- production/jenkins1739/research/fact-check.md
+**Recent commits:**
+- 208c59b97 entregas jenkins1739
+- af1e811c2 EP12 Jenkins estilo Ricks + globo: entregue
+- 630af7f81 ckpt(jenkins1739): pronto
+- c192e2b1a ckpt(jenkins1739): trecho 6
+- e4eeebc35 ckpt(jenkins1739): trecho 5
+
+**In-progress files (31):**
+- ferramenta-shorts/mkvideo.py
+- ferramenta-shorts/blender/objetos_escritorio.py
+- ferramenta-shorts/neon/cena.py
+- ferramenta-shorts/neon/post.py
+- ferramenta-shorts/referencias/salaexpulsao/DOSSIE.json
+- ferramenta-shorts/referencias/salaexpulsao/FICHA.md
+- ferramenta-shorts/referencias/salaexpulsao/plano_pesquisa.json
+- ferramenta-shorts/stories/salaexpulsao/cronograma.md
+- ferramenta-shorts/stories/salaexpulsao/cues.py
+- ferramenta-shorts/stories/salaexpulsao/encenacao_falta.txt
+- ferramenta-shorts/stories/salaexpulsao/folha1_roteiro.md
+- ferramenta-shorts/stories/salaexpulsao/folha2_producao.md
+- ferramenta-shorts/stories/salaexpulsao/folha3_acao.md
+- ferramenta-shorts/stories/salaexpulsao/folha4_pesquisa.md
+- ferramenta-shorts/stories/salaexpulsao/folhas.json
+- ferramenta-shorts/stories/salaexpulsao/hero_manifest.json
+- ferramenta-shorts/stories/salaexpulsao/meta.json
+- ferramenta-shorts/stories/salaexpulsao/orquestracao.json
+- ferramenta-shorts/stories/salaexpulsao/plano.md
+- ferramenta-shorts/stories/salaexpulsao/preproducao.md
+- ferramenta-shorts/stories/salaexpulsao/riscos.txt
+- ferramenta-shorts/stories/salaexpulsao/script.txt
+- ferramenta-shorts/stories/salaexpulsao/spec.js
+- ferramenta-shorts/videos/salaexpulsao/beats.json
+- [truncated — 7 more files]
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-03 03:12:52 UTC
+**Hook generated:** 2026-12-03 03:50:43 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
