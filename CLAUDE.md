@@ -54,30 +54,16 @@ Se a conversa for sobre Roblox: **leia primeiro `roblox/RETOMAR.md` inteiro e co
 **Branch:** claude/great-hamilton-oq9k0b
 
 **Recent commits:**
-- 9bc2c07 Roblox: skills de desenvolvimento de jogos instaladas no projeto; salvamento seguro nos 9 jogos
-- 346ec72 Roblox: onda de energia 3D (modelos no Blender + efeitos) no Flop Fighters
-- 9f833b2 Roblox: lojas no estilo dos 30 que mais faturam (oferta de entrada, turbo, boost do servidor, presente)
-- 57108e3 Roblox: loja de visual (UGC) com provador nos 9 jogos; analise do reel de UGC
-- 623db1b Roblox: relatorio de todos os reels analisados, com folhas de quadros
-
-**In-progress files (12):**
-- roblox/projeto/lendas/src/server/Cinema.server.luau
-- roblox/projeto/lendas/src/server/Construir.luau
-- roblox/projeto/motor/src/server/Cinema.server.luau
-- roblox/projeto/motor/src/server/Construir.luau
-- roblox/projeto/ragdoll/src/server/Cinema.server.luau
-- roblox/projeto/ragdoll/src/server/Construir.luau
-- roblox/projeto/roubo/src/server/Cinema.server.luau
-- roblox/projeto/roubo/src/server/Construir.luau
-- roblox/projeto/sobrevivencia/src/server/Cinema.server.luau
-- roblox/projeto/sobrevivencia/src/server/Construir.luau
-- roblox/projeto/terror/src/server/Cinema.server.luau
-- roblox/projeto/terror/src/server/Construir.luau
+- 92ee736 Roblox: legenda da previa dos mundos corrigida
+- 79c9ad2 Roblox: mundos que se destravam com portais e baus nos jogos 1-4; previa em video; reel 12 analisado
+- 7f2aa63 Roblox: roleta com revelacao de cinema nos 9 jogos; video de previa dos efeitos; reel 11 analisado
+- bf0d2fc Roblox: katana lendaria com corte no Flop Fighters, reliquia no pedestal nos jogos 1-4, katana e pedestal no Blender; reel 10 analisado
+- e148aaf CLAUDE.md: nota de retomada atualizada pelo hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-03 03:57:12 UTC
+**Hook generated:** 2026-12-03 11:00:12 UTC
 <!-- post-compact-recovery-end -->
