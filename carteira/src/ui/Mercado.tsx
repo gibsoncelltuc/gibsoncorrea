@@ -43,7 +43,7 @@ export function Mercado() {
 
   return (
     <div className="tela">
-      <Topo titulo="Mercado" />
+      <Topo titulo="Mercado" direita={<button className="chip" onClick={() => abrir('noticias')}><Icone n="jornal" t={16} /> Notícias</button>} />
       <div className="com-botao campo">
         <input className="entrada" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar moeda ou memecoin…" />
       </div>
@@ -152,7 +152,7 @@ function ListaAlertas() {
           </div>
         ))}
       </div>
-      <p className="pequeno suave">O aviso chega enquanto o Cofre estiver aberto (ou em segundo plano no computador). Para ordem que executa sozinha mesmo com o app fechado, use <b>Ordem limite</b> em Trocar.</p>
+      <p className="pequeno suave">O aviso chega enquanto o Vortyx estiver aberto (ou em segundo plano no computador). Para ordem que executa sozinha mesmo com o app fechado, use <b>Ordem limite</b> em Trocar.</p>
     </>
   );
 }
@@ -262,7 +262,7 @@ export function DetalheMoeda({ id }: { id: string }) {
           {sol.nota && <p className="pequeno suave centro">{sol.nota}</p>}
         </>
       ) : (
-        <p className="pequeno suave">Para comprar {m.name} de verdade, use uma corretora com Pix e mande para o seu endereço no Cofre (veja a aba Pix).</p>
+        <p className="pequeno suave">Para comprar {m.name} de verdade, use uma corretora com Pix e mande para o seu endereço no Vortyx (veja a aba Pix).</p>
       )}
       <button className="botao secundario" onClick={() => setAlerta(true)}><Icone n="sino" /> Me avise no preço</button>
 

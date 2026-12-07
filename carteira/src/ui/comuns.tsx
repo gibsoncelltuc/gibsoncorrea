@@ -35,6 +35,8 @@ const P: Record<string, string> = {
   x: 'M6 6l12 12M18 6L6 18',
   externo: 'M14 4h6v6M20 4l-9 9M18 14v5H5V6h5',
   info: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8v.01',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',
+  carteira: 'M3 7h15a3 3 0 013 3v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-4v4M16 14h.01',
   sair: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11',
 };
 

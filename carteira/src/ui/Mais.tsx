@@ -24,18 +24,21 @@ export function Mais() {
         <Linha i="escudo" t="Segurança" s="Rosto/digital, código de 6 dígitos, senha" onClick={() => abrir('seguranca')} />
         <Linha i="chave" t="Recuperação" s="12 palavras e frase da memória" onClick={() => abrir('recuperacao')} />
         <Linha i="pessoas" t="Contatos" s="Endereços salvos" onClick={() => abrir('contatos')} />
+        <Linha i="pix" t="Parceiro do Pix" s="Quem liquida seus pagamentos Pix" onClick={() => abrir('parceiro')} />
+        <Linha i="troca" t="Trocar moedas" s="Swap e ordem limite" onClick={() => abrir('trocar')} />
+        <Linha i="jornal" t="Notícias" onClick={() => abrir('noticias')} />
         <Linha i="cartao" t="Cartão para gastar" onClick={() => abrir('cartao')} />
         <Linha i="pix" t="Pix ↔ cripto" onClick={() => abrir('pix')} />
       </div>
       <div className="cartao" style={{ padding: '4px 14px' }}>
         <Linha i="baixar" t="Instalar no celular e no computador" onClick={() => abrir('instalar')} />
-        <Linha i="info" t="Como o Cofre protege você" onClick={() => abrir('sobre')} />
+        <Linha i="info" t="Como o Vortyx protege você" onClick={() => abrir('sobre')} />
       </div>
       <div className="cartao" style={{ padding: '4px 14px' }}>
         <Linha i="cadeado" t="Trancar agora" onClick={bloquear} />
         <Linha i="lixo" t="Apagar carteira deste aparelho" cor="var(--vermelho)" onClick={() => abrir('apagar')} />
       </div>
-      <p className="centro pequeno suave">Cofre · {sessao.dados.nome || 'carteira pessoal'}</p>
+      <p className="centro pequeno suave">Vortyx · {sessao.dados.nome || 'carteira pessoal'}</p>
     </div>
   );
 }
@@ -211,29 +214,29 @@ export function Instalar() {
   const ios = /iphone|ipad/i.test(navigator.userAgent);
   return (
     <div className="tela sem-menu">
-      <Topo titulo="Instalar o Cofre" voltar={voltar} />
+      <Topo titulo="Instalar o Vortyx" voltar={voltar} />
       <h2>{ios ? 'iPhone (Safari)' : 'Android (Chrome)'}</h2>
       <ol className="passos">
         {ios ? (
           <>
-            <li>Abra o link do Cofre no <b>Safari</b>.</li>
+            <li>Abra o link do Vortyx no <b>Safari</b>.</li>
             <li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li>
             <li>Toque em <b>Adicionar à Tela de Início</b> e depois em <b>Adicionar</b>.</li>
           </>
         ) : (
           <>
-            <li>Abra o link do Cofre no <b>Chrome</b>.</li>
+            <li>Abra o link do Vortyx no <b>Chrome</b>.</li>
             <li>Toque nos <b>3 pontinhos</b> lá em cima.</li>
             <li>Toque em <b>Instalar app</b> (ou “Adicionar à tela inicial”).</li>
           </>
         )}
-        <li>Pronto: o ícone do Cofre aparece junto dos outros apps e abre em tela cheia.</li>
+        <li>Pronto: o ícone do Vortyx aparece junto dos outros apps e abre em tela cheia.</li>
       </ol>
       <h2>Computador (Windows ou Mac)</h2>
       <ol className="passos">
         <li>Abra o link no <b>Chrome</b> ou no <b>Edge</b>.</li>
         <li>Na barra de endereço, clique no ícone de <b>instalar</b> (monitor com setinha) → <b>Instalar</b>.</li>
-        <li>O Cofre vira um programa com janela própria, no menu Iniciar / Launchpad. Com Windows Hello ou Touch ID dá para entrar com rosto ou digital.</li>
+        <li>O Vortyx vira um programa com janela própria, no menu Iniciar / Launchpad. Com Windows Hello ou Touch ID dá para entrar com rosto ou digital.</li>
       </ol>
       <div className="cartao aviso pequeno">Cada aparelho tem a sua cópia trancada. No computador, escolha <b>“Já tenho 12 palavras”</b> ou <b>“Recuperar pela frase da memória”</b> para abrir a mesma carteira.</div>
     </div>
@@ -244,8 +247,8 @@ export function Sobre() {
   const { voltar } = useApp();
   return (
     <div className="tela sem-menu">
-      <Topo titulo="Como o Cofre protege você" voltar={voltar} />
-      <div className="cartao"><b>Só você tem a chave.</b><p className="suave pequeno">O Cofre não tem servidor guardando seu dinheiro nem suas chaves. O dinheiro fica na blockchain (Bitcoin, Ethereum, Solana…) e a chave fica só no seu aparelho.</p></div>
+      <Topo titulo="Como o Vortyx protege você" voltar={voltar} />
+      <div className="cartao"><b>Só você tem a chave.</b><p className="suave pequeno">O Vortyx não tem servidor guardando seu dinheiro nem suas chaves. O dinheiro fica na blockchain (Bitcoin, Ethereum, Solana…) e a chave fica só no seu aparelho.</p></div>
       <div className="cartao"><b>Tranca forte.</b><p className="suave pequeno">A chave é guardada com AES-256 (padrão militar) e a senha passa por scrypt, que deixa a tentativa de adivinhar a senha milhões de vezes mais lenta. Com rosto/digital, o segredo sai do chip de segurança do aparelho (passkey).</p></div>
       <div className="cartao"><b>Confirmação em tudo que mexe no dinheiro.</b><p className="suave pequeno">Enviar, trocar e ver as palavras pede rosto/digital ou o código de 6 dígitos.</p></div>
       <div className="cartao"><b>3 jeitos de recuperar.</b><p className="suave pequeno">12 palavras no papel · kit + frase da memória · kit guardado com a esposa.</p></div>

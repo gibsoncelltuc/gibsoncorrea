@@ -42,7 +42,7 @@ export function Boas({ pronto }: { pronto: (s: Sessao) => void }) {
       <div className="tela sem-menu">
         <div className="marca">
           <img src="./icone-192.png" alt="" />
-          <h1>Cofre</h1>
+          <h1>Vortyx</h1>
           <p className="suave">Seu dinheiro em cripto. Só você tem a chave.</p>
         </div>
         <div className="cartao">
@@ -191,7 +191,7 @@ function AtivarBio({ sessao, pronto }: { sessao: Sessao; pronto: () => void }) {
       </div>
       {tem === null ? <Carregando /> : tem ? (
         <>
-          <p className="suave centro">Abra o Cofre só olhando para o celular ou encostando o dedo. A senha continua valendo como reserva.</p>
+          <p className="suave centro">Abra o Vortyx só olhando para o celular ou encostando o dedo. A senha continua valendo como reserva.</p>
           <button className="botao" disabled={ocupado} onClick={ativar}>{ocupado ? <span className="carregando" /> : 'Ativar'}</button>
           <button className="botao secundario" onClick={pronto}>Agora não</button>
         </>
@@ -213,7 +213,7 @@ export function RecuperarKit({ voltar, achou }: { voltar: () => void; achou: (fr
   const lerArquivo = (f?: File) => {
     if (!f) return;
     f.text().then((t) => {
-      try { setKit(textoParaKit(t)); } catch { toast('Esse arquivo não é um kit do Cofre'); }
+      try { setKit(textoParaKit(t)); } catch { toast('Esse arquivo não é um kit do Vortyx'); }
     });
   };
   const abrir = async () => {
@@ -300,7 +300,7 @@ export function Desbloquear({ pronto, recomecar }: { pronto: (s: Sessao) => void
     <div className="tela sem-menu">
       <div className="marca">
         <img src="./icone-192.png" alt="" />
-        <h1>Cofre</h1>
+        <h1>Vortyx</h1>
       </div>
       {bio && (
         <button className="botao" onClick={porBio} style={{ marginBottom: 18 }}><Icone n="digital" /> Entrar com rosto ou digital</button>

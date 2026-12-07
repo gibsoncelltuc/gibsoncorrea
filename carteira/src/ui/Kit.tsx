@@ -65,8 +65,8 @@ function GuardarKit({ kit, nome, pronto }: { kit: Kit; nome: string; pronto: () 
   const compartilhar = async () => {
     const f = arquivo();
     try {
-      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'Kit de recuperação do Cofre' });
-      else await navigator.share({ title: 'Kit de recuperação do Cofre', text: texto });
+      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'Kit de recuperação do Vortyx' });
+      else await navigator.share({ title: 'Kit de recuperação do Vortyx', text: texto });
     } catch {
       /* cancelado */
     }

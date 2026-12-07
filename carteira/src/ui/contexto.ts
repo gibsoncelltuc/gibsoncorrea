@@ -3,7 +3,7 @@ import type { Sessao } from '../core/cofre';
 import type { Chaves } from '../core/keys';
 import type { Enderecos, Posicao } from '../core/carteira';
 
-export type Aba = 'inicio' | 'mercado' | 'trocar' | 'noticias' | 'mais';
+export type Aba = 'inicio' | 'mercado' | 'pagar' | 'financas' | 'mais';
 export interface Sub { tela: string; dados?: unknown }
 
 export interface Ctx {

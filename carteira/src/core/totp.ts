@@ -34,5 +34,5 @@ export function confere(segredo: string, digitado: string): boolean {
 }
 
 export function linkApp(segredo: string, nome: string): string {
-  return `otpauth://totp/Cofre:${encodeURIComponent(nome || 'carteira')}?secret=${segredo}&issuer=Cofre&digits=6&period=30`;
+  return `otpauth://totp/Vortyx:${encodeURIComponent(nome || 'carteira')}?secret=${segredo}&issuer=Vortyx&digits=6&period=30`;
 }

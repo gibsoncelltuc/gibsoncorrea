@@ -21,14 +21,14 @@ export function Pix() {
       {aba === 'colocar' && (
         <>
           <div className="cartao destaque">
-            <b>Como funciona:</b> você paga um Pix para uma corretora autorizada, ela te entrega dólar digital (USDT) e você manda para o seu Cofre. O dinheiro fica com você, fora de banco, na blockchain.
+            <b>Como funciona:</b> você paga um Pix para uma corretora autorizada, ela te entrega dólar digital (USDT) e você manda para o seu Vortyx. O dinheiro fica com você, fora de banco, na blockchain.
           </div>
           <ol className="passos">
             <li>Abra conta (CPF + selfie) numa corretora autorizada a operar no Brasil, por exemplo <b>Binance</b>, <b>Mercado Bitcoin</b>, <b>Bitso</b> ou <b>Foxbit</b>. Use sempre o app oficial da loja.</li>
             <li>Deposite em reais pelo <b>Pix</b> (o QR Code é gerado dentro do app da corretora, no seu nome).</li>
             <li>Compre <b>USDT</b> (dólar digital).</li>
             <li>Vá em <b>Sacar / Withdraw → USDT</b>, escolha a rede <b>Solana (SOL)</b>, que é a mais barata, e cole o seu endereço abaixo.</li>
-            <li>Em 1 minuto o dinheiro aparece aqui no Cofre.</li>
+            <li>Em 1 minuto o dinheiro aparece aqui no Vortyx.</li>
           </ol>
           <div className="cartao">
             <div className="pequeno suave" style={{ marginBottom: 8 }}>Seu endereço USDT · rede Solana</div>
@@ -46,7 +46,7 @@ export function Pix() {
         <>
           <ol className="passos">
             <li>Na corretora, vá em <b>Depositar → USDT → rede Solana</b> e copie o endereço de depósito dela.</li>
-            <li>Aqui no Cofre, toque em <b>Enviar USDT</b> e cole esse endereço.</li>
+            <li>Aqui no Vortyx, toque em <b>Enviar USDT</b> e cole esse endereço.</li>
             <li>Na corretora, venda o USDT por reais.</li>
             <li>Saque por <b>Pix</b> para a sua conta (mesmo CPF).</li>
           </ol>
@@ -72,11 +72,11 @@ export function Pix() {
             <ul style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
               <li>Pede CPF e selfie (KYC) e o Pix sai no nome da empresa.</li>
               <li>Tem CNPJ no Brasil e aparece na lista de autorizadas do Banco Central.</li>
-              <li>Deixa você sacar para a sua própria carteira (como o Cofre).</li>
+              <li>Deixa você sacar para a sua própria carteira (como o Vortyx).</li>
             </ul>
           </div>
           <div className="cartao pequeno">
-            <b>Imposto, sem enrolação:</b> morando no Brasil, cripto em carteira própria ou no exterior <b>se declara</b> no Imposto de Renda (bens e direitos) e o ganho é tributado. O Cofre protege seu dinheiro de golpe, de banco quebrar e de bloqueio indevido, mas não te tira do imposto. Para morar fora de vez existe a Declaração de Saída Definitiva. Fale com um contador.
+            <b>Imposto, sem enrolação:</b> morando no Brasil, cripto em carteira própria ou no exterior <b>se declara</b> no Imposto de Renda (bens e direitos) e o ganho é tributado. O Vortyx protege seu dinheiro de golpe, de banco quebrar e de bloqueio indevido, mas não te tira do imposto. Para morar fora de vez existe a Declaração de Saída Definitiva. Fale com um contador.
           </div>
         </>
       )}
@@ -92,7 +92,7 @@ export function Cartao() {
     <div className="tela sem-menu">
       <Topo titulo="Cartão para gastar" voltar={voltar} />
       <div className="cartao destaque">
-        Cartão (físico ou virtual) só quem emite é empresa autorizada pela Visa/Mastercard. Então o Cofre funciona como o <b>cofre</b> e o cartão como a <b>carteira do bolso</b>: você recarrega o cartão com USDT quando quiser gastar.
+        Cartão (físico ou virtual) só quem emite é empresa autorizada pela Visa/Mastercard. Então o Vortyx funciona como o <b>cofre</b> e o cartão como a <b>carteira do bolso</b>: você recarrega o cartão com USDT quando quiser gastar.
       </div>
       <ol className="passos">
         <li>Peça um cartão cripto num app sério (ex.: <b>RedotPay</b>, <b>Bitget Wallet Card</b>, <b>Binance Card</b>). O cartão virtual sai na hora e dá para pôr no Google Pay / Apple Pay.</li>
@@ -116,7 +116,7 @@ export function Cartao() {
         setEnd('');
         toast('Cartão salvo');
       }}>Salvar cartão</button>
-      <p className="pequeno suave" style={{ marginTop: 14 }}>Deixe no cartão só o que vai gastar no mês. O grosso fica guardado aqui no Cofre, onde só você tem a chave.</p>
+      <p className="pequeno suave" style={{ marginTop: 14 }}>Deixe no cartão só o que vai gastar no mês. O grosso fica guardado aqui no Vortyx, onde só você tem a chave.</p>
     </div>
   );
 }

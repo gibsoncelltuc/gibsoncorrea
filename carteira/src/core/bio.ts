@@ -24,8 +24,8 @@ export async function registrarBiometria(nome: string): Promise<{ cred: string; 
   const cred = (await navigator.credentials.create({
     publicKey: {
       challenge: b(rand(32)),
-      rp: { name: 'Cofre' },
-      user: { id: b(rand(16)), name: nome || 'cofre', displayName: nome || 'Cofre' },
+      rp: { name: 'Vortyx' },
+      user: { id: b(rand(16)), name: nome || 'cofre', displayName: nome || 'Vortyx' },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
       timeout: 60000,

@@ -1,4 +1,4 @@
-# Cofre — carteira cripto pessoal (Gibson e esposa)
+# Vortyx — pague, receba e guarde em dólar digital (Gibson e esposa)
 
 App web instalável (PWA) para celular e computador. Sem servidor: as chaves ficam só no aparelho.
 
@@ -15,7 +15,11 @@ App web instalável (PWA) para celular e computador. Sem servidor: as chaves fic
 - Mercado em reais, gráfico de velas, termômetro (RSI/médias), memecoins com selo de risco, alertas de preço.
 - Troca na Solana (Jupiter) e ordem limite que executa com o app fechado.
 - Notícias (Livecoins, Portal do Bitcoin, Cointelegraph BR).
-- Pix ↔ cripto pelo caminho legal (corretora autorizada) e guia de cartão cripto.
+- **Pagar Pix** (botão central): lê o QR do mercado/posto/farmácia pela câmera ou "copia e cola", confere se o QR foi adulterado (CRC), mostra loja, cidade, categoria e quanto sai em USDT/USDC. Quem liquida o Pix é o parceiro autorizado escolhido em Mais → Parceiro do Pix (Bitget Wallet, Oobit, Binance ou RedotPay); o Vortyx copia o código, abre o parceiro e anota o gasto.
+- **Receber com Pix**: gera QR Code Pix (com ou sem valor) na chave Pix da sua conta no parceiro; ou QR cripto (USDT/USDC).
+- **Dolarizar**: troca direta para USDC na Solana; saldo em R$ ou US$ com "% dolarizado".
+- **Finanças**: gastos do mês por categoria, meta, extrato (planilha CSV), assistente de economia (roda no aparelho) e postos perto de você (OpenStreetMap) com o preço por litro que você pagou.
+- Guia de cartão cripto.
 
 ## Desenvolver
 ```

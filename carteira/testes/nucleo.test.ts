@@ -28,4 +28,13 @@ ok(!C.forcaMemoria('Maria').ok && C.forcaMemoria('Maria José da Conceição Rua
 // RFC 6238 vetor: segredo "12345678901234567890" base32, tempo 59s -> 287082 (6 dígitos)
 ok(T.codigo('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 59000)==='287082', 'TOTP vetor RFC 6238');
 const sg = T.novoSegredo(); ok(T.confere(sg, T.codigo(sg)), 'TOTP confere');
+const P = await import('../src/core/pix.ts');
+const ex = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
+const c = P.lerPix(ex);
+ok(c.crcOk && c.chave==='123e4567-e12b-12d1-a456-426655440000' && c.nome==='Fulano de Tal' && c.cidade==='BRASILIA', 'Pix: lê o exemplo oficial do Banco Central (CRC confere)');
+ok(!P.lerPix(ex.slice(0,-1)+'E').crcOk, 'Pix: detecta QR adulterado');
+const g = P.gerarPix({ chave: 'gibson@exemplo.com', nome: 'Gibson Corrêa', cidade: 'São Paulo', valor: 12.5, txid: 'VORTYX1' });
+const lg = P.lerPix(g);
+ok(lg.crcOk && lg.valor===12.5 && lg.chave==='gibson@exemplo.com' && lg.nome==='GIBSON CORREA' && lg.txid==='VORTYX1', 'Pix: gera cobrança válida e relê');
+ok(P.categoria('5541','AUTO POSTO X')==='Combustível' && P.categoria('0000','DROGASIL 123')==='Saúde' && P.categoria('5411','ATACADAO')==='Mercado', 'Pix: categorias');
 console.log(falhas? `${falhas} FALHA(S)` : 'TUDO OK'); process.exit(falhas?1:0);

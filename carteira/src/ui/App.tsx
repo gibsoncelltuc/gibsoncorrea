@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { existeCofre, abrirComSenha, abrirComBiometria, infoBiometria, type Sessao } from '../core/cofre';
 import { lerSegredo } from '../core/bio';
 import { derivarChaves } from '../core/keys';
@@ -13,6 +13,8 @@ import { Trocar } from './Trocar';
 import { Noticias } from './Noticias';
 import { Mais, Seguranca, Recuperacao, Contatos, Instalar, Sobre, Apagar } from './Mais';
 import { Pix, Cartao } from './Pix';
+import { Pagar, Cobrar, PARCEIROS } from './Pagar';
+import { Financas } from './Financas';
 import { CriarKit } from './Kit';
 import { Icone, Folha, Senha, Toasts, Topo, toast } from './comuns';
 import type { Moeda } from '../core/redes';
@@ -99,7 +101,7 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
           const msg = `${a.nome} ${a.acima ? 'subiu para' : 'caiu para'} ${brl(v)}`;
           toast('🔔 ' + msg);
           if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-            navigator.serviceWorker?.ready.then((r) => r.showNotification('Cofre', { body: msg, icon: './icone-192.png' })).catch(() => new Notification('Cofre', { body: msg }));
+            navigator.serviceWorker?.ready.then((r) => r.showNotification('Vortyx', { body: msg, icon: './icone-192.png' })).catch(() => new Notification('Vortyx', { body: msg }));
           }
         }
         return !bateu;
@@ -177,6 +179,10 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
         conteudo = <Trocar inicial={x && 'chave' in x ? { vender: x.contrato || 'So11111111111111111111111111111111111111112' } : (x as { comprar?: string }) || {}} />;
         break;
       }
+      case 'cobrar': conteudo = <Cobrar />; break;
+      case 'financas': conteudo = <div><Topo titulo="" voltar={ctx.voltar} /><Financas /></div>; break;
+      case 'noticias': conteudo = <div><Topo titulo="" voltar={ctx.voltar} /><Noticias /></div>; break;
+      case 'parceiro': conteudo = <EscolherParceiro />; break;
       case 'seguranca': conteudo = <Seguranca />; break;
       case 'recuperacao': conteudo = <Recuperacao />; break;
       case 'contatos': conteudo = <Contatos />; break;
@@ -192,18 +198,18 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       default: conteudo = <Inicio />;
     }
   } else {
-    conteudo = aba === 'inicio' ? <Inicio /> : aba === 'mercado' ? <Mercado /> : aba === 'trocar' ? <Trocar key="aba" /> : aba === 'noticias' ? <Noticias /> : <Mais />;
+    conteudo = aba === 'inicio' ? <Inicio /> : aba === 'mercado' ? <Mercado /> : aba === 'pagar' ? <Pagar /> : aba === 'financas' ? <Financas /> : <Mais />;
   }
 
-  const abas: [Aba, string, string][] = [['inicio', 'casa', 'Início'], ['mercado', 'grafico', 'Mercado'], ['trocar', 'troca', 'Trocar'], ['noticias', 'jornal', 'Notícias'], ['mais', 'mais', 'Mais']];
+  const abas: [Aba, string, string][] = [['inicio', 'casa', 'Início'], ['mercado', 'grafico', 'Mercado'], ['pagar', 'qr', 'Pagar'], ['financas', 'carteira', 'Finanças'], ['mais', 'mais', 'Mais']];
   return (
     <Contexto.Provider value={ctx}>
       <div key={topo ? topo.tela + pilha.length : aba}>{conteudo}</div>
       {!topo && (
         <nav className="menu">
           {abas.map(([a, i, t]) => (
-            <button key={a} className={aba === a ? 'ativo' : ''} onClick={() => { setAba(a); window.scrollTo(0, 0); }}>
-              <Icone n={i} />{t}
+            <button key={a} className={(aba === a ? 'ativo' : '') + (a === 'pagar' ? ' central' : '')} onClick={() => { setAba(a); window.scrollTo(0, 0); }}>
+              {a === 'pagar' ? <span className="bola-qr"><Icone n={i} t={28} /></span> : <Icone n={i} />}{t}
             </button>
           ))}
         </nav>
@@ -221,5 +227,24 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
         <button className="botao secundario" onClick={cancelarPedido}>Cancelar</button>
       </Folha>
     </Contexto.Provider>
+  );
+}
+
+function EscolherParceiro() {
+  const { voltar } = useContext(Contexto);
+  const [sel, setSel] = useState(localStorage.getItem('parceiro') || 'bitget');
+  return (
+    <div className="tela sem-menu">
+      <Topo titulo="Parceiro do Pix" voltar={voltar} />
+      <p className="suave">Quem faz o Pix sair em reais é uma empresa autorizada. Escolha a que você usa; o Vortyx prepara o pagamento e anota tudo nas suas finanças.</p>
+      <div className="cartao" style={{ padding: '4px 14px' }}>
+        {PARCEIROS.map((p) => (
+          <button key={p.id} className="item" onClick={() => { setSel(p.id); localStorage.setItem('parceiro', p.id); }}>
+            <Icone n={sel === p.id ? 'check' : 'cartao'} cor={sel === p.id ? 'var(--verde)' : undefined} />
+            <div className="meio"><div className="nome">{p.nome}</div><div className="sub">{p.nota}</div></div>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

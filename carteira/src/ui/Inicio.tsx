@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useApp } from './contexto';
 import { Icone, Logo, Topo, QR, copiar, toast, LeitorQR, Folha, Carregando } from './comuns';
-import { brl, num, pct } from '../core/mercado';
+import { brl, num, pct, usd } from '../core/mercado';
 import { REDES, MOEDAS, enderecoDaRede, paraUnidades, textoUnidades, deUnidades, type Moeda } from '../core/redes';
 import { type Posicao, registrar, atividades, contatos, salvarContatos } from '../core/carteira';
 import { planejarBtc, taxasBtc, enviarBtc, enderecoBtcValido, type PlanoBtc } from '../core/btc';
@@ -11,7 +11,9 @@ import { enviarSol, enviarToken, enderecoSolValido, TAXA_SOL, RESERVA_CONTA_TOKE
 const oculto = '••••••';
 
 export function Inicio() {
-  const { posicoes, esconder, setEsconder, abrir, carregar, atualizando, falhas, sessao } = useApp();
+  const { posicoes, esconder, setEsconder, abrir, carregar, atualizando, falhas, sessao, irAba, dolar } = useApp();
+  const [emUSD, setEmUSD] = useState(localStorage.getItem('ver_usd') === '1');
+  const fmt = (v: number) => (emUSD ? usd(v / dolar) : brl(v));
   const total = posicoes?.reduce((s, p) => s + p.valorBRL, 0) ?? 0;
   const ontem = posicoes?.reduce((s, p) => s + (p.variacao != null ? p.valorBRL / (1 + p.variacao / 100) : p.valorBRL), 0) ?? 0;
   const varTotal = ontem ? ((total - ontem) / ontem) * 100 : 0;
@@ -19,26 +21,29 @@ export function Inicio() {
   const principais = ['btc:BTC', 'eth:ETH', 'sol:SOL', 'sol:USDT'];
   const sugestoes = (posicoes || []).filter((p) => p.quantidade === 0n && principais.includes(p.moeda.chave));
   const semKit = !localStorage.getItem('kit_feito');
+  const dolarizado = (posicoes || []).filter((p) => ['USDT', 'USDC'].includes(p.moeda.simbolo)).reduce((s, p) => s + p.valorBRL, 0);
 
   return (
     <div className="tela">
       <Topo
-        titulo={sessao.dados.nome ? `Olá, ${sessao.dados.nome.split(' ')[0]}` : 'Cofre'}
+        titulo={sessao.dados.nome ? `Olá, ${sessao.dados.nome.split(' ')[0]}` : 'Vortyx'}
         direita={<button className="voltar" onClick={() => carregar()} aria-label="Atualizar">{atualizando ? <span className="carregando" /> : <Icone n="relogio" />}</button>}
       />
       <div className="saldo">
         <button className="rotulo" onClick={() => setEsconder(!esconder)}>
           Saldo total <Icone n={esconder ? 'olhoFechado' : 'olho'} t={18} />
         </button>
-        <div className="valor">{posicoes ? (esconder ? 'R$ ' + oculto : brl(total)) : <span className="esqueleto" style={{ display: 'inline-block', width: 200, height: 44 }} />}</div>
+        <button className="chip" style={{ marginLeft: 8, padding: '4px 10px' }} onClick={() => { setEmUSD(!emUSD); localStorage.setItem('ver_usd', emUSD ? '0' : '1'); }}>{emUSD ? 'US$' : 'R$'}</button>
+        <div className="valor">{posicoes ? (esconder ? oculto : fmt(total)) : <span className="esqueleto" style={{ display: 'inline-block', width: 200, height: 44 }} />}</div>
         {posicoes && total > 0 && <div className={varTotal >= 0 ? 'verde' : 'vermelho'}>{pct(varTotal)} em 24h</div>}
+        {posicoes && total > 0 && !esconder && <div className="pequeno suave" style={{ marginTop: 4 }}>{Math.round((dolarizado / total) * 100)}% dolarizado (USDT/USDC)</div>}
       </div>
 
       <div className="acoes">
-        <button className="acao principal" onClick={() => abrir('receber')}><span className="bola"><Icone n="receber" /></span>Receber</button>
+        <button className="acao principal" onClick={() => irAba('pagar')}><span className="bola"><Icone n="qr" /></span>Pagar</button>
+        <button className="acao" onClick={() => abrir('cobrar')}><span className="bola"><Icone n="receber" /></span>Receber</button>
         <button className="acao" onClick={() => abrir('enviar')}><span className="bola"><Icone n="enviar" /></span>Enviar</button>
-        <button className="acao" onClick={() => abrir('pix')}><span className="bola"><Icone n="pix" /></span>Pix</button>
-        <button className="acao" onClick={() => abrir('cartao')}><span className="bola"><Icone n="cartao" /></span>Cartão</button>
+        <button className="acao" onClick={() => abrir('trocar', { comprar: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' })}><span className="bola"><Icone n="troca" /></span>Dolarizar</button>
       </div>
 
       {semKit && (
@@ -55,10 +60,10 @@ export function Inicio() {
         {posicoes && comSaldo.length === 0 && (
           <div className="centro" style={{ padding: '22px 6px' }}>
             <p style={{ margin: 0 }}><b>Sua carteira está vazia</b></p>
-            <p className="suave pequeno">Toque em <b>Pix</b> para ver como colocar dinheiro, ou em <b>Receber</b> para pegar seu endereço.</p>
+            <p className="suave pequeno">Toque em <b>Receber</b> para colocar dinheiro (Pix ou cripto). <button className="verde" onClick={() => abrir('pix')}>Como colocar dinheiro</button></p>
           </div>
         )}
-        {comSaldo.map((p) => <LinhaPosicao key={p.moeda.chave} p={p} esconder={esconder} onClick={() => abrir('ativo', p)} />)}
+        {comSaldo.map((p) => <LinhaPosicao key={p.moeda.chave} p={p} esconder={esconder} fmt={fmt} onClick={() => abrir('ativo', p)} />)}
       </div>
       {posicoes && sugestoes.length > 0 && comSaldo.length < 3 && (
         <>
@@ -72,7 +77,7 @@ export function Inicio() {
   );
 }
 
-function LinhaPosicao({ p, esconder, onClick }: { p: Posicao; esconder: boolean; onClick: () => void }) {
+function LinhaPosicao({ p, esconder, onClick, fmt = brl }: { p: Posicao; esconder: boolean; onClick: () => void; fmt?: (v: number) => string }) {
   return (
     <button className="item" onClick={onClick}>
       <Logo simbolo={p.moeda.simbolo} img={p.moeda.icone} rede={p.moeda.rede} />
@@ -81,7 +86,7 @@ function LinhaPosicao({ p, esconder, onClick }: { p: Posicao; esconder: boolean;
         <div className="sub">{p.moeda.simbolo} · rede {REDES[p.moeda.rede].nome}</div>
       </div>
       <div className="dir">
-        <div className="nome">{esconder ? oculto : brl(p.valorBRL)}</div>
+        <div className="nome">{esconder ? oculto : fmt(p.valorBRL)}</div>
         <div className="sub">{esconder ? oculto : `${num(p.qtd)} ${p.moeda.simbolo}`}</div>
       </div>
     </button>
