@@ -1,6 +1,6 @@
 # CRONOGRAMA - E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
 
-Gerado em 08/12 16:47 | 41 cenas | metricas: acoes_encenadas 100%, acoes_chave_com_efeito 100%, explicacoes_cobertas 100%, cenario_e_epoca_ok 100%
+Gerado em 08/12 16:51 | 43 cenas | metricas: acoes_encenadas 100%, acoes_chave_com_efeito 100%, explicacoes_cobertas 100%, cenario_e_epoca_ok 100%
 
 ## 1. Plano de cenas (o que cada frase vai mostrar)
 
@@ -16,37 +16,39 @@ b6 | simples | interior forja | close | AVO | - | argola_ferro, bigorna, anvil |
 b7 | simples | interior forja | two | AVO, VOC | - | - | - | Ele só disse uma regra: tira só no dia em que alguém precisar de você.
 b8 | simples | interior forja | group | VOC, AVO | - | - | - | No primeiro mês, você não conseguia levantar um garfo.
 b9 | simples | interior forja | two | VOC | - | - | - | Dormia de bruços, sem conseguir mexer os braços.
-b10 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/argola_ferro (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: s | Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso.
-b11 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/ball (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som em ca | Jogadores de beisebol têm o osso do braço que arremessa muito mais for
-b12 | simples | interior forja | two | VOC, AVO | - | argola_ferro | - | Você tinha quatro braços de arremesso. Dez anos seguidos.
-b13 | simples | interior forja | group | VOC, RAF | - | - | - | No Instituto Atlas, você corre cem metros em dezenove segundos.
-b14 | simples | interior forja | two | RAF, VOC | - | - | - | Rafa Trovão corre em onze. Ele ri toda vez que você chega.
-b15 | simples | stadium | orbit | RAF, VOC | - | argola_ferro | - | Hoje ele puxou sua manga, viu a argola e achou que era pulseira.
-b16 | chave | stadium | two | RAF, VOC | - | house_two, bench, lamppost | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Tentou arrancar. Não conseguiu nem levantar seu braço do banco.
-b17 | simples | harbor | two | VOC | - | argola_ferro | - | Naquela noite, sozinho na praia, você tirou uma argola.
-b18 | chave | harbor | close | VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Sem o peso, seu braço bateu no próprio queixo.
-b19 | simples | harbor | wide | VOC | - | - | - | Você pulou dois metros de altura.
-b20 | simples | harbor | two | VOC | - | - | - | Caiu de costas na areia, com medo do próprio corpo.
-b21 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/argola_ferro (gira); emissao: onda; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som em cada e | Corpo treinado com peso a mais, quando fica leve, explode.
-b22 | simples | harbor | two | VOC | - | argola_ferro | - | Você colocou a argola de volta. Ainda não era o dia.
-b23 | simples | harbor | wide | VOC, AVO | - | - | - | Faltam três dias. O céu do porto fica preto.
-b24 | transicao | harbor | wide | AVO | - | barco_pesca | - | Seu avô sai no barco de pesca para buscar a rede.
-b25 | simples | stadium | two | VOC, RAF | - | argola_ferro | - | Dia da prova. Cem metros. Você corre com as quatro argolas.
-b26 | simples | stadium | group | RAF, VOC | - | - | - | Último de novo. Rafa abre os braços para a arquibancada.
-b27 | chave | stadium | two | VOC, RAF | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Aí uma sirene toca lá longe.
-b28 | chave | harbor | wide | AVO | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco do seu avô soltou a amarra e vai para as pedras.
-b29 | simples | harbor | close | VOC | - | argola_ferro | - | Você tira a primeira argola. A segunda. A terceira. A quarta.
-b30 | chave | harbor | two | VOC, RAF | - | argola_ferro | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Meia tonelada cai no chão da pista e racha o concreto.
-b31 | simples | stadium | wide | VOC | - | ball | - | Você pula o muro do estádio e dispara pela rua, seiscentos metros.
-b32 | simples | stadium | wide | RAF, VOC | - | - | - | A arquibancada inteira vira para ver quem corre daquele jeito.
-b33 | simples | harbor | two | VOC, AVO | - | barco_pesca | - | A corda do barco chicoteia na água. Você agarra.
-b34 | chave | harbor | two | VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.
-b35 | simples | harbor | close | VOC | - | poste_cais | - | Mas você dá três voltas da corda no poste de ferro do cais.
-b36 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/poste_cais (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som | Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai
-b37 | chave | harbor | wide | VOC, AVO | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco para a um metro das pedras.
-b38 | simples | harbor | two | AVO, VOC | - | - | - | Seu avô olha seus pulsos vazios e sorri: agora você sabe pra que servi
-b39 | simples | stadium | two | RAF | - | argola_ferro, ball | - | No estádio, Rafa tenta levantar uma argola do chão. Não consegue.
-b40 | simples | harbor | two | VOC, AVO | - | argola_ferro | - | Você teria tirado as argolas antes, ou esperado alguém precisar de voc
+b10 | simples | interior forja | close | VOC | - | argola_ferro | - | Você odiou aquelas argolas por dez anos. Em trinta dias, elas iam salv
+b11 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/argola_ferro (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: s | Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso.
+b12 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/ball (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som em ca | Jogadores de beisebol têm o osso do braço que arremessa muito mais for
+b13 | simples | interior forja | two | VOC, AVO | - | argola_ferro | - | Você tinha quatro braços de arremesso. Dez anos seguidos.
+b14 | simples | stadium | orbit | VOC, RAF | - | - | - | Na pista da escola, você corre cem metros em dezenove segundos.
+b15 | simples | stadium | two | RAF, VOC | - | - | - | Rafa Trovão corre em onze. Ele ri toda vez que você chega.
+b16 | simples | stadium | group | RAF, VOC | - | argola_ferro | - | Hoje ele puxou sua manga, viu a argola e achou que era pulseira.
+b17 | chave | stadium | two | RAF, VOC | - | house_two, bench, lamppost | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Tentou arrancar. Não conseguiu nem levantar seu braço do banco.
+b18 | simples | harbor | two | VOC | - | argola_ferro | - | Naquela noite, sozinho na praia, você tirou uma argola.
+b19 | chave | harbor | wide | VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Sem o peso, seu braço bateu no próprio queixo.
+b20 | simples | harbor | wide | VOC | - | - | - | Você pulou dois metros de altura.
+b21 | simples | harbor | two | VOC | - | - | - | Caiu de costas na areia, com medo do próprio corpo.
+b22 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/argola_ferro (gira); emissao: onda; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som em cada e | Corpo treinado com peso a mais, quando fica leve, explode.
+b23 | simples | harbor | two | VOC | - | argola_ferro | - | Você colocou a argola de volta. Ainda não era o dia.
+b24 | simples | harbor | close | VOC | - | - | - | O dia chegou setenta e duas horas depois. E não foi na pista.
+b25 | simples | harbor | wide | VOC, AVO | - | - | - | Faltam três dias. O céu do porto fica preto.
+b26 | transicao | harbor | wide | AVO | - | barco_pesca | - | Seu avô sai no barco de pesca para buscar a rede.
+b27 | simples | stadium | two | VOC, RAF | - | argola_ferro | - | Dia da prova. Cem metros. Você corre com as quatro argolas.
+b28 | simples | stadium | group | RAF, VOC | - | - | - | Último de novo. Rafa abre os braços para a arquibancada.
+b29 | chave | stadium | two | VOC, RAF | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Aí uma sirene toca lá longe.
+b30 | chave | harbor | wide | AVO | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco do seu avô soltou a amarra e vai para as pedras.
+b31 | simples | stadium | two | VOC | - | argola_ferro | - | Você tira a primeira argola. A segunda. A terceira. A quarta.
+b32 | chave | stadium | two | VOC, RAF | - | argola_ferro | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Meia tonelada cai no chão da pista e racha o concreto.
+b33 | simples | stadium | wide | VOC | - | ball | - | Você pula o muro do estádio e dispara pela rua, seiscentos metros.
+b34 | simples | stadium | wide | RAF, VOC | - | - | - | A arquibancada inteira vira para ver quem corre daquele jeito.
+b35 | simples | harbor | two | VOC | - | barco_pesca | - | A corda do barco chicoteia na água. Você agarra.
+b36 | chave | harbor | two | VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.
+b37 | transicao | harbor | wide | VOC | - | poste_cais | - | Mas você dá três voltas da corda no poste de ferro do cais.
+b38 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/poste_cais (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som | Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai
+b39 | chave | harbor | wide | VOC | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco para a um metro das pedras.
+b40 | simples | harbor | two | AVO, VOC | - | - | - | Seu avô olha seus pulsos vazios e sorri: agora você sabe pra que servi
+b41 | simples | stadium | two | RAF | - | argola_ferro, ball | - | No estádio, Rafa tenta levantar uma argola do chão. Não consegue.
+b42 | simples | harbor | two | VOC, AVO | - | argola_ferro | - | Você teria tirado as argolas antes, ou esperado alguém precisar de voc
 
 ## 2. Etapas (em ordem; nenhuma comeca com a anterior pendente)
 
