@@ -2,6 +2,9 @@ export const INK = "#16121A"; /* v9: tinta mais profunda estilo Ricks Clips */
 export const SKIN = "#ffe2c2";
 const WHITE = "#ffffff";
 const MOUTH = "#5a1e28";
+const TV2 = () => typeof window !== "undefined" && !!window.TOON_V2;   /* 08/12 bonecos v2 (pedido do Gibson): olho de anime, membros com volume */
+let IRIS_ = "#6b4226";
+const IRISES = ["#6b4226", "#2f6fb8", "#3f8f52", "#8a5a2b", "#5a4a8a", "#2a8a8a", "#7a3a2a", "#3a5a9a"];
 const TONGUE = "#e86e78";
 const SH_SKIN = [
     0.93,
@@ -601,6 +604,18 @@ const eye = (p, kind, x, ey, u, side, look, skin)=>{
     const lx = x + look * 3 * u, lw = 3.8 * u;
     switch(kind){
         case "dot":
+            if (TV2()) {
+                const lx2 = x + look * 2.2 * u;
+                p.ell(x, ey, 8.2 * u, 9.6 * u, WHITE, 1.8 * u);
+                p.ell(lx2, ey + 1.2 * u, 5.6 * u, 7.2 * u, IRIS_, 0);
+                p.ell(lx2, ey + 2.6 * u, 4.2 * u, 4.6 * u, mix(IRIS_, "#ffffff", 0.28), 0, 0, 180);
+                p.ell(lx2, ey + 1.6 * u, 2.9 * u, 3.8 * u, INK, 0);
+                p.ell(lx2 - 2.1 * u, ey - 2.4 * u, 2.0 * u, 2.2 * u, "#ffffff", 0);
+                p.ell(lx2 + 2.0 * u, ey + 3.6 * u, 0.9 * u, 0.9 * u, "#ffffff", 0);
+                p.arc(x, ey + 0.8 * u, 8.6 * u, 10.2 * u, 195, 345, 3.2 * u);
+                p.stroke([[x + side * 7.6 * u, ey - 6 * u], [x + side * 11 * u, ey - 8.4 * u]], 2.2 * u);
+                break;
+            }
             p.ell(lx, ey, 5.2 * u, 6.8 * u, INK, 0);
             p.ell(lx - 1.5 * u, ey - 2.0 * u, 1.4 * u, 1.4 * u, "#ffffff", 0);
             break;
@@ -608,6 +623,7 @@ const eye = (p, kind, x, ey, u, side, look, skin)=>{
             p.ell(lx, ey, 4.2 * u, 5.6 * u, INK, 0);
             break;
         case "lid":
+            if (TV2()) { eye(p, "dot", x, ey, u, side, look, skin); p.ell(x, ey + 0.8 * u, 9.6 * u, 11.2 * u, skin, 0, 180, 360); p.stroke([[x - 9.4 * u, ey + 0.4 * u], [x + 9.4 * u, ey + 0.4 * u]], 3.4 * u); break; }
             p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180);
             p.stroke([
                 [
@@ -621,6 +637,7 @@ const eye = (p, kind, x, ey, u, side, look, skin)=>{
             ], lw);
             break;
         case "slit":
+            if (TV2()) { eye(p, "dot", x, ey + 2 * u, u, side, look, skin); p.ell(x, ey + 2.8 * u, 9.6 * u, 11.2 * u, skin, 0, 180, 360); p.ell(x, ey + 2.8 * u, 9.6 * u, 11.2 * u, skin, 0, 50, 130); p.stroke([[x - 9.4 * u, ey + 2.4 * u], [x + 9.4 * u, ey + 2.4 * u]], 3.4 * u); break; }
             p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180);
             p.stroke([
                 [
@@ -819,7 +836,8 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
     /* ROSTO INDIVIDUAL: cada personagem tem seus tracos (distancia e altura dos olhos, sobrancelha, bochecha, sardas, pinta, olheira) */
     const FT = [{}, { gap: 2.5, bt: 1.6, bl: 1.5 }, { gap: -2, ey: 2, cheeks: 1 }, { gap: 1, bt: -1.2, freck: 1 }, { gap: -1, ey: -2, bt: 2.2, bags: 1 }, { gap: 3.5, ey: 1, mole: 1 }, { gap: 0, bt: -1.6, cheeks: 1, bl: -1.5 }, { gap: -2.5, ey: -1, bt: 1, freck: 1, mole: -1 }][(AX.face ?? 0) % 8];
     const ex = ((F.eye[0] === "shock" ? 15.5 : 16.5) + (FT.gap || 0) * 0.8) * u   /* olhos mais afastados (pedido do Gibson) */, ey = cy + (FT.ey || 0) * u;
-    if (FT.cheeks) for (const sd of [-1, 1]) p.ell(fx + sd * (ex + 9 * u), ey + 13 * u, 7 * u, 4.5 * u, "#f6b3a8", 0);
+    IRIS_ = AX.iris || IRISES[(AX.face ?? 0) % IRISES.length];
+    if (FT.cheeks || TV2()) for (const sd of [-1, 1]) p.ell(fx + sd * (ex + (TV2() ? 7 : 9) * u), ey + 13 * u, 7 * u, 4.5 * u, TV2() ? "rgba(244,140,140,0.55)" : "#f6b3a8", 0);
     if (FT.freck) for (const sd of [-1, 1]) for (const [qx, qy] of [[5, 9], [10, 11.5], [14, 8.5]]) p.ell(fx + sd * (ex - 4 * u + qx * u), ey + qy * u, 1.1 * u, 1.1 * u, "#b9785a", 0);
     if (FT.mole) p.ell(fx + FT.mole * (ex + 6 * u), ey + 17 * u, 1.7 * u, 1.7 * u, "#3a2a22", 0);
     for (const side of [
@@ -1227,6 +1245,7 @@ export const bodyFront = (p, o, opts)=>{
     const thick = thickAngle(light), ow = 3.5 * u;
     const legCol = mix(o.pants, INK, 0.86), armCol = mix(o.jacket, INK, 0.84), footCol = o.boots;   // pernas/bracos = traco de TINTA escura (canal: contraste 115-150 contra o chao)
     const legW = 4.6 * u, footW = 6.4 * u;
+    const legStroke = (pts, w) => TV2() ? (p.stroke(pts, w * 2.5, INK), p.stroke(pts, w * 1.55, o.pants)) : p.stroke(pts, w, legCol);
     p.rot = null;
     if (mode === "sit") {
         for (const side of [
@@ -1243,7 +1262,7 @@ export const bodyFront = (p, o, opts)=>{
                 300 + side * 44 * u,
                 sole - 8 * u
             ];
-            p.stroke(curve(h, k, f), legW, legCol);
+            legStroke(curve(h, k, f), legW);
             footStroke(p, [
                 f[0] - side * 2 * u,
                 f[1]
@@ -1255,8 +1274,8 @@ export const bodyFront = (p, o, opts)=>{
     } else if (mode === "kneel") {   /* DE JOELHOS (19/11 v2): coxas abertas descendo ate os JOELHOS no chao (bolinhas marcadas), canelas deitadas para tras e para fora, sola do sapato aparecendo atras */
         for (const side of [-1, 1]) {
             const h = [300 + side * 13 * u, hipY], k = [300 + side * 30 * u, sole - 7 * u], ft = [300 + side * 58 * u, sole - 16 * u];
-            p.stroke(curve(h, [300 + side * 24 * u, (hipY + k[1]) / 2], k), legW * 1.15, legCol);
-            p.stroke(curve(k, [300 + side * 44 * u, sole - 6 * u], ft), legW, legCol);
+            legStroke(curve(h, [300 + side * 24 * u, (hipY + k[1]) / 2], k), legW * 1.15);
+            legStroke(curve(k, [300 + side * 44 * u, sole - 6 * u], ft), legW);
             p.ell(k[0], k[1], 7 * u, 5.5 * u, mix(o.pants, INK, 0.55), 1.4 * u, 0, 360, 0);
             p.ell(ft[0] + side * 3 * u, ft[1] - 2 * u, 7 * u, 4 * u, footCol, 1.2 * u, 0, 360, side * 35);
         }
@@ -1293,7 +1312,7 @@ export const bodyFront = (p, o, opts)=>{
             ]
         ];
         legs.forEach(([h, k, f], i)=>{
-            p.stroke(curve(h, k, f), legW, legCol);
+            legStroke(curve(h, k, f), legW);
             if (o.argolas) { const Q_ = (t) => [k[0] + (f[0] - k[0]) * t, k[1] + (f[1] - k[1]) * t]; p.stroke([Q_(0.6), Q_(0.86)], 16 * u, INK); p.stroke([Q_(0.63), Q_(0.83)], 12.5 * u, '#4a4d54'); p.stroke([Q_(0.67), Q_(0.79)], 3 * u, '#8c9099'); }   /* argola de ferro no tornozelo */
             footStroke(p, f, [
                 f[0] + (i ? 14 : -14) * u,
@@ -1306,7 +1325,7 @@ export const bodyFront = (p, o, opts)=>{
             1
         ]){
             const fx = 300 + side * 12 * u, fy = sole - 4 * u;
-            p.stroke([
+            legStroke([
                 [
                     fx,
                     sole - 0.4 * HH
@@ -1315,7 +1334,7 @@ export const bodyFront = (p, o, opts)=>{
                     fx + side * u,
                     fy
                 ]
-            ], legW, legCol);
+            ], legW);
             footStroke(p, [
                 fx - side * 3 * u,
                 fy
@@ -1342,13 +1361,13 @@ export const bodyFront = (p, o, opts)=>{
                 (hx + fx) / 2 + side * (4.8 * u + up * 0.22),
                 (hipY + fy) / 2 - up * 0.10
             ];
-            p.stroke(curve([
+            legStroke(curve([
                 hx,
                 hipY
             ], k, [
                 fx,
                 fy
-            ]), legW, legCol);
+            ]), legW);
             footStroke(p, [
                 fx - side * 3 * u,
                 fy
@@ -1595,10 +1614,12 @@ export const bodyFront = (p, o, opts)=>{
         else if (k === "spyglass") { p.band([[x - 4 * u, y], [x + 20 * u, y - 10 * u]], "#c9a060", 6 * u, 1.3 * u, "round"); p.band([[x + 20 * u, y - 10 * u], [x + 30 * u, y - 14 * u]], "#3a3d47", 8 * u, 1.3 * u, "round"); }
     })(u * 1.7);
     const drawArm = (a)=>{
-        p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 4.2 * u, armCol);
+        if (TV2()) { const cv_ = curve(a.pts[0], a.pts[1], a.pts[2]); p.stroke(cv_, 11 * u, INK); p.stroke(cv_, 7.2 * u, o.jacket); p.dot(a.pts[1][0], a.pts[1][1], 3.6 * u, o.jacket); }
+        else p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 4.2 * u, armCol);
         if (o.hold && a === (arms.find((q)=>q.front) || arms[arms.length - 1])) drawHeld(a.pts[2][0], a.pts[2][1]);
         if (a.food) { const fx = a.pts[2][0], fy = a.pts[2][1] - 4 * u; p.dot(fx, fy, 11 * u, INK); p.dot(fx, fy, 9 * u, '#e8d9a8'); p.dot(fx - 3 * u, fy - 3 * u, 3 * u, '#fff6d8'); p.band([[fx, fy - 9 * u], [fx + 2 * u, fy - 16 * u]], '#6aa84f', 3 * u, 1.2 * u, 'round'); }   /* bulbo/cebola na mao ao comer */
-        p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
+        if (TV2()) { p.dot(a.pts[2][0], a.pts[2][1], 8.6 * u, INK); p.dot(a.pts[2][0], a.pts[2][1], 6.6 * u, skin); p.dot(a.pts[2][0] - 2 * u, a.pts[2][1] - 2.4 * u, 2 * u, mix(skin, '#ffffff', 0.45)); }
+        else p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
         if (opts.speedLines && a.front) {
           const hx_ = a.pts[2][0], hy_ = a.pts[2][1], sd_ = (facing || 1) >= 0 ? 1 : -1;
           for (const dy_ of [-14, 0, 14]) p.stroke([[hx_ - sd_ * 42 * u, hy_ + dy_ * u], [hx_ - sd_ * 12 * u, hy_ + dy_ * u]], 2.2 * u, "#ffffff");
