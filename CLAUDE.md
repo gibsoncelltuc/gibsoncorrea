@@ -51,16 +51,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- 5aa0247 placar do Vyx Scalp demo 08/12 09:37
-- d032d5c Placar do scalp demo salvo no GitHub de hora em hora e restaurado se a máquina for trocada
-- 12134b3 placar do Vyx Scalp demo 08/12 09:27
-- d20701d Nascimento evoluído no demo: entrada líquida de 2+ SOL em 20 s, filtro de baleia, vende metade a +8% e deixa o resto correr com stop no zero, 5% da banca por operação e limite de perda no dia; relatório da evolução com prova cega e gestão de banca
-- 7e24979 Teste de evolução do padrão antigo: filtros de agressão, stop no zero, stop móvel, venda parcial, gestão de banca e prova cega
+- 96c38a6 Relatório final dos robôs normal x alta frequência com lucro bruto, taxas, lucro líquido e acerto mínimo para empatar
+- f4f6758 Ritmo do robô configurável e teste de alta frequência (radar 1 s, analista 1 s, operador 0,25 s, 10 posições) lado a lado com o robô normal
+- 2da7342 placar do Vyx Scalp demo 08/12 13:37
+- d38b853 placar do Vyx Scalp demo 08/12 12:37
+- ca8fe9f placar do Vyx Scalp demo 08/12 11:37
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 13:31:26 UTC
+**Hook generated:** 2026-12-08 17:33:36 UTC
 <!-- post-compact-recovery-end -->
