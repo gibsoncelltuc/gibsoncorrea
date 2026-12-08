@@ -30,6 +30,7 @@ export function Mais() {
       </div>
       <h2>Sua moeda</h2>
       <div className="cartao" style={{ padding: '4px 14px' }}>
+        <Linha i="fogo" t="Moedas prontas" s="5 memecoins com logo, redes e posts" onClick={() => abrir('prontas')} />
         <Linha i="compartilhar" t="Lançar token" s="Simular ou lançar no pump.fun / bonk.fun" onClick={() => abrir('lancar')} />
         <Linha i="cartao" t="Meu token" s="Criar e gerenciar a sua moeda" onClick={() => abrir('meutoken')} />
         <Linha i="sino" t="Divulgação" s="Campanha pronta, perfis e postagem automática" onClick={() => abrir('divulgar')} />

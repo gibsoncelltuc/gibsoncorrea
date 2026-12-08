@@ -56,12 +56,13 @@ export function Inicio() {
       <div className="ferramentas">
         <button className="ferramenta" onClick={() => abrir('scalp')}><span className="ic"><Icone n="grafico" /></span><span><b>Vyx Scalp</b><span className="sub">Robô que compra e vende moedas novas</span></span></button>
         <button className="ferramenta tom-ouro" onClick={() => abrir('vyx')}><span className="ic"><Icone n="fogo" /></span><span><b>IA Vyx</b><span className="sub">Nota de risco de cada moeda</span></span></button>
+        <button className="ferramenta tom-ouro" onClick={() => abrir('prontas')}><span className="ic"><Icone n="fogo" /></span><span><b>Moedas prontas</b><span className="sub">5 memecoins prontas para lançar</span></span></button>
         <button className="ferramenta" onClick={() => abrir('lancar')}><span className="ic"><Icone n="compartilhar" /></span><span><b>Lançar moeda</b><span className="sub">Simule e lance na pump.fun</span></span></button>
         <button className="ferramenta" onClick={() => abrir('meutoken')}><span className="ic"><Icone n="cartao" /></span><span><b>Meu token</b><span className="sub">Crie e administre a sua moeda</span></span></button>
         <button className="ferramenta tom-ciano" onClick={() => abrir('taxas')}><span className="ic"><Icone n="carteira" /></span><span><b>Taxas</b><span className="sub">Receba parte de cada troca</span></span></button>
-        <button className="ferramenta" onClick={() => abrir('bot')}><span className="ic"><Icone n="robo" /></span><span><b>Robô de mercado</b><span className="sub">Estratégias testadas no histórico</span></span></button>
       </div>
       <div className="atalhos">
+        <button onClick={() => abrir('bot')}><Icone n="robo" t={18} />Robô de mercado</button>
         <button onClick={() => abrir('assistente')}><Icone n="mic" t={18} />Assistente</button>
         <button onClick={() => abrir('divulgar')}><Icone n="sino" t={18} />Divulgação</button>
         <button onClick={() => abrir('comunidade')}><Icone n="pessoas" t={18} />Comunidade</button>

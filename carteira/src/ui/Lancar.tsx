@@ -2,15 +2,16 @@ import { useMemo, useState } from 'react';
 import { Keypair } from '@solana/web3.js';
 import { useApp } from './contexto';
 import { Icone, Topo, toast, copiar } from './comuns';
-import { simular, lancar, subirMetadadosPinata, linkPlataforma, type Simulacao } from '../core/lancamento';
+import { simular, lancar, subirMetadadosPinata, subirImagemPinata, subirFichaPinata, linkPlataforma, type Simulacao } from '../core/lancamento';
+import { fichaKit, type Kit } from '../core/kits';
 import { conexao, saldoSolRede, explorador, type TokenCriado } from '../core/token';
 
 const usd = (v: number) => 'US$ ' + Math.round(v).toLocaleString('pt-BR');
 const NIVEIS = [{ n: 'Fraco', v: 0.1, d: 'sem comunidade' }, { n: 'Normal', v: 0.3, d: 'alguns grupos' }, { n: 'Forte', v: 0.6, d: 'comunidade ativa' }, { n: 'Viral', v: 1, d: 'influenciadores' }];
 
-export function Lancar() {
+export function Lancar({ kit }: { kit?: Kit } = {}) {
   const { voltar, chaves, confirmar, abrir } = useApp();
-  const [aba, setAba] = useState<'simular' | 'lancar' | 'captar'>('simular');
+  const [aba, setAba] = useState<'simular' | 'lancar' | 'captar'>(kit ? 'lancar' : 'simular');
   // simulador
   const [dev, setDev] = useState(0.5);
   const [nivel, setNivel] = useState(0.3);
@@ -18,10 +19,10 @@ export function Lancar() {
   const rodar = () => setTimeout(() => setSim(simular({ devSol: dev, interesse: nivel, solUsd: 150, rodadas: 500 })), 10);
   const maxM = useMemo(() => Math.max(1, ...(sim?.exemplo || []).map((x) => x.mcapUsd)), [sim]);
   // lançamento real
-  const [f, setF] = useState({ nome: '', simbolo: '', descricao: '', imagem: '', site: '', x: '', telegram: '', uri: '', jwt: localStorage.getItem('pinata_jwt') || '', devSol: '0.1', plataforma: 'pump' as 'pump' | 'bonk' });
+  const [f, setF] = useState({ nome: kit?.nome || '', simbolo: kit?.simbolo || '', descricao: kit?.descricao || '', imagem: '', site: '', x: '', telegram: '', uri: '', jwt: localStorage.getItem('pinata_jwt') || '', devSol: kit ? String(kit.devSol) : '0.1', plataforma: 'pump' as 'pump' | 'bonk' });
   const [ocupado, setOcupado] = useState(false);
   const [feito, setFeito] = useState<{ mint: string; assinatura: string } | null>(null);
-  const pronto = f.nome.trim().length >= 2 && /^[A-Z0-9]{2,10}$/.test(f.simbolo) && (f.uri.startsWith('https://') || (f.jwt.length > 20 && f.imagem.startsWith('https://')));
+  const pronto = f.nome.trim().length >= 2 && /^[A-Z0-9]{2,10}$/.test(f.simbolo) && (f.uri.startsWith('https://') || (f.jwt.length > 20 && (!!kit || f.imagem.startsWith('https://'))));
 
   const lancarAgora = async () => {
     const dv = Number(f.devSol.replace(',', '.'));
@@ -32,6 +33,11 @@ export function Lancar() {
     setOcupado(true);
     try {
       let uri = f.uri.trim();
+      if (!uri && kit) {
+        localStorage.setItem('pinata_jwt', f.jwt.trim());
+        const img = f.imagem.startsWith('https://') ? f.imagem : await subirImagemPinata(f.jwt, await (await fetch(`./kits/${kit.id}.png`)).blob(), `${kit.simbolo}.png`);
+        uri = await subirFichaPinata(f.jwt, { ...fichaKit(kit, img, { site: f.site, x: f.x, telegram: f.telegram }), name: f.nome.trim(), symbol: f.simbolo, description: f.descricao }, `${f.simbolo}.json`);
+      }
       if (!uri) { localStorage.setItem('pinata_jwt', f.jwt.trim()); uri = await subirMetadadosPinata(f.jwt, { nome: f.nome, simbolo: f.simbolo, descricao: f.descricao, imagem: f.imagem, site: f.site, x: f.x, telegram: f.telegram }); }
       const r = await lancar({ nome: f.nome.trim(), simbolo: f.simbolo, uri, devSol: dv, plataforma: f.plataforma }, Keypair.fromSeed(chaves.sol.priv), conexao('mainnet'));
       const lista: TokenCriado[] = JSON.parse(localStorage.getItem('meus_tokens') || '[]');
@@ -93,7 +99,11 @@ export function Lancar() {
           <div className="campo"><label>Nome</label><input className="entrada" maxLength={32} value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} placeholder="Ex.: Gibson Game" /></div>
           <div className="campo"><label>Símbolo</label><input className="entrada" maxLength={10} value={f.simbolo} onChange={(e) => setF({ ...f, simbolo: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') })} placeholder="Ex.: GGAME" /></div>
           <div className="campo"><label>Descrição</label><input className="entrada" maxLength={300} value={f.descricao} onChange={(e) => setF({ ...f, descricao: e.target.value })} placeholder="O que é o projeto (sem prometer lucro)" /></div>
-          <div className="campo"><label>Link da imagem (logo)</label><input className="entrada" value={f.imagem} onChange={(e) => setF({ ...f, imagem: e.target.value.trim() })} placeholder="https://…" /></div>
+          {kit ? (
+            <div className="cartao" style={{ display: 'flex', gap: 12, alignItems: 'center' }}><img src={`./kits/${kit.id}.png`} alt="" style={{ width: 56, height: 56, borderRadius: 16 }} /><span className="pequeno"><b>Logo pronta</b><br /><span className="suave">Vai junto para o IPFS na hora de lançar.</span></span></div>
+          ) : (
+            <div className="campo"><label>Link da imagem (logo)</label><input className="entrada" value={f.imagem} onChange={(e) => setF({ ...f, imagem: e.target.value.trim() })} placeholder="https://…" /></div>
+          )}
           <div className="campo"><label>Site, X e Telegram (opcionais)</label>
             <input className="entrada" value={f.site} onChange={(e) => setF({ ...f, site: e.target.value.trim() })} placeholder="https://seusite" style={{ marginBottom: 8 }} />
             <input className="entrada" value={f.x} onChange={(e) => setF({ ...f, x: e.target.value.trim() })} placeholder="https://x.com/…" style={{ marginBottom: 8 }} />
@@ -105,7 +115,7 @@ export function Lancar() {
           </div>
           <div className="campo"><label>Sua compra inicial em SOL (dev buy)</label><input className="entrada" inputMode="decimal" value={f.devSol} onChange={(e) => setF({ ...f, devSol: e.target.value })} /></div>
           <div className="pequeno suave" style={{ marginBottom: 8 }}>Custo: cerca de 0,02 SOL de rede + a compra inicial. Compra inicial grande assusta investidor (parece que o dono vai vender).</div>
-          <button className="botao" disabled={!pronto || ocupado} onClick={lancarAgora}>{ocupado ? <><span className="carregando" /> Lançando…</> : pronto ? `Lançar ${f.simbolo}` : 'Preencha nome, símbolo e a ficha'}</button>
+          <button className="botao" disabled={!pronto || ocupado} onClick={lancarAgora}>{ocupado ? <><span className="carregando" /> Lançando…</> : pronto ? `Lançar ${f.simbolo}` : kit ? 'Cole a chave da Pinata acima para lançar' : 'Preencha nome, símbolo e a ficha'}</button>
         </>
       ))}
 

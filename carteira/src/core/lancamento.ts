@@ -62,6 +62,20 @@ export async function subirMetadadosPinata(jwt: string, m: { nome: string; simbo
   const d = await r.json();
   return `https://gateway.pinata.cloud/ipfs/${d.IpfsHash}`;
 }
+// envia um arquivo (logo) para o IPFS pela Pinata e devolve o link público
+export async function subirImagemPinata(jwt: string, arquivo: Blob, nome: string): Promise<string> {
+  const fd = new FormData();
+  fd.append('file', arquivo, nome);
+  fd.append('pinataMetadata', JSON.stringify({ name: nome }));
+  const r = await fetch('https://api.pinata.cloud/pinning/pinFileToIPFS', { method: 'POST', headers: { authorization: `Bearer ${jwt.trim()}` }, body: fd });
+  if (!r.ok) throw new Error('Pinata recusou a imagem (' + r.status + '). Confira a chave.');
+  return `https://gateway.pinata.cloud/ipfs/${(await r.json()).IpfsHash}`;
+}
+export async function subirFichaPinata(jwt: string, ficha: Record<string, unknown>, nome: string): Promise<string> {
+  const r = await fetch('https://api.pinata.cloud/pinning/pinJSONToIPFS', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${jwt.trim()}` }, body: JSON.stringify({ pinataContent: ficha, pinataMetadata: { name: nome } }) });
+  if (!r.ok) throw new Error('Pinata recusou (' + r.status + '). Confira a chave.');
+  return `https://gateway.pinata.cloud/ipfs/${(await r.json()).IpfsHash}`;
+}
 export async function montarLancamento(l: Lancar, dono: Keypair): Promise<{ tx: VersionedTransaction; mint: Keypair }> {
   const mint = Keypair.generate();
   const r = await fetch('https://pumpportal.fun/api/trade-local', {

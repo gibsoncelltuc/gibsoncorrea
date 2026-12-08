@@ -18,6 +18,7 @@ import { Privacidade } from './Privacidade';
 import { Jogo } from './Jogo';
 import { Bot } from './Bot';
 import { Lancar } from './Lancar';
+import { MoedasProntas } from './MoedasProntas';
 import { Comunidade } from './Comunidade';
 import { Assistente } from './Assistente';
 import { Scalp } from './Scalp';
@@ -214,7 +215,8 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'privacidade': conteudo = <Privacidade />; break;
       case 'jogo': conteudo = <Jogo />; break;
       case 'bot': conteudo = <Bot />; break;
-      case 'lancar': conteudo = <Lancar />; break;
+      case 'lancar': conteudo = <Lancar kit={d} />; break;
+      case 'prontas': conteudo = <MoedasProntas />; break;
       case 'comunidade': conteudo = <Comunidade />; break;
       case 'assistente': conteudo = <Assistente />; break;
       case 'scalp': conteudo = <Scalp />; break;
