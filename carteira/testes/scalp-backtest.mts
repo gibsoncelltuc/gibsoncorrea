@@ -38,6 +38,8 @@ for (const nota of [0, 55, 70]) {
     ENTRADAS.push({ id: `momento j${jan}s sobe ${sub[0] * 100}-${sub[1] * 100}% fluxo≥${fluxo} nota≥${nota}`, tipo: 'momento', p: { nota, jan, a: sub[0], b: sub[1], fluxo } });
   for (const queda of [0.1, 0.2, 0.3]) for (const alta of [0.3, 0.8]) for (const comp of [10, 30])
     ENTRADAS.push({ id: `recuo −${queda * 100}% depois de +${alta * 100}% (≥${comp} compradores) nota≥${nota}`, tipo: 'recuo', p: { nota, queda, alta, comp } });
+  for (const faixa of [[150, 250], [250, 380]]) for (const fluxo of [3, 8])
+    ENTRADAS.push({ id: `reta final valor ${faixa[0]}-${faixa[1]} SOL fluxo≥${fluxo} em 30s nota≥${nota}`, tipo: 'final', p: { nota, a: faixa[0], b: faixa[1], fluxo } });
   for (const idade of [30, 90, 240]) for (const comp of [8, 20, 40])
     ENTRADAS.push({ id: `cedo ≤${idade}s com ≥${comp} compradores nota≥${nota}`, tipo: 'cedo', p: { nota, idade, comp } });
 }
@@ -68,6 +70,10 @@ function sinais(e: Entrada): Sinal[] {
         if (pr > alto || t - altoT > 120000) { alto = pr; altoT = t; }
         const base = precoN(l[0]);
         ok = alto / base - 1 >= e.p.alta && pr <= alto * (1 - e.p.queda) && pr >= alto * (1 - e.p.queda - 0.1) && comp.size >= e.p.comp;
+      } else if (e.tipo === 'final') {
+        while (l[ini][0] < t - 30000) ini++;
+        let fl = 0; for (let j = ini; j <= i; j++) fl += l[j][3] ? l[j][4] : -l[j][4];
+        ok = mcap >= e.p.a && mcap <= e.p.b && fl >= e.p.fluxo;
       } else {
         ok = !!ns && t - t0 <= e.p.idade * 1000 && comp.size >= e.p.comp;
       }
@@ -132,7 +138,7 @@ const L = [`# Teste das regras de scalp em negócios reais da pump.fun`, '',
   ...fin.map(({ tr, te }) => `| ${tr.ent} | ${tr.sai} | ${tr.ops} / ${br(tr.acerto * 100, 0)}% / ${br(tr.lucroSol, 3)} SOL | ${te.ops} / ${br(te.acerto * 100, 0)}% / **${br(te.lucroSol, 3)} SOL** |`), ''];
 // referência: perseguir alta sem análise
 const ref = (re: RegExp) => { const l = [...teste.values()].filter((r) => re.test(r.ent) && r.ops >= 5); return l.length ? `${br(l.filter((r) => r.lucroSol > 0).length / l.length * 100, 0)}% das regras deste tipo lucraram na validação (média ${br(l.reduce((a, r) => a + r.lucroSol, 0) / l.length, 3)} SOL)` : 'sem operações'; };
-L.push('Por tipo de entrada (validação):', `- Momento (comprar depois que sobe): ${ref(/^momento/)}`, `- Recuo (comprar a queda depois de alta forte): ${ref(/^recuo/)}`, `- Cedo (entrar logo depois do nascimento): ${ref(/^cedo/)}`,
+L.push('Por tipo de entrada (validação):', `- Momento (comprar depois que sobe): ${ref(/^momento/)}`, `- Recuo (comprar a queda depois de alta forte): ${ref(/^recuo/)}`, `- Cedo (entrar logo depois do nascimento): ${ref(/^cedo/)}`, `- Reta final (perto de ir para a corretora): ${ref(/^reta/)}`,
   `- Com a nota do analista ≥ 55: ${ref(/nota≥55/)}`, `- Sem usar o analista: ${ref(/nota≥0/)}`, '', `Processamento: ${((Date.now() - inicio) / 1000).toFixed(0)} s.`);
 writeFileSync(process.env.SAIDA || 'RELATORIO_SCALP_TESTE.md', L.join('\n'));
 writeFileSync(PASTA + '/melhores.json', JSON.stringify(fin, null, 1));
