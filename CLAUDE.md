@@ -51,32 +51,19 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
+- 8930213 Vyx Scalp: radar de lançamentos da pump.fun ao vivo (rede Solana + PumpPortal), analista de projeto (redes, criador, contrato, carteiras) e operador de scalp com 3 estilos em demo, modo real com limites, servidor 24 h, gravador e teste de regras
+- 914745f atualiza notas de recuperação e relatório parcial da noite
+- de33dae Super app: assistente de voz (local + Claude), robô em contas demo com configuração campeã por mercado, otimizador walk-forward, lançamento de token no pump.fun/bonk.fun, comunidade Nostr e guia de cartão
 - e09d7be atualiza notas de recuperação de sessão
 - 36b9863 IA Vyx de memecoins, fábrica de token próprio, jogo Caça-Moedas, navegador anti-golpe e raio-X de privacidade
-- 5876260 Robô de arbitragem na Solana: compra e venda na mesma transação com lucro mínimo garantido, modo automático com limites e diário
-- 5a1be00 Radar de arbitragem: 5 corretoras ao vivo, lucro depois das taxas, robô vigia com alarme e alerta de golpe
-- a2dc3e4 vídeo de demonstração do Vortyx
 
-**In-progress files (14):**
-- carteira/package-lock.json
-- carteira/package.json
-- carteira/src/core/token.ts
-- carteira/tsconfig.json
-- carteira/src/core/bot.ts
-- carteira/src/core/comunidade.ts
-- carteira/src/core/estrategias.ts
-- carteira/src/core/lancamento.ts
-- carteira/src/core/presets.json
-- carteira/src/ui/Bot.tsx
-- carteira/src/ui/Comunidade.tsx
-- carteira/src/ui/Lancar.tsx
-- carteira/testes/lancamento.mts
-- carteira/testes/otimizar.mts
+**In-progress files (1):**
+- carteira/testes/scalp-backtest.mts
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 02:24:28 UTC
+**Hook generated:** 2026-12-08 03:32:29 UTC
 <!-- post-compact-recovery-end -->
