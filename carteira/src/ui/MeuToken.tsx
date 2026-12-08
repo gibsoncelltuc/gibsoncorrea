@@ -26,7 +26,7 @@ export function MeuToken() {
       <div className="cartao" style={{ padding: '4px 14px' }}>
         {lista.map((t) => (
           <button key={t.mint} className="item" onClick={() => { setSel(t); setTela('painel'); }}>
-            <div style={{ width: 42, height: 42, borderRadius: 21, background: 'linear-gradient(135deg,var(--verde),var(--ouro))', display: 'grid', placeItems: 'center', fontWeight: 800, color: '#04140d' }}>{t.simbolo.slice(0, 3)}</div>
+            <div style={{ width: 42, height: 42, borderRadius: 21, background: 'linear-gradient(135deg,var(--acento),var(--ouro))', display: 'grid', placeItems: 'center', fontWeight: 800, color: '#140f2e' }}>{t.simbolo.slice(0, 3)}</div>
             <div className="meio"><div className="nome">{t.nome} ({t.simbolo})</div><div className="sub">{num(t.quantidade)} · {t.rede === 'devnet' ? 'rede de teste' : 'rede principal'}{t.taxaBps ? ` · taxa ${(t.taxaBps / 100).toLocaleString('pt-BR')}%` : ''}</div></div>
             <Icone n="voltar" t={18} />
           </button>
@@ -97,7 +97,7 @@ function Criar({ rede, setRede, voltar, criado }: { rede: Rede; setRede: (r: Red
       <div className="cartao pequeno">
         <div className="linha-info"><span className="suave">Custo para criar</span><b>{custo != null ? `≈ ${custo.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} SOL` : '…'}</b></div>
         <div className="linha-info"><span className="suave">Seu SOL {rede === 'devnet' ? '(teste)' : ''}</span><b className={faltaSol ? 'vermelho' : ''}>{sol != null ? num(sol) : '…'}</b></div>
-        <div className="linha-info"><span className="suave">Poder de congelar carteiras</span><b className="verde">desligado (mais confiança)</b></div>
+        <div className="linha-info"><span className="suave">Poder de congelar carteiras</span><b className="alta">desligado (mais confiança)</b></div>
       </div>
       <button className="botao" disabled={ocupado || !!erro} onClick={criar}>{ocupado ? <><span className="carregando" /> Criando na blockchain…</> : erro ? erro : `Criar ${f.simbolo || 'moeda'}`}</button>
       <button className="botao secundario" style={{ marginTop: 8 }} onClick={() => setVerJson(true)}>Ver ficha técnica (JSON de metadados)</button>
@@ -141,14 +141,14 @@ function Painel({ t, voltar }: { t: TokenCriado; voltar: () => void }) {
         <div className="pequeno suave">{t.rede === 'devnet' ? 'Rede de teste' : 'Rede principal Solana'} · {t.simbolo}</div>
         <div style={{ fontSize: 26, fontWeight: 800 }}>{saldo != null ? num(saldo) : '…'} <span style={{ fontSize: 16 }}>na sua carteira</span></div>
         {i && <div className="pequeno">Em circulação: {num(i.emCirculacao)}</div>}
-        <button className="pequeno" style={{ marginTop: 8, color: 'var(--verde)', fontWeight: 700, wordBreak: 'break-all', textAlign: 'left' }} onClick={() => copiar(t.mint)}>Endereço da moeda: {t.mint} (copiar)</button>
+        <button className="pequeno" style={{ marginTop: 8, color: 'var(--acento-texto)', fontWeight: 700, wordBreak: 'break-all', textAlign: 'left' }} onClick={() => copiar(t.mint)}>Endereço da moeda: {t.mint} (copiar)</button>
       </div>
       {erro && <div className="cartao aviso">{erro}</div>}
       {!i && !erro && <Carregando />}
       {i && (
         <div className="cartao pequeno">
-          <div className="linha-info"><span className="suave">Pode criar mais?</span><b className={i.podeCriarMais ? 'vermelho' : 'verde'}>{i.podeCriarMais ? 'sim (você ainda pode)' : 'não, quantidade fixa'}</b></div>
-          <div className="linha-info"><span className="suave">Pode congelar carteiras?</span><b className={i.podeCongelar ? 'vermelho' : 'verde'}>{i.podeCongelar ? 'sim' : 'não'}</b></div>
+          <div className="linha-info"><span className="suave">Pode criar mais?</span><b className={i.podeCriarMais ? 'vermelho' : 'alta'}>{i.podeCriarMais ? 'sim (você ainda pode)' : 'não, quantidade fixa'}</b></div>
+          <div className="linha-info"><span className="suave">Pode congelar carteiras?</span><b className={i.podeCongelar ? 'vermelho' : 'alta'}>{i.podeCongelar ? 'sim' : 'não'}</b></div>
           <div className="linha-info"><span className="suave">Taxa automática</span><b>{t.taxaBps ? `${(t.taxaBps / 100).toLocaleString('pt-BR')}% por transferência` : 'sem taxa'}</b></div>
         </div>
       )}
@@ -164,7 +164,7 @@ function Painel({ t, voltar }: { t: TokenCriado; voltar: () => void }) {
       <h2>Próximos passos para a moeda ter preço</h2>
       <div className="cartao pequeno">
         <ol style={{ paddingLeft: 18, margin: 0, lineHeight: 1.6 }}>
-          <li><b>Criar a pool de liquidez</b> (moeda + SOL ou USDC): é o que permite qualquer pessoa comprar e vender. {t.rede === 'mainnet' ? <a href="https://raydium.io/liquidity/create-pool/" target="_blank" rel="noreferrer" className="verde">Abrir a Raydium</a> : 'Na rede principal o botão abre a Raydium.'}</li>
+          <li><b>Criar a pool de liquidez</b> (moeda + SOL ou USDC): é o que permite qualquer pessoa comprar e vender. {t.rede === 'mainnet' ? <a href="https://raydium.io/liquidity/create-pool/" target="_blank" rel="noreferrer" className="alta">Abrir a Raydium</a> : 'Na rede principal o botão abre a Raydium.'}</li>
           <li><b>Travar a liquidez</b> (ou queimar o recibo da pool): prova que você não vai fugir com o dinheiro. A Vyx dá nota maior para isso.</li>
           <li><b>Comunidade</b>: X, Telegram e Discord no Navegador do Vortyx; use "Distribuir" para prêmios e para o jogo.</li>
           <li><b>Listagem</b>: depois de ter pool, a moeda aparece sozinha na DexScreener, Jupiter e Birdeye.</li>

@@ -88,9 +88,9 @@ export function termometro(fech: number[]): Termometro {
   const m9 = media(fech, 9), m21 = media(fech, 21);
   const tendencia = m9 && m21 ? (m9 > m21 * 1.002 ? 'subindo' : m9 < m21 * 0.998 ? 'caindo' : 'de lado') : 'sem dados';
   if (r === null) return { nota: 'Sem dados', cor: '#888', rsi: null, tendencia, explica: 'Poucos dados para analisar.' };
-  if (r >= 70) return { nota: 'Esticado pra cima', cor: '#ff6b6b', rsi: r, tendencia, explica: 'Subiu muito rápido. Comprar agora tem mais risco de pegar o topo.' };
-  if (r <= 30) return { nota: 'Esticado pra baixo', cor: '#3ddc97', rsi: r, tendencia, explica: 'Caiu muito rápido. Pode repicar, mas pode seguir caindo.' };
-  return { nota: 'Neutro', cor: '#f5c451', rsi: r, tendencia, explica: 'Sem exagero de compra nem de venda.' };
+  if (r >= 70) return { nota: 'Esticado pra cima', cor: '#ff5d7a', rsi: r, tendencia, explica: 'Subiu muito rápido. Comprar agora tem mais risco de pegar o topo.' };
+  if (r <= 30) return { nota: 'Esticado pra baixo', cor: '#3dd9eb', rsi: r, tendencia, explica: 'Caiu muito rápido. Pode repicar, mas pode seguir caindo.' };
+  return { nota: 'Neutro', cor: '#ffc34d', rsi: r, tendencia, explica: 'Sem exagero de compra nem de venda.' };
 }
 
 // ---------- Notícias ----------

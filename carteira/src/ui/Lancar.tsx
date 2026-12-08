@@ -58,15 +58,15 @@ export function Lancar() {
             <div className="chips">{[0, 0.5, 1, 3].map((v) => <button key={v} className={'chip' + (dev === v ? ' ativo' : '')} onClick={() => setDev(v)}>{v ? `${String(v).replace('.', ',')} SOL` : 'Nenhuma'}</button>)}</div></div>
           <div className="campo"><label>Força da divulgação</label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>{NIVEIS.map((x) => (
-              <button key={x.v} className="cartao" style={{ margin: 0, textAlign: 'left', border: nivel === x.v ? '1px solid var(--verde)' : undefined }} onClick={() => setNivel(x.v)}><b>{x.n}</b><div className="pequeno suave">{x.d}</div></button>))}</div></div>
+              <button key={x.v} className="cartao" style={{ margin: 0, textAlign: 'left', border: nivel === x.v ? '1px solid var(--acento)' : undefined }} onClick={() => setNivel(x.v)}><b>{x.n}</b><div className="pequeno suave">{x.d}</div></button>))}</div></div>
           <button className="botao" onClick={rodar}><Icone n="robo" t={20} /> Simular 500 lançamentos</button>
           {sim && (
             <div className="cartao" style={{ marginTop: 12 }}>
-              <div className="linha-info"><span className="suave">Formaram a pool (vão para a corretora)</span><b className={sim.formou > 0.3 ? 'verde' : sim.formou > 0 ? '' : 'vermelho'}>{(sim.formou * 100).toFixed(0)}%</b></div>
+              <div className="linha-info"><span className="suave">Formaram a pool (vão para a corretora)</span><b className={sim.formou > 0.3 ? 'alta' : sim.formou > 0 ? '' : 'vermelho'}>{(sim.formou * 100).toFixed(0)}%</b></div>
               <div className="linha-info"><span className="suave">Arrecadado em média</span><b>{sim.arrecadadoMedio.toFixed(1).replace('.', ',')} SOL ({usd(sim.arrecadadoMedio * 150)})</b></div>
               <div className="linha-info"><span className="suave">Valor de mercado médio no fim</span><b>{usd(sim.mcapMedioUsd)}</b></div>
               <svg viewBox="0 0 300 90" style={{ width: '100%', height: 90, marginTop: 8 }}>
-                <polyline fill="none" stroke="var(--verde)" strokeWidth="2" points={sim.exemplo.map((p, i) => `${(i / Math.max(1, sim.exemplo.length - 1)) * 300},${88 - (p.mcapUsd / maxM) * 84}`).join(' ')} />
+                <polyline fill="none" stroke="#8b6cff" strokeWidth="2" points={sim.exemplo.map((p, i) => `${(i / Math.max(1, sim.exemplo.length - 1)) * 300},${88 - (p.mcapUsd / maxM) * 84}`).join(' ')} />
               </svg>
               <div className="pequeno suave">Um dos lançamentos simulados (valor de mercado ao longo do tempo).</div>
               <p className="pequeno" style={{ marginBottom: 0 }}>Na vida real só cerca de <b>1% das moedas</b> da pump.fun formam a pool (estudo acadêmico de 2026). O que decide é comunidade e divulgação antes do lançamento, não a ferramenta.</p>
@@ -78,7 +78,7 @@ export function Lancar() {
       {aba === 'lancar' && (feito ? (
         <div className="cartao destaque">
           <b>{f.simbolo} lançada na {f.plataforma === 'pump' ? 'pump.fun' : 'letsbonk.fun'}!</b>
-          <button className="pequeno verde" style={{ display: 'block', wordBreak: 'break-all', textAlign: 'left', margin: '8px 0' }} onClick={() => copiar(feito.mint)}>Endereço: {feito.mint} (copiar)</button>
+          <button className="pequeno link" style={{ display: 'block', wordBreak: 'break-all', textAlign: 'left', margin: '8px 0' }} onClick={() => copiar(feito.mint)}>Endereço: {feito.mint} (copiar)</button>
           <a className="botao" style={{ textDecoration: 'none' }} href={linkPlataforma(feito.mint, f.plataforma)} target="_blank" rel="noreferrer">Abrir a página da moeda</a>
           <a className="botao secundario" style={{ textDecoration: 'none' }} href={explorador('tx', feito.assinatura, 'mainnet')} target="_blank" rel="noreferrer">Ver a transação</a>
           <button className="botao secundario" onClick={() => abrir('comunidade')}>Divulgar e criar comunidade</button>

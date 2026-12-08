@@ -78,12 +78,12 @@ export function Assistente() {
         )}
         {msgs.map((m, i) => (
           <div key={i} style={{ display: 'flex', justifyContent: m.quem === 'eu' ? 'flex-end' : 'flex-start', margin: '6px 0' }}>
-            <div style={{ maxWidth: '85%', padding: '10px 12px', borderRadius: 14, background: m.quem === 'eu' ? 'var(--verde)' : 'var(--cartao2)', color: m.quem === 'eu' ? '#04140c' : undefined, border: m.quem === 'eu' ? 'none' : '1px solid var(--linha)', whiteSpace: 'pre-wrap', lineHeight: 1.4 }}>
+            <div style={{ maxWidth: '85%', padding: '10px 12px', borderRadius: 14, background: m.quem === 'eu' ? 'var(--acento-fundo)' : 'var(--cartao2)', color: m.quem === 'eu' ? '#fff' : undefined, border: m.quem === 'eu' ? 'none' : '1px solid var(--linha)', whiteSpace: 'pre-wrap', lineHeight: 1.4 }}>
               {m.texto}
               {m.quem === 'ia' && (
                 <div style={{ display: 'flex', gap: 10, marginTop: 6, fontSize: 12 }} className="suave">
                   <span>{m.fonte === 'claude' ? 'Claude' : 'local'}</span>
-                  <button style={{ fontSize: 12, color: "var(--verde)", fontWeight: 600 }} onClick={() => { setFalando(true); falar(m.texto, () => setFalando(false)); }}>ouvir</button>
+                  <button style={{ fontSize: 12, color: "var(--acento-texto)", fontWeight: 600 }} onClick={() => { setFalando(true); falar(m.texto, () => setFalando(false)); }}>ouvir</button>
                 </div>
               )}
             </div>
@@ -96,14 +96,14 @@ export function Assistente() {
       <div style={{ textAlign: 'center', margin: '6px 0' }}>
         <button
           className={'mic' + (ouvindo ? ' ouvindo' : '')}
-          style={{ width: 78, height: 78, borderRadius: 39, margin: '0 auto', background: ouvindo ? undefined : 'var(--verde)', borderColor: 'transparent', color: '#04140c' }}
+          style={{ width: 78, height: 78, borderRadius: 39, margin: '0 auto', background: ouvindo ? undefined : 'var(--acento-fundo)', borderColor: 'transparent', color: '#fff' }}
           onClick={() => (falando ? (calar(), setFalando(false)) : ouvir())}
           aria-label="Falar com a assistente"
         >
           <Icone n="mic" t={34} />
         </button>
         <div className="suave" style={{ fontSize: 13, marginTop: 6 }}>{estado}</div>
-        <button style={{ fontSize: 14, marginTop: 4, color: "var(--verde)", fontWeight: 600 }} onClick={conversa ? pararConversa : iniciarConversa}>
+        <button style={{ fontSize: 14, marginTop: 4, color: "var(--acento-texto)", fontWeight: 600 }} onClick={conversa ? pararConversa : iniciarConversa}>
           {conversa ? 'Parar conversa contínua' : 'Conversa contínua (mãos livres)'}
         </button>
       </div>

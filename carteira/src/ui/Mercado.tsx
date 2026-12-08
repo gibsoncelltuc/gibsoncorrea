@@ -81,10 +81,10 @@ export function Mercado() {
                 <button key={c.id} className="item" onClick={() => abrir('moeda', c.id)}>
                   <Logo simbolo={c.symbol.toUpperCase()} img={c.image} />
                   <div className="meio"><div className="nome">{c.name}</div><div className="sub">{c.symbol.toUpperCase()} · {compacto(c.market_cap)}</div></div>
-                  <Sparkline dados={c.sparkline_in_7d?.price || []} cor={c.price_change_percentage_24h >= 0 ? '#3ddc97' : '#ff6b6b'} />
+                  <Sparkline dados={c.sparkline_in_7d?.price || []} cor={c.price_change_percentage_24h >= 0 ? '#3dd9eb' : '#ff5d7a'} />
                   <div className="dir" style={{ minWidth: 92 }}>
                     <div className="nome">{brl(c.current_price)}</div>
-                    <div className={'sub ' + (c.price_change_percentage_24h >= 0 ? 'verde' : 'vermelho')}>{pct(c.price_change_percentage_24h)}</div>
+                    <div className={'sub ' + (c.price_change_percentage_24h >= 0 ? 'alta' : 'vermelho')}>{pct(c.price_change_percentage_24h)}</div>
                   </div>
                 </button>
               ))}
@@ -115,9 +115,9 @@ export function risco(t: InfoToken): { nivel: 'Baixo' | 'Médio' | 'Alto'; cor: 
   if ((t.liquidity ?? 0) < 50_000) { pontos += 2; m.push('Pouco dinheiro para vender (liquidez baixa)'); }
   if (!t.isVerified) { pontos += 1; m.push('Não verificado'); }
   if (t.organicScoreLabel === 'low') { pontos += 1; m.push('Movimento parece artificial'); }
-  if (pontos >= 3) return { nivel: 'Alto', cor: '#ff6b6b', motivos: m };
-  if (pontos >= 1) return { nivel: 'Médio', cor: '#f5c451', motivos: m };
-  return { nivel: 'Baixo', cor: '#3ddc97', motivos: ['Verificado, liquidez boa, criador sem poderes especiais'] };
+  if (pontos >= 3) return { nivel: 'Alto', cor: '#ff5d7a', motivos: m };
+  if (pontos >= 1) return { nivel: 'Médio', cor: '#ffc34d', motivos: m };
+  return { nivel: 'Baixo', cor: '#3dd9eb', motivos: ['Verificado, liquidez boa, criador sem poderes especiais'] };
 }
 
 function LinhaToken({ t }: { t: InfoToken }) {
@@ -133,7 +133,7 @@ function LinhaToken({ t }: { t: InfoToken }) {
       </div>
       <div className="dir">
         <div className="nome">{t.usdPrice ? usd(t.usdPrice) : '—'}</div>
-        <div className={'sub ' + ((v ?? 0) >= 0 ? 'verde' : 'vermelho')}>{pct(v)}</div>
+        <div className={'sub ' + ((v ?? 0) >= 0 ? 'alta' : 'vermelho')}>{pct(v)}</div>
       </div>
     </button>
   );
@@ -181,15 +181,15 @@ function Grafico({ dados }: { dados: Awaited<ReturnType<typeof velas>> }) {
     if (!el.current || !dados.length) return;
     const c: IChartApi = createChart(el.current, {
       autoSize: true,
-      layout: { background: { color: 'transparent' }, textColor: '#8f9bb3', fontSize: 11 },
-      grid: { vertLines: { visible: false }, horzLines: { color: '#1c2433' } },
+      layout: { background: { color: 'transparent' }, textColor: '#a29dc6', fontSize: 11 },
+      grid: { vertLines: { visible: false }, horzLines: { color: '#241e45' } },
       rightPriceScale: { borderVisible: false },
       timeScale: { borderVisible: false, timeVisible: true },
       localization: { locale: 'pt-BR', priceFormatter: (p: number) => brl(p) },
       handleScroll: false,
       handleScale: false,
     });
-    const s = c.addCandlestickSeries({ upColor: '#3ddc97', downColor: '#ff6b6b', borderVisible: false, wickUpColor: '#3ddc97', wickDownColor: '#ff6b6b' });
+    const s = c.addCandlestickSeries({ upColor: '#3dd9eb', downColor: '#ff5d7a', borderVisible: false, wickUpColor: '#3dd9eb', wickDownColor: '#ff5d7a' });
     s.setData(dados as never);
     c.timeScale().fitContent();
     return () => c.remove();
@@ -231,7 +231,7 @@ export function DetalheMoeda({ id }: { id: string }) {
     <div className="tela sem-menu">
       <Topo titulo={m.name} voltar={voltar} direita={<Logo simbolo={m.symbol.toUpperCase()} img={m.image} t={40} />} />
       <div style={{ fontSize: 34, fontWeight: 800 }}>{brl(m.current_price)}</div>
-      <div className={m.price_change_percentage_24h >= 0 ? 'verde' : 'vermelho'}>{pct(m.price_change_percentage_24h)} hoje</div>
+      <div className={m.price_change_percentage_24h >= 0 ? 'alta' : 'vermelho'}>{pct(m.price_change_percentage_24h)} hoje</div>
       <div className="chips" style={{ marginTop: 12 }}>
         {[[1, '24h'], [7, '7 dias'], [30, '30 dias'], [365, '1 ano']].map(([d, t]) => (
           <button key={d} className={'chip' + (dias === d ? ' ativo' : '')} onClick={() => setDias(d as number)}>{t}</button>
@@ -246,7 +246,7 @@ export function DetalheMoeda({ id }: { id: string }) {
             <span style={{ color: termo.cor, fontWeight: 700 }}>{termo.nota}</span>
           </div>
           {termo.rsi != null && (
-            <div className="medidor" style={{ background: 'linear-gradient(90deg,#3ddc97,#f5c451,#ff6b6b)', position: 'relative', overflow: 'visible' }}>
+            <div className="medidor" style={{ background: 'linear-gradient(90deg,#3dd9eb,#ffc34d,#ff5d7a)', position: 'relative', overflow: 'visible' }}>
               <div style={{ position: 'absolute', left: `calc(${termo.rsi}% - 6px)`, top: -4, width: 12, height: 16, borderRadius: 4, background: '#fff' }} />
             </div>
           )}
@@ -288,7 +288,7 @@ export function DetalheToken({ t }: { t: InfoToken }) {
       <Topo titulo={t.symbol} voltar={voltar} direita={<Logo simbolo={t.symbol} img={t.icon} t={40} />} />
       <div className="suave">{t.name}</div>
       <div style={{ fontSize: 32, fontWeight: 800 }}>{t.usdPrice ? usd(t.usdPrice) : '—'}</div>
-      <div className={(t.stats24h?.priceChange ?? 0) >= 0 ? 'verde' : 'vermelho'}>{pct(t.stats24h?.priceChange)} em 24h</div>
+      <div className={(t.stats24h?.priceChange ?? 0) >= 0 ? 'alta' : 'vermelho'}>{pct(t.stats24h?.priceChange)} em 24h</div>
       <div className="cartao" style={{ marginTop: 14, borderLeft: `4px solid ${r.cor}` }}>
         <b style={{ color: r.cor }}>Risco {r.nivel}</b>
         <ul style={{ margin: '8px 0 0', paddingLeft: 20, lineHeight: 1.6 }} className="pequeno">

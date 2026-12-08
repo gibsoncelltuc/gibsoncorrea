@@ -100,7 +100,7 @@ function ConfirmarPix({ cob, dolar, voltar }: { cob: CobrancaPix; dolar: number;
   if (etapa === 'feito')
     return (
       <div className="tela sem-menu centro">
-        <div style={{ margin: '60px auto 20px', width: 100, height: 100, borderRadius: 50, background: 'var(--verde-escuro)', display: 'grid', placeItems: 'center' }}><Icone n="check" t={56} cor="var(--verde)" g={3} /></div>
+        <div style={{ margin: '60px auto 20px', width: 100, height: 100, borderRadius: 50, background: 'var(--alta-tinta)', display: 'grid', placeItems: 'center' }}><Icone n="check" t={56} cor="var(--alta)" g={3} /></div>
         <h1>Pagamento anotado</h1>
         <p className="suave">{brl(brlNum)} em {cob.nome} · {cat}</p>
         <button className="botao" onClick={voltar}>Pagar outro</button>

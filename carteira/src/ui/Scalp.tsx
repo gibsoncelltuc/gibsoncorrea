@@ -25,7 +25,7 @@ function pegarMotor() {
 const usd = (v: number) => (v < 0 ? '−' : '') + 'US$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pc = (v: number) => (v >= 0 ? '+' : '') + (v * 100).toFixed(1).replace('.', ',') + '%';
 const idade = (m: Moeda) => { const min = (Date.now() - m.nasceu) / 60000; return !m.nasceu ? '?' : min < 1 ? Math.round(min * 60) + ' s' : Math.round(min) + ' min'; };
-const corNota = (n: number) => (n >= 70 ? 'var(--verde)' : n >= 55 ? 'var(--ouro)' : 'var(--vermelho)');
+const corNota = (n: number) => (n >= 70 ? 'var(--alta)' : n >= 55 ? 'var(--ouro)' : 'var(--vermelho)');
 
 export function Scalp() {
   const { voltar, chaves, confirmar } = useApp();
@@ -77,7 +77,7 @@ export function Scalp() {
         )}
         <div className="pequeno suave" style={{ marginTop: 8 }}>
           {M.cfg.real ? <b className="vermelho">MODO REAL LIGADO{M.pausaReal() ? ` — pausado: ${M.pausaReal()}` : ''}. </b> : 'Conta demo: dinheiro de mentira, preço e custos de verdade. '}
-          No app só roda com a tela aberta; para 24 h por dia use o servidor (<button style={{ color: 'var(--verde)', fontWeight: 600, fontSize: 13 }} onClick={() => setGuia(true)}>como</button>).
+          No app só roda com a tela aberta; para 24 h por dia use o servidor (<button style={{ color: 'var(--acento-texto)', fontWeight: 600, fontSize: 13 }} onClick={() => setGuia(true)}>como</button>).
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export function Scalp() {
         <div key={p.estilo} className="cartao" style={{ padding: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <b>{p.nome}{p.real ? ' (real)' : ''}</b>
-            <b className={p.lucroUsd >= 0 ? 'verde' : 'vermelho'}>{p.lucroUsd > 0 ? '+' : ''}{usd(p.lucroUsd)}</b>
+            <b className={p.lucroUsd >= 0 ? 'alta' : 'vermelho'}>{p.lucroUsd > 0 ? '+' : ''}{usd(p.lucroUsd)}</b>
           </div>
           <div className="pequeno suave">{p.ops} operações · acerto {p.ops ? Math.round(p.ganhos / p.ops * 100) : 0}% · {p.abertas} abertas · {ESTILOS.find((e) => e.id === p.estilo)?.desc || `estilo ${ESTILOS.find((e) => e.id === M.cfg.estiloReal)?.nome}`}</div>
         </div>
@@ -99,7 +99,7 @@ export function Scalp() {
         return (
           <div key={p.mint + p.estilo + (p.real ? 'r' : '')} className="cartao" style={{ padding: 12, display: 'flex', justifyContent: 'space-between' }}>
             <div><b>{p.simbolo}</b> <span className="pequeno suave">{ESTILOS.find((e) => e.id === p.estilo)?.nome}{p.real ? ' · REAL' : ''} · {Math.round((Date.now() - p.t0) / 1000)} s</span></div>
-            <b className={res >= 0 ? 'verde' : 'vermelho'}>{pc(res)}</b>
+            <b className={res >= 0 ? 'alta' : 'vermelho'}>{pc(res)}</b>
           </div>
         );
       })}
@@ -127,14 +127,14 @@ export function Scalp() {
       {aba === 'ops' && (!fechadas.length ? <div className="suave pequeno">Nenhuma operação ainda. O operador só entra quando a moeda passa por todas as etapas: dados ao vivo, análise do projeto, temperatura, sinal e custo.</div> : fechadas.map((f, i) => (
         <div key={i} className="linha-info">
           <span>{new Date(f.t1).toLocaleTimeString('pt-BR').slice(0, 5)} · <b>{f.simbolo}</b> <span className="suave pequeno">{ESTILOS.find((e) => e.id === f.estilo)?.nome}{f.real ? ' REAL' : ''} · {f.motivo} · {Math.round((f.t1 - f.t0) / 1000)} s</span></span>
-          <span className={f.lucroSol >= 0 ? 'verde' : 'vermelho'} style={{ whiteSpace: 'nowrap', paddingLeft: 8 }}>{f.lucroUsd >= 0 ? '+' : ''}{usd(f.lucroUsd)}</span>
+          <span className={f.lucroSol >= 0 ? 'alta' : 'vermelho'} style={{ whiteSpace: 'nowrap', paddingLeft: 8 }}>{f.lucroUsd >= 0 ? '+' : ''}{usd(f.lucroUsd)}</span>
         </div>
       )))}
 
       {aba === 'feed' && M.eventos.slice(0, 40).map((e, i) => (
-        <div key={i} className="pequeno" style={{ padding: '6px 0', borderBottom: '1px solid #1c2433' }}>
+        <div key={i} className="pequeno" style={{ padding: '6px 0', borderBottom: '1px solid var(--linha-fina)' }}>
           <span className="suave">{new Date(e.t).toLocaleTimeString('pt-BR')}</span>{' '}
-          <span className={e.tipo === 'entrou' || e.tipo === 'aprovada' ? 'verde' : e.tipo === 'reprovada' || e.tipo === 'erro' ? 'vermelho' : ''}>{e.txt}</span>
+          <span className={e.tipo === 'entrou' || e.tipo === 'aprovada' ? 'alta' : e.tipo === 'reprovada' || e.tipo === 'erro' ? 'vermelho' : ''}>{e.txt}</span>
         </div>
       ))}
 
@@ -145,7 +145,7 @@ export function Scalp() {
             {(() => { const fx = fluxo(ver); return <div className="cartao pequeno" style={{ margin: '0 0 8px' }}>Mercado {TEMP[fx.temp]} <b>{fx.temp}</b>: {fx.negocios} negócios, {fx.volSol.toFixed(1)} SOL e {fx.compradores} compradores no último minuto · pressão {fx.ofi >= 0 ? 'compradora' : 'vendedora'} {Math.abs(fx.ofi * 100).toFixed(0)}%{ver.veto ? <><br /><span className="suave">Operador não entrou: {ver.veto}</span></> : null}</div>; })()}
             {ver.checagens.map((c) => (
               <div key={c.nome} className="linha-info">
-                <span><span style={{ color: c.ok === null ? 'var(--suave)' : c.ok ? 'var(--verde)' : 'var(--vermelho)' }}>{c.ok === null ? '•' : c.ok ? '✓' : '✗'}</span> {c.nome}</span>
+                <span><span style={{ color: c.ok === null ? 'var(--suave)' : c.ok ? 'var(--alta)' : 'var(--vermelho)' }}>{c.ok === null ? '•' : c.ok ? '✓' : '✗'}</span> {c.nome}</span>
                 <span className="pequeno" style={{ textAlign: 'right', maxWidth: '60%' }}>{c.txt}</span>
               </div>
             ))}

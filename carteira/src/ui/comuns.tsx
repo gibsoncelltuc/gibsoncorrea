@@ -51,15 +51,15 @@ export function Icone({ n, t = 24, cor = 'currentColor', g = 2 }: { n: keyof typ
 }
 
 const CORES: Record<string, [string, string]> = {
-  BTC: ['#F7931A', '#fff'], ETH: ['#627EEA', '#fff'], SOL: ['#14F195', '#0b0f17'], USDT: ['#26A17B', '#fff'],
+  BTC: ['#F7931A', '#fff'], ETH: ['#627EEA', '#fff'], SOL: ['#9945FF', '#fff'], USDT: ['#26A17B', '#fff'],
   USDC: ['#2775CA', '#fff'], BNB: ['#F3BA2F', '#1b1300'], POL: ['#8247E5', '#fff'],
 };
 const SIMB: Record<string, string> = { BTC: '₿', ETH: 'Ξ', SOL: '◎', USDT: '₮', USDC: '$', BNB: 'B', POL: 'P' };
-const COR_REDE: Record<string, string> = { eth: '#627EEA', bsc: '#F3BA2F', polygon: '#8247E5', base: '#0052FF', sol: '#14F195', btc: '#F7931A' };
+const COR_REDE: Record<string, string> = { eth: '#627EEA', bsc: '#F3BA2F', polygon: '#8247E5', base: '#0052FF', sol: '#9945FF', btc: '#F7931A' };
 
 export function Logo({ simbolo, img, rede, t = 42 }: { simbolo: string; img?: string; rede?: string; t?: number }) {
   const [falhou, setFalhou] = useState(false);
-  const [bg, fg] = CORES[simbolo] || ['#2b3546', '#eef2f8'];
+  const [bg, fg] = CORES[simbolo] || ['#2c2552', '#f4f2ff'];
   const mostraSelo = rede && !(rede === 'btc' && simbolo === 'BTC') && !(rede === 'eth' && simbolo === 'ETH') && !(rede === 'sol' && simbolo === 'SOL');
   return (
     <div className="logo" style={{ width: t, height: t, background: bg, color: fg, fontSize: t * 0.42 }}>

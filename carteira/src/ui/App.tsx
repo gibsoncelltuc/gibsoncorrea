@@ -277,7 +277,7 @@ function EscolherParceiro() {
       <div className="cartao" style={{ padding: '4px 14px' }}>
         {PARCEIROS.map((p) => (
           <button key={p.id} className="item" onClick={() => { setSel(p.id); localStorage.setItem('parceiro', p.id); }}>
-            <Icone n={sel === p.id ? 'check' : 'cartao'} cor={sel === p.id ? 'var(--verde)' : undefined} />
+            <Icone n={sel === p.id ? 'check' : 'cartao'} cor={sel === p.id ? 'var(--acento-texto)' : undefined} />
             <div className="meio"><div className="nome">{p.nome}</div><div className="sub">{p.nota}</div></div>
           </button>
         ))}

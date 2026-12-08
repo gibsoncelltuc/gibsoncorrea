@@ -37,8 +37,8 @@ export function CriarKit({ frase, nome, pronto, pular }: { frase: string; nome: 
           <textarea className="entrada" rows={2} value={mem} onChange={(e) => setMem(e.target.value)} />
           <Microfone ouviu={setMem} />
         </div>
-        <div className="medidor"><div style={{ width: `${Math.min(100, (mem.length / 40) * 100)}%`, background: f.ok ? 'var(--verde)' : 'var(--ouro)' }} /></div>
-        <p className="pequeno" style={{ color: f.ok ? 'var(--verde)' : 'var(--suave)' }}>{mem ? f.aviso : 'Nome sozinho é fácil de adivinhar. Junte nome completo + lugar + algo só seu.'}</p>
+        <div className="medidor"><div style={{ width: `${Math.min(100, (mem.length / 40) * 100)}%`, background: f.ok ? 'var(--alta)' : 'var(--ouro)' }} /></div>
+        <p className="pequeno" style={{ color: f.ok ? 'var(--alta)' : 'var(--suave)' }}>{mem ? f.aviso : 'Nome sozinho é fácil de adivinhar. Junte nome completo + lugar + algo só seu.'}</p>
       </div>
       <div className="campo">
         <label>Repita a frase</label>
@@ -80,7 +80,7 @@ function GuardarKit({ kit, nome, pronto }: { kit: Kit; nome: string; pronto: () 
   };
   return (
     <>
-      <div className="cartao ok"><Icone n="check" cor="var(--verde)" /> Kit criado. Agora guarde ele em <b>pelo menos 2 lugares</b>.</div>
+      <div className="cartao ok"><Icone n="check" cor="var(--alta)" /> Kit criado. Agora guarde ele em <b>pelo menos 2 lugares</b>.</div>
       <ol className="passos">
         <li>Mande para o seu próprio e-mail ou para o seu WhatsApp (“conversa comigo mesmo”).</li>
         <li>Mande para o celular da sua esposa (e ela manda o dela para você).</li>

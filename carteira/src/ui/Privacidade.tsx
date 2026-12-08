@@ -23,7 +23,7 @@ const GRUPOS: { titulo: string; itens: Link[] }[] = [
   ] },
 ];
 
-const NIVEL = { ok: { cor: 'var(--verde)', t: 'Seguro' }, atencao: { cor: 'var(--ouro)', t: 'Cuidado' }, perigo: { cor: 'var(--vermelho)', t: 'PERIGO' } } as const;
+const NIVEL = { ok: { cor: 'var(--alta)', t: 'Seguro' }, atencao: { cor: 'var(--ouro)', t: 'Cuidado' }, perigo: { cor: 'var(--vermelho)', t: 'PERIGO' } } as const;
 
 export function Privacidade() {
   const { voltar } = useApp();
@@ -84,13 +84,13 @@ export function Privacidade() {
         {d && (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10 }}>
-              <div style={{ width: 64, height: 64, borderRadius: 32, display: 'grid', placeItems: 'center', fontSize: 22, fontWeight: 800, border: `3px solid ${d.nota >= 80 ? 'var(--verde)' : d.nota >= 50 ? 'var(--ouro)' : 'var(--vermelho)'}` }}>{d.nota}</div>
+              <div style={{ width: 64, height: 64, borderRadius: 32, display: 'grid', placeItems: 'center', fontSize: 22, fontWeight: 800, border: `3px solid ${d.nota >= 80 ? 'var(--alta)' : d.nota >= 50 ? 'var(--ouro)' : 'var(--vermelho)'}` }}>{d.nota}</div>
               <div><b>{d.nota >= 80 ? 'Bem protegido' : d.nota >= 50 ? 'Parcialmente exposto' : 'Exposto'}</b><div className="pequeno suave">nota de 0 a 100</div></div>
             </div>
             <div className="linha-info"><span className="suave">IP que os sites veem</span><b>{d.ip.ip}</b></div>
             <div className="linha-info"><span className="suave">Local</span><b>{d.ip.cidade}, {d.ip.pais}</b></div>
             {d.ip.provedor && <div className="linha-info"><span className="suave">Provedor</span><b>{d.ip.provedor}</b></div>}
-            <div className="linha-info"><span className="suave">WebRTC</span><b className={d.vazaWebRTC ? 'vermelho' : 'verde'}>{d.vazaWebRTC ? 'vazando ' + d.webrtc.join(', ') : 'sem vazamento'}</b></div>
+            <div className="linha-info"><span className="suave">WebRTC</span><b className={d.vazaWebRTC ? 'vermelho' : 'alta'}>{d.vazaWebRTC ? 'vazando ' + d.webrtc.join(', ') : 'sem vazamento'}</b></div>
             <div className="linha-info"><span className="suave">Fuso do aparelho</span><b className={d.fusoBate ? '' : 'vermelho'}>{d.fusoAparelho}</b></div>
             <ul className="pequeno" style={{ paddingLeft: 18, marginBottom: 0 }}>{d.dicas.map((x) => <li key={x} style={{ marginBottom: 4 }}>{x}</li>)}</ul>
           </>

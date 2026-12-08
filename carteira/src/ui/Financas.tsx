@@ -6,8 +6,8 @@ import { atividades } from '../core/carteira';
 import { brl, usd } from '../core/mercado';
 
 const CORES: Record<string, string> = {
-  Combustível: '#f5c451', Mercado: '#3ddc97', Saúde: '#6ea8ff', 'Comida fora': '#ff9f6b', Transporte: '#b48cff',
-  'Contas da casa': '#5ad1e6', Educação: '#e6d25a', Compras: '#ff6bb5', Outros: '#8f9bb3',
+  Combustível: '#ffc34d', Mercado: '#8b6cff', Saúde: '#6ea8ff', 'Comida fora': '#ff9f6b', Transporte: '#b48cff',
+  'Contas da casa': '#5ad1e6', Educação: '#e6d25a', Compras: '#ff6bb5', Outros: '#a29dc6',
 };
 
 export function Financas() {
@@ -36,14 +36,14 @@ export function Financas() {
           <div className="cartao destaque">
             <div className="suave pequeno">Gasto este mês</div>
             <div style={{ fontSize: 36, fontWeight: 800 }}>{m(r.total)}</div>
-            <div className="pequeno suave">{r.qtd} {r.qtd === 1 ? 'pagamento' : 'pagamentos'}{variacao != null && <> · ritmo <b className={variacao > 0 ? 'vermelho' : 'verde'}>{variacao > 0 ? '+' : ''}{variacao.toFixed(0)}%</b> vs mês passado</>}</div>
+            <div className="pequeno suave">{r.qtd} {r.qtd === 1 ? 'pagamento' : 'pagamentos'}{variacao != null && <> · ritmo <b className={variacao > 0 ? 'vermelho' : 'alta'}>{variacao > 0 ? '+' : ''}{variacao.toFixed(0)}%</b> vs mês passado</>}</div>
             {meta$ > 0 && (
               <>
-                <div className="medidor" style={{ marginTop: 12 }}><div style={{ width: `${Math.min(100, (r.total / meta$) * 100)}%`, background: r.total > meta$ ? 'var(--vermelho)' : 'var(--verde)' }} /></div>
+                <div className="medidor" style={{ marginTop: 12 }}><div style={{ width: `${Math.min(100, (r.total / meta$) * 100)}%`, background: r.total > meta$ ? 'var(--vermelho)' : 'var(--alta)' }} /></div>
                 <div className="pequeno suave" style={{ marginTop: 6 }}>Meta: {m(meta$)} · falta {m(Math.max(0, meta$ - r.total))}</div>
               </>
             )}
-            <button className="pequeno verde" style={{ marginTop: 10 }} onClick={() => setMeta(true)}>{meta$ ? 'Mudar meta do mês' : 'Definir meta do mês'}</button>
+            <button className="pequeno link" style={{ marginTop: 10 }} onClick={() => setMeta(true)}>{meta$ ? 'Mudar meta do mês' : 'Definir meta do mês'}</button>
           </div>
           <h2>Para onde foi</h2>
           <div className="cartao">
@@ -51,12 +51,12 @@ export function Financas() {
             {r.porCat.map(([c, v]) => (
               <div key={c} style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 15 }}><span>{c}</span><b>{m(v)}</b></div>
-                <div className="medidor"><div style={{ width: `${(v / r.total) * 100}%`, background: CORES[c] || '#8f9bb3' }} /></div>
+                <div className="medidor"><div style={{ width: `${(v / r.total) * 100}%`, background: CORES[c] || '#a29dc6' }} /></div>
               </div>
             ))}
           </div>
           <button className="cartao" style={{ width: '100%', textAlign: 'left', display: 'flex', gap: 12, alignItems: 'center' }} onClick={() => setAba('assistente')}>
-            <Icone n="info" cor="var(--verde)" />
+            <Icone n="info" cor="var(--acento-texto)" />
             <span style={{ flex: 1 }}><b>{dicas()[0].titulo}</b><br /><span className="pequeno suave">{dicas()[0].texto}</span></span>
           </button>
         </>

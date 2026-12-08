@@ -17,7 +17,7 @@ export const REDES: Record<RedeId, Rede> = {
   bsc: { id: 'bsc', nome: 'BNB Chain', cor: '#F3BA2F', rpc: 'https://bsc-rpc.publicnode.com', chainId: 56, explorador: 'https://bscscan.com', taxaAprox: 'taxa baixa' },
   polygon: { id: 'polygon', nome: 'Polygon', cor: '#8247E5', rpc: 'https://polygon-bor-rpc.publicnode.com', chainId: 137, explorador: 'https://polygonscan.com', taxaAprox: 'taxa baixa' },
   base: { id: 'base', nome: 'Base', cor: '#0052FF', rpc: 'https://base-rpc.publicnode.com', chainId: 8453, explorador: 'https://basescan.org', taxaAprox: 'taxa baixa' },
-  sol: { id: 'sol', nome: 'Solana', cor: '#14F195', rpc: 'https://solana-rpc.publicnode.com', explorador: 'https://solscan.io', taxaAprox: 'taxa quase zero' },
+  sol: { id: 'sol', nome: 'Solana', cor: '#9945FF', rpc: 'https://solana-rpc.publicnode.com', explorador: 'https://solscan.io', taxaAprox: 'taxa quase zero' },
 };
 
 export const SOL_RPC_RESERVA = 'https://api.mainnet-beta.solana.com';

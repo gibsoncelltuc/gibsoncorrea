@@ -30,12 +30,18 @@ export function Inicio() {
         direita={<button className="voltar" onClick={() => carregar()} aria-label="Atualizar">{atualizando ? <span className="carregando" /> : <Icone n="relogio" />}</button>}
       />
       <div className="saldo">
+        <svg className="orbita" viewBox="0 0 400 200" aria-hidden>
+          <g transform="rotate(-5 200 100)">
+            <ellipse cx="200" cy="100" rx="186" ry="92" />
+            <circle className="ponto" r="5" />
+          </g>
+        </svg>
         <button className="rotulo" onClick={() => setEsconder(!esconder)}>
           Saldo total <Icone n={esconder ? 'olhoFechado' : 'olho'} t={18} />
         </button>
         <button className="chip" style={{ marginLeft: 8, padding: '4px 10px' }} onClick={() => { setEmUSD(!emUSD); localStorage.setItem('ver_usd', emUSD ? '0' : '1'); }}>{emUSD ? 'US$' : 'R$'}</button>
         <div className="valor">{posicoes ? (esconder ? oculto : fmt(total)) : <span className="esqueleto" style={{ display: 'inline-block', width: 200, height: 44 }} />}</div>
-        {posicoes && total > 0 && <div className={varTotal >= 0 ? 'verde' : 'vermelho'}>{pct(varTotal)} em 24h</div>}
+        {posicoes && total > 0 && <div className={varTotal >= 0 ? 'alta' : 'vermelho'}>{pct(varTotal)} em 24h</div>}
         {posicoes && total > 0 && !esconder && <div className="pequeno suave" style={{ marginTop: 4 }}>{Math.round((dolarizado / total) * 100)}% dolarizado (USDT/USDC)</div>}
       </div>
 
@@ -45,17 +51,21 @@ export function Inicio() {
         <button className="acao" onClick={() => abrir('enviar')}><span className="bola"><Icone n="enviar" /></span>Enviar</button>
         <button className="acao" onClick={() => abrir('trocar', { comprar: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' })}><span className="bola"><Icone n="troca" /></span>Dolarizar</button>
       </div>
-      <div className="acoes" style={{ marginTop: 4 }}>
-        <button className="acao" onClick={() => abrir('vyx')}><span className="bola" style={{ color: 'var(--ouro)' }}><Icone n="fogo" /></span>IA Vyx</button>
-        <button className="acao" onClick={() => abrir('scalp')}><span className="bola" style={{ color: 'var(--verde)' }}><Icone n="grafico" /></span>Scalp</button>
-        <button className="acao" onClick={() => abrir('meutoken')}><span className="bola"><Icone n="cartao" /></span>Meu token</button>
-        <button className="acao" onClick={() => abrir('lancar')}><span className="bola"><Icone n="fogo" /></span>Lançar</button>
+
+      <h2>Ganhar</h2>
+      <div className="ferramentas">
+        <button className="ferramenta" onClick={() => abrir('scalp')}><span className="ic"><Icone n="grafico" /></span><span><b>Vyx Scalp</b><span className="sub">Robô que compra e vende moedas novas</span></span></button>
+        <button className="ferramenta tom-ouro" onClick={() => abrir('vyx')}><span className="ic"><Icone n="fogo" /></span><span><b>IA Vyx</b><span className="sub">Nota de risco de cada moeda</span></span></button>
+        <button className="ferramenta" onClick={() => abrir('lancar')}><span className="ic"><Icone n="compartilhar" /></span><span><b>Lançar moeda</b><span className="sub">Simule e lance na pump.fun</span></span></button>
+        <button className="ferramenta" onClick={() => abrir('meutoken')}><span className="ic"><Icone n="cartao" /></span><span><b>Meu token</b><span className="sub">Crie e administre a sua moeda</span></span></button>
+        <button className="ferramenta tom-ciano" onClick={() => abrir('taxas')}><span className="ic"><Icone n="carteira" /></span><span><b>Taxas</b><span className="sub">Receba parte de cada troca</span></span></button>
+        <button className="ferramenta" onClick={() => abrir('bot')}><span className="ic"><Icone n="robo" /></span><span><b>Robô de mercado</b><span className="sub">Estratégias testadas no histórico</span></span></button>
       </div>
-      <div className="acoes" style={{ marginTop: 4 }}>
-        <button className="acao" onClick={() => abrir('assistente')}><span className="bola" style={{ color: 'var(--verde)' }}><Icone n="mic" /></span>Assistente</button>
-        <button className="acao" onClick={() => abrir('bot')}><span className="bola"><Icone n="robo" /></span>Robô</button>
-        <button className="acao" onClick={() => abrir('comunidade')}><span className="bola"><Icone n="pessoas" /></span>Comunidade</button>
-        <button className="acao" onClick={() => abrir('jogo')}><span className="bola"><Icone n="robo" /></span>Jogo</button>
+      <div className="atalhos">
+        <button onClick={() => abrir('assistente')}><Icone n="mic" t={18} />Assistente</button>
+        <button onClick={() => abrir('divulgar')}><Icone n="sino" t={18} />Divulgação</button>
+        <button onClick={() => abrir('comunidade')}><Icone n="pessoas" t={18} />Comunidade</button>
+        <button onClick={() => abrir('jogo')}><Icone n="robo" t={18} />Jogo</button>
       </div>
 
       {semKit && (
@@ -72,7 +82,7 @@ export function Inicio() {
         {posicoes && comSaldo.length === 0 && (
           <div className="centro" style={{ padding: '22px 6px' }}>
             <p style={{ margin: 0 }}><b>Sua carteira está vazia</b></p>
-            <p className="suave pequeno">Toque em <b>Receber</b> para colocar dinheiro (Pix ou cripto). <button className="verde" onClick={() => abrir('pix')}>Como colocar dinheiro</button></p>
+            <p className="suave pequeno">Toque em <b>Receber</b> para colocar dinheiro (Pix ou cripto). <button className="link" onClick={() => abrir('pix')}>Como colocar dinheiro</button></p>
           </div>
         )}
         {comSaldo.map((p) => <LinhaPosicao key={p.moeda.chave} p={p} esconder={esconder} fmt={fmt} onClick={() => abrir('ativo', p)} />)}
@@ -114,7 +124,7 @@ export function Ativo({ p }: { p: Posicao }) {
         <div style={{ display: 'inline-block' }}><Logo simbolo={p.moeda.simbolo} img={p.moeda.icone} rede={p.moeda.rede} t={64} /></div>
         <div className="valor" style={{ fontSize: 34, fontWeight: 800, marginTop: 10 }}>{esconder ? oculto : brl(p.valorBRL)}</div>
         <div className="suave">{esconder ? oculto : `${num(p.qtd, 8)} ${p.moeda.simbolo}`}</div>
-        {p.precoBRL > 0 && <div className="pequeno suave" style={{ marginTop: 6 }}>1 {p.moeda.simbolo} = {brl(p.precoBRL)} <span className={(p.variacao ?? 0) >= 0 ? 'verde' : 'vermelho'}>{pct(p.variacao)}</span></div>}
+        {p.precoBRL > 0 && <div className="pequeno suave" style={{ marginTop: 6 }}>1 {p.moeda.simbolo} = {brl(p.precoBRL)} <span className={(p.variacao ?? 0) >= 0 ? 'alta' : 'vermelho'}>{pct(p.variacao)}</span></div>}
       </div>
       <div className="acoes" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
         <button className="acao principal" onClick={() => abrir('receber', p.moeda)}><span className="bola"><Icone n="receber" /></span>Receber</button>
@@ -149,7 +159,7 @@ function Historico({ rede }: { rede?: string }) {
             <Icone n="externo" t={18} />
           </a>
         ))}
-        {explorer && <a className="item" href={explorer} target="_blank" rel="noreferrer" style={{ color: 'var(--verde)', textDecoration: 'none' }}>Ver tudo (inclusive o que recebi) no explorador <Icone n="externo" t={16} /></a>}
+        {explorer && <a className="item" href={explorer} target="_blank" rel="noreferrer" style={{ color: 'var(--acento-texto)', textDecoration: 'none' }}>Ver tudo (inclusive o que recebi) no explorador <Icone n="externo" t={16} /></a>}
       </div>
     </>
   );
@@ -299,13 +309,13 @@ export function Enviar({ moeda, paraInicial = '' }: { moeda?: Moeda; paraInicial
   if (feito)
     return (
       <div className="tela sem-menu centro">
-        <div style={{ margin: '60px auto 20px', width: 100, height: 100, borderRadius: 50, background: 'var(--verde-escuro)', display: 'grid', placeItems: 'center' }}><Icone n="check" t={56} cor="var(--verde)" g={3} /></div>
+        <div style={{ margin: '60px auto 20px', width: 100, height: 100, borderRadius: 50, background: 'var(--alta-tinta)', display: 'grid', placeItems: 'center' }}><Icone n="check" t={56} cor="var(--alta)" g={3} /></div>
         <h1>Enviado!</h1>
         <p className="suave">{num(deUnidades(rev!.unidades, m.decimais), 8)} {m.simbolo} a caminho. {m.rede === 'btc' ? 'No Bitcoin a confirmação leva de 10 a 60 minutos.' : 'Em instantes chega lá.'}</p>
         <a className="botao secundario" href={`${REDES[m.rede].explorador}/tx/${feito}`} target="_blank" rel="noreferrer">Ver comprovante na blockchain <Icone n="externo" t={18} /></a>
         <button className="botao" onClick={voltar}>Pronto</button>
         {!contatos().some((c) => c.endereco === para.trim()) && (
-          <button className="botao secundario" style={{ background: 'none', color: 'var(--verde)' }} onClick={() => {
+          <button className="botao secundario" style={{ background: 'none', border: 0, color: 'var(--acento-texto)' }} onClick={() => {
             const nome = prompt('Nome para salvar este endereço:');
             if (nome) { salvarContatos([...contatos(), { nome, rede: m.rede, endereco: para.trim() }]); toast('Contato salvo'); }
           }}>Salvar endereço nos contatos</button>
@@ -344,8 +354,8 @@ export function Enviar({ moeda, paraInicial = '' }: { moeda?: Moeda; paraInicial
           <button className="mini" onClick={() => setLendo(true)} aria-label="Ler QR"><Icone n="camera" /></button>
         </div>
         <div style={{ display: 'flex', gap: 14, marginTop: 8 }}>
-          <button className="pequeno verde" onClick={async () => { try { setPara((await navigator.clipboard.readText()).trim()); } catch { toast('Cole segurando no campo'); } }}>Colar</button>
-          {lista.length > 0 && <button className="pequeno verde" onClick={() => setVerContatos(true)}>Meus contatos</button>}
+          <button className="pequeno link" onClick={async () => { try { setPara((await navigator.clipboard.readText()).trim()); } catch { toast('Cole segurando no campo'); } }}>Colar</button>
+          {lista.length > 0 && <button className="pequeno link" onClick={() => setVerContatos(true)}>Meus contatos</button>}
         </div>
       </div>
       <div className="cartao">

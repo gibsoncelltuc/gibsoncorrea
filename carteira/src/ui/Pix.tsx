@@ -102,7 +102,7 @@ export function Cartao() {
       ].map((c) => (
         <div key={c.n} className={'cartao' + (c.melhor ? ' destaque' : '')}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><b>{c.n}</b><span className="chip">{c.b}</span></div>
-          {c.melhor && <div className="verde pequeno" style={{ fontWeight: 700 }}>Recomendado</div>}
+          {c.melhor && <div className="alta pequeno" style={{ fontWeight: 700 }}>Recomendado</div>}
           <div className="linha-info"><span className="suave">Cartão virtual</span><span>{c.v}</span></div>
           <div className="linha-info"><span className="suave">Custo</span><span>{c.t}</span></div>
           <div className="pequeno suave" style={{ marginTop: 6 }}>{c.o}</div>

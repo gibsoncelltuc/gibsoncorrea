@@ -33,7 +33,7 @@ export function Noticias() {
           {n.imagem ? <img src={n.imagem} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <div style={{ width: 92, height: 70, borderRadius: 12, background: 'var(--cartao2)', flexShrink: 0 }} />}
           <div style={{ minWidth: 0 }}>
             <div className="tit">{n.titulo}</div>
-            <div className="pequeno suave" style={{ marginTop: 4 }}>{n.fonte} · {quando(n.data)} · <span className="verde">{n.tema}</span></div>
+            <div className="pequeno suave" style={{ marginTop: 4 }}>{n.fonte} · {quando(n.data)} · <span className="link">{n.tema}</span></div>
           </div>
         </a>
       ))}

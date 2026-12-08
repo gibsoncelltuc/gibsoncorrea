@@ -51,19 +51,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
+- beacdc9 Scalp: não compra a queda de moeda que já mais que dobrou; posição órfã fecha pelo preço de mercado; demo volta sozinho quando a máquina reinicia
+- 527ba7f Scalp com funil de decisão e temperatura do mercado; taxa de operação do app; robô do Telegram; campanha de divulgação com piloto automático
+- 3e78a03 atualiza notas de recuperação
+- d7575c2 Scalp: teste de regras ganha entrada 'reta final' (perto de ir para a corretora)
 - 8930213 Vyx Scalp: radar de lançamentos da pump.fun ao vivo (rede Solana + PumpPortal), analista de projeto (redes, criador, contrato, carteiras) e operador de scalp com 3 estilos em demo, modo real com limites, servidor 24 h, gravador e teste de regras
-- 914745f atualiza notas de recuperação e relatório parcial da noite
-- de33dae Super app: assistente de voz (local + Claude), robô em contas demo com configuração campeã por mercado, otimizador walk-forward, lançamento de token no pump.fun/bonk.fun, comunidade Nostr e guia de cartão
-- e09d7be atualiza notas de recuperação de sessão
-- 36b9863 IA Vyx de memecoins, fábrica de token próprio, jogo Caça-Moedas, navegador anti-golpe e raio-X de privacidade
-
-**In-progress files (1):**
-- carteira/testes/scalp-backtest.mts
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 03:32:29 UTC
+**Hook generated:** 2026-12-08 10:39:03 UTC
 <!-- post-compact-recovery-end -->

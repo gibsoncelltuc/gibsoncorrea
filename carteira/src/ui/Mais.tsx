@@ -20,28 +20,39 @@ export function Mais() {
   return (
     <div className="tela">
       <Topo titulo="Mais" />
+      <h2>Ganhar dinheiro</h2>
+      <div className="cartao" style={{ padding: '4px 14px' }}>
+        <Linha i="grafico" t="Vyx Scalp" s="Caça lançamentos de memecoin e faz scalp 24 h" onClick={() => abrir('scalp')} />
+        <Linha i="fogo" t="IA Vyx: caçar memecoins" s="Levantamento ao vivo e ponto de entrada" onClick={() => abrir('vyx')} />
+        <Linha i="carteira" t="Ganhar com taxas" s="Taxa de operação do app e robô do Telegram" onClick={() => abrir('taxas')} />
+        <Linha i="robo" t="Robô em conta demo" s="US$ 1 mil, 5 mil e 10 mil por mercado" onClick={() => abrir('bot')} />
+        <Linha i="troca" t="Radar de arbitragem" s="Diferença de preço entre corretoras" onClick={() => abrir('arbitragem')} />
+      </div>
+      <h2>Sua moeda</h2>
+      <div className="cartao" style={{ padding: '4px 14px' }}>
+        <Linha i="compartilhar" t="Lançar token" s="Simular ou lançar no pump.fun / bonk.fun" onClick={() => abrir('lancar')} />
+        <Linha i="cartao" t="Meu token" s="Criar e gerenciar a sua moeda" onClick={() => abrir('meutoken')} />
+        <Linha i="sino" t="Divulgação" s="Campanha pronta, perfis e postagem automática" onClick={() => abrir('divulgar')} />
+        <Linha i="pessoas" t="Comunidade" s="Divulgar e mural descentralizado" onClick={() => abrir('comunidade')} />
+        <Linha i="robo" t="Jogo Caça-Moedas" s="Prêmios pagos na sua moeda" onClick={() => abrir('jogo')} />
+      </div>
+      <h2>Dinheiro do dia a dia</h2>
+      <div className="cartao" style={{ padding: '4px 14px' }}>
+        <Linha i="pix" t="Pix ↔ cripto" s="Colocar e tirar dinheiro em reais" onClick={() => abrir('pix')} />
+        <Linha i="pix" t="Parceiro do Pix" s="Quem liquida seus pagamentos Pix" onClick={() => abrir('parceiro')} />
+        <Linha i="troca" t="Trocar moedas" s="Swap e ordem limite" onClick={() => abrir('trocar')} />
+        <Linha i="cartao" t="Cartão para gastar" s="Usar cripto em compras" onClick={() => abrir('cartao')} />
+        <Linha i="pessoas" t="Contatos" s="Endereços salvos" onClick={() => abrir('contatos')} />
+        <Linha i="mic" t="Assistente de investimento" s="Converse por voz sobre o mercado" onClick={() => abrir('assistente')} />
+        <Linha i="jornal" t="Notícias" s="O que está mexendo com o mercado" onClick={() => abrir('noticias')} />
+      </div>
+      <h2>Segurança</h2>
       <div className="cartao" style={{ padding: '4px 14px' }}>
         <Linha i="escudo" t="Segurança" s="Rosto/digital, código de 6 dígitos, senha" onClick={() => abrir('seguranca')} />
         <Linha i="chave" t="Recuperação" s="12 palavras e frase da memória" onClick={() => abrir('recuperacao')} />
-        <Linha i="pessoas" t="Contatos" s="Endereços salvos" onClick={() => abrir('contatos')} />
-        <Linha i="pix" t="Parceiro do Pix" s="Quem liquida seus pagamentos Pix" onClick={() => abrir('parceiro')} />
-        <Linha i="troca" t="Trocar moedas" s="Swap e ordem limite" onClick={() => abrir('trocar')} />
-        <Linha i="jornal" t="Notícias" onClick={() => abrir('noticias')} />
-        <Linha i="grafico" t="Vyx Scalp" s="Caça lançamentos de memecoin e faz scalp 24 h" onClick={() => abrir('scalp')} />
-        <Linha i="mic" t="Assistente de investimento" s="Converse por voz sobre o mercado" onClick={() => abrir('assistente')} />
-        <Linha i="grafico" t="Robô em conta demo" s="US$ 1 mil, 5 mil e 10 mil por mercado" onClick={() => abrir('bot')} />
-        <Linha i="fogo" t="Lançar token" s="Simular ou lançar no pump.fun / bonk.fun" onClick={() => abrir('lancar')} />
-        <Linha i="compartilhar" t="Divulgação" s="Campanha pronta, perfis e postagem automática" onClick={() => abrir('divulgar')} />
-        <Linha i="grafico" t="Ganhar com taxas" s="Taxa de operação do app e robô do Telegram" onClick={() => abrir('taxas')} />
-        <Linha i="pessoas" t="Comunidade" s="Divulgar e mural descentralizado" onClick={() => abrir('comunidade')} />
-        <Linha i="fogo" t="IA Vyx: caçar memecoins" s="Levantamento ao vivo e ponto de entrada" onClick={() => abrir('vyx')} />
-        <Linha i="cartao" t="Meu token" s="Criar e gerenciar a sua moeda" onClick={() => abrir('meutoken')} />
-        <Linha i="robo" t="Jogo Caça-Moedas" s="Prêmios pagos na sua moeda" onClick={() => abrir('jogo')} />
         <Linha i="escudo" t="Navegador e privacidade" s="Redes sociais, Web3, anti-golpe, VPN" onClick={() => abrir('privacidade')} />
-        <Linha i="robo" t="Radar de arbitragem" onClick={() => abrir('arbitragem')} />
-        <Linha i="cartao" t="Cartão para gastar" onClick={() => abrir('cartao')} />
-        <Linha i="pix" t="Pix ↔ cripto" onClick={() => abrir('pix')} />
       </div>
+      <h2>App</h2>
       <div className="cartao" style={{ padding: '4px 14px' }}>
         <Linha i="baixar" t="Instalar no celular e no computador" onClick={() => abrir('instalar')} />
         <Linha i="info" t="Como o Vortyx protege você" onClick={() => abrir('sobre')} />
@@ -145,7 +156,7 @@ export function Seguranca() {
           <li>Digite o código que aparecer.</li>
         </ol>
         {novo && <QR texto={linkApp(novo, sessao.dados.nome)} />}
-        {novo && <button className="pequeno verde" style={{ display: 'block', margin: '0 auto 12px' }} onClick={() => copiar(novo, 'Chave copiada')}>Copiar chave (para digitar no app)</button>}
+        {novo && <button className="pequeno link" style={{ display: 'block', margin: '0 auto 12px' }} onClick={() => copiar(novo, 'Chave copiada')}>Copiar chave (para digitar no app)</button>}
         <input className="valor-grande" inputMode="numeric" maxLength={6} value={cod} onChange={(e) => setCod(e.target.value.replace(/\D/g, ''))} placeholder="000000" />
         <button className="botao" disabled={cod.length !== 6} onClick={ativarTotp}>Ativar</button>
         <p className="pequeno suave">Se perder o autenticador, você entra com as 12 palavras ou o kit em outro aparelho e desliga o código.</p>

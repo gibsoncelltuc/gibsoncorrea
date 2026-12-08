@@ -65,7 +65,7 @@ export function Divulgar() {
             <button key={p.id} className="cartao" style={{ display: 'block', width: '100%', textAlign: 'left', margin: '0 0 8px' }} onClick={() => setVer(p)}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><b>{p.titulo}</b><span className="pequeno suave" style={{ whiteSpace: 'nowrap' }}>{e.lancamento ? data(quando(p, e.lancamento)) : `dia ${p.dia > 0 ? '+' : ''}${p.dia}, ${p.hora}h`}</span></div>
               <div className="pequeno suave" style={{ marginTop: 4 }}>{p.curto.slice(0, 110)}…</div>
-              {ft.length > 0 && <div className="pequeno" style={{ marginTop: 4, color: 'var(--verde)' }}>✓ publicado em {ft.join(', ')}</div>}
+              {ft.length > 0 && <div className="pequeno" style={{ marginTop: 4, color: 'var(--alta)' }}>✓ publicado em {ft.join(', ')}</div>}
             </button>); })}
         </div>)}
       </>}

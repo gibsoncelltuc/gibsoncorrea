@@ -97,9 +97,9 @@ export function Arbitragem() {
 
       <div className="cartao">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Icone n="robo" cor={robo ? 'var(--verde)' : 'var(--suave)'} />
+          <Icone n="robo" cor={robo ? 'var(--acento-texto)' : 'var(--suave)'} />
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 700 }}>Robô vigia {robo && <span className="verde pequeno">· ligado</span>}</div>
+            <div style={{ fontWeight: 700 }}>Robô vigia {robo && <span className="alta pequeno">· ligado</span>}</div>
             <div className="pequeno suave">Lê 5 corretoras a cada 8 segundos e apita quando o lucro, já sem as taxas, passar de {fmtPct(limiar)}.</div>
           </div>
           <Interruptor ligado={robo} mudar={setRobo} />
@@ -122,7 +122,7 @@ export function Arbitragem() {
       {leitura && melhor && (
         <div className={'cartao ' + (melhor.lucro > 0 ? 'ok' : 'perigo')}>
           <div className="pequeno suave">Melhor oportunidade agora</div>
-          <div style={{ fontSize: 26, fontWeight: 800 }} className={melhor.lucro > 0 ? 'verde' : 'vermelho'}>
+          <div style={{ fontSize: 26, fontWeight: 800 }} className={melhor.lucro > 0 ? 'alta' : 'vermelho'}>
             {melhor.lucro > 0 ? '+' : '−'}{real(melhor, Math.abs(melhor.lucro))} <span style={{ fontSize: 16 }}>({fmtPct(melhor.lucroPct)})</span>
           </div>
           <div className="pequeno">{melhor.par}: compra na {NOMES[melhor.compraEm]}, vende na {NOMES[melhor.vendeEm]}</div>
@@ -138,11 +138,11 @@ export function Arbitragem() {
             <div key={o.par} className="cartao">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                 <b>{o.par.replace('/USD', '/dólar')}</b>
-                <b className={o.lucro > 0 ? 'verde' : 'vermelho'}>{o.lucro > 0 ? '+' : '−'}{real(o, Math.abs(o.lucro))} · {fmtPct(o.lucroPct)}</b>
+                <b className={o.lucro > 0 ? 'alta' : 'vermelho'}>{o.lucro > 0 ? '+' : '−'}{real(o, Math.abs(o.lucro))} · {fmtPct(o.lucroPct)}</b>
               </div>
               <div className="linha-info"><span className="suave">Compra na {NOMES[o.compraEm]}</span><span>{fmt(o, o.precoCompra)}</span></div>
               <div className="linha-info"><span className="suave">Vende na {NOMES[o.vendeEm]}</span><span>{fmt(o, o.precoVenda)}</span></div>
-              <div className="linha-info"><span className="suave">Diferença de preço</span><span className={o.brutoPct > 0 ? 'verde' : 'vermelho'}>{fmtPct(o.brutoPct)}</span></div>
+              <div className="linha-info"><span className="suave">Diferença de preço</span><span className={o.brutoPct > 0 ? 'alta' : 'vermelho'}>{fmtPct(o.brutoPct)}</span></div>
               <div className="linha-info"><span className="suave">Taxas + transferência</span><span className="vermelho">−{real(o, o.custos)}</span></div>
               {o.limitado != null && <div className="pequeno suave" style={{ marginTop: 6 }}>⚠️ No melhor preço só tem {o.limitado.toLocaleString('pt-BR', { maximumFractionDigits: 6 })} {o.par.split('/')[0]} (≈ {real(o, o.limitado * o.precoCompra)}). Acima disso o preço piora.</div>}
               {o.lucro > 0 && (
@@ -155,7 +155,7 @@ export function Arbitragem() {
           ))}
           <p className="pequeno suave centro">
             Fontes: {(Object.keys(NOMES) as Fonte[]).map((f) => NOMES[f] + (leitura.falhas.includes(f) ? ' (fora do ar)' : '')).join(' · ')}<br />
-            Atualizado às {new Date(leitura.t).toLocaleTimeString('pt-BR')} · <button onClick={ler} style={{ color: 'var(--verde)', fontWeight: 700 }}>atualizar</button>
+            Atualizado às {new Date(leitura.t).toLocaleTimeString('pt-BR')} · <button onClick={ler} style={{ color: 'var(--acento-texto)', fontWeight: 700 }}>atualizar</button>
           </p>
         </>
       )}

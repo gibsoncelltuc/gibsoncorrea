@@ -101,13 +101,13 @@ export function RoboSolana() {
 
       <div className="cartao">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-          <Icone n="busca" cor={vigiando ? 'var(--verde)' : 'var(--suave)'} />
+          <Icone n="busca" cor={vigiando ? 'var(--acento-texto)' : 'var(--suave)'} />
           <div style={{ flex: 1 }}><b>Procurar oportunidades</b><div className="pequeno suave">{TOKENS.length} moedas × 7 corretoras da Solana, uma moeda a cada 4 s</div></div>
           <Interruptor ligado={vigiando} mudar={(x) => { setVigiando(x); if (!x) setAuto(false); }} />
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Icone n="robo" cor={auto ? 'var(--verde)' : 'var(--suave)'} />
-          <div style={{ flex: 1 }}><b>Executar sozinho {auto && <span className="verde pequeno">· ligado</span>}</b><div className="pequeno suave">Quando o lucro passar de US$ {lucroMin.toLocaleString('pt-BR')}. Máximo de {MAX_POR_HORA} por hora; pausa após 3 recusas.</div></div>
+          <Icone n="robo" cor={auto ? 'var(--acento-texto)' : 'var(--suave)'} />
+          <div style={{ flex: 1 }}><b>Executar sozinho {auto && <span className="alta pequeno">· ligado</span>}</b><div className="pequeno suave">Quando o lucro passar de US$ {lucroMin.toLocaleString('pt-BR')}. Máximo de {MAX_POR_HORA} por hora; pausa após 3 recusas.</div></div>
           <Interruptor ligado={auto} mudar={ligarAuto} />
         </div>
         {vigiando && <p className="pequeno suave" style={{ marginBottom: 0, marginTop: 10 }}>{voltas} consultas{Date.now() < esperarAte ? ' · Jupiter pediu uma pausa, retomando…' : ''}{executando ? ' · executando…' : ''}. A tela fica ligada e o app não tranca enquanto procura.</p>}
@@ -116,7 +116,7 @@ export function RoboSolana() {
       {melhor && (
         <div className={'cartao ' + (melhor.lucro >= lucroMin ? 'ok' : 'perigo')}>
           <div className="pequeno suave">Melhor agora</div>
-          <div style={{ fontSize: 24, fontWeight: 800 }} className={melhor.lucro > 0 ? 'verde' : 'vermelho'}>{us(melhor.lucro)} <span style={{ fontSize: 15 }}>({pct(melhor.lucroPct)})</span></div>
+          <div style={{ fontSize: 24, fontWeight: 800 }} className={melhor.lucro > 0 ? 'alta' : 'vermelho'}>{us(melhor.lucro)} <span style={{ fontSize: 15 }}>({pct(melhor.lucroPct)})</span></div>
           <div className="pequeno">{melhor.token.simbolo}: compra na {melhor.compraDex}, vende na {melhor.vendeDex} · ≈ {(melhor.lucro * dolar).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
           {melhor.lucro >= lucroMin && !auto && <button className="botao" style={{ marginTop: 10 }} disabled={executando || semSaldo} onClick={async () => { if (await confirmar(`Executar ${melhor.token.simbolo}: lucro mínimo garantido de US$ ${lucroMin}`)) tentar(melhor, false); }}>{executando ? <span className="carregando" /> : 'Executar com proteção'}</button>}
         </div>
@@ -130,7 +130,7 @@ export function RoboSolana() {
             return (
               <div key={t.simbolo} className="linha-info">
                 <span><b>{t.simbolo}</b> <span className="suave pequeno">{c ? `${c.compraDex} → ${c.vendeDex}` : 'só 1 corretora, sem comparação'}</span></span>
-                {c && <span className={c.lucro > 0 ? 'verde' : 'vermelho'}>{pct(c.lucroPct)}</span>}
+                {c && <span className={c.lucro > 0 ? 'alta' : 'vermelho'}>{pct(c.lucroPct)}</span>}
               </div>
             );
           })}
@@ -139,12 +139,12 @@ export function RoboSolana() {
 
       <h2>Diário do robô</h2>
       <div className="cartao pequeno">
-        <div className="linha-info"><span className="suave">Lucro realizado</span><b className={lucroTotal > 0 ? 'verde' : ''}>{us(lucroTotal)}</b></div>
+        <div className="linha-info"><span className="suave">Lucro realizado</span><b className={lucroTotal > 0 ? 'alta' : ''}>{us(lucroTotal)}</b></div>
         <div className="linha-info"><span className="suave">Recusas que cobraram taxa de rede</span><span>{taxasPagas} (≈ US$ {(taxasPagas * 0.002).toFixed(3)})</span></div>
         {registros.slice(0, 15).map((r) => (
           <div key={r.t} className="linha-info">
             <span>{new Date(r.t).toLocaleTimeString('pt-BR')} · {r.token} <span className="suave">{r.ok ? 'lucro' : r.motivo}</span></span>
-            {r.assinatura ? <a href={`https://solscan.io/tx/${r.assinatura}`} target="_blank" rel="noreferrer" className={r.ok ? 'verde' : 'suave'}>{r.ok ? us(r.lucro) : 'ver'}</a> : <span className="suave">—</span>}
+            {r.assinatura ? <a href={`https://solscan.io/tx/${r.assinatura}`} target="_blank" rel="noreferrer" className={r.ok ? 'alta' : 'suave'}>{r.ok ? us(r.lucro) : 'ver'}</a> : <span className="suave">—</span>}
           </div>
         ))}
         {!registros.length && <p className="suave" style={{ margin: '8px 0 0' }}>Nenhuma operação ainda.</p>}

@@ -55,7 +55,7 @@ export function Jogo() {
           objs.splice(i, 1);
           if (o.tipo === 'moeda' || o.tipo === 'ouro') {
             combo++; const ganho = (o.tipo === 'ouro' ? 50 : 10) * (1 + Math.floor(combo / 10)); pts += ganho; brilho = 1;
-            textos.push({ x: o.x, y: o.y, s: '+' + ganho, a: 1, cor: o.tipo === 'ouro' ? '#f5c542' : '#2ee59d' });
+            textos.push({ x: o.x, y: o.y, s: '+' + ganho, a: 1, cor: o.tipo === 'ouro' ? '#f5c542' : '#3dd9eb' });
             navigator.vibrate?.(8);
           } else {
             vidas--; combo = 0; dano = 1; navigator.vibrate?.(120);
@@ -65,16 +65,16 @@ export function Jogo() {
         } else if (o.y > H + 30) { objs.splice(i, 1); if (o.tipo === 'moeda') combo = 0; }
       }
       // desenho
-      g.fillStyle = '#060b14'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#0e0b1f'; g.fillRect(0, 0, W, H);
       g.strokeStyle = 'rgba(46,229,157,.07)'; g.lineWidth = 1;
       for (let y = (tempo * 40) % 40; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
       if (dano > 0) { g.fillStyle = `rgba(255,84,112,${dano * 0.25})`; g.fillRect(0, 0, W, H); dano -= dt * 3; }
       for (const o of objs) {
         if (o.tipo === 'moeda' || o.tipo === 'ouro') {
           const gr = g.createRadialGradient(o.x - 4, o.y - 4, 2, o.x, o.y, o.r);
-          gr.addColorStop(0, o.tipo === 'ouro' ? '#fff2b0' : '#b8ffe2'); gr.addColorStop(1, o.tipo === 'ouro' ? '#d4a017' : '#12a86f');
+          gr.addColorStop(0, o.tipo === 'ouro' ? '#fff2b0' : '#d3f7fc'); gr.addColorStop(1, o.tipo === 'ouro' ? '#d4a017' : '#6e4ef2');
           g.fillStyle = gr; g.beginPath(); g.arc(o.x, o.y, o.r, 0, 7); g.fill();
-          g.fillStyle = '#04140d'; g.font = 'bold 9px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.tipo === 'ouro' ? 'x5' : simbolo.slice(0, 4), o.x, o.y + 0.5);
+          g.fillStyle = '#0e0b1f'; g.font = 'bold 9px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.tipo === 'ouro' ? 'x5' : simbolo.slice(0, 4), o.x, o.y + 0.5);
         } else if (o.tipo === 'rug') {
           g.fillStyle = '#ff5470'; g.beginPath(); g.arc(o.x, o.y, o.r, 0, 7); g.fill();
           g.strokeStyle = '#ffd0d8'; g.lineWidth = 2; g.beginPath(); g.moveTo(o.x + 8, o.y - 10); g.lineTo(o.x + 13, o.y - 17); g.stroke();
@@ -85,8 +85,8 @@ export function Jogo() {
       }
       // jogador: carteira-foguete
       g.save(); g.translate(px, py);
-      g.shadowColor = brilho > 0 ? '#2ee59d' : 'transparent'; g.shadowBlur = 24 * brilho; brilho = Math.max(0, brilho - dt * 4);
-      g.fillStyle = '#2ee59d'; g.beginPath(); g.moveTo(0, -22); g.lineTo(22, 14); g.lineTo(0, 6); g.lineTo(-22, 14); g.closePath(); g.fill();
+      g.shadowColor = brilho > 0 ? '#3dd9eb' : 'transparent'; g.shadowBlur = 24 * brilho; brilho = Math.max(0, brilho - dt * 4);
+      g.fillStyle = '#3dd9eb'; g.beginPath(); g.moveTo(0, -22); g.lineTo(22, 14); g.lineTo(0, 6); g.lineTo(-22, 14); g.closePath(); g.fill();
       g.shadowBlur = 0; g.fillStyle = '#f5c542'; g.beginPath(); g.moveTo(-8, 12); g.lineTo(0, 24 + Math.random() * 8); g.lineTo(8, 12); g.fill();
       g.restore();
       for (let i = textos.length - 1; i >= 0; i--) {
@@ -94,7 +94,7 @@ export function Jogo() {
         g.globalAlpha = x.a; g.fillStyle = x.cor; g.font = 'bold 18px system-ui'; g.textAlign = 'center'; g.fillText(x.s, x.x, x.y); g.globalAlpha = 1;
       }
       g.fillStyle = '#fff'; g.font = 'bold 22px system-ui'; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(String(pts), 14, 12);
-      g.font = '13px system-ui'; g.fillStyle = '#9fb0c8'; g.fillText(`combo ${combo}  ·  nível ${nivel.toFixed(1)}`, 14, 40);
+      g.font = '13px system-ui'; g.fillStyle = '#a29dc6'; g.fillText(`combo ${combo}  ·  nível ${nivel.toFixed(1)}`, 14, 40);
       g.textAlign = 'right'; g.font = '20px system-ui'; g.fillStyle = '#ff5470'; g.fillText('♥'.repeat(Math.max(0, vidas)), W - 14, 12);
       setPontos(pts);
       if (fim) { setEstado('fim'); return; }
@@ -120,9 +120,9 @@ export function Jogo() {
 
   if (estado === 'jogando') {
     return (
-      <div style={{ position: 'fixed', inset: 0, background: '#060b14', zIndex: 50 }}>
+      <div style={{ position: 'fixed', inset: 0, background: '#0e0b1f', zIndex: 50 }}>
         <canvas ref={tela} style={{ width: '100%', height: '100%', touchAction: 'none', display: 'block' }} />
-        <button onClick={() => setEstado('fim')} style={{ position: 'absolute', top: 'calc(14px + env(safe-area-inset-top))', left: '50%', transform: 'translateX(-50%)', color: '#9fb0c8', padding: '6px 14px', borderRadius: 14, background: 'rgba(255,255,255,.06)' }} className="pequeno">Parar</button>
+        <button onClick={() => setEstado('fim')} style={{ position: 'absolute', top: 'calc(14px + env(safe-area-inset-top))', left: '50%', transform: 'translateX(-50%)', color: '#a29dc6', padding: '6px 14px', borderRadius: 14, background: 'rgba(255,255,255,.06)' }} className="pequeno">Parar</button>
       </div>
     );
   }

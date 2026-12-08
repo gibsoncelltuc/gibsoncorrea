@@ -46,9 +46,9 @@ export function Boas({ pronto }: { pronto: (s: Sessao) => void }) {
           <p className="suave">Seu dinheiro em cripto. Só você tem a chave.</p>
         </div>
         <div className="cartao">
-          <div className="item" style={{ border: 0 }}><Icone n="escudo" cor="var(--verde)" /><div className="meio">As chaves ficam só neste aparelho, trancadas com criptografia.</div></div>
-          <div className="item" style={{ border: 0 }}><Icone n="digital" cor="var(--verde)" /><div className="meio">Entra com rosto ou digital.</div></div>
-          <div className="item" style={{ border: 0 }}><Icone n="chave" cor="var(--verde)" /><div className="meio">12 palavras + frase da memória para recuperar.</div></div>
+          <div className="item" style={{ border: 0 }}><Icone n="escudo" cor="var(--acento-texto)" /><div className="meio">As chaves ficam só neste aparelho, trancadas com criptografia.</div></div>
+          <div className="item" style={{ border: 0 }}><Icone n="digital" cor="var(--acento-texto)" /><div className="meio">Entra com rosto ou digital.</div></div>
+          <div className="item" style={{ border: 0 }}><Icone n="chave" cor="var(--acento-texto)" /><div className="meio">12 palavras + frase da memória para recuperar.</div></div>
         </div>
         <button className="botao" style={{ marginTop: 18 }} onClick={() => { setOrigem('nova'); setPasso('senha'); }}>Criar minha carteira</button>
         <button className="botao secundario" onClick={() => { setOrigem('importar'); setPasso('importar'); }}>Já tenho 12 palavras</button>
@@ -185,8 +185,8 @@ function AtivarBio({ sessao, pronto }: { sessao: Sessao; pronto: () => void }) {
     <div className="tela sem-menu">
       <Topo titulo="Entrar com rosto ou digital" />
       <div className="centro" style={{ margin: '30px 0' }}>
-        <div style={{ width: 110, height: 110, borderRadius: 36, background: 'var(--verde-escuro)', display: 'inline-grid', placeItems: 'center' }}>
-          <Icone n="digital" t={60} cor="var(--verde)" />
+        <div style={{ width: 110, height: 110, borderRadius: 36, background: 'var(--acento-tinta)', display: 'inline-grid', placeItems: 'center' }}>
+          <Icone n="digital" t={60} cor="var(--acento-texto)" />
         </div>
       </div>
       {tem === null ? <Carregando /> : tem ? (

@@ -199,7 +199,7 @@ export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: str
                 </div>
                 <div className="pequeno suave">{tipoLimite === 'comprar' ? `Comprar ${para?.simbolo ?? ''} quando o preço cair para (dólar)` : `Vender ${de?.simbolo ?? ''} quando o preço chegar em (dólar)`}</div>
                 <input className="valor-grande" inputMode="decimal" value={alvo} onChange={(e) => setAlvo(e.target.value)} placeholder={precoAtualDe ? String(+precoAtualDe.toPrecision(6)) : '0'} />
-                <div className="centro pequeno suave">Agora: {precoAtualDe ? usd(precoAtualDe) : '—'} {alvoNum > 0 && precoAtualDe > 0 && <b className={variacaoAlvo >= 0 ? 'verde' : 'vermelho'}>({variacaoAlvo >= 0 ? '+' : ''}{variacaoAlvo.toFixed(1)}%)</b>}</div>
+                <div className="centro pequeno suave">Agora: {precoAtualDe ? usd(precoAtualDe) : '—'} {alvoNum > 0 && precoAtualDe > 0 && <b className={variacaoAlvo >= 0 ? 'alta' : 'vermelho'}>({variacaoAlvo >= 0 ? '+' : ''}{variacaoAlvo.toFixed(1)}%)</b>}</div>
                 <div className="chips" style={{ justifyContent: 'center', marginTop: 10 }}>
                   {(tipoLimite === 'comprar' ? [-5, -10, -15, -20, -30] : [5, 10, 25, 50, 100]).map((p) => <button key={p} className="chip" onClick={() => setAlvo(String(+(precoAtualDe * (1 + p / 100)).toPrecision(6)))}>{p > 0 ? '+' : ''}{p}%</button>)}
                 </div>
@@ -252,7 +252,7 @@ function EscolherToken({ aberto, fechar, escolher, meus }: { aberto: boolean; fe
         return (
           <button key={i.id} className="item" onClick={() => { escolher(deInfo(i)); fechar(); setQ(''); }}>
             <Logo simbolo={i.symbol} img={i.icon} />
-            <div className="meio"><div className="nome">{i.symbol} {i.isVerified && <Icone n="check" t={14} cor="var(--verde)" />}</div><div className="sub">{i.name}</div></div>
+            <div className="meio"><div className="nome">{i.symbol} {i.isVerified && <Icone n="check" t={14} cor="var(--alta)" />}</div><div className="sub">{i.name}</div></div>
             <span className="pequeno" style={{ color: r.cor }}>risco {r.nivel.toLowerCase()}</span>
           </button>
         );

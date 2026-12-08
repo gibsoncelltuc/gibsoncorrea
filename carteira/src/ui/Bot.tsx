@@ -50,7 +50,7 @@ export function Bot() {
       <div className="cartao destaque">
         <div className="pequeno suave">Dinheiro de mentira, preços de verdade{roboLigado() ? ' · robô rodando a cada 30 s' : ''}</div>
         <div style={{ fontSize: 28, fontWeight: 800 }}>{usd(total)}</div>
-        {inicial > 0 && <div className={total >= inicial ? 'verde' : 'vermelho'}>{pct(total / inicial - 1)} desde o início ({usd(total - inicial)})</div>}
+        {inicial > 0 && <div className={total >= inicial ? 'alta' : 'vermelho'}>{pct(total / inicial - 1)} desde o início ({usd(total - inicial)})</div>}
         <div className="pequeno suave" style={{ marginTop: 6 }}>O robô roda enquanto o app estiver aberto. Se uma conta perder metade, ele troca sozinho para a próxima melhor configuração e recomeça.</div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
@@ -77,9 +77,9 @@ export function Bot() {
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginTop: 8 }}>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 20, fontWeight: 800 }}>{usd(r.valor)}</div>
-                <div className="pequeno"><span className={r.retorno >= 0 ? 'verde' : 'vermelho'}>{pct(r.retorno)}</span> · {r.ops} operações · acerto {(r.acerto * 100).toFixed(0)}% · {r.abertas} abertas</div>
+                <div className="pequeno"><span className={r.retorno >= 0 ? 'alta' : 'vermelho'}>{pct(r.retorno)}</span> · {r.ops} operações · acerto {(r.acerto * 100).toFixed(0)}% · {r.abertas} abertas</div>
               </div>
-              {c.curva.length > 2 && <div style={{ width: 90 }}><Sparkline dados={c.curva.map((x) => x[1])} cor={r.retorno >= 0 ? 'var(--verde)' : 'var(--vermelho)'} /></div>}
+              {c.curva.length > 2 && <div style={{ width: 90 }}><Sparkline dados={c.curva.map((x) => x[1])} cor={r.retorno >= 0 ? '#3dd9eb' : '#ff5d7a'} /></div>}
             </div>
             {c.erro && <div className="pequeno vermelho" style={{ marginTop: 4 }}>{c.erro}</div>}
           </button>
@@ -89,9 +89,9 @@ export function Bot() {
       <Folha aberta={criar} fechar={() => setCriar(false)} titulo="Nova conta demo">
         <div className="campo"><label>Mercado</label>
           <div style={{ display: 'grid', gap: 8 }}>{MERCADOS.map((m) => (
-            <button key={m.m} className="cartao" style={{ margin: 0, textAlign: 'left', border: mercado === m.m ? '1px solid var(--verde)' : undefined }} onClick={() => setMercado(m.m)}>
+            <button key={m.m} className="cartao" style={{ margin: 0, textAlign: 'left', border: mercado === m.m ? '1px solid var(--acento)' : undefined }} onClick={() => setMercado(m.m)}>
               <b>{m.nome}</b> <span className="pequeno suave">· {m.desc}</span>
-              {PRESETS[m.m] && <div className="pequeno suave">Teste fora da amostra: <span className={PRESETS[m.m]!.fora >= 0 ? 'verde' : 'vermelho'}>{pct(PRESETS[m.m]!.fora)}</span> em {Math.round(PRESETS[m.m]!.dias * 0.3)} dias</div>}
+              {PRESETS[m.m] && <div className="pequeno suave">Teste fora da amostra: <span className={PRESETS[m.m]!.fora >= 0 ? 'alta' : 'vermelho'}>{pct(PRESETS[m.m]!.fora)}</span> em {Math.round(PRESETS[m.m]!.dias * 0.3)} dias</div>}
             </button>))}</div>
         </div>
         <div className="campo"><label>Valor da conta</label>
@@ -108,17 +108,17 @@ export function Bot() {
               <div className="pequeno suave">Configuração: {nomeParams(c.params)}</div>
               <div className="linha-info"><span className="suave">Valor</span><b>{usd(r.valor)} ({pct(r.retorno)})</b></div>
               <div className="linha-info"><span className="suave">Operações / acerto</span><b>{r.ops} / {(r.acerto * 100).toFixed(0)}%</b></div>
-              {r.melhor && <div className="linha-info"><span className="suave">Melhor / pior</span><b><span className="verde">{usd(r.melhor.resultado)}</span> / <span className="vermelho">{usd(r.pior!.resultado)}</span></b></div>}
+              {r.melhor && <div className="linha-info"><span className="suave">Melhor / pior</span><b><span className="alta">{usd(r.melhor.resultado)}</span> / <span className="vermelho">{usd(r.pior!.resultado)}</span></b></div>}
               <h3 style={{ margin: '12px 0 4px' }}>Posições abertas</h3>
               {!Object.keys(c.pos).length && <div className="pequeno suave">Nenhuma agora; esperando sinal.</div>}
               {Object.entries(c.pos).map(([k, p]) => {
                 const atual = c.precos[k] ?? p.preco, res = p.lado * (atual - p.preco) * p.qtd;
-                return <div key={k} className="linha-info"><span>{p.lado === 1 ? 'Compra' : 'Venda'} {k}</span><b className={res >= 0 ? 'verde' : 'vermelho'}>{usd(res)}</b></div>;
+                return <div key={k} className="linha-info"><span>{p.lado === 1 ? 'Compra' : 'Venda'} {k}</span><b className={res >= 0 ? 'alta' : 'vermelho'}>{usd(res)}</b></div>;
               })}
               <h3 style={{ margin: '12px 0 4px' }}>Últimas operações</h3>
               {!c.ops.length && <div className="pequeno suave">Ainda nenhuma.</div>}
               {c.ops.slice(0, 15).map((o, i) => (
-                <div key={i} className="linha-info pequeno"><span>{new Date(o.tOut).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · {o.lado === 1 ? 'C' : 'V'} {o.ativo} · {o.motivo}</span><b className={o.resultado >= 0 ? 'verde' : 'vermelho'}>{usd(o.resultado)}</b></div>
+                <div key={i} className="linha-info pequeno"><span>{new Date(o.tOut).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · {o.lado === 1 ? 'C' : 'V'} {o.ativo} · {o.motivo}</span><b className={o.resultado >= 0 ? 'alta' : 'vermelho'}>{usd(o.resultado)}</b></div>
               ))}
               {!!c.trocas.length && <><h3 style={{ margin: '12px 0 4px' }}>Ajustes automáticos</h3>{c.trocas.map((t) => <div key={t} className="pequeno suave">{t}</div>)}</>}
               <button className="botao secundario" style={{ marginTop: 12 }} onClick={async () => { if (await confirmar('Zerar esta conta demo')) { alterar(c.id, (k) => { k.saldo = k.inicial; k.pos = {}; k.ops = []; k.curva = [[Date.now(), k.inicial]]; k.visto = {}; }); toast('Conta zerada'); } }}>Zerar conta</button>
@@ -138,7 +138,7 @@ export function Bot() {
               {!p ? <div className="pequeno suave">Nenhuma configuração passou nos filtros mínimos.</div> : (
                 <div className="pequeno">
                   <div>Campeã: {p.nome}</div>
-                  <div>Fora da amostra: <b className={p.fora >= 0 ? 'verde' : 'vermelho'}>{pct(p.fora)}</b> · pior queda {pct(-p.maxDD)} · acerto {(p.acerto * 100).toFixed(0)}% · {p.ops} operações</div>
+                  <div>Fora da amostra: <b className={p.fora >= 0 ? 'alta' : 'vermelho'}>{pct(p.fora)}</b> · pior queda {pct(-p.maxDD)} · acerto {(p.acerto * 100).toFixed(0)}% · {p.ops} operações</div>
                   <div className="suave">{p.testadas.toLocaleString('pt-BR')} configurações testadas; {p.quebraram.toLocaleString('pt-BR')} quebraram a conta no treino.</div>
                 </div>
               )}

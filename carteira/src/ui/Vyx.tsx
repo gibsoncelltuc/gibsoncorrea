@@ -3,7 +3,7 @@ import { useApp } from './contexto';
 import { Icone, Logo, Topo, Folha, Carregando, Interruptor, toast } from './comuns';
 import { cacar, analisarUm, buscar, placar, usd, pct, type Analise, type Varredura, type Placar } from '../core/cacador';
 
-const COR = { ENTRAR: 'var(--verde)', OBSERVAR: 'var(--ouro)', EVITAR: 'var(--vermelho)' } as const;
+const COR = { ENTRAR: 'var(--alta)', OBSERVAR: 'var(--ouro)', EVITAR: 'var(--vermelho)' } as const;
 const ROTULO = { ENTRAR: 'ENTRAR', OBSERVAR: 'OBSERVAR', EVITAR: 'EVITAR' } as const;
 const mil = (v: number) => (v >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + ' mi' : v >= 1e3 ? Math.round(v / 1e3) + ' mil' : String(Math.round(v)));
 
@@ -105,7 +105,7 @@ export function Vyx() {
         <>
           <div className="cartao destaque">
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <Icone n="robo" cor={auto ? 'var(--verde)' : 'var(--suave)'} />
+              <Icone n="robo" cor={auto ? 'var(--acento-texto)' : 'var(--suave)'} />
               <div style={{ flex: 1 }}><b>Caçar sozinha</b><div className="pequeno suave">Revarre tudo a cada 2 minutos e avisa quando surgir uma ENTRADA nova.</div></div>
               <Interruptor ligado={auto} mudar={setAuto} />
             </div>
@@ -127,7 +127,7 @@ export function Vyx() {
           <div>
             {msgs.map((m, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: m.de === 'eu' ? 'flex-end' : 'flex-start', marginBottom: 10 }}>
-                <div style={{ maxWidth: '88%', background: m.de === 'eu' ? 'var(--verde)' : 'var(--cartao)', color: m.de === 'eu' ? '#04140d' : 'inherit', padding: '10px 14px', borderRadius: 16, fontSize: 15, lineHeight: 1.4 }}>
+                <div style={{ maxWidth: '88%', background: m.de === 'eu' ? 'var(--acento-fundo)' : 'var(--cartao)', color: m.de === 'eu' ? '#fff' : 'inherit', padding: '10px 14px', borderRadius: 16, fontSize: 15, lineHeight: 1.4 }}>
                   {m.txt}
                   {m.cartoes?.map((a) => <div key={a.par.mint} style={{ marginTop: 8, background: 'var(--fundo)', borderRadius: 12, padding: '2px 10px' }}><Linha a={a} abrir={() => setAberta(a)} /></div>)}
                 </div>
@@ -152,11 +152,11 @@ export function Vyx() {
               <div className={'cartao ' + (pl.mediaPct >= 0 ? 'ok' : 'perigo')}>
                 <div className="pequeno suave">Desde o sinal de entrada</div>
                 <div style={{ fontSize: 26, fontWeight: 800 }}>{pl.positivos} de {pl.total} subiram</div>
-                <div className="pequeno">Resultado médio: <b className={pl.mediaPct >= 0 ? 'verde' : 'vermelho'}>{pct(pl.mediaPct)}</b> (sem stop nem alvo; só preço de agora ÷ preço do sinal)</div>
+                <div className="pequeno">Resultado médio: <b className={pl.mediaPct >= 0 ? 'alta' : 'vermelho'}>{pct(pl.mediaPct)}</b> (sem stop nem alvo; só preço de agora ÷ preço do sinal)</div>
               </div>
               <div className="cartao" style={{ padding: '4px 14px' }}>
                 {pl.itens.map((i) => (
-                  <div key={i.mint + i.t} className="linha-info"><span><b>{i.simbolo}</b> <span className="suave pequeno">{new Date(i.t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · nota {i.nota}</span></span><span className={i.resultado >= 0 ? 'verde' : 'vermelho'}>{pct(i.resultado)}</span></div>
+                  <div key={i.mint + i.t} className="linha-info"><span><b>{i.simbolo}</b> <span className="suave pequeno">{new Date(i.t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · nota {i.nota}</span></span><span className={i.resultado >= 0 ? 'alta' : 'vermelho'}>{pct(i.resultado)}</span></div>
                 ))}
               </div>
             </>
@@ -200,7 +200,7 @@ function Detalhe({ a, fechar }: { a: Analise | null; fechar: () => void }) {
         {a.criterios.map((c) => (
           <div key={c.nome} style={{ marginBottom: 8 }}>
             <div className="pequeno" style={{ display: 'flex', justifyContent: 'space-between' }}><b>{c.nome}</b><span>{c.pontos}/{c.max}</span></div>
-            <div style={{ height: 6, background: 'var(--cartao2)', borderRadius: 3 }}><div style={{ width: `${(c.pontos / c.max) * 100}%`, height: 6, borderRadius: 3, background: c.pontos / c.max > 0.6 ? 'var(--verde)' : c.pontos / c.max > 0.3 ? 'var(--ouro)' : 'var(--vermelho)' }} /></div>
+            <div style={{ height: 6, background: 'var(--cartao2)', borderRadius: 3 }}><div style={{ width: `${(c.pontos / c.max) * 100}%`, height: 6, borderRadius: 3, background: c.pontos / c.max > 0.6 ? 'var(--alta)' : c.pontos / c.max > 0.3 ? 'var(--ouro)' : 'var(--vermelho)' }} /></div>
             <div className="pequeno suave">{c.txt}</div>
           </div>
         ))}
@@ -212,8 +212,8 @@ function Detalhe({ a, fechar }: { a: Analise | null; fechar: () => void }) {
           <b>Plano de operação</b>
           <div className="linha-info"><span className="suave">{p.tipo === 'agora' ? 'Entrada (preço atual)' : 'Entrada no recuo'}</span><b>{usd(p.entrada)}</b></div>
           <div className="linha-info"><span className="suave">Stop (sair se cair)</span><b className="vermelho">{usd(p.stop)}</b></div>
-          <div className="linha-info"><span className="suave">Alvo 1 (realizar metade)</span><b className="verde">{usd(p.alvo1)}</b></div>
-          <div className="linha-info"><span className="suave">Alvo 2</span><b className="verde">{usd(p.alvo2)}</b></div>
+          <div className="linha-info"><span className="suave">Alvo 1 (realizar metade)</span><b className="alta">{usd(p.alvo1)}</b></div>
+          <div className="linha-info"><span className="suave">Alvo 2</span><b className="alta">{usd(p.alvo2)}</b></div>
           <div className="pequeno suave" style={{ marginTop: 6 }}>{p.risco}</div>
         </div>
       )}
