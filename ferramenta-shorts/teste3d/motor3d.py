@@ -94,18 +94,35 @@ def outline_mat(col='#1d1418'):
     _OL[col] = m; return m
 
 # ------------------------------------------------------------------ geometria
+def _torus(bm, R, r, seg, mseg=10):
+    rings = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg; ring = []
+        for j in range(mseg):
+            b = 2 * math.pi * j / mseg; d = R + r * math.cos(b)
+            ring.append(bm.verts.new((d * math.cos(a), d * math.sin(a), r * math.sin(b))))
+        rings.append(ring)
+    for i in range(seg):
+        A, B = rings[i], rings[(i + 1) % seg]
+        for j in range(mseg): bm.faces.new((A[j], B[j], B[(j + 1) % mseg], A[(j + 1) % mseg]))
+
+_UID = 0
 def _prim(kind, segs):
-    if kind == 'sphere': bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=max(6, segs // 2), radius=1)
-    elif kind == 'cyl': bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=1, depth=2, end_fill_type='NOTHING')
-    elif kind == 'cylcap': bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=1, depth=2)
-    elif kind == 'cone': bpy.ops.mesh.primitive_cone_add(vertices=segs, radius1=1, radius2=0, depth=2)
-    elif kind == 'cube': bpy.ops.mesh.primitive_cube_add(size=2)
-    elif kind.startswith('torus'):
-        bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=float(kind.split(':')[1]), major_segments=segs, minor_segments=10)
-    elif kind == 'plane': bpy.ops.mesh.primitive_plane_add(size=2)
+    """primitivas pela API de dados (bpy.ops fica lento com milhares de objetos na cena)"""
+    bm = bmesh.new()
+    if kind == 'sphere': bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=max(6, segs // 2), radius=1)
+    elif kind in ('cyl', 'cylcap'): bmesh.ops.create_cone(bm, cap_ends=(kind == 'cylcap'), cap_tris=False, segments=segs, radius1=1, radius2=1, depth=2)
+    elif kind == 'cone': bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=1, radius2=0, depth=2)
+    elif kind == 'cube': bmesh.ops.create_cube(bm, size=2)
+    elif kind.startswith('torus'): _torus(bm, 1.0, float(kind.split(':')[1]), segs)
+    elif kind == 'plane': bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=1)
     elif kind.startswith('grid'):
-        n = int(kind.split(':')[1]); bpy.ops.mesh.primitive_grid_add(x_subdivisions=n, y_subdivisions=n, size=2)
-    return bpy.context.object
+        n = int(kind.split(':')[1]); bmesh.ops.create_grid(bm, x_segments=n, y_segments=n, size=1)
+    global _UID
+    _UID += 1; nm = '%s_%d' % (kind.split(':')[0], _UID)
+    me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(nm, me); COL.objects.link(o)
+    return o
 
 REST = {}
 def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=None, smooth=True, segs=24, name=None, cut=None, subsurf=0, olcol='#1d1418'):
@@ -143,9 +160,10 @@ def empty(name, pos, parent=None):
     return o
 
 def text3d(body, loc, size, col, rot=(math.pi / 2, 0, 0), parent=None, extrude=0.01, flat=True):
-    bpy.ops.object.text_add(location=(0, 0, 0)); t = bpy.context.object
-    t.data.body = body; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.size = size; t.data.extrude = extrude
-    t.rotation_euler = rot; t.data.materials.append(toon('txt' + col, col, flat=flat))
+    global _UID
+    _UID += 1; cu = bpy.data.curves.new('txt%d' % _UID, 'FONT'); t = bpy.data.objects.new('txt%d' % _UID, cu); COL.objects.link(t)
+    cu.body = body; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.size = size; cu.extrude = extrude
+    t.rotation_euler = rot; cu.materials.append(toon('txt' + col, col, flat=flat))
     if parent is not None: t.parent = parent; t.location = Vector(loc) - REST[parent.name]
     else: t.location = loc
     return t
@@ -814,14 +832,14 @@ def build_crowd(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.95, seed
         x = x0 + r.uniform(0, 0.4)
         while x < x1:
             if r.random() < 0.9:
-                v = r.randrange(4); bo = bpy.data.objects.new('cp', bodies[v].data); COL.objects.link(bo)
+                v = r.randrange(4); bo = bpy.data.objects.new('cp%d' % len(people), bodies[v].data); COL.objects.link(bo)
                 bo.location = (x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1), z); bo.rotation_euler = (0, 0, 0 if side > 0 else math.pi)
                 sc_ = r.uniform(0.92, 1.15); bo.scale = (sc_, sc_, sc_)
                 for m in (shirts[r.randrange(len(shirts))], skins[r.randrange(len(skins))], hairs[0], pants[r.randrange(len(pants))]):
                     bo.data.materials.append(m) if len(bo.data.materials) < 4 else None
                 for i, m in enumerate((shirts[r.randrange(len(shirts))], skins[r.randrange(len(skins))], hairs[r.randrange(len(hairs))], pants[r.randrange(len(pants))])):
                     bo.material_slots[i].link = 'OBJECT'; bo.material_slots[i].material = m
-                hd = bpy.data.objects.new('ch', heads[r.randrange(3)]); COL.objects.link(hd)
+                hd = bpy.data.objects.new('ch%d' % len(people), heads[r.randrange(3)]); COL.objects.link(hd)
                 for m in (skins[0], skins[0], hairs[0], ink, ink, wht): hd.data.materials.append(m) if len(hd.data.materials) < 6 else None
                 sk = skins[r.randrange(len(skins))]
                 for i, m in enumerate((sk, sk, hairs[r.randrange(len(hairs))], ink, ink, wht)):

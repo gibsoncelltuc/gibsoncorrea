@@ -1,0 +1,774 @@
+{
+ "duration": 145.824,
+ "frames30": 4375,
+ "source": "silence-align (cost 2.53)",
+ "segments": [
+  [
+   0.0,
+   2.86183
+  ],
+  [
+   3.23771,
+   4.41737
+  ],
+  [
+   4.79638,
+   5.55475
+  ],
+  [
+   5.74308,
+   7.11504
+  ],
+  [
+   7.34096,
+   8.88929
+  ],
+  [
+   9.26321,
+   10.8913
+  ],
+  [
+   11.2694,
+   12.2967
+  ],
+  [
+   12.6666,
+   14.939
+  ],
+  [
+   15.3163,
+   17.1698
+  ],
+  [
+   17.5075,
+   18.7976
+  ],
+  [
+   19.1732,
+   20.107
+  ],
+  [
+   20.3001,
+   22.213
+  ],
+  [
+   22.5742,
+   23.131
+  ],
+  [
+   23.3229,
+   24.744
+  ],
+  [
+   25.1153,
+   26.1521
+  ],
+  [
+   26.4268,
+   28.3782
+  ],
+  [
+   28.7577,
+   29.4562
+  ],
+  [
+   29.6757,
+   31.2643
+  ],
+  [
+   31.6428,
+   32.59
+  ],
+  [
+   32.8106,
+   34.2987
+  ],
+  [
+   34.6694,
+   36.8255
+  ],
+  [
+   37.1991,
+   38.046
+  ],
+  [
+   38.2252,
+   39.3707
+  ],
+  [
+   39.7465,
+   40.7032
+  ],
+  [
+   41.0802,
+   43.3525
+  ],
+  [
+   43.7301,
+   46.977
+  ],
+  [
+   47.3541,
+   49.0992
+  ],
+  [
+   49.4765,
+   50.4621
+  ],
+  [
+   50.8355,
+   51.7281
+  ],
+  [
+   51.9607,
+   54.0382
+  ],
+  [
+   54.4072,
+   55.5954
+  ],
+  [
+   55.9745,
+   57.5024
+  ],
+  [
+   57.8804,
+   59.0695
+  ],
+  [
+   59.32,
+   61.0057
+  ],
+  [
+   61.3839,
+   62.1715
+  ],
+  [
+   62.5457,
+   64.3025
+  ],
+  [
+   64.6809,
+   65.3385
+  ],
+  [
+   65.5332,
+   66.4037
+  ],
+  [
+   66.6422,
+   67.5589
+  ],
+  [
+   67.9312,
+   68.5615
+  ],
+  [
+   68.7927,
+   70.3086
+  ],
+  [
+   70.6864,
+   72.293
+  ],
+  [
+   72.6587,
+   73.7725
+  ],
+  [
+   74.0395,
+   75.2208
+  ],
+  [
+   75.5978,
+   77.0349
+  ],
+  [
+   77.3215,
+   78.0592
+  ],
+  [
+   78.2924,
+   78.7434
+  ],
+  [
+   79.1208,
+   80.6571
+  ],
+  [
+   81.0245,
+   82.0442
+  ],
+  [
+   82.4232,
+   84.4067
+  ],
+  [
+   84.7739,
+   85.663
+  ],
+  [
+   86.0393,
+   87.0269
+  ],
+  [
+   87.4,
+   88.7045
+  ],
+  [
+   89.076,
+   91.3186
+  ],
+  [
+   91.6955,
+   92.3332
+  ],
+  [
+   92.7125,
+   93.3564
+  ],
+  [
+   93.7292,
+   95.3794
+  ],
+  [
+   95.7506,
+   96.4718
+  ],
+  [
+   96.8512,
+   98.5675
+  ],
+  [
+   98.9467,
+   100.4
+  ],
+  [
+   100.777,
+   103.328
+  ],
+  [
+   103.7,
+   104.898
+  ],
+  [
+   105.283,
+   105.861
+  ],
+  [
+   106.21,
+   106.818
+  ],
+  [
+   107.195,
+   107.683
+  ],
+  [
+   108.041,
+   110.457
+  ],
+  [
+   110.834,
+   112.488
+  ],
+  [
+   112.66,
+   113.634
+  ],
+  [
+   114.004,
+   116.531
+  ],
+  [
+   116.908,
+   118.604
+  ],
+  [
+   118.973,
+   119.692
+  ],
+  [
+   120.069,
+   121.27
+  ],
+  [
+   121.65,
+   123.811
+  ],
+  [
+   124.19,
+   127.064
+  ],
+  [
+   127.435,
+   128.862
+  ],
+  [
+   129.234,
+   129.717
+  ],
+  [
+   129.96,
+   131.616
+  ],
+  [
+   131.983,
+   133.544
+  ],
+  [
+   133.914,
+   135.851
+  ],
+  [
+   136.106,
+   137.585
+  ],
+  [
+   137.963,
+   138.476
+  ],
+  [
+   138.741,
+   140.412
+  ],
+  [
+   140.791,
+   141.522
+  ],
+  [
+   141.9,
+   143.573
+  ],
+  [
+   143.827,
+   145.389
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Voc\u00ea carrega meia tonelada de ferro no corpo h\u00e1 dez anos.",
+   "s": 0.0,
+   "e": 2.862
+  },
+  {
+   "text": "Ningu\u00e9m na escola sabe.",
+   "s": 3.238,
+   "e": 4.417
+  },
+  {
+   "text": "Quatro argolas,",
+   "s": 4.796,
+   "e": 5.555
+  },
+  {
+   "text": "cento e vinte e cinco quilos cada,",
+   "s": 5.743,
+   "e": 7.115
+  },
+  {
+   "text": "escondidas debaixo do uniforme.",
+   "s": 7.341,
+   "e": 8.889
+  },
+  {
+   "text": "Voc\u00ea \u00e9 o \u00faltimo colocado em tudo.",
+   "s": 9.263,
+   "e": 10.891
+  },
+  {
+   "text": "Tr\u00eas anos seguidos.",
+   "s": 11.269,
+   "e": 12.297
+  },
+  {
+   "text": "Faltam trinta dias para a prova que expulsa o \u00faltimo.",
+   "s": 12.667,
+   "e": 14.939
+  },
+  {
+   "text": "Hoje o campe\u00e3o da escola pisou no seu p\u00e9,",
+   "s": 15.316,
+   "e": 17.17
+  },
+  {
+   "text": "e quem quebrou o dedo foi ele.",
+   "s": 17.508,
+   "e": 18.798
+  },
+  {
+   "text": "Dez anos atr\u00e1s,",
+   "s": 19.173,
+   "e": 20.107
+  },
+  {
+   "text": "seu av\u00f4 derreteu um monte de ferro velho.",
+   "s": 20.3,
+   "e": 22.213
+  },
+  {
+   "text": "Na bigorna,",
+   "s": 22.574,
+   "e": 23.131
+  },
+  {
+   "text": "ele forjou as quatro argolas.",
+   "s": 23.323,
+   "e": 24.744
+  },
+  {
+   "text": "Ele s\u00f3 disse uma regra:",
+   "s": 25.115,
+   "e": 26.152
+  },
+  {
+   "text": "tira s\u00f3 no dia em que algu\u00e9m precisar de voc\u00ea.",
+   "s": 26.427,
+   "e": 28.378
+  },
+  {
+   "text": "No primeiro m\u00eas,",
+   "s": 28.758,
+   "e": 29.456
+  },
+  {
+   "text": "voc\u00ea n\u00e3o conseguia levantar um garfo.",
+   "s": 29.676,
+   "e": 31.264
+  },
+  {
+   "text": "Dormia de bru\u00e7os,",
+   "s": 31.643,
+   "e": 32.59
+  },
+  {
+   "text": "sem conseguir mexer os bra\u00e7os.",
+   "s": 32.811,
+   "e": 34.299
+  },
+  {
+   "text": "Voc\u00ea odiou aquelas argolas por dez anos.",
+   "s": 34.669,
+   "e": 36.825
+  },
+  {
+   "text": "Em trinta dias,",
+   "s": 37.199,
+   "e": 38.046
+  },
+  {
+   "text": "elas iam salvar uma vida.",
+   "s": 38.225,
+   "e": 39.371
+  },
+  {
+   "text": "Mas o corpo aprende.",
+   "s": 39.746,
+   "e": 40.703
+  },
+  {
+   "text": "Osso que recebe carga todo dia fica mais grosso.",
+   "s": 41.08,
+   "e": 43.352
+  },
+  {
+   "text": "Jogadores de beisebol t\u00eam o osso do bra\u00e7o que arremessa muito mais forte.",
+   "s": 43.73,
+   "e": 46.977
+  },
+  {
+   "text": "Voc\u00ea tinha quatro bra\u00e7os de arremesso.",
+   "s": 47.354,
+   "e": 49.099
+  },
+  {
+   "text": "Dez anos seguidos.",
+   "s": 49.477,
+   "e": 50.462
+  },
+  {
+   "text": "Na pista da escola,",
+   "s": 50.836,
+   "e": 51.728
+  },
+  {
+   "text": "voc\u00ea corre cem metros em dezenove segundos.",
+   "s": 51.961,
+   "e": 54.038
+  },
+  {
+   "text": "Rafa Trov\u00e3o corre em onze.",
+   "s": 54.407,
+   "e": 55.595
+  },
+  {
+   "text": "Ele ri toda vez que voc\u00ea chega.",
+   "s": 55.974,
+   "e": 57.502
+  },
+  {
+   "text": "Hoje ele puxou sua manga,",
+   "s": 57.88,
+   "e": 59.069
+  },
+  {
+   "text": "viu a argola e achou que era pulseira.",
+   "s": 59.32,
+   "e": 61.006
+  },
+  {
+   "text": "Tentou arrancar.",
+   "s": 61.384,
+   "e": 62.172
+  },
+  {
+   "text": "N\u00e3o conseguiu nem levantar o seu bra\u00e7o.",
+   "s": 62.546,
+   "e": 64.302
+  },
+  {
+   "text": "Naquela noite,",
+   "s": 64.681,
+   "e": 65.338
+  },
+  {
+   "text": "sozinho na praia,",
+   "s": 65.533,
+   "e": 66.404
+  },
+  {
+   "text": "voc\u00ea tirou uma argola.",
+   "s": 66.642,
+   "e": 67.559
+  },
+  {
+   "text": "Sem o peso,",
+   "s": 67.931,
+   "e": 68.561
+  },
+  {
+   "text": "seu bra\u00e7o bateu no pr\u00f3prio queixo.",
+   "s": 68.793,
+   "e": 70.309
+  },
+  {
+   "text": "Voc\u00ea pulou dois metros de altura.",
+   "s": 70.686,
+   "e": 72.293
+  },
+  {
+   "text": "Caiu de costas na areia,",
+   "s": 72.659,
+   "e": 73.772
+  },
+  {
+   "text": "com medo do pr\u00f3prio corpo.",
+   "s": 74.04,
+   "e": 75.221
+  },
+  {
+   "text": "Corpo treinado com peso a mais,",
+   "s": 75.598,
+   "e": 77.035
+  },
+  {
+   "text": "quando fica leve,",
+   "s": 77.322,
+   "e": 78.059
+  },
+  {
+   "text": "explode.",
+   "s": 78.292,
+   "e": 78.743
+  },
+  {
+   "text": "Voc\u00ea colocou a argola de volta.",
+   "s": 79.121,
+   "e": 80.657
+  },
+  {
+   "text": "Ainda n\u00e3o era o dia.",
+   "s": 81.025,
+   "e": 82.044
+  },
+  {
+   "text": "O dia chegou setenta e duas horas depois.",
+   "s": 82.423,
+   "e": 84.407
+  },
+  {
+   "text": "E n\u00e3o foi na pista.",
+   "s": 84.774,
+   "e": 85.663
+  },
+  {
+   "text": "Faltam tr\u00eas dias.",
+   "s": 86.039,
+   "e": 87.027
+  },
+  {
+   "text": "O c\u00e9u do porto fica preto.",
+   "s": 87.4,
+   "e": 88.704
+  },
+  {
+   "text": "Seu av\u00f4 sai no barco de pesca para buscar a rede.",
+   "s": 89.076,
+   "e": 91.319
+  },
+  {
+   "text": "Dia da prova.",
+   "s": 91.695,
+   "e": 92.333
+  },
+  {
+   "text": "Cem metros.",
+   "s": 92.713,
+   "e": 93.356
+  },
+  {
+   "text": "Voc\u00ea corre com as quatro argolas.",
+   "s": 93.729,
+   "e": 95.379
+  },
+  {
+   "text": "\u00daltimo de novo.",
+   "s": 95.751,
+   "e": 96.472
+  },
+  {
+   "text": "Rafa abre os bra\u00e7os para a arquibancada.",
+   "s": 96.851,
+   "e": 98.567
+  },
+  {
+   "text": "A\u00ed uma sirene toca l\u00e1 longe.",
+   "s": 98.947,
+   "e": 100.4
+  },
+  {
+   "text": "O barco do seu av\u00f4 soltou a amarra e vai para as pedras.",
+   "s": 100.777,
+   "e": 103.328
+  },
+  {
+   "text": "Voc\u00ea tira a primeira argola.",
+   "s": 103.7,
+   "e": 104.898
+  },
+  {
+   "text": "A segunda.",
+   "s": 105.283,
+   "e": 105.861
+  },
+  {
+   "text": "A terceira.",
+   "s": 106.21,
+   "e": 106.818
+  },
+  {
+   "text": "A quarta.",
+   "s": 107.195,
+   "e": 107.683
+  },
+  {
+   "text": "Meia tonelada cai no ch\u00e3o da pista e racha o concreto.",
+   "s": 108.041,
+   "e": 110.457
+  },
+  {
+   "text": "Voc\u00ea pula o muro e dispara pela rua,",
+   "s": 110.834,
+   "e": 112.488
+  },
+  {
+   "text": "seiscentos metros.",
+   "s": 112.66,
+   "e": 113.634
+  },
+  {
+   "text": "A arquibancada inteira vira para ver quem corre daquele jeito.",
+   "s": 114.004,
+   "e": 116.531
+  },
+  {
+   "text": "A corda do barco chicoteia na \u00e1gua.",
+   "s": 116.908,
+   "e": 118.604
+  },
+  {
+   "text": "Voc\u00ea agarra.",
+   "s": 118.973,
+   "e": 119.692
+  },
+  {
+   "text": "Dez toneladas puxando.",
+   "s": 120.069,
+   "e": 121.27
+  },
+  {
+   "text": "Nenhum bra\u00e7o do mundo segura isso sozinho.",
+   "s": 121.65,
+   "e": 123.811
+  },
+  {
+   "text": "Mas voc\u00ea d\u00e1 tr\u00eas voltas da corda no poste de ferro do cais.",
+   "s": 124.19,
+   "e": 127.064
+  },
+  {
+   "text": "Cada volta multiplica o atrito.",
+   "s": 127.435,
+   "e": 128.862
+  },
+  {
+   "text": "Com tr\u00eas,",
+   "s": 129.234,
+   "e": 129.717
+  },
+  {
+   "text": "sua for\u00e7a vale cem vezes mais.",
+   "s": 129.96,
+   "e": 131.616
+  },
+  {
+   "text": "O barco para a um metro das pedras.",
+   "s": 131.983,
+   "e": 133.544
+  },
+  {
+   "text": "Seu av\u00f4 olha seus pulsos vazios e sorri:",
+   "s": 133.914,
+   "e": 135.851
+  },
+  {
+   "text": "agora voc\u00ea sabe pra que serviam.",
+   "s": 136.106,
+   "e": 137.585
+  },
+  {
+   "text": "No est\u00e1dio,",
+   "s": 137.963,
+   "e": 138.476
+  },
+  {
+   "text": "Rafa tenta levantar uma argola do ch\u00e3o.",
+   "s": 138.741,
+   "e": 140.412
+  },
+  {
+   "text": "N\u00e3o consegue.",
+   "s": 140.791,
+   "e": 141.522
+  },
+  {
+   "text": "Voc\u00ea teria tirado as argolas antes,",
+   "s": 141.9,
+   "e": 143.573
+  },
+  {
+   "text": "ou esperado algu\u00e9m precisar de voc\u00ea?",
+   "s": 143.827,
+   "e": 145.389
+  }
+ ]
+}

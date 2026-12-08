@@ -316,7 +316,7 @@ def act_walkstop(t0, t1, per=24):
 deg = math.radians
 # --- b0: o heroi anda e cada passo racha a pista; Rafa desconfia
 b = 0; a0, a1 = F[b]
-VT.seg(a0, a1, lambda g, f, d: M.walk_pose(g, 30) if g < 100 else M.A_idle(g, f, d), at=lambda f: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f) if True else 0),
+VT.seg(a0, a1, lambda g, f, d: M.walk_pose(g, 30) if g < 100 else M.A_idle(g, f, d), at=lambda f, a0=a0: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f)),
        rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0))
 RF.seg(a0, a1, M.A_cross, at=(2.2, 0.9, 0), rz=deg(-120), expr='serious', look=(-0.01, 0))
 STEPS0 = [a0 + 15 + 15 * k for k in range(6)]
@@ -905,6 +905,8 @@ sc.render.filter_size = 1.2
 OUT = os.environ.get('OUT', os.path.join(HERE, 'frames_ep'))
 os.makedirs(OUT, exist_ok=True)
 print('BUILD_OK', len(bpy.data.objects))
+for _f in (60, 200, 1600):
+    sc.frame_set(_f); print('DBG', _f, tuple(round(x,2) for x in VT.J['root'].matrix_world.translation), tuple(round(x,2) for x in VT.J['head'].matrix_world.translation), tuple(round(x,2) for x in cam.matrix_world.translation))
 if 'save' in argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'ep_pesos3d.blend'), compress=True)
 if MODE == 'render':
     sc.render.filepath = os.path.join(OUT, 'f_'); sc.render.use_overwrite = False; sc.render.use_placeholder = True
