@@ -136,6 +136,16 @@ const L = [`# Teste das regras de scalp em negócios reais da pump.fun`, '',
   `No treino (60% iniciais): **${pos.length}** regras com lucro e pelo menos 8 operações, de ${treino.length}. Das melhores, como foram nos 40% finais que não viram:`, '',
   '| Entrada | Saída | Treino: ops / acerto / lucro | Validação: ops / acerto / lucro |', '|---|---|---|---|',
   ...fin.map(({ tr, te }) => `| ${tr.ent} | ${tr.sai} | ${tr.ops} / ${br(tr.acerto * 100, 0)}% / ${br(tr.lucroSol, 3)} SOL | ${te.ops} / ${br(te.acerto * 100, 0)}% / **${br(te.lucroSol, 3)} SOL** |`), ''];
+// as que lucraram nos dois pedaços (treino e validação), com operações suficientes nos dois
+const ambas = treino.map((tr) => ({ tr, te: teste.get(tr.ent + '|' + tr.sai)! }))
+  .filter(({ tr, te }) => tr.ops >= 8 && te.ops >= 5 && tr.lucroSol > 0 && te.lucroSol > 0)
+  .sort((a, b) => Math.min(b.tr.medio, b.te.medio) - Math.min(a.tr.medio, a.te.medio));
+L.push(`Regras que lucraram **nos dois pedaços** (treino e validação): **${ambas.length}** de ${treino.length}.`, '');
+if (ambas.length) {
+  L.push('| Entrada | Saída | Treino: ops / acerto / lucro médio | Validação: ops / acerto / lucro médio |', '|---|---|---|---|',
+    ...ambas.slice(0, 20).map(({ tr, te }) => `| ${tr.ent} | ${tr.sai} | ${tr.ops} / ${br(tr.acerto * 100, 0)}% / ${br(tr.medio * 100, 1)}% | ${te.ops} / ${br(te.acerto * 100, 0)}% / **${br(te.medio * 100, 1)}%** |`), '');
+}
+writeFileSync(PASTA + '/ambas.json', JSON.stringify(ambas, null, 1));
 // referência: perseguir alta sem análise
 const ref = (re: RegExp) => { const l = [...teste.values()].filter((r) => re.test(r.ent) && r.ops >= 5); return l.length ? `${br(l.filter((r) => r.lucroSol > 0).length / l.length * 100, 0)}% das regras deste tipo lucraram na validação (média ${br(l.reduce((a, r) => a + r.lucroSol, 0) / l.length, 3)} SOL)` : 'sem operações'; };
 L.push('Por tipo de entrada (validação):', `- Momento (comprar depois que sobe): ${ref(/^momento/)}`, `- Recuo (comprar a queda depois de alta forte): ${ref(/^recuo/)}`, `- Cedo (entrar logo depois do nascimento): ${ref(/^cedo/)}`, `- Reta final (perto de ir para a corretora): ${ref(/^reta/)}`,

@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir rápido e mesmo sem internet (os saldos precisam de internet).
-const V = 'vortyx-v6';
+const V = 'vortyx-v7';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

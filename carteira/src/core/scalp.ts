@@ -79,25 +79,35 @@ export interface Moeda {
   projeto?: Projeto; criadorInfo?: Criador; rug?: { nota: number; perigos: string[] };
   checagens: Checagem[]; nota: number; estado: 'nova' | 'aprovada' | 'reprovada' | 'morta';
   motivo?: string; fonte: string; analisada: number; rugEm: number; vistaDex: boolean; urlDex?: string;
+  precoBase?: number; alto?: number; altoT?: number; // primeiro preço visto e topo recente (para comprar o recuo)
+  temp?: Temperatura; veto?: string;                 // temperatura do mercado da moeda e onde o funil barrou por último
 }
+export type Temperatura = 'frio' | 'morno' | 'quente';
 export interface Estilo {
   id: string; nome: string; desc: string;
+  tipo: 'recuo' | 'cedo' | 'momento';
+  queda?: number; alta?: number;        // recuo: caiu `queda` do topo recente depois de subir `alta` desde o primeiro preço
+  compradores?: number; idadeMaxS?: number; // gente diferente que comprou; cedo: idade máxima em segundos
   janelaS: number;      // janela de força de compra (segundos)
   minCompras: number; minEntradaSol: number;
   subidaMin: number; subidaMax: number; // variação de preço na janela (fração)
-  alvo: number; stop: number; tempoS: number; protege: number; // saída (protege: devolve no máximo isso do pico)
+  alvo: number; stop: number; tempoS: number; protege: number; // saída (protege: devolve no máximo isso do pico; 0 = desligado)
   notaMin: number; mcapMin: number; mcapMax: number; idadeMaxMin: number;
+  tempMin: Temperatura; // só opera moeda com pelo menos essa temperatura
 }
+// Regras escolhidas no teste com 505 mil negócios reais (RELATORIO_SCALP_TESTE.md): só as que deram lucro no treino E na validação.
+// "Momento" (comprar o que está subindo) perdeu em 89% das regras e fica só como conta de comparação.
 export const ESTILOS: Estilo[] = [
-  { id: 'cauteloso', nome: 'Cauteloso', desc: 'só projeto bem avaliado; alvo +10%, stop −6%, até 2 min', janelaS: 40, minCompras: 8, minEntradaSol: 1.5, subidaMin: 0.04, subidaMax: 0.30, alvo: 0.10, stop: 0.06, tempoS: 120, protege: 0.05, notaMin: 70, mcapMin: 35, mcapMax: 350, idadeMaxMin: 90 },
-  { id: 'rapido', nome: 'Rápido', desc: 'alvo +7%, stop −5%, até 60 s', janelaS: 30, minCompras: 6, minEntradaSol: 1, subidaMin: 0.03, subidaMax: 0.25, alvo: 0.07, stop: 0.05, tempoS: 60, protege: 0.04, notaMin: 60, mcapMin: 32, mcapMax: 300, idadeMaxMin: 60 },
-  { id: 'momento', nome: 'Momento forte', desc: 'entra em disparada com muita gente; alvo +15%, stop −8%, até 3 min', janelaS: 40, minCompras: 15, minEntradaSol: 4, subidaMin: 0.08, subidaMax: 0.45, alvo: 0.15, stop: 0.08, tempoS: 180, protege: 0.07, notaMin: 55, mcapMin: 40, mcapMax: 450, idadeMaxMin: 120 },
+  { id: 'recuo', nome: 'Recuo rápido', desc: 'compra a queda de 20% depois de alta forte, em projeto aprovado; alvo +10%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.10, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
+  { id: 'recuolongo', nome: 'Recuo longo', desc: 'mesma entrada do recuo, deixa correr; alvo +40%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.40, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
+  { id: 'cedo', nome: 'Nascimento', desc: 'entra no primeiro minuto e meio de projeto aprovado com 8+ compradores; alvo +5%, stop −20%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 90, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.05, stop: 0.20, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio' },
+  { id: 'momento', nome: 'Momento (comparação)', desc: 'compra o que está disparando; perdeu nos testes, fica só para comparar', tipo: 'momento', janelaS: 40, minCompras: 15, minEntradaSol: 4, subidaMin: 0.08, subidaMax: 0.45, alvo: 0.15, stop: 0.08, tempoS: 180, protege: 0.07, notaMin: 55, mcapMin: 40, mcapMax: 450, idadeMaxMin: 120, tempMin: 'morno' },
 ];
 export interface Posicao { mint: string; simbolo: string; estilo: string; t0: number; solIn: number; tokens: number; precoIn: number; picoRes: number; motivoIn: string; real?: boolean; assinaturas?: string[] }
 export interface Fechada extends Posicao { t1: number; solOut: number; lucroSol: number; lucroUsd: number; motivo: string }
 export interface Conta { estilo: string; inicialSol: number; saldoSol: number; abertas: Posicao[]; fechadas: Fechada[] }
 export interface Config { tamanhoSol: number; maxAbertas: number; contaDemoSol: number; real: boolean; estiloReal: string; perdaMaxDiaSol: number; maxOpsHora: number }
-export const CONFIG_PADRAO: Config = { tamanhoSol: 0.1, maxAbertas: 3, contaDemoSol: 2, real: false, estiloReal: 'cauteloso', perdaMaxDiaSol: 0.3, maxOpsHora: 20 };
+export const CONFIG_PADRAO: Config = { tamanhoSol: 0.1, maxAbertas: 3, contaDemoSol: 2, real: false, estiloReal: 'recuo', perdaMaxDiaSol: 0.3, maxOpsHora: 20 };
 
 // ---------- análise do projeto ----------
 const FAMOSAS = ['SOL', 'BTC', 'ETH', 'USDC', 'USDT', 'BONK', 'WIF', 'POPCAT', 'TRUMP', 'MELANIA', 'PENGU', 'FARTCOIN', 'PEPE', 'DOGE', 'SHIB', 'JUP', 'RAY', 'PNUT', 'GOAT', 'MOODENG', 'AI16Z', 'GIGA', 'MEW', 'BOME', 'SPX', 'USELESS'];
@@ -187,6 +197,10 @@ export function avaliar(m: Moeda, vistosX: Map<string, number>, solUsd: number):
   const u = m.amostras[m.amostras.length - 1];
   const gente = Object.keys(m.carteiras).length || (u ? u.compras : 0);
   add('Gente comprando', gente >= 15, `${gente} compras · valor de mercado US$ ${Math.round(m.mcapSol * solUsd).toLocaleString('pt-BR')}`, 6);
+  // nos 505 mil negócios gravados, 86% das moedas não tinham rede social nenhuma e isso não mudou o resultado de operações de segundos:
+  // não barra o scalp, mas fica avisado que não é projeto para segurar
+  if (m.projeto && !p.twitter && !p.telegram && !p.site) add('Solidez', null, 'sem nenhuma rede social: serve só para operação de segundos, não para segurar', 0);
+  else if (m.projeto && p.twitter && p.telegram && p.site) add('Solidez', null, 'tem X, Telegram e site: confira os links antes de segurar por mais tempo', 0);
   const pesoTot = c.reduce((s, z) => s + (z.ok === null ? 0 : z.peso), 0);
   const pontos = c.reduce((s, z) => s + (z.ok ? z.peso : 0), 0);
   let nota = pesoTot ? Math.round((pontos / pesoTot) * 100) : 0;
@@ -215,16 +229,94 @@ export function forca(m: Moeda, janelaS: number, solUsd: number, agora = Date.no
   return { compras: dc, vendas: dv, compradores: dc, entradaSol: dc + dv ? volSol * (dc - dv) / (dc + dv) : 0, subida };
 }
 
-export function deveEntrar(m: Moeda, e: Estilo, solUsd: number, agora = Date.now()): string | null {
-  if (m.estado !== 'aprovada' || m.devVendeu || m.nota < e.notaMin) return null;
-  if (m.mcapSol < e.mcapMin || m.mcapSol > e.mcapMax) return null;
-  if ((agora - m.nasceu) / 60000 > e.idadeMaxMin) return null;
-  if (m.amostras.length < 3) return null;
-  const f = forca(m, e.janelaS, solUsd, agora);
-  if (f.compras < e.minCompras || f.entradaSol < e.minEntradaSol) return null;
-  if (f.subida < e.subidaMin || f.subida > e.subidaMax) return null;
-  if (f.vendas > f.compras * 0.6) return null;
-  return `${f.compras} compras x ${f.vendas} vendas em ${e.janelaS}s, +${f.entradaSol.toFixed(1)} SOL entrando, preço +${(f.subida * 100).toFixed(0)}%`;
+// ---------- registro de cada negócio (o MESMO código no app, no servidor e no teste com gravação) ----------
+export function aplicarNegocio(m: Moeda, t: number, carteira: string, compra: boolean, sol: number, tokens: number, vSol: number, vTok: number, solUsd: number) {
+  m.negocios.push({ t, carteira, compra, sol, tokens });
+  if (m.negocios.length > 600) m.negocios.splice(0, 100);
+  m.carteiras[carteira] = Math.max(0, (m.carteiras[carteira] || 0) + (compra ? tokens : -tokens));
+  if (!compra && carteira === m.criador) m.devVendeu = true;
+  if (vSol && vTok) { m.curva = { vSol, vTok }; m.curvaEm = t; m.preco = vSol / vTok; m.mcapSol = m.preco * 1e9; if (!m.dex) m.dex = 'pumpfun'; }
+  m.picoMcapSol = Math.max(m.picoMcapSol, m.mcapSol);
+  if (m.preco) {
+    if (!m.precoBase) m.precoBase = m.preco;
+    if (!m.alto || m.preco > m.alto || t - (m.altoT || 0) > 120000) { m.alto = m.preco; m.altoT = t; }
+  }
+  const u = m.amostras[m.amostras.length - 1];
+  m.amostras.push({ t, preco: m.preco, mcapSol: m.mcapSol, compras: (u?.compras || 0) + (compra ? 1 : 0), vendas: (u?.vendas || 0) + (compra ? 0 : 1), volUsd: (u?.volUsd || 0) + sol * solUsd });
+  if (m.amostras.length > 600) m.amostras.splice(0, 150);
+}
+
+// ---------- leitura de fluxo: o que dá para medir numa curva da pump.fun (não existe livro de ofertas) ----------
+export interface Fluxo { negocios: number; volSol: number; compradores: number; ofi: number; aceleracao: number; volatilidade: number; temp: Temperatura }
+const ORDEM_TEMP: Temperatura[] = ['frio', 'morno', 'quente'];
+export function fluxo(m: Moeda, agora = Date.now()): Fluxo {
+  const l = m.negocios.filter((n) => n.t >= agora - 60000);
+  let c = 0, v = 0, rec = 0, ant = 0;
+  const gente = new Set<string>();
+  for (const n of l) { if (n.compra) { c += n.sol; gente.add(n.carteira); } else v += n.sol; if (n.t >= agora - 15000) rec += n.sol; else if (n.t >= agora - 30000) ant += n.sol; }
+  const a = m.amostras.filter((x) => x.t >= agora - 60000);
+  let soma = 0;
+  for (let i = 1; i < a.length; i++) soma += Math.abs(a[i].preco / a[i - 1].preco - 1);
+  const volSol = c + v;
+  const temp: Temperatura = volSol >= 15 && l.length >= 25 ? 'quente' : volSol >= 3 && l.length >= 8 ? 'morno' : 'frio';
+  return { negocios: l.length, volSol, compradores: gente.size, ofi: volSol ? (c - v) / volSol : 0, aceleracao: ant ? rec / ant : rec ? 9 : 0, volatilidade: a.length > 1 ? soma / (a.length - 1) : 0, temp };
+}
+// custo de ida e volta para um tamanho (taxas + impacto na curva + prioridade), em fração do valor
+export function custoIdaVolta(m: Moeda, sol: number, solUsd: number): number {
+  const tk = tokensCompra(m, sol, solUsd);
+  return tk > 0 ? 1 - valorVenda(m, tk, solUsd) / sol : 1;
+}
+
+// ---------- funil de decisão: cada etapa pode barrar a operação ----------
+export interface Decisao { ok: boolean; etapa: string; motivo: string }
+const nao = (etapa: string, motivo: string): Decisao => ({ ok: false, etapa, motivo });
+export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(), tamanhoSol = 0.1): Decisao {
+  // 1) dados: só decide com preço ao vivo da rede
+  if (!m.curvaEm || agora - m.curvaEm > 20000) return nao('dados', 'preço parado há mais de 20 s');
+  // 2) integridade: tique anormal (um negócio só moveu o preço demais)
+  const a = m.amostras, u = a[a.length - 1], pen = a[a.length - 2];
+  if (!u || a.length < 3) return nao('integridade', 'poucos dados');
+  if (pen && Math.abs(u.preco / pen.preco - 1) > 0.5) return nao('integridade', 'salto anormal de preço');
+  // 3) projeto: o analista tem poder de veto
+  if (m.estado !== 'aprovada') return nao('projeto', m.estado === 'nova' ? 'ainda em análise' : 'reprovado pelo analista');
+  if (m.devVendeu) return nao('projeto', 'criador vendeu');
+  if (m.nota < e.notaMin) return nao('projeto', `nota ${m.nota} abaixo de ${e.notaMin}`);
+  // 4) regime: valor de mercado, idade e temperatura
+  if (m.mcapSol < e.mcapMin || m.mcapSol > e.mcapMax) return nao('regime', 'fora da faixa de valor');
+  if (m.nasceu && (agora - m.nasceu) / 60000 > e.idadeMaxMin) return nao('regime', 'moeda velha demais para este estilo');
+  const fx = fluxo(m, agora);
+  m.temp = fx.temp;
+  if (ORDEM_TEMP.indexOf(fx.temp) < ORDEM_TEMP.indexOf(e.tempMin)) return nao('regime', `mercado ${fx.temp}`);
+  // 5) sinal
+  const gente = Object.keys(m.carteiras).length;
+  let motivo = '';
+  if (e.tipo === 'recuo') {
+    if (!m.alto || !m.precoBase) return nao('sinal', 'sem topo');
+    const subiu = m.alto / m.precoBase - 1, caiu = 1 - m.preco / m.alto;
+    if (subiu < e.alta!) return nao('sinal', `só subiu ${(subiu * 100).toFixed(0)}%`);
+    if (caiu < e.queda! || caiu > e.queda! + 0.1) return nao('sinal', `recuo de ${(caiu * 100).toFixed(0)}% (quer ${(e.queda! * 100).toFixed(0)}-${((e.queda! + 0.1) * 100).toFixed(0)}%)`);
+    if (gente < e.compradores!) return nao('sinal', 'pouca gente');
+    motivo = `recuou ${(caiu * 100).toFixed(0)}% depois de subir ${(subiu * 100).toFixed(0)}%, ${gente} carteiras, mercado ${fx.temp}`;
+  } else if (e.tipo === 'cedo') {
+    if (!m.nasceu || m.fonte !== 'pump.fun ao vivo') return nao('sinal', 'não vi nascer');
+    if ((agora - m.nasceu) / 1000 > e.idadeMaxS!) return nao('sinal', 'passou da hora');
+    if (gente < e.compradores!) return nao('sinal', 'pouca gente');
+    motivo = `${Math.round((agora - m.nasceu) / 1000)} s de vida, ${gente} carteiras, mercado ${fx.temp}`;
+  } else {
+    const f = forca(m, e.janelaS, solUsd, agora);
+    if (f.compras < e.minCompras || f.entradaSol < e.minEntradaSol) return nao('sinal', 'pouca força de compra');
+    if (f.subida < e.subidaMin || f.subida > e.subidaMax) return nao('sinal', 'subida fora da faixa');
+    if (f.vendas > f.compras * 0.6) return nao('sinal', 'muita venda');
+    motivo = `${f.compras} compras x ${f.vendas} vendas em ${e.janelaS}s, +${f.entradaSol.toFixed(1)} SOL entrando, preço +${(f.subida * 100).toFixed(0)}%`;
+  }
+  // 6) custo: se taxas + impacto + prioridade comem demais, não sai ordem (tamanho pequeno demais cai aqui)
+  const custo = custoIdaVolta(m, tamanhoSol, solUsd);
+  if (custo > 0.08) return nao('custo', `ida e volta custa ${(custo * 100).toFixed(1)}%`);
+  return { ok: true, etapa: 'ok', motivo: `${motivo}, custo ${(custo * 100).toFixed(1)}%` };
+}
+export function deveEntrar(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(), tamanhoSol = 0.1): string | null {
+  const d = decidir(m, e, solUsd, agora, tamanhoSol);
+  return d.ok ? d.motivo : null;
 }
 
 // quanto SOL entra no bolso vendendo agora (curva da pump.fun exata; fora dela, impacto pela liquidez)
@@ -247,9 +339,11 @@ export function deveSair(p: Posicao, m: Moeda, e: Estilo, solUsd: number, agora 
   if (m.devVendeu) return 'criador vendeu';
   if (res >= e.alvo) return 'alvo';
   if (res <= -e.stop) return 'stop';
-  if (p.picoRes >= e.alvo * 0.6 && res <= p.picoRes - e.protege) return 'protegeu o lucro';
+  if (e.protege && p.picoRes >= e.alvo * 0.6 && res <= p.picoRes - e.protege) return 'protegeu o lucro';
   if ((agora - p.t0) / 1000 >= e.tempoS) return 'tempo';
-  const f = forca(m, 15, solUsd, agora);
-  if (f.vendas >= 4 && f.vendas > f.compras * 2 && res > 0.01) return 'virou a pressão';
+  if (e.tipo === 'momento') {
+    const f = forca(m, 15, solUsd, agora);
+    if (f.vendas >= 4 && f.vendas > f.compras * 2 && res > 0.01) return 'virou a pressão';
+  }
   return null;
 }

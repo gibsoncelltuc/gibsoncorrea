@@ -181,6 +181,7 @@ export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: str
                   <div className="linha-info"><span className="suave">Preço</span><span>1 {de?.simbolo} ≈ {num(recebe / Number(qtd.replace(',', '.')))} {para?.simbolo}</span></div>
                   <div className="linha-info"><span className="suave">Impacto no preço</span><span className={impacto > 3 ? 'vermelho' : ''}>{impacto < 0.01 ? '< 0,01%' : impacto.toFixed(2).replace('.', ',') + '%'}</span></div>
                   <div className="linha-info"><span className="suave">Por onde passa</span><span>{cot.routePlan.map((r) => r.swapInfo.label).filter(Boolean).slice(0, 2).join(' + ') || 'Jupiter'}</span></div>
+                  {cot.platformFee ? <div className="linha-info"><span className="suave">Taxa do app</span><span>{(Number((cot.platformFee as { feeBps: number }).feeBps) / 100).toLocaleString('pt-BR')}% (já descontada)</span></div> : null}
                   <div className="linha-info"><span className="suave">Proteção</span><span>preço protegido até 1% de variação</span></div>
                 </div>
               )}

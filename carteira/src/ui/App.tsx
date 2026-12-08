@@ -21,6 +21,9 @@ import { Lancar } from './Lancar';
 import { Comunidade } from './Comunidade';
 import { Assistente } from './Assistente';
 import { Scalp } from './Scalp';
+import { Divulgar } from './Divulgar';
+import { infoMints } from '../core/sol';
+import { Taxas } from './Taxas';
 import { contas as contasRobo, iniciarRobo } from '../core/bot';
 import { Mais, Seguranca, Recuperacao, Contatos, Instalar, Sobre, Apagar } from './Mais';
 import { Pix, Cartao } from './Pix';
@@ -162,6 +165,15 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
     bloquear, confirmar,
   };
 
+  // link vindo do robô do Telegram ou da campanha: ?t=<endereço da moeda> abre a moeda direto (e guarda quem indicou)
+  useEffect(() => {
+    const q = new URLSearchParams(location.search), t = q.get('t'), ref = q.get('ref');
+    if (ref && !localStorage.getItem('indicado_por')) localStorage.setItem('indicado_por', ref.slice(0, 32));
+    if (!t || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(t)) return;
+    history.replaceState(null, '', location.pathname);
+    infoMints([t]).then((l) => { if (l[0]) setPilha((p) => [...p, { tela: 'token', dados: l[0] }]); else toast('Moeda ainda não listada para troca. Tente em alguns minutos.'); }).catch(() => {});
+  }, []);
+
   // Botão "voltar" do Android
   useEffect(() => {
     if (!pilha.length) return;
@@ -206,6 +218,8 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'comunidade': conteudo = <Comunidade />; break;
       case 'assistente': conteudo = <Assistente />; break;
       case 'scalp': conteudo = <Scalp />; break;
+      case 'divulgar': conteudo = <Divulgar />; break;
+      case 'taxas': conteudo = <Taxas />; break;
       case 'seguranca': conteudo = <Seguranca />; break;
       case 'recuperacao': conteudo = <Recuperacao />; break;
       case 'contatos': conteudo = <Contatos />; break;

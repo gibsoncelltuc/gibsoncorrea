@@ -2,7 +2,7 @@
 // Demo (padrão):   npx tsx servidor/scalp24h.mts
 // Real:            REAL=1 CHAVE=<chave privada base58 de uma carteira SÓ para o robô> npx tsx servidor/scalp24h.mts
 // Opcionais:       PUMPPORTAL_KEY=<chave da PumpPortal com 0,02 SOL> (negócios carteira a carteira, ao vivo)
-//                  TAMANHO=0.1 (SOL por operação) MAX_ABERTAS=3 PERDA_DIA=0.3 ESTILO=cauteloso PASTA=./dados HORAS=0 (0 = sem fim)
+//                  TAMANHO=0.1 (SOL por operação) MAX_ABERTAS=3 PERDA_DIA=0.3 ESTILO=recuo PASTA=./dados HORAS=0 (0 = sem fim)
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { Keypair } from '@solana/web3.js';
 import bs58 from 'bs58';
@@ -26,7 +26,7 @@ const motor = new Motor({
   servidor: true,
   executor,
   contas: salvo?.contas,
-  config: { tamanhoSol: +(process.env.TAMANHO || 0.1), maxAbertas: +(process.env.MAX_ABERTAS || 3), perdaMaxDiaSol: +(process.env.PERDA_DIA || 0.3), estiloReal: process.env.ESTILO || 'cauteloso', real },
+  config: { tamanhoSol: +(process.env.TAMANHO || 0.1), maxAbertas: +(process.env.MAX_ABERTAS || 3), perdaMaxDiaSol: +(process.env.PERDA_DIA || 0.3), estiloReal: process.env.ESTILO || 'recuo', real },
   log: (s) => { if (!/^\[(nova)\]/.test(s)) console.log(new Date().toISOString().slice(11, 19), s); },
 });
 if (salvo?.inicio) motor.inicio = salvo.inicio;

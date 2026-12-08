@@ -7,6 +7,7 @@ import {
   TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID,
 } from '@solana/spl-token';
 import { REDES, SOL_RPC_RESERVA } from './redes';
+import { taxaDaTroca } from './taxas';
 
 let con = new Connection(REDES.sol.rpc!, 'confirmed');
 let usandoReserva = false;
@@ -126,11 +127,13 @@ export interface Cotacao {
   outAmount: string;
   priceImpactPct: string;
   routePlan: { swapInfo: { label?: string } }[];
+  platformFee?: { amount: string; feeBps: number } | null;
   [k: string]: unknown;
 }
 
 export async function cotar(de: string, para: string, quantidade: bigint, slippageBps = 100): Promise<Cotacao> {
-  const r = await fetch(`${JUP}/swap/v1/quote?inputMint=${de}&outputMint=${para}&amount=${quantidade}&slippageBps=${slippageBps}&restrictIntermediateTokens=true`);
+  const tx = await taxaDaTroca(de, para); // taxa de operação do app (0 se o dono não configurou)
+  const r = await fetch(`${JUP}/swap/v1/quote?inputMint=${de}&outputMint=${para}&amount=${quantidade}&slippageBps=${slippageBps}&restrictIntermediateTokens=true${tx ? `&platformFeeBps=${tx.bps}` : ''}`);
   const d = await r.json();
   if (!r.ok || d.error) throw new Error(d.error || 'Sem rota para essa troca');
   return d;
@@ -144,6 +147,7 @@ export async function trocar(priv: Uint8Array, cot: Cotacao): Promise<string> {
     body: JSON.stringify({
       quoteResponse: cot,
       userPublicKey: kp.publicKey.toBase58(),
+      ...(cot.platformFee ? { feeAccount: (await taxaDaTroca(cot.inputMint, cot.outputMint))?.conta } : {}),
       dynamicComputeUnitLimit: true,
       dynamicSlippage: true,
       prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 1_000_000, priorityLevel: 'high' } },

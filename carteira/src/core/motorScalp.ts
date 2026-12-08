@@ -1,6 +1,6 @@
 // Motor do Vyx Scalp: liga os três braços (radar, analista, operador) e roda sem parar.
 import {
-  WS, RPC_WS, PROGRAMA_PUMP, lerEventoPump, ESTILOS, CONFIG_PADRAO, avaliar, deveEntrar, deveSair, valorVenda, tokensCompra, lerProjeto, membrosTelegram, rugcheck,
+  WS, RPC_WS, PROGRAMA_PUMP, lerEventoPump, ESTILOS, CONFIG_PADRAO, avaliar, aplicarNegocio, decidir, fluxo, deveSair, valorVenda, tokensCompra, lerProjeto, membrosTelegram, rugcheck,
   type Moeda, type Conta, type Config, type Posicao, type Fechada, type Estilo,
 } from './scalp';
 
@@ -43,7 +43,8 @@ export class Motor {
   constructor(private o: Opcoes = {}) {
     this.f = o.fetch || fetch.bind(globalThis);
     this.cfg = { ...CONFIG_PADRAO, ...(o.config || {}) };
-    this.contas = o.contas?.length ? o.contas : [];
+    this.contas = (o.contas || []).filter((c) => c.estilo === 'real' || ESTILOS.some((e) => e.id === c.estilo)); // contas de estilos antigos saem
+    if (!ESTILOS.some((e) => e.id === this.cfg.estiloReal)) this.cfg.estiloReal = ESTILOS[0].id;
     for (const e of ESTILOS) if (!this.contas.find((c) => c.estilo === e.id)) this.contas.push({ estilo: e.id, inicialSol: this.cfg.contaDemoSol, saldoSol: this.cfg.contaDemoSol, abertas: [], fechadas: [] });
     if (!this.contas.find((c) => c.estilo === 'real')) this.contas.push({ estilo: 'real', inicialSol: 0, saldoSol: 0, abertas: [], fechadas: [] });
   }
@@ -149,16 +150,10 @@ export class Motor {
       m.blocoInicial = null;
     }
     if (m.estado === 'morta' && !compra) return;
-    m.negocios.push({ t: agora, carteira, compra, sol, tokens });
-    if (m.negocios.length > 600) m.negocios.splice(0, 100);
-    m.carteiras[carteira] = Math.max(0, (m.carteiras[carteira] || 0) + (compra ? tokens : -tokens));
-    if (!compra && carteira === m.criador && !m.devVendeu) { m.devVendeu = true; this.ev('reprovada', `${m.simbolo}: CRIADOR VENDEU`, m.mint); }
+    const vendeuAntes = m.devVendeu;
     if (compra && m.blocoInicial != null && m.fonte === 'pump.fun ao vivo' && agora - m.nasceu < 2000) m.blocoInicial++;
-    if (vSol && vTok) { m.curva = { vSol, vTok }; m.curvaEm = agora; m.preco = vSol / vTok; m.mcapSol = m.preco * 1e9; if (!m.dex) m.dex = 'pumpfun'; }
-    m.picoMcapSol = Math.max(m.picoMcapSol, m.mcapSol);
-    const u = m.amostras[m.amostras.length - 1];
-    m.amostras.push({ t: agora, preco: m.preco, mcapSol: m.mcapSol, compras: (u?.compras || 0) + (compra ? 1 : 0), vendas: (u?.vendas || 0) + (compra ? 0 : 1), volUsd: (u?.volUsd || 0) + sol * this.solUsd });
-    if (m.amostras.length > 600) m.amostras.splice(0, 150);
+    aplicarNegocio(m, agora, carteira, compra, sol, tokens, vSol, vTok, this.solUsd);
+    if (m.devVendeu && !vendeuAntes) this.ev('reprovada', `${m.simbolo}: CRIADOR VENDEU`, m.mint);
   }
   private contarNome(s: string) { const k = 'nome:' + s.toUpperCase().replace(/[^A-Z0-9]/g, ''); this.vistosX.set(k, (this.vistosX.get(k) || 0) + 1); }
   private nova(mint: string, simbolo: string, nome: string, fonte: string, nasceu: number): Moeda {
@@ -299,9 +294,12 @@ export class Motor {
           if (c.abertas.some((p) => p.mint === m.mint) || this.pendentes.some((x) => x.mint === m.mint && x.estilo === e.id && x.real === real)) continue;
           if (!real && c.saldoSol < this.cfg.tamanhoSol) break;
           if (c.fechadas.some((f) => f.mint === m.mint && agora - f.t1 < 300000)) continue; // não volta na mesma moeda por 5 min
-          if (!m.curvaEm || agora - m.curvaEm > 20000) continue; // só opera com preço ao vivo da rede
-          const motivo = deveEntrar(m, e, this.solUsd, agora);
-          if (motivo) this.pendentes.push({ mint: m.mint, estilo: e.id, t: agora, motivo, real });
+          // auditoria de risco (poder de veto): 3 perdas seguidas nesta conta = 10 min parada
+          const ult = c.fechadas.slice(0, 3);
+          if (ult.length === 3 && ult.every((f) => f.lucroSol < 0) && agora - ult[0].t1 < 600000) break;
+          const d = decidir(m, e, this.solUsd, agora, this.cfg.tamanhoSol);
+          if (e.id === ESTILOS[0].id) m.veto = d.ok ? '' : `${d.etapa}: ${d.motivo}`;
+          if (d.ok) this.pendentes.push({ mint: m.mint, estilo: e.id, t: agora, motivo: d.motivo, real });
         }
       }
     }

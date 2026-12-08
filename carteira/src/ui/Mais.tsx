@@ -31,6 +31,8 @@ export function Mais() {
         <Linha i="mic" t="Assistente de investimento" s="Converse por voz sobre o mercado" onClick={() => abrir('assistente')} />
         <Linha i="grafico" t="Robô em conta demo" s="US$ 1 mil, 5 mil e 10 mil por mercado" onClick={() => abrir('bot')} />
         <Linha i="fogo" t="Lançar token" s="Simular ou lançar no pump.fun / bonk.fun" onClick={() => abrir('lancar')} />
+        <Linha i="compartilhar" t="Divulgação" s="Campanha pronta, perfis e postagem automática" onClick={() => abrir('divulgar')} />
+        <Linha i="grafico" t="Ganhar com taxas" s="Taxa de operação do app e robô do Telegram" onClick={() => abrir('taxas')} />
         <Linha i="pessoas" t="Comunidade" s="Divulgar e mural descentralizado" onClick={() => abrir('comunidade')} />
         <Linha i="fogo" t="IA Vyx: caçar memecoins" s="Levantamento ao vivo e ponto de entrada" onClick={() => abrir('vyx')} />
         <Linha i="cartao" t="Meu token" s="Criar e gerenciar a sua moeda" onClick={() => abrir('meutoken')} />

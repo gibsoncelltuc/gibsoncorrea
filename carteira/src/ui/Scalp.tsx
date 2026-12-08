@@ -4,7 +4,9 @@ import { useApp } from './contexto';
 import { Icone, Topo, Folha, Interruptor, toast } from './comuns';
 import { Motor } from '../core/motorScalp';
 import { executorReal } from '../core/scalpReal';
-import { ESTILOS, valorVenda, type Moeda, type Config } from '../core/scalp';
+import { ESTILOS, valorVenda, fluxo, type Moeda, type Config, type Temperatura } from '../core/scalp';
+
+const TEMP: Record<Temperatura, string> = { quente: '🔥', morno: '🌤', frio: '🧊' };
 
 // um motor só para o app inteiro (continua rodando ao trocar de tela)
 let motor: Motor | null = null;
@@ -34,10 +36,13 @@ export function Scalp() {
   const [guia, setGuia] = useState(false);
   const [aba, setAba] = useState<'radar' | 'ops' | 'feed'>('radar');
   useEffect(() => { const t = setInterval(tic, 1500); return () => clearInterval(t); }, []);
+  const [temp, setTemp] = useState<Temperatura | ''>('');
 
   const placar = M.placar().filter((p) => !p.real || M.cfg.real || p.ops);
   const abertas = M.contas.flatMap((c) => c.abertas.map((p) => ({ p, c })));
-  const radar = M.vigiadas().filter((m) => m.analisada).sort((a, b) => (b.estado === 'aprovada' ? 1 : 0) - (a.estado === 'aprovada' ? 1 : 0) || b.nota - a.nota).slice(0, 25);
+  const comFluxo = M.vigiadas().filter((m) => m.analisada).map((m) => ({ m, fx: fluxo(m) }));
+  const conta = (t: Temperatura) => comFluxo.filter((x) => x.fx.temp === t).length;
+  const radar = comFluxo.filter((x) => !temp || x.fx.temp === temp).sort((a, b) => (b.m.estado === 'aprovada' ? 1 : 0) - (a.m.estado === 'aprovada' ? 1 : 0) || (temp ? b.fx.volSol - a.fx.volSol : b.m.nota - a.m.nota)).slice(0, 25);
   const fechadas = M.contas.flatMap((c) => c.fechadas).sort((a, b) => b.t1 - a.t1).slice(0, 40);
   const mudarCfg = (c: Partial<Config>) => { M.definir(c); const { real: _r, ...resto } = M.cfg; localStorage.setItem(CHC, JSON.stringify(resto)); tic(); };
 
@@ -105,17 +110,21 @@ export function Scalp() {
         <button className={'chip' + (aba === 'feed' ? ' ativo' : '')} onClick={() => setAba('feed')}>Ao vivo</button>
       </div>
 
-      {aba === 'radar' && (!M.ligado ? <div className="suave pequeno">Ligue para começar a varredura.</div> : !radar.length ? <div className="suave pequeno"><span className="carregando" /> Analisando os lançamentos…</div> : radar.map((m) => (
+      {aba === 'radar' && M.ligado && <div className="chips" style={{ marginBottom: 8 }}>
+        <button className={'chip' + (!temp ? ' ativo' : '')} onClick={() => setTemp('')}>Todas {comFluxo.length}</button>
+        {(['quente', 'morno', 'frio'] as const).map((t) => <button key={t} className={'chip' + (temp === t ? ' ativo' : '')} onClick={() => setTemp(t)}>{TEMP[t]} {t} {conta(t)}</button>)}
+      </div>}
+      {aba === 'radar' && (!M.ligado ? <div className="suave pequeno">Ligue para começar a varredura.</div> : !radar.length ? <div className="suave pequeno">{comFluxo.length ? `Nenhuma moeda ${temp === 'quente' ? 'quente' : temp === 'morno' ? 'morna' : 'fria'} agora.` : <><span className="carregando" /> Analisando os lançamentos…</>}</div> : radar.map(({ m, fx }) => (
         <button key={m.mint} className="cartao" style={{ width: '100%', textAlign: 'left', padding: 12, display: 'flex', gap: 10, alignItems: 'center' }} onClick={() => setVer(m)}>
           <div style={{ width: 42, height: 42, borderRadius: 12, display: 'grid', placeItems: 'center', fontWeight: 800, border: `2px solid ${corNota(m.nota)}`, color: corNota(m.nota) }}>{m.nota}</div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><b style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.simbolo && m.simbolo !== '?' ? m.simbolo : m.mint.slice(0, 6) + '…'}</b><span className="pequeno suave">{idade(m)}</span></div>
-            <div className="pequeno suave" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.estado === 'aprovada' ? 'aprovada' : 'barrada: ' + (m.motivo || '')} · {m.mcapSol > 0 ? usd(m.mcapSol * M.solUsd).replace(',00', '') : 'sem preço ainda'}</div>
+            <div className="pequeno suave" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{TEMP[fx.temp]} {fx.volSol.toFixed(1)} SOL/min · {m.estado === 'aprovada' ? 'aprovada' : 'barrada: ' + (m.motivo || '')} · {m.mcapSol > 0 ? usd(m.mcapSol * M.solUsd).replace(',00', '') : 'sem preço ainda'}</div>
           </div>
         </button>
       )))}
 
-      {aba === 'ops' && (!fechadas.length ? <div className="suave pequeno">Nenhuma operação ainda. O operador só entra quando o projeto passa na análise e a compra está forte.</div> : fechadas.map((f, i) => (
+      {aba === 'ops' && (!fechadas.length ? <div className="suave pequeno">Nenhuma operação ainda. O operador só entra quando a moeda passa por todas as etapas: dados ao vivo, análise do projeto, temperatura, sinal e custo.</div> : fechadas.map((f, i) => (
         <div key={i} className="linha-info">
           <span>{new Date(f.t1).toLocaleTimeString('pt-BR').slice(0, 5)} · <b>{f.simbolo}</b> <span className="suave pequeno">{ESTILOS.find((e) => e.id === f.estilo)?.nome}{f.real ? ' REAL' : ''} · {f.motivo} · {Math.round((f.t1 - f.t0) / 1000)} s</span></span>
           <span className={f.lucroSol >= 0 ? 'verde' : 'vermelho'} style={{ whiteSpace: 'nowrap', paddingLeft: 8 }}>{f.lucroUsd >= 0 ? '+' : ''}{usd(f.lucroUsd)}</span>
@@ -133,6 +142,7 @@ export function Scalp() {
         {ver && (
           <div>
             <div className="pequeno suave" style={{ marginBottom: 8 }}>{ver.nome} · {idade(ver)} de vida · valor {usd(ver.mcapSol * M.solUsd)} · achada por: {ver.fonte}</div>
+            {(() => { const fx = fluxo(ver); return <div className="cartao pequeno" style={{ margin: '0 0 8px' }}>Mercado {TEMP[fx.temp]} <b>{fx.temp}</b>: {fx.negocios} negócios, {fx.volSol.toFixed(1)} SOL e {fx.compradores} compradores no último minuto · pressão {fx.ofi >= 0 ? 'compradora' : 'vendedora'} {Math.abs(fx.ofi * 100).toFixed(0)}%{ver.veto ? <><br /><span className="suave">Operador não entrou: {ver.veto}</span></> : null}</div>; })()}
             {ver.checagens.map((c) => (
               <div key={c.nome} className="linha-info">
                 <span><span style={{ color: c.ok === null ? 'var(--suave)' : c.ok ? 'var(--verde)' : 'var(--vermelho)' }}>{c.ok === null ? '•' : c.ok ? '✓' : '✗'}</span> {c.nome}</span>
