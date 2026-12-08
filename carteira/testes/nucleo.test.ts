@@ -37,4 +37,11 @@ const g = P.gerarPix({ chave: 'gibson@exemplo.com', nome: 'Gibson Corrêa', cida
 const lg = P.lerPix(g);
 ok(lg.crcOk && lg.valor===12.5 && lg.chave==='gibson@exemplo.com' && lg.nome==='GIBSON CORREA' && lg.txid==='VORTYX1', 'Pix: gera cobrança válida e relê');
 ok(P.categoria('5541','AUTO POSTO X')==='Combustível' && P.categoria('0000','DROGASIL 123')==='Saúde' && P.categoria('5411','ATACADAO')==='Mercado', 'Pix: categorias');
+const A = await import('../src/core/arbitragem.ts');
+const tx0 = { binance: 0.1, foxbit: 0.5, mercadobitcoin: 0.7, okx: 0.1, jupiter: 0 };
+const caro = A.calcular([{ fonte:'foxbit', par:'BTC/BRL', compra:300000, venda:299900 }, { fonte:'binance', par:'BTC/BRL', compra:306100, venda:306000 }], 10000, tx0);
+const conta = 10000*0.995/300000; const esperado = (conta-0.0001)*306000*0.999 - 10000;
+ok(caro.length===1 && caro[0].compraEm==='foxbit' && caro[0].vendeEm==='binance' && Math.abs(caro[0].lucro-esperado)<0.01 && caro[0].lucro>0, 'Arbitragem: 2% de diferença dá lucro certo ('+caro[0].lucro.toFixed(2)+')');
+const fino = A.calcular([{ fonte:'foxbit', par:'BTC/BRL', compra:300000, venda:299990 }, { fonte:'binance', par:'BTC/BRL', compra:300400, venda:300300 }], 10000, tx0);
+ok(fino[0].lucro<0 && fino[0].brutoPct>0, 'Arbitragem: 0,1% de diferença vira prejuízo depois das taxas ('+fino[0].lucro.toFixed(2)+')');
 console.log(falhas? `${falhas} FALHA(S)` : 'TUDO OK'); process.exit(falhas?1:0);

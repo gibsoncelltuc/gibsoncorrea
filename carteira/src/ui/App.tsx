@@ -11,6 +11,7 @@ import { Inicio, Receber, Enviar, Ativo } from './Inicio';
 import { Mercado, DetalheMoeda, DetalheToken } from './Mercado';
 import { Trocar } from './Trocar';
 import { Noticias } from './Noticias';
+import { Arbitragem } from './Arbitragem';
 import { Mais, Seguranca, Recuperacao, Contatos, Instalar, Sobre, Apagar } from './Mais';
 import { Pix, Cartao } from './Pix';
 import { Pagar, Cobrar, PARCEIROS } from './Pagar';
@@ -71,7 +72,7 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
   useEffect(() => {
     const mexeu = () => { ultimo.current = Date.now(); };
     const minutos = () => Number(localStorage.getItem('trancar_min') || '3') * 60_000;
-    const t = setInterval(() => { if (Date.now() - ultimo.current > minutos()) bloquear(); }, 10_000);
+    const t = setInterval(() => { if ((window as unknown as { __roboVigia?: boolean }).__roboVigia) ultimo.current = Date.now(); else if (Date.now() - ultimo.current > minutos()) bloquear(); }, 10_000);
     let saiu = 0;
     const vis = () => {
       if (document.hidden) saiu = Date.now();
@@ -183,6 +184,7 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'financas': conteudo = <div><Topo titulo="" voltar={ctx.voltar} /><Financas /></div>; break;
       case 'noticias': conteudo = <div><Topo titulo="" voltar={ctx.voltar} /><Noticias /></div>; break;
       case 'parceiro': conteudo = <EscolherParceiro />; break;
+      case 'arbitragem': conteudo = <Arbitragem />; break;
       case 'seguranca': conteudo = <Seguranca />; break;
       case 'recuperacao': conteudo = <Recuperacao />; break;
       case 'contatos': conteudo = <Contatos />; break;

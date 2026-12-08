@@ -27,6 +27,7 @@ export function Mais() {
         <Linha i="pix" t="Parceiro do Pix" s="Quem liquida seus pagamentos Pix" onClick={() => abrir('parceiro')} />
         <Linha i="troca" t="Trocar moedas" s="Swap e ordem limite" onClick={() => abrir('trocar')} />
         <Linha i="jornal" t="Notícias" onClick={() => abrir('noticias')} />
+        <Linha i="robo" t="Radar de arbitragem" onClick={() => abrir('arbitragem')} />
         <Linha i="cartao" t="Cartão para gastar" onClick={() => abrir('cartao')} />
         <Linha i="pix" t="Pix ↔ cripto" onClick={() => abrir('pix')} />
       </div>
