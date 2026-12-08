@@ -7,6 +7,7 @@ await new Promise(r => srv.on('listening', r));
 const b = await launch();
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } }); pg.on('pageerror', e => console.log('ERR', e.message));
 if (process.env.GRADE_OFF) await pg.addInitScript(() => { window.GRADE_OFF = true; });
+if (process.env.TOON_V2) await pg.addInitScript(() => { window.TOON_V2 = true; });
 await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
 let i = 0;
 for (const j of list) { const d = await pg.evaluate(([f, cam, wx]) => { window.TESTCAM = cam || null; window.WXO = wx || null; window.renderFrame(f); return window.getFrameDataURL(0.92); }, [j.f, j.cam || null, j.wx || null]); fs.writeFileSync(out.replace('.jpg', list.length > 1 ? `_${i}.jpg` : '.jpg'), Buffer.from(d.split(',')[1], 'base64')); i++; }

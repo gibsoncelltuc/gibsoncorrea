@@ -9,3 +9,4 @@ __pycache__/
 *.part
 sb_tmp/
 stories/*/voice_tmp.wav
+teste3d/frames/

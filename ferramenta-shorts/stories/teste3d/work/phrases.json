@@ -1,0 +1,162 @@
+{
+ "duration": 28.704,
+ "frames30": 861,
+ "source": "silence-align (cost 0.31)",
+ "segments": [
+  [
+   0.0,
+   2.39758
+  ],
+  [
+   2.66133,
+   3.67512
+  ],
+  [
+   4.26583,
+   5.12763
+  ],
+  [
+   5.71658,
+   7.42533
+  ],
+  [
+   8.02412,
+   8.59054
+  ],
+  [
+   8.82042,
+   10.0418
+  ],
+  [
+   10.6392,
+   12.234
+  ],
+  [
+   12.8227,
+   13.5161
+  ],
+  [
+   14.1141,
+   15.4997
+  ],
+  [
+   15.7228,
+   16.5025
+  ],
+  [
+   17.0999,
+   18.4033
+  ],
+  [
+   19.0008,
+   19.617
+  ],
+  [
+   20.1862,
+   20.844
+  ],
+  [
+   21.4366,
+   21.9425
+  ],
+  [
+   22.5415,
+   24.6537
+  ],
+  [
+   25.2532,
+   26.4991
+  ],
+  [
+   26.6913,
+   28.0864
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "E se voc\u00ea usasse meia tonelada de ferro no corpo,",
+   "s": 0.0,
+   "e": 2.398
+  },
+  {
+   "text": "durante dez anos?",
+   "s": 2.661,
+   "e": 3.675
+  },
+  {
+   "text": "Quatro argolas.",
+   "s": 4.266,
+   "e": 5.128
+  },
+  {
+   "text": "Cento e vinte e cinco quilos cada uma.",
+   "s": 5.717,
+   "e": 7.425
+  },
+  {
+   "text": "Na escola,",
+   "s": 8.024,
+   "e": 8.591
+  },
+  {
+   "text": "voc\u00ea \u00e9 o \u00faltimo em tudo.",
+   "s": 8.82,
+   "e": 10.042
+  },
+  {
+   "text": "E o Rafa ri de voc\u00ea toda vez.",
+   "s": 10.639,
+   "e": 12.234
+  },
+  {
+   "text": "Dia da prova.",
+   "s": 12.823,
+   "e": 13.516
+  },
+  {
+   "text": "Voc\u00ea corre com as argolas,",
+   "s": 14.114,
+   "e": 15.5
+  },
+  {
+   "text": "e perde de novo.",
+   "s": 15.723,
+   "e": 16.503
+  },
+  {
+   "text": "Ent\u00e3o voc\u00ea tira a primeira.",
+   "s": 17.1,
+   "e": 18.403
+  },
+  {
+   "text": "A segunda.",
+   "s": 19.001,
+   "e": 19.617
+  },
+  {
+   "text": "A terceira.",
+   "s": 20.186,
+   "e": 20.844
+  },
+  {
+   "text": "A quarta.",
+   "s": 21.437,
+   "e": 21.942
+  },
+  {
+   "text": "Meia tonelada cai na pista e racha o ch\u00e3o.",
+   "s": 22.541,
+   "e": 24.654
+  },
+  {
+   "text": "E pela primeira vez na vida,",
+   "s": 25.253,
+   "e": 26.499
+  },
+  {
+   "text": "ningu\u00e9m consegue te alcan\u00e7ar.",
+   "s": 26.691,
+   "e": 28.086
+  }
+ ]
+}
