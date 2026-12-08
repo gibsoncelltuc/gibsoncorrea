@@ -1,0 +1,806 @@
+{
+ "id": "whatif_pesos",
+ "ano": 2026,
+ "cenarios_trocados": [],
+ "metricas": {
+  "acoes_encenadas": 100,
+  "acoes_chave_com_efeito": 100,
+  "explicacoes_cobertas": 100,
+  "cenario_e_epoca_ok": 100
+ },
+ "cenas": [
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 15,
+   "cena": "b0",
+   "frase": "Você carrega meia tonelada de ferro no corpo há dez anos. Ninguém na escola sabe.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "close",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 13,
+   "cena": "b1",
+   "frase": "Quatro argolas, cento e vinte e cinco quilos cada, escondidas debaixo do uniforme.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b2",
+   "frase": "Você é o último colocado em tudo. Três anos seguidos.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b3",
+   "frase": "Faltam trinta dias para a prova que expulsa o último.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "RAF",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 16,
+   "cena": "b4",
+   "frase": "Hoje o campeão da escola pisou no seu pé, e quem quebrou o dedo foi ele.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "AVO",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/bigorna"
+   ],
+   "palavras": 11,
+   "cena": "b5",
+   "frase": "Dez anos atrás, seu avô derreteu um monte de ferro velho.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "close",
+   "personagens": [
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro",
+    "kit/bigorna",
+    "tools/anvil"
+   ],
+   "palavras": 7,
+   "cena": "b6",
+   "frase": "Na bigorna, ele forjou as quatro argolas.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "AVO",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 15,
+   "cena": "b7",
+   "frase": "Ele só disse uma regra: tira só no dia em que alguém precisar de você.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "group",
+   "personagens": [
+    "VOC",
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 9,
+   "cena": "b8",
+   "frase": "No primeiro mês, você não conseguia levantar um garfo.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 8,
+   "cena": "b9",
+   "frase": "Dormia de bruços, sem conseguir mexer os braços.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "two",
+   "personagens": [],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 13,
+   "cena": "b10",
+   "frase": "Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso.",
+   "classe": "explicativa",
+   "sujeito": "objeto",
+   "briefing": {
+    "corpo": "kit/argola_ferro (gira)",
+    "emissao": "rotulos/graficos",
+    "luz": "estudio",
+    "camera": "2 enquadramentos sem corte seco",
+    "som": "som em cada entrada"
+   },
+   "acoes_faltando": [],
+   "cenario": "loc_estudio"
+  },
+  {
+   "camera": "two",
+   "personagens": [],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 13,
+   "cena": "b11",
+   "frase": "Jogadores de beisebol têm o osso do braço que arremessa muito mais forte.",
+   "classe": "explicativa",
+   "sujeito": "objeto",
+   "briefing": {
+    "corpo": "kit/ball (gira)",
+    "emissao": "rotulos/graficos",
+    "luz": "estudio",
+    "camera": "2 enquadramentos sem corte seco",
+    "som": "som em cada entrada"
+   },
+   "acoes_faltando": [],
+   "cenario": "loc_estudio"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 9,
+   "cena": "b12",
+   "frase": "Você tinha quatro braços de arremesso. Dez anos seguidos.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "group",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b13",
+   "frase": "No Instituto Atlas, você corre cem metros em dezenove segundos.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "RAF",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 12,
+   "cena": "b14",
+   "frase": "Rafa Trovão corre em onze. Ele ri toda vez que você chega.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "interior forja"
+  },
+  {
+   "camera": "orbit",
+   "personagens": [
+    "RAF",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 13,
+   "cena": "b15",
+   "frase": "Hoje ele puxou sua manga, viu a argola e achou que era pulseira.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "RAF",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "buildings/house_two",
+    "nature/bench",
+    "nature/lamppost"
+   ],
+   "palavras": 10,
+   "cena": "b16",
+   "frase": "Tentou arrancar. Não conseguiu nem levantar seu braço do banco.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 9,
+   "cena": "b17",
+   "frase": "Naquela noite, sozinho na praia, você tirou uma argola.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "close",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 9,
+   "cena": "b18",
+   "frase": "Sem o peso, seu braço bateu no próprio queixo.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 6,
+   "cena": "b19",
+   "frase": "Você pulou dois metros de altura.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b20",
+   "frase": "Caiu de costas na areia, com medo do próprio corpo.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b21",
+   "frase": "Corpo treinado com peso a mais, quando fica leve, explode.",
+   "classe": "explicativa",
+   "sujeito": "objeto",
+   "briefing": {
+    "corpo": "kit/argola_ferro (gira)",
+    "emissao": "onda",
+    "luz": "estudio",
+    "camera": "2 enquadramentos sem corte seco",
+    "som": "som em cada entrada"
+   },
+   "acoes_faltando": [],
+   "cenario": "loc_estudio"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 11,
+   "cena": "b22",
+   "frase": "Você colocou a argola de volta. Ainda não era o dia.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "VOC",
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 9,
+   "cena": "b23",
+   "frase": "Faltam três dias. O céu do porto fica preto.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/barco_pesca"
+   ],
+   "palavras": 11,
+   "cena": "b24",
+   "frase": "Seu avô sai no barco de pesca para buscar a rede.",
+   "classe": "transicao",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 11,
+   "cena": "b25",
+   "frase": "Dia da prova. Cem metros. Você corre com as quatro argolas.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "group",
+   "personagens": [
+    "RAF",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b26",
+   "frase": "Último de novo. Rafa abre os braços para a arquibancada.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 6,
+   "cena": "b27",
+   "frase": "Aí uma sirene toca lá longe.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/barco_pesca"
+   ],
+   "palavras": 13,
+   "cena": "b28",
+   "frase": "O barco do seu avô soltou a amarra e vai para as pedras.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "close",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 11,
+   "cena": "b29",
+   "frase": "Você tira a primeira argola. A segunda. A terceira. A quarta.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 11,
+   "cena": "b30",
+   "frase": "Meia tonelada cai no chão da pista e racha o concreto.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/ball"
+   ],
+   "palavras": 12,
+   "cena": "b31",
+   "frase": "Você pula o muro do estádio e dispara pela rua, seiscentos metros.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "RAF",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b32",
+   "frase": "A arquibancada inteira vira para ver quem corre daquele jeito.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/barco_pesca"
+   ],
+   "palavras": 9,
+   "cena": "b33",
+   "frase": "A corda do barco chicoteia na água. Você agarra.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 10,
+   "cena": "b34",
+   "frase": "Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "close",
+   "personagens": [
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/poste_cais"
+   ],
+   "palavras": 13,
+   "cena": "b35",
+   "frase": "Mas você dá três voltas da corda no poste de ferro do cais.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 13,
+   "cena": "b36",
+   "frase": "Cada volta multiplica o atrito. Com três, sua força vale cem vezes mais.",
+   "classe": "explicativa",
+   "sujeito": "objeto",
+   "briefing": {
+    "corpo": "kit/poste_cais (gira)",
+    "emissao": "rotulos/graficos",
+    "luz": "estudio",
+    "camera": "2 enquadramentos sem corte seco",
+    "som": "som em cada entrada"
+   },
+   "acoes_faltando": [],
+   "cenario": "loc_estudio"
+  },
+  {
+   "camera": "wide",
+   "personagens": [
+    "VOC",
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/barco_pesca"
+   ],
+   "palavras": 8,
+   "cena": "b37",
+   "frase": "O barco para a um metro das pedras.",
+   "classe": "chave",
+   "sujeito": "personagem",
+   "briefing": {
+    "corpo": "tropa/personagens encenam a batalha",
+    "emissao": "claroes de tiro, fumaca e poeira",
+    "luz": "clarao",
+    "camera": "4 cameras em sequencia",
+    "som": "tiros e gritos"
+   },
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "AVO",
+    "VOC"
+   ],
+   "multidao": 0,
+   "objetos": [],
+   "palavras": 14,
+   "cena": "b38",
+   "frase": "Seu avô olha seus pulsos vazios e sorri: agora você sabe pra que serviam.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "RAF"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro",
+    "kit/ball"
+   ],
+   "palavras": 11,
+   "cena": "b39",
+   "frase": "No estádio, Rafa tenta levantar uma argola do chão. Não consegue.",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "stadium"
+  },
+  {
+   "camera": "two",
+   "personagens": [
+    "VOC",
+    "AVO"
+   ],
+   "multidao": 0,
+   "objetos": [
+    "kit/argola_ferro"
+   ],
+   "palavras": 12,
+   "cena": "b40",
+   "frase": "Você teria tirado as argolas antes, ou esperado alguém precisar de você?",
+   "classe": "simples",
+   "sujeito": "personagem",
+   "briefing": {},
+   "acoes_faltando": [],
+   "cenario": "harbor"
+  }
+ ]
+}

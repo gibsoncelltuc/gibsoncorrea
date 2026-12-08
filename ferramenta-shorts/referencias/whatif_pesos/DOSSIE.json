@@ -1,0 +1,91 @@
+{
+ "id": "whatif_pesos",
+ "titulo": "E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?",
+ "ancoras": {
+  "ano": 2026,
+  "era": "atual (1950+)",
+  "regiao": null,
+  "luz_base": "day",
+  "cenarios": [
+   "harbor",
+   "interior forja",
+   "loc_estudio",
+   "stadium"
+  ],
+  "cenarios_trocados": []
+ },
+ "proibido_pela_epoca": [
+  "barril",
+  "caixote de madeira",
+  "canhao antigo",
+  "caravela",
+  "carro antigo",
+  "carro dos anos 50",
+  "carroca",
+  "castical",
+  "encouracado",
+  "escudo",
+  "feno/espantalho",
+  "fragata a vela",
+  "galera a remo",
+  "lampiao",
+  "navio a vapor",
+  "navio a vapor de guerra",
+  "navio a vela",
+  "tambor de guerra"
+ ],
+ "proibido_pelo_roteiro": [],
+ "objetos_em_cena": [
+  "buildings/house_two",
+  "buildings/shop",
+  "kit/argola_ferro",
+  "kit/ball",
+  "kit/barco_pesca",
+  "kit/bigorna",
+  "kit/poste_cais",
+  "kit/room_forja",
+  "nature/bench",
+  "nature/lamppost",
+  "tools/anvil"
+ ],
+ "pesquisa_visual": {
+  "local": "cidade portuaria ficticia: escola de atletismo com estadio, oficina de ferreiro, praia e cais",
+  "quando": "hoje (ficcao 'e se'), dia, noite e tempestade",
+  "participantes": [
+   "voce (aluno atleta)",
+   "avo ferreiro",
+   "Rafa Trovao (campeao rival)"
+  ],
+  "roupas": {
+   "VOC": "uniforme azul de atletismo",
+   "RAF": "uniforme vermelho",
+   "AVO": "avental de couro marrom, cabelo branco"
+  },
+  "cenario": "estadio com pista e arquibancada; oficina de pedra com forja e bigorna; praia e cais com barco de pesca; tempestade",
+  "objetos": [
+   "argola de ferro",
+   "bigorna",
+   "barco de pesca",
+   "poste do cais com corda"
+  ],
+  "fontes_visuais": [
+   "https://en.wikipedia.org/wiki/Capstan_equation",
+   "https://en.wikipedia.org/wiki/Bollard"
+  ],
+  "buscas": {
+   "argola de ferro": "heavy iron wrist band rivets",
+   "bigorna": "blacksmith anvil forge",
+   "poste do cais": "mooring bollard rope turns",
+   "barco de pesca": "small fishing boat harbor storm",
+   "estadio": "athletics stadium running track"
+  },
+  "explicacoes": "Osso que recebe carga fica mais denso (lei de Wolff; Warden PNAS 2014). Corpo treinado com sobrecarga ganha potencia ao tirar o peso (Bosco 1985). Corda com 3 voltas num poste: atrito multiplica a forca por e^(mu*theta), ~100x com mu~0,25. Argolas de 125 kg = extrapolacao."
+ },
+ "fontes": [
+  "Hafthor Bjornsson, recorde de levantamento terra 501 kg (2020)",
+  "Warden et al., PNAS 2014 (osso do braco de arremesso)",
+  "Bosco 1985 (sobrecarga e salto)",
+  "equacao do cabrestante (atrito de corda em poste)"
+ ],
+ "falta": []
+}

@@ -1,0 +1,312 @@
+# FOLHA 4 - PESQUISA: E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
+
+Raio-X do roteiro: o que este video precisa ter de referencia ANTES de modelar, vestir e animar. `python3 pesquisar.py whatif_pesos` busca cada item na internet, baixa os prints (referencias/whatif_pesos/prints/) e monta o quadro referencias/whatif_pesos/moodboard.jpg. OLHE o quadro antes de aprovar o storyboard.
+
+- Historia: E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
+- Epoca: 2026 | Lugar: cidade portuaria ficticia: escola de atletismo com estadio, oficina de ferreiro, praia e cais | Quando: hoje (ficcao 'e se'), dia, noite e tempestade
+- HEROIS (objeto): kit/argola_ferro, kit/barco_pesca
+- HEROIS (personagens): VOC, RAF
+- Cenarios: harbor, interior forja, loc_estudio, stadium
+- Proibido pela epoca: barril, caixote de madeira, canhao antigo, caravela, carro antigo, carro dos anos 50, carroca, castical, encouracado, escudo, feno/espantalho, fragata a vela, galera a remo, lampiao, navio a vapor, navio a vapor de guerra, navio a vela, tambor de guerra
+- Tamanho real aplicado: nenhum objeto precisou de ajuste
+
+## Itens pesquisados
+
+Tipo | Item | Consultas | Referencias achadas (print)
+---|---|---|---
+tema | E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos? | E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos? / Você Ninguém Quatro Você Três 2026 | SEM REFERENCIA
+lugar | cidade portuaria ficticia: escola de atletismo com estadio, oficina de ferreiro, | cidade portuaria ficticia / cidade portuaria ficticia 2026 | Port Town-nishi stn. platform.JPG (referencias/whatif_pesos/prints/cidade_portuaria_ficticia_escola_de_atle_456a8a.jpg)
+epoca | roupas e ruas de 2026 | 2026 fashion clothing / 2026 street photograph | Fur fashion in Düsseldorf stores, October 2026 (2) (referencias/whatif_pesos/prints/roupas_e_ruas_de_2026_213594.jpg); Fur fashion in Düsseldorf stores, October 2026 (1b (referencias/whatif_pesos/prints/roupas_e_ruas_de_2026_7d80ef.jpg); Fur fashion in Düsseldorf stores, October 2026 (1) (referencias/whatif_pesos/prints/roupas_e_ruas_de_2026_08541a.jpg)
+pessoas | voce (aluno atleta) | voce aluno atleta / voce aluno atleta 2026 | Aula Inaugural -InspiraUnB de Boas-Vindas aos novo (referencias/whatif_pesos/prints/voce_aluno_atleta__ecc310.jpg); Aula Inaugural -InspiraUnB de Boas-Vindas aos novo (referencias/whatif_pesos/prints/voce_aluno_atleta__1da5e5.jpg); IBPA 19938 - Cerca de 80 adolescentes, incluindo a (referencias/whatif_pesos/prints/voce_aluno_atleta__66d2a0.jpg)
+pessoas | avo ferreiro | avo ferreiro / avo ferreiro 2026 | Roberto Ferreiro.jpg (referencias/whatif_pesos/prints/avo_ferreiro_564b93.jpg); Lembrando a Celso Emilio Ferreiro - Celanova - Gal (referencias/whatif_pesos/prints/avo_ferreiro_5e939f.jpg)
+pessoas | Rafa Trovao (campeao rival) | Rafa Trovao campeao rival / Rafa Trovao campeao rival 2026 | SEM REFERENCIA
+objeto | argola de ferro | heavy iron wrist band rivets / argola de ferro / argola de ferro 2026 | Iron electrolytic and 1cm3 cube.jpg (referencias/whatif_pesos/prints/argola_de_ferro_fb496b.jpg); Iron spectrum.png (referencias/whatif_pesos/prints/argola_de_ferro_25cfc9.jpg); Iron Spectrum.jpg (referencias/whatif_pesos/prints/argola_de_ferro_15379b.jpg)
+objeto | bigorna | blacksmith anvil forge / bigorna / bigorna 2026 | Anvil Ironworks Blacksmith Forge Edited 2020 (4991 (referencias/whatif_pesos/prints/bigorna_bdaf27.jpg); Craft blacksmith at Anson 5995.JPG (referencias/whatif_pesos/prints/bigorna_cebf78.jpg); Craft blacksmiths anvil at Anson 6002.JPG (referencias/whatif_pesos/prints/bigorna_aba774.jpg)
+objeto | barco de pesca | small fishing boat harbor storm / barco de pesca / barco de pesca 2026 | Rowing boat on a house roof - Fira - Santorini - G (referencias/whatif_pesos/prints/barco_de_pesca_6c662a.jpg); Fishing boat Nørre Vorupør 2012-11-18 cropped.jpg (referencias/whatif_pesos/prints/barco_de_pesca_5f0418.jpg); Boat with autumny mountains at Digermulen, Hinnøya (referencias/whatif_pesos/prints/barco_de_pesca_eac183.jpg)
+objeto | poste do cais com corda | poste do cais com corda / poste do cais com corda 2026 | The pier at Velenje Lake (Velenje, Slovenia, 2026) (referencias/whatif_pesos/prints/poste_do_cais_com_corda_c02964.jpg); Münster, Aasee, Pier -- 2020 -- 9215-7.jpg (referencias/whatif_pesos/prints/poste_do_cais_com_corda_5d646a.jpg); Pismo Beach (California, USA), Pier -- 2012 -- 476 (referencias/whatif_pesos/prints/poste_do_cais_com_corda_1ea143.jpg)
+heroi | argola ferro | argola de ferro / E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos? | Iron electrolytic and 1cm3 cube.jpg (referencias/whatif_pesos/prints/argola_ferro_fb496b.jpg); Iron spectrum.png (referencias/whatif_pesos/prints/argola_ferro_25cfc9.jpg); Iron Spectrum.jpg (referencias/whatif_pesos/prints/argola_ferro_15379b.jpg)
+heroi | barco pesca | barco pesca | Rowing boat on a house roof - Fira - Santorini - G (referencias/whatif_pesos/prints/barco_pesca_6c662a.jpg); Pilot boat at Landsort April 2012.jpg (referencias/whatif_pesos/prints/barco_pesca_81deb8.jpg); Fishing boat Nørre Vorupør 2012-11-18 cropped.jpg (referencias/whatif_pesos/prints/barco_pesca_5f0418.jpg)
+epoca | porto da epoca | harbor 2026 / harbor | Federal - Sag Harbor, NY - Sag Harbor Custom House (referencias/whatif_pesos/prints/porto_da_epoca_e114bd.jpg); Sag Harbor Theater, Sag Harbor, New York (LOC) (55 (referencias/whatif_pesos/prints/porto_da_epoca_ad757e.jpg); Snug Harbor August 2026 02.jpg (referencias/whatif_pesos/prints/porto_da_epoca_8e20a1.jpg)
+mecanismo | Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso. | corpo aprende recebe carga grosso / argola ferro diagram | Iron electrolytic and 1cm3 cube.jpg (referencias/whatif_pesos/prints/mas_o_corpo_aprende_osso_que_recebe_carg_fb496b.jpg); Iron spectrum.png (referencias/whatif_pesos/prints/mas_o_corpo_aprende_osso_que_recebe_carg_25cfc9.jpg); Iron Spectrum.jpg (referencias/whatif_pesos/prints/mas_o_corpo_aprende_osso_que_recebe_carg_15379b.jpg)
+mecanismo | Jogadores de beisebol têm o osso do braço que arremessa muito mais for | jogadores beisebol braco arremessa forte / ball diagram | Forte dell'Îlette di Kermovan.jpg (referencias/whatif_pesos/prints/jogadores_de_beisebol_t_m_o_osso_do_bra__03b947.jpg); 526452-Fort Pampus.jpg (referencias/whatif_pesos/prints/jogadores_de_beisebol_t_m_o_osso_do_bra__8c388c.jpg); Fort Pierce Inlet Fort Pierce Florida photo Don Ra (referencias/whatif_pesos/prints/jogadores_de_beisebol_t_m_o_osso_do_bra__d3e96f.jpg)
+mecanismo | Corpo treinado com peso a mais, quando fica leve, explode. | corpo treinado explode / argola ferro diagram | Iron electrolytic and 1cm3 cube.jpg (referencias/whatif_pesos/prints/corpo_treinado_com_peso_a_mais_quando_fi_fb496b.jpg); Iron Spectrum.jpg (referencias/whatif_pesos/prints/corpo_treinado_com_peso_a_mais_quando_fi_15379b.jpg); Iron (Aisne) mairie.JPG (referencias/whatif_pesos/prints/corpo_treinado_com_peso_a_mais_quando_fi_9f2a8c.jpg)
+mecanismo | Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai | multiplica atrito forca / poste cais diagram | Pismo Beach (California, USA), Pier -- 2012 -- 476 (referencias/whatif_pesos/prints/cada_volta_multiplica_o_atrito_com_tr_s__1ea143.jpg)
+
+## Explicacoes (como funciona, com fonte)
+- O
+- s
+- s
+- o
+-  
+- q
+- u
+- e
+-  
+- r
+- e
+- c
+- e
+- b
+- e
+-  
+- c
+- a
+- r
+- g
+- a
+-  
+- f
+- i
+- c
+- a
+-  
+- m
+- a
+- i
+- s
+-  
+- d
+- e
+- n
+- s
+- o
+-  
+- (
+- l
+- e
+- i
+-  
+- d
+- e
+-  
+- W
+- o
+- l
+- f
+- f
+- ;
+-  
+- W
+- a
+- r
+- d
+- e
+- n
+-  
+- P
+- N
+- A
+- S
+-  
+- 2
+- 0
+- 1
+- 4
+- )
+- .
+-  
+- C
+- o
+- r
+- p
+- o
+-  
+- t
+- r
+- e
+- i
+- n
+- a
+- d
+- o
+-  
+- c
+- o
+- m
+-  
+- s
+- o
+- b
+- r
+- e
+- c
+- a
+- r
+- g
+- a
+-  
+- g
+- a
+- n
+- h
+- a
+-  
+- p
+- o
+- t
+- e
+- n
+- c
+- i
+- a
+-  
+- a
+- o
+-  
+- t
+- i
+- r
+- a
+- r
+-  
+- o
+-  
+- p
+- e
+- s
+- o
+-  
+- (
+- B
+- o
+- s
+- c
+- o
+-  
+- 1
+- 9
+- 8
+- 5
+- )
+- .
+-  
+- C
+- o
+- r
+- d
+- a
+-  
+- c
+- o
+- m
+-  
+- 3
+-  
+- v
+- o
+- l
+- t
+- a
+- s
+-  
+- n
+- u
+- m
+-  
+- p
+- o
+- s
+- t
+- e
+- :
+-  
+- a
+- t
+- r
+- i
+- t
+- o
+-  
+- m
+- u
+- l
+- t
+- i
+- p
+- l
+- i
+- c
+- a
+-  
+- a
+-  
+- f
+- o
+- r
+- c
+- a
+-  
+- p
+- o
+- r
+-  
+- e
+- ^
+- (
+- m
+- u
+- *
+- t
+- h
+- e
+- t
+- a
+- )
+- ,
+-  
+- ~
+- 1
+- 0
+- 0
+- x
+-  
+- c
+- o
+- m
+-  
+- m
+- u
+- ~
+- 0
+- ,
+- 2
+- 5
+- .
+-  
+- A
+- r
+- g
+- o
+- l
+- a
+- s
+-  
+- d
+- e
+-  
+- 1
+- 2
+- 5
+-  
+- k
+- g
+-  
+- =
+-  
+- e
+- x
+- t
+- r
+- a
+- p
+- o
+- l
+- a
+- c
+- a
+- o
+- .
+
+## Fontes visuais do roteirista
+- https://en.wikipedia.org/wiki/Capstan_equation
+- https://en.wikipedia.org/wiki/Bollard

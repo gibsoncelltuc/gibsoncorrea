@@ -1,0 +1,535 @@
+{
+ "id": "whatif_pesos",
+ "itens": [
+  {
+   "tipo": "tema",
+   "item": "E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?",
+   "consultas": [
+    "E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?",
+    "Você Ninguém Quatro Você Três 2026"
+   ],
+   "achados": []
+  },
+  {
+   "tipo": "lugar",
+   "item": "cidade portuaria ficticia: escola de atletismo com estadio, oficina de ferreiro,",
+   "consultas": [
+    "cidade portuaria ficticia",
+    "cidade portuaria ficticia 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "Port Town-nishi stn. platform.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Port_Town-nishi_stn._platform.JPG/500px-Port_Town-nishi_stn._platform.JPG",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3APort_Town-nishi_stn._platform.JPG",
+     "descricao": "Description\\u003Cspan class=\\",
+     "ordem": 8,
+     "print": "referencias/whatif_pesos/prints/cidade_portuaria_ficticia_escola_de_atle_456a8a.jpg",
+     "consulta": "cidade portuaria"
+    }
+   ]
+  },
+  {
+   "tipo": "epoca",
+   "item": "roupas e ruas de 2026",
+   "consultas": [
+    "2026 fashion clothing",
+    "2026 street photograph"
+   ],
+   "achados": [
+    {
+     "titulo": "Fur fashion in Düsseldorf stores, October 2026 (2).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Fur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%282%29.jpg/500px-Fur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%282%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%282%29.jpg",
+     "descricao": "DescriptionFur \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/roupas_e_ruas_de_2026_213594.jpg",
+     "consulta": "2026 fashion clothing"
+    },
+    {
+     "titulo": "Fur fashion in Düsseldorf stores, October 2026 (1b).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Fur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%281b%29.jpg/500px-Fur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%281b%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%281b%29.jpg",
+     "descricao": "DescriptionFur \\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/roupas_e_ruas_de_2026_7d80ef.jpg",
+     "consulta": "2026 fashion clothing"
+    },
+    {
+     "titulo": "Fur fashion in Düsseldorf stores, October 2026 (1).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Fur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%281%29.jpg/500px-Fur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%281%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFur_fashion_in_D%C3%BCsseldorf_stores%2C_October_2026_%281%29.jpg",
+     "descricao": "DescriptionFur \\u003Cspan class=\\",
+     "ordem": 5,
+     "print": "referencias/whatif_pesos/prints/roupas_e_ruas_de_2026_08541a.jpg",
+     "consulta": "2026 fashion clothing"
+    }
+   ]
+  },
+  {
+   "tipo": "pessoas",
+   "item": "voce (aluno atleta)",
+   "consultas": [
+    "voce aluno atleta",
+    "voce aluno atleta 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "Aula Inaugural -InspiraUnB de Boas-Vindas aos novos alunos. (33301941756).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Aula_Inaugural_-InspiraUnB_de_Boas-Vindas_aos_novos_alunos._%2833301941756%29.jpg/500px-Aula_Inaugural_-InspiraUnB_de_Boas-Vindas_aos_novos_alunos._%2833301941756%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AAula_Inaugural_-InspiraUnB_de_Boas-Vindas_aos_novos_alunos._%2833301941756%29.jpg",
+     "descricao": "DescriptionAula Inaugural -InspiraUnB de Boas-Vindas aos novos \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/voce_aluno_atleta__ecc310.jpg",
+     "consulta": "voce aluno"
+    },
+    {
+     "titulo": "Aula Inaugural -InspiraUnB de Boas-Vindas aos novos alunos. (33301941236).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Aula_Inaugural_-InspiraUnB_de_Boas-Vindas_aos_novos_alunos._%2833301941236%29.jpg/500px-Aula_Inaugural_-InspiraUnB_de_Boas-Vindas_aos_novos_alunos._%2833301941236%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AAula_Inaugural_-InspiraUnB_de_Boas-Vindas_aos_novos_alunos._%2833301941236%29.jpg",
+     "descricao": "DescriptionAula Inaugural -InspiraUnB de Boas-Vindas aos novos \\u003Cspan class=\\",
+     "ordem": 2,
+     "print": "referencias/whatif_pesos/prints/voce_aluno_atleta__1da5e5.jpg",
+     "consulta": "voce aluno"
+    },
+    {
+     "titulo": "IBPA 19938 - Cerca de 80 adolescentes, incluindo alunos da Escola Técnica - 2018-11-23 - Luis Adriano Madruga-FASC PMPA.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/IBPA_19938_-_Cerca_de_80_adolescentes%2C_incluindo_alunos_da_Escola_T%C3%A9cnica_-_2018-11-23_-_Luis_Adriano_Madruga-FASC_PMPA.jpg/500px-IBPA_19938_-_Cerca_de_80_adolescentes%2C_incluindo_alunos_da_Escola_T%C3%A9cnica_-_2018-11-23_-_Luis_Adriano_Madruga-FASC_PMPA.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIBPA_19938_-_Cerca_de_80_adolescentes%2C_incluindo_alunos_da_Escola_T%C3%A9cnica_-_2018-11-23_-_Luis_Adriano_Madruga-FASC_PMPA.jpg",
+     "descricao": "DescriptionIBPA 19938 - Cerca de 80 adolescentes, incluindo \\u003Cspan class=\\",
+     "ordem": 5,
+     "print": "referencias/whatif_pesos/prints/voce_aluno_atleta__66d2a0.jpg",
+     "consulta": "voce aluno"
+    }
+   ]
+  },
+  {
+   "tipo": "pessoas",
+   "item": "avo ferreiro",
+   "consultas": [
+    "avo ferreiro",
+    "avo ferreiro 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "Roberto Ferreiro.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Roberto_Ferreiro.jpg/500px-Roberto_Ferreiro.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ARoberto_Ferreiro.jpg",
+     "descricao": "DescriptionRoberto \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/avo_ferreiro_564b93.jpg",
+     "consulta": "ferreiro"
+    },
+    {
+     "titulo": "Lembrando a Celso Emilio Ferreiro - Celanova - Galiza-2.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Lembrando_a_Celso_Emilio_Ferreiro_-_Celanova_-_Galiza-2.jpg/500px-Lembrando_a_Celso_Emilio_Ferreiro_-_Celanova_-_Galiza-2.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ALembrando_a_Celso_Emilio_Ferreiro_-_Celanova_-_Galiza-2.jpg",
+     "descricao": "DescriptionLembrando a Celso Emilio \\u003Cspan class=\\",
+     "ordem": 4,
+     "print": "referencias/whatif_pesos/prints/avo_ferreiro_5e939f.jpg",
+     "consulta": "ferreiro"
+    }
+   ]
+  },
+  {
+   "tipo": "pessoas",
+   "item": "Rafa Trovao (campeao rival)",
+   "consultas": [
+    "Rafa Trovao campeao rival",
+    "Rafa Trovao campeao rival 2026"
+   ],
+   "achados": []
+  },
+  {
+   "tipo": "objeto",
+   "item": "argola de ferro",
+   "consultas": [
+    "heavy iron wrist band rivets",
+    "argola de ferro",
+    "argola de ferro 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "Iron electrolytic and 1cm3 cube.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Iron_electrolytic_and_1cm3_cube.jpg/500px-Iron_electrolytic_and_1cm3_cube.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_electrolytic_and_1cm3_cube.jpg",
+     "descricao": "\\u0026quot;one\\u0026quot; of your favorite license. English Pure (99.97%+) \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/argola_de_ferro_fb496b.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron spectrum.png",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Iron_spectrum.png/500px-Iron_spectrum.png",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_spectrum.png",
+     "descricao": "hereby publish it under the following license: English Spark spectrum of \\u003Cspan class=\\",
+     "ordem": 2,
+     "print": "referencias/whatif_pesos/prints/argola_de_ferro_25cfc9.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron Spectrum.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Iron_Spectrum.jpg/500px-Iron_Spectrum.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_Spectrum.jpg",
+     "descricao": "Description\\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/argola_de_ferro_15379b.jpg",
+     "consulta": "iron"
+    }
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "bigorna",
+   "consultas": [
+    "blacksmith anvil forge",
+    "bigorna",
+    "bigorna 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "Anvil Ironworks Blacksmith Forge Edited 2020 (49917508321).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Anvil_Ironworks_Blacksmith_Forge_Edited_2020_%2849917508321%29.jpg/500px-Anvil_Ironworks_Blacksmith_Forge_Edited_2020_%2849917508321%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AAnvil_Ironworks_Blacksmith_Forge_Edited_2020_%2849917508321%29.jpg",
+     "descricao": "under \\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/bigorna_bdaf27.jpg",
+     "consulta": "blacksmith anvil forge"
+    },
+    {
+     "titulo": "Craft blacksmith at Anson 5995.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Craft_blacksmith_at_Anson_5995.JPG/500px-Craft_blacksmith_at_Anson_5995.JPG",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ACraft_blacksmith_at_Anson_5995.JPG",
+     "descricao": "You are free: to share – to copy, distribute \\u003Cspan class=\\",
+     "ordem": 8,
+     "print": "referencias/whatif_pesos/prints/bigorna_cebf78.jpg",
+     "consulta": "blacksmith anvil forge"
+    },
+    {
+     "titulo": "Craft blacksmiths anvil at Anson 6002.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Craft_blacksmiths_anvil_at_Anson_6002.JPG/500px-Craft_blacksmiths_anvil_at_Anson_6002.JPG",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ACraft_blacksmiths_anvil_at_Anson_6002.JPG",
+     "descricao": "You are free: to share – to copy, distribute \\u003Cspan class=\\",
+     "ordem": 9,
+     "print": "referencias/whatif_pesos/prints/bigorna_aba774.jpg",
+     "consulta": "blacksmith anvil forge"
+    }
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "barco de pesca",
+   "consultas": [
+    "small fishing boat harbor storm",
+    "barco de pesca",
+    "barco de pesca 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "Rowing boat on a house roof - Fira - Santorini - Greece - 02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Rowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg/500px-Rowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ARowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg",
+     "descricao": "license, and indicate if changes were made. You may do so \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/barco_de_pesca_6c662a.jpg",
+     "consulta": "boat"
+    },
+    {
+     "titulo": "Fishing boat Nørre Vorupør 2012-11-18 cropped.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Fishing_boat_N%C3%B8rre_Vorup%C3%B8r_2012-11-18_cropped.jpg/500px-Fishing_boat_N%C3%B8rre_Vorup%C3%B8r_2012-11-18_cropped.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFishing_boat_N%C3%B8rre_Vorup%C3%B8r_2012-11-18_cropped.jpg",
+     "descricao": "license, and indicate if changes were made. You may do so \\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/barco_de_pesca_5f0418.jpg",
+     "consulta": "boat"
+    },
+    {
+     "titulo": "Boat with autumny mountains at Digermulen, Hinnøya, Norway, Norway, 2015 September.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Boat_with_autumny_mountains_at_Digermulen%2C_Hinn%C3%B8ya%2C_Norway%2C_Norway%2C_2015_September.jpg/500px-Boat_with_autumny_mountains_at_Digermulen%2C_Hinn%C3%B8ya%2C_Norway%2C_Norway%2C_2015_September.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ABoat_with_autumny_mountains_at_Digermulen%2C_Hinn%C3%B8ya%2C_Norway%2C_Norway%2C_2015_September.jpg",
+     "descricao": "truetrue English A small \\u003Cspan class=\\",
+     "ordem": 6,
+     "print": "referencias/whatif_pesos/prints/barco_de_pesca_eac183.jpg",
+     "consulta": "boat"
+    }
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "poste do cais com corda",
+   "consultas": [
+    "poste do cais com corda",
+    "poste do cais com corda 2026"
+   ],
+   "achados": [
+    {
+     "titulo": "The pier at Velenje Lake (Velenje, Slovenia, 2026).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/The_pier_at_Velenje_Lake_%28Velenje%2C_Slovenia%2C_2026%29.jpg/500px-The_pier_at_Velenje_Lake_%28Velenje%2C_Slovenia%2C_2026%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AThe_pier_at_Velenje_Lake_%28Velenje%2C_Slovenia%2C_2026%29.jpg",
+     "descricao": "The \\u003Cspan class=\\",
+     "ordem": 2,
+     "print": "referencias/whatif_pesos/prints/poste_do_cais_com_corda_c02964.jpg",
+     "consulta": "pier"
+    },
+    {
+     "titulo": "Münster, Aasee, Pier -- 2020 -- 9215-7.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/M%C3%BCnster%2C_Aasee%2C_Pier_--_2020_--_9215-7.jpg/500px-M%C3%BCnster%2C_Aasee%2C_Pier_--_2020_--_9215-7.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AM%C3%BCnster%2C_Aasee%2C_Pier_--_2020_--_9215-7.jpg",
+     "descricao": "truetrue English Sculpture “\\u003Cspan class=\\",
+     "ordem": 4,
+     "print": "referencias/whatif_pesos/prints/poste_do_cais_com_corda_5d646a.jpg",
+     "consulta": "pier"
+    },
+    {
+     "titulo": "Pismo Beach (California, USA), Pier -- 2012 -- 4764.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Pismo_Beach_%28California%2C_USA%29%2C_Pier_--_2012_--_4764.jpg/500px-Pismo_Beach_%28California%2C_USA%29%2C_Pier_--_2012_--_4764.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3APismo_Beach_%28California%2C_USA%29%2C_Pier_--_2012_--_4764.jpg",
+     "descricao": "Attribution-Share Alike 4.0 truetrue English Pismo \\u003Cspan class=\\",
+     "ordem": 7,
+     "print": "referencias/whatif_pesos/prints/poste_do_cais_com_corda_1ea143.jpg",
+     "consulta": "pier"
+    }
+   ]
+  },
+  {
+   "tipo": "heroi",
+   "item": "argola ferro",
+   "consultas": [
+    "argola de ferro",
+    "E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?"
+   ],
+   "achados": [
+    {
+     "titulo": "Iron electrolytic and 1cm3 cube.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Iron_electrolytic_and_1cm3_cube.jpg/500px-Iron_electrolytic_and_1cm3_cube.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_electrolytic_and_1cm3_cube.jpg",
+     "descricao": "\\u0026quot;one\\u0026quot; of your favorite license. English Pure (99.97%+) \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/argola_ferro_fb496b.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron spectrum.png",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Iron_spectrum.png/500px-Iron_spectrum.png",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_spectrum.png",
+     "descricao": "hereby publish it under the following license: English Spark spectrum of \\u003Cspan class=\\",
+     "ordem": 2,
+     "print": "referencias/whatif_pesos/prints/argola_ferro_25cfc9.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron Spectrum.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Iron_Spectrum.jpg/500px-Iron_Spectrum.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_Spectrum.jpg",
+     "descricao": "Description\\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/argola_ferro_15379b.jpg",
+     "consulta": "iron"
+    }
+   ]
+  },
+  {
+   "tipo": "heroi",
+   "item": "barco pesca",
+   "consultas": [
+    "barco pesca"
+   ],
+   "achados": [
+    {
+     "titulo": "Rowing boat on a house roof - Fira - Santorini - Greece - 02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Rowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg/500px-Rowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ARowing_boat_on_a_house_roof_-_Fira_-_Santorini_-_Greece_-_02.jpg",
+     "descricao": "license, and indicate if changes were made. You may do so \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/barco_pesca_6c662a.jpg",
+     "consulta": "boat"
+    },
+    {
+     "titulo": "Pilot boat at Landsort April 2012.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Pilot_boat_at_Landsort_April_2012.jpg/500px-Pilot_boat_at_Landsort_April_2012.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3APilot_boat_at_Landsort_April_2012.jpg",
+     "descricao": "0 Creative Commons Attribution-Share Alike 3.0 truetrue English A Pilot \\u003Cspan class=\\",
+     "ordem": 2,
+     "print": "referencias/whatif_pesos/prints/barco_pesca_81deb8.jpg",
+     "consulta": "boat"
+    },
+    {
+     "titulo": "Fishing boat Nørre Vorupør 2012-11-18 cropped.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Fishing_boat_N%C3%B8rre_Vorup%C3%B8r_2012-11-18_cropped.jpg/500px-Fishing_boat_N%C3%B8rre_Vorup%C3%B8r_2012-11-18_cropped.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFishing_boat_N%C3%B8rre_Vorup%C3%B8r_2012-11-18_cropped.jpg",
+     "descricao": "license, and indicate if changes were made. You may do so \\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/barco_pesca_5f0418.jpg",
+     "consulta": "boat"
+    }
+   ]
+  },
+  {
+   "tipo": "epoca",
+   "item": "porto da epoca",
+   "consultas": [
+    "harbor 2026",
+    "harbor"
+   ],
+   "achados": [
+    {
+     "titulo": "Federal - Sag Harbor, NY - Sag Harbor Custom House (1).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Federal_-_Sag_Harbor%2C_NY_-_Sag_Harbor_Custom_House_%281%29.jpg/500px-Federal_-_Sag_Harbor%2C_NY_-_Sag_Harbor_Custom_House_%281%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFederal_-_Sag_Harbor%2C_NY_-_Sag_Harbor_Custom_House_%281%29.jpg",
+     "descricao": "org/licenses/by/4.0CC BY 4.0 Creative Commons Attribution 4.0 truetrue English Located at 192 Main Street in \\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/porto_da_epoca_e114bd.jpg",
+     "consulta": "harbor 2026"
+    },
+    {
+     "titulo": "Sag Harbor Theater, Sag Harbor, New York (LOC) (55606390072).jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Sag_Harbor_Theater%2C_Sag_Harbor%2C_New_York_%28LOC%29_%2855606390072%29.jpg/500px-Sag_Harbor_Theater%2C_Sag_Harbor%2C_New_York_%28LOC%29_%2855606390072%29.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ASag_Harbor_Theater%2C_Sag_Harbor%2C_New_York_%28LOC%29_%2855606390072%29.jpg",
+     "descricao": " \\u003Cspan class=\\",
+     "ordem": 4,
+     "print": "referencias/whatif_pesos/prints/porto_da_epoca_ad757e.jpg",
+     "consulta": "harbor 2026"
+    },
+    {
+     "titulo": "Snug Harbor August 2026 02.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Snug_Harbor_August_2026_02.jpg/500px-Snug_Harbor_August_2026_02.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3ASnug_Harbor_August_2026_02.jpg",
+     "descricao": "org/licenses/by/4.0CC BY 4.0 Creative Commons Attribution 4.0 truetrue English Snug \\u003Cspan class=\\",
+     "ordem": 5,
+     "print": "referencias/whatif_pesos/prints/porto_da_epoca_8e20a1.jpg",
+     "consulta": "harbor 2026"
+    }
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso.",
+   "consultas": [
+    "corpo aprende recebe carga grosso",
+    "argola ferro diagram"
+   ],
+   "achados": [
+    {
+     "titulo": "Iron electrolytic and 1cm3 cube.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Iron_electrolytic_and_1cm3_cube.jpg/500px-Iron_electrolytic_and_1cm3_cube.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_electrolytic_and_1cm3_cube.jpg",
+     "descricao": "\\u0026quot;one\\u0026quot; of your favorite license. English Pure (99.97%+) \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/mas_o_corpo_aprende_osso_que_recebe_carg_fb496b.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron spectrum.png",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Iron_spectrum.png/500px-Iron_spectrum.png",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_spectrum.png",
+     "descricao": "hereby publish it under the following license: English Spark spectrum of \\u003Cspan class=\\",
+     "ordem": 2,
+     "print": "referencias/whatif_pesos/prints/mas_o_corpo_aprende_osso_que_recebe_carg_25cfc9.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron Spectrum.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Iron_Spectrum.jpg/500px-Iron_Spectrum.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_Spectrum.jpg",
+     "descricao": "Description\\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/mas_o_corpo_aprende_osso_que_recebe_carg_15379b.jpg",
+     "consulta": "iron"
+    }
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Jogadores de beisebol têm o osso do braço que arremessa muito mais for",
+   "consultas": [
+    "jogadores beisebol braco arremessa forte",
+    "ball diagram"
+   ],
+   "achados": [
+    {
+     "titulo": "Forte dell'Îlette di Kermovan.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Forte_dell%27%C3%8Elette_di_Kermovan.jpg/500px-Forte_dell%27%C3%8Elette_di_Kermovan.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AForte_dell%27%C3%8Elette_di_Kermovan.jpg",
+     "descricao": "municiplaity of Le Conquet (Finistère, Britanny, west of France). Français : \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/jogadores_de_beisebol_t_m_o_osso_do_bra__03b947.jpg",
+     "consulta": "fort"
+    },
+    {
+     "titulo": "526452-Fort Pampus.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/526452-Fort_Pampus.jpg/500px-526452-Fort_Pampus.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3A526452-Fort_Pampus.jpg",
+     "descricao": "Description526452-\\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/jogadores_de_beisebol_t_m_o_osso_do_bra__8c388c.jpg",
+     "consulta": "fort"
+    },
+    {
+     "titulo": "Fort Pierce Inlet Fort Pierce Florida photo Don Ramey Logan.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Fort_Pierce_Inlet_Fort_Pierce_Florida_photo_Don_Ramey_Logan.jpg/500px-Fort_Pierce_Inlet_Fort_Pierce_Florida_photo_Don_Ramey_Logan.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AFort_Pierce_Inlet_Fort_Pierce_Florida_photo_Don_Ramey_Logan.jpg",
+     "descricao": "English \\u003Cspan class=\\",
+     "ordem": 7,
+     "print": "referencias/whatif_pesos/prints/jogadores_de_beisebol_t_m_o_osso_do_bra__d3e96f.jpg",
+     "consulta": "fort"
+    }
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Corpo treinado com peso a mais, quando fica leve, explode.",
+   "consultas": [
+    "corpo treinado explode",
+    "argola ferro diagram"
+   ],
+   "achados": [
+    {
+     "titulo": "Iron electrolytic and 1cm3 cube.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Iron_electrolytic_and_1cm3_cube.jpg/500px-Iron_electrolytic_and_1cm3_cube.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_electrolytic_and_1cm3_cube.jpg",
+     "descricao": "\\u0026quot;one\\u0026quot; of your favorite license. English Pure (99.97%+) \\u003Cspan class=\\",
+     "ordem": 1,
+     "print": "referencias/whatif_pesos/prints/corpo_treinado_com_peso_a_mais_quando_fi_fb496b.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron Spectrum.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Iron_Spectrum.jpg/500px-Iron_Spectrum.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_Spectrum.jpg",
+     "descricao": "Description\\u003Cspan class=\\",
+     "ordem": 3,
+     "print": "referencias/whatif_pesos/prints/corpo_treinado_com_peso_a_mais_quando_fi_15379b.jpg",
+     "consulta": "iron"
+    },
+    {
+     "titulo": "Iron (Aisne) mairie.JPG",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Iron_%28Aisne%29_mairie.JPG/500px-Iron_%28Aisne%29_mairie.JPG",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3AIron_%28Aisne%29_mairie.JPG",
+     "descricao": "Description\\u003Cspan class=\\",
+     "ordem": 4,
+     "print": "referencias/whatif_pesos/prints/corpo_treinado_com_peso_a_mais_quando_fi_9f2a8c.jpg",
+     "consulta": "iron"
+    }
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai",
+   "consultas": [
+    "multiplica atrito forca",
+    "poste cais diagram"
+   ],
+   "achados": [
+    {
+     "titulo": "Pismo Beach (California, USA), Pier -- 2012 -- 4764.jpg",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Pismo_Beach_%28California%2C_USA%29%2C_Pier_--_2012_--_4764.jpg/500px-Pismo_Beach_%28California%2C_USA%29%2C_Pier_--_2012_--_4764.jpg",
+     "pagina": "https://commons.wikimedia.org/wiki/File%3APismo_Beach_%28California%2C_USA%29%2C_Pier_--_2012_--_4764.jpg",
+     "descricao": "Attribution-Share Alike 4.0 truetrue English Pismo \\u003Cspan class=\\",
+     "ordem": 7,
+     "print": "referencias/whatif_pesos/prints/cada_volta_multiplica_o_atrito_com_tr_s__1ea143.jpg",
+     "consulta": "pier"
+    }
+   ]
+  }
+ ]
+}

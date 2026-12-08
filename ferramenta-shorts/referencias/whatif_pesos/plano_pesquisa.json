@@ -1,0 +1,144 @@
+{
+ "id": "whatif_pesos",
+ "ano": 2026,
+ "itens": [
+  {
+   "tipo": "tema",
+   "item": "E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?",
+   "consultas": [
+    "E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?",
+    "Você Ninguém Quatro Você Três 2026"
+   ]
+  },
+  {
+   "tipo": "lugar",
+   "item": "cidade portuaria ficticia: escola de atletismo com estadio, oficina de ferreiro,",
+   "consultas": [
+    "cidade portuaria ficticia",
+    "cidade portuaria ficticia 2026"
+   ]
+  },
+  {
+   "tipo": "epoca",
+   "item": "roupas e ruas de 2026",
+   "consultas": [
+    "2026 fashion clothing",
+    "2026 street photograph"
+   ]
+  },
+  {
+   "tipo": "pessoas",
+   "item": "voce (aluno atleta)",
+   "consultas": [
+    "voce aluno atleta",
+    "voce aluno atleta 2026"
+   ]
+  },
+  {
+   "tipo": "pessoas",
+   "item": "avo ferreiro",
+   "consultas": [
+    "avo ferreiro",
+    "avo ferreiro 2026"
+   ]
+  },
+  {
+   "tipo": "pessoas",
+   "item": "Rafa Trovao (campeao rival)",
+   "consultas": [
+    "Rafa Trovao campeao rival",
+    "Rafa Trovao campeao rival 2026"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "argola de ferro",
+   "consultas": [
+    "heavy iron wrist band rivets",
+    "argola de ferro",
+    "argola de ferro 2026"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "bigorna",
+   "consultas": [
+    "blacksmith anvil forge",
+    "bigorna",
+    "bigorna 2026"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "barco de pesca",
+   "consultas": [
+    "small fishing boat harbor storm",
+    "barco de pesca",
+    "barco de pesca 2026"
+   ]
+  },
+  {
+   "tipo": "objeto",
+   "item": "poste do cais com corda",
+   "consultas": [
+    "poste do cais com corda",
+    "poste do cais com corda 2026"
+   ]
+  },
+  {
+   "tipo": "heroi",
+   "item": "argola ferro",
+   "consultas": [
+    "argola de ferro",
+    "E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?"
+   ]
+  },
+  {
+   "tipo": "heroi",
+   "item": "barco pesca",
+   "consultas": [
+    "barco pesca"
+   ]
+  },
+  {
+   "tipo": "epoca",
+   "item": "porto da epoca",
+   "consultas": [
+    "harbor 2026",
+    "harbor"
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso.",
+   "consultas": [
+    "corpo aprende recebe carga grosso",
+    "argola ferro diagram"
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Jogadores de beisebol têm o osso do braço que arremessa muito mais for",
+   "consultas": [
+    "jogadores beisebol braco arremessa forte",
+    "ball diagram"
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Corpo treinado com peso a mais, quando fica leve, explode.",
+   "consultas": [
+    "corpo treinado explode",
+    "argola ferro diagram"
+   ]
+  },
+  {
+   "tipo": "mecanismo",
+   "item": "Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai",
+   "consultas": [
+    "multiplica atrito forca",
+    "poste cais diagram"
+   ]
+  }
+ ]
+}

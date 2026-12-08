@@ -1,0 +1,297 @@
+# FICHA DE REFERENCIA - E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
+
+- Ano/epoca: 2026 (atual (1950+))
+- Onde: cidade portuaria ficticia: escola de atletismo com estadio, oficina de ferreiro, praia e cais
+- Quando: hoje (ficcao 'e se'), dia, noite e tempestade
+- Quem: ['voce (aluno atleta)', 'avo ferreiro', 'Rafa Trovao (campeao rival)']
+- Roupas: {'VOC': 'uniforme azul de atletismo', 'RAF': 'uniforme vermelho', 'AVO': 'avental de couro marrom, cabelo branco'}
+- Cenario real: estadio com pista e arquibancada; oficina de pedra com forja e bigorna; praia e cais com barco de pesca; tempestade
+- Objetos: ['argola de ferro', 'bigorna', 'barco de pesca', 'poste do cais com corda']
+- Cenarios usados no video: harbor, interior forja, loc_estudio, stadium
+- PROIBIDO pela epoca (a ferramenta bloqueia): barril, caixote de madeira, canhao antigo, caravela, carro antigo, carro dos anos 50, carroca, castical, encouracado, escudo, feno/espantalho, fragata a vela, galera a remo, lampiao, navio a vapor, navio a vapor de guerra, navio a vela, tambor de guerra
+- Proibido pelo roteiro: -
+
+## Explicacoes (ciencia)
+- O
+- s
+- s
+- o
+-  
+- q
+- u
+- e
+-  
+- r
+- e
+- c
+- e
+- b
+- e
+-  
+- c
+- a
+- r
+- g
+- a
+-  
+- f
+- i
+- c
+- a
+-  
+- m
+- a
+- i
+- s
+-  
+- d
+- e
+- n
+- s
+- o
+-  
+- (
+- l
+- e
+- i
+-  
+- d
+- e
+-  
+- W
+- o
+- l
+- f
+- f
+- ;
+-  
+- W
+- a
+- r
+- d
+- e
+- n
+-  
+- P
+- N
+- A
+- S
+-  
+- 2
+- 0
+- 1
+- 4
+- )
+- .
+-  
+- C
+- o
+- r
+- p
+- o
+-  
+- t
+- r
+- e
+- i
+- n
+- a
+- d
+- o
+-  
+- c
+- o
+- m
+-  
+- s
+- o
+- b
+- r
+- e
+- c
+- a
+- r
+- g
+- a
+-  
+- g
+- a
+- n
+- h
+- a
+-  
+- p
+- o
+- t
+- e
+- n
+- c
+- i
+- a
+-  
+- a
+- o
+-  
+- t
+- i
+- r
+- a
+- r
+-  
+- o
+-  
+- p
+- e
+- s
+- o
+-  
+- (
+- B
+- o
+- s
+- c
+- o
+-  
+- 1
+- 9
+- 8
+- 5
+- )
+- .
+-  
+- C
+- o
+- r
+- d
+- a
+-  
+- c
+- o
+- m
+-  
+- 3
+-  
+- v
+- o
+- l
+- t
+- a
+- s
+-  
+- n
+- u
+- m
+-  
+- p
+- o
+- s
+- t
+- e
+- :
+-  
+- a
+- t
+- r
+- i
+- t
+- o
+-  
+- m
+- u
+- l
+- t
+- i
+- p
+- l
+- i
+- c
+- a
+-  
+- a
+-  
+- f
+- o
+- r
+- c
+- a
+-  
+- p
+- o
+- r
+-  
+- e
+- ^
+- (
+- m
+- u
+- *
+- t
+- h
+- e
+- t
+- a
+- )
+- ,
+-  
+- ~
+- 1
+- 0
+- 0
+- x
+-  
+- c
+- o
+- m
+-  
+- m
+- u
+- ~
+- 0
+- ,
+- 2
+- 5
+- .
+-  
+- A
+- r
+- g
+- o
+- l
+- a
+- s
+-  
+- d
+- e
+-  
+- 1
+- 2
+- 5
+-  
+- k
+- g
+-  
+- =
+-  
+- e
+- x
+- t
+- r
+- a
+- p
+- o
+- l
+- a
+- c
+- a
+- o
+- .
+
+## Fontes visuais
+- https://en.wikipedia.org/wiki/Capstan_equation
+- https://en.wikipedia.org/wiki/Bollard
+
+## Fontes da historia
+- Hafthor Bjornsson, recorde de levantamento terra 501 kg (2020)
+- Warden et al., PNAS 2014 (osso do braco de arremesso)
+- Bosco 1985 (sobrecarga e salto)
+- equacao do cabrestante (atrito de corda em poste)
