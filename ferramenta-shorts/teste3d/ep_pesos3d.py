@@ -82,7 +82,9 @@ sky_st, _ = M.sky_dome((0, 0, 0), 140, '#4a9be8', '#cfeaff', 'sky_st')
 CLOUD = toon('cloud', '#ffffff', shade=0.86)
 for i in range(12):
     a = random.uniform(0, 2 * math.pi); r = random.uniform(90, 120); cx, cy, cz = math.cos(a) * r, math.sin(a) * r, random.uniform(35, 60)
-    for j in range(5): make('sphere', (cx + j * 5 - 10, cy, cz + random.uniform(-2, 3)), (random.uniform(4, 7),) * 3, mat=CLOUD, segs=12)
+    for j in range(5):
+        o = make('sphere', (cx + j * 5 - 10, cy, cz + random.uniform(-2, 3)), (random.uniform(4, 7),) * 3, mat=CLOUD, segs=12)
+        key(o, 'location', 0, [(0, o.location.x), (NF, o.location.x + NF * 0.012)], 'LINEAR')   # nuvens andam devagar
 
 MARK('# torcida modelada')
 # torcida modelada (mini personagens com rosto, bracos que sobem, cabeca que vira)
@@ -224,7 +226,9 @@ STC = toon('stormcloud', '#3a3f47', shade=0.7)
 STORMCL = []
 for i in range(14):
     a = random.uniform(0.6, 2.6); r = random.uniform(60, 110)
-    for j in range(4): STORMCL.append(make('sphere', (math.cos(a) * r + j * 6 - 9, HY + math.sin(a) * r, random.uniform(22, 34)), (random.uniform(6, 10),) * 3, mat=STC, segs=12))
+    for j in range(4):
+        o = make('sphere', (math.cos(a) * r + j * 6 - 9, HY + math.sin(a) * r, random.uniform(22, 34)), (random.uniform(6, 10),) * 3, mat=STC, segs=12)
+        key(o, 'location', 0, [(0, o.location.x), (NF, o.location.x + NF * 0.04)], 'LINEAR'); STORMCL.append(o)   # tempestade corre mais rapido
 
 # ================================================================== cenario: RUA (0, -300)
 RY = -300
@@ -561,7 +565,8 @@ def cam32(g, f, n):
 CAMS[32] = cam32
 def cam33(g, f, n):
     if f < STREET:
-        r = rootp(VT, f); return tuple(r + Vector((-3.0, -4.6, 1.2))), tuple(r + Vector((2.0, 0, 1.0))), 26
+        r = rootp(VT, f); st = VT.state(f, nofaces=True); jz = max(0.0, st[0].get('dz', 0)) * 0.75 if st else 0.0   # camera sobe junto no pulo
+        return tuple(r + Vector((-1.6, -5.8, 1.3 + jz * 0.6))), tuple(r + Vector((0.7, 0, 1.0 + jz))), 24
     r = rootp(VT, f); return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
 CAMS[33] = cam33
 CAMS[34] = mv((30.0, -5.0, 1.6), (34.0, -18.5, 3.4), (34.0, -5.0, 1.6), (40.0, -18.5, 3.4), 26, 26)
@@ -579,6 +584,7 @@ CAMS[42] = mv((PX + 0.2, HY + 14.8, 1.5 + 1.28), (PX + 0.05, HY + 18.2, 1.0 + 1.
 def CAMPOS(f):
     b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; return CAMS[b](f - B0(b), f, B1(b) - B0(b))[0]
 M.CAMPOS = CAMPOS
+M.CUTS = set(B0(bb) for bb in BT)
 MARK('for i, ac in enumerate((VT, VB')
 for i, ac in enumerate((VT, VB, KID, RF, AV, PT)): ac.bake(seed=i + 1)
 sc.frame_set(0)
@@ -878,15 +884,20 @@ for hf in HITS6: key(FL, 'energy', 0, [(hf, 2200), (hf + 3, 900)])
 MARK('# ======================================')
 # ================================================================== camera
 SHAKE = [(HIT4, 8, 0.03), (CRK - 1, 26, 0.09), (JMP - 2, 10, 0.05)] + [(hf, 5, 0.015) for hf in HITS6] + [(lf, 6, 0.03) for lf, _ in LAND] + [(BOOM, 8, 0.05)]
-CX = [[], [], []]; TX = [[], [], []]; LN = []
+CX = [[], [], []]; TX = [[], [], []]; LN = []; pc = pt = None; pb = None
 for f in range(NF):
     b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; a0, a1 = B0(b), B1(b)
     c, t, l = CAMS[b](f - a0, f, a1 - a0)
-    sh = 0.0
-    for sf, dur, amp in SHAKE:
-        if sf <= f < sf + dur: sh = max(sh, amp * (1 - (f - sf) / dur))
-    if sh:
-        r = random.Random(f); c = (c[0] + r.uniform(-sh, sh), c[1] + r.uniform(-sh, sh), c[2] + r.uniform(-sh, sh))
+    if b != pb or math.dist(c, pc) > 1.5 or math.dist(t, pt) > 3.0: pc, pt = c, t   # corte (ou troca de cenario no meio da cena): comeca no lugar exato
+    pc, pt, pb = c, t, b
+    hh = 0.012   # respiracao de camera na mao
+    c = (c[0] + hh * (math.sin(f / 31.0) + 0.6 * math.sin(f / 13.0 + 1.3)), c[1] + hh * 0.5 * math.sin(f / 41.0 + 2.0), c[2] + hh * (math.sin(f / 37.0 + 0.7) + 0.5 * math.sin(f / 17.0)))
+    sh = [0.0, 0.0, 0.0]
+    for sf, dur, amp in SHAKE:   # tremor suave que decai (sem pulos de quadro a quadro)
+        if sf <= f < sf + dur + 8:
+            g = f - sf; e = amp * math.exp(-g / (dur * 0.45))
+            sh = [sh[0] + e * math.sin(g * 1.9 + 0.3), sh[1] + e * 0.5 * math.sin(g * 2.3 + 1.1), sh[2] + e * math.sin(g * 2.7 + 2.0)]
+    c = (c[0] + sh[0], c[1] + sh[1], c[2] + sh[2])
     for j in range(3): CX[j].append((f, c[j])); TX[j].append((f, t[j]))
     LN.append((f, l))
 for j in range(3): key(cam, 'location', j, CX[j]); key(tgt, 'location', j, TX[j])

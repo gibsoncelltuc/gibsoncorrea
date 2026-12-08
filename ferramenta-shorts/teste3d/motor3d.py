@@ -174,6 +174,8 @@ def vis(obj, pairs):
 
 # ------------------------------------------------------------------ personagem
 CAMPOS = lambda f: (0, -10, 1)
+CUTS = set()   # quadros de corte (o episodio preenche): transicao suave nunca atravessa corte
+BLEND_N = 12   # quadros de mistura entre uma acao e a seguinte
 LAG = {'hips': 0.85, 'spine': 0.7, 'neck': 0.6, 'head': 0.5, 'shL': 0.7, 'shR': 0.7, 'elL': 0.5, 'elR': 0.5, 'wrL': 0.4, 'wrR': 0.4,
        'hipL': 0.9, 'hipR': 0.9, 'knL': 0.8, 'knR': 0.8, 'anL': 0.6, 'anR': 0.6}
 JOINTS = ['hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR', 'hipL', 'knL', 'anL', 'hipR', 'knR', 'anR']
@@ -359,7 +361,7 @@ class Ator:
                 else:
                     ev = expv(ex[0][1]); prev = ex[0][1]
                     for gg, nm in ex[1:]:
-                        if g >= gg: ev = expv(prev, nm, ss(gg, gg + 6, g)); prev = nm
+                        if g >= gg: ev = expv(prev, nm, ss(gg, gg + 10, g)); prev = nm
                 flap = d['flap'](g) if 'flap' in d else 0.0
                 look = d['look'](g) if callable(d.get('look')) else d.get('look', (0, 0))
                 return p, at, rz, ev, flap, look, d
@@ -370,26 +372,60 @@ class Ator:
         EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
-        hidden = []
+        hidden = []; BL = None; lastex = None; lastev = None
+        # micro-movimento dos olhos (sacadas): alvo novo a cada 0.8-3 s, chega em 4 quadros
+        sac = []; t = 0; cur_s = (0.0, 0.0)
+        while t < NF:
+            n = rnd.randint(25, 90); nxt = (rnd.uniform(-0.007, 0.007), rnd.uniform(-0.004, 0.004)); sac.append((t, cur_s, nxt)); cur_s = nxt; t += n
+        def saccade(f):
+            v = (0.0, 0.0)
+            for t0, a, b_ in sac:
+                if t0 > f: break
+                k = ss(t0, t0 + 4, f); v = (lerp(a[0], b_[0], k), lerp(a[1], b_[1], k))
+            return v
         for f in range(NF):
             st = self.state(f)
             if st is None: hidden.append(f); continue
             p, at, rz, ev, flap, look, d = st
             fr_on.append(f)
-            newseg = (SEGID[-1] if SEGID else None) is not d or (fr_on[-2] if len(fr_on) > 1 else -9) != f - 1
+            contig = (fr_on[-2] if len(fr_on) > 1 else -9) == f - 1 and f not in CUTS
+            newseg = (SEGID[-1] if SEGID else None) is not d or not contig
             SEGID.append(d)
+            raw = {j: tuple(p.get(j, (0, 0, 0))) for j in JOINTS}
+            rl = (at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0))
+            rzz = rz + p.get('drz', 0); rxx = p.get('rx', 0); ryy = p.get('ry', 0)
+            if newseg:
+                BL = None
+                if contig:   # troca de acao sem corte: a pose anterior escorre para a nova (sem salto)
+                    dzr = (RZ[-1] - rzz + math.pi) % (2 * math.pi) - math.pi
+                    dl = tuple(RL[-1][i] - rl[i] for i in range(3))
+                    BL = dict(f0=f, j={j: tuple(R[j][-1][i] - raw[j][i] for i in range(3)) for j in JOINTS},
+                              rl=dl if math.sqrt(sum(x * x for x in dl)) < 1.2 else (0, 0, 0), rz=dzr, rx=RX[-1] - rxx, ry=RY[-1] - ryy,
+                              ev=tuple(a - b_ for a, b_ in zip(lastev, ev)))
+            w = 0.0
+            if BL:
+                w = 1 - ss(BL['f0'], BL['f0'] + BLEND_N, f)
+                if w <= 0: BL = None
             for j in JOINTS:
-                cur = tuple(p.get(j, (0, 0, 0)))
-                if not newseg and d.get('lag', True):   # follow-through: pontas seguem o corpo com atraso (movimento organico)
+                cur = raw[j]
+                if w: cur = tuple(cur[i] + BL['j'][j][i] * w for i in range(3))
+                if contig and not newseg and d.get('lag', True):   # follow-through: pontas seguem o corpo com atraso
                     a = LAG.get(j, 1.0); pv = R[j][-1]; cur = tuple(pv[i] + (cur[i] - pv[i]) * a for i in range(3))
                 R[j].append(cur)
-            RL.append((at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0)))
-            RZ.append(rz + p.get('drz', 0)); RX.append(p.get('rx', 0)); RY.append(p.get('ry', 0)); SC.append(d.get('scale', 1.0))
+            if w:
+                rl = tuple(rl[i] + BL['rl'][i] * w for i in range(3)); rzz += BL['rz'] * w; rxx += BL['rx'] * w; ryy += BL['ry'] * w
+                ev = tuple(a + b_ * w for a, b_ in zip(ev, BL['ev']))
+            lastev = ev
+            RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
             bt, bh, eo, pz, sm, frn, op, oo = ev
+            exname = d['expr'] if isinstance(d['expr'], str) else None
+            if newseg and lastex is not None and exname != lastex: blinks.append(f + 2)   # pisca ao mudar de emocao
+            lastex = exname
             b = 1.0
             for bb in blinks:
                 if abs(f - bb) <= 3: b = min(b, abs(f - bb) / 3.0)
-            EYE.append(max(0.05, eo * b)); PUP.append((look[0], look[1] + pz)); BR.append((bt, bh))
+            sc_ = saccade(f)
+            EYE.append(max(0.05, eo * b)); PUP.append((look[0] + sc_[0], look[1] + pz + sc_[1])); BR.append((bt, bh - 0.004 * (1 - b)))
             op2 = max(op, flap)
             MO['smile'].append(sm * (1 - min(1, op2 * 1.5))); MO['frown'].append(frn * (1 - min(1, op2 * 1.5))); MO['open'].append(op2); MO['o'].append(oo)
         # escondido: chaves em degrau na fronteira
@@ -435,6 +471,9 @@ def mixp(a, b, t):
     return out
 def idle(p, f, k=1.0):
     p['spine'][0] += 0.02 * math.sin(f / 22) * k
+    ws = math.sin(f / 48.0)   # transfere o peso de uma perna para a outra
+    p['hips'][1] += 0.035 * ws * k; p['spine'][1] -= 0.03 * ws * k; p['head'][1] += 0.012 * ws * k
+    p['knL'][0] += 0.05 * max(0, ws) * k; p['knR'][0] += 0.05 * max(0, -ws) * k
     p['shL'][1] -= 0.03 * math.sin(f / 22) * k; p['shR'][1] += 0.03 * math.sin(f / 22) * k
     p['head'][2] += 0.05 * math.sin(f / 37) * k; p['head'][1] += 0.03 * math.sin(f / 29) * k
     return p
@@ -448,6 +487,7 @@ def run_pose(f, period, amp, lean, pump=1.0):
     p['spine'][0] = lean; p['head'][0] = -lean * 0.6; p['spine'][2] = 0.12 * s * amp
     p['anL'][0] = -0.2 * s; p['anR'][0] = 0.2 * s
     p['dz'] = abs(math.sin(ph)) * 0.06 * amp
+    p['head'][0] += -0.06 * abs(s) * amp; p['elL'][0] += 0.18 * s; p['elR'][0] -= 0.18 * s; p['hips'][2] = -0.1 * s * amp
     return p
 def walk_pose(f, period=26, amp=0.35):
     p = run_pose(f, period, amp, 0.04, 0.6); p['elL'][0] = p['elR'][0] = -0.3; p['dz'] *= 0.5
@@ -575,13 +615,20 @@ def A_jump(g, f, d):
         t = (g - T0) / (Tf - T0); p['dz'] = 4 * H * t * (1 - t)
         p['shL'][0] = p['shR'][0] = -2.4 * (1 - t) - 0.5; p['shL'][1] = -0.4; p['shR'][1] = 0.4
         p['knL'][0] = p['knR'][0] = 0.3 + 0.6 * t; p['hipL'][0] = p['hipR'][0] = -0.3
-    else:
-        p['dz'] = 0.0
+    else:   # aterrissa: joelhos amortecem o peso e voltam com leve rebote
+        gi = g - Tf; k = math.exp(-gi / 6.0) * (1 - math.exp(-gi / 1.2))
+        k = max(k, 0) * 2.2 + 0.05 * math.exp(-gi / 10.0) * math.sin(gi * 0.6)
+        p['knL'][0] = p['knR'][0] = 1.0 * k; p['hipL'][0] = p['hipR'][0] = -0.6 * k; p['spine'][0] = 0.35 * k; p['dz'] = -0.17 * k
+        p['shL'][0] = p['shR'][0] = -0.4 * k; p['head'][0] = 0.15 * k
     return p
 def A_fall_back(g, f, d):
-    p = base(); t = ss(0, 14, g); p['rx'] = -(math.pi / 2) * t; p['dz'] = lerp(0, 0.18, t) + 0.6 * math.sin(math.pi * min(1, g / 14)) * (1 - t)
-    p['shL'][1] = -0.9 * t; p['shR'][1] = 0.9 * t; p['shL'][0] = p['shR'][0] = -1.0 * (1 - t); p['knL'][0] = 0.7 * t; p['hipL'][0] = -0.5 * t
-    p['head'][0] = -0.2 * t; return p
+    p = base(); T = 13.0; u = min(1.0, g / T); t = u * u   # gravidade: comeca devagar e acelera
+    gi = max(0.0, g - T); bo = math.exp(-gi / 4.0) * abs(math.sin(gi * 0.75)) if g > T else 0.0
+    p['rx'] = -(math.pi / 2) * t + 0.12 * bo; p['dz'] = lerp(0, 0.18, t) + 0.25 * math.sin(math.pi * u) * (1 - u) + 0.07 * bo
+    fl = math.exp(-gi / 5.0) * math.sin(gi * 0.8) if g > T else 0.0   # bracos e pernas balancam no impacto
+    p['shL'][1] = -0.9 * t - 0.35 * fl; p['shR'][1] = 0.9 * t + 0.35 * fl; p['shL'][0] = p['shR'][0] = -1.6 * (1 - t) * u
+    p['knL'][0] = 0.7 * t + 0.3 * fl; p['hipL'][0] = -0.5 * t - 0.25 * fl; p['knR'][0] = 0.2 * fl
+    p['head'][0] = -0.2 * t + 0.25 * fl; return p
 def A_put_ring_back(g, f, d):
     p = A_sit_ground(g, f, d); k = ss(0, 15, g)
     p['shL'][0] = -0.9 * k + 0.5 * (1 - k); p['elL'][0] = -1.2 * k; p['shR'][0] = -0.95 * k + 0.5 * (1 - k); p['elR'][0] = -1.0 * k; p['head'][0] = 0.3 * k
