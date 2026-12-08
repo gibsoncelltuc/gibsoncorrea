@@ -51,16 +51,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- df044ed 5 memecoins prontas para lançar (Capi Zen, Mico Dourado, Boto Rosa, Jabuti Hold, Saci Pump): logo, ficha, apresentação, perfis das redes, 8 posts e lançamento com um toque (logo e ficha vão para o IPFS pela Pinata)
-- 5125713 Visual novo do Vortyx: sem verde; índigo, roxo ultravioleta, ciano para ganho e ouro para atenção; fontes próprias (Bricolage Grotesque e Figtree); saldo dentro da órbita da marca; ferramentas de ganho em blocos; menu Mais em grupos; ícone novo
-- beacdc9 Scalp: não compra a queda de moeda que já mais que dobrou; posição órfã fecha pelo preço de mercado; demo volta sozinho quando a máquina reinicia
-- 527ba7f Scalp com funil de decisão e temperatura do mercado; taxa de operação do app; robô do Telegram; campanha de divulgação com piloto automático
-- 3e78a03 atualiza notas de recuperação
+- 5aa0247 placar do Vyx Scalp demo 08/12 09:37
+- d032d5c Placar do scalp demo salvo no GitHub de hora em hora e restaurado se a máquina for trocada
+- 12134b3 placar do Vyx Scalp demo 08/12 09:27
+- d20701d Nascimento evoluído no demo: entrada líquida de 2+ SOL em 20 s, filtro de baleia, vende metade a +8% e deixa o resto correr com stop no zero, 5% da banca por operação e limite de perda no dia; relatório da evolução com prova cega e gestão de banca
+- 7e24979 Teste de evolução do padrão antigo: filtros de agressão, stop no zero, stop móvel, venda parcial, gestão de banca e prova cega
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 11:19:57 UTC
+**Hook generated:** 2026-12-08 13:31:26 UTC
 <!-- post-compact-recovery-end -->
