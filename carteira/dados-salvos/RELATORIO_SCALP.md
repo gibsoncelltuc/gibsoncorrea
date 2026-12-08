@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-2,2 h rodando · SOL a US$ 60,31 · 121 moedas novas vistas ao vivo · 408 analisadas · 183 aprovadas · 303 reprovadas · 64 vigiadas agora
+3,2 h rodando · SOL a US$ 59,77 · 582 moedas novas vistas ao vivo · 731 analisadas · 239 aprovadas · 614 reprovadas · 164 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 23 | 48% | -0,1031 SOL | −US$ 6,22 | 0 | EISSA +26,9% | Saturnino -38,9% |
-| Recuo longo | 15 | 33% | -0,1029 SOL | −US$ 6,20 | 0 | PUMPCASH +50,0% | Saturnino -38,9% |
-| Nascimento | 15 | 27% | -0,1089 SOL | −US$ 6,57 | 0 | BUSHOU +26,0% | USA -35,0% |
-| Momento (comparação) | 30 | 40% | +0,0110 SOL | +US$ 0,66 | 0 | MIM +98,0% | ? -17,9% |
-| Hype (radar diário) | 6 | 67% | +0,0087 SOL | +US$ 0,53 | 0 | GRINDOOR +9,5% | PINO -8,6% |
-| Nascimento evoluído | 2 | 50% | -0,0182 SOL | −US$ 1,10 | 0 | pwepwe +4,6% | BUSHOU -22,7% |
+| Recuo rápido | 28 | 43% | -0,1646 SOL | −US$ 9,84 | 0 | EISSA +26,9% | Dede -39,7% |
+| Recuo longo | 18 | 28% | -0,1313 SOL | −US$ 7,85 | 0 | PUMPCASH +50,0% | Saturnino -38,9% |
+| Nascimento | 24 | 29% | -0,1654 SOL | −US$ 9,89 | 0 | BUSHOU +26,0% | USA -35,0% |
+| Momento (comparação) | 37 | 35% | -0,0254 SOL | −US$ 1,52 | 0 | MIM +98,0% | ? -17,9% |
+| Hype (radar diário) | 8 | 50% | -0,0008 SOL | −US$ 0,05 | 0 | GRINDOOR +9,5% | Flokimas -8,9% |
+| Nascimento evoluído | 9 | 22% | -0,1112 SOL | −US$ 6,65 | 0 | Mike +17,7% | GO -49,9% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,50 +22,50 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
-- 09:36:51 Momento (comparação): EISSA +10,5% (virou a pressão, 141 s) — entrou porque 15 compras x 0 vendas em 40s, +8.2 SOL entrando, preço +20%, custo 4.5%
-- 09:36:03 Momento (comparação): RFC1149 +1,6% (virou a pressão, 164 s) — entrou porque 15 compras x 2 vendas em 40s, +5.9 SOL entrando, preço +10%, custo 4.3%
-- 09:33:46 Nascimento: $COSMIC -20,6% (stop, 2 s) — entrou porque 40 s de vida, 8 carteiras, mercado morno, custo 4.7%
-- 09:32:08 Hype (radar diário): PINO -8,6% (stop, 348 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (37 x 18 em 5 min), custo 2.2%
-- 09:31:34 Momento (comparação): Crapto +20,8% (alvo, 37 s) — entrou porque 83 compras x 46 vendas em 40s, +4.6 SOL entrando, preço +19%, custo 4.4%
-- 09:31:05 Nascimento: APPLE +11,6% (alvo, 2 s) — entrou porque 28 s de vida, 31 carteiras, mercado quente, custo 4.5%
-- 09:30:51 Recuo rápido: Crapto +10,6% (alvo, 30 s) — entrou porque recuou 22% depois de subir 39%, 51 carteiras, mercado quente, custo 4.4%
-- 09:30:20 Hype (radar diário): GRINDOOR +7,7% (alvo, 160 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (694 x 387 em 5 min), custo 2.2%
-- 09:28:29 Recuo rápido: EISSA +26,9% (alvo, 68 s) — entrou porque recuou 23% depois de subir 50%, 34 carteiras, mercado morno, custo 4.5%
-- 09:28:15 Nascimento evoluído: BUSHOU -22,7% (criador vendeu, 43 s) — entrou porque 3 s de vida, 10 carteiras, mercado quente, custo 4.4%
-- 09:27:51 Recuo rápido: ? +10,6% (alvo, 6 s) — entrou porque recuou 21% depois de subir 38%, 13 carteiras, mercado quente, custo 4.6%
-- 09:27:32 Nascimento: BUSHOU +26,0% (alvo, 1 s) — entrou porque 2 s de vida, 9 carteiras, mercado morno, custo 4.5%
-- 09:26:42 Recuo rápido: Pox Inu -22,8% (stop, 102 s) — entrou porque recuou 26% depois de subir 56%, 31 carteiras, mercado morno, custo 4.6%
-- 09:26:42 Recuo longo: Pox Inu -22,8% (stop, 102 s) — entrou porque recuou 26% depois de subir 56%, 31 carteiras, mercado morno, custo 4.6%
-- 09:25:40 Nascimento: pwepwe +4,6% (criador vendeu, 1 s) — entrou porque 2 s de vida, 17 carteiras, mercado quente, custo 4.5%
-- 09:25:40 Nascimento evoluído: pwepwe +4,6% (criador vendeu, 1 s) — entrou porque 2 s de vida, 17 carteiras, mercado quente, custo 4.5%
-- 09:25:03 Recuo longo: ? -34,1% (stop, 28 s) — entrou porque recuou 28% depois de subir 50%, 39 carteiras, mercado quente, custo 4.6%
-- 09:24:36 Recuo rápido: ? +16,8% (alvo, 1 s) — entrou porque recuou 28% depois de subir 50%, 39 carteiras, mercado quente, custo 4.6%
-- 09:20:52 Hype (radar diário): PINO -8,2% (stop, 44 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (79 x 49 em 5 min), custo 2.2%
-- 09:20:21 Recuo rápido: ? -21,2% (stop, 4 s) — entrou porque recuou 21% depois de subir 33%, 29 carteiras, mercado quente, custo 4.5%
-- 09:20:21 Recuo longo: ? -21,2% (stop, 4 s) — entrou porque recuou 21% depois de subir 33%, 29 carteiras, mercado quente, custo 4.5%
-- 09:20:15 Momento (comparação): ? -12,4% (stop, 2 s) — entrou porque 45 compras x 10 vendas em 40s, +12.8 SOL entrando, preço +32%, custo 4.5%
-- 09:13:35 Nascimento: ANTHILL -4,6% (tempo, 20 s) — entrou porque 47 s de vida, 8 carteiras, mercado morno, custo 4.7%
-- 09:12:42 Recuo longo: Pox +7,9% (tempo, 180 s) — entrou porque recuou 25% depois de subir 34%, 21 carteiras, mercado morno, custo 4.5%
-- 09:10:05 Recuo rápido: Pox +19,0% (alvo, 23 s) — entrou porque recuou 25% depois de subir 34%, 21 carteiras, mercado morno, custo 4.5%
-- 09:09:19 Momento (comparação): Pox -10,7% (stop, 7 s) — entrou porque 17 compras x 10 vendas em 40s, +4.6 SOL entrando, preço +11%, custo 4.5%
-- 09:05:19 Recuo longo: MPOX +2,5% (tempo, 180 s) — entrou porque recuou 21% depois de subir 91%, 52 carteiras, mercado quente, custo 4.4%
-- 09:05:11 Recuo longo: PUMPCASH +7,8% (tempo, 180 s) — entrou porque recuou 20% depois de subir 83%, 303 carteiras, mercado quente, custo 4.4%
-- 09:04:56 Recuo rápido: POXCAT -25,3% (stop, 5 s) — entrou porque recuou 24% depois de subir 75%, 269 carteiras, mercado quente, custo 4.4%
-- 09:04:32 Recuo rápido: PUMPCASH +10,0% (alvo, 141 s) — entrou porque recuou 20% depois de subir 83%, 303 carteiras, mercado quente, custo 4.4%
+- 10:35:32 Nascimento: qCoin -4,7% (tempo, 20 s) — entrou porque 37 s de vida, 19 carteiras, mercado morno, custo 4.7%
+- 10:32:29 Nascimento: XENA -17,6% (tempo, 20 s) — entrou porque 35 s de vida, 167 carteiras, mercado quente, custo 4.4%
+- 10:28:48 Nascimento evoluído: BROCOLLI -14,2% (tempo, 60 s) — entrou porque 11 s de vida, 5 carteiras, mercado morno, custo 4.6%
+- 10:19:55 Nascimento: CATA +8,1% (alvo, 7 s) — entrou porque 3 s de vida, 23 carteiras, mercado quente, custo 4.5%
+- 10:19:20 Nascimento: NEURALESE +14,6% (alvo, 6 s) — entrou porque 50 s de vida, 12 carteiras, mercado quente, custo 4.7%
+- 10:17:23 Nascimento evoluído: GO -6,7% (criador vendeu, 43 s) — entrou porque 3 s de vida, 7 carteiras, mercado morno, custo 4.6%
+- 10:17:04 Nascimento: GO -6,9% (tempo, 20 s) — entrou porque 7 s de vida, 15 carteiras, mercado quente, custo 4.6%
+- 10:16:52 Recuo longo: EISSA -14,8% (tempo, 180 s) — entrou porque recuou 23% depois de subir 62%, 150 carteiras, mercado quente, custo 4.5%
+- 10:16:52 Momento (comparação): GO -8,7% (stop, 8 s) — entrou porque 36 compras x 19 vendas em 40s, +14.7 SOL entrando, preço +40%, custo 4.6%
+- 10:12:12 Hype (radar diário): PINO -0,6% (tempo, 900 s) — entrou porque radar morno: recuou 9% do topo de 15 min, compras voltaram (19 x 17 em 5 min), custo 2.2%
+- 10:10:22 Recuo rápido: EISSA -8,3% (tempo, 180 s) — entrou porque recuou 20% depois de subir 73%, 144 carteiras, mercado quente, custo 4.5%
+- 10:09:15 Nascimento: REMIX +7,0% (alvo, 1 s) — entrou porque 3 s de vida, 8 carteiras, mercado morno, custo 4.5%
+- 10:08:40 Hype (radar diário): Flokimas -8,9% (stop, 364 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (110 x 36 em 5 min), custo 2.2%
+- 10:06:53 Momento (comparação): EISSA -5,5% (protegeu o lucro, 36 s) — entrou porque 21 compras x 10 vendas em 40s, +10.0 SOL entrando, preço +26%, custo 4.5%
+- 10:06:08 Nascimento evoluído: GO -49,9% (criador vendeu, 6 s) — entrou porque 1 s de vida, 20 carteiras, mercado quente, custo 4.5%
+- 10:04:35 Momento (comparação): Dede -9,6% (stop, 1 s) — entrou porque 149 compras x 81 vendas em 40s, +7.4 SOL entrando, preço +11%, custo 4.5%
+- 10:04:34 Recuo rápido: Dede -39,7% (stop, 10 s) — entrou porque recuou 29% depois de subir 47%, 61 carteiras, mercado quente, custo 4.5%
+- 10:02:06 Momento (comparação): tst +28,6% (alvo, 5 s) — entrou porque 122 compras x 69 vendas em 40s, +9.0 SOL entrando, preço +31%, custo 4.6%
+- 09:59:07 Recuo rápido: tst -4,6% (sem dados há 90 s, 90 s) — entrou porque recuou 22% depois de subir 44%, 15 carteiras, mercado morno, custo 4.6%
+- 09:59:07 Recuo longo: tst -4,6% (sem dados há 90 s, 90 s) — entrou porque recuou 22% depois de subir 44%, 15 carteiras, mercado morno, custo 4.6%
+- 09:56:25 Nascimento: tst -26,5% (stop, 16 s) — entrou porque 25 s de vida, 9 carteiras, mercado quente, custo 4.6%
+- 09:55:27 Recuo rápido: EISSA +0,2% (tempo, 180 s) — entrou porque recuou 21% depois de subir 55%, 116 carteiras, mercado morno, custo 4.5%
+- 09:49:24 Momento (comparação): PEDA -16,2% (criador vendeu, 2 s) — entrou porque 46 compras x 13 vendas em 40s, +23.1 SOL entrando, preço +23%, custo 4.5%
+- 09:49:24 Nascimento evoluído: PEDA -16,2% (criador vendeu, 2 s) — entrou porque 2 s de vida, 17 carteiras, mercado quente, custo 4.5%
+- 09:48:17 Nascimento evoluído: shaven -8,6% (criador vendeu, 17 s) — entrou porque 3 s de vida, 6 carteiras, mercado morno, custo 4.6%
+- 09:46:13 Recuo rápido: OUTBID -9,0% (criador vendeu, 4 s) — entrou porque recuou 20% depois de subir 79%, 23 carteiras, mercado quente, custo 4.6%
+- 09:46:13 Recuo longo: OUTBID -9,0% (criador vendeu, 4 s) — entrou porque recuou 20% depois de subir 79%, 23 carteiras, mercado quente, custo 4.6%
+- 09:46:13 Nascimento evoluído: OUTBID -17,4% (criador vendeu, 45 s) — entrou porque 3 s de vida, 11 carteiras, mercado quente, custo 4.5%
+- 09:45:48 Nascimento: OUTBID -10,4% (tempo, 20 s) — entrou porque 3 s de vida, 11 carteiras, mercado quente, custo 4.5%
+- 09:43:25 Momento (comparação): EISSA -10,2% (stop, 25 s) — entrou porque 19 compras x 9 vendas em 40s, +8.1 SOL entrando, preço +11%, custo 4.4%
 
 ## Reprovadas recentes (por quê)
-- $COSMIC reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- $COSMIC reprovada · nota 45 · sem perfil no X; uma carteira tem muito
-- $GOAT: CRIADOR VENDEU
-- FIGHT: CRIADOR VENDEU
-- $GOAT reprovada · nota 30 · 47 moedas antes (36 em 24 h, 45 morreram; a melhor chegou a US$ 15.171); sem perfil no X
-- FIGHT: CRIADOR VENDEU
-- RICK: CRIADOR VENDEU
-- WAFL reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- WAFL: CRIADOR VENDEU
-- $COSMIC reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- $COSMIC: CRIADOR VENDEU
-- FIGHT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- FIGHT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- MALE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- MALE: criador vendeu (RugCheck)
+- GTA6: CRIADOR VENDEU
+- USMS reprovada · nota 30 · 32 moedas antes (15 em 24 h, 32 morreram; a melhor chegou a US$ 4.981); sem perfil no X
+- GTA6 reprovada · nota 30 · 19 moedas antes (19 em 24 h, 19 morreram; a melhor chegou a US$ 6.951); sem perfil no X
+- CHAROC: CRIADOR VENDEU
+- MarioButt reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- MarioButt: CRIADOR VENDEU
+- solomon reprovada · nota 20 · CRIADOR JÁ VENDEU; 10 maiores carteiras têm 35%
+- TRAATO reprovada · nota 20 · 11 moedas antes (11 em 24 h, 10 morreram; a melhor chegou a US$ 8.932); CRIADOR JÁ VENDEU
+- solomon: CRIADOR VENDEU
+- CANTIG reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- CANTIG: criador vendeu (RugCheck)
+- SMOJUN reprovada · nota 20 · 7 moedas antes (7 em 24 h, 7 morreram; a melhor chegou a US$ 5.205); CRIADOR JÁ VENDEU
+- CHANET reprovada · nota 20 · 7 moedas antes (7 em 24 h, 7 morreram; a melhor chegou a US$ 5.205); CRIADOR JÁ VENDEU
+- STRO reprovada · nota 17 · 7 moedas antes (7 em 24 h, 7 morreram; a melhor chegou a US$ 5.205); CRIADOR JÁ VENDEU
+- PINCLE reprovada · nota 20 · 7 moedas antes (7 em 24 h, 7 morreram; a melhor chegou a US$ 5.205); CRIADOR JÁ VENDEU
