@@ -86,7 +86,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**In-progress files (1):**
+**Recent commits:**
+- a3cc7e6cd 3D: personagens viram para camera/parceiro, cameras refeitas, profundidade de campo, follow-through
+- 8478e6193 3D: primitivas sem bpy.ops (build 11 min -> 40 s), audio/cues e pos-producao do episodio
+- 04108781e ckpt: CLAUDE.md (recuperacao de sessao)
+- 4068f307a 3D: motor3d (personagens, torcida modelada, efeitos) + roteiro do episodio completo em 3D
+- bc2ca4d13 teste 3D: montagem final (legenda, som) e comparacao 2D/3D
+
+**In-progress files (3):**
+- ferramenta-shorts/teste3d/ep_pesos3d.blend1
+- ferramenta-shorts/teste3d/ep_pesos3d.py
 - ferramenta-shorts/teste3d/motor3d.py
 
 **Project reminders:**
@@ -94,7 +103,7 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 20:27:32 UTC
+**Hook generated:** 2026-12-08 21:11:17 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
