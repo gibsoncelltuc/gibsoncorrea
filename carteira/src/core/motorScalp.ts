@@ -1,15 +1,16 @@
 // Motor do Vyx Scalp: liga os três braços (radar, analista, operador) e roda sem parar.
 import {
   WS, RPC_WS, PROGRAMA_PUMP, lerEventoPump, ESTILOS, CONFIG_PADRAO, avaliar, aplicarNegocio, decidir, fluxo, deveSair, valorVenda, tokensCompra, lerProjeto, membrosTelegram, rugcheck,
-  type Moeda, type Conta, type Config, type Posicao, type Fechada, type Estilo,
+  type Moeda, type Conta, type Config, type Posicao, type Fechada, type Estilo, type Radar,
 } from './scalp';
+import { levantarHype, paraRadar, type LeituraHype } from './diario';
 
 export interface Executor {
   comprar(mint: string, sol: number): Promise<{ tokens: number; solGasto: number; assinatura: string }>;
   vender(mint: string, tokens: number): Promise<{ sol: number; assinatura: string }>;
 }
 export interface Evento { t: number; tipo: 'nova' | 'aprovada' | 'reprovada' | 'entrou' | 'saiu' | 'erro' | 'info'; txt: string; mint?: string }
-export interface Opcoes { fetch?: typeof fetch; servidor?: boolean; config?: Partial<Config>; contas?: Conta[]; executor?: Executor; aoMudar?: () => void; aoNegocio?: (mint: string, carteira: string, compra: boolean, sol: number, tokens: number, vSol: number, vTok: number) => void; aoNotar?: (m: Moeda) => void; aoNascer?: (m: Moeda) => void; log?: (s: string) => void }
+export interface Opcoes { fetch?: typeof fetch; servidor?: boolean; config?: Partial<Config>; contas?: Conta[]; executor?: Executor; aoMudar?: () => void; aoNegocio?: (mint: string, carteira: string, compra: boolean, sol: number, tokens: number, vSol: number, vTok: number) => void; aoNotar?: (m: Moeda) => void; aoNascer?: (m: Moeda) => void; aoHype?: (l: LeituraHype) => void; log?: (s: string) => void }
 export interface Placar { estilo: string; nome: string; real: boolean; saldoSol: number; inicialSol: number; ops: number; ganhos: number; lucroSol: number; lucroUsd: number; abertas: number; melhor?: Fechada; pior?: Fechada }
 
 const JANELA_VIGIA_MIN = 120;
@@ -71,6 +72,7 @@ export class Motor {
     this.timers.push(setInterval(() => this.descobrir(), 60000));
     this.timers.push(setInterval(() => this.preçoSol(), 60000));
     this.timers.push(setInterval(() => this.limpar(), 30000));
+    this.atualizarRadar(); this.timers.push(setInterval(() => this.atualizarRadar(), 30 * 60000));
     this.ev('info', 'Vyx Scalp ligado: radar, analista e operador trabalhando.');
   }
   parar() {
@@ -176,7 +178,7 @@ export class Motor {
   // preço/negócios de todas as vigiadas (lotes de 30 na DexScreener)
   private async vigiar() {
     const l = [...this.moedas.values()].filter((m) => m.estado !== 'morta')
-      .sort((a, b) => b.nota - a.nota || b.mcapSol - a.mcapSol).slice(0, 150);
+      .sort((a, b) => +!!b.radar - +!!a.radar || b.nota - a.nota || b.mcapSol - a.mcapSol).slice(0, 150);
     const lotes: Moeda[][] = [];
     for (let i = 0; i < l.length; i += 30) lotes.push(l.slice(i, i + 30));
     await Promise.allSettled(lotes.map(async (lote) => {
@@ -192,9 +194,10 @@ export class Motor {
           if (m.simbolo === '?') { m.simbolo = p.baseToken.symbol; m.nome = p.baseToken.name; this.contarNome(m.simbolo); }
           if (!m.nasceu) m.nasceu = p.pairCreatedAt || agora;
           if (!m.projeto && p.info) { const s = (p.info.socials || []) as { type: string; url: string }[]; m.projeto = { twitter: s.find((x) => x.type === 'twitter')?.url, telegram: s.find((x) => x.type === 'telegram')?.url, site: p.info.websites?.[0]?.url }; }
-          if (!m.nasceu || agora - m.nasceu > JANELA_VIGIA_MIN * 60000) { m.estado = 'morta'; m.motivo = 'antiga demais para scalp de lançamento'; continue; }
+          if (!m.radar && (!m.nasceu || agora - m.nasceu > JANELA_VIGIA_MIN * 60000)) { m.estado = 'morta'; m.motivo = 'antiga demais para scalp de lançamento'; continue; }
         }
         m.dex = p.dexId; m.liqUsd = p.liquidity?.usd || 0;
+        if (m.radar) { const r = m.radar; r.compras5m = +p.txns?.m5?.buys || 0; r.vendas5m = +p.txns?.m5?.sells || 0; r.var5m = +p.priceChange?.m5 || 0; r.var1h = +p.priceChange?.h1 || 0; r.vol1h = +p.volume?.h1 || r.vol1h; r.txns1h = (+p.txns?.h1?.buys || 0) + (+p.txns?.h1?.sells || 0) || r.txns1h; }
         const preco = +p.priceNative || 0;
         if (!preco || (m.curvaEm && agora - m.curvaEm < 120000)) continue; // preço ao vivo da rede é melhor que o da DexScreener
         m.preco = preco; m.mcapSol = (+p.marketCap || +p.fdv || 0) / this.solUsd; m.picoMcapSol = Math.max(m.picoMcapSol, m.mcapSol);
@@ -284,8 +287,11 @@ export class Motor {
       await this.abrir(this.conta(pd.real ? 'real' : pd.estilo), m, pd.estilo, pd.motivo, pd.real);
     }
     // 3) novas oportunidades
-    const cands = [...this.moedas.values()].filter((m) => m.estado === 'aprovada').sort((a, b) => b.nota - a.nota);
+    const todas = [...this.moedas.values()];
+    const aprovadas = todas.filter((m) => m.estado === 'aprovada').sort((a, b) => b.nota - a.nota);
+    const doRadar = todas.filter((m) => m.radar && m.estado !== 'morta').sort((a, b) => b.radar!.vol1h - a.radar!.vol1h);
     for (const e of ESTILOS) {
+      const cands = e.tipo === 'hype' ? doRadar : aprovadas;
       const contasAlvo: [Conta, boolean][] = [[this.conta(e.id), false]];
       if (this.cfg.real && this.o.executor && e.id === this.cfg.estiloReal && !this.realPausado) contasAlvo.push([this.conta('real'), true]);
       for (const [c, real] of contasAlvo) {
@@ -298,7 +304,7 @@ export class Motor {
           const ult = c.fechadas.slice(0, 3);
           if (ult.length === 3 && ult.every((f) => f.lucroSol < 0) && agora - ult[0].t1 < 600000) break;
           const d = decidir(m, e, this.solUsd, agora, this.cfg.tamanhoSol);
-          if (e.id === ESTILOS[0].id) m.veto = d.ok ? '' : `${d.etapa}: ${d.motivo}`;
+          if (e.id === ESTILOS[0].id || (e.tipo === 'hype' && m.radar)) m.veto = d.ok ? '' : `${d.etapa}: ${d.motivo}`;
           if (d.ok) this.pendentes.push({ mint: m.mint, estilo: e.id, t: agora, motivo: d.motivo, real });
         }
       }
@@ -366,7 +372,7 @@ export class Motor {
     const agora = Date.now();
     for (const m of this.moedas.values()) {
       const aberta = this.contas.some((c) => c.abertas.some((p) => p.mint === m.mint));
-      if (aberta) continue;
+      if (aberta || m.radar) continue;
       const idade = m.nasceu ? (agora - m.nasceu) / 60000 : 0;
       const u = m.amostras[m.amostras.length - 1];
       let ultMud = m.amostras[0]?.t || agora;
@@ -390,6 +396,33 @@ export class Motor {
       const e = ESTILOS.find((x) => x.id === c.estilo);
       return { estilo: c.estilo, nome: e?.nome || 'Real', real: c.estilo === 'real', saldoSol: c.saldoSol, inicialSol: c.inicialSol, ops: c.fechadas.length, ganhos, lucroSol, lucroUsd: lucroSol * this.solUsd, abertas: c.abertas.length, melhor: ord[0], pior: ord[ord.length - 1] };
     });
+  }
+  // monitor de hype a cada 30 min: classifica quente / morno / frio e põe as melhores no radar
+  hype?: LeituraHype;
+  private desdeRadar = new Map<string, number>();
+  async atualizarRadar() {
+    try {
+      const l = await levantarHype(this.f);
+      if (!l.moedas.length) return;
+      this.hype = l;
+      const sel = l.moedas.filter((h) => h.radar);
+      for (const h of sel) if (!this.desdeRadar.has(h.mint)) this.desdeRadar.set(h.mint, l.t);
+      this.definirRadar(sel.map((h) => ({ mint: h.mint, simbolo: h.simbolo, nome: h.nome, nasceu: l.t - h.idadeH * 3600000, radar: paraRadar(h, this.desdeRadar.get(h.mint)!) })));
+      this.o.aoHype?.(l);
+      this.ev('info', `Hype: ${l.moedas.filter((h) => h.temp === 'quente').length} quentes, ${l.moedas.filter((h) => h.temp === 'morno').length} mornas; no radar: ${sel.map((h) => h.simbolo).join(', ') || 'nenhuma'}`);
+    } catch (e) { this.ev('erro', 'monitor de hype: ' + (e as Error).message); }
+  }
+  // radar diário de moedas em alta: entram (mesmo antigas), ficam vigiadas e só o estilo Hype opera nelas
+  definirRadar(lista: { mint: string; simbolo: string; nome: string; nasceu: number; radar: Radar }[]) {
+    const novos = new Set(lista.map((x) => x.mint));
+    for (const m of this.moedas.values()) if (m.radar && !novos.has(m.mint)) { delete m.radar; if (m.nasceu && Date.now() - m.nasceu > JANELA_VIGIA_MIN * 60000) { m.estado = 'morta'; m.motivo = 'saiu do radar diário'; } }
+    for (const x of lista) {
+      let m = this.moedas.get(x.mint);
+      if (!m) { m = this.nova(x.mint, x.simbolo, x.nome, 'radar diário', x.nasceu); this.ev('info', `${x.simbolo} entrou no radar (${x.radar.temp})`, x.mint); }
+      if (m.estado === 'morta') { m.estado = 'nova'; m.motivo = undefined; }
+      m.radar = { ...x.radar, desde: m.radar?.desde || x.radar.desde };
+    }
+    this.mudou();
   }
   vigiadas() { return [...this.moedas.values()].filter((m) => m.estado !== 'morta' && m.amostras.length); }
   pausaReal() { return this.realPausado; }

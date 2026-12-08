@@ -81,6 +81,22 @@ export function Scalp() {
         </div>
       </div>
 
+      {M.hype && (
+        <>
+          <h2>Memecoins em alta</h2>
+          <div className="cartao" style={{ padding: 12 }}>
+            <div className="pequeno suave" style={{ marginBottom: 6 }}>Lido às {new Date(M.hype.t).toLocaleTimeString('pt-BR').slice(0, 5)}, renova a cada 30 min · {(['quente', 'morno', 'frio'] as Temperatura[]).map((t) => `${M.hype!.moedas.filter((h) => h.temp === t).length} ${t === 'frio' ? 'frias' : t === 'morno' ? 'mornas' : 'quentes'}`).join(' · ')}</div>
+            {M.hype.moedas.filter((h) => h.temp !== 'frio').slice(0, 12).map((h) => (
+              <div key={h.mint} className="linha-info">
+                <span>{TEMP[h.temp]} <b>{h.simbolo}</b> <span className="pequeno suave">{h.radar ? 'no radar' : h.motivo}</span></span>
+                <span className="pequeno" style={{ textAlign: 'right' }}>{h.vol1h >= 1e6 ? `US$ ${(h.vol1h / 1e6).toFixed(1).replace('.', ',')} mi` : `US$ ${Math.round(h.vol1h / 1e3)} mil`}/h · <span className={h.var1h >= 0 ? 'alta' : 'vermelho'}>{h.var1h >= 0 ? '+' : ''}{h.var1h.toFixed(0)}%</span></span>
+              </div>
+            ))}
+            {!M.hype.moedas.some((h) => h.temp !== 'frio') && <div className="pequeno suave">Mercado parado: nenhuma memecoin quente ou morna agora.</div>}
+          </div>
+        </>
+      )}
+
       <h2>Placar por estilo</h2>
       {placar.map((p) => (
         <div key={p.estilo} className="cartao" style={{ padding: 12 }}>

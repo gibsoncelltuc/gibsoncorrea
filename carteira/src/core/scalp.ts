@@ -81,11 +81,14 @@ export interface Moeda {
   motivo?: string; fonte: string; analisada: number; rugEm: number; vistaDex: boolean; urlDex?: string;
   precoBase?: number; alto?: number; altoT?: number; // primeiro preço visto e topo recente (para comprar o recuo)
   temp?: Temperatura; veto?: string;                 // temperatura do mercado da moeda e onde o funil barrou por último
+  radar?: Radar;                                     // está no radar diário de moedas em alta (estilo Hype)
 }
+// leitura de hype de uma moeda já migrada (DexScreener/GeckoTerminal), renovada a cada leitura
+export interface Radar { temp: Temperatura; desde: number; vol1h: number; txns1h: number; var1h: number; var5m: number; compras5m: number; vendas5m: number }
 export type Temperatura = 'frio' | 'morno' | 'quente';
 export interface Estilo {
   id: string; nome: string; desc: string;
-  tipo: 'recuo' | 'cedo' | 'momento';
+  tipo: 'recuo' | 'cedo' | 'momento' | 'hype';
   queda?: number; alta?: number; altaMax?: number; // recuo: caiu `queda` do topo recente depois de subir entre `alta` e `altaMax` desde o primeiro preço
   compradores?: number; idadeMaxS?: number; // gente diferente que comprou; cedo: idade máxima em segundos
   janelaS: number;      // janela de força de compra (segundos)
@@ -101,6 +104,7 @@ export const ESTILOS: Estilo[] = [
   { id: 'recuo', nome: 'Recuo rápido', desc: 'compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.10, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'recuolongo', nome: 'Recuo longo', desc: 'mesma entrada do recuo, deixa correr; alvo +40%, stop −20%, até 3 min (instável nos testes)', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.40, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'cedo', nome: 'Nascimento', desc: 'entra no primeiro minuto e meio de projeto aprovado com 8+ compradores; alvo +5%, stop −20%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 90, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.05, stop: 0.20, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio' },
+  { id: 'hype', nome: 'Hype (radar diário)', desc: 'só moedas quentes ou mornas do radar diário, já na DEX com liquidez: compra o recuo de 6% a 14% do topo dos últimos 15 min quando as compras voltam a vencer as vendas; alvo +6%, stop −7%, até 15 min', tipo: 'hype', queda: 0.06, janelaS: 900, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.06, stop: 0.07, tempoS: 900, protege: 0, notaMin: 0, mcapMin: 0, mcapMax: Infinity, idadeMaxMin: Infinity, tempMin: 'morno' },
   { id: 'momento', nome: 'Momento (comparação)', desc: 'compra o que está disparando; perdeu nos testes, fica só para comparar', tipo: 'momento', janelaS: 40, minCompras: 15, minEntradaSol: 4, subidaMin: 0.08, subidaMax: 0.45, alvo: 0.15, stop: 0.08, tempoS: 180, protege: 0.07, notaMin: 55, mcapMin: 40, mcapMax: 450, idadeMaxMin: 120, tempMin: 'morno' },
 ];
 export interface Posicao { mint: string; simbolo: string; estilo: string; t0: number; solIn: number; tokens: number; precoIn: number; picoRes: number; motivoIn: string; real?: boolean; assinaturas?: string[] }
@@ -271,6 +275,7 @@ export function custoIdaVolta(m: Moeda, sol: number, solUsd: number): number {
 export interface Decisao { ok: boolean; etapa: string; motivo: string }
 const nao = (etapa: string, motivo: string): Decisao => ({ ok: false, etapa, motivo });
 export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(), tamanhoSol = 0.1): Decisao {
+  if (e.tipo === 'hype') return decidirHype(m, e, solUsd, agora, tamanhoSol);
   // 1) dados: só decide com preço ao vivo da rede
   if (!m.curvaEm || agora - m.curvaEm > 20000) return nao('dados', 'preço parado há mais de 20 s');
   // 2) integridade: tique anormal (um negócio só moveu o preço demais)
@@ -315,6 +320,31 @@ export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(),
   const custo = custoIdaVolta(m, tamanhoSol, solUsd);
   if (custo > 0.08) return nao('custo', `ida e volta custa ${(custo * 100).toFixed(1)}%`);
   return { ok: true, etapa: 'ok', motivo: `${motivo}, custo ${(custo * 100).toFixed(1)}%` };
+}
+// estilo Hype: moeda grande e já migrada; preço vem da DexScreener a cada 4 s (não há curva da pump.fun)
+function decidirHype(m: Moeda, e: Estilo, solUsd: number, agora: number, tamanhoSol: number): Decisao {
+  const a = m.amostras, u = a[a.length - 1], pen = a[a.length - 2];
+  if (!u || agora - u.t > 25000) return nao('dados', 'preço parado há mais de 25 s');
+  if (a.length < 6) return nao('integridade', 'poucos dados');
+  if (pen && Math.abs(u.preco / pen.preco - 1) > 0.25) return nao('integridade', 'salto anormal de preço');
+  const r = m.radar;
+  if (!r) return nao('projeto', 'fora do radar diário');
+  if (m.devVendeu) return nao('projeto', 'criador vendeu');
+  if (m.rug?.perigos.some((x) => /golpe|congelar|infinitas/i.test(x))) return nao('projeto', 'RugCheck: ' + m.rug.perigos[0]);
+  if (m.liqUsd < 30000) return nao('regime', 'liquidez abaixo de US$ 30 mil');
+  m.temp = r.temp;
+  if (ORDEM_TEMP.indexOf(r.temp) < ORDEM_TEMP.indexOf(e.tempMin)) return nao('regime', `mercado ${r.temp}`);
+  const janela = a.filter((x) => x.t >= agora - e.janelaS * 1000);
+  if (janela.length < 6 || agora - janela[0].t < 300000) return nao('sinal', 'menos de 5 min de preço vigiado');
+  const topo = Math.max(...janela.map((x) => x.preco));
+  const caiu = 1 - u.preco / topo;
+  if (caiu < e.queda! || caiu > e.queda! + 0.08) return nao('sinal', `recuo de ${(caiu * 100).toFixed(0)}% do topo de 15 min (quer ${(e.queda! * 100).toFixed(0)}-${((e.queda! + 0.08) * 100).toFixed(0)}%)`);
+  if (r.var1h < -25) return nao('sinal', `caindo ${r.var1h.toFixed(0)}% na hora: tendência de queda`);
+  if (r.compras5m <= r.vendas5m) return nao('sinal', `vendas vencendo nos últimos 5 min (${r.compras5m} x ${r.vendas5m})`);
+  if (pen && u.preco < pen.preco) return nao('sinal', 'ainda caindo nesta leitura');
+  const custo = custoIdaVolta(m, tamanhoSol, solUsd);
+  if (custo > 0.03) return nao('custo', `ida e volta custa ${(custo * 100).toFixed(1)}%`);
+  return { ok: true, etapa: 'ok', motivo: `radar ${r.temp}: recuou ${(caiu * 100).toFixed(0)}% do topo de 15 min, compras voltaram (${r.compras5m} x ${r.vendas5m} em 5 min), custo ${(custo * 100).toFixed(1)}%` };
 }
 export function deveEntrar(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(), tamanhoSol = 0.1): string | null {
   const d = decidir(m, e, solUsd, agora, tamanhoSol);
