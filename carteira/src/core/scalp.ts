@@ -97,6 +97,7 @@ export interface Estilo {
   alvo: number; stop: number; tempoS: number; protege: number; // saída (protege: devolve no máximo isso do pico; 0 = desligado)
   notaMin: number; mcapMin: number; mcapMax: number; idadeMaxMin: number;
   tempMin: Temperatura; // só opera moeda com pelo menos essa temperatura
+  propCompras?: number; devMax?: number; // filtros extras: compras ≥ fração dos negócios dos últimos 20 s; criador com no máximo essa fração das moedas
 }
 // Regras escolhidas no teste com 505 mil negócios reais (RELATORIO_SCALP_TESTE.md): só as que deram lucro no treino E na validação.
 // "Momento" (comprar o que está subindo) perdeu em 89% das regras e fica só como conta de comparação.
@@ -104,6 +105,7 @@ export const ESTILOS: Estilo[] = [
   { id: 'recuo', nome: 'Recuo rápido', desc: 'compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.10, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'recuolongo', nome: 'Recuo longo', desc: 'mesma entrada do recuo, deixa correr; alvo +40%, stop −20%, até 3 min (instável nos testes)', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.40, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'cedo', nome: 'Nascimento', desc: 'entra no primeiro minuto e meio de projeto aprovado com 8+ compradores; alvo +5%, stop −20%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 90, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.05, stop: 0.20, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio' },
+  { id: 'cedo2', nome: 'Nascimento melhorado', desc: 'formato antigo afinado na gravação antiga (47–63% de acerto lá): primeiros 30 s, 8+ compradores, compras ≥60% dos negócios dos últimos 20 s, criador com até 10%; alvo +8%, stop −30%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 30, janelaS: 20, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.08, stop: 0.30, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio', propCompras: 0.6, devMax: 0.1 },
   { id: 'hype', nome: 'Hype (radar diário)', desc: 'só moedas quentes ou mornas do radar diário, já na DEX com liquidez: compra o recuo de 6% a 14% do topo dos últimos 15 min quando as compras voltam a vencer as vendas; alvo +6%, stop −7%, até 15 min', tipo: 'hype', queda: 0.06, janelaS: 900, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.06, stop: 0.07, tempoS: 900, protege: 0, notaMin: 0, mcapMin: 0, mcapMax: Infinity, idadeMaxMin: Infinity, tempMin: 'morno' },
   { id: 'momento', nome: 'Momento (comparação)', desc: 'compra o que está disparando; perdeu nos testes, fica só para comparar', tipo: 'momento', janelaS: 40, minCompras: 15, minEntradaSol: 4, subidaMin: 0.08, subidaMax: 0.45, alvo: 0.15, stop: 0.08, tempoS: 180, protege: 0.07, notaMin: 55, mcapMin: 40, mcapMax: 450, idadeMaxMin: 120, tempMin: 'morno' },
 ];
@@ -308,6 +310,8 @@ export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(),
     if (!m.nasceu || m.fonte !== 'pump.fun ao vivo') return nao('sinal', 'não vi nascer');
     if ((agora - m.nasceu) / 1000 > e.idadeMaxS!) return nao('sinal', 'passou da hora');
     if (gente < e.compradores!) return nao('sinal', 'pouca gente');
+    if (e.devMax != null && (m.devPct == null || m.devPct > e.devMax)) return nao('sinal', 'criador com moedas demais');
+    if (e.propCompras) { const l = m.negocios.filter((n) => n.t >= agora - 20000); const c = l.filter((n) => n.compra).length; if (!l.length || c / l.length < e.propCompras) return nao('sinal', `compras só ${l.length ? Math.round(c / l.length * 100) : 0}% dos negócios em 20 s`); }
     motivo = `${Math.round((agora - m.nasceu) / 1000)} s de vida, ${gente} carteiras, mercado ${fx.temp}`;
   } else {
     const f = forca(m, e.janelaS, solUsd, agora);
