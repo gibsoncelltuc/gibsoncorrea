@@ -87,23 +87,30 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/bold-sagan-dskrsj
 
 **Recent commits:**
-- a3cc7e6cd 3D: personagens viram para camera/parceiro, cameras refeitas, profundidade de campo, follow-through
-- 8478e6193 3D: primitivas sem bpy.ops (build 11 min -> 40 s), audio/cues e pos-producao do episodio
-- 04108781e ckpt: CLAUDE.md (recuperacao de sessao)
-- 4068f307a 3D: motor3d (personagens, torcida modelada, efeitos) + roteiro do episodio completo em 3D
-- bc2ca4d13 teste 3D: montagem final (legenda, som) e comparacao 2D/3D
+- fcc53fbdd 3D: peso real (passo afunda, poeira, lascas, onda e tranco a cada pisada), vento ao correr leve, argolas maiores com camera tornozelo->pulso, bracos tremem e caem com o peso, rosto vivo (mola nas expressoes, sobrancelha/olhos/boca/cabeca sempre se mexendo)
+- 85a7b9726 3D: movimento fluido (transicao entre acoes, expressoes misturadas, piscar/sacadas, peso, pulo com amortecimento, queda com gravidade), camera com tremor suave, nuvens andando
+- 066341c58 3D: maos modeladas (palma, 4 dedos em 2 falanges, polegar) e tenis modelado (solado, biqueira, calcanhar, lingua, cadarco)
+- 27aced13e ignora saidas do render 3D; CLAUDE.md
+- 1dc681aa6 3D: torcida fundida (render rapido), atraso nas juntas, sem clarao, cena 26 reenquadrada, script de render em trechos
 
-**In-progress files (3):**
-- ferramenta-shorts/teste3d/ep_pesos3d.blend1
+**In-progress files (10):**
 - ferramenta-shorts/teste3d/ep_pesos3d.py
 - ferramenta-shorts/teste3d/motor3d.py
+- ferramenta-shorts/teste3d/exp3d.py
+- ferramenta-shorts/teste3d/web3d/data/scene.glb
+- ferramenta-shorts/teste3d/web3d/data/tracks.bin
+- ferramenta-shorts/teste3d/web3d/data/tracks.json
+- ferramenta-shorts/teste3d/web3d/index.html
+- ferramenta-shorts/teste3d/web3d/lib
+- ferramenta-shorts/teste3d/web3d/player.js
+- ferramenta-shorts/teste3d/web3d/render3d.mjs
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 21:11:17 UTC
+**Hook generated:** 2026-12-08 23:26:27 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
