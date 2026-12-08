@@ -154,3 +154,6 @@ textarea.entrada { padding: 14px 16px; min-height: 90px; resize: vertical; }
 .centro > .logo { margin: 0 auto; }
 .menu button.central { margin-top: -26px; }
 .bola-qr { width: 60px; height: 60px; border-radius: 22px; background: linear-gradient(135deg, var(--verde), #22b6ff); color: #04140d; display: grid; place-items: center; box-shadow: 0 6px 24px rgba(61, 220, 151, .35); border: 4px solid var(--fundo); }
+
+.grade-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.grade-acoes .botao { margin: 0; min-height: 52px; font-size: 16px; }

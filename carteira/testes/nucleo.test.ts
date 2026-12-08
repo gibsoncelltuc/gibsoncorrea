@@ -44,4 +44,17 @@ const conta = 10000*0.995/300000; const esperado = (conta-0.0001)*306000*0.999 -
 ok(caro.length===1 && caro[0].compraEm==='foxbit' && caro[0].vendeEm==='binance' && Math.abs(caro[0].lucro-esperado)<0.01 && caro[0].lucro>0, 'Arbitragem: 2% de diferença dá lucro certo ('+caro[0].lucro.toFixed(2)+')');
 const fino = A.calcular([{ fonte:'foxbit', par:'BTC/BRL', compra:300000, venda:299990 }, { fonte:'binance', par:'BTC/BRL', compra:300400, venda:300300 }], 10000, tx0);
 ok(fino[0].lucro<0 && fino[0].brutoPct>0, 'Arbitragem: 0,1% de diferença vira prejuízo depois das taxas ('+fino[0].lucro.toFixed(2)+')');
+const PV = await import('../src/core/privacidade.ts');
+ok(PV.checarLink('jup.ag').nivel==='ok' && PV.checarLink('https://app.raydium.io/swap').nivel==='ok', 'Navegador: sites verdadeiros passam');
+ok(PV.checarLink('jup-ag.com').nivel==='perigo' && PV.checarLink('raydiurn.io').nivel==='perigo' && PV.checarLink('phantom-wallet.app').nivel==='perigo', 'Navegador: imitações são bloqueadas');
+ok(PV.checarLink('http://binance.com').nivel==='perigo' && PV.checarLink('xn--jp-ag.com').nivel==='perigo' && PV.checarLink('solana-airdrop-claim.io').nivel==='perigo', 'Navegador: http, punycode e airdrop falso bloqueados');
+ok(PV.checarLink('meusite-qualquer.com.br').nivel==='atencao', 'Navegador: site desconhecido pede cuidado');
+const V = await import('../src/core/cacador.ts');
+const base = { mint:'X', simbolo:'X', nome:'X', url:'', dex:'raydium', preco:0.01, liquidez:150000, mcap:2e6, idadeH:72, fontes:['dexscreener'] };
+const bom = V.analisar({ ...base, vol:{m5:20000,h1:200000,h6:900000,h24:2e6}, muda:{m5:2,h1:6,h6:15,h24:40}, tx:{m5:[60,30],h1:[700,400],h6:[3000,2000],h24:[9000,7000]} } as any, { nota:90, perigos:[], avisos:[], lpTravada:100, ok:true });
+ok(bom.sinal==='ENTRAR' && !!bom.plano && bom.plano.stop < bom.plano.entrada && bom.plano.alvo1 > bom.plano.entrada, 'Vyx: moeda saudável vira ENTRAR com stop e alvo ('+bom.nota+')');
+const esticada = V.analisar({ ...base, vol:{m5:90000,h1:600000,h6:900000,h24:2e6}, muda:{m5:25,h1:80,h6:120,h24:300}, tx:{m5:[200,50],h1:[900,300],h6:[3000,2000],h24:[9000,7000]} } as any, { nota:90, perigos:[], avisos:[], lpTravada:100, ok:true });
+ok(esticada.sinal!=='ENTRAR', 'Vyx: moeda que já explodiu não recebe ENTRAR ('+esticada.sinal+')');
+const rug = V.analisar({ ...base, vol:{m5:20000,h1:200000,h6:900000,h24:2e6}, muda:{m5:2,h1:6,h6:15,h24:40}, tx:{m5:[60,30],h1:[700,400],h6:[3000,2000],h24:[9000,7000]} } as any, { nota:10, perigos:['Dono pode criar mais moedas'], avisos:[], lpTravada:0, ok:false });
+ok(rug.sinal!=='ENTRAR', 'Vyx: moeda com perigo de golpe nunca vira ENTRAR');
 console.log(falhas? `${falhas} FALHA(S)` : 'TUDO OK'); process.exit(falhas?1:0);

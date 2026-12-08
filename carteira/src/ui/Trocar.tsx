@@ -18,10 +18,12 @@ const POPULARES = [
 
 const deInfo = (i: InfoToken): Tok => ({ mint: i.id, simbolo: i.symbol, nome: i.name, decimais: i.decimals, icone: i.icon, usd: i.usdPrice });
 
-export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: string } }) {
+export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: string; limite?: number } }) {
   const app = useApp();
   const { posicoes, chaves, end, confirmar, carregar, dolar, voltar } = app;
-  const [modo, setModo] = useState<'agora' | 'limite' | 'ordens'>('agora');
+  const [modo, setModo] = useState<'agora' | 'limite' | 'ordens'>(inicial?.limite ? 'limite' : 'agora');
+  // 'comprar' = comprar o token de destino quando o preço DELE cair até o alvo (entrada no recuo)
+  const [tipoLimite, setTipoLimite] = useState<'vender' | 'comprar'>(inicial?.limite ? 'comprar' : 'vender');
   const [de, setDe] = useState<Tok | null>(null);
   const [para, setPara] = useState<Tok | null>(null);
   const [qtd, setQtd] = useState('');
@@ -29,7 +31,7 @@ export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: str
   const [cotando, setCotando] = useState(false);
   const [escolhendo, setEscolhendo] = useState<'de' | 'para' | null>(null);
   const [ocupado, setOcupado] = useState(false);
-  const [alvo, setAlvo] = useState('');
+  const [alvo, setAlvo] = useState(inicial?.limite ? String(+inicial.limite.toPrecision(6)) : '');
   const [erroCot, setErroCot] = useState('');
 
   const meusSol = useMemo(() => (posicoes || []).filter((p) => p.moeda.rede === 'sol' && p.quantidade > 0n), [posicoes]);
@@ -100,7 +102,7 @@ export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: str
   const impacto = cot ? Number(cot.priceImpactPct) * 100 : 0;
 
   // Ordem limite
-  const precoAtualDe = de?.usd ?? 0;
+  const precoAtualDe = (tipoLimite === 'comprar' ? para?.usd : de?.usd) ?? 0;
   const alvoNum = Number(alvo.replace(',', '.'));
   const variacaoAlvo = precoAtualDe && alvoNum ? ((alvoNum - precoAtualDe) / precoAtualDe) * 100 : 0;
   const criarLimite = async () => {
@@ -109,10 +111,12 @@ export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: str
     try { u = paraUnidades(qtd, de.decimais); } catch { return toast('Valor inválido'); }
     if (u > saldoDe) return toast('Saldo insuficiente');
     if (!alvoNum) return toast('Digite o preço alvo');
-    const valorUsd = Number(qtd.replace(',', '.')) * alvoNum;
+    const comprar = tipoLimite === 'comprar';
+    if (comprar && !de.usd) return toast('Sem preço agora');
+    const valorUsd = Number(qtd.replace(',', '.')) * (comprar ? de.usd! : alvoNum);
     if (valorUsd < 5) return toast('Ordem mínima: US$ 5');
-    const recebo = paraUnidades((valorUsd / para.usd).toFixed(para.decimais), para.decimais);
-    if (!(await confirmar(`Ordem: vender ${qtd} ${de.simbolo} a ${usd(alvoNum)}`))) return;
+    const recebo = paraUnidades((valorUsd / (comprar ? alvoNum : para.usd)).toFixed(para.decimais), para.decimais);
+    if (!(await confirmar(comprar ? `Ordem: comprar ${para.simbolo} a ${usd(alvoNum)} pagando ${qtd} ${de.simbolo}` : `Ordem: vender ${qtd} ${de.simbolo} a ${usd(alvoNum)}`))) return;
     setOcupado(true);
     try {
       const sig = await criarOrdem(chaves.sol.priv, de.mint, para.mint, u, recebo);
@@ -188,11 +192,15 @@ export function Trocar({ inicial }: { inicial?: { comprar?: string; vender?: str
           {modo === 'limite' && (
             <>
               <div className="cartao">
-                <div className="pequeno suave">Vender {de?.simbolo} quando o preço chegar em (dólar)</div>
+                <div className="chips" style={{ justifyContent: 'center' }}>
+                  <button className={'chip' + (tipoLimite === 'comprar' ? ' ativo' : '')} onClick={() => setTipoLimite('comprar')}>Comprar {para?.simbolo} mais barato</button>
+                  <button className={'chip' + (tipoLimite === 'vender' ? ' ativo' : '')} onClick={() => setTipoLimite('vender')}>Vender {de?.simbolo} mais caro</button>
+                </div>
+                <div className="pequeno suave">{tipoLimite === 'comprar' ? `Comprar ${para?.simbolo ?? ''} quando o preço cair para (dólar)` : `Vender ${de?.simbolo ?? ''} quando o preço chegar em (dólar)`}</div>
                 <input className="valor-grande" inputMode="decimal" value={alvo} onChange={(e) => setAlvo(e.target.value)} placeholder={precoAtualDe ? String(+precoAtualDe.toPrecision(6)) : '0'} />
                 <div className="centro pequeno suave">Agora: {precoAtualDe ? usd(precoAtualDe) : '—'} {alvoNum > 0 && precoAtualDe > 0 && <b className={variacaoAlvo >= 0 ? 'verde' : 'vermelho'}>({variacaoAlvo >= 0 ? '+' : ''}{variacaoAlvo.toFixed(1)}%)</b>}</div>
                 <div className="chips" style={{ justifyContent: 'center', marginTop: 10 }}>
-                  {[5, 10, 25, 50, 100].map((p) => <button key={p} className="chip" onClick={() => setAlvo(String(+(precoAtualDe * (1 + p / 100)).toPrecision(6)))}>+{p}%</button>)}
+                  {(tipoLimite === 'comprar' ? [-5, -10, -15, -20, -30] : [5, 10, 25, 50, 100]).map((p) => <button key={p} className="chip" onClick={() => setAlvo(String(+(precoAtualDe * (1 + p / 100)).toPrecision(6)))}>{p > 0 ? '+' : ''}{p}%</button>)}
                 </div>
               </div>
               <div className="cartao ok pequeno">A ordem fica gravada na blockchain e <b>executa sozinha</b>, mesmo com o celular desligado. Você pode cancelar quando quiser e o dinheiro volta. Mínimo US$ 5.</div>

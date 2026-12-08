@@ -22,6 +22,10 @@ App web instalável (PWA) para celular e computador. Sem servidor: as chaves fic
 - **Arbitragem** (Mercado → Arbitragem):
   - *Robô na Solana (opera sozinho)*: procura diferença de preço entre 7 corretoras descentralizadas para 10 moedas e, se ligado, compra e vende **na mesma transação** com mínimo garantido — se não der lucro, a rede cancela tudo. Simula antes de enviar, limite de 20 por hora, pausa após 3 recusas, diário com link de cada operação.
   - *Entre corretoras (radar)*: Binance, Foxbit, Mercado Bitcoin, OKX e Jupiter ao vivo, lucro depois de todas as taxas, robô vigia com alarme e alerta de golpe.
+- **IA Vyx** (Início → IA Vyx): vasculha 5 fontes ao vivo (DexScreener, GeckoTerminal, Jupiter) atrás das melhores memecoins da Solana, dá nota de 0 a 100 em 6 critérios (tendência, pressão de compra, volume, liquidez, idade, segurança do contrato pela RugCheck), sinal ENTRAR/OBSERVAR/EVITAR, plano com entrada, stop e alvos, caçada automática com aviso, conversa e placar de acertos. Roda no aparelho (não é ChatGPT); não adivinha o futuro.
+- **Meu token**: cria a sua moeda na Solana (Token-2022, nome/símbolo/logo gravados nela, sem poder de congelar, taxa automática opcional, quantidade travada); treino grátis na rede de teste; distribuir para várias carteiras, coletar taxas, queimar, criar mais, travar.
+- **Jogo Caça-Moedas**: jogo original com o símbolo da sua moeda, placar e prêmio pago na moeda.
+- **Navegador e privacidade**: redes sociais e Web3 com detector de golpe em todo link, raio-X (IP, país, vazamento WebRTC, fuso) para conferir a VPN, e guias de VPN (Mullvad/Proton), DNS privado e Tor/Orbot. Um app web não consegue ser VPN nem Tor.
 - Guia de cartão cripto.
 
 ## Desenvolver
@@ -32,5 +36,7 @@ npm test           # testes do núcleo (chaves, cofre, kit, 2FA)
 NODE_USE_ENV_PROXY=1 npx tsx testes/simular.test.ts   # simulações na rede real (sem gastar)
 NODE_USE_ENV_PROXY=1 npx tsx testes/arbsol-simular.mts # robô de arbitragem: transação única + proteção, simulado na rede
 NODE_USE_ENV_PROXY=1 npx tsx testes/arb-ao-vivo.mts    # radar entre corretoras com preços reais
+NODE_USE_ENV_PROXY=1 npx tsx testes/vyx-ao-vivo.mts    # IA Vyx com dados reais
+npx tsx testes/token-devnet.mts                       # criar token de verdade numa Solana local (LiteSVM)
 npm run build      # gera ../docs (o que o GitHub Pages publica)
 ```

@@ -27,6 +27,10 @@ export function Mais() {
         <Linha i="pix" t="Parceiro do Pix" s="Quem liquida seus pagamentos Pix" onClick={() => abrir('parceiro')} />
         <Linha i="troca" t="Trocar moedas" s="Swap e ordem limite" onClick={() => abrir('trocar')} />
         <Linha i="jornal" t="Notícias" onClick={() => abrir('noticias')} />
+        <Linha i="fogo" t="IA Vyx: caçar memecoins" s="Levantamento ao vivo e ponto de entrada" onClick={() => abrir('vyx')} />
+        <Linha i="cartao" t="Meu token" s="Criar e gerenciar a sua moeda" onClick={() => abrir('meutoken')} />
+        <Linha i="robo" t="Jogo Caça-Moedas" s="Prêmios pagos na sua moeda" onClick={() => abrir('jogo')} />
+        <Linha i="escudo" t="Navegador e privacidade" s="Redes sociais, Web3, anti-golpe, VPN" onClick={() => abrir('privacidade')} />
         <Linha i="robo" t="Radar de arbitragem" onClick={() => abrir('arbitragem')} />
         <Linha i="cartao" t="Cartão para gastar" onClick={() => abrir('cartao')} />
         <Linha i="pix" t="Pix ↔ cripto" onClick={() => abrir('pix')} />

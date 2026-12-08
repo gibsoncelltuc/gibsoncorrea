@@ -1,0 +1,10 @@
+(globalThis as any).localStorage = { _: {} as any, getItem(k: string) { return this._[k] ?? null; }, setItem(k: string, v: string) { this._[k] = v; } };
+const V = await import('../src/core/cacador.ts');
+const t0 = Date.now();
+const r = await V.cacar();
+console.log('candidatas', r.candidatas, 'analisadas', r.analises.length, 'em', ((Date.now() - t0) / 1000).toFixed(1) + 's');
+for (const a of r.analises.slice(0, 12)) console.log(a.sinal.padEnd(8), String(a.nota).padStart(3), a.par.simbolo.padEnd(10), 'liq', Math.round(a.par.liquidez), '1h', a.par.muda.h1, 'seg', a.seg ? (a.seg.perigos.join('|') || 'ok') : '-', '|', a.motivos.slice(0, 2).join('; '));
+const e = r.analises.find((a) => a.sinal === 'ENTRAR') || r.analises[0];
+console.log(JSON.stringify({ criterios: e.criterios, riscos: e.riscos, plano: e.plano }, null, 1).slice(0, 1500));
+console.log('BONK:', (await V.analisarUm('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263'))?.sinal);
+console.log('busca pepe:', (await V.buscar('pepe')).map((p) => p.simbolo).join(','));

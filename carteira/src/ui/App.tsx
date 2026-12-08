@@ -12,6 +12,10 @@ import { Mercado, DetalheMoeda, DetalheToken } from './Mercado';
 import { Trocar } from './Trocar';
 import { Noticias } from './Noticias';
 import { Arbitragem } from './Arbitragem';
+import { Vyx } from './Vyx';
+import { MeuToken } from './MeuToken';
+import { Privacidade } from './Privacidade';
+import { Jogo } from './Jogo';
 import { Mais, Seguranca, Recuperacao, Contatos, Instalar, Sobre, Apagar } from './Mais';
 import { Pix, Cartao } from './Pix';
 import { Pagar, Cobrar, PARCEIROS } from './Pagar';
@@ -177,7 +181,7 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'token': conteudo = <DetalheToken t={d as InfoToken} />; break;
       case 'trocar': {
         const x = topo.dados as Moeda | { comprar?: string } | undefined;
-        conteudo = <Trocar inicial={x && 'chave' in x ? { vender: x.contrato || 'So11111111111111111111111111111111111111112' } : (x as { comprar?: string }) || {}} />;
+        conteudo = <Trocar inicial={x && 'chave' in x ? { vender: x.contrato || 'So11111111111111111111111111111111111111112' } : (x as { comprar?: string; limite?: number }) || {}} />;
         break;
       }
       case 'cobrar': conteudo = <Cobrar />; break;
@@ -185,6 +189,10 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'noticias': conteudo = <div><Topo titulo="" voltar={ctx.voltar} /><Noticias /></div>; break;
       case 'parceiro': conteudo = <EscolherParceiro />; break;
       case 'arbitragem': conteudo = <Arbitragem />; break;
+      case 'vyx': conteudo = <Vyx />; break;
+      case 'meutoken': conteudo = <MeuToken />; break;
+      case 'privacidade': conteudo = <Privacidade />; break;
+      case 'jogo': conteudo = <Jogo />; break;
       case 'seguranca': conteudo = <Seguranca />; break;
       case 'recuperacao': conteudo = <Recuperacao />; break;
       case 'contatos': conteudo = <Contatos />; break;
