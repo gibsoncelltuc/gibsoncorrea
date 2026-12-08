@@ -5,7 +5,7 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { Motor } from '../src/core/motorScalp';
 import { ESTILOS, type Conta, type Fechada } from '../src/core/scalp';
 
-const MIN = +(process.env.MINUTOS || 60), PASTA = './dados-hft';
+const MIN = +(process.env.MINUTOS || 60), PASTA = process.env.PASTA || './dados-hft';
 mkdirSync(PASTA, { recursive: true });
 const chamadas = { total: 0, limite: 0, erro: 0 };
 const f: typeof fetch = async (u, o) => { chamadas.total++; try { const r = await fetch(u, o); if (r.status === 429) chamadas.limite++; else if (!r.ok) chamadas.erro++; return r; } catch (e) { chamadas.erro++; throw e; } };
@@ -45,7 +45,7 @@ setTimeout(() => {
     if (n) { const fs = doPeriodo(n); L.push(linha(`${e.nome} — normal`, fs, n.inicialSol)); totNor += fs.reduce((a, x) => a + x.lucroSol, 0); opsNor += fs.length; }
   }
   L.push('', `**Total alta frequência:** ${opsHft} operações, ${totHft >= 0 ? '+' : ''}${br(totHft, 4)} SOL. **Total normal:** ${opsNor} operações, ${totNor >= 0 ? '+' : ''}${br(totNor, 4)} SOL.`, '');
-  writeFileSync('RELATORIO_ALTA_FREQUENCIA.md', L.join('\n') + '\n');
+  writeFileSync(process.env.SAIDA || 'RELATORIO_ALTA_FREQUENCIA.md', L.join('\n') + '\n');
   console.log(L.join('\n'));
   process.exit(0);
 }, MIN * 60000);
