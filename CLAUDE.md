@@ -51,54 +51,29 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- 2c2d5a8 Cofre: carteira cripto pessoal (PWA) com cofre criptografado, biometria, 2FA, kit de recuperação por frase da memória, mercado, troca Solana, ordens limite e notícias
-- 42b2212 artes dos canais v2: estilo thumbnail (choque, raios, fogo)
-- fe7ee45 artes dos canais: perfil e banner What If e War Map
-- ba3040f pagina de postagens (copiar e colar)
-- 123979f titulos e postagens das 3 plataformas
+- 5876260 Robô de arbitragem na Solana: compra e venda na mesma transação com lucro mínimo garantido, modo automático com limites e diário
+- 5a1be00 Radar de arbitragem: 5 corretoras ao vivo, lucro depois das taxas, robô vigia com alarme e alerta de golpe
+- a2dc3e4 vídeo de demonstração do Vortyx
+- 76da332 atualiza notas de recuperação de sessão
+- 04d4df2 Vortyx: pagar Pix por QR via parceiro, receber com QR Pix, dolarizar, finanças com assistente e postos perto
 
-**In-progress files (36):**
-- carteira/index.html
-- carteira/public/icone-180.png
-- carteira/public/icone-192.png
-- carteira/public/icone-512.png
-- carteira/public/manifest.webmanifest
-- carteira/public/sw.js
-- carteira/src/core/bio.ts
-- carteira/src/core/totp.ts
+**In-progress files (11):**
+- carteira/package-lock.json
+- carteira/package.json
 - carteira/src/ui/App.tsx
-- carteira/src/ui/Entrada.tsx
-- carteira/src/ui/Inicio.tsx
-- carteira/src/ui/Kit.tsx
-- carteira/src/ui/Mais.tsx
-- carteira/src/ui/Mercado.tsx
-- carteira/src/ui/Pix.tsx
-- carteira/src/ui/comuns.tsx
-- carteira/src/ui/contexto.ts
-- carteira/src/ui/estilo.css
-- carteira/testes/nucleo.test.ts
-- docs/.nojekyll
-- docs/assets/ccip-DaBrFaLH.js
-- docs/assets/index-BuVbO1kl.js
-- docs/assets/index-DvaNRwjk.css
-- docs/icone-180.png
-- docs/icone-192.png
-- docs/icone-512.png
-- docs/index.html
-- docs/manifest.webmanifest
-- docs/sw.js
-- carteira/src/core/financas.ts
-- carteira/src/core/pix.ts
-- carteira/src/ui/Financas.tsx
-- carteira/src/ui/Pagar.tsx
-- docs/assets/ccip-BP0jK5DU.js
-- docs/assets/index-D4qTUMj1.css
-- docs/assets/index-DgdP6zsr.js
+- carteira/src/ui/Trocar.tsx
+- carteira/src/core/cacador.ts
+- carteira/src/core/privacidade.ts
+- carteira/src/core/token.ts
+- carteira/src/ui/MeuToken.tsx
+- carteira/src/ui/Vyx.tsx
+- carteira/testes/token-devnet.mts
+- carteira/testes/vyx-ao-vivo.mts
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-07 22:50:15 UTC
+**Hook generated:** 2026-12-08 01:59:50 UTC
 <!-- post-compact-recovery-end -->
