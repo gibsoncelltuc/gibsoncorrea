@@ -47,15 +47,15 @@ export function Inicio() {
       </div>
       <div className="acoes" style={{ marginTop: 4 }}>
         <button className="acao" onClick={() => abrir('vyx')}><span className="bola" style={{ color: 'var(--ouro)' }}><Icone n="fogo" /></span>IA Vyx</button>
+        <button className="acao" onClick={() => abrir('scalp')}><span className="bola" style={{ color: 'var(--verde)' }}><Icone n="grafico" /></span>Scalp</button>
         <button className="acao" onClick={() => abrir('meutoken')}><span className="bola"><Icone n="cartao" /></span>Meu token</button>
-        <button className="acao" onClick={() => abrir('jogo')}><span className="bola"><Icone n="robo" /></span>Jogo</button>
-        <button className="acao" onClick={() => abrir('privacidade')}><span className="bola"><Icone n="escudo" /></span>Navegar</button>
+        <button className="acao" onClick={() => abrir('lancar')}><span className="bola"><Icone n="fogo" /></span>Lançar</button>
       </div>
       <div className="acoes" style={{ marginTop: 4 }}>
         <button className="acao" onClick={() => abrir('assistente')}><span className="bola" style={{ color: 'var(--verde)' }}><Icone n="mic" /></span>Assistente</button>
-        <button className="acao" onClick={() => abrir('bot')}><span className="bola"><Icone n="grafico" /></span>Robô</button>
-        <button className="acao" onClick={() => abrir('lancar')}><span className="bola"><Icone n="fogo" /></span>Lançar</button>
+        <button className="acao" onClick={() => abrir('bot')}><span className="bola"><Icone n="robo" /></span>Robô</button>
         <button className="acao" onClick={() => abrir('comunidade')}><span className="bola"><Icone n="pessoas" /></span>Comunidade</button>
+        <button className="acao" onClick={() => abrir('jogo')}><span className="bola"><Icone n="robo" /></span>Jogo</button>
       </div>
 
       {semKit && (

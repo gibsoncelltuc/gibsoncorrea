@@ -20,6 +20,7 @@ import { Bot } from './Bot';
 import { Lancar } from './Lancar';
 import { Comunidade } from './Comunidade';
 import { Assistente } from './Assistente';
+import { Scalp } from './Scalp';
 import { contas as contasRobo, iniciarRobo } from '../core/bot';
 import { Mais, Seguranca, Recuperacao, Contatos, Instalar, Sobre, Apagar } from './Mais';
 import { Pix, Cartao } from './Pix';
@@ -204,6 +205,7 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'lancar': conteudo = <Lancar />; break;
       case 'comunidade': conteudo = <Comunidade />; break;
       case 'assistente': conteudo = <Assistente />; break;
+      case 'scalp': conteudo = <Scalp />; break;
       case 'seguranca': conteudo = <Seguranca />; break;
       case 'recuperacao': conteudo = <Recuperacao />; break;
       case 'contatos': conteudo = <Contatos />; break;
