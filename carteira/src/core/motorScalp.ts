@@ -10,7 +10,10 @@ export interface Executor {
   vender(mint: string, tokens: number): Promise<{ sol: number; assinatura: string }>;
 }
 export interface Evento { t: number; tipo: 'nova' | 'aprovada' | 'reprovada' | 'entrou' | 'saiu' | 'erro' | 'info'; txt: string; mint?: string }
-export interface Opcoes { fetch?: typeof fetch; servidor?: boolean; config?: Partial<Config>; contas?: Conta[]; executor?: Executor; aoMudar?: () => void; aoNegocio?: (mint: string, carteira: string, compra: boolean, sol: number, tokens: number, vSol: number, vTok: number) => void; aoNotar?: (m: Moeda) => void; aoNascer?: (m: Moeda) => void; aoHype?: (l: LeituraHype) => void; log?: (s: string) => void }
+export interface Opcoes { fetch?: typeof fetch; servidor?: boolean; config?: Partial<Config>; contas?: Conta[]; executor?: Executor; aoMudar?: () => void; aoNegocio?: (mint: string, carteira: string, compra: boolean, sol: number, tokens: number, vSol: number, vTok: number) => void; aoNotar?: (m: Moeda) => void; aoNascer?: (m: Moeda) => void; aoHype?: (l: LeituraHype) => void; ritmo?: Ritmo; log?: (s: string) => void }
+// ritmo do robô (ms): padrão 4000 / 2000 / 1000, até 150 moedas vigiadas, 5 min sem voltar na mesma moeda
+export interface Ritmo { vigiarMs: number; analisarMs: number; operarMs: number; vigiarMax: number; reentradaMs: number; semHype?: boolean }
+export const RITMO_PADRAO: Ritmo = { vigiarMs: 4000, analisarMs: 2000, operarMs: 1000, vigiarMax: 150, reentradaMs: 300000 };
 export interface Placar { estilo: string; nome: string; real: boolean; saldoSol: number; inicialSol: number; ops: number; ganhos: number; lucroSol: number; lucroUsd: number; abertas: number; melhor?: Fechada; pior?: Fechada }
 
 const JANELA_VIGIA_MIN = 120;
@@ -37,12 +40,14 @@ export class Motor {
   private contNeg = 0;
   private atividade = new Map<string, number[]>();
   private f: typeof fetch;
+  ritmo: Ritmo;
   private errosReais = 0;
   private operando = false;
   private realPausado = '';
 
   constructor(private o: Opcoes = {}) {
     this.f = o.fetch || fetch.bind(globalThis);
+    this.ritmo = { ...RITMO_PADRAO, ...(o.ritmo || {}) };
     this.cfg = { ...CONFIG_PADRAO, ...(o.config || {}) };
     this.contas = (o.contas || []).filter((c) => c.estilo === 'real' || ESTILOS.some((e) => e.id === c.estilo)); // contas de estilos antigos saem
     if (!ESTILOS.some((e) => e.id === this.cfg.estiloReal)) this.cfg.estiloReal = ESTILOS[0].id;
@@ -66,13 +71,13 @@ export class Motor {
     this.preçoSol();
     this.timers.push(setInterval(() => { this.negociosPorSeg = this.contNeg / 10; this.contNeg = 0; }, 10000));
     this.descobrir();
-    this.timers.push(setInterval(() => this.vigiar().catch(() => {}), 4000));
-    this.timers.push(setInterval(() => this.analisar(), 2000));
-    this.timers.push(setInterval(() => { if (!this.operando) { this.operando = true; this.operar().catch((e) => this.ev('erro', 'operador: ' + (e as Error).message)).finally(() => { this.operando = false; }); } }, 1000));
+    this.timers.push(setInterval(() => this.vigiar().catch(() => {}), this.ritmo.vigiarMs));
+    this.timers.push(setInterval(() => this.analisar(), this.ritmo.analisarMs));
+    this.timers.push(setInterval(() => { if (!this.operando) { this.operando = true; this.operar().catch((e) => this.ev('erro', 'operador: ' + (e as Error).message)).finally(() => { this.operando = false; }); } }, this.ritmo.operarMs));
     this.timers.push(setInterval(() => this.descobrir(), 60000));
     this.timers.push(setInterval(() => this.preçoSol(), 60000));
     this.timers.push(setInterval(() => this.limpar(), 30000));
-    this.atualizarRadar(); this.timers.push(setInterval(() => this.atualizarRadar(), 30 * 60000));
+    if (!this.ritmo.semHype) this.atualizarRadar(); if (!this.ritmo.semHype) this.timers.push(setInterval(() => this.atualizarRadar(), 30 * 60000));
     this.ev('info', 'Vyx Scalp ligado: radar, analista e operador trabalhando.');
   }
   parar() {
@@ -178,7 +183,7 @@ export class Motor {
   // preço/negócios de todas as vigiadas (lotes de 30 na DexScreener)
   private async vigiar() {
     const l = [...this.moedas.values()].filter((m) => m.estado !== 'morta')
-      .sort((a, b) => +!!b.radar - +!!a.radar || b.nota - a.nota || b.mcapSol - a.mcapSol).slice(0, 150);
+      .sort((a, b) => +!!b.radar - +!!a.radar || b.nota - a.nota || b.mcapSol - a.mcapSol).slice(0, this.ritmo.vigiarMax);
     const lotes: Moeda[][] = [];
     for (let i = 0; i < l.length; i += 30) lotes.push(l.slice(i, i + 30));
     await Promise.allSettled(lotes.map(async (lote) => {
@@ -300,7 +305,7 @@ export class Motor {
           if (c.abertas.length + this.pendentes.filter((x) => x.real === real && (real || x.estilo === e.id)).length >= this.cfg.maxAbertas) break;
           if (c.abertas.some((p) => p.mint === m.mint) || this.pendentes.some((x) => x.mint === m.mint && x.estilo === e.id && x.real === real)) continue;
           if (!real && c.saldoSol < (e.fracBanca ? 0.02 : this.cfg.tamanhoSol)) break;
-          if (c.fechadas.some((f) => f.mint === m.mint && agora - f.t1 < 300000)) continue; // não volta na mesma moeda por 5 min
+          if (c.fechadas.some((f) => f.mint === m.mint && agora - f.t1 < this.ritmo.reentradaMs)) continue; // não volta na mesma moeda por um tempo (padrão 5 min)
           // auditoria de risco (poder de veto): 3 perdas seguidas nesta conta = 10 min parada
           const ult = c.fechadas.slice(0, 3);
           if (ult.length === 3 && ult.every((f) => f.lucroSol < 0) && agora - ult[0].t1 < 600000) break;
