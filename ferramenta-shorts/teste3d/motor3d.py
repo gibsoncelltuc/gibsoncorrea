@@ -333,7 +333,12 @@ class Ator:
                 if 'face' in d and not nofaces:   # vira para um ponto (ou para a camera) + desvio
                     tg = d['face'](f) if callable(d['face']) else d['face']
                     if isinstance(tg, str): tg = CAMPOS(f)
-                    rz = math.atan2(tg[0] - at[0], -(tg[1] - at[1])) + math.radians(d.get('off', 0))
+                    dx, dy = tg[0] - at[0], tg[1] - at[1]
+                    w = d.get('tocam', 0.0)
+                    if w:   # mistura: olha o parceiro mas abre o corpo para a camera
+                        cp = CAMPOS(f); n1 = math.hypot(dx, dy) or 1; cx, cy = cp[0] - at[0], cp[1] - at[1]; n2 = math.hypot(cx, cy) or 1
+                        dx, dy = dx / n1 * (1 - w) + cx / n2 * w, dy / n1 * (1 - w) + cy / n2 * w
+                    rz = math.atan2(dx, -dy) + math.radians(d.get('off', 0))
                 ex = d['expr']
                 if isinstance(ex, str): ev = expv(ex)
                 else:
@@ -911,3 +916,65 @@ def sky_dome(center, R, top, bottom, name='sky', stars=False):
         Lk.new(rp.outputs[0], ad.inputs[6]); Lk.new(rs.outputs[0], ad.inputs[7]); Lk.new(ad.outputs[2], em.inputs[0])
     Lk.new(em.outputs[0], ou.inputs[0]); o.data.materials.append(m); o.data.flip_normals()
     return o, em
+
+def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.95, seed=11, ngroups=4):
+    """torcida em POUCOS objetos (1 por grupo): mesma aparencia, render rapido. Shape keys: 'up' (bracos), 'turn' (cabeca vira)."""
+    r = random.Random(seed)
+    pal = [toon('csh%d' % i, c, shade=0.7) for i, c in enumerate(CROWD_SHIRTS)]
+    skins = [toon('csk%d' % i, c, shade=0.72) for i, c in enumerate(CROWD_SKIN)]
+    hairs = [toon('chr%d' % i, c, shade=0.6) for i, c in enumerate(CROWD_HAIR)]
+    pants = [toon('cpn%d' % i, c, shade=0.7) for i, c in enumerate(['#2a3550', '#3a3a3a', '#5a4632', '#1f2a44'])]
+    ink = toon('cink', '#1c1416', flat=True); wht = toon('cwht', '#ffffff', flat=True)
+    MATS_ = pal + skins + hairs + pants + [ink, wht]
+    iS, iK, iH, iP, iI, iW = 0, len(pal), len(pal) + len(skins), len(pal) + len(skins) + len(hairs), len(MATS_) - 2, len(MATS_) - 1
+    bodies = [crowd_figure_mesh('cbodyT%d_%d' % (seed, v), v) for v in range(4)]
+    heads = [crowd_head_mesh('cheadT%d_%d' % (seed, h), h) for h in range(3)]
+    BT_ = []
+    for b in bodies:
+        me = b.data; kb = me.shape_keys.key_blocks
+        BT_.append(([tuple(v.co) for v in kb['Basis'].data], [tuple(v.co) for v in kb['up'].data], [(list(p.vertices), p.material_index) for p in me.polygons]))
+        b.location = HIDE
+    HT_ = [([tuple(v.co) for v in h.vertices], [(list(p.vertices), p.material_index) for p in h.polygons]) for h in heads]
+    G = [dict(V=[], U=[], T=[], F=[], M=[]) for _ in range(ngroups)]
+    rot = 0.0 if side > 0 else math.pi; c_, s_ = math.cos(rot), math.sin(rot)
+    def tr(p, ox, oy, oz, sc):
+        x, y, z = p[0] * sc, p[1] * sc, p[2] * sc; return (x * c_ - y * s_ + ox, x * s_ + y * c_ + oy, z + oz)
+    turn = 1.25 * (1 if side > 0 else -1)
+    for t in range(ntier):
+        y = (y_first + t * ytier) * side; z = ztier * (t + 1); x = x0 + r.uniform(0, 0.4)
+        while x < x1:
+            if r.random() < 0.9:
+                g = G[r.randrange(ngroups)]; v = r.randrange(4); sc = r.uniform(0.92, 1.15)
+                ox, oy = x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1)
+                ms = {0: iS + r.randrange(len(pal)), 1: iK + r.randrange(len(skins)), 2: iH + r.randrange(len(hairs)), 3: iP + r.randrange(len(pants))}
+                bv, bu, bf = BT_[v]; n0 = len(g['V'])
+                for p, q in zip(bv, bu):
+                    P = tr(p, ox, oy, z, sc); g['V'].append(P); g['U'].append(tr(q, ox, oy, z, sc)); g['T'].append(P)
+                for vi, mi in bf: g['F'].append([n0 + i for i in vi]); g['M'].append(ms.get(mi, ms[0]))
+                hv, hf = HT_[r.randrange(3)]; n0 = len(g['V']); hz = 0.6
+                hm = {0: ms[1], 1: ms[1], 2: iH + r.randrange(len(hairs)), 3: iI, 4: iI, 5: iW}
+                ct, st = math.cos(turn), math.sin(turn)
+                for p in hv:
+                    P = tr((p[0], p[1], p[2] + hz), ox, oy, z, sc); g['V'].append(P); g['U'].append(P)
+                    q = (p[0] * ct - p[1] * st, p[0] * st + p[1] * ct, p[2] + hz); g['T'].append(tr(q, ox, oy, z, sc))
+                for vi, mi in hf: g['F'].append([n0 + i for i in vi]); g['M'].append(hm.get(mi, ms[1]))
+            x += spacing * r.uniform(0.9, 1.15)
+    objs = []
+    for gi, g in enumerate(G):
+        me = bpy.data.meshes.new('crowd%d_%d' % (seed, gi)); me.from_pydata(g['V'], [], g['F'])
+        for m in MATS_: me.materials.append(m)
+        me.polygons.foreach_set('material_index', g['M']); me.polygons.foreach_set('use_smooth', [True] * len(g['F'])); me.update()
+        o = bpy.data.objects.new('crowd%d_%d' % (seed, gi), me); COL.objects.link(o)
+        o.shape_key_add(name='Basis'); ku = o.shape_key_add(name='up'); kt = o.shape_key_add(name='turn')
+        ku.data.foreach_set('co', [c for p in g['U'] for c in p]); kt.data.foreach_set('co', [c for p in g['T'] for c in p])
+        objs.append(o)
+    return objs
+
+def animate_crowd(objs, inten, turn_pairs, nf, seed=0):
+    """bob (pulo), bracos ('up') por grupo com fase propria; cabeca ('turn') segue turn_pairs [(f, 0..1)]"""
+    for gi, o in enumerate(objs):
+        ph = gi * 1.7 + seed
+        key(o, 'location', 2, [(f, 0.015 * math.sin(f / 9 + ph) + 0.16 * inten(f) * abs(math.sin(f / 4.5 + ph))) for f in range(0, nf, 2)])
+        sk = o.data.shape_keys
+        key(sk, 'key_blocks["up"].value', 0, [(f, min(1, inten(f) * (0.6 + 0.4 * abs(math.sin(f / 6 + ph))))) for f in range(0, nf, 2)])
+        key(sk, 'key_blocks["turn"].value', 0, turn_pairs)
