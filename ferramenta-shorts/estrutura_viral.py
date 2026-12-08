@@ -35,10 +35,15 @@ def checar(id_):
     corpo = [s for s in says if not re.search(CTA, n_(s))] if len(says) > 1 else says
     W = sum(falado(s) for s in corpo); dr = dur_real(id_, corpo); seg = dr or W / WPS
     fonte = 'voz real' if dr else 'estimado'
-    if seg > 36.5: falhas.append(f'acima de 36 s: ~{seg:.1f} s ({fonte}; {W} palavras faladas, anos contam como 6); o documento quer abaixo de 35 s: cortar ate ~{int(35 * WPS)} palavras faladas')
+    LONGO = B.get('formato') == 'longo'   # 08/12 canal E SE (What If): video de 2-3 min, capitulos, termina em PERGUNTA pessoal (whatif/ROTEIROS_WHATIF.md)
+    if LONGO:
+        if seg > 200: falhas.append(f'formato longo acima de 3:20: ~{seg:.0f} s')
+        elif seg < 110: falhas.append(f'formato longo curto demais: ~{seg:.0f} s (minimo 1:50)')
+    elif seg > 36.5: falhas.append(f'acima de 36 s: ~{seg:.1f} s ({fonte}; {W} palavras faladas, anos contam como 6); o documento quer abaixo de 35 s: cortar ate ~{int(35 * WPS)} palavras faladas')
     elif seg < 29.5: falhas.append(f'curto demais: ~{seg:.1f} s ({fonte}); minimo 30 s')
-    longas = [(k, f) for k, s in enumerate(says) for f in frases(s) if pal(f) > 12]
-    for k, f in longas[:6]: falhas.append(f'b{k}: frase com {pal(f)} palavras (max 12): "{f[:70]}"')
+    MAXP = 16 if LONGO else 12
+    longas = [(k, f) for k, s in enumerate(says) for f in frases(s) if pal(f) > MAXP]
+    for k, f in longas[:6]: falhas.append(f'b{k}: frase com {pal(f)} palavras (max {MAXP}): "{f[:70]}"')
     if len(longas) > 6: falhas.append(f'... mais {len(longas) - 6} frase(s) com mais de 12 palavras')
     enc = [(k, m.group(0)) for k, s in enumerate(says) for m in re.finditer(ENCHE, n_(s))]
     for k, w in enc[:4]: falhas.append(f'b{k}: palavra de enchimento "{w}"')
@@ -49,6 +54,15 @@ def checar(id_):
     f0 = frases(g)[0] if frases(g) else ''
     if re.match(r'ningu[eé]m te conta', n_(f0)): falhas.append('gancho de formula ("Ninguem te conta"): proibido (25/11, Gibson: repetido em 24 videos cansa); cada video tem gancho proprio')
     fim_ = says[-1].strip() if says else ''
+    if LONGO:
+        if not fim_.endswith('?'): falhas.append('formato longo: a ultima frase tem que ser a PERGUNTA pessoal ("Voce teria...?")')
+        bl = [b.get('bloco') for b in bt]
+        for x in ('gancho', 'promessa', 'prova', 'escalada', 'pagamento'):
+            if x not in bl: falhas.append(f'bloco "{x}" faltando')
+        if bl and bl[0] != 'gancho': falhas.append('a 1a cena tem que ser o gancho')
+        if bt and not (bt[0].get('text') or bt[0].get('hud')): falhas.append('b0 sem texto na tela')
+        if not B.get('gancho_cumprido'): falhas.append('pagamento nao conferido ("gancho_cumprido")')
+        return W, seg, falhas, avisos
     if not re.search(r'(\bque|\bporque|\bquando|\bassim|\bpor isso|\bfoi|\bera|\be)\s*(\.\.\.|…)$', n_(fim_)): falhas.append('LOOP sem emenda: a ultima frase tem que terminar aberta ("...e foi assim que..." / "...por isso que...") para a 1a frase completar a ideia no replay')
     elif f0.rstrip().endswith('?'): falhas.append('LOOP: a 1a frase e\' pergunta; ela precisa completar a ultima ("...foi assim que" + "uma orelha comecou uma guerra.")')
     if bt and not (bt[0].get('text') or bt[0].get('hud')): falhas.append('b0 sem texto na tela: gancho precisa de 3 camadas (imagem + TEXTO + frase)')

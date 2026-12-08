@@ -119,8 +119,8 @@ def _linhas_folha3(i):
     for l in open(p, encoding='utf-8'):
         m = re.match(r'## Cena (b\d+)', l)
         if m: cena = m.group(1); out[cena] = []; continue
-        r = re.match(r'\| [\d!]+ \| (.+?)(?: \([\d.]+s\))? \| (.+?) \|', l)
-        if r and cena: out[cena].append((_n(r.group(1)), r.group(2)))
+        r = re.match(r'\| [\d!]+ \| (.+?)(?: \([\d.]+s\))? \| (.+?) \| (.+?) \|', l)
+        if r and cena: out[cena].append((_n(r.group(1)), r.group(2) + (' ' + r.group(3) if r.group(2).strip() == 'ATUACAO' else '')))   # 08/12: linha ATUACAO guarda o gesto executado (cai, pula...) na 3a coluna
     return out
 
 def conferir(i):

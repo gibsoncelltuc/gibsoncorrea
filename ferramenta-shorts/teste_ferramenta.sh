@@ -286,4 +286,7 @@ grep -q "som que nao existe ('boing') derrubava o audio" mkvideo.py || f "sfx in
 # ---- marca de pronto: so' vale a da v13 (DONE vazio de versao antiga = refazer) ----
 grep -q 'grep -q "^motor v13" stories/$id/DONE' run_queue.sh && grep -q 'echo "motor v13' make_video.sh || f "DONE antigo faria a fila pular video que precisa ser refeito na v13"
 grep -q "(ninguem|nunca|nao|nem|jamais)" mkvideo.py || f "frase negada (ninguem comemora) faz os bonecos comemorarem (sala de expulsao 03/12)"
+python3 encenacao.py conferir whatif_pesos 2>&1 | grep -q "NAO foi executado" && f "queda executada (ATUACAO cai) acusada como nao executada (E SE 08/12)"
+python3 -c "import estrutura_viral as e; W,s,F,A=e.checar('whatif_pesos'); assert not F, F" 2>/dev/null || f "formato longo (canal E SE, 2-3 min) reprovado pela regra de 36 s dos shorts"
+grep -q "lugar_ficticio" mkvideo.py || f "historia ficticia (E SE) exigia mapa de lugar real"
 [ $ok = 0 ] && echo "TESTE DA FERRAMENTA: OK" || { echo "TESTE DA FERRAMENTA: FALHOU"; exit 1; }
