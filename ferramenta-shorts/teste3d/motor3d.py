@@ -1,0 +1,882 @@
+"""MOTOR 3D (E SE): personagens toon 3D com esqueleto, rosto animado, efeitos e cenarios, tudo por codigo no Blender.
+Importado pelos roteiros 3D (ex.: ep_pesos3d.py). Tudo e' funcao do frame (deterministico)."""
+import bpy, bmesh, math, random
+from mathutils import Matrix, Vector, Euler
+
+FPS = 30
+HIDE = (0.0, 0.0, -500.0)
+COL = None
+NF = 0
+
+def reset(nf):
+    global COL, NF
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    COL = bpy.context.scene.collection; NF = nf
+    return bpy.context.scene
+
+# ------------------------------------------------------------------ util
+def ss(a, b, x):
+    if b == a: return 1.0 if x >= b else 0.0
+    t = max(0.0, min(1.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
+def lerp(a, b, t): return a + (b - a) * t
+def lerpv(a, b, t): return tuple(lerp(x, y, t) for x, y in zip(a, b))
+def tri(x): return max(0.0, 1 - abs(x))
+def hexc(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+def lin(c): return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
+
+def key(idb, path, idx, pairs, interp='LINEAR'):
+    """pairs = [(frame, valor)]; cria/acrescenta a curva"""
+    if not pairs: return
+    ad = idb.animation_data or idb.animation_data_create()
+    if ad.action is None: ad.action = bpy.data.actions.new(idb.name + 'A')
+    fc = ad.action.fcurves.find(path, index=idx) or ad.action.fcurves.new(path, index=idx)
+    n0 = len(fc.keyframe_points); fc.keyframe_points.add(len(pairs))
+    co = []
+    for f, v in pairs: co += [f, v]
+    kp = fc.keyframe_points
+    if n0 == 0:
+        kp.foreach_set('co', co)
+        kp.foreach_set('interpolation', [{'CONSTANT': 0, 'LINEAR': 1, 'BEZIER': 2}[interp]] * len(pairs))
+    else:
+        for i, (f, v) in enumerate(pairs):
+            k = kp[n0 + i]; k.co = (f, v); k.interpolation = interp
+    fc.update()
+
+def keyvec(idb, path, frames, vecs, interp='LINEAR'):
+    for i in range(len(vecs[0])):
+        key(idb, path, i, [(f, v[i]) for f, v in zip(frames, vecs)], interp)
+
+# ------------------------------------------------------------------ materiais
+MATS = {}
+def toon(name, col, shade=0.62, cool=True, spec=False, flat=False, rim=True, alpha=False, emit=1.0):
+    k = (name, col, shade, spec, flat, alpha, emit)
+    if k in MATS: return MATS[k]
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
+    out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = emit
+    base = lin(hexc(col))
+    if flat:
+        em.inputs['Color'].default_value = (*base, 1)
+    else:
+        dif = N.new('ShaderNodeBsdfDiffuse'); s2r = N.new('ShaderNodeShaderToRGB'); bw = N.new('ShaderNodeRGBToBW')
+        ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'CONSTANT'
+        sh = tuple(c * shade for c in base)
+        if cool: sh = (sh[0] * 0.88, sh[1] * 0.93, min(1, sh[2] * 1.12 + 0.025))
+        e = ramp.color_ramp.elements
+        e[0].position = 0.0; e[0].color = (*sh, 1); e[1].position = 0.42; e[1].color = (*base, 1)
+        if spec:
+            hi = e.new(0.86); hi.color = (*[min(1, c * 1.45 + 0.16) for c in base], 1)
+        L.new(dif.outputs[0], s2r.inputs[0]); L.new(s2r.outputs['Color'], bw.inputs[0]); L.new(bw.outputs[0], ramp.inputs[0])
+        if rim:
+            lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.18
+            rr = N.new('ShaderNodeValToRGB'); rr.color_ramp.interpolation = 'CONSTANT'
+            rr.color_ramp.elements[0].color = (0, 0, 0, 1); rr.color_ramp.elements[1].position = 0.72; rr.color_ramp.elements[1].color = (0.09, 0.09, 0.11, 1)
+            L.new(lw.outputs['Facing'], rr.inputs[0])
+            add = N.new('ShaderNodeMix'); add.data_type = 'RGBA'; add.blend_type = 'ADD'; add.inputs['Factor'].default_value = 1.0
+            L.new(ramp.outputs[0], add.inputs[6]); L.new(rr.outputs[0], add.inputs[7]); L.new(add.outputs[2], em.inputs['Color'])
+        else:
+            L.new(ramp.outputs[0], em.inputs['Color'])
+    if alpha:   # some pelo alpha da COR DO OBJETO (obj.color[3]) -> fumaca/poeira que se desfaz
+        oi = N.new('ShaderNodeObjectInfo'); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
+        L.new(oi.outputs['Alpha'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
+        m.blend_method = 'BLEND'; m.shadow_method = 'NONE'; m.show_transparent_back = False
+    else:
+        L.new(em.outputs[0], out.inputs[0])
+    MATS[k] = m
+    return m
+
+_OL = {}
+def outline_mat(col='#1d1418'):
+    if col in _OL: return _OL[col]
+    m = bpy.data.materials.new('outline'); m.use_nodes = True
+    n = m.node_tree.nodes; n.clear(); e = n.new('ShaderNodeEmission'); e.inputs['Color'].default_value = (*lin(hexc(col)), 1)
+    o = n.new('ShaderNodeOutputMaterial'); m.node_tree.links.new(e.outputs[0], o.inputs[0]); m.use_backface_culling = True
+    _OL[col] = m; return m
+
+# ------------------------------------------------------------------ geometria
+def _prim(kind, segs):
+    if kind == 'sphere': bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=max(6, segs // 2), radius=1)
+    elif kind == 'cyl': bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=1, depth=2, end_fill_type='NOTHING')
+    elif kind == 'cylcap': bpy.ops.mesh.primitive_cylinder_add(vertices=segs, radius=1, depth=2)
+    elif kind == 'cone': bpy.ops.mesh.primitive_cone_add(vertices=segs, radius1=1, radius2=0, depth=2)
+    elif kind == 'cube': bpy.ops.mesh.primitive_cube_add(size=2)
+    elif kind.startswith('torus'):
+        bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=float(kind.split(':')[1]), major_segments=segs, minor_segments=10)
+    elif kind == 'plane': bpy.ops.mesh.primitive_plane_add(size=2)
+    elif kind.startswith('grid'):
+        n = int(kind.split(':')[1]); bpy.ops.mesh.primitive_grid_add(x_subdivisions=n, y_subdivisions=n, size=2)
+    return bpy.context.object
+
+REST = {}
+def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=None, smooth=True, segs=24, name=None, cut=None, subsurf=0, olcol='#1d1418'):
+    o = _prim(kind, segs)
+    if name: o.name = name
+    me = o.data
+    me.transform(Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((*scale, 1)))
+    if cut:
+        bm = bmesh.new(); bm.from_mesh(me)
+        vs = [v for v in bm.verts if cut(v.co)]
+        bmesh.ops.delete(bm, geom=vs, context='VERTS'); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = smooth
+    if mat: me.materials.append(mat)
+    if subsurf:
+        m = o.modifiers.new('ss', 'SUBSURF'); m.levels = subsurf; m.render_levels = subsurf
+    if ol > 0:
+        if not me.materials: me.materials.append(toon('x', '#ffffff'))
+        me.materials.append(outline_mat(olcol))
+        m = o.modifiers.new('ol', 'SOLIDIFY'); m.thickness = ol; m.offset = 1; m.use_flip_normals = True
+        m.material_offset = len(me.materials) - 1; m.use_rim = False
+    if parent is not None:
+        o.parent = parent; o.location = Vector(loc) - REST[parent.name]
+    else:
+        o.location = loc
+    return o
+
+def empty(name, pos, parent=None):
+    o = bpy.data.objects.new(name, None); COL.objects.link(o)
+    o.empty_display_size = 0.04; o.rotation_mode = 'XYZ'
+    REST[name] = Vector(pos)
+    if parent is not None:
+        o.parent = parent; o.location = Vector(pos) - REST[parent.name]
+    else:
+        o.location = pos
+    return o
+
+def text3d(body, loc, size, col, rot=(math.pi / 2, 0, 0), parent=None, extrude=0.01, flat=True):
+    bpy.ops.object.text_add(location=(0, 0, 0)); t = bpy.context.object
+    t.data.body = body; t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.size = size; t.data.extrude = extrude
+    t.rotation_euler = rot; t.data.materials.append(toon('txt' + col, col, flat=flat))
+    if parent is not None: t.parent = parent; t.location = Vector(loc) - REST[parent.name]
+    else: t.location = loc
+    return t
+
+def vis(obj, pairs):
+    """pairs [(frame, 0/1)] -> escala 0/1 em degrau"""
+    for i in range(3): key(obj, 'scale', i, [(f, float(v)) for f, v in pairs], 'CONSTANT')
+
+# ------------------------------------------------------------------ personagem
+JOINTS = ['hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR', 'hipL', 'knL', 'anL', 'hipR', 'knR', 'anR']
+
+EXP = {  # brow tilt, brow h, eye open, pupil z, smile, frown, open, o
+    'neutral': (0.0, 0.0, 1.0, 0.0, 0.55, 0, 0, 0), 'worried': (0.38, 0.012, 1.05, 0.0, 0, 0.9, 0, 0),
+    'sad': (0.45, -0.004, 0.72, -0.012, 0, 1.0, 0, 0), 'smug': (-0.25, 0.0, 0.6, 0.0, 1.0, 0, 0, 0),
+    'laugh': (0.12, 0.014, 0.12, 0.0, 0, 0, 1.0, 0), 'strain': (0.32, -0.006, 0.35, 0.0, 0, 0, 0.45, 0),
+    'determined': (-0.42, -0.012, 0.82, 0.0, 0, 0.5, 0.0, 0), 'grit': (-0.45, -0.014, 0.75, 0.0, 0, 0, 0.32, 0),
+    'shocked': (0.18, 0.032, 1.3, 0.0, 0, 0, 0, 1.0), 'grin': (-0.1, 0.006, 0.85, 0.0, 0.0, 0, 0.62, 0),
+    'panting': (0.3, 0.0, 0.62, -0.006, 0, 0, 0.5, 0), 'happy': (0.0, 0.01, 0.9, 0.0, 1.0, 0, 0, 0),
+    'pain': (0.5, -0.01, 0.2, 0.0, 0, 0, 0.55, 0), 'angry': (-0.55, -0.016, 0.8, 0.0, 0, 1.0, 0, 0),
+    'scared': (0.5, 0.03, 1.3, 0.0, 0, 0, 0.3, 0.3), 'kind': (0.15, 0.006, 0.7, 0.0, 1.0, 0, 0, 0),
+    'serious': (-0.15, -0.004, 0.85, 0.0, 0, 0.3, 0, 0), 'proud': (0.05, 0.01, 0.55, 0.0, 1.0, 0, 0.25, 0),
+    'sleep': (0.1, -0.004, 0.06, 0.0, 0, 0, 0.12, 0), 'listen': (0.25, 0.02, 1.15, 0.0, 0, 0, 0, 0.35),
+}
+def expv(a, b=None, t=0.0):
+    A = EXP[a]; Bv = EXP[b or a]; return tuple(lerp(x, y, t) for x, y in zip(A, Bv))
+
+class Ator:
+    def __init__(self, P, cfg):
+        self.P = P; self.cfg = cfg; self.segs = []; self.J = {}; self.parts = {}
+        self._build(cfg)
+
+    def _build(self, cfg):
+        P = self.P; J = self.J
+        sk = toon(P + 'skin', cfg['skin']); sh = toon(P + 'shirt', cfg['shirt']); st = toon(P + 'pants', cfg['pants'])
+        hr = toon(P + 'hair', cfg['hair'], shade=0.55, spec=True); shoe = toon(P + 'shoe', cfg['shoe'], spec=True)
+        white = toon('white', '#fbfbf8', shade=0.82); dark = toon('dark', '#2a1c20', shade=0.9)
+        iris = toon(P + 'iris', cfg.get('iris', '#6b4226'), shade=0.8)
+        mouthm = toon('mouth', '#6e1d2a', shade=0.8); tong = toon('tongue', '#e2737e', shade=0.8)
+        hi = toon('hi', '#ffffff', flat=True); blush = toon('blush', '#f4a3a0', flat=True)
+        metal = toon('metal', '#565a63', shade=0.5, spec=True); sk_d = toon(P + 'skin_d', cfg['skin'], shade=0.75)
+        browm = toon(P + 'brow', cfg.get('brow', cfg['hair']), shade=0.7)
+        J['root'] = empty(P + 'root', (0, 0, 0))
+        J['hips'] = empty(P + 'hips', (0, 0, 0.92), J['root'])
+        J['spine'] = empty(P + 'spine', (0, 0, 0.98), J['hips'])
+        J['neck'] = empty(P + 'neck', (0, 0, 1.36), J['spine'])
+        J['head'] = empty(P + 'head', (0, 0, 1.43), J['neck'])
+        for s, X in (('L', 1), ('R', -1)):
+            J['sh' + s] = empty(P + 'sh' + s, (0.235 * X, 0, 1.30), J['spine'])
+            J['el' + s] = empty(P + 'el' + s, (0.245 * X, 0, 1.05), J['sh' + s])
+            J['wr' + s] = empty(P + 'wr' + s, (0.245 * X, 0, 0.81), J['el' + s])
+            J['hip' + s] = empty(P + 'hip' + s, (0.1 * X, 0, 0.86), J['hips'])
+            J['kn' + s] = empty(P + 'kn' + s, (0.1 * X, 0, 0.48), J['hip' + s])
+            J['an' + s] = empty(P + 'an' + s, (0.1 * X, 0, 0.09), J['kn' + s])
+            J['eye' + s] = empty(P + 'eye' + s, (0.088 * X, -0.205, 1.685), J['head'])
+            J['pup' + s] = empty(P + 'pup' + s, (0.088 * X, -0.205, 1.685), J['eye' + s])
+            J['brow' + s] = empty(P + 'brow' + s, (0.09 * X, -0.192, 1.79), J['head'])
+            J['slv' + s] = empty(P + 'slv' + s, (0.245 * X, 0, 1.05), J['el' + s])
+        J['mouth'] = empty(P + 'mouth', (0, -0.214, 1.555), J['head'])
+        for k in ('smile', 'frown', 'open', 'o'):
+            J['m_' + k] = empty(P + 'm_' + k, (0, -0.214, 1.555), J['mouth'])
+        OLT = 0.011; longS = cfg.get('sleeves') == 'long'; longP = cfg.get('legs') == 'long'
+        make('sphere', (0, 0.005, 0.9), (0.19, 0.145, 0.13), mat=st, ol=OLT, parent=J['hips'])
+        make('cone', (0, 0, 1.16), (0.2, 0.15, 0.22), rot=(math.pi, 0, 0), mat=sh, parent=J['spine'], segs=20, subsurf=2)
+        make('cylcap', (0, 0, 1.15), (0.2 * cfg.get('belly', 1), 0.148 * cfg.get('belly', 1), 0.2), mat=sh, ol=OLT, parent=J['spine'], segs=20, subsurf=2)
+        if cfg.get('stripe'):
+            for X in (1, -1): make('cylcap', (0.17 * X, -0.07, 1.15), (0.012, 0.012, 0.19), mat=toon(P + 'stripe', cfg['stripe'], shade=0.8), parent=J['spine'], segs=8)
+        if cfg.get('numero'):
+            make('cylcap', (0, -0.145, 1.17), (0.075, 0.075, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
+            text3d(cfg['numero'], (0, -0.153, 1.17), 0.1, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
+        if cfg.get('apron'):
+            ap = toon(P + 'apron', cfg['apron'], shade=0.7, spec=True)
+            make('cube', (0, -0.158, 1.08), (0.165, 0.012, 0.21), mat=ap, ol=0.008, parent=J['spine'], subsurf=1)
+            make('cube', (0, -0.168, 0.74), (0.175, 0.012, 0.17), mat=ap, ol=0.008, parent=J['hips'], subsurf=1)
+            for X in (1, -1): make('cyl', (0.1 * X, -0.05, 1.3), (0.012, 0.012, 0.1), rot=(0.5, 0, 0), mat=ap, parent=J['spine'], segs=6)
+        make('cylcap', (0, 0, 1.40), (0.052, 0.052, 0.06), mat=sk, ol=OLT, parent=J['neck'], segs=14)
+        make('sphere', (0, 0, 1.66), (0.25, 0.24, 0.245), mat=sk, ol=0.012, parent=J['head'], segs=32)
+        for X in (1, -1):
+            make('sphere', (0.246 * X, 0.005, 1.645), (0.025, 0.04, 0.055), mat=sk, ol=0.008, parent=J['head'], segs=12)
+            if cfg.get('blush', True): make('sphere', (0.148 * X, -0.192, 1.6), (0.038, 0.012, 0.022), mat=blush, parent=J['head'], segs=12)
+        make('sphere', (0, -0.243, 1.62), (0.022, 0.018, 0.02), mat=sk_d, ol=0.006, parent=J['head'], segs=12)
+        hz = 1.665; sty = cfg.get('hairstyle', 'spiky')
+        if sty in ('spiky', 'topete', 'short', 'pony'):
+            make('sphere', (0, 0.012, hz), (0.268, 0.262, 0.27), mat=hr, ol=0.012, parent=J['head'], segs=32,
+                 cut=lambda c: (c.z < 0.135 and c.y < -0.05) or c.z < -0.12 or (c.y < -0.2 and c.z < 0.16))
+        if sty == 'spiky':
+            for a, el, ln in ((-0.5, 0.55, 0.12), (-0.2, 0.7, 0.14), (0.15, 0.62, 0.13), (0.45, 0.5, 0.11), (-0.75, 0.3, 0.1), (0.75, 0.3, 0.1), (0, 1.05, 0.13), (-0.3, 1.1, 0.12), (0.35, 1.05, 0.12)):
+                d = Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el), math.sin(el)))
+                make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.5), (0.065, 0.05, ln * 0.75), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=J['head'], segs=10)
+        elif sty == 'topete':
+            for a, el, ln in ((-0.35, 0.95, 0.2), (0.0, 1.0, 0.22), (0.35, 0.95, 0.2), (-0.6, 0.6, 0.14), (0.6, 0.6, 0.14), (0, 1.35, 0.16)):
+                d = Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el) + 0.35, math.sin(el))).normalized()
+                make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.45), (0.08, 0.06, ln * 0.8), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=J['head'], segs=10)
+        elif sty == 'pony':
+            make('sphere', (0, 0.25, 1.62), (0.08, 0.08, 0.14), mat=hr, ol=0.009, parent=J['head'], segs=14)
+        elif sty == 'avo':   # careca em cima, cabelo branco dos lados e atras
+            make('sphere', (0, 0.02, hz - 0.01), (0.262, 0.255, 0.26), mat=hr, ol=0.011, parent=J['head'], segs=32,
+                 cut=lambda c: c.z > 0.07 or c.z < -0.14 or c.y < -0.07)
+            for X in (1, -1):
+                make('sphere', (0.23 * X, -0.03, 1.69), (0.06, 0.07, 0.06), mat=hr, ol=0.009, parent=J['head'], segs=12)
+        if cfg.get('mustache'):
+            mm = toon(P + 'must', cfg['mustache'], shade=0.75)
+            for X in (1, -1): make('sphere', (0.045 * X, -0.236, 1.585), (0.055, 0.022, 0.024), rot=(0, -0.3 * X, 0), mat=mm, ol=0.006, parent=J['head'], segs=14)
+        if cfg.get('glasses'):
+            gm = toon('glass', '#3a2c22', shade=0.8)
+            for X in (1, -1): make('torus:0.12', (0.088 * X, -0.255, 1.685), (0.072, 0.072, 0.072), rot=(math.pi / 2, 0, 0), mat=gm, parent=J['head'], segs=20)
+            make('cyl', (0, -0.262, 1.69), (0.008, 0.008, 0.02), rot=(0, math.pi / 2, 0), mat=gm, parent=J['head'], segs=6)
+        if cfg.get('cap'):
+            cm = toon(P + 'cap', cfg['cap'], shade=0.7)
+            make('sphere', (0, 0.01, 1.7), (0.27, 0.265, 0.2), mat=cm, ol=0.01, parent=J['head'], segs=24, cut=lambda c: c.z < 0.0)
+            make('cylcap', (0, -0.27, 1.72), (0.18, 0.12, 0.008), mat=cm, ol=0.008, parent=J['head'], segs=20)
+        bw_ = 1.4 if cfg.get('bushy') else 1.0
+        for s, X in (('L', 1), ('R', -1)):
+            e = J['eye' + s]; p = J['pup' + s]; ex = 0.088 * X
+            make('sphere', (ex, -0.205, 1.685), (0.06, 0.03, 0.078), mat=white, ol=0.006, parent=e, segs=20)
+            make('sphere', (ex, -0.226, 1.68), (0.041, 0.02, 0.056), mat=iris, parent=p, segs=20)
+            make('sphere', (ex, -0.236, 1.678), (0.022, 0.014, 0.031), mat=dark, parent=p, segs=16)
+            make('sphere', (ex - 0.016 * X, -0.248, 1.7), (0.013, 0.006, 0.016), mat=hi, parent=p, segs=10)
+            make('sphere', (ex - 0.012 * X, -0.246, 1.662), (0.007, 0.004, 0.007), mat=hi, parent=p, segs=8)
+            make('sphere', (ex, -0.214, 1.755), (0.062, 0.012, 0.008), rot=(0, 0.12 * X, 0), mat=dark, parent=e, segs=14)
+            make('sphere', (0.09 * X, -0.198, 1.79), (0.046 * bw_, 0.011 * bw_, 0.009 * bw_ * 1.3), mat=browm, ol=0.005, parent=J['brow' + s], segs=14)
+        make('torus:0.2', (0, -0.218, 1.565), (0.042, 0.042, 0.042), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_smile'], segs=24, cut=lambda c: c.z > 0.004)
+        make('torus:0.2', (0, -0.218, 1.535), (0.035, 0.035, 0.035), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_frown'], segs=24, cut=lambda c: c.z < -0.004)
+        make('sphere', (0, -0.212, 1.555), (0.056, 0.02, 0.04), mat=mouthm, parent=J['m_open'], segs=20)
+        make('sphere', (0, -0.222, 1.534), (0.032, 0.012, 0.015), mat=tong, parent=J['m_open'], segs=14)
+        make('sphere', (0, -0.224, 1.585), (0.042, 0.01, 0.009), mat=white, parent=J['m_open'], segs=14)
+        make('sphere', (0, -0.214, 1.553), (0.024, 0.016, 0.03), mat=mouthm, parent=J['m_o'], segs=16)
+        make('torus:0.3', (0, -0.222, 1.553), (0.026, 0.026, 0.034), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_o'], segs=18)
+        rings = {}
+        for s, X in (('L', 1), ('R', -1)):
+            make('sphere', (0.235 * X, 0, 1.30), (0.068, 0.068, 0.068), mat=sh, ol=OLT, parent=J['sh' + s], segs=16)
+            make('cylcap', (0.24 * X, 0, 1.235), (0.066, 0.066, 0.06), mat=sh, ol=OLT, parent=J['sh' + s], segs=16, subsurf=1)
+            make('cyl', (0.244 * X, 0, 1.13), (0.047 if not longS else 0.058,) * 2 + (0.09,), mat=sk if not longS else sh, ol=OLT, parent=J['sh' + s], segs=14)
+            make('sphere', (0.245 * X, 0, 1.05), (0.047 if not longS else 0.058,) * 3, mat=sk if not longS else sh, ol=OLT, parent=J['sh' + s], segs=14)
+            make('cyl', (0.245 * X, 0, 0.93), (0.044, 0.044, 0.12), mat=sk, ol=OLT, parent=J['el' + s], segs=14)
+            if longS:   # manga longa: pivo no cotovelo (encolhe = arregaca)
+                make('cyl', (0.245 * X, 0, 0.93), (0.056, 0.056, 0.12), mat=sh, ol=OLT, parent=J['slv' + s], segs=14)
+                make('torus:0.35', (0.245 * X, 0, 0.815), (0.056, 0.056, 0.056), mat=toon(P + 'cuff', cfg.get('stripe', cfg['shirt']), shade=0.7), parent=J['slv' + s], segs=16)
+            make('sphere', (0.245 * X, -0.005, 0.745), (0.05, 0.042, 0.066), mat=sk, ol=OLT, parent=J['wr' + s], segs=16)
+            make('sphere', (0.245 * X - 0.03 * X, -0.035, 0.775), (0.02, 0.02, 0.03), rot=(0.3, 0, 0), mat=sk, ol=0.006, parent=J['wr' + s], segs=10)
+            make('cylcap', (0.1 * X, 0.005, 0.79), (0.085, 0.085, 0.085), mat=st, ol=OLT, parent=J['hip' + s], segs=16, subsurf=1)
+            make('cyl', (0.1 * X, 0, 0.62), (0.07 if not longP else 0.08,) * 2 + (0.13,), mat=sk if not longP else st, ol=OLT, parent=J['hip' + s], segs=14)
+            make('sphere', (0.1 * X, 0, 0.48), (0.066 if not longP else 0.078,) * 3, mat=sk if not longP else st, ol=OLT, parent=J['hip' + s], segs=14)
+            make('cyl', (0.1 * X, 0, 0.31), (0.06 if not longP else 0.074,) * 2 + (0.17,), mat=sk if not longP else st, ol=OLT, parent=J['kn' + s], segs=14)
+            if not longP: make('cylcap', (0.1 * X, 0, 0.13), (0.059, 0.059, 0.05), mat=white, ol=OLT, parent=J['kn' + s], segs=14)
+            make('sphere', (0.1 * X, -0.045, 0.055), (0.075, 0.13, 0.062), mat=shoe, ol=0.01, parent=J['an' + s], segs=18)
+            make('sphere', (0.1 * X, -0.045, 0.015), (0.078, 0.134, 0.022), mat=white, ol=0.006, parent=J['an' + s], segs=18)
+            if cfg.get('argolas'):
+                rings['w' + s] = make('torus:0.42', (0.245 * X, 0, 0.855), (0.07, 0.07, 0.07), mat=metal, ol=0.008, parent=J['el' + s], segs=24)
+                rings['a' + s] = make('torus:0.42', (0.1 * X, 0, 0.2), (0.085, 0.085, 0.085), mat=metal, ol=0.008, parent=J['kn' + s], segs=24)
+        self.rings = rings
+
+    # ------------ linha do tempo
+    def seg(self, f0, f1, act, at=(0, 0, 0), rz=0.0, expr='neutral', **kw):
+        """act(g, f, d) -> pose dict (+ chaves especiais 'dz','dx','dy','drz','rx','ry'); at = posicao (ou funcao f->(x,y,z)); expr str ou [(g, nome)]"""
+        d = dict(f0=f0, f1=f1, act=act, at=at, rz=rz, expr=expr); d.update(kw); self.segs.append(d); return d
+
+    def state(self, f):
+        for d in self.segs:
+            if d['f0'] <= f < d['f1']:
+                g = f - d['f0']
+                p = d['act'](g, f, d)
+                at = d['at'](f) if callable(d['at']) else d['at']
+                rz = d['rz'](f) if callable(d['rz']) else d['rz']
+                ex = d['expr']
+                if isinstance(ex, str): ev = expv(ex)
+                else:
+                    ev = expv(ex[0][1]); prev = ex[0][1]
+                    for gg, nm in ex[1:]:
+                        if g >= gg: ev = expv(prev, nm, ss(gg, gg + 6, g)); prev = nm
+                flap = d['flap'](g) if 'flap' in d else 0.0
+                look = d['look'](g) if callable(d.get('look')) else d.get('look', (0, 0))
+                return p, at, rz, ev, flap, look, d
+        return None
+
+    def bake(self, seed=1):
+        J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; RL = []; RZ = []; RX = []; RY = []; SC = []
+        EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}
+        rnd = random.Random(seed); blinks = []; t = 0
+        while t < NF: t += rnd.randint(55, 110); blinks.append(t)
+        hidden = []
+        for f in range(NF):
+            st = self.state(f)
+            if st is None: hidden.append(f); continue
+            p, at, rz, ev, flap, look, d = st
+            fr_on.append(f)
+            for j in JOINTS: R[j].append(tuple(p.get(j, (0, 0, 0))))
+            RL.append((at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0)))
+            RZ.append(rz + p.get('drz', 0)); RX.append(p.get('rx', 0)); RY.append(p.get('ry', 0)); SC.append(d.get('scale', 1.0))
+            bt, bh, eo, pz, sm, frn, op, oo = ev
+            b = 1.0
+            for bb in blinks:
+                if abs(f - bb) <= 3: b = min(b, abs(f - bb) / 3.0)
+            EYE.append(max(0.05, eo * b)); PUP.append((look[0], look[1] + pz)); BR.append((bt, bh))
+            op2 = max(op, flap)
+            MO['smile'].append(sm * (1 - min(1, op2 * 1.5))); MO['frown'].append(frn * (1 - min(1, op2 * 1.5))); MO['open'].append(op2); MO['o'].append(oo)
+        # escondido: chaves em degrau na fronteira
+        hid = set(hidden)
+        hk = [f for f in hidden if (f - 1 not in hid) or (f + 1 not in hid)]
+        allf = sorted(fr_on + hk)
+        idx = {f: i for i, f in enumerate(fr_on)}
+        def series(getter, default):
+            return [(f, getter(idx[f]) if f in idx else default) for f in allf]
+        for j in JOINTS:
+            for i in range(3): key(J[j], 'rotation_euler', i, series(lambda k, j=j, i=i: R[j][k][i], 0.0))
+        for i in range(3): key(J['root'], 'location', i, series(lambda k, i=i: RL[k][i], HIDE[i]))
+        key(J['root'], 'rotation_euler', 2, series(lambda k: RZ[k], 0.0))
+        key(J['root'], 'rotation_euler', 0, series(lambda k: RX[k], 0.0))
+        key(J['root'], 'rotation_euler', 1, series(lambda k: RY[k], 0.0))
+        for i in range(3): key(J['root'], 'scale', i, series(lambda k: SC[k], 1.0))
+        for s, X in (('L', 1), ('R', -1)):
+            key(J['eye' + s], 'scale', 2, series(lambda k: EYE[k], 1.0))
+            b0 = J['pup' + s].location.copy()
+            key(J['pup' + s], 'location', 0, series(lambda k: b0.x + PUP[k][0], b0.x))
+            key(J['pup' + s], 'location', 2, series(lambda k: b0.z + PUP[k][1], b0.z))
+            bb = J['brow' + s].location.copy()
+            key(J['brow' + s], 'rotation_euler', 1, series(lambda k, X=X: BR[k][0] * X, 0.0))
+            key(J['brow' + s], 'location', 2, series(lambda k: bb.z + BR[k][1], bb.z))
+        for k_, arr in MO.items():
+            e = J['m_' + k_]
+            if k_ == 'open':
+                for i in (0, 1): key(e, 'scale', i, series(lambda k: min(1, arr[k] * 3), 0.0))
+                key(e, 'scale', 2, series(lambda k: arr[k], 0.0))
+                b0 = e.location.copy(); key(e, 'location', 2, series(lambda k: b0.z - 0.012 * arr[k], b0.z))
+            else:
+                for i in range(3): key(e, 'scale', i, series(lambda k, arr=arr: arr[k], 0.0))
+
+# ------------------------------------------------------------------ poses
+def base():
+    p = {j: [0.0, 0.0, 0.0] for j in JOINTS}
+    p['shL'][1] = -0.1; p['shR'][1] = 0.1; p['elL'][0] = -0.15; p['elR'][0] = -0.15
+    return p
+def mixp(a, b, t):
+    out = {j: [lerp(a[j][i], b[j][i], t) for i in range(3)] for j in JOINTS}
+    for k in ('dx', 'dy', 'dz', 'drz', 'rx', 'ry'):
+        if k in a or k in b: out[k] = lerp(a.get(k, 0), b.get(k, 0), t)
+    return out
+def idle(p, f, k=1.0):
+    p['spine'][0] += 0.02 * math.sin(f / 22) * k
+    p['shL'][1] -= 0.03 * math.sin(f / 22) * k; p['shR'][1] += 0.03 * math.sin(f / 22) * k
+    p['head'][2] += 0.05 * math.sin(f / 37) * k; p['head'][1] += 0.03 * math.sin(f / 29) * k
+    return p
+def run_pose(f, period, amp, lean, pump=1.0):
+    p = base(); ph = 2 * math.pi * f / period; s = math.sin(ph); c = math.cos(ph)
+    p['hipL'][0] = -amp * s; p['hipR'][0] = amp * s
+    p['knL'][0] = amp * 1.3 * max(0, -c) + 0.25 + amp * 0.4 * max(0, s)
+    p['knR'][0] = amp * 1.3 * max(0, c) + 0.25 + amp * 0.4 * max(0, -s)
+    p['shL'][0] = amp * 0.9 * pump * s; p['shR'][0] = -amp * 0.9 * pump * s
+    p['elL'][0] = -1.3; p['elR'][0] = -1.3
+    p['spine'][0] = lean; p['head'][0] = -lean * 0.6; p['spine'][2] = 0.12 * s * amp
+    p['anL'][0] = -0.2 * s; p['anR'][0] = 0.2 * s
+    p['dz'] = abs(math.sin(ph)) * 0.06 * amp
+    return p
+def walk_pose(f, period=26, amp=0.35):
+    p = run_pose(f, period, amp, 0.04, 0.6); p['elL'][0] = p['elR'][0] = -0.3; p['dz'] *= 0.5
+    p['knL'][0] *= 0.6; p['knR'][0] *= 0.6; return p
+
+# biblioteca de acoes: act(g, f, d) -> pose
+def A_idle(g, f, d): return idle(base(), f, d.get('k', 1.0))
+def A_talk(g, f, d):
+    p = idle(base(), f); s = math.sin(f / 7)
+    p['shR'][0] = -0.6 + 0.2 * s; p['elR'][0] = -1.2 + 0.25 * math.sin(f / 5); p['shR'][1] = 0.25
+    p['head'][0] += 0.05 * math.sin(f / 6); return p
+def A_sad(g, f, d):
+    p = idle(base(), f, 0.6); p['spine'][0] = 0.16; p['head'][0] = 0.35; p['shL'][1] = p['shR'][1] = 0.0; p['shL'][0] = p['shR'][0] = 0.1; return p
+def A_cross(g, f, d):
+    p = idle(base(), f)
+    for s, X in (('L', 1), ('R', -1)):
+        p['sh' + s][0] = -0.55; p['sh' + s][1] = 0.55 * X; p['el' + s][0] = -1.55; p['el' + s][2] = -0.6 * X
+    p['spine'][0] = -0.06; p['head'][0] = -0.12; return p
+def A_laugh_point(g, f, d):
+    p = base(); r = math.sin(f * 1.3)
+    p['shL'][0] = -1.45; p['shL'][2] = -0.3 * d.get('dirp', 1); p['elL'][0] = -0.1
+    p['shR'][0] = -0.5; p['shR'][1] = 0.4; p['elR'][0] = -1.6
+    p['spine'][0] = -0.2 + 0.06 * r; p['head'][0] = -0.3 + 0.08 * r; p['dz'] = 0.015 * abs(r); return p
+def A_cheer(g, f, d):
+    p = base(); r = math.sin(f * 0.6 + d.get('ph', 0))
+    p['shL'][0] = -2.6; p['shR'][0] = -2.6; p['shL'][1] = -0.35 - 0.15 * r; p['shR'][1] = 0.35 + 0.15 * r
+    p['elL'][0] = -0.2; p['elR'][0] = -0.2; p['spine'][0] = -0.15; p['head'][0] = -0.25; p['dz'] = 0.1 * abs(r); return p
+def A_arms_open(g, f, d):
+    p = idle(base(), f); k = ss(0, 12, g)
+    p['shL'][1] = -1.35 * k; p['shR'][1] = 1.35 * k; p['shL'][0] = p['shR'][0] = -0.3 * k; p['elL'][0] = p['elR'][0] = -0.2
+    p['spine'][0] = -0.15 * k; p['head'][0] = -0.2 * k; p['dz'] = 0.03 * abs(math.sin(f / 5)) * k; return p
+def A_run(g, f, d): return run_pose(g + d.get('ph', 0), d.get('per', 12), d.get('amp', 0.9), d.get('lean', 0.35), d.get('pump', 1.0))
+def A_walk(g, f, d): return walk_pose(g + d.get('ph', 0), d.get('per', 26))
+def A_tired(g, f, d):
+    p = base(); p['spine'][0] = 0.75 + 0.05 * math.sin(f * 0.5); p['head'][0] = -0.5
+    p['hipL'][0] = p['hipR'][0] = -0.25; p['knL'][0] = p['knR'][0] = 0.45; p['shL'][0] = p['shR'][0] = -0.75; p['elL'][0] = p['elR'][0] = -0.15
+    p['dz'] = -0.1; return p
+def A_crouch_start(g, f, d):
+    p = base(); p['spine'][0] = 0.4; p['hipL'][0] = -0.5; p['knL'][0] = 0.7; p['knR'][0] = 0.35; p['hipR'][0] = 0.15
+    p['shL'][0] = 0.4; p['shR'][0] = -0.4; p['elL'][0] = p['elR'][0] = -0.6; p['dz'] = -0.08; return p
+def A_look_wrist(g, f, d):
+    p = idle(base(), f); s = d.get('side', 'L'); o = 'R' if s == 'L' else 'L'; X = 1 if s == 'L' else -1
+    p['sh' + s][0] = -0.95; p['sh' + s][1] = 0.35 * X; p['el' + s][0] = -1.35; p['wr' + s][0] = -0.2
+    pull = d.get('pull', lambda g: 0)(g)
+    p['sh' + o][0] = -0.75 - 0.15 * pull; p['sh' + o][1] = -0.5 * X * -1; p['el' + o][0] = -1.3 - 0.25 * pull
+    p['head'][0] = 0.38; p['head'][2] = 0.15 * X; p['spine'][0] = 0.08; return p
+def A_shocked(g, f, d):
+    p = base(); k = ss(0, 6, g)
+    p['shL'][0] = p['shR'][0] = -0.9 * k; p['elL'][0] = p['elR'][0] = -1.5 * k; p['shL'][1] = -0.3 * k; p['shR'][1] = 0.3 * k
+    p['spine'][0] = -0.2 * k; p['head'][0] = -0.15 * k; return p
+def A_strain_lift(g, f, d):
+    p = idle(base(), f); tr = 0.035 * math.sin(f * 2.3); s = d.get('side', 'R'); X = 1 if s == 'L' else -1
+    p['sh' + s][0] = lerp(-0.2, d.get('h', -0.7), ss(0, 18, g)) + tr; p['el' + s][0] = -0.5; p['spine'][2] = 0.1 * X
+    p['spine'][0] = 0.12 + 0.03 * math.sin(f * 2.3); p['head'][0] = 0.15; p['knL'][0] = p['knR'][0] = 0.15; return p
+def A_point(g, f, d):
+    p = idle(base(), f); s = d.get('side', 'R'); k = ss(0, 8, g)
+    p['sh' + s][0] = -1.45 * k; p['el' + s][0] = -0.05; p['sh' + s][2] = d.get('yaw', 0) * k; return p
+def A_rule(g, f, d):   # dedo levantado: "uma regra"
+    p = idle(base(), f); k = ss(0, 10, g)
+    p['shR'][0] = -0.6 * k; p['elR'][0] = -2.0 * k; p['shR'][1] = 0.2; p['head'][0] = 0.1; return p
+def A_kneel(g, f, d):
+    p = base(); p['hipL'][0] = -1.45; p['knL'][0] = 1.5; p['hipR'][0] = 0.15; p['knR'][0] = 1.55; p['anR'][0] = 0.6
+    p['spine'][0] = 0.15; p['dz'] = -0.38; p['head'][0] = 0.15
+    k = d.get('give', lambda g: 0)(g)
+    p['shL'][0] = -1.0 * k - 0.1; p['elL'][0] = -0.6 * k; p['shR'][0] = -0.9 * k; p['elR'][0] = -0.7 * k; return p
+def A_hammer(g, f, d):
+    p = idle(base(), f, 0.4); per = d.get('per', 22); ph = (g % per) / per
+    up = ss(0.0, 0.55, ph) * (1 - ss(0.62, 0.72, ph))
+    p['shR'][0] = lerp(-0.5, -2.6, up); p['elR'][0] = lerp(-0.9, -0.5, up); p['shR'][1] = 0.15
+    p['shL'][0] = -0.7; p['elL'][0] = -0.9; p['spine'][0] = 0.25 - 0.12 * up; p['head'][0] = 0.3; return p
+def A_pour(g, f, d):
+    p = idle(base(), f, 0.4); k = ss(0, 20, g)
+    p['shL'][0] = p['shR'][0] = -1.0; p['elL'][0] = p['elR'][0] = -0.7; p['spine'][0] = 0.3 * k; p['wrR'][1] = 0.5 * k; p['head'][0] = 0.3; return p
+def A_fork(g, f, d):   # tenta levantar o garfo e nao consegue
+    p = base(); tr = 0.05 * math.sin(f * 2.7)
+    p['shR'][0] = -0.55 + 0.06 * math.sin(f / 9) + tr; p['elR'][0] = -1.0 + tr; p['spine'][0] = 0.3; p['head'][0] = 0.35
+    p['shL'][0] = -0.35; p['elL'][0] = -1.0; return p
+def A_sit(g, f, d):
+    p = idle(base(), f, 0.5); p['hipL'][0] = p['hipR'][0] = -1.5; p['knL'][0] = p['knR'][0] = 1.5; p['dz'] = -0.42
+    p['shL'][0] = p['shR'][0] = -0.3; p['elL'][0] = p['elR'][0] = -0.7; return p
+def A_sit_ground(g, f, d):
+    p = idle(base(), f, 0.5); p['hipL'][0] = p['hipR'][0] = -1.45; p['knL'][0] = p['knR'][0] = 0.25; p['dz'] = -0.82
+    p['spine'][0] = -0.15; p['shL'][0] = p['shR'][0] = 0.5; p['elL'][0] = p['elR'][0] = -0.2; return p
+def A_prone(g, f, d):   # deitado de brucos, bracos abertos pesados
+    p = base(); p['rx'] = math.pi / 2; p['dz'] = 0.2
+    p['shL'][1] = -1.2; p['shR'][1] = 1.2; p['shL'][0] = p['shR'][0] = 0.0; p['elL'][0] = p['elR'][0] = -0.1
+    p['head'][2] = 0.6 + 0.02 * math.sin(f / 15); p['spine'][0] = 0.02 * math.sin(f / 15); return p
+def A_lie_back(g, f, d):
+    p = base(); p['rx'] = -math.pi / 2; p['dz'] = 0.18
+    p['shL'][1] = -0.6; p['shR'][1] = 0.6; p['head'][0] = -0.3 + 0.05 * math.sin(f / 3); p['knL'][0] = 0.6; p['hipL'][0] = -0.4; return p
+def A_rafa_stomp(g, f, d):
+    p = idle(base(), f); hit = d['hit']; k = ss(hit - 10, hit - 3, g) * (1 - ss(hit, hit + 4, g))
+    p['hipR'][0] = -0.9 * k; p['knR'][0] = 1.0 * k; p['spine'][0] = -0.1 * k
+    if g >= hit + 2:   # pula num pe, segurando o pe machucado
+        h = g - hit - 2; hop = abs(math.sin(h / 4.5))
+        p['hipR'][0] = -0.7; p['knR'][0] = 1.9; p['shL'][0] = -0.3; p['shR'][0] = 0.6; p['elR'][0] = -0.4
+        p['spine'][0] = 0.35; p['dz'] = 0.14 * hop; p['head'][0] = -0.2; p['drz'] = 0.3 * math.sin(h / 8)
+    return p
+def A_grab_wrist(g, f, d):   # rafa puxa a manga / tenta arrancar (puxando para tras)
+    p = base(); tug = d.get('tug', 0)
+    p['shL'][0] = p['shR'][0] = -1.2; p['elL'][0] = p['elR'][0] = -0.35; p['shL'][1] = 0.35; p['shR'][1] = -0.35
+    if tug:
+        t = 0.5 + 0.5 * math.sin(f * 0.9)
+        p['spine'][0] = -0.35 - 0.1 * t; p['hipL'][0] = -0.4; p['knL'][0] = 0.3; p['hipR'][0] = 0.3; p['knR'][0] = 0.5; p['dz'] = -0.06; p['dx'] = -0.04 * t
+    return p
+def A_hold_out(g, f, d):   # heroi com o braco estendido para o rafa
+    p = idle(base(), f); s = d.get('side', 'L'); X = 1 if s == 'L' else -1
+    p['sh' + s][0] = -0.95; p['sh' + s][2] = d.get('yaw', 0.0); p['el' + s][0] = -0.25; return p
+def A_take_ring(g, f, d):   # tira a argola do pulso (puxa e segura na mao)
+    p = idle(base(), f); k = ss(0, 15, g); pl = ss(18, 30, g)
+    p['shL'][0] = -0.8 * k; p['elL'][0] = -1.2 * k; p['shR'][0] = -0.9 * k + 0.4 * pl; p['elR'][0] = -1.1 * k + 0.6 * pl; p['shR'][1] = 0.4 * k
+    p['head'][0] = 0.35; return p
+def A_chin_hit(g, f, d):
+    p = idle(base(), f); hit = d.get('hit', 14); up = ss(hit - 4, hit, g)
+    p['shR'][0] = lerp(-0.2, -2.3, up); p['elR'][0] = lerp(-0.4, -2.2, up)
+    knock = ss(hit, hit + 3, g) * (1 - ss(hit + 10, hit + 30, g))
+    p['head'][0] = -0.5 * knock; p['spine'][0] = -0.2 * knock; p['dy'] = 0.05 * knock; return p
+def A_jump(g, f, d):
+    T0, Tf = d.get('t0', 10), d.get('tf', 40); H = d.get('H', 2.0)
+    p = base()
+    if g < T0:
+        c = ss(0, T0, g); p['knL'][0] = p['knR'][0] = 0.9 * c; p['hipL'][0] = p['hipR'][0] = -0.6 * c; p['spine'][0] = 0.4 * c; p['dz'] = -0.18 * c
+        p['shL'][0] = p['shR'][0] = 0.6 * c
+    elif g < Tf:
+        t = (g - T0) / (Tf - T0); p['dz'] = 4 * H * t * (1 - t)
+        p['shL'][0] = p['shR'][0] = -2.4 * (1 - t) - 0.5; p['shL'][1] = -0.4; p['shR'][1] = 0.4
+        p['knL'][0] = p['knR'][0] = 0.3 + 0.6 * t; p['hipL'][0] = p['hipR'][0] = -0.3
+    else:
+        p['dz'] = 0.0
+    return p
+def A_fall_back(g, f, d):
+    p = base(); t = ss(0, 14, g); p['rx'] = -(math.pi / 2) * t; p['dz'] = lerp(0, 0.18, t) + 0.6 * math.sin(math.pi * min(1, g / 14)) * (1 - t)
+    p['shL'][1] = -0.9 * t; p['shR'][1] = 0.9 * t; p['shL'][0] = p['shR'][0] = -1.0 * (1 - t); p['knL'][0] = 0.7 * t; p['hipL'][0] = -0.5 * t
+    p['head'][0] = -0.2 * t; return p
+def A_put_ring_back(g, f, d):
+    p = A_sit_ground(g, f, d); k = ss(0, 15, g)
+    p['shL'][0] = -0.9 * k + 0.5 * (1 - k); p['elL'][0] = -1.2 * k; p['shR'][0] = -0.95 * k + 0.5 * (1 - k); p['elR'][0] = -1.0 * k; p['head'][0] = 0.3 * k
+    return p
+def A_push(g, f, d):   # flexao (treino com as argolas)
+    p = base(); t = 0.5 + 0.5 * math.sin(f / 9); p['rx'] = math.pi / 2 - 0.35; p['dz'] = 0.32 + 0.1 * t
+    p['shL'][0] = p['shR'][0] = -1.57 + 0.0; p['elL'][0] = p['elR'][0] = -0.9 * (1 - t) - 0.1; p['head'][0] = -0.6; return p
+def A_pull_rope(g, f, d):
+    p = base(); t = math.sin(f * 0.8) * 0.06
+    p['spine'][0] = -0.45 + t; p['shL'][0] = p['shR'][0] = -1.4; p['elL'][0] = p['elR'][0] = -0.1
+    p['hipL'][0] = -0.6; p['knL'][0] = 0.5; p['hipR'][0] = 0.4; p['knR'][0] = 0.7; p['dz'] = -0.1; p['head'][0] = 0.2; return p
+def A_wrap(g, f, d):   # da voltas com a corda: bracos circulando
+    p = base(); ph = f / 5.0
+    p['shL'][0] = -1.2 + 0.5 * math.sin(ph); p['shR'][0] = -1.2 + 0.5 * math.sin(ph + 1.2); p['elL'][0] = p['elR'][0] = -0.6
+    p['shL'][2] = 0.5 * math.cos(ph); p['shR'][2] = 0.5 * math.cos(ph + 1.2)
+    p['spine'][0] = 0.3; p['knL'][0] = p['knR'][0] = 0.4; p['hipL'][0] = p['hipR'][0] = -0.3; p['dz'] = -0.05; return p
+def A_hand_shoulder(g, f, d):
+    p = idle(base(), f); k = ss(0, 12, g); s = d.get('side', 'R')
+    p['sh' + s][0] = -1.1 * k; p['sh' + s][2] = d.get('yaw', 0.5) * k; p['el' + s][0] = -0.4 * k; return p
+def A_show_wrists(g, f, d):
+    p = idle(base(), f); k = ss(0, 12, g)
+    p['shL'][0] = p['shR'][0] = -1.1 * k; p['elL'][0] = p['elR'][0] = -0.6 * k; p['shL'][1] = 0.2 * k; p['shR'][1] = -0.2 * k; return p
+def A_lift_fail(g, f, d):   # rafa agachado puxando a argola do chao
+    p = base(); t = math.sin(f * 1.1) * 0.05
+    p['spine'][0] = 1.0 + t; p['hipL'][0] = p['hipR'][0] = -0.7; p['knL'][0] = p['knR'][0] = 1.3; p['dz'] = -0.3
+    p['shL'][0] = p['shR'][0] = 0.3; p['elL'][0] = p['elR'][0] = -0.2; p['head'][0] = -0.6
+    fall = ss(d.get('fall', 999), d.get('fall', 999) + 8, g)
+    if fall > 0:
+        q = A_sit_ground(g, f, d); q['spine'][0] = -0.35; q['shL'][0] = q['shR'][0] = 0.4; q['head'][0] = -0.2; return mixp(p, q, fall)
+    return p
+def A_throw(g, f, d):   # arremesso de beisebol
+    rel = d.get('rel', 25); wind = ss(0, rel - 6, g); thr = ss(rel - 6, rel + 2, g)
+    p = base(); p['shR'][0] = lerp(lerp(0, 1.2, wind), -1.6, thr); p['shR'][1] = 0.6 * wind * (1 - thr); p['elR'][0] = -1.3 * wind * (1 - thr) - 0.2
+    p['spine'][2] = lerp(0.4 * wind, -0.5, thr); p['hipL'][0] = -0.9 * wind * (1 - thr) - 0.3 * thr; p['knL'][0] = 0.6 * wind; p['spine'][0] = 0.3 * thr
+    p['shL'][0] = -0.8 * wind; return p
+def A_listen(g, f, d):
+    p = idle(base(), f); k = ss(0, 10, g); p['head'][2] = 0.6 * k * d.get('dir', 1); p['head'][0] = -0.1 * k; return p
+
+# ------------------------------------------------------------------ efeitos (pools reaproveitados)
+class Pool:
+    def __init__(self, maker, n):
+        self.objs = [maker(i) for i in range(n)]; self.busy = [[] for _ in range(n)]; self.jobs = [[] for _ in range(n)]
+    def spawn(self, f0, f1, fn):
+        for i, b in enumerate(self.busy):
+            if all(f1 < a - 1 or f0 > c + 1 for a, c in b):
+                b.append((f0, f1)); self.jobs[i].append((f0, f1, fn)); return self.objs[i]
+        return None
+    def bake(self, alpha=False, rot=False):
+        for o, jobs in zip(self.objs, self.jobs):
+            L = [[], [], []]; S = [[], [], []]; A = []; Rr = [[], [], []]
+            for f0, f1, fn in sorted(jobs, key=lambda j: j[0]):
+                if f0 > 0:
+                    for i in range(3): L[i].append((f0 - 1, HIDE[i])); S[i].append((f0 - 1, 0.0))
+                    A.append((f0 - 1, 0.0))
+                for f in range(max(0, f0), min(NF, f1 + 1)):
+                    r = fn(f - f0, f)
+                    loc, sc = r[0], r[1]; al = r[2] if len(r) > 2 else 1.0; ro = r[3] if len(r) > 3 else (0, 0, 0)
+                    for i in range(3): L[i].append((f, loc[i])); S[i].append((f, sc[i] if isinstance(sc, (tuple, list)) else sc)); Rr[i].append((f, ro[i]))
+                    A.append((f, al))
+                if f1 + 1 < NF:
+                    for i in range(3): L[i].append((f1 + 1, HIDE[i])); S[i].append((f1 + 1, 0.0))
+                    A.append((f1 + 1, 0.0))
+            if not jobs:
+                for i in range(3): L[i].append((0, HIDE[i])); S[i].append((0, 0.0))
+            for i in range(3): key(o, 'location', i, L[i]); key(o, 'scale', i, S[i])
+            if rot and jobs:
+                for i in range(3): key(o, 'rotation_euler', i, Rr[i])
+            if alpha and A: key(o, 'color', 3, A)
+
+class FX:
+    """efeitos mais reais: poeira em nuvens que se desfazem, estilhacos com quique, onda de choque, faiscas, respingos, raio, chuva"""
+    def __init__(self):
+        dm = toon('dust', '#e8d6bd', shade=0.72, alpha=True, rim=False)
+        sm = toon('smoke', '#b9b3ad', shade=0.7, alpha=True, rim=False)
+        self.dust = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=dm if i % 3 else sm, segs=14, name='dust%d' % i), 160)
+        cm = toon('debris', '#9c958c', shade=0.6, spec=True)
+        self.debris = Pool(lambda i: make('cube', HIDE, (1, 1, 1), mat=cm, ol=0.0, segs=4, smooth=False, name='deb%d' % i), 70)
+        wm = toon('shock', '#fff4dc', flat=True, alpha=True)
+        self.shock = Pool(lambda i: make('torus:0.08', HIDE, (1, 1, 1), mat=wm, segs=40, name='shock%d' % i), 6)
+        spk = toon('spark', '#ffb43a', flat=True, emit=3.0)
+        self.spark = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.05), mat=spk, segs=5, name='spark%d' % i), 90)
+        wt = toon('drop', '#e9f6ff', shade=0.8, alpha=True, rim=False)
+        self.drop = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=wt, segs=10, name='drop%d' % i), 120)
+        fl = toon('flash', '#ffffff', flat=True, alpha=True)
+        self.flash = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=fl, segs=16, name='flash%d' % i), 4)
+        for o in self.dust.objs + self.shock.objs + self.drop.objs + self.flash.objs: o.color = (1, 1, 1, 0)
+        self.spl = []
+
+    def puff(self, f, pos, n=6, size=0.25, spread=0.6, up=0.5, life=30, seed=0, drift=(0, 0, 0)):
+        r = random.Random(seed * 977 + f)
+        for j in range(n):
+            ang = r.uniform(0, 2 * math.pi); sp = r.uniform(0.4, 1.0) * spread; sz = size * r.uniform(0.7, 1.3); lf = int(life * r.uniform(0.8, 1.2))
+            up_ = up * r.uniform(0.5, 1.2); f0 = f + r.randint(0, 3)
+            def fn(g, ff, ang=ang, sp=sp, sz=sz, lf=lf, up_=up_):
+                t = g / lf; e = 1 - (1 - t) ** 3
+                x = pos[0] + math.cos(ang) * sp * e + drift[0] * t; y = pos[1] + math.sin(ang) * sp * e + drift[1] * t; z = pos[2] + up_ * e + drift[2] * t
+                s = sz * (0.4 + 1.3 * e); a = 0.9 * (1 - ss(0.35, 1.0, t))
+                return (x, y, z), (s, s, s * 0.85), a
+            self.dust.spawn(f0, f0 + lf, fn)
+
+    def debris_burst(self, f, pos, n=10, speed=3.0, seed=0, size=0.05):
+        r = random.Random(seed * 31 + f)
+        for j in range(n):
+            v = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(0.8, 1.8))).normalized() * speed * r.uniform(0.5, 1.1)
+            sz = size * r.uniform(0.5, 1.4); spin = Vector((r.uniform(-0.6, 0.6), r.uniform(-0.6, 0.6), r.uniform(-0.6, 0.6)))
+            path = []; p = Vector(pos); vv = v.copy()
+            for k in range(45):
+                vv.z -= 9.8 / FPS; p = p + vv / FPS
+                if p.z < sz: p.z = sz; vv.z = -vv.z * 0.35; vv.x *= 0.6; vv.y *= 0.6; spin *= 0.6
+                path.append(p.copy())
+            def fn(g, ff, path=path, sz=sz, spin=spin):
+                q = path[min(g, len(path) - 1)]; return tuple(q), (sz, sz * 0.8, sz * 0.6), 1.0, tuple(spin * g)
+            self.debris.spawn(f, f + 44, fn)
+
+    def shockwave(self, f, pos, R=2.5, life=14):
+        def fn(g, ff):
+            t = g / life; s = 0.2 + R * (1 - (1 - t) ** 2); return (pos[0], pos[1], pos[2] + 0.03), (s, s, s * 0.4), 0.85 * (1 - t)
+        self.shock.spawn(f, f + life, fn)
+
+    def sparks(self, f, pos, n=14, speed=2.5, seed=0, up=1.0):
+        r = random.Random(seed * 13 + f)
+        for j in range(n):
+            v = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(0.3, 1.2) * up)).normalized() * speed * r.uniform(0.5, 1.2)
+            lf = r.randint(8, 16)
+            def fn(g, ff, v=v, lf=lf):
+                t = g / FPS; p = Vector(pos) + v * t + Vector((0, 0, -4.9 * t * t)); dirv = (v + Vector((0, 0, -9.8 * t))).normalized()
+                s = 1.0 - g / lf; rot = dirv.to_track_quat('Z', 'Y').to_euler()
+                return tuple(p), (s, s, 1.0 + 1.5 * s), 1.0, tuple(rot)
+            self.spark.spawn(f, f + lf, fn)
+
+    def splash(self, f, pos, n=16, speed=3.0, seed=0, size=0.07):
+        r = random.Random(seed * 7 + f)
+        for j in range(n):
+            v = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(1.2, 2.5))).normalized() * speed * r.uniform(0.5, 1.2); sz = size * r.uniform(0.6, 1.4)
+            def fn(g, ff, v=v, sz=sz):
+                t = g / FPS; p = Vector(pos) + v * t + Vector((0, 0, -4.9 * t * t)); a = 0.9 * (1 - g / 26)
+                return tuple(p), (sz, sz, sz * 1.4), a
+            self.drop.spawn(f, f + 26, fn)
+
+    def flash_at(self, f, pos, R=1.0, life=6):
+        def fn(g, ff):
+            t = g / life; s = R * (0.4 + 0.8 * t); return pos, (s, s, s), 0.9 * (1 - t)
+        self.flash.spawn(f, f + life, fn)
+
+    def bake(self):
+        self.dust.bake(alpha=True); self.debris.bake(rot=True); self.shock.bake(alpha=True)
+        self.spark.bake(rot=True); self.drop.bake(alpha=True); self.flash.bake(alpha=True)
+
+def rain(cam, frames, n=140, seed=3):
+    """chuva presa a camera: tracos caindo em laco so' nos frames da tempestade"""
+    rm = toon('rain', '#cfe0f0', flat=True, alpha=True)
+    r = random.Random(seed); objs = []
+    fr = sorted(frames)
+    for i in range(n):
+        o = make('cylcap', HIDE, (0.006, 0.006, 0.22), rot=(math.pi / 2 + 0.2, 0, 0), mat=rm, segs=4, name='rain%d' % i); o.color = (1, 1, 1, 0.55)
+        o.parent = cam
+        x = r.uniform(-1.6, 1.6); z = r.uniform(-1.0, -9.0); y0 = r.uniform(-3, 3); ph = r.uniform(0, 1); sp = r.uniform(0.18, 0.28)
+        pairs = []; prev = None
+        for f in fr:
+            if prev is not None and f != prev + 1: pairs.append((prev + 1, None))
+            yy = 3 - ((ph + f * sp / 6.0) % 1.0) * 6.0
+            pairs.append((f, (x * (-z) / 3.0, yy * (-z) / 3.0 * 0.6, z))); prev = f
+        L = [[], [], []]; S = []
+        if fr and fr[0] > 0:
+            for i_ in range(3): L[i_].append((fr[0] - 1, HIDE[i_]))
+            S.append((fr[0] - 1, 0.0))
+        for f, v in pairs:
+            if v is None:
+                for i_ in range(3): L[i_].append((f, HIDE[i_]))
+                S.append((f, 0.0)); continue
+            for i_ in range(3): L[i_].append((f, v[i_]))
+            S.append((f, 1.0))
+        if fr and fr[-1] + 1 < NF:
+            for i_ in range(3): L[i_].append((fr[-1] + 1, HIDE[i_]))
+            S.append((fr[-1] + 1, 0.0))
+        for i_ in range(3): key(o, 'location', i_, L[i_])
+        for i_ in range(3): key(o, 'scale', i_, S, 'CONSTANT')
+        objs.append(o)
+    return objs
+
+def crack_mesh(name, seed, R=1.0):
+    rnd = random.Random(seed); bm = bmesh.new()
+    for k in range(8):
+        a = k / 8 * 2 * math.pi + rnd.uniform(-0.3, 0.3); pts = [Vector((0, 0, 0))]; ang = a
+        for j in range(5):
+            ang += rnd.uniform(-0.5, 0.5); ln = rnd.uniform(0.1, 0.22) * R
+            pts.append(pts[-1] + Vector((math.cos(ang), math.sin(ang), 0)) * ln)
+            if j == 2 and rnd.random() < 0.6:   # galho
+                b = pts[-1] + Vector((math.cos(ang + 0.8), math.sin(ang + 0.8), 0)) * ln * 0.8
+                n = Vector((-math.sin(ang + 0.8), math.cos(ang + 0.8), 0)) * 0.012
+                bm.faces.new([bm.verts.new(pts[-1] + n), bm.verts.new(b), bm.verts.new(pts[-1] - n)])
+        for j in range(len(pts) - 1):
+            p0, p1 = pts[j], pts[j + 1]; d = (p1 - p0).normalized(); n = Vector((-d.y, d.x, 0))
+            w0 = 0.04 * (1 - j / 5) * R + 0.005; w1 = 0.04 * (1 - (j + 1) / 5) * R + 0.004
+            bm.faces.new([bm.verts.new(p0 + n * w0), bm.verts.new(p1 + n * w1), bm.verts.new(p1 - n * w1), bm.verts.new(p0 - n * w0)])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); COL.objects.link(o); me.materials.append(toon('crack', '#24100d', flat=True))
+    return o
+
+def slabs(pos, seed, n=6, R=0.45):
+    """placas de concreto levantadas em volta do impacto"""
+    r = random.Random(seed); out = []; m = toon('slab', '#b9b2a8', shade=0.6, spec=True)
+    for k in range(n):
+        a = k / n * 2 * math.pi + r.uniform(-0.3, 0.3); d = R * r.uniform(0.6, 1.0)
+        o = make('cube', (pos[0] + math.cos(a) * d, pos[1] + math.sin(a) * d, 0.01), (r.uniform(0.08, 0.16), r.uniform(0.06, 0.12), 0.025),
+                 rot=(r.uniform(-0.3, 0.3), r.uniform(0.15, 0.45) * (1 if math.cos(a) > 0 else -1), a), mat=m, ol=0.006, smooth=False, segs=4)
+        out.append(o)
+    return out
+
+# ------------------------------------------------------------------ torcida modelada e animada
+CROWD_SHIRTS = ['#e2382f', '#2f6fd6', '#f2c230', '#ffffff', '#3cae5a', '#f07f2a', '#9b4fd0', '#1f2a44', '#ff7fb0', '#22a7a0']
+CROWD_SKIN = ['#f6cfa8', '#eec08f', '#c99067', '#8d5a3b', '#f1d1b5']
+CROWD_HAIR = ['#2b2330', '#5a3a22', '#f2b93b', '#a33a1e', '#1a1a1a', '#d9d4cc']
+
+def crowd_figure_mesh(name, variant):
+    """mini personagem (corpo + bracos com shape key 'up', pernas) numa malha so'; cabeca separada (vira)"""
+    bm = bmesh.new()
+    def add_sphere(c, s, mi, seg=10):
+        r = bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(5, seg // 2), radius=1)
+        for v in r['verts']: v.co = Vector((v.co.x * s[0] + c[0], v.co.y * s[1] + c[1], v.co.z * s[2] + c[2]))
+        for fc in {fc for v in r['verts'] for fc in v.link_faces}: fc.material_index = mi; fc.smooth = True
+        return r['verts']
+    body = add_sphere((0, 0, 0.42), (0.17, 0.13, 0.22), 0)
+    add_sphere((0.07, 0, 0.12), (0.06, 0.06, 0.14), 3, 8); add_sphere((-0.07, 0, 0.12), (0.06, 0.06, 0.14), 3, 8)
+    armL = add_sphere((0.2, 0, 0.42), (0.045, 0.045, 0.16), 0, 8); armR = add_sphere((-0.2, 0, 0.42), (0.045, 0.045, 0.16), 0, 8)
+    hL = add_sphere((0.21, -0.01, 0.25), (0.045, 0.045, 0.045), 1, 8); hR = add_sphere((-0.21, -0.01, 0.25), (0.045, 0.045, 0.045), 1, 8)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    # shape key: bracos para cima (gira em torno do ombro)
+    ids = {}
+    tmp = bmesh.new(); tmp.from_mesh(me); tmp.verts.ensure_lookup_table()
+    me.shape_keys if False else None
+    o = bpy.data.objects.new(name, me); COL.objects.link(o)
+    o.shape_key_add(name='Basis'); up = o.shape_key_add(name='up')
+    for i, v in enumerate(me.vertices):
+        x, y, z = v.co
+        if abs(x) > 0.15 and z > 0.18 and z < 0.62:   # braco/mao
+            sx = 1 if x > 0 else -1; sh = Vector((0.19 * sx, 0, 0.56)); rel = Vector((x, y, z)) - sh
+            ang = -2.5 * sx; c, s = math.cos(ang), math.sin(ang)
+            nx = rel.x * c - rel.z * s; nz = rel.x * s + rel.z * c
+            up.data[i].co = sh + Vector((nx, rel.y, nz))
+    tmp.free()
+    return o
+
+def crowd_head_mesh(name, hairstyle):
+    bm = bmesh.new()
+    def add_sphere(c, s, mi, seg=12, cut=None):
+        r = bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(5, seg // 2), radius=1)
+        dele = []
+        for v in r['verts']:
+            if cut and cut(v.co): dele.append(v)
+            v.co = Vector((v.co.x * s[0] + c[0], v.co.y * s[1] + c[1], v.co.z * s[2] + c[2]))
+        for fc in {fc for v in r['verts'] for fc in v.link_faces}: fc.material_index = mi; fc.smooth = True
+        if dele: bmesh.ops.delete(bm, geom=dele, context='VERTS')
+    add_sphere((0, 0, 0.16), (0.15, 0.14, 0.145), 1, 14)
+    if hairstyle == 0: add_sphere((0, 0.01, 0.175), (0.158, 0.152, 0.15), 2, 14, cut=lambda c: (c.z < 0.25 and c.y < -0.2) or c.z < -0.3)
+    elif hairstyle == 1:
+        add_sphere((0, 0.01, 0.175), (0.158, 0.152, 0.15), 2, 14, cut=lambda c: (c.z < 0.35 and c.y < -0.1) or c.z < -0.5)
+        add_sphere((0, 0.12, 0.08), (0.11, 0.06, 0.12), 2, 10)
+    else: add_sphere((0, 0.015, 0.2), (0.16, 0.155, 0.13), 2, 14, cut=lambda c: (c.z < 0.45 and c.y < 0.0) or c.z < -0.2)
+    for X in (1, -1):
+        add_sphere((0.05 * X, -0.13, 0.18), (0.025, 0.012, 0.032), 4, 8)
+        add_sphere((0.05 * X - 0.008 * X, -0.141, 0.19), (0.008, 0.004, 0.009), 5, 6)
+    add_sphere((0, -0.135, 0.11), (0.03, 0.01, 0.014), 4, 8)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    return me
+
+def build_crowd(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.95, seed=11, actions=None):
+    """torcida: cada pessoa = corpo (malha com shape key) + cabeca (vira). Cores por objeto. actions = dict de acoes compartilhadas"""
+    r = random.Random(seed)
+    skins = [toon('csk%d' % i, c, shade=0.72) for i, c in enumerate(CROWD_SKIN)]
+    shirts = [toon('csh%d' % i, c, shade=0.7) for i, c in enumerate(CROWD_SHIRTS)]
+    hairs = [toon('chr%d' % i, c, shade=0.6) for i, c in enumerate(CROWD_HAIR)]
+    pants = [toon('cpn%d' % i, c, shade=0.7) for i, c in enumerate(['#2a3550', '#3a3a3a', '#5a4632', '#1f2a44'])]
+    ink = toon('cink', '#1c1416', flat=True); wht = toon('cwht', '#ffffff', flat=True)
+    bodies = [crowd_figure_mesh('cbody%d' % v, v) for v in range(4)]
+    for b in bodies: b.location = HIDE
+    heads = [crowd_head_mesh('chead%d' % h, h) for h in range(3)]
+    people = []
+    for t in range(ntier):
+        y = (y_first + t * ytier) * side; z = ztier * (t + 1)
+        x = x0 + r.uniform(0, 0.4)
+        while x < x1:
+            if r.random() < 0.9:
+                v = r.randrange(4); bo = bpy.data.objects.new('cp', bodies[v].data); COL.objects.link(bo)
+                bo.location = (x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1), z); bo.rotation_euler = (0, 0, 0 if side > 0 else math.pi)
+                sc_ = r.uniform(0.92, 1.15); bo.scale = (sc_, sc_, sc_)
+                for m in (shirts[r.randrange(len(shirts))], skins[r.randrange(len(skins))], hairs[0], pants[r.randrange(len(pants))]):
+                    bo.data.materials.append(m) if len(bo.data.materials) < 4 else None
+                for i, m in enumerate((shirts[r.randrange(len(shirts))], skins[r.randrange(len(skins))], hairs[r.randrange(len(hairs))], pants[r.randrange(len(pants))])):
+                    bo.material_slots[i].link = 'OBJECT'; bo.material_slots[i].material = m
+                hd = bpy.data.objects.new('ch', heads[r.randrange(3)]); COL.objects.link(hd)
+                for m in (skins[0], skins[0], hairs[0], ink, ink, wht): hd.data.materials.append(m) if len(hd.data.materials) < 6 else None
+                sk = skins[r.randrange(len(skins))]
+                for i, m in enumerate((sk, sk, hairs[r.randrange(len(hairs))], ink, ink, wht)):
+                    hd.material_slots[i].link = 'OBJECT'; hd.material_slots[i].material = m
+                hd.parent = bo; hd.location = (0, 0, 0.6)
+                ol = bo.modifiers.new('ol', 'SOLIDIFY') if False else None
+                grp = r.randrange(4)
+                if actions:
+                    bo.animation_data_create(); bo.animation_data.action = actions['bob'][grp]
+                    hd.animation_data_create(); hd.animation_data.action = actions['head'][0 if side > 0 else 1]
+                people.append((bo, hd, v, grp))
+            x += spacing * r.uniform(0.9, 1.15)
+    return bodies, people
+
+def crowd_actions(cheer_pairs, turn_pairs_pos, turn_pairs_neg, nf):
+    """acoes compartilhadas: bob (delta_location z) por grupo; cabeca vira (rotation z). cheer_pairs: [(f, intensidade 0..1)]"""
+    def inten(f):
+        v = 0.0
+        for a, b, k in cheer_pairs:
+            v = max(v, k * ss(a, a + 10, f) * (1 - ss(b - 10, b, f)))
+        return v
+    bob = []
+    for gph in range(4):
+        act = bpy.data.actions.new('bob%d' % gph); fc = act.fcurves.new('delta_location', index=2)
+        pts = []
+        for f in range(0, nf, 2):
+            k = inten(f); pts += [f, 0.015 * math.sin(f / 9 + gph * 1.7) + 0.16 * k * abs(math.sin(f / 4.5 + gph * 1.3))]
+        fc.keyframe_points.add(len(pts) // 2); fc.keyframe_points.foreach_set('co', pts); fc.update(); bob.append(act)
+    head = []
+    for pairs in (turn_pairs_pos, turn_pairs_neg):
+        act = bpy.data.actions.new('head'); fc = act.fcurves.new('rotation_euler', index=2)
+        fc.keyframe_points.add(len(pairs)); fc.keyframe_points.foreach_set('co', [c for p in pairs for c in p]); fc.update(); head.append(act)
+    return {'bob': bob, 'head': head}, inten
+
+def crowd_arms(bodies, cheer_fn, nf):
+    for gi, b in enumerate(bodies):
+        kb = b.data.shape_keys.key_blocks['up']; pts = []
+        for f in range(0, nf, 2):
+            k = cheer_fn(f); pts.append((f, min(1, k * (0.6 + 0.4 * abs(math.sin(f / 6 + gi * 0.9))))))
+        key(b.data.shape_keys, 'key_blocks["up"].value', 0, pts)
+
+# ------------------------------------------------------------------ ceu / luz
+def sky_dome(center, R, top, bottom, name='sky', stars=False):
+    o = make('sphere', center, (R, R, R), segs=32, name=name)
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; Lk = m.node_tree.links; N.clear()
+    tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); rp = N.new('ShaderNodeValToRGB')
+    rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (*lin(hexc(bottom)), 1)
+    rp.color_ramp.elements[1].position = 0.4; rp.color_ramp.elements[1].color = (*lin(hexc(top)), 1)
+    em = N.new('ShaderNodeEmission'); ou = N.new('ShaderNodeOutputMaterial')
+    Lk.new(tc.outputs['Normal'], sep.inputs[0]); Lk.new(sep.outputs['Z'], rp.inputs[0]); Lk.new(rp.outputs[0], em.inputs[0])
+    if stars:
+        vn = N.new('ShaderNodeTexVoronoi'); vn.inputs['Scale'].default_value = 180; rs = N.new('ShaderNodeValToRGB')
+        rs.color_ramp.elements[0].position = 0.0; rs.color_ramp.elements[0].color = (1, 1, 1, 1); rs.color_ramp.elements[1].position = 0.035; rs.color_ramp.elements[1].color = (0, 0, 0, 1)
+        ad = N.new('ShaderNodeMix'); ad.data_type = 'RGBA'; ad.blend_type = 'ADD'; ad.inputs['Factor'].default_value = 1.0
+        Lk.new(tc.outputs['Generated'], vn.inputs['Vector']); Lk.new(vn.outputs['Distance'], rs.inputs[0])
+        Lk.new(rp.outputs[0], ad.inputs[6]); Lk.new(rs.outputs[0], ad.inputs[7]); Lk.new(ad.outputs[2], em.inputs[0])
+    Lk.new(em.outputs[0], ou.inputs[0]); o.data.materials.append(m); o.data.flip_normals()
+    return o, em

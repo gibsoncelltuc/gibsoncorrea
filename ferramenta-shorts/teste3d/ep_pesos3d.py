@@ -1,0 +1,916 @@
+"""E SE #01 em 3D: 'E se voce usasse meia tonelada de ferro no corpo por 10 anos?'
+blender -b -P ep_pesos3d.py -- still 100,500   |   -- render   (env: SAMPLES, PCT, OUT, FS, FE)"""
+import bpy, sys, os, json, math, random, re
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import motor3d as M
+import time as _t
+_T0 = _t.time()
+def MARK(s): print('MARK %6.1f %s' % (_t.time() - _T0, s), flush=True)
+from motor3d import ss, lerp, lerpv, make, empty, toon, text3d, vis, key, Ator, FX, Vector
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+MODE = argv[0] if argv else 'still'
+ST = os.path.join(HERE, '..', 'stories', 'whatif_pesos')
+WORDS = json.load(open(os.path.join(ST, 'work', 'words.json')))
+NF = 4380
+sc = M.reset(NF)
+random.seed(7)
+BT = {0: (0, 133), 1: (144, 267), 2: (278, 369), 3: (380, 448), 4: (459, 564), 5: (575, 666), 6: (677, 742), 7: (753, 851), 8: (863, 938), 9: (949, 1029),
+      10: (1040, 1181), 11: (1192, 1301), 12: (1312, 1409), 13: (1421, 1514), 14: (1525, 1621), 15: (1632, 1725), 16: (1736, 1830), 17: (1842, 1929), 18: (1940, 2027),
+      19: (2038, 2109), 20: (2121, 2169), 21: (2180, 2257), 22: (2268, 2362), 23: (2374, 2461), 24: (2473, 2570), 25: (2581, 2661), 26: (2672, 2740), 27: (2751, 2861),
+      28: (2873, 2957), 29: (2968, 3012), 30: (3023, 3100), 31: (3111, 3230), 32: (3241, 3314), 33: (3325, 3409), 34: (3420, 3496), 35: (3507, 3591), 36: (3602, 3714),
+      37: (3726, 3812), 38: (3823, 3948), 39: (3959, 4006), 40: (4017, 4128), 41: (4139, 4246), 42: (4257, 4362)}
+def B0(b): return 0 if b == 0 else (BT[b - 1][1] + BT[b][0]) // 2      # corte no meio da pausa
+def B1(b): return NF if b == 42 else B0(b + 1)
+def WT(word, b):
+    a, e = B0(b), B1(b)
+    for w in WORDS:
+        f = int(round(w['s'] * 30))
+        if a <= f < e and re.sub(r'[^a-zà-ú]', '', w['w'].lower()) == word: return f
+    raise KeyError((word, b))
+
+# ================================================================== personagens
+SKIN = '#f6cfa8'
+HERO_T = dict(shirt='#2f6fd6', pants='#1d2b4d', skin=SKIN, hair='#2b2330', iris='#7a4a26', shoe='#e8443a', argolas=True, hairstyle='spiky', numero='7', sleeves='long', legs='long', stripe='#ffffff')
+HERO_B = dict(shirt='#f08a24', pants='#2a3550', skin=SKIN, hair='#2b2330', iris='#7a4a26', shoe='#e8443a', argolas=True, hairstyle='spiky')
+RAFA = dict(shirt='#e2382f', pants='#7a1b22', skin='#eec08f', hair='#f2b93b', iris='#2f8f55', shoe='#1f1f24', hairstyle='topete', numero='1', stripe='#ffd23a')
+AVO = dict(shirt='#8a7a62', pants='#4a3d30', skin='#e6b48c', hair='#ece8e0', brow='#f4f1ea', iris='#5a4632', shoe='#3a2a1e', hairstyle='avo', mustache='#f1eee8', bushy=True, apron='#6b4a2e', belly=1.12, blush=True)
+PITCH = dict(shirt='#f4f4f4', pants='#9aa0a8', skin='#c99067', hair='#1a1a1a', iris='#3a2a1e', shoe='#1f1f24', hairstyle='short', cap='#c0392b', numero='9', stripe='#c0392b')
+VT = Ator('VT', HERO_T); VB = Ator('VB', HERO_B); KID = Ator('KD', HERO_B); RF = Ator('RF', RAFA); AV = Ator('AV', AVO); PT = Ator('PT', PITCH)
+
+# ================================================================== cenario: ESTADIO (origem)
+def plane(x0, x1, y0, y1, z, mat):
+    return make('plane', ((x0 + x1) / 2, (y0 + y1) / 2, z), ((x1 - x0) / 2, (y1 - y0) / 2, 1), mat=mat, smooth=False, segs=4)
+TRK = toon('track', '#c9503a', shade=0.7); WL = toon('line', '#f5f2ea', shade=0.8)
+GR1 = toon('grass1', '#5aa83c', shade=0.7); GR2 = toon('grass2', '#4f9a35', shade=0.7)
+CONC = toon('conc', '#c7c3bb', shade=0.72); CONC2 = toon('conc2', '#a9a59e', shade=0.72)
+SX0, SX1 = -100, 60
+plane(SX0, SX1, -4.2, 4.2, 0, TRK)
+for k in range(8): plane(SX0, SX1, -4.2 + k * 1.2 - 0.03, -4.2 + k * 1.2 + 0.03, 0.002, WL)
+for x in (-80.0, 20.0): plane(x - 0.05, x + 0.05, -4.2, 4.2, 0.003, WL)
+CHK = toon('chk', '#222222', shade=0.8)
+for k in range(14):
+    for j in range(2):
+        if (k + j) % 2 == 0: plane(20.1 + j * 0.15, 20.25 + j * 0.15, -4.2 + k * 0.6, -3.6 + k * 0.6, 0.003, CHK)
+for side in (1, -1):
+    y0 = 4.2 if side > 0 else -14
+    for i, gx in enumerate(range(SX0, SX1, 8)):
+        plane(gx, gx + 8, min(y0, y0 + 9.8 * side), max(y0, y0 + 9.8 * side), -0.01, GR1 if i % 2 else GR2)
+    make('cube', ((SX0 + SX1) / 2, 14.2 * side, 0.5), ((SX1 - SX0) / 2, 0.15, 0.5), mat=toon('wall', '#2c5fa8', shade=0.7), smooth=False, ol=0.03)
+    for t in range(6):
+        y = (15 + t * 1.6) * side; z = 1.0 + t * 0.9
+        make('cube', ((SX0 + SX1) / 2, y + 0.8 * side, z / 2), ((SX1 - SX0) / 2, 0.8, z / 2), mat=CONC if t % 2 else CONC2, smooth=False)
+    make('cube', ((SX0 + SX1) / 2, 21.5 * side, 9.0), ((SX1 - SX0) / 2, 4.5, 0.15), rot=(-0.12 * side, 0, 0), mat=toon('roof', '#e9e6df', shade=0.6), smooth=False, ol=0.05)
+    for px in range(SX0, SX1, 14): make('cylcap', (px, 25.5 * side, 4.5), (0.15, 0.15, 4.5), mat=toon('pole', '#8a8f99', shade=0.6), segs=10)
+# muro do fundo (o heroi pula) + portao
+make('cube', (58, 0, 0.6), (0.2, 14.2, 0.6), mat=toon('wall2', '#2c5fa8', shade=0.7), smooth=False, ol=0.03)
+make('cube', (58, 0, 1.25), (0.25, 14.3, 0.06), mat=toon('wallcap', '#f2c230', shade=0.7), smooth=False)
+# banco na lateral da pista
+BENCH = toon('bench', '#3a7bd5', shade=0.65)
+make('cube', (14, -5.6, 0.42), (1.4, 0.25, 0.04), mat=BENCH, ol=0.012, smooth=False)
+for bx in (12.9, 15.1): make('cube', (bx, -5.6, 0.2), (0.05, 0.2, 0.2), mat=toon('benchleg', '#555a63', shade=0.6), smooth=False)
+# torres de luz, placar, predios de fundo
+for side in (1, -1):
+    for tx in (-60, -10, 40):
+        make('cylcap', (tx, 29 * side, 12), (0.35, 0.35, 12), mat=toon('tower', '#7d828c', shade=0.6), segs=10)
+        make('cube', (tx, 29 * side, 24.5), (2.2, 0.3, 1.2), mat=toon('lamp', '#fff6d8', flat=True), smooth=False, ol=0.06)
+make('cube', (30, 29, 17), (8, 0.4, 4), mat=toon('board', '#1f2733', shade=0.8), smooth=False, ol=0.08)
+BOARD = text3d('DIA DA PROVA', (30, 28.5, 17.4), 1.7, '#ffd23a')
+for i in range(9):
+    bx = 70 + i * 9; h = random.uniform(8, 22)
+    make('cube', (bx, random.uniform(-30, 30), h / 2), (3.5, 4, h / 2), mat=toon('bld%d' % (i % 4), ['#9fb4c9', '#c9b79f', '#b7c9a8', '#d4a5a5'][i % 4], shade=0.7), smooth=False, ol=0.05)
+sky_st, _ = M.sky_dome((0, 0, 0), 140, '#4a9be8', '#cfeaff', 'sky_st')
+CLOUD = toon('cloud', '#ffffff', shade=0.86)
+for i in range(12):
+    a = random.uniform(0, 2 * math.pi); r = random.uniform(90, 120); cx, cy, cz = math.cos(a) * r, math.sin(a) * r, random.uniform(35, 60)
+    for j in range(5): make('sphere', (cx + j * 5 - 10, cy, cz + random.uniform(-2, 3)), (random.uniform(4, 7),) * 3, mat=CLOUD, segs=12)
+
+MARK('# torcida modelada')
+# torcida modelada (mini personagens com rosto, bracos que sobem, cabeca que vira)
+def cheer_list():
+    return [(B0(0), B1(4), 0.25), (B0(14), B1(17), 0.3), (B0(27) + 20, B1(28), 1.0), (WT('pula', 33) - 10, B1(34), 0.6), (B0(41), NF, 0.3)]
+EXIT = WT('pula', 33)
+tp = [(0, 0.0), (EXIT - 5, 0.0), (EXIT + 10, 0.5), (B0(34) + 10, 1.2), (B1(34), 1.3), (B1(34) + 1, 0.0)]
+tn = [(f, -v) for f, v in tp]
+CA, inten = M.crowd_actions(cheer_list(), tp, tn, NF)
+bodiesN, peopleN = M.build_crowd(-48, 56, 15.6, 1.6, 0.9, 6, side=1, spacing=0.95, seed=11, actions=CA)
+bodiesS, peopleS = M.build_crowd(-48, 56, 15.6, 1.6, 0.9, 6, side=-1, spacing=0.95, seed=12, actions=CA)
+M.crowd_arms(bodiesN + bodiesS, inten, NF)
+
+MARK('# ======================================')
+# ================================================================== cenario: FORJA (300, 0)
+FX0 = 300
+WOOD = toon('wood', '#8a5a35', shade=0.6); WOOD2 = toon('wood2', '#6e4528', shade=0.6)
+STONE = toon('stone', '#7d7a76', shade=0.65); BRICK = toon('brick', '#9c4f36', shade=0.6)
+IRON = toon('iron', '#3d4048', shade=0.5, spec=True); GLOW = toon('glow', '#ff7a1a', flat=True, emit=2.5); GLOW2 = toon('glow2', '#ffd060', flat=True, emit=3.0)
+plane(FX0 - 5, FX0 + 5, -3, 3.2, 0, toon('floorF', '#5e4a3a', shade=0.7))
+for i in range(10): plane(FX0 - 5 + i, FX0 - 5 + i + 0.02, -3, 3.2, 0.002, WOOD2)
+make('cube', (FX0, 3.3, 1.7), (5, 0.12, 1.7), mat=BRICK, smooth=False, ol=0.02)
+for i in range(7):
+    for j in range(10): make('cube', (FX0 - 4.5 + j + (0.5 if i % 2 else 0), 3.17, 0.25 + i * 0.48), (0.46, 0.02, 0.2), mat=toon('brick2', '#b0603f', shade=0.6), smooth=False)
+for X in (-1, 1): make('cube', (FX0 + 5.1 * X, 0.1, 1.7), (0.12, 3.2, 1.7), mat=BRICK, smooth=False, ol=0.02)
+make('cube', (FX0, 0.1, 3.45), (5.2, 3.3, 0.1), mat=WOOD2, smooth=False)
+for i in range(5): make('cube', (FX0 - 4 + i * 2, 0.1, 3.3), (0.12, 3.3, 0.12), mat=WOOD, smooth=False, ol=0.01)
+# janela (noite) na parede do fundo
+make('cube', (FX0 - 3.0, 3.18, 1.9), (0.7, 0.04, 0.55), mat=toon('winN', '#1d2f5c', flat=True), smooth=False)
+for X in (-1, 0, 1): make('cube', (FX0 - 3.0 + 0.7 * X, 3.15, 1.9), (0.04, 0.05, 0.6), mat=WOOD, smooth=False)
+make('sphere', (FX0 - 2.8, 3.16, 2.15), (0.14, 0.01, 0.14), mat=toon('moonw', '#f6f2d4', flat=True), segs=16)
+# forja: base de pedra, brasas, coifa
+make('cube', (FX0 + 1.6, 2.4, 0.5), (1.0, 0.7, 0.5), mat=STONE, smooth=False, ol=0.02)
+for i in range(26):
+    make('sphere', (FX0 + 1.6 + random.uniform(-0.7, 0.7), 2.4 + random.uniform(-0.45, 0.45), 1.02 + random.uniform(0, 0.05)), (random.uniform(0.07, 0.13),) * 3, mat=GLOW if i % 3 else GLOW2, segs=8)
+make('cone', (FX0 + 1.6, 2.5, 2.4), (1.1, 0.8, 0.9), mat=STONE, ol=0.02, segs=4, rot=(0, 0, math.pi / 4))
+make('cube', (FX0 + 1.6, 2.6, 3.0), (0.3, 0.3, 0.5), mat=STONE, smooth=False)
+# bigorna
+make('cube', (FX0 + 0.2, 0.6, 0.3), (0.22, 0.18, 0.3), mat=WOOD2, smooth=False, ol=0.01)
+make('cube', (FX0 + 0.2, 0.6, 0.66), (0.36, 0.15, 0.06), mat=IRON, ol=0.012, smooth=False)
+make('cone', (FX0 + 0.66, 0.6, 0.66), (0.06, 0.12, 0.18), rot=(0, math.pi / 2, 0), mat=IRON, ol=0.01, segs=10)
+make('cube', (FX0 + 0.2, 0.6, 0.53), (0.15, 0.11, 0.08), mat=IRON, smooth=False)
+HOTRING = make('torus:0.42', (FX0 + 0.2, 0.6, 0.745), (0.1, 0.1, 0.1), mat=GLOW, ol=0.006, segs=24, name='hotring')
+# monte de ferro velho + cadinho + molde
+for i in range(14):
+    make('cube', (FX0 - 3.2 + random.uniform(-0.6, 0.6), 1.9 + random.uniform(-0.5, 0.5), 0.15 + random.uniform(0, 0.25)), (random.uniform(0.08, 0.25), random.uniform(0.03, 0.12), random.uniform(0.03, 0.1)),
+         rot=(random.uniform(0, 3), random.uniform(0, 3), random.uniform(0, 3)), mat=toon('rust%d' % (i % 3), ['#7a4a2e', '#5d5d62', '#8c6239'][i % 3], shade=0.6), ol=0.008, smooth=False)
+for i in range(4): make('cylcap', (FX0 - 3.0 + random.uniform(-0.5, 0.5), 1.5 + random.uniform(-0.3, 0.3), 0.06), (0.15, 0.15, 0.06), rot=(random.uniform(0, 1.2), 0, 0), mat=IRON, ol=0.008, segs=12)
+CRUC = empty('cruc', (FX0 - 0.9, 0.9, 0.0))
+make('cylcap', (FX0 - 0.9, 0.9, 0.25), (0.22, 0.22, 0.25), mat=toon('cruc', '#4a3a33', shade=0.55), ol=0.012, parent=CRUC, segs=16)
+make('cylcap', (FX0 - 0.9, 0.9, 0.5), (0.19, 0.19, 0.01), mat=GLOW2, parent=CRUC, segs=16)
+make('cube', (FX0 - 0.2, 0.4, 0.06), (0.35, 0.25, 0.06), mat=IRON, ol=0.01, smooth=False)
+MOLD = make('cylcap', (FX0 - 0.2, 0.4, 0.125), (0.24, 0.17, 0.005), mat=GLOW2, segs=16, name='moldglow')
+POUR = make('cylcap', (FX0 - 0.5, 0.6, 0.35), (0.03, 0.03, 0.18), rot=(0, 0.6, 0), mat=GLOW2, segs=8, name='pour')
+# mesa com prato e garfo, cama
+make('cube', (FX0 - 2.6, -0.8, 0.72), (0.7, 0.45, 0.04), mat=WOOD, ol=0.012, smooth=False)
+for X in (-1, 1):
+    for Y in (-1, 1): make('cube', (FX0 - 2.6 + 0.6 * X, -0.8 + 0.37 * Y, 0.36), (0.04, 0.04, 0.36), mat=WOOD2, smooth=False)
+make('cylcap', (FX0 - 2.6, -0.9, 0.77), (0.17, 0.17, 0.01), mat=toon('plate', '#f4f1ea', shade=0.8), ol=0.006, segs=20)
+for i in range(4): make('sphere', (FX0 - 2.6 + random.uniform(-0.08, 0.08), -0.9 + random.uniform(-0.08, 0.08), 0.79), (0.035,) * 3, mat=toon('pea', '#6fb144', shade=0.7), segs=8)
+FORK = empty('fork', (FX0 - 2.38, -0.98, 0.78))
+make('cube', (FX0 - 2.38, -0.98, 0.78), (0.11, 0.012, 0.006), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
+make('cube', (FX0 - 2.24, -0.98, 0.78), (0.035, 0.022, 0.005), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
+make('cube', (FX0 - 2.0, -0.8, 0.45), (0.2, 0.2, 0.03), mat=WOOD2, smooth=False)   # banquinho
+make('cube', (FX0 - 2.0, -0.8, 0.22), (0.04, 0.04, 0.22), mat=WOOD2, smooth=False)
+make('cube', (FX0 + 3.2, -1.2, 0.25), (0.75, 1.3, 0.25), mat=WOOD, ol=0.015, smooth=False)
+make('cube', (FX0 + 3.2, -1.2, 0.55), (0.7, 1.25, 0.07), mat=toon('sheet', '#e8e2d2', shade=0.75), ol=0.01, smooth=False, subsurf=1)
+make('cube', (FX0 + 3.2, -2.25, 0.68), (0.45, 0.18, 0.08), mat=toon('pillow', '#ffffff', shade=0.8), ol=0.01, smooth=True, subsurf=2)
+make('cube', (FX0 + 3.2, -0.6, 0.64), (0.72, 0.7, 0.04), mat=toon('blanket', '#3c6fb0', shade=0.65), ol=0.01, smooth=True, subsurf=1)
+# ferramentas na parede
+for i in range(4):
+    make('cylcap', (FX0 - 1.6 + i * 0.35, 3.1, 1.6), (0.02, 0.02, 0.35), mat=WOOD, segs=6)
+    make('cube', (FX0 - 1.6 + i * 0.35, 3.1, 1.25), (0.06, 0.03, 0.05), mat=IRON, smooth=False)
+HAMMER = empty('hammer', (0, 0, 0))
+make('cylcap', (0, 0, 0), (0.018, 0.018, 0.2), rot=(math.pi / 2, 0, 0), mat=WOOD, parent=HAMMER, segs=8)
+make('cube', (0, -0.2, 0), (0.05, 0.03, 0.09), mat=IRON, ol=0.006, parent=HAMMER, smooth=False)
+FL = bpy.data.lights.new('forgeL', 'POINT'); FL.energy = 900; FL.color = (1.0, 0.55, 0.22); FL.shadow_soft_size = 0.4
+FLo = bpy.data.objects.new('forgeL', FL); M.COL.objects.link(FLo); FLo.location = (FX0 + 1.2, 1.6, 1.6)
+FL2 = bpy.data.lights.new('fill', 'POINT'); FL2.energy = 250; FL2.color = (0.7, 0.8, 1.0)
+FL2o = bpy.data.objects.new('fill', FL2); M.COL.objects.link(FL2o); FL2o.location = (FX0 - 2, -2.5, 2.6)
+M.sky_dome((FX0, 0, 0), 60, '#0e1a3a', '#24345e', 'sky_fo', stars=True)
+
+MARK('# ======================================')
+# ================================================================== cenario: PRAIA/PORTO (0, 400)
+HY = 400
+SAND = toon('sand', '#e8cf98', shade=0.7); SEA = toon('sea', '#2b6f9e', shade=0.62, spec=True)
+plane(-60, 60, HY - 30, HY + 8, 0, SAND)
+for i in range(40):
+    make('sphere', (random.uniform(-40, 40), HY + random.uniform(-25, 6), 0), (random.uniform(0.3, 1.2), random.uniform(0.3, 1.2), 0.06), mat=toon('sand2', '#d9bd85', shade=0.7), segs=10)
+sea = make('grid:110', (0, HY + 48, -0.1), (70, 42, 1), mat=SEA, name='sea', smooth=True)
+wv = sea.modifiers.new('wave', 'WAVE'); wv.height = 0.18; wv.width = 3.5; wv.speed = 0.08; wv.narrowness = 1.2
+wv2 = sea.modifiers.new('wave2', 'WAVE'); wv2.height = 0.1; wv2.width = 2.2; wv2.speed = 0.06; wv2.start_position_x = 30; wv2.start_position_y = 12
+FOAM = toon('foam', '#f2f8ff', shade=0.85)
+for i in range(18): make('sphere', (random.uniform(-40, 40), HY + 6.3 + random.uniform(-0.3, 0.3), 0.02), (random.uniform(0.6, 1.8), 0.12, 0.03), mat=FOAM, segs=10)
+# pier de madeira com poste de ferro (cabeco)
+PX = 8.0
+make('cube', (PX, HY + 15, 1.2), (1.2, 13, 0.08), mat=WOOD, ol=0.02, smooth=False)
+for j in range(26): plane(PX - 1.2, PX + 1.2, HY + 2.2 + j - 0.015, HY + 2.2 + j + 0.015, 1.283, WOOD2)
+for j in range(0, 27, 3):
+    for X in (-1, 1): make('cylcap', (PX + 1.1 * X, HY + 2.5 + j, 0.4), (0.12, 0.12, 1.0), mat=WOOD2, ol=0.012, segs=10)
+BOL = (PX + 0.7, HY + 26.6, 1.28)
+make('cylcap', (BOL[0], BOL[1], BOL[2] + 0.3), (0.17, 0.17, 0.3), mat=IRON, ol=0.014, segs=16)
+make('cylcap', (BOL[0], BOL[1], BOL[2] + 0.64), (0.25, 0.25, 0.05), mat=IRON, ol=0.012, segs=16)
+make('sphere', (BOL[0], BOL[1], BOL[2] + 0.7), (0.2, 0.2, 0.08), mat=IRON, segs=16)
+for X in (-1, 1): make('cylcap', (PX + 0.9 * X, HY + 3, 1.9), (0.05, 0.05, 0.6), mat=IRON, segs=8)
+ROPE_M = toon('rope', '#c9a46a', shade=0.6)
+TURNS = [make('torus:0.22', (BOL[0], BOL[1], BOL[2] + 0.2 + 0.11 * k), (0.2, 0.2, 0.2), mat=ROPE_M, ol=0.008, segs=24, name='turn%d' % k) for k in range(3)]
+# pedras
+ROCKS = (PX + 10, HY + 36)
+for i in range(9):
+    make('sphere', (ROCKS[0] + random.uniform(-4, 4), ROCKS[1] + random.uniform(-1.5, 3), random.uniform(-0.2, 0.5)), (random.uniform(0.9, 2.0), random.uniform(0.8, 1.6), random.uniform(0.8, 1.7)),
+         rot=(random.uniform(0, 1), random.uniform(0, 1), random.uniform(0, 3)), mat=toon('rock%d' % (i % 2), ['#5d5a57', '#6f6b66'][i % 2], shade=0.55), ol=0.03, segs=10, smooth=False)
+# barco de pesca
+BOAT = empty('boat', (0, 0, 0))
+HULL = toon('hull', '#e9e4da', shade=0.65); HULL2 = toon('hull2', '#c0392b', shade=0.65)
+make('sphere', (0, 0, 0.35), (1.1, 2.8, 0.75), mat=HULL, ol=0.03, parent=BOAT, segs=24, cut=lambda c: c.z > 0.42)
+make('sphere', (0, 0, 0.33), (1.12, 2.82, 0.4), mat=HULL2, parent=BOAT, segs=24, cut=lambda c: c.z > 0.0 or c.z < -0.5)
+make('cylcap', (0, 0, 0.66), (1.0, 2.6, 0.02), mat=WOOD, parent=BOAT, segs=24)
+make('cube', (0, 0.6, 1.15), (0.6, 0.6, 0.5), mat=toon('cabin', '#3a7bd5', shade=0.65), ol=0.02, parent=BOAT, smooth=False)
+make('cube', (0, 0.6, 1.7), (0.7, 0.7, 0.06), mat=HULL2, ol=0.015, parent=BOAT, smooth=False)
+make('cube', (0, 0.0, 1.25), (0.42, 0.02, 0.18), mat=toon('glass', '#bfe3f5', flat=True), parent=BOAT, smooth=False)
+make('cylcap', (0, -0.6, 2.0), (0.05, 0.05, 1.4), mat=WOOD2, parent=BOAT, segs=8)
+for i in range(6): make('sphere', (random.uniform(-0.5, 0.5), -1.6 + random.uniform(-0.3, 0.3), 0.75), (0.12, 0.12, 0.05), mat=toon('net', '#2f8f55', shade=0.6), parent=BOAT, segs=8)
+text3d('MARIA', (0, -2.6, 0.55), 0.22, '#1f2a44', rot=(math.pi / 2, 0, math.pi), parent=BOAT)
+# vila ao fundo (janelas acendem a noite)
+WIN = toon('winlit', '#ffd46b', flat=True, emit=1.6)
+for i in range(10):
+    hx = -36 + i * 7.5 + random.uniform(-1, 1); hy = HY - 24 + random.uniform(-2, 2); hw = random.uniform(2.2, 3.2); hh = random.uniform(2.2, 3.6)
+    make('cube', (hx, hy, hh / 2), (hw / 2, 1.6, hh / 2), mat=toon('house%d' % (i % 5), ['#f2e3c6', '#d98b6a', '#9fc4c9', '#f0c75e', '#e7e2da'][i % 5], shade=0.7), ol=0.03, smooth=False)
+    make('cone', (hx, hy, hh + 0.8), (hw / 2 * 1.45, 2.3, 0.8), rot=(0, 0, math.pi / 4), mat=toon('roofH', '#a8432c', shade=0.6), segs=4, ol=0.02)
+    for X in (-0.5, 0.5): make('cube', (hx + X * hw * 0.5, hy + 1.61, hh * 0.55), (0.22, 0.02, 0.28), mat=WIN, smooth=False)
+MOON = make('sphere', (-30, HY + 110, 38), (4, 4, 4), mat=toon('moon', '#fbf6dc', flat=True, emit=1.4), segs=24)
+sky_h, sky_h_em = M.sky_dome((0, HY, 0), 140, '#0d1a3d', '#2a3d6e', 'sky_h', stars=True)
+DAYSKY = M.sky_dome((0, HY, 0), 139, '#5fa8e8', '#dff0ff', 'sky_hd')[0]
+STORMSKY = M.sky_dome((0, HY, 0), 138, '#1f2329', '#4a525c', 'sky_hs')[0]
+STC = toon('stormcloud', '#3a3f47', shade=0.7)
+STORMCL = []
+for i in range(14):
+    a = random.uniform(0.6, 2.6); r = random.uniform(60, 110)
+    for j in range(4): STORMCL.append(make('sphere', (math.cos(a) * r + j * 6 - 9, HY + math.sin(a) * r, random.uniform(22, 34)), (random.uniform(6, 10),) * 3, mat=STC, segs=12))
+
+# ================================================================== cenario: RUA (0, -300)
+RY = -300
+plane(-60, 120, RY - 4, RY + 4, 0, toon('asphalt', '#4b4f57', shade=0.7))
+for i in range(-60, 120, 6): plane(i, i + 3, RY - 0.08, RY + 0.08, 0.003, toon('dash', '#f2e3a0', flat=True))
+for Y in (-1, 1):
+    plane(-60, 120, RY + 4 * Y if Y > 0 else RY - 7, RY + 7 if Y > 0 else RY - 4, 0.12, toon('sidewalk', '#c9c4ba', shade=0.7))
+    for i in range(22):
+        hx = -55 + i * 8 + random.uniform(-1, 1); hh = random.uniform(4, 9)
+        make('cube', (hx, RY + 10 * Y, hh / 2), (3.4, 3, hh / 2), mat=toon('shop%d' % (i % 5), ['#f2e3c6', '#d98b6a', '#9fc4c9', '#f0c75e', '#b9d98a'][i % 5], shade=0.7), ol=0.04, smooth=False)
+        make('cube', (hx, RY + 6.95 * Y, 1.3), (1.6, 0.05, 0.9), mat=toon('shopwin', '#bfe3f5', shade=0.85), smooth=False)
+        make('cube', (hx, RY + 6.6 * Y, 2.5), (2.2, 0.6, 0.06), rot=(0.25 * Y, 0, 0), mat=toon('awn%d' % (i % 3), ['#e2382f', '#2f6fd6', '#3cae5a'][i % 3], shade=0.65), smooth=False)
+    for i in range(0, 180, 15): make('cylcap', (-60 + i, RY + 4.6 * Y, 2.2), (0.07, 0.07, 2.2), mat=toon('pole', '#8a8f99', shade=0.6), segs=8)
+M.sky_dome((0, RY, 0), 140, '#4a9be8', '#cfeaff', 'sky_rua')
+
+# ================================================================== cenario: EXPLICA (-300, 0)
+EX = -300
+plane(EX - 30, EX + 30, -30, 30, 0, toon('gridF', '#14325e', shade=0.75))
+for i in range(-15, 16): plane(EX - 30, EX + 30, i * 2 - 0.02, i * 2 + 0.02, 0.003, toon('gridL', '#2d5d9c', flat=True)); plane(EX + i * 2 - 0.02, EX + i * 2 + 0.02, -30, 30, 0.003, toon('gridL', '#2d5d9c', flat=True))
+M.sky_dome((EX, 0, 0), 40, '#0d1e3d', '#2a5596', 'sky_ex')
+BONE = toon('bone', '#f3ead2', shade=0.75)
+def bone(name, pos, L=1.0, rot=(0, 0, 0)):
+    e = empty(name, pos)
+    make('cylcap', pos, (0.08, 0.08, L / 2), mat=BONE, ol=0.012, parent=e, segs=16)
+    for Z in (-1, 1):
+        for X in (-1, 1): make('sphere', (pos[0] + 0.06 * X, pos[1], pos[2] + Z * L / 2), (0.1, 0.09, 0.09), mat=BONE, ol=0.012, parent=e, segs=14)
+    e.rotation_euler = rot
+    return e
+BONE1 = bone('bone1', (EX, 0, 1.4), 1.6)
+ARROWS = []
+RED = toon('red', '#e2382f', shade=0.7)
+for X in (-0.5, 0.5):
+    a = empty('arr%s' % X, (EX + X, 0, 3.0))
+    make('cylcap', (EX + X, 0, 3.25), (0.05, 0.05, 0.3), mat=RED, ol=0.01, parent=a, segs=10)
+    make('cone', (EX + X, 0, 2.85), (0.13, 0.13, 0.15), rot=(math.pi, 0, 0), mat=RED, ol=0.01, parent=a, segs=12)
+    ARROWS.append(a)
+LOADW = make('cube', (EX, 0, 2.38), (0.55, 0.3, 0.12), mat=IRON, ol=0.015, smooth=False, name='loadw')
+T_CARGA = text3d('CARGA', (EX, -0.3, 3.9), 0.32, '#ffd23a')
+T_DENSO = text3d('MAIS DENSO', (EX, -0.3, 0.25), 0.3, '#7ee08a')
+# beisebol: bracos (ossos) comparados
+BONE_T = bone('boneT', (EX + 8.8, 0, 1.6), 0.9, rot=(0, 0, 0)); BONE_N = bone('boneN', (EX + 7.6, 0, 1.6), 0.9)
+T_ARR = text3d('BRAÇO QUE ARREMESSA', (EX + 8.8, -0.3, 2.5), 0.17, '#ffd23a'); T_OUT = text3d('OUTRO BRAÇO', (EX + 7.6, -0.3, 2.5), 0.17, '#ffffff')
+BALL = make('sphere', (0, 0, 0), (0.06, 0.06, 0.06), mat=toon('ball', '#ffffff', shade=0.8), ol=0.006, segs=14, name='ball')
+# mola (sobrecarga)
+def spring_obj():
+    cu = bpy.data.curves.new('spring', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.035; cu.bevel_resolution = 3
+    sp = cu.splines.new('POLY'); n = 160; sp.points.add(n - 1)
+    for i in range(n):
+        t = i / (n - 1); a = t * 2 * math.pi * 7; sp.points[i].co = (0.35 * math.cos(a), 0.35 * math.sin(a), t * 1.4, 1)
+    o = bpy.data.objects.new('spring', cu); M.COL.objects.link(o); cu.materials.append(toon('springm', '#c9ced6', shade=0.55, spec=True)); return o
+SPRING = spring_obj(); SPRING.location = (EX - 8, 0, 0.02)
+SPW = make('cube', (0, 0, 0), (0.6, 0.45, 0.3), mat=IRON, ol=0.015, smooth=False, name='spw')
+T_SPW = text3d('PESO', (0, -0.46, 0), 0.22, '#ffd23a', parent=None)
+# cabeco com voltas (atrito)
+EB = (EX + 16, 0, 0)
+make('cylcap', (EB[0], 0, 0.6), (0.35, 0.35, 0.6), mat=IRON, ol=0.02, segs=20)
+make('cylcap', (EB[0], 0, 1.25), (0.5, 0.5, 0.08), mat=IRON, ol=0.02, segs=20)
+ETURNS = [make('torus:0.2', (EB[0], 0, 0.35 + 0.22 * k), (0.4, 0.4, 0.4), mat=ROPE_M, ol=0.01, segs=28, name='eturn%d' % k) for k in range(3)]
+T_10T = text3d('10 TONELADAS', (EB[0] + 3.2, -0.3, 1.3), 0.3, '#ff6b5b'); T_100 = text3d('= 100 KG', (EB[0] - 2.6, -0.3, 1.9), 0.3, '#7ee08a')
+T_X = [text3d(s, (EB[0], -0.6, 1.7), 0.32, '#ffd23a') for s in ('1 VOLTA', '2 VOLTAS', '3 VOLTAS')]
+
+# ================================================================== ropes (cilindros orientados por frame)
+def rope_obj(name, r=0.03):
+    o = make('cylcap', (0, 0, 0), (r, r, 0.5), mat=ROPE_M, ol=0.006, segs=8, name=name)
+    o.data.transform(M.Matrix.Translation((0, 0, 0.5))); return o
+ROPE1 = rope_obj('rope1'); ROPE2 = rope_obj('rope2'); EROPE1 = rope_obj('erope1', 0.05); EROPE2 = rope_obj('erope2', 0.05)
+ROPES = {o.name: [] for o in (ROPE1, ROPE2, EROPE1, EROPE2)}
+
+# ================================================================== efeitos
+fx = FX()
+CRACKS = [M.crack_mesh('crk%d' % i, i + 3, R=1.0) for i in range(12)]
+FREE = [make('torus:0.42', M.HIDE, (0.085, 0.085, 0.085), mat=toon('metal', '#565a63', shade=0.5, spec=True), ol=0.008, segs=24, name='free%d' % i) for i in range(4)]
+LABELS = [text3d('125 KG', M.HIDE, 0.12, '#ffd23a') for i in range(4)]
+SPEED = [make('cylcap', M.HIDE, (0.012, 0.012, 1.0), rot=(0, math.pi / 2, 0), mat=toon('speed', '#ffffff', flat=True), segs=6, name='spd%d' % i) for i in range(18)]
+STAR = make('sphere', M.HIDE, (0.2, 0.2, 0.2), mat=toon('star', '#fff27a', flat=True, emit=1.5), segs=6, smooth=False, name='star')
+
+MARK('# ======================================')
+# ================================================================== ATUACAO (segmentos por personagem)
+A = M
+F = {b: (B0(b), B1(b)) for b in BT}
+def S(actor, b, act, at, rz=0.0, expr='neutral', f0=None, f1=None, **kw):
+    a0, a1 = F[b]; return actor.seg(f0 if f0 is not None else a0, f1 if f1 is not None else a1, act, at, rz, expr, **kw)
+def walk_to(p0, p1, g0, g1):
+    def at(f): t = ss(g0, g1, f); return lerpv(p0, p1, t)
+    return at
+def act_walkstop(t0, t1, per=24):
+    def a(g, f, d):
+        if g < t1 - t0 and g >= 0: return M.walk_pose(g, per)
+        return M.A_idle(g, f, d)
+    return a
+deg = math.radians
+# --- b0: o heroi anda e cada passo racha a pista; Rafa desconfia
+b = 0; a0, a1 = F[b]
+VT.seg(a0, a1, lambda g, f, d: M.walk_pose(g, 30) if g < 100 else M.A_idle(g, f, d), at=lambda f: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f) if True else 0),
+       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0))
+RF.seg(a0, a1, M.A_cross, at=(2.2, 0.9, 0), rz=deg(-120), expr='serious', look=(-0.01, 0))
+STEPS0 = [a0 + 15 + 15 * k for k in range(6)]
+# --- b1: argolas aparecem (raio-x) com 125 KG
+b = 1; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_show_wrists, at=(0.0, -0.4, 0), rz=deg(0), expr='proud')
+# --- b2: corrida: Rafa na frente, heroi ultimo
+b = 2; a0, a1 = F[b]
+def runner(x0, vx, y):
+    return lambda f: (x0 + vx * (f - F[2][0]) / 30.0, y, 0)
+VT.seg(a0, a1, M.A_run, at=runner(-6, 5.6, -0.6), rz=deg(90), expr='panting', per=16, amp=0.6, lean=0.22)
+RF.seg(a0, a1, M.A_run, at=runner(2, 9.5, 1.8), rz=deg(90), expr='grin', per=11, amp=1.0, lean=0.35)
+# --- b3: heroi sentado no banco, Rafa aponta
+b = 3; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_sit, at=(14.0, -5.45, 0.02), rz=0, expr='sad', look=(0.01, -0.006))
+RF.seg(a0, a1, M.A_point, at=(15.6, -3.9, 0), rz=deg(150), expr='smug', side='R', yaw=0.2)
+# --- b4: Rafa pisa no pe e quebra o dedo dele
+b = 4; a0, a1 = F[b]; HIT4 = WT('pisou', 4) + 4
+VT.seg(a0, a1, M.A_idle, at=(14.0, -4.4, 0), rz=deg(90), expr=[(0, 'neutral'), (HIT4 - a0, 'shocked')])
+RF.seg(a0, a1, M.A_rafa_stomp, at=(14.55, -4.32, 0), rz=deg(-90), expr=[(0, 'smug'), (HIT4 - a0 + 2, 'pain')], hit=HIT4 - a0)
+# --- b5: forja, avo derrete ferro velho (cadinho -> molde), menino espia
+b = 5; a0, a1 = F[b]
+AV.seg(a0, a1, M.A_pour, at=(FX0 - 0.55, 1.25, 0), rz=deg(150), expr='serious')
+KID.seg(a0, a1, M.A_idle, at=(FX0 + 1.2, -1.0, 0), rz=deg(30), expr='listen', scale=0.72, look=(-0.012, 0))
+# --- b6: avo martela a argola em brasa
+b = 6; a0, a1 = F[b]
+AV.seg(a0, a1, M.A_hammer, at=(FX0 + 0.2, 1.22, 0), rz=deg(180), expr='angry', per=20)
+KID.seg(a0, a1, M.A_idle, at=(FX0 - 1.0, -0.6, 0), rz=deg(-40), expr='shocked', scale=0.72)
+HITS6 = [a0 + 13 + 20 * k for k in range(4) if a0 + 13 + 20 * k < a1]
+# --- b7: avo coloca as argolas no menino e diz a regra
+b = 7; a0, a1 = F[b]
+AV.seg(a0, a1, lambda g, f, d: M.A_kneel(g, f, d) if g < 50 else M.A_rule(g - 50, f, d), at=(FX0 - 0.2, 0.0, 0), rz=deg(-160), expr=[(0, 'kind'), (50, 'serious')],
+       give=lambda g: ss(5, 25, g) * (1 - ss(40, 50, g)), flap=lambda g: 0.45 * abs(math.sin(g / 3.1)) * ss(50, 56, g))
+KID.seg(a0, a1, M.A_show_wrists, at=(FX0 - 0.45, -0.85, 0), rz=deg(20), expr=[(0, 'listen'), (40, 'worried')], scale=0.72)
+# --- b8: nao levanta o garfo
+b = 8; a0, a1 = F[b]
+KID.seg(a0, a1, M.A_fork, at=(FX0 - 2.0, -0.18, 0.47 * 0), rz=deg(180), expr='strain', scale=0.72)
+AV.seg(a0, a1, M.A_cross, at=(FX0 - 3.6, 0.3, 0), rz=deg(-120), expr='kind')
+# --- b9: dorme de brucos
+b = 9; a0, a1 = F[b]
+KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.05, 0.62), rz=deg(0), expr='sleep', scale=0.72)
+# --- b10: odio das argolas
+b = 10; a0, a1 = F[b]
+KID.seg(a0, a1, lambda g, f, d: M.A_shocked(g, f, d) if g < 60 else M.A_show_wrists(g - 60, f, d), at=(FX0 - 1.2, 0.2, 0), rz=deg(-15), expr=[(0, 'angry'), (75, 'determined')], scale=0.72)
+# --- b11/b12 explica
+b = 12; a0, a1 = F[b]; REL12 = a0 + 34
+PT.seg(a0, a1, M.A_throw, at=(EX + 3.0, 0.3, 0), rz=deg(-70), expr=[(0, 'determined'), (34, 'grin')], rel=34)
+# --- b13: treino (flexoes) com o avo orgulhoso
+b = 13; a0, a1 = F[b]
+KID.seg(a0, a1, M.A_push, at=(FX0 - 0.6, -0.3, 0), rz=deg(90), expr='grit', scale=0.85)
+AV.seg(a0, a1, M.A_cross, at=(FX0 + 1.3, 0.4, 0), rz=deg(-150), expr='proud')
+# --- b14: corrida de 19 s (pesado)
+b = 14; a0, a1 = F[b]
+def run14(f): t = (f - F[14][0]) / 30.0; return (2 + 3.2 * t, -0.6, 0)
+VT.seg(a0, a1, M.A_run, at=run14, rz=deg(90), expr='strain', per=18, amp=0.55, lean=0.18)
+RF.seg(a0, a1, M.A_cross, at=(21.5, 1.6, 0), rz=deg(-110), expr='grin')
+# --- b15: chega cansado, Rafa ri apontando
+b = 15; a0, a1 = F[b]
+VT.seg(a0, a1, lambda g, f, d: M.A_run(g, f, d) if g < 30 else M.A_tired(g, f, d), at=lambda f: (lerp(16.0, 20.6, ss(F[15][0], F[15][0] + 30, f)), -0.6, 0), rz=deg(90), expr='panting', per=18, amp=0.55, lean=0.2)
+RF.seg(a0, a1, M.A_laugh_point, at=(22.6, 0.6, 0), rz=deg(-120), expr='laugh', dirp=-1)
+# --- b16: Rafa puxa a manga e ve a argola
+b = 16; a0, a1 = F[b]; PULL16 = WT('puxou', 16)
+VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), rz=deg(60), expr=[(0, 'worried')], side='L', yaw=0.0)
+RF.seg(a0, a1, M.A_grab_wrist, at=(21.1, 0.35, 0), rz=deg(-150), expr=[(0, 'serious'), (PULL16 - a0 + 10, 'listen')], look=(0.0, -0.01))
+# --- b17: tenta arrancar, nao levanta o braco
+b = 17; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), rz=deg(60), expr='smug', side='L')
+RF.seg(a0, a1, M.A_grab_wrist, at=(21.1, 0.35, 0), rz=deg(-150), expr=[(0, 'strain'), (50, 'shocked')], tug=1)
+# --- b18..b23 praia a noite
+b = 18; a0, a1 = F[b]
+VB.seg(a0, a1, M.A_take_ring, at=(-2, HY + 2, 0), rz=deg(10), expr='worried')
+b = 19; a0, a1 = F[b]; CHIN = WT('queixo', 19)
+VB.seg(a0, a1, M.A_chin_hit, at=(-2, HY + 2, 0), rz=deg(10), expr=[(0, 'neutral'), (CHIN - a0 - 6, 'pain')], hit=CHIN - a0 - 6)
+b = 20; a0, a1 = F[b]; JMP = WT('pulou', 20)
+VB.seg(a0, a1, M.A_jump, at=(-2, HY + 2, 0), rz=deg(10), expr=[(0, 'shocked')], t0=JMP - a0 - 4, tf=JMP - a0 - 4 + 36, H=2.0)
+b = 21; a0, a1 = F[b]
+VB.seg(a0, a1, lambda g, f, d: M.A_fall_back(g, f, d) if g < 30 else M.A_lie_back(g, f, d), at=(-2, HY + 2, 0), rz=deg(10), expr='scared')
+b = 23; a0, a1 = F[b]
+VB.seg(a0, a1, M.A_put_ring_back, at=(-2, HY + 2, 0), rz=deg(10), expr=[(0, 'neutral'), (40, 'serious')])
+b = 24; a0, a1 = F[b]
+VB.seg(a0, a1, M.A_idle, at=(PX, HY + 8, 1.28), rz=deg(160), expr='worried', look=(0.0, 0.01))
+b = 25; a0, a1 = F[b]
+VB.seg(a0, a1, M.A_idle, at=(PX - 0.4, HY + 10, 1.28), rz=deg(170), expr='worried', look=(0, 0.012))
+AV.seg(a0, a1, M.A_idle, at=(PX + 0.5, HY + 10.4, 1.28), rz=deg(160), expr='serious', look=(0, 0.012))
+b = 26; a0, a1 = F[b]
+def boatpos(f):
+    a0_, a1_ = F[26]
+    if f < F[26][0]: return (PX + 2.4, HY + 22, 0.1)
+    if f < F[26][1]: t = ss(a0_, a1_ + 40, f); return (PX + 2.4 - 6 * t, HY + 22 + 18 * t, 0.1)
+    if f < F[30][0]: return (PX - 3.6, HY + 40, 0.1)
+    if f < F[37][1]:   # a deriva para as pedras, amarrado a partir de b35
+        t = ss(F[30][0], F[36][1], f); return (lerp(PX + 1.0, ROCKS[0] - 4.3, t), lerp(HY + 30.5, ROCKS[1] - 3.2, t), 0.1)
+    return (ROCKS[0] - 4.6, ROCKS[1] - 3.6, 0.1)
+AV.seg(a0, a1, M.A_idle, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(150), expr='serious')
+VB.seg(a0, a1, M.A_idle, at=(PX - 0.3, HY + 18, 1.28), rz=deg(10), expr='worried', look=(0, 0.01))
+# --- b27: dia da prova
+b = 27; a0, a1 = F[b]; GO27 = WT('corre', 27)
+def run27(f):
+    t = max(0, (f - GO27)) / 30.0; return (-80 + 3.4 * t, -0.6, 0)
+VT.seg(a0, a1, lambda g, f, d: M.A_crouch_start(g, f, d) if f < GO27 else M.A_run(g, f, d), at=run27, rz=deg(90), expr=[(0, 'determined'), (GO27 - a0, 'strain')], per=16, amp=0.6, lean=0.25)
+RF.seg(a0, a1, lambda g, f, d: M.A_crouch_start(g, f, d) if f < GO27 else M.A_run(g, f, d), at=lambda f: (-80 + 9.0 * max(0, f - GO27) / 30.0, 1.8, 0), rz=deg(90), expr='smug', per=11, amp=1.0, lean=0.35)
+# --- b28: ultimo de novo; Rafa abre os bracos para a arquibancada
+b = 28; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_tired, at=(21.0, -0.8, 0), rz=deg(70), expr='sad')
+RF.seg(a0, a1, M.A_arms_open, at=(24.0, 1.6, 0), rz=deg(160), expr='laugh')
+# --- b29: sirene: os dois viram
+b = 29; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_listen, at=(21.0, -0.8, 0), rz=deg(70), expr='listen', dir=1, look=(0.015, 0.005))
+RF.seg(a0, a1, M.A_listen, at=(24.0, 1.6, 0), rz=deg(160), expr='listen', dir=-1)
+# --- b30: avo no barco a deriva
+b = 30; a0, a1 = F[b]
+AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+# --- b31: tira as quatro argolas
+b = 31; a0, a1 = F[b]
+R1, R2, R3, R4 = WT('primeira', 31), WT('segunda', 31), WT('terceira', 31), WT('quarta', 31)
+def take4(g, f, d):
+    p = M.base(); fr = f
+    def pull(tr, s):   # mao oposta puxa a argola do pulso s e joga para baixo
+        o = 'R' if s == 'L' else 'L'; X = 1 if s == 'L' else -1; k = ss(tr - 12, tr - 2, fr); th = ss(tr - 2, tr + 6, fr)
+        p['sh' + s][0] = -0.9 * k * (1 - th); p['el' + s][0] = -0.8 * k * (1 - th); p['sh' + s][1] = 0.4 * X * k * (1 - th)
+        p['sh' + o][0] = lerp(-0.9 * k, 0.4, th); p['el' + o][0] = -1.2 * k * (1 - th); p['sh' + o][1] = -0.5 * X * k * (1 - th)
+    if fr < R2 - 12: pull(R1, 'L')
+    elif fr < R3 - 14: pull(R2, 'R')
+    else:   # agacha e puxa nos tornozelos
+        k = ss(R3 - 14, R3 - 4, fr) * (1 - ss(R4 + 6, R4 + 18, fr))
+        p['spine'][0] = 1.1 * k; p['hipL'][0] = p['hipR'][0] = -0.6 * k; p['knL'][0] = p['knR'][0] = 0.9 * k; p['dz'] = -0.2 * k
+        p['shL'][0] = p['shR'][0] = 0.25 * k; p['head'][0] = -0.6 * k
+        tug = 0.15 * (tri_((fr - R3) / 6.0) + tri_((fr - R4) / 6.0)); p['spine'][0] -= tug
+    p['spine'][0] += 0.0; return p
+def tri_(x): return max(0.0, 1 - abs(x))
+VT.seg(a0, a1, take4, at=(21.0, -0.8, 0), rz=deg(-20), expr='grit')
+RF.seg(a0, a1, M.A_idle, at=(24.0, 1.6, 0), rz=deg(-150), expr='listen')
+# --- b32: meia tonelada cai e racha o concreto
+b = 32; a0, a1 = F[b]; CRK = WT('racha', 32)
+VT.seg(a0, a1, M.A_idle, at=(21.0, -0.8, 0), rz=deg(-20), expr='determined', k=0.4)
+RF.seg(a0, a1, M.A_shocked, at=(23.4, 1.2, 0), rz=deg(-150), expr='shocked')
+# --- b33: pula o muro e dispara pela rua
+b = 33; a0, a1 = F[b]; JW = WT('muro', 33); STREET = WT('dispara', 33) - 2
+def run33(f):
+    t = (f - F[33][0]) / 30.0; x = 21 + 14 * t
+    return (min(x, 58.6), -0.8, 0)
+VT.seg(a0, JW - 8, M.A_run, at=run33, rz=deg(90), expr='grit', per=9, amp=1.15, lean=0.5)
+VT.seg(JW - 8, STREET, M.A_jump, at=lambda f: (lerp(run33(JW - 8)[0], 61.0, ss(JW - 8, JW + 12, f)), -0.8, 0), rz=deg(90), expr='grit', t0=4, tf=22, H=1.6)
+VT.seg(STREET, a1, M.A_run, at=lambda f: (-20 + 20 * (f - STREET) / 30.0, RY - 1.0, 0), rz=deg(90), expr='grit', per=8, amp=1.2, lean=0.55)
+# --- b34: arquibancada vira; Rafa em choque
+b = 34; a0, a1 = F[b]
+RF.seg(a0, a1, M.A_shocked, at=(23.4, 1.2, 0), rz=deg(-110), expr='shocked', look=(0.02, 0))
+# --- b35: chega no pier, agarra a corda que chicoteia
+b = 35; a0, a1 = F[b]; GRAB = WT('agarra', 35)
+def run35(f): return (PX - 0.3, lerp(HY + 12, HY + 24.4, ss(F[35][0], GRAB - 4, f)), 1.28)
+VT.seg(a0, GRAB - 4, M.A_run, at=run35, rz=deg(180), expr='grit', per=9, amp=1.1, lean=0.45)
+VT.seg(GRAB - 4, a1, M.A_pull_rope, at=(PX - 0.3, HY + 24.4, 1.28), rz=deg(150), expr='grit')
+AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+# --- b36: dez toneladas puxando
+b = 36; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_pull_rope, at=lambda f: (PX - 0.3 + 0.0, lerp(HY + 24.4, HY + 25.6, ss(F[36][0], F[36][1], f)), 1.28), rz=deg(150), expr='strain')
+AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+# --- b37: tres voltas no cabeco
+b = 37; a0, a1 = F[b]; WR = [B0(37) + 14 + 24 * k for k in range(3)]
+VT.seg(a0, a1, M.A_wrap, at=(BOL[0] - 0.75, BOL[1] - 0.2, 1.28), rz=deg(-80), expr='grit')
+AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+# --- b38 explica: o heroi segura facil
+b = 38; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_hold_out, at=(EB[0] - 2.4, 0.0, 0), rz=deg(90), expr='smug', side='R', yaw=0.0)
+# --- b39: barco para a um metro
+b = 39; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_pull_rope, at=(BOL[0] - 0.75, BOL[1] - 0.7, 1.28), rz=deg(170), expr=[(0, 'strain'), (25, 'happy')])
+AV.seg(a0, a1, M.A_idle, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr=[(0, 'scared'), (30, 'happy')])
+# --- b40: avo olha os pulsos vazios e sorri
+b = 40; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_show_wrists, at=(PX - 0.2, HY + 20.0, 1.28), rz=deg(-30), expr=[(0, 'happy')])
+AV.seg(a0, a1, M.A_hand_shoulder, at=(PX + 0.55, HY + 21.2, 1.28), rz=deg(150), expr=[(0, 'listen'), (40, 'proud')], side='L', yaw=-0.4,
+       flap=lambda g: 0.45 * abs(math.sin(g / 3.0)) * ss(50, 56, g) * (1 - ss(100, 108, g)), look=(0, -0.012))
+# --- b41: Rafa tenta levantar a argola e cai sentado
+b = 41; a0, a1 = F[b]; FALL41 = WT('consegue', 41) - a0
+RF.seg(a0, a1, M.A_lift_fail, at=(20.6, -1.25, 0), rz=deg(160), expr=[(0, 'strain'), (FALL41, 'shocked')], fall=FALL41)
+# --- b42: final no pier, olhando para a camera
+b = 42; a0, a1 = F[b]
+VT.seg(a0, a1, M.A_idle, at=(PX - 0.3, HY + 18.0, 1.28), rz=deg(-20), expr=[(0, 'neutral'), (40, 'smug')], look=(0, 0))
+AV.seg(a0, a1, M.A_hand_shoulder, at=(PX + 0.45, HY + 18.6, 1.28), rz=deg(160), expr='kind', side='L', yaw=-0.5)
+
+MARK('for i, ac in enumerate((VT, VB')
+for i, ac in enumerate((VT, VB, KID, RF, AV, PT)): ac.bake(seed=i + 1)
+sc.frame_set(0)
+
+# ---------------------------------------------- argolas presas: visiveis so' quando a historia mostra
+RV = {'wL': [(0, 0), (B0(1), 1), (B1(1), 0), (PULL16 + 6, 1), (B1(17), 0), (B0(31), 1), (R1, 0)],
+      'wR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (R2, 0)],
+      'aL': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (R3, 0)],
+      'aR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (R4, 0)]}
+for k, pairs in RV.items(): vis(VT.rings[k], pairs)
+vis(VB.rings['wL'], [(0, 1), (WT('tirou', 18) + 6, 0), (B0(23) + 14, 1)])
+# manga puxada (b16-17) e mangas/calcas sobem ao tirar as argolas (b31)
+for s in ('L', 'R'):
+    J = VT.J['slv' + s]
+    pr = [(0, 1.0)]
+    if s == 'L': pr += [(PULL16, 1.0), (PULL16 + 8, 0.25), (B1(17), 0.25), (B1(17) + 1, 1.0)]
+    rr = R1 if s == 'L' else R2
+    pr += [(rr - 10, 1.0), (rr - 4, 0.2), (NF - 1, 0.2)]
+    key(J, 'scale', 2, pr)
+    key(J, 'location', 2, [(f, J.location.z + (1 - v) * 0.12) for f, v in pr])
+
+# argola solta na mao (praia) = FREE[0] na mao direita
+MARK('# --------------------------------------')
+# ---------------------------------------------- argolas soltas: queda balistica e pouso (b31) / mao na praia (b18-23)
+def wpos(obj, f):
+    sc.frame_set(f); return obj.matrix_world.translation.copy()
+LAND = []
+REL = [(VT.rings['wL'], R1, (0.3, -0.6, 0.4)), (VT.rings['wR'], R2, (-0.3, -0.6, 0.4)), (VT.rings['aL'], R3 + 2, (0.6, -0.4, 0.8)), (VT.rings['aR'], R4 + 2, (-0.5, -0.5, 0.8))]
+for i, (ro, fr, vel) in enumerate(REL):
+    p = wpos(ro, fr); v = Vector(vel); L = [[], [], []]; RX = []; landed = None; rot = 0.0
+    L[0].append((fr - 1, M.HIDE[0])); L[1].append((fr - 1, M.HIDE[1])); L[2].append((fr - 1, M.HIDE[2]))
+    for f in range(fr, NF, 1):
+        if landed is None:
+            v.z -= 9.8 / 30; p = p + v / 30; rot += 0.4
+            if p.z <= 0.035: p.z = 0.035; landed = f; LAND.append((f, p.copy()))
+        sink = -0.02 * ss(CRK, CRK + 8, f)
+        if landed is not None and f > landed + 6 and f % 6 and f < NF - 1 and not (B0(41) - 2 < f < B1(41) + 2): continue
+        for j in range(3): L[j].append((f, (p.x, p.y, p.z + (sink if landed else 0))[j]))
+        RX.append((f, 0.0 if landed else rot))
+    # Rafa (b41) mexe na argola 0
+    for j in range(3): key(FREE[i], 'location', j, L[j])
+    key(FREE[i], 'rotation_euler', 0, RX)
+    fx.puff(LAND[-1][0], (LAND[-1][1].x, LAND[-1][1].y, 0.05), n=5, size=0.14, spread=0.5, up=0.25, life=24, seed=i)
+    fx.debris_burst(LAND[-1][0], (LAND[-1][1].x, LAND[-1][1].y, 0.05), n=5, speed=1.8, seed=i, size=0.035)
+# argola na mao na praia (b18-b23)
+TAKE = WT('tirou', 18) + 6
+hand_pairs = [[], [], []]
+for f in range(TAKE, B0(23) + 14, 2):
+    p = wpos(VB.J['wrR'], f) + Vector((0, 0, -0.07)) if f < B0(21) or f >= B0(23) else Vector((-2.6, HY + 1.6, 0.035))
+    for j in range(3): hand_pairs[j].append((f, p[j]))
+HOLD = make('torus:0.42', M.HIDE, (0.07, 0.07, 0.07), rot=(math.pi / 2, 0, 0), mat=toon('metal', '#565a63', shade=0.5, spec=True), ol=0.008, segs=24, name='holdring')
+for j in range(3): key(HOLD, 'location', j, [(TAKE - 1, M.HIDE[j])] + hand_pairs[j] + [(B0(23) + 15, M.HIDE[j])])
+
+MARK('# --------------------------------------')
+# ---------------------------------------------- rachaduras
+def crack_at(o, f, pos, s0, s1=None, f1=None, rz=0.0):
+    o.location = (pos[0], pos[1], pos[2] + 0.004); o.rotation_euler = (0, 0, rz)
+    pr = [(0, 0.0), (f - 1, 0.0), (f + 3, s0)]
+    if s1: pr += [(f1, s0), (f1 + 14, s1)]
+    for i in range(2): key(o, 'scale', i, pr)
+ci = 0
+for k, sf in enumerate(STEPS0):    # b0: cada passo racha a pista
+    sc.frame_set(sf); foot = VT.J['anL' if k % 2 == 0 else 'anR'].matrix_world.translation
+    crack_at(CRACKS[ci], sf, (foot.x, foot.y, 0.0), 0.22, rz=k * 1.7); ci += 1
+    fx.puff(sf, (foot.x, foot.y, 0.04), n=3, size=0.09, spread=0.25, up=0.12, life=18, seed=40 + k)
+for i, (lf, lp) in enumerate(LAND):   # b31/32: argolas
+    crack_at(CRACKS[ci], lf, (lp.x, lp.y, 0.0), 0.35, s1=1.7, f1=CRK, rz=i * 1.3); ci += 1
+# b4: estrela no pe
+STAR_P = (14.15, -4.4, 0.2)
+key(STAR, 'location', 0, [(HIT4 - 1, M.HIDE[0]), (HIT4, STAR_P[0]), (HIT4 + 10, M.HIDE[0])], 'CONSTANT')
+key(STAR, 'location', 1, [(HIT4 - 1, M.HIDE[1]), (HIT4, STAR_P[1]), (HIT4 + 10, M.HIDE[1])], 'CONSTANT')
+key(STAR, 'location', 2, [(HIT4 - 1, M.HIDE[2]), (HIT4, STAR_P[2]), (HIT4 + 10, M.HIDE[2])], 'CONSTANT')
+for i in range(3): key(STAR, 'scale', i, [(HIT4, 0.05), (HIT4 + 3, 0.25), (HIT4 + 10, 0.0)])
+fx.puff(HIT4, (14.2, -4.4, 0.05), n=3, size=0.1, spread=0.3, up=0.15, life=16, seed=4)
+# b32: o grande impacto
+CTR = Vector((sum(p.x for _, p in LAND) / 4, sum(p.y for _, p in LAND) / 4, 0.03))
+fx.shockwave(CRK, (CTR.x, CTR.y, 0.02), R=3.5, life=16); fx.shockwave(CRK + 4, (CTR.x, CTR.y, 0.02), R=2.2, life=14)
+fx.flash_at(CRK, (CTR.x, CTR.y, 0.2), R=1.2, life=6)
+for i, (lf, lp) in enumerate(LAND):
+    fx.puff(CRK + i, (lp.x, lp.y, 0.05), n=8, size=0.3, spread=1.4, up=0.7, life=40, seed=60 + i)
+    fx.debris_burst(CRK + i, (lp.x, lp.y, 0.05), n=10, speed=3.2, seed=70 + i, size=0.06)
+SLABS = []
+for i, (lf, lp) in enumerate(LAND): SLABS += M.slabs((lp.x, lp.y), 90 + i, n=5, R=0.5)
+for s in SLABS:
+    z = s.location.z; rx = s.rotation_euler.copy()
+    key(s, 'location', 2, [(CRK - 1, -0.3), (CRK + 4, z), (NF - 1, z)])
+# b0 passos / b2 b14 poeira de passo pesado
+for f in range(F[2][0], F[2][1], 8):
+    sc.frame_set(f); a = VT.J['anL'].matrix_world.translation; fx.puff(f, (a.x, a.y, 0.04), n=2, size=0.08, spread=0.2, up=0.1, life=14, seed=f)
+for f in range(F[14][0], F[14][1], 9):
+    sc.frame_set(f); a = VT.J['anL' if (f // 9) % 2 else 'anR'].matrix_world.translation; fx.puff(f, (a.x, a.y, 0.04), n=3, size=0.11, spread=0.3, up=0.12, life=18, seed=f)
+    crack_at(CRACKS[ci % len(CRACKS)], f, (a.x, a.y, 0), 0.14) if ci < len(CRACKS) else None; ci += 1
+# b5/b6 forja: fagulhas
+for f in range(F[5][0] + 10, F[5][1], 7): fx.sparks(f, (FX0 - 0.35, 0.45, 0.14), n=4, speed=1.6, seed=f, up=1.0)
+for hf in HITS6: fx.sparks(hf, (FX0 + 0.2, 0.6, 0.78), n=16, speed=2.8, seed=hf, up=1.3); fx.flash_at(hf, (FX0 + 0.2, 0.6, 0.78), R=0.25, life=4)
+for f in range(F[6][0], F[6][1], 11): fx.sparks(f, (FX0 + 1.6, 2.4, 1.1), n=3, speed=1.0, seed=f + 3, up=1.6)
+# b19/b20/b21 areia
+fx.puff(CHIN, (-2, HY + 1.75, 1.55), n=3, size=0.06, spread=0.12, up=0.05, life=10, seed=19)
+fx.puff(JMP - 2, (-2, HY + 2, 0.05), n=10, size=0.22, spread=1.1, up=0.35, life=30, seed=20)
+fx.shockwave(JMP - 2, (-2, HY + 2, 0.03), R=1.6, life=12)
+fx.debris_burst(JMP - 2, (-2, HY + 2, 0.05), n=8, speed=2.4, seed=21, size=0.03)
+fx.puff(B0(21) + 14, (-2, HY + 2.8, 0.05), n=9, size=0.22, spread=1.0, up=0.3, life=30, seed=22)
+# mar: respingos na corda, ondas nas pedras, no barco
+for f in range(F[35][0], GRAB + 4, 6):
+    sc.frame_set(f); fx.splash(f, (PX + 1.6 + random.uniform(-1, 1), HY + 27 + random.uniform(-1, 1), 0.0), n=5, speed=2.5, seed=f)
+fx.splash(GRAB, (PX + 0.4, HY + 25.6, 0.2), n=16, speed=3.5, seed=355)
+for f in list(range(F[30][0], F[30][1], 12)) + list(range(F[39][0], F[39][1], 10)):
+    fx.splash(f, (ROCKS[0] + random.uniform(-3, 3), ROCKS[1] - 2.0, 0.0), n=10, speed=4.0, seed=f, size=0.12)
+for f in range(F[36][0], F[36][1], 14):
+    bp = boatpos(f); fx.splash(f, (bp[0], bp[1] - 2.8, 0.1), n=8, speed=2.6, seed=f + 1, size=0.09)
+# b33: poeira do salto e da largada na rua
+fx.puff(JW - 4, (58.6, -0.8, 0.05), n=6, size=0.18, spread=0.6, up=0.3, life=24, seed=33)
+for f in range(STREET, F[33][1], 3): fx.puff(f, (-20 + 20 * (f - STREET) / 30.0 - 0.6, RY - 1.0, 0.05), n=1, size=0.16, spread=0.3, up=0.2, life=16, seed=f, drift=(-1.0, 0, 0))
+# b22 mola
+MARK('fx.bake()')
+fx.bake()
+
+# ---------------------------------------------- linhas de velocidade (b33)
+for i, o in enumerate(SPEED):
+    r = random.Random(i); oy = r.uniform(-0.8, 0.8); oz = r.uniform(0.3, 1.9); ln = r.uniform(0.7, 1.8); ph = r.uniform(0, 1)
+    L = [[], [], []]; Sc = []
+    for f in range(NF):
+        on = (B0(33) + 4 <= f < JW - 10) or (STREET <= f < B1(33))
+        if not on:
+            if f in (0, B0(33) + 3, JW - 10, STREET - 1, B1(33)):
+                for j in range(3): L[j].append((f, M.HIDE[j]))
+                Sc.append((f, 0))
+            continue
+        st = VT.state(f); at = st[1] if not callable(st[1]) else st[1]
+        sf = ((f * 0.13 + ph) % 1.0)
+        L[0].append((f, at[0] - 1.0 - ln * 0.5 - sf * 2.6)); L[1].append((f, at[1] + oy)); L[2].append((f, oz)); Sc.append((f, ln))
+    for j in range(3): key(o, 'location', j, L[j])
+    key(o, 'scale', 2, Sc)
+
+# ---------------------------------------------- explica: osso, beisebol, mola, cabeco
+b = 11; a0, a1 = F[b]
+for ar in ARROWS:
+    key(ar, 'location', 2, [(f, ar.location.z - 0.25 * abs(math.sin((f - a0) / 7.0))) for f in range(a0, a1, 2)])
+key(LOADW, 'location', 2, [(f, 2.38 - 0.12 * abs(math.sin((f - a0) / 7.0))) for f in range(a0, a1, 2)])
+for i in (0, 1): key(BONE1, 'scale', i, [(a0, 0.8), (a0 + 20, 0.8), (a1 - 20, 1.7)])
+vis(T_DENSO, [(0, 0), (a0 + 55, 1)])
+# beisebol
+b = 12; a0, a1 = F[b]
+sc.frame_set(REL12); hp = PT.J['wrR'].matrix_world.translation.copy()
+pb = [[], [], []]
+for f in range(REL12, REL12 + 22):
+    t = (f - REL12) / 30.0; p = hp + Vector((14 * t, -2.0 * t, 1.5 * t - 4.9 * t * t))
+    for j in range(3): pb[j].append((f, p[j]))
+for j in range(3): key(BALL, 'location', j, [(REL12 - 1, M.HIDE[j])] + pb[j] + [(REL12 + 22, M.HIDE[j])])
+for o in (BONE_T, BONE_N, T_ARR, T_OUT): vis(o, [(0, 0), (REL12 + 14, 1)])
+for i in (0, 1): key(BONE_T, 'scale', i, [(REL12 + 14, 1.0), (REL12 + 40, 1.8)])
+# mola
+b = 22; a0, a1 = F[b]; BOOM = WT('explode', 22)
+key(SPRING, 'scale', 2, [(a0, 0.35), (BOOM - 6, 0.35), (BOOM, 1.35), (BOOM + 6, 0.85), (BOOM + 12, 1.1), (BOOM + 18, 1.0)])
+key(SPRING, 'location', 2, [(BOOM - 1, 0.02), (BOOM + 4, 0.9), (BOOM + 14, 0.02)])
+SPWZ = lambda f: 0.02 + 1.4 * 0.35 + 0.3 if f < BOOM - 10 else 0.02 + 1.4 * 0.35 + 0.3 + 6 * ss(BOOM - 10, BOOM - 2, f)
+for j, v in enumerate((EX - 8, 0)): key(SPW, 'location', j, [(a0, v)])
+key(SPW, 'location', 2, [(f, SPWZ(f)) for f in range(a0, a1, 2)])
+for j, v in enumerate((EX - 8, -0.46)): key(T_SPW, 'location', j, [(a0, v)])
+key(T_SPW, 'location', 2, [(f, SPWZ(f)) for f in range(a0, a1, 2)])
+fx_boom = BOOM
+# cabeco
+b = 38; a0, a1 = F[b]; t3 = [a0 + 20, a0 + 45, a0 + 70]
+for k, o in enumerate(ETURNS): vis(o, [(0, 0), (t3[k], 1)])
+for k, o in enumerate(T_X): vis(o, [(0, 0), (t3[k], 1), ((t3[k + 1] if k < 2 else NF), 0)])
+vis(T_10T, [(0, 0), (a0 + 5, 1)]); vis(T_100, [(0, 0), (t3[2] + 10, 1)])
+
+# ---------------------------------------------- argolas: 125 KG (b1)
+for i, k in enumerate(('wL', 'wR', 'aL', 'aR')):
+    o = LABELS[i]; pr = [[], [], []]
+    for f in range(B0(1), B1(1), 3):
+        p = wpos(VT.rings[k], f) + Vector((0.24 if k[1] == 'L' else -0.24, -0.15, 0.08))
+        for j in range(3): pr[j].append((f, p[j]))
+    for j in range(3): key(o, 'location', j, [(B0(1) - 1, M.HIDE[j])] + pr[j] + [(B1(1), M.HIDE[j])])
+    for j in range(3): key(o, 'scale', j, [(B0(1) + 10 + 8 * i, 0.0), (B0(1) + 16 + 8 * i, 1.0)])
+
+# ---------------------------------------------- forja: argola em brasa, cadinho, molde
+vis(HOTRING, [(0, 0), (B0(6), 1), (B1(6), 0)])
+key(CRUC, 'rotation_euler', 1, [(B0(5), 0.0), (B0(5) + 20, 0.0), (B0(5) + 40, 0.8)])
+key(CRUC, 'location', 2, [(B0(5), 0.0), (B0(5) + 20, 0.0), (B0(5) + 40, 0.35)])
+vis(POUR, [(0, 0), (B0(5) + 38, 1), (B1(5), 0)]); vis(MOLD, [(0, 0), (B0(5) + 42, 1)])
+# martelo na mao do avo (b6)
+hp = [[], [], []]; hr = [[], [], []]
+for f in range(B0(6), B1(6)):
+    sc.frame_set(f); mw = AV.J['wrR'].matrix_world
+    p = mw @ Vector((0.0, -0.03, -0.07)); e = mw.to_euler()
+    for j in range(3): hp[j].append((f, p[j])); hr[j].append((f, e[j]))
+for j in range(3):
+    key(HAMMER, 'location', j, [(B0(6) - 1, M.HIDE[j])] + hp[j] + [(B1(6), M.HIDE[j])]); key(HAMMER, 'rotation_euler', j, hr[j])
+# garfo tremendo (b8)
+key(FORK, 'location', 2, [(f, FORK.location.z + 0.012 * abs(math.sin(f * 1.9))) for f in range(B0(8), B1(8), 2)])
+
+MARK('# --------------------------------------')
+# ---------------------------------------------- barco e cordas
+bx, by, bz = [], [], []; brz = []; brx = []
+for f in range(0, NF, 2):
+    p = boatpos(f); storm = 1.0 if (B0(25) <= f < B1(39)) else 0.3
+    bx.append((f, p[0])); by.append((f, p[1])); bz.append((f, p[2] + 0.12 * storm * math.sin(f / 9.0)))
+    brx.append((f, 0.08 * storm * math.sin(f / 11.0))); brz.append((f, math.radians(-15) if f >= B0(30) else 0.0))
+key(BOAT, 'location', 0, bx); key(BOAT, 'location', 1, by); key(BOAT, 'location', 2, bz)
+key(BOAT, 'rotation_euler', 0, brx); key(BOAT, 'rotation_euler', 2, brz)
+def rope_seg(o, f, p0, p1):
+    d = Vector(p1) - Vector(p0); L = max(0.01, d.length); q = d.normalized().to_track_quat('Z', 'Y').to_euler()
+    ROPES[o.name].append((f, tuple(p0), tuple(q), L))
+def bow(f):
+    p = boatpos(f); storm = 1.0 if (B0(25) <= f < B1(39)) else 0.3
+    R = M.Euler((0.08 * storm * math.sin(f / 11.0), 0, math.radians(-15) if f >= B0(30) else 0.0)).to_matrix()
+    return Vector((p[0], p[1], p[2] + 0.12 * storm * math.sin(f / 9.0))) + R @ Vector((0, -2.6, 0.7))
+for f in range(B0(30), B1(39)):
+    bp = bow(f)
+    if f < GRAB:   # corda solta chicoteando na agua
+        tip = bp + Vector((math.sin(f / 4.0) * 2.0 - 3.0, -6.0 + math.cos(f / 3.0), 0.05 + 0.4 * abs(math.sin(f / 5.0))))
+        rope_seg(ROPE1, f, bp, tip)
+    else:
+        if f < B0(37) + 10 or f < WR[0]:
+            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE1, f, bp, h)
+        else:
+            top = Vector((BOL[0], BOL[1], BOL[2] + 0.3)); rope_seg(ROPE1, f, bp, top)
+            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE2, f, top, h)
+EA = Vector((EB[0] + 6, 0, 0.6)); EB_ = Vector((EB[0], 0, 0.6))
+for f in range(B0(38), B1(38)):
+    rope_seg(EROPE1, f, EA, EB_ + Vector((0.4, 0, 0.0)))
+    sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(EROPE2, f, EB_ + Vector((-0.4, 0, 0.1)), h)
+for o in (ROPE1, ROPE2, EROPE1, EROPE2):
+    tr = sorted(ROPES[o.name]);
+    if not tr:
+        for j in range(3): key(o, 'location', j, [(0, M.HIDE[j])])
+        continue
+    fs = [t[0] for t in tr]; L = [[], [], []]; R = [[], [], []]; Sz = []
+    L[0].append((fs[0] - 1, M.HIDE[0])); L[1].append((fs[0] - 1, M.HIDE[1])); L[2].append((fs[0] - 1, M.HIDE[2]))
+    prev = None
+    for f, p0, q, ln in tr:
+        if prev is not None and f != prev + 1:
+            for j in range(3): L[j].append((prev + 1, M.HIDE[j]))
+            for j in range(3): L[j].append((f - 1, M.HIDE[j]))
+        for j in range(3): L[j].append((f, p0[j])); R[j].append((f, q[j]))
+        Sz.append((f, ln)); prev = f
+    for j in range(3): L[j].append((prev + 1, M.HIDE[j]))
+    for j in range(3): key(o, 'location', j, L[j]); key(o, 'rotation_euler', j, R[j])
+    key(o, 'scale', 2, Sz)
+for k, o in enumerate(TURNS): vis(o, [(0, 0), (WR[k], 1), (B1(39) + 1, 1)])
+
+# ---------------------------------------------- ceu/mar/clima por cena
+def mood(b):
+    if b in (5, 6, 7, 8, 9, 10, 13): return 'forge'
+    if b in (11, 12, 22, 38): return 'explica'
+    if b in (18, 19, 20, 21, 23): return 'night'
+    if b == 24: return 'dawn'
+    if b in (25, 26, 30, 35, 36, 37, 39): return 'storm'
+    if b in (40, 42): return 'clear'
+    return 'day'
+MOODS = [(B0(b), mood(b)) for b in sorted(BT)]
+def vis_mood(o, ms):
+    vis(o, [(f, 1 if m in ms else 0) for f, m in MOODS])
+vis_mood(sky_h, ('night', 'dawn')); vis_mood(DAYSKY, ('clear',)); vis_mood(STORMSKY, ('storm',)); vis_mood(MOON, ('night',))
+for o in STORMCL: vis_mood(o, ('storm', 'dawn'))
+wv_pairs = [(f, 0.65 if m == 'storm' else 0.16) for f, m in MOODS]
+sea_ad = sea.animation_data_create(); sea_ad.action = sea_ad.action or bpy.data.actions.new('seaA')
+for path, pairs in (('modifiers["wave"].height', wv_pairs), ('modifiers["wave2"].height', [(f, v * 0.6) for f, v in wv_pairs])):
+    fcv = sea_ad.action.fcurves.new(path); fcv.keyframe_points.add(len(pairs)); fcv.keyframe_points.foreach_set('co', [c for p in pairs for c in p])
+    fcv.keyframe_points.foreach_set('interpolation', [0] * len(pairs)); fcv.update()
+# sol + correcao de cor (compositor) por clima
+bpy.ops.object.light_add(type='SUN', location=(0, 0, 50)); sun = bpy.context.object
+sun.rotation_euler = (math.radians(52), 0, math.radians(-68)); sun.data.angle = math.radians(2)
+SUNE = {'day': 3.2, 'clear': 3.0, 'night': 2.2, 'dawn': 2.4, 'storm': 2.0, 'forge': 0.0, 'explica': 3.0}
+key(sun.data, 'energy', 0, [(f, SUNE[m]) for f, m in MOODS], 'CONSTANT')
+sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True
+sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0.32, 0.38, 0.48, 1); sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0.5
+sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; N.clear()
+rl = N.new('CompositorNodeRLayers'); cb = N.new('CompositorNodeColorBalance'); cb.name = 'CB'; cb.correction_method = 'LIFT_GAMMA_GAIN'
+hs = N.new('CompositorNodeHueSat'); hs.name = 'HS'; comp = N.new('CompositorNodeComposite')
+nt.links.new(rl.outputs['Image'], cb.inputs['Image']); nt.links.new(cb.outputs[0], hs.inputs['Image']); nt.links.new(hs.outputs[0], comp.inputs[0])
+GRADE = {'day': ((1, 1, 1), 1.0, 1.0), 'clear': ((1.02, 1.0, 0.96), 1.0, 1.0), 'night': ((0.42, 0.5, 0.8), 0.75, 0.95), 'dawn': ((0.85, 0.72, 0.7), 0.85, 0.95),
+         'storm': ((0.55, 0.6, 0.68), 0.55, 0.92), 'forge': ((1.0, 0.82, 0.62), 0.95, 1.0), 'explica': ((1, 1, 1), 1.0, 1.0)}
+gain_pairs = {0: [], 1: [], 2: []}; sat_pairs = []
+flashes = []
+for f in range(B0(25), B1(39)):
+    if mood([b for b in BT if B0(b) <= f < B1(b)][0]) == 'storm' and random.Random(f).random() < 0.012: flashes.append(f)
+for f, m in MOODS:
+    g, s, v = GRADE[m]
+    for j in range(3): gain_pairs[j].append((f, g[j]))
+    sat_pairs.append((f, s))
+for fl in flashes:
+    m = mood([b for b in BT if B0(b) <= fl < B1(b)][0]); g, _, _ = GRADE[m]
+    for j in range(3): gain_pairs[j] += [(fl, 1.6), (fl + 2, g[j] * 1.2), (fl + 3, 1.4), (fl + 6, g[j])]
+for j in range(3): gain_pairs[j].sort()
+nt_ad = nt.animation_data_create(); nt_ad.action = bpy.data.actions.new('gradeA')
+for j in range(3):
+    fcv = nt_ad.action.fcurves.new('nodes["CB"].gain', index=j); pr = gain_pairs[j]
+    fcv.keyframe_points.add(len(pr)); fcv.keyframe_points.foreach_set('co', [c for p in pr for c in p]); fcv.keyframe_points.foreach_set('interpolation', [0] * len(pr)); fcv.update()
+fcv = nt_ad.action.fcurves.new('nodes["HS"].inputs[2].default_value'); fcv.keyframe_points.add(len(sat_pairs)); fcv.keyframe_points.foreach_set('co', [c for p in sat_pairs for c in p]); fcv.keyframe_points.foreach_set('interpolation', [0] * len(sat_pairs)); fcv.update()
+# luz da forja: pisca
+key(FL, 'energy', 0, [(f, (900 + 180 * math.sin(f * 0.9) + 120 * math.sin(f * 2.3)) if mood([b for b in BT if B0(b) <= f < B1(b)][0]) == 'forge' else 0) for f in range(0, NF, 2)])
+key(FL2, 'energy', 0, [(f, 250 if m == 'forge' else 0) for f, m in MOODS], 'CONSTANT')
+for hf in HITS6: key(FL, 'energy', 0, [(hf, 2200), (hf + 3, 900)])
+
+MARK('# ======================================')
+# ================================================================== camera
+cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); M.COL.objects.link(cam); sc.camera = cam
+cam_d.clip_start = 0.05; cam_d.clip_end = 600; cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24
+tgt = bpy.data.objects.new('tgt', None); M.COL.objects.link(tgt)
+c = cam.constraints.new('TRACK_TO'); c.target = tgt; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+def rootp(ac, f):
+    st = ac.state(f)
+    if not st: return Vector((0, 0, 0))
+    p, at, rz, ev, flap, look, d = st; return Vector((at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2]))
+def mv(c0, t0, c1, t1, l0=30, l1=None, e=(0, 1)):
+    def fn(g, f, n):
+        t = ss(e[0] * n, e[1] * n, g); return lerpv(c0, c1, t), lerpv(t0, t1, t), lerp(l0, l1 or l0, t)
+    return fn
+def follow(ac, off_c, off_t, l0=30, l1=None, drift=(0, 0, 0)):
+    def fn(g, f, n):
+        r = rootp(ac, f); t = g / max(1, n)
+        return tuple(r + Vector(off_c) + Vector(drift) * t), tuple(r + Vector(off_t)), lerp(l0, l1 or l0, ss(0, n, g))
+    return fn
+CAMS = {}
+CAMS[0] = mv((-5.0, -4.0, 0.35), (-1.6, -0.4, 0.6), (1.6, -3.4, 1.0), (0.4, -0.3, 1.1), 26, 32)
+CAMS[1] = lambda g, f, n: ((math.sin(lerp(-0.6, 0.6, g / n)) * 2.6, -0.4 - math.cos(lerp(-0.6, 0.6, g / n)) * 2.6, 1.1), (0.0, -0.4, 0.85), 30)
+CAMS[2] = follow(VT, (2.2, -5.5, 1.1), (5.0, 0.6, 0.9), 26)
+CAMS[3] = mv((14.6, -8.8, 1.3), (14.8, -4.8, 0.95), (14.4, -8.2, 1.2), (14.6, -4.8, 0.95), 30, 34)
+CAMS[4] = mv((13.2, -7.2, 0.6), (14.3, -4.3, 0.7), (13.0, -7.6, 0.8), (14.3, -4.3, 0.9), 30, 30)
+CAMS[5] = mv((FX0 - 0.8, -2.8, 1.4), (FX0 - 0.6, 0.8, 0.6), (FX0 - 0.2, -2.6, 1.2), (FX0 - 0.4, 0.7, 0.5), 26, 30)
+CAMS[6] = mv((FX0 + 1.4, -0.6, 1.0), (FX0 + 0.2, 0.8, 0.95), (FX0 + 1.1, -0.4, 0.9), (FX0 + 0.2, 0.8, 0.85), 30, 36)
+CAMS[7] = mv((FX0 - 1.8, -2.8, 1.0), (FX0 - 0.35, -0.4, 0.75), (FX0 - 1.4, -2.4, 0.95), (FX0 - 0.35, -0.45, 0.8), 28, 32)
+CAMS[8] = mv((FX0 - 2.2, -2.2, 1.0), (FX0 - 2.15, -0.5, 0.75), (FX0 - 2.2, -1.8, 0.95), (FX0 - 2.2, -0.6, 0.78), 30, 36)
+CAMS[9] = mv((FX0 + 3.6, -3.4, 2.2), (FX0 + 3.2, -1.2, 0.6), (FX0 + 3.4, -3.0, 1.8), (FX0 + 3.2, -1.3, 0.62), 30, 34)
+CAMS[10] = mv((FX0 - 1.1, -1.8, 0.9), (FX0 - 1.2, 0.2, 0.75), (FX0 - 1.15, -1.1, 0.8), (FX0 - 1.2, 0.2, 0.62), 30, 34)
+CAMS[11] = mv((EX + 0.6, -5.2, 2.0), (EX, 0, 1.9), (EX - 0.3, -4.6, 2.0), (EX, 0, 1.9), 30, 30)
+CAMS[12] = mv((EX + 5.2, -6.8, 1.6), (EX + 6.0, 0, 1.4), (EX + 7.4, -5.0, 1.8), (EX + 8.2, 0, 1.7), 30, 30)
+CAMS[13] = mv((FX0 - 0.2, -2.4, 0.8), (FX0 - 0.2, -0.1, 0.5), (FX0 + 0.2, -2.6, 1.0), (FX0 + 0.2, 0.0, 0.7), 28, 28)
+CAMS[14] = follow(VT, (-1.6, -4.6, 0.8), (1.2, 0.2, 0.9), 28)
+CAMS[15] = mv((18.6, -4.8, 1.0), (21.2, 0.0, 1.0), (19.2, -4.6, 1.1), (21.6, 0.0, 1.05), 26, 28)
+CAMS[16] = mv((20.0, -2.6, 1.3), (20.95, -0.15, 0.95), (20.2, -2.0, 1.2), (20.95, -0.15, 0.95), 30, 40)
+CAMS[17] = mv((19.6, -3.2, 1.0), (20.9, -0.1, 0.95), (19.3, -3.4, 0.9), (20.9, -0.1, 0.95), 28, 28)
+CAMS[18] = mv((-2.4, HY - 1.4, 1.0), (-2, HY + 2, 0.8), (-2.2, HY - 0.8, 0.95), (-2, HY + 2, 0.85), 30, 36)
+CAMS[19] = mv((-1.2, HY - 0.2, 1.5), (-2, HY + 2, 1.35), (-1.3, HY - 0.1, 1.5), (-2, HY + 2, 1.4), 30, 32)
+CAMS[20] = mv((-3.2, HY - 3.0, 0.3), (-2, HY + 2, 1.6), (-3.3, HY - 3.3, 0.3), (-2, HY + 2, 2.6), 24, 22)
+CAMS[21] = mv((0.4, HY + 0.2, 1.4), (-2, HY + 2.8, 0.3), (0.2, HY + 0.4, 1.6), (-2, HY + 2.8, 0.3), 26, 30)
+CAMS[22] = mv((EX - 8.2, -4.4, 1.6), (EX - 8, 0, 1.5), (EX - 8.0, -5.4, 2.2), (EX - 8, 0, 2.0), 30, 28)
+CAMS[23] = mv((-2.8, HY - 1.0, 0.9), (-2, HY + 2, 0.55), (-2.6, HY - 0.6, 0.8), (-2, HY + 2, 0.55), 30, 34)
+CAMS[24] = mv((PX - 1.2, HY + 3.8, 2.4), (PX + 1, HY + 22, 1.2), (PX - 0.8, HY + 4.6, 2.3), (PX + 1, HY + 22, 1.4), 30, 30)
+CAMS[25] = mv((PX + 0.2, HY + 13.6, 1.9), (PX, HY + 10.2, 2.4), (PX + 0.1, HY + 13.2, 1.8), (PX, HY + 10.2, 2.6), 30, 30)
+CAMS[26] = mv((PX - 1.5, HY + 14.5, 2.6), (PX - 0.5, HY + 26, 1.0), (PX - 1.3, HY + 15.0, 2.8), (PX - 2.4, HY + 34, 1.0), 30, 28)
+CAMS[27] = follow(RF, (-2.0, -4.6, 0.9), (2.0, -0.8, 0.9), 26)
+CAMS[28] = mv((19.0, -4.4, 0.9), (23.4, 3.0, 2.0), (19.6, -4.8, 0.9), (24.0, 6.0, 2.8), 24, 22)
+CAMS[29] = mv((21.6, -3.4, 1.2), (22.6, 0.5, 1.2), (21.8, -3.6, 1.2), (22.6, 0.5, 1.2), 26, 26)
+CAMS[30] = lambda g, f, n: (tuple(Vector(boatpos(f)) + Vector((-6.5, -5.5, 3.0))), tuple(Vector(boatpos(f)) + Vector((2.0, 2.0, 0.8))), 26)
+def cam31(g, f, n):
+    if f < R3 - 14: return (21.3, -2.6, 1.3), (21.0, -0.8, 1.0), 34
+    return (20.0, -2.8, 0.55), (21.0, -0.8, 0.25), 30
+CAMS[31] = cam31
+def cam32(g, f, n):
+    c, t, l = (CTR.x - 1.4, CTR.y - 3.4, 0.5), (CTR.x, CTR.y, 0.15), 22
+    if f >= CRK - 2:
+        k = ss(CRK - 2, CRK + 30, f); c = lerpv(c, (CTR.x - 2.2, CTR.y - 4.4, 1.6), k); t = lerpv(t, (CTR.x + 0.6, CTR.y + 1.0, 0.7), k)
+    return c, t, l
+CAMS[32] = cam32
+def cam33(g, f, n):
+    if f < STREET:
+        r = rootp(VT, f); return tuple(r + Vector((-3.0, -4.6, 1.2))), tuple(r + Vector((2.0, 0, 1.0))), 26
+    r = rootp(VT, f); return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
+CAMS[33] = cam33
+CAMS[34] = mv((30.0, -5.0, 1.6), (34.0, -18.5, 3.4), (34.0, -5.0, 1.6), (40.0, -18.5, 3.4), 26, 26)
+def cam35(g, f, n):
+    if f < GRAB - 10: r = rootp(VT, f); return tuple(r + Vector((1.6, 2.6, 0.8))), tuple(r + Vector((0, 0, 1.0))), 26
+    return (PX - 2.4, HY + 22.0, 2.6), (PX + 1.2, HY + 26.4, 0.8), 26
+CAMS[35] = cam35
+CAMS[36] = mv((PX - 3.0, HY + 22.6, 2.2), (PX + 1.0, HY + 28, 1.2), (PX - 3.4, HY + 22.0, 2.8), (PX + 3.0, HY + 31, 1.0), 26, 22)
+CAMS[37] = mv((BOL[0] - 2.4, BOL[1] - 2.0, 2.0), (BOL[0], BOL[1], 1.6), (BOL[0] - 1.8, BOL[1] - 2.2, 2.2), (BOL[0], BOL[1], 1.65), 30, 34)
+CAMS[38] = mv((EB[0] + 0.5, -7.5, 2.2), (EB[0] + 0.5, 0, 1.0), (EB[0], -7.0, 2.0), (EB[0], 0, 1.0), 30, 30)
+CAMS[39] = mv((PX + 3.0, HY + 25.0, 4.5), (ROCKS[0] - 2.0, ROCKS[1] - 1.8, 0.5), (PX + 4.0, HY + 26.0, 4.0), (ROCKS[0] - 2.2, ROCKS[1] - 2.0, 0.5), 30, 34)
+CAMS[40] = mv((PX - 1.2, HY + 18.2, 1.8 + 1.28), (PX + 0.2, HY + 20.6, 1.1 + 1.28), (PX - 0.9, HY + 18.6, 1.7 + 1.28), (PX + 0.2, HY + 20.6, 1.2 + 1.28), 30, 34)
+CAMS[41] = mv((19.8, -3.4, 0.9), (20.6, -1.2, 0.5), (19.9, -3.0, 0.8), (20.6, -1.2, 0.45), 30, 32)
+CAMS[42] = mv((PX - 0.6, HY + 15.4, 1.5 + 1.28), (PX, HY + 18.2, 1.2 + 1.28), (PX - 0.4, HY + 16.2, 1.45 + 1.28), (PX, HY + 18.2, 1.25 + 1.28), 30, 32)
+SHAKE = [(HIT4, 8, 0.03), (CRK - 1, 26, 0.09), (JMP - 2, 10, 0.05)] + [(hf, 5, 0.015) for hf in HITS6] + [(lf, 6, 0.03) for lf, _ in LAND] + [(BOOM, 8, 0.05)]
+CX = [[], [], []]; TX = [[], [], []]; LN = []
+for f in range(NF):
+    b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; a0, a1 = B0(b), B1(b)
+    c, t, l = CAMS[b](f - a0, f, a1 - a0)
+    sh = 0.0
+    for sf, dur, amp in SHAKE:
+        if sf <= f < sf + dur: sh = max(sh, amp * (1 - (f - sf) / dur))
+    if sh:
+        r = random.Random(f); c = (c[0] + r.uniform(-sh, sh), c[1] + r.uniform(-sh, sh), c[2] + r.uniform(-sh, sh))
+    for j in range(3): CX[j].append((f, c[j])); TX[j].append((f, t[j]))
+    LN.append((f, l))
+for j in range(3): key(cam, 'location', j, CX[j]); key(tgt, 'location', j, TX[j])
+key(cam_d, 'lens', 0, LN)
+# chuva presa a camera nas cenas de tempestade
+M.rain(cam, [f for f in range(NF) if mood([bb for bb in BT if B0(bb) <= f < B1(bb)][0]) == 'storm'], n=110)
+
+MARK('# ======================================')
+# ================================================================== render
+sc.render.engine = 'BLENDER_EEVEE'
+sc.eevee.taa_render_samples = int(os.environ.get('SAMPLES', '8'))
+sc.eevee.use_gtao = True; sc.eevee.gtao_distance = 0.4
+sc.eevee.use_bloom = True; sc.eevee.bloom_threshold = 1.15; sc.eevee.bloom_intensity = 0.06
+sc.eevee.use_soft_shadows = True; sc.eevee.shadow_cascade_size = '2048'
+sun.data.shadow_cascade_max_distance = 40; sun.data.shadow_cascade_count = 4
+sc.view_settings.view_transform = 'Standard'
+sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = int(os.environ.get('PCT', '67'))
+sc.render.fps = 30; sc.frame_start = int(os.environ.get('FS', '0')); sc.frame_end = int(os.environ.get('FE', str(NF - 1)))
+sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
+sc.render.filter_size = 1.2
+OUT = os.environ.get('OUT', os.path.join(HERE, 'frames_ep'))
+os.makedirs(OUT, exist_ok=True)
+print('BUILD_OK', len(bpy.data.objects))
+if 'save' in argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'ep_pesos3d.blend'), compress=True)
+if MODE == 'render':
+    sc.render.filepath = os.path.join(OUT, 'f_'); sc.render.use_overwrite = False; sc.render.use_placeholder = True
+    bpy.ops.render.render(animation=True)
+else:
+    fs = [int(x) for x in (argv[1] if len(argv) > 1 else '60').split(',')]
+    for f in fs:
+        sc.frame_set(f); sc.render.filepath = os.path.join(OUT, 'still_%04d.jpg' % f)
+        bpy.ops.render.render(write_still=True)
