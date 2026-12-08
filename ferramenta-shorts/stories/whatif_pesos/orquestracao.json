@@ -247,7 +247,7 @@
    "classe": "explicativa",
    "sujeito": "objeto",
    "briefing": {
-    "corpo": "kit/ball (gira)",
+    "corpo": "kit/beisebol (gira)",
     "emissao": "rotulos/graficos",
     "luz": "estudio",
     "camera": "2 enquadramentos sem corte seco",
@@ -335,14 +335,10 @@
     "VOC"
    ],
    "multidao": 0,
-   "objetos": [
-    "buildings/house_two",
-    "nature/bench",
-    "nature/lamppost"
-   ],
-   "palavras": 10,
+   "objetos": [],
+   "palavras": 9,
    "cena": "b17",
-   "frase": "Tentou arrancar. Não conseguiu nem levantar seu braço do banco.",
+   "frase": "Tentou arrancar. Não conseguiu nem levantar o seu braço.",
    "classe": "chave",
    "sujeito": "personagem",
    "briefing": {
@@ -620,7 +616,7 @@
   {
    "camera": "two",
    "personagens": [
-    "VOC",
+    "VOL",
     "RAF"
    ],
    "multidao": 0,
@@ -643,17 +639,15 @@
    "cenario": "stadium"
   },
   {
-   "camera": "wide",
+   "camera": "close",
    "personagens": [
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
-   "objetos": [
-    "kit/ball"
-   ],
-   "palavras": 12,
+   "objetos": [],
+   "palavras": 10,
    "cena": "b33",
-   "frase": "Você pula o muro do estádio e dispara pela rua, seiscentos metros.",
+   "frase": "Você pula o muro e dispara pela rua, seiscentos metros.",
    "classe": "simples",
    "sujeito": "personagem",
    "briefing": {},
@@ -664,7 +658,7 @@
    "camera": "wide",
    "personagens": [
     "RAF",
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
    "objetos": [],
@@ -680,7 +674,7 @@
   {
    "camera": "two",
    "personagens": [
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
    "objetos": [
@@ -698,7 +692,7 @@
   {
    "camera": "two",
    "personagens": [
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
    "objetos": [],
@@ -720,7 +714,7 @@
   {
    "camera": "wide",
    "personagens": [
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
    "objetos": [
@@ -758,7 +752,7 @@
   {
    "camera": "wide",
    "personagens": [
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
    "objetos": [
@@ -783,7 +777,7 @@
    "camera": "two",
    "personagens": [
     "AVO",
-    "VOC"
+    "VOL"
    ],
    "multidao": 0,
    "objetos": [],
@@ -818,7 +812,7 @@
   {
    "camera": "two",
    "personagens": [
-    "VOC",
+    "VOL",
     "AVO"
    ],
    "multidao": 0,

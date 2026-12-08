@@ -1,6 +1,6 @@
 # CRONOGRAMA - E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
 
-Gerado em 08/12 16:51 | 43 cenas | metricas: acoes_encenadas 100%, acoes_chave_com_efeito 100%, explicacoes_cobertas 100%, cenario_e_epoca_ok 100%
+Gerado em 08/12 17:07 | 43 cenas | metricas: acoes_encenadas 100%, acoes_chave_com_efeito 100%, explicacoes_cobertas 100%, cenario_e_epoca_ok 100%
 
 ## 1. Plano de cenas (o que cada frase vai mostrar)
 
@@ -18,12 +18,12 @@ b8 | simples | interior forja | group | VOC, AVO | - | - | - | No primeiro mês,
 b9 | simples | interior forja | two | VOC | - | - | - | Dormia de bruços, sem conseguir mexer os braços.
 b10 | simples | interior forja | close | VOC | - | argola_ferro | - | Você odiou aquelas argolas por dez anos. Em trinta dias, elas iam salv
 b11 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/argola_ferro (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: s | Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso.
-b12 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/ball (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som em ca | Jogadores de beisebol têm o osso do braço que arremessa muito mais for
+b12 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/beisebol (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som e | Jogadores de beisebol têm o osso do braço que arremessa muito mais for
 b13 | simples | interior forja | two | VOC, AVO | - | argola_ferro | - | Você tinha quatro braços de arremesso. Dez anos seguidos.
 b14 | simples | stadium | orbit | VOC, RAF | - | - | - | Na pista da escola, você corre cem metros em dezenove segundos.
 b15 | simples | stadium | two | RAF, VOC | - | - | - | Rafa Trovão corre em onze. Ele ri toda vez que você chega.
 b16 | simples | stadium | group | RAF, VOC | - | argola_ferro | - | Hoje ele puxou sua manga, viu a argola e achou que era pulseira.
-b17 | chave | stadium | two | RAF, VOC | - | house_two, bench, lamppost | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Tentou arrancar. Não conseguiu nem levantar seu braço do banco.
+b17 | chave | stadium | two | RAF, VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Tentou arrancar. Não conseguiu nem levantar o seu braço.
 b18 | simples | harbor | two | VOC | - | argola_ferro | - | Naquela noite, sozinho na praia, você tirou uma argola.
 b19 | chave | harbor | wide | VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Sem o peso, seu braço bateu no próprio queixo.
 b20 | simples | harbor | wide | VOC | - | - | - | Você pulou dois metros de altura.
@@ -38,17 +38,17 @@ b28 | simples | stadium | group | RAF, VOC | - | - | - | Último de novo. Rafa a
 b29 | chave | stadium | two | VOC, RAF | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Aí uma sirene toca lá longe.
 b30 | chave | harbor | wide | AVO | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco do seu avô soltou a amarra e vai para as pedras.
 b31 | simples | stadium | two | VOC | - | argola_ferro | - | Você tira a primeira argola. A segunda. A terceira. A quarta.
-b32 | chave | stadium | two | VOC, RAF | - | argola_ferro | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Meia tonelada cai no chão da pista e racha o concreto.
-b33 | simples | stadium | wide | VOC | - | ball | - | Você pula o muro do estádio e dispara pela rua, seiscentos metros.
-b34 | simples | stadium | wide | RAF, VOC | - | - | - | A arquibancada inteira vira para ver quem corre daquele jeito.
-b35 | simples | harbor | two | VOC | - | barco_pesca | - | A corda do barco chicoteia na água. Você agarra.
-b36 | chave | harbor | two | VOC | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.
-b37 | transicao | harbor | wide | VOC | - | poste_cais | - | Mas você dá três voltas da corda no poste de ferro do cais.
+b32 | chave | stadium | two | VOL, RAF | - | argola_ferro | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Meia tonelada cai no chão da pista e racha o concreto.
+b33 | simples | stadium | close | VOL | - | - | - | Você pula o muro e dispara pela rua, seiscentos metros.
+b34 | simples | stadium | wide | RAF, VOL | - | - | - | A arquibancada inteira vira para ver quem corre daquele jeito.
+b35 | simples | harbor | two | VOL | - | barco_pesca | - | A corda do barco chicoteia na água. Você agarra.
+b36 | chave | harbor | two | VOL | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.
+b37 | transicao | harbor | wide | VOL | - | poste_cais | - | Mas você dá três voltas da corda no poste de ferro do cais.
 b38 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/poste_cais (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som | Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai
-b39 | chave | harbor | wide | VOC | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco para a um metro das pedras.
-b40 | simples | harbor | two | AVO, VOC | - | - | - | Seu avô olha seus pulsos vazios e sorri: agora você sabe pra que servi
+b39 | chave | harbor | wide | VOL | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco para a um metro das pedras.
+b40 | simples | harbor | two | AVO, VOL | - | - | - | Seu avô olha seus pulsos vazios e sorri: agora você sabe pra que servi
 b41 | simples | stadium | two | RAF | - | argola_ferro, ball | - | No estádio, Rafa tenta levantar uma argola do chão. Não consegue.
-b42 | simples | harbor | two | VOC, AVO | - | argola_ferro | - | Você teria tirado as argolas antes, ou esperado alguém precisar de voc
+b42 | simples | harbor | two | VOL, AVO | - | argola_ferro | - | Você teria tirado as argolas antes, ou esperado alguém precisar de voc
 
 ## 2. Etapas (em ordem; nenhuma comeca com a anterior pendente)
 
@@ -58,9 +58,9 @@ N | Etapa | O que confere | Estado | Proximo passo
 2 | Pesquisa de campo | cada item do raio-X com referencia; quadro de prints olhado (15/17 itens) | FEITO | 
 3 | Modelagem do que falta | todo objeto das cenas existe na biblioteca 3D, da epoca e no tamanho real | FEITO | 
 4 | Travas do roteiro | folha 2 com 0 risco e folha 3 com 0 acao faltando (riscos agora: 0) | FEITO | 
-5 | Voz | narracao neural gerada e tempos por palavra | PENDENTE | 
-6 | Estilo e enquadramento | autoajuste de luz/cor e ajuste de camera de cada tomada | BLOQUEADO (etapa anterior pendente) | 
-7 | Gates | camera OK, todas as tomadas OK, estilo OK | BLOQUEADO (etapa anterior pendente) | 
+5 | Voz | narracao neural gerada e tempos por palavra | FEITO | 
+6 | Estilo e enquadramento | autoajuste de luz/cor e ajuste de camera de cada tomada | FEITO | 
+7 | Gates | camera OK, todas as tomadas OK, estilo OK | PENDENTE | 
 8 | Storyboard e grade de acoes | video inteiro em quadros + 1 quadro no instante de cada acao | BLOQUEADO (etapa anterior pendente) | 
 9 | Revisao escrita e aprovacao | uma linha por frase conferindo com a folha 3 e com o quadro da pesquisa | BLOQUEADO (etapa anterior pendente) | ./aprovar_storyboard.sh whatif_pesos
 10 | Render | todos os quadros renderizados nesta versao das folhas | BLOQUEADO (etapa anterior pendente) | 
@@ -69,5 +69,5 @@ N | Etapa | O que confere | Estado | Proximo passo
 13 | Auditoria das acoes | 1 quadro do mp4 em cada palavra de acao | BLOQUEADO (etapa anterior pendente) | bash auditar_acoes.sh local whatif_pesos <mp4>
 14 | Entrega | mp4 original 1080x1920 enviado; commit e push | BLOQUEADO (etapa anterior pendente) | 
 
-**Etapa atual:** 5. Voz
+**Etapa atual:** 7. Gates
 

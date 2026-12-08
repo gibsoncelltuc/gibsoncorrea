@@ -289,4 +289,5 @@ grep -q "(ninguem|nunca|nao|nem|jamais)" mkvideo.py || f "frase negada (ninguem 
 python3 encenacao.py conferir whatif_pesos 2>&1 | grep -q "NAO foi executado" && f "queda executada (ATUACAO cai) acusada como nao executada (E SE 08/12)"
 python3 -c "import estrutura_viral as e; W,s,F,A=e.checar('whatif_pesos'); assert not F, F" 2>/dev/null || f "formato longo (canal E SE, 2-3 min) reprovado pela regra de 36 s dos shorts"
 grep -q "lugar_ficticio" mkvideo.py || f "historia ficticia (E SE) exigia mapa de lugar real"
+grep -q "o sono so' segue se a frase continua" mkvideo.py || f "personagem que dormiu numa cena fica dormindo no resto do video (E SE 08/12)"
 [ $ok = 0 ] && echo "TESTE DA FERRAMENTA: OK" || { echo "TESTE DA FERRAMENTA: FALHOU"; exit 1; }

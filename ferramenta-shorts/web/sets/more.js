@@ -47,7 +47,9 @@ SETDEF.stadium = (X) => {
   for (let r = 0; r < NR; r++) add(box(170, DY, DZ + 0.05), toon({ color: r % 2 ? '#8e8e96' : '#9a9aa2' }), X, DECK + DY / 2 + r * DY, Z0 - r * DZ, world);
   add(box(170, 3.5, 1), toon({ color: '#c8c8d0' }), X, DECK + 0.6, Z0 + DZ / 2 + 0.6, world);   /* mureta na beira do campo */
   add(box(170, 2.2, 0.6), toon({ color: '#27408b' }), X, DECK + NR * DY + 1.6, Z0 - NR * DZ, world);   /* faixa do alto */
-  for (const sx of [-1, 1]) { add(new THREE.CylinderGeometry(0.1, 0.1, 3, 8), MW.white, X + sx * 24, DECK + 1.5, 0, world); add(new THREE.CylinderGeometry(0.1, 0.1, 3, 8), MW.white, X + sx * 24, DECK + 3, 3, world).rotation.x = Math.PI / 2; }
+  const PISTA_ = typeof window !== 'undefined' && window.PISTA_ATLETISMO;   /* 08/12 canal E SE: pista de atletismo (raias vermelhas, sem trave de futebol) */
+  if (PISTA_) { groundPlane(X, -1.5, 200, 20, toon({ color: '#c4563d' }), DECK + 0.05, 4); for (let k = 0; k <= 8; k++) add(box(200, 0.012, 0.09), MW.white, X, DECK + 0.07, -11 + k * 2.3, world); for (const lx of [-6, 6]) add(box(0.12, 0.012, 18.4), MW.white, X + lx, DECK + 0.07, -1.8, world); }
+  if (!PISTA_) for (const sx of [-1, 1]) { add(new THREE.CylinderGeometry(0.1, 0.1, 3, 8), MW.white, X + sx * 24, DECK + 1.5, 0, world); add(new THREE.CylinderGeometry(0.1, 0.1, 3, 8), MW.white, X + sx * 24, DECK + 3, 3, world).rotation.x = Math.PI / 2; }
   /* TORCIDA: atlas com 10 torcedores x 2 quadros (bracos para cima / acenando, gritando, rindo) desenhados com o MESMO tracado dos personagens; centenas de copias na GPU pulando fora de fase */
   const NV = 10, CWp = 300, CHp = 500, cv = document.createElement('canvas'); cv.width = NV * CWp; cv.height = 2 * CHp; const g = cv.getContext('2d');
   const camis = ['#d8282f', '#27408b', '#f1ece0', '#e8c45a', '#2f8a4a', '#7b5ac9', '#e07a2a', '#1f2f5c', '#c25a7a', '#3aa0c8'], cab = ['#2b2018', '#5a3a24', '#e8c45a', '#1b1b1f', '#8a4f1c'];

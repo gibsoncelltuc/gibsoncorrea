@@ -1294,6 +1294,7 @@ export const bodyFront = (p, o, opts)=>{
         ];
         legs.forEach(([h, k, f], i)=>{
             p.stroke(curve(h, k, f), legW, legCol);
+            if (o.argolas) { const Q_ = (t) => [k[0] + (f[0] - k[0]) * t, k[1] + (f[1] - k[1]) * t]; p.stroke([Q_(0.6), Q_(0.86)], 16 * u, INK); p.stroke([Q_(0.63), Q_(0.83)], 12.5 * u, '#4a4d54'); p.stroke([Q_(0.67), Q_(0.79)], 3 * u, '#8c9099'); }   /* argola de ferro no tornozelo */
             footStroke(p, f, [
                 f[0] + (i ? 14 : -14) * u,
                 f[1] + (i ? -6 : 4) * u
@@ -1602,6 +1603,7 @@ export const bodyFront = (p, o, opts)=>{
           const hx_ = a.pts[2][0], hy_ = a.pts[2][1], sd_ = (facing || 1) >= 0 ? 1 : -1;
           for (const dy_ of [-14, 0, 14]) p.stroke([[hx_ - sd_ * 42 * u, hy_ + dy_ * u], [hx_ - sd_ * 12 * u, hy_ + dy_ * u]], 2.2 * u, "#ffffff");
         }
+        if (o.argolas) { const P_ = (t) => [a.pts[1][0] + (a.pts[2][0] - a.pts[1][0]) * t, a.pts[1][1] + (a.pts[2][1] - a.pts[1][1]) * t]; p.stroke([P_(0.5), P_(0.84)], 15 * u, INK); p.stroke([P_(0.53), P_(0.81)], 11.5 * u, '#4a4d54'); p.stroke([P_(0.58), P_(0.76)], 3 * u, '#8c9099'); for (const t_ of [0.58, 0.76]) p.dot(P_(t_)[0], P_(t_)[1], 1.8 * u, '#b9bcc3'); }   /* 08/12 E SE: argola de ferro no pulso */
         if (o.gloves) { p.dot(a.pts[2][0], a.pts[2][1], 15 * u, INK); p.dot(a.pts[2][0], a.pts[2][1], 12.8 * u, o.gloves); p.dot(a.pts[2][0] - 3 * u, a.pts[2][1] - 4 * u, 3.5 * u, mix(o.gloves, '#ffffff', 0.45)); }   /* LUVA DE BOXE */
     };
     if (rifle) drawRifle(p, R0, R1, u);

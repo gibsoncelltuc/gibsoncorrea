@@ -797,7 +797,7 @@ ENC_RES = [(r'borracha|elastic|firme|couro|vulcaniz', 'kit/borracha'), (r'pneu',
 _DANCA_OUTRO = r'(atomos|moleculas|cobras|chamas|estrelas|folhas|ondas|particulas|letras|numeros)\s*(\w{0,12}\s*)?danc|danc\w*\s*como|sonho'   # quem danca e' a coisa (sonho, atomos...), nao o personagem
 OBJ_DICT = [  # (palavra na narracao, objeto 3D da biblioteca, escala, grande?) -- usado para por objetos em cena e na pre-producao
     (r'\brelogios?\b', 'kit/relogio_parede', 1.0, False), (r'caixa de papel', 'kit/caixa_papelao', 1.0, False),
-    (r'\bargolas?\b', 'kit/argola_ferro', 1.0, False), (r'\bbigornas?\b', 'kit/bigorna', 1.0, False), (r'poste (de ferro )?do cais|tres voltas', 'kit/poste_cais', 1.0, False), (r'barco do seu av|barco de pesca', 'kit/barco_pesca', 1.0, False),   # 08/12 canal E SE (blender/objetos_whatif_pesos.py)   # 03/12 escritorio (blender/objetos_escritorio.py)
+    (r'\bargolas?\b', 'kit/argola_ferro', 0.45, False), (r'\bbigornas?\b', 'kit/bigorna', 1.0, False), (r'poste (de ferro )?do cais|tres voltas', 'kit/poste_cais', 1.0, False), (r'barco do seu av|barco de pesca', 'kit/barco_pesca', 1.0, False),   # 08/12 canal E SE (blender/objetos_whatif_pesos.py)   # 03/12 escritorio (blender/objetos_escritorio.py)
     (r'\bbarril\b|\bbarris\b|aguardente|cerveja|\bvinho\b|\brum\b', 'barrel', 1.1, False), (r'caixote|\bcaixas\b|\bcarga\b|mercadoria', 'crate', 1.0, False), (r'\bcanhao\b|\bcanhoes\b|artilharia', 'cannon', 1.0, False),
     (r'\bbaldes?\b|\bpoco\b', 'tools/bucket', 1.8, False), (r'\bfonte\b|chafariz', 'nature/fountain', 1.2, False), (r'bandeira\w*\s+(d[oa]\s+)?canad', 'kit/bandeira_canada', 1.0, False), (r'bandeira\w*\s+(d[oa]\s+)?dinamar', 'kit/bandeira_dinamarca', 1.0, False), (r'\bbandeiras?\b|estandarte', 'war/flagpole', 1.3, False), (r'\btambor\b|\btambores\b', 'war/drum', 1.4, False),
     (r'trincheira|barricada|sacos de areia', 'war/sandbags', 1.2, False), (r'\bescudos?\b', 'war/shield', 1.5, False), (r'\bfeno\b|trigo|plantac|colheita', 'nature/haybale', 1.1, False), (r'espantalho', 'nature/scarecrow', 1.2, False),
@@ -1834,6 +1834,7 @@ def build_beat(k, b):
                   if tipo_ in _feitos and any(t__ == tipo_ and (j_ - jj__) < 4 for _, _, t__, jj__ in _encs): _mesmos.append((tipo_, nw_)); break
                   _feitos.add(tipo_); _encs.append((wi_, gest_, tipo_, j_)); break
         _resto = lambda j0: nrm(' '.join(_ws[j0:j0 + 7]))
+        if _st.get('dorme') and not any(t_ in ('dorme', 'x_acorda') for _, _, t_, _ in _encs) and not re.search(r'sonh|dorm|ronc|cochil|pesadelo|sono', nrm(b.get('say', ''))): _st['dorme'] = False   # 08/12 E SE: 'dormia de brucos' deixava o heroi dormindo no resto do video; o sono so' segue se a frase continua no sonho/sono
         if _st.get('dorme') and not any(t_ in ('dorme', 'x_acorda') for _, _, t_, _ in _encs):   # SONO CONTINUA (cochilou -> "no sonho..." -> acordou): segue deitado dormindo
             _gst.setdefault(('poses', 0), []).append(f"[{a}, {bb}, 'sleep']")
         if any(t_ == 'x_acorda' for _, _, t_, _ in _encs): _st['dorme'] = False
@@ -2236,6 +2237,7 @@ const SPEC = {{
   ],
 }};
 """
+if B.get('pista_atletismo'): spec = 'if (typeof window !== "undefined") window.PISTA_ATLETISMO = true;   // 08/12 E SE: estadio com pista de atletismo\n' + spec
 open(f'stories/{ID}/spec.js', 'w', encoding='utf-8').write(spec)
 
 # ---------- cues.py (musica + efeitos) ----------

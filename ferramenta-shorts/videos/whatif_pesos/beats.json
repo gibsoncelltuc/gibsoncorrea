@@ -20,7 +20,8 @@
    "pants": "#e8e8e8",
    "boots": "#1b1b1f",
    "hat": "hair",
-   "hair": "#1b1b1f"
+   "hair": "#1b1b1f",
+   "argolas": true
   },
   "RAF": {
    "jacket": "#c0392b",
@@ -35,6 +36,13 @@
    "boots": "#2a1d12",
    "hat": "hair",
    "hair": "#e8e8e8"
+  },
+  "VOL": {
+   "jacket": "#2f5d8a",
+   "pants": "#e8e8e8",
+   "boots": "#1b1b1f",
+   "hat": "hair",
+   "hair": "#1b1b1f"
   }
  },
  "gancho_tipo": "segredo",
@@ -93,7 +101,7 @@
      "kit/argola_ferro",
      0.0,
      -1.2,
-     1.6,
+     0.45,
      {
       "fixo": true
      }
@@ -147,7 +155,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.5,
+     0.55,
      {
       "fixo": true
      }
@@ -318,7 +326,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.2,
+     0.55,
      {
       "fixo": true
      }
@@ -451,7 +459,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.4,
+     0.55,
      {
       "fixo": true
      }
@@ -539,7 +547,7 @@
    ],
    "say": "Jogadores de beisebol têm o osso do braço que arremessa muito mais forte.",
    "explica": {
-    "objeto": "kit/ball",
+    "objeto": "kit/beisebol",
     "manobra": "gira",
     "rotulos": [
      [
@@ -579,7 +587,7 @@
      "kit/argola_ferro",
      0.0,
      -1.2,
-     1.3,
+     0.45,
      {
       "fixo": true
      }
@@ -675,7 +683,7 @@
      "kit/argola_ferro",
      0.0,
      -1.2,
-     1.1,
+     0.45,
      {
       "fixo": true
      }
@@ -717,7 +725,7 @@
     "RAF:0:shock",
     "VOC:0:smug"
    ],
-   "say": "Tentou arrancar. Não conseguiu nem levantar seu braço do banco.",
+   "say": "Tentou arrancar. Não conseguiu nem levantar o seu braço.",
    "set": "stadium",
    "impact": true,
    "encena": {
@@ -746,7 +754,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.3,
+     0.45,
      {
       "fixo": true
      }
@@ -921,7 +929,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.2,
+     0.45,
      {
       "fixo": true
      }
@@ -1013,9 +1021,9 @@
    "props": [
     [
      "kit/barco_pesca",
-     0.0,
-     -8.0,
-     1.4,
+     1.6,
+     -2.2,
+     1.6,
      {
       "fixo": true
      }
@@ -1140,9 +1148,9 @@
    "props": [
     [
      "kit/barco_pesca",
-     0.0,
-     -8.0,
-     1.4,
+     1.6,
+     -2.2,
+     1.6,
      {
       "fixo": true
      }
@@ -1197,7 +1205,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.5,
+     0.55,
      {
       "fixo": true
      }
@@ -1244,7 +1252,7 @@
    "bloco": "pagamento",
    "shot": "two",
    "who": [
-    "VOC:0:angry",
+    "VOL:0:angry",
     "RAF:0:shock"
    ],
    "say": "Meia tonelada cai no chão da pista e racha o concreto.",
@@ -1254,7 +1262,7 @@
      "kit/argola_ferro",
      0.0,
      -1.2,
-     1.4,
+     0.45,
      {
       "fixo": true
      }
@@ -1292,11 +1300,11 @@
   },
   {
    "bloco": "pagamento",
-   "shot": "wide",
+   "shot": "two",
    "who": [
-    "VOC:0:angry"
+    "VOL:0:angry"
    ],
-   "say": "Você pula o muro do estádio e dispara pela rua, seiscentos metros.",
+   "say": "Você pula o muro e dispara pela rua, seiscentos metros.",
    "set": "stadium",
    "acao": "corre",
    "fx": [
@@ -1326,7 +1334,7 @@
    "shot": "wide",
    "who": [
     "RAF:0:shock",
-    "VOC:0:angry"
+    "VOL:0:angry"
    ],
    "say": "A arquibancada inteira vira para ver quem corre daquele jeito.",
    "set": "stadium",
@@ -1346,9 +1354,9 @@
   },
   {
    "bloco": "pagamento",
-   "shot": "wide",
+   "shot": "two",
    "who": [
-    "VOC:0:angry"
+    "VOL:0:angry"
    ],
    "say": "A corda do barco chicoteia na água. Você agarra.",
    "set": "harbor",
@@ -1356,9 +1364,9 @@
    "props": [
     [
      "kit/barco_pesca",
-     0.0,
-     -8.0,
-     1.4,
+     1.6,
+     -2.2,
+     1.6,
      {
       "fixo": true
      }
@@ -1405,7 +1413,7 @@
    "bloco": "prova",
    "shot": "two",
    "who": [
-    "VOC:0:angry"
+    "VOL:0:angry"
    ],
    "say": "Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.",
    "set": "harbor",
@@ -1427,7 +1435,7 @@
    "bloco": "pagamento",
    "shot": "wide",
    "who": [
-    "VOC:0:angry"
+    "VOL:0:angry"
    ],
    "say": "Mas você dá três voltas da corda no poste de ferro do cais.",
    "set": "harbor",
@@ -1483,7 +1491,7 @@
    "bloco": "prova",
    "shot": "two",
    "who": [
-    "VOC:0:smug"
+    "VOL:0:smug"
    ],
    "say": "Cada volta multiplica o atrito. Com três, sua força vale cem vezes mais.",
    "explica": {
@@ -1491,26 +1499,12 @@
     "manobra": "gira",
     "rotulos": [
      [
-      "1 VOLTA",
+      "3 VOLTAS = FORÇA × 100",
       "topo",
-      "volta"
-     ],
-     [
-      "3 VOLTAS = ×100",
-      "meio",
       "cem"
-     ]
-    ],
-    "setas": [
-     [
-      "cima",
-      "ATRITO",
-      "",
-      "atrito"
      ]
     ]
    },
-   "text": "× 100",
    "encena": {
     "sentido": "fato",
     "passos": [
@@ -1526,16 +1520,16 @@
    "bloco": "pagamento",
    "shot": "wide",
    "who": [
-    "VOC:0:smile"
+    "VOL:0:smile"
    ],
    "say": "O barco para a um metro das pedras.",
    "set": "harbor",
    "props": [
     [
      "kit/barco_pesca",
-     0.0,
-     -8.0,
-     1.4,
+     1.6,
+     -2.2,
+     1.6,
      {
       "fixo": true
      }
@@ -1582,7 +1576,7 @@
    "shot": "two",
    "who": [
     "AVO:0:proud",
-    "VOC:0:smile"
+    "VOL:0:smile"
    ],
    "say": "Seu avô olha seus pulsos vazios e sorri: agora você sabe pra que serviam.",
    "set": "harbor",
@@ -1611,7 +1605,7 @@
      "kit/argola_ferro",
      2.4,
      0.2,
-     1.3,
+     0.45,
      {
       "fixo": true
      }
@@ -1650,7 +1644,7 @@
    "bloco": "pergunta",
    "shot": "two",
    "who": [
-    "VOC:0:neutral",
+    "VOL:0:neutral",
     "AVO:0:smile"
    ],
    "say": "Você teria tirado as argolas antes, ou esperado alguém precisar de você?",
@@ -1666,9 +1660,21 @@
      }
     ]
    },
-   "fixo_lugar": true
+   "fixo_lugar": true,
+   "props": [
+    [
+     "kit/argola_ferro",
+     0.4,
+     1.2,
+     0.3,
+     {
+      "fixo": true
+     }
+    ]
+   ]
   }
  ],
  "lugar_ficticio": true,
- "variar_cenario": false
+ "variar_cenario": false,
+ "pista_atletismo": true
 }

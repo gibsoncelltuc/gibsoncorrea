@@ -1,6 +1,6 @@
 # FOLHA 1 - ROTEIRO: E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
 
-Voz: pt-BR-AntonioNeural +20% | Clima do video: epic | Cenario base: stadium | 43 cenas, 472 palavras (~163 s)
+Voz: pt-BR-AntonioNeural +20% | Clima do video: epic | Cenario base: stadium | 43 cenas, 469 palavras (~162 s)
 
 ## Cena b0  (~5.2 s)
 - Narracao: Você carrega meia tonelada de ferro no corpo há dez anos. Ninguém na escola sabe.
@@ -155,8 +155,8 @@ Voz: pt-BR-AntonioNeural +20% | Clima do video: epic | Cenario base: stadium | 4
 - Texto na tela: -
 - Funcao na historia: desenvolvimento
 
-## Cena b17  (~3.4 s)
-- Narracao: Tentou arrancar. Não conseguiu nem levantar seu braço do banco.
+## Cena b17  (~3.1 s)
+- Narracao: Tentou arrancar. Não conseguiu nem levantar o seu braço.
 - Som ambiente: silencio/sala | batalha: tiros e gritos a cena inteira
 - Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: -
@@ -299,11 +299,11 @@ Voz: pt-BR-AntonioNeural +20% | Clima do video: epic | Cenario base: stadium | 4
 - Texto na tela: -
 - Funcao na historia: GRANDE MOMENTO
 
-## Cena b33  (~4.1 s)
-- Narracao: Você pula o muro do estádio e dispara pela rua, seiscentos metros.
+## Cena b33  (~3.4 s)
+- Narracao: Você pula o muro e dispara pela rua, seiscentos metros.
 - Som ambiente: silencio/sala
 - Efeitos sonoros marcados: -
-- Efeito + som nas palavras-chave: encena: pula @1 -> acao + som de efeito; encena: corre @7 -> acao + som de efeito
+- Efeito + som nas palavras-chave: encena: pula @1 -> acao + som de efeito; encena: corre @5 -> acao + som de efeito
 - Efeito visual marcado: speed@0
 - Texto na tela: -
 - Funcao na historia: desenvolvimento
@@ -350,7 +350,7 @@ Voz: pt-BR-AntonioNeural +20% | Clima do video: epic | Cenario base: stadium | 4
 - Efeitos sonoros marcados: -
 - Efeito + som nas palavras-chave: -
 - Efeito visual marcado: -
-- Texto na tela: × 100
+- Texto na tela: -
 - Funcao na historia: desenvolvimento
 
 ## Cena b39  (~2.8 s)

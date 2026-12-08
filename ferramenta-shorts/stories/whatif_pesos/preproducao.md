@@ -21,7 +21,7 @@ b13 | interior forja | two | 2 | conversar, INTERAGEM: discutir | kit/argola_fer
 b14 | stadium | orbit | 2 | corre | - | - | -
 b15 | stadium | two | 2 | corre, INTERAGEM: cochichar, alguem chega andando | - | - | -
 b16 | stadium | group | 2 | conversar, INTERAGEM: susto | kit/argola_ferro | - | -
-b17 | stadium | two | 2 | reagir, INTERAGEM: reverencia, batalha | buildings/house_two, nature/lamppost, nature/bench | - | -
+b17 | stadium | two | 2 | reagir, INTERAGEM: reverencia, batalha | - | - | -
 b18 | harbor | two | 1 | reagir | kit/argola_ferro | - | -
 b19 | harbor | wide | 1 | reagir, batalha | - | - | -
 b20 | harbor | wide | 1 | pula | - | - | -
@@ -37,7 +37,7 @@ b29 | stadium | two | 2 | reagir, INTERAGEM: avanca e o outro recua, batalha | -
 b30 | harbor | wide | 1 | reagir, batalha | kit/barco_pesca | - | -
 b31 | stadium | two | 1 | conversar | kit/argola_ferro | - | -
 b32 | stadium | two | 2 | conversar, INTERAGEM: susto, batalha | kit/argola_ferro | - | -
-b33 | stadium | wide | 1 | corre | kit/ball | - | -
+b33 | stadium | close | 1 | corre | - | - | -
 b34 | stadium | wide | 2 | corre | - | - | -
 b35 | harbor | two | 1 | pega | kit/barco_pesca | - | -
 b36 | harbor | two | 1 | conversar, batalha | - | - | -
