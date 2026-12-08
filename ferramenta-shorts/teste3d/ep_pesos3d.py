@@ -801,7 +801,7 @@ vis(T_10T, [(0, 0), (a0 + 5, 1)]); vis(T_100, [(0, 0), (t3[2] + 10, 1)])
 
 # ---------------------------------------------- argolas: 125 KG (b1)
 for i, k in enumerate(('wL', 'wR', 'aL', 'aR')):
-    o = LABELS[i]; pr = [[], [], []]
+    o = LABELS[i]; o['bill'] = 1; pr = [[], [], []]
     for f in range(B0(1), B1(1), 3):
         p = wpos(VT.rings[k], f) + Vector((0.24 if k[1] == 'L' else -0.24, -0.15, 0.08))
         for j in range(3): pr[j].append((f, p[j]))
@@ -972,6 +972,10 @@ OUT = os.environ.get('OUT', os.path.join(HERE, 'frames_ep'))
 os.makedirs(OUT, exist_ok=True)
 print('BUILD_OK', len(bpy.data.objects))
 if 'save' in argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'ep_pesos3d.blend'), compress=True)
+if MODE == 'export':
+    sys.path.insert(0, HERE); import exp3d
+    exp3d.run(os.environ.get('XOUT', os.path.join(HERE, 'web3d', 'data')), NF, cam, tgt)
+    raise SystemExit
 if MODE == 'render':
     sc.render.filepath = os.path.join(OUT, 'f_'); sc.render.use_overwrite = False; sc.render.use_placeholder = True
     bpy.ops.render.render(animation=True)

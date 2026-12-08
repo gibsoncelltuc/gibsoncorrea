@@ -52,6 +52,7 @@ def toon(name, col, shade=0.62, cool=True, spec=False, flat=False, rim=True, alp
     k = (name, col, shade, spec, flat, alpha, emit)
     if k in MATS: return MATS[k]
     m = bpy.data.materials.new(name); m.use_nodes = True
+    m['tcol'] = col; m['tshade'] = shade; m['tcool'] = int(cool); m['tspec'] = int(spec); m['tflat'] = int(flat); m['trim'] = int(rim); m['talpha'] = int(alpha); m['temit'] = emit
     nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
     out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = emit
     base = lin(hexc(col))
@@ -88,7 +89,7 @@ def toon(name, col, shade=0.62, cool=True, spec=False, flat=False, rim=True, alp
 _OL = {}
 def outline_mat(col='#1d1418'):
     if col in _OL: return _OL[col]
-    m = bpy.data.materials.new('outline'); m.use_nodes = True
+    m = bpy.data.materials.new('outline'); m.use_nodes = True; m['tcol'] = col; m['tout'] = 1
     n = m.node_tree.nodes; n.clear(); e = n.new('ShaderNodeEmission'); e.inputs['Color'].default_value = (*lin(hexc(col)), 1)
     o = n.new('ShaderNodeOutputMaterial'); m.node_tree.links.new(e.outputs[0], o.inputs[0]); m.use_backface_culling = True
     _OL[col] = m; return m
@@ -141,6 +142,7 @@ def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=Non
     if ol > 0:
         if not me.materials: me.materials.append(toon('x', '#ffffff'))
         me.materials.append(outline_mat(olcol))
+        o['ol'] = ol; o['olc'] = olcol
         m = o.modifiers.new('ol', 'SOLIDIFY'); m.thickness = ol; m.offset = 1; m.use_flip_normals = True
         m.material_offset = len(me.materials) - 1; m.use_rim = False
     if parent is not None:
@@ -369,7 +371,7 @@ class Ator:
         return None
 
     def bake(self, seed=1):
-        J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; RL = []; RZ = []; RX = []; RY = []; SC = []
+        J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; GZ = []; RL = []; RZ = []; RX = []; RY = []; SC = []
         EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
@@ -437,7 +439,7 @@ class Ator:
             if 0 <= ga < 30: hd[0] += 0.12 * math.sin(ga / 3.2) * math.exp(-ga / 7.0); hd[1] += 0.05 * math.sin(ga / 4.0) * math.exp(-ga / 8.0)
             hd[0] += 0.05 * flap * math.sin(f / 4.0); hd[2] += 0.025 * n2
             R['head'][-1] = tuple(hd)
-            RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
+            GZ.append(at[2]); RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
             bt, bh, eo, pz, sm, frn, op, oo = ev
             exname = d['expr'] if isinstance(d['expr'], str) else None
             if newseg and lastex is not None and exname != lastex: blinks.append(f + 2)   # pisca ao mudar de emocao
@@ -460,6 +462,7 @@ class Ator:
             for i in range(3): key(J[j], 'rotation_euler', i, series(lambda k, j=j, i=i: R[j][k][i], 0.0))
         for i in range(3): key(J['root'], 'location', i, series(lambda k, i=i: RL[k][i], HIDE[i]))
         key(J['root'], 'rotation_euler', 2, series(lambda k: RZ[k], 0.0))
+        J['root']['gz'] = 0.0; key(J['root'], '["gz"]', 0, series(lambda k: GZ[k], 0.0))
         key(J['root'], 'rotation_euler', 0, series(lambda k: RX[k], 0.0))
         key(J['root'], 'rotation_euler', 1, series(lambda k: RY[k], 0.0))
         for i in range(3): key(J['root'], 'scale', i, series(lambda k: SC[k], 1.0))
@@ -1029,6 +1032,7 @@ def sky_dome(center, R, top, bottom, name='sky', stars=False):
         ad = N.new('ShaderNodeMix'); ad.data_type = 'RGBA'; ad.blend_type = 'ADD'; ad.inputs['Factor'].default_value = 1.0
         Lk.new(tc.outputs['Generated'], vn.inputs['Vector']); Lk.new(vn.outputs['Distance'], rs.inputs[0])
         Lk.new(rp.outputs[0], ad.inputs[6]); Lk.new(rs.outputs[0], ad.inputs[7]); Lk.new(ad.outputs[2], em.inputs[0])
+    m['tsky'] = 1; m['tsky_top'] = top; m['tsky_bot'] = bottom; m['tstars'] = int(stars)
     Lk.new(em.outputs[0], ou.inputs[0]); o.data.materials.append(m); o.data.flip_normals()
     return o, em
 

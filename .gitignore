@@ -27,3 +27,6 @@ ferramenta-shorts/teste3d/segs_ep/
 ferramenta-shorts/teste3d/logs_ep/
 ferramenta-shorts/teste3d/render_ep.out
 ferramenta-shorts/teste3d/*.blend1
+ferramenta-shorts/teste3d/web3d/data/
+ferramenta-shorts/teste3d/frames_web/
+ferramenta-shorts/teste3d/web3d/lib

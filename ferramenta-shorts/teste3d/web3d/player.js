@@ -1,0 +1,275 @@
+// Player do episodio 3D: modelos vem do Blender (scene.glb); TODA a animacao e' avaliada aqui, em codigo, quadro a quadro
+// (curvas em tracks.bin). Sombreamento toon igual ao do Blender: luz -> tons em degrau, contorno em casca invertida, aro de luz.
+import * as THREE from './lib/three.module.js';
+import { GLTFLoader } from './lib/GLTFLoader.js';
+
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 540), H = +(P.get('h') || 960);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.sortObjects = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 3000); camera.up.set(0, 0, 1); scene.add(camera);
+const SUN = new THREE.DirectionalLight(0xffffff, 1); SUN.castShadow = true; SUN.shadow.mapSize.set(2048, 2048);
+SUN.shadow.bias = -0.0006; SUN.shadow.normalBias = 0.03; scene.add(SUN); scene.add(SUN.target);
+
+const G = {   // uniforms globais (luz, cor da cena)
+  sunDirV: { value: new THREE.Vector3(0, 0, 1) }, sunE: { value: 3 }, sunCol: { value: new THREE.Color(1, 1, 1) },
+  amb: { value: 0.19 }, gain: { value: new THREE.Vector3(1, 1, 1) }, sat: { value: 1 },
+  plPos: { value: [new THREE.Vector3(), new THREE.Vector3()] }, plCol: { value: [new THREE.Color(), new THREE.Color()] }, plE: { value: [0, 0] },
+  frame: { value: 0 },
+};
+const hex = (h) => new THREE.Color(h);  // r160: a cor em hex ja' entra convertida para linear
+const COMMON_V = `
+#include <common>
+#include <morphtarget_pars_vertex>
+uniform float uWaveH; uniform float frame;
+varying vec3 vN; varying vec3 vV;
+void main(){
+  #include <beginnormal_vertex>
+  #include <morphnormal_vertex>
+  #include <begin_vertex>
+  #include <morphtarget_vertex>
+  #ifdef OUTLINE
+    transformed += normalize(objectNormal) * uOl;
+  #endif
+  #ifdef WAVE
+    vec4 wp = modelMatrix * vec4(transformed, 1.0);
+    transformed.z += uWaveH * (0.6 * sin(wp.x * 0.9 + frame * 0.08) + 0.4 * sin(wp.y * 1.3 - frame * 0.06 + wp.x * 0.3));
+  #endif
+  vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
+  vN = normalize(normalMatrix * objectNormal); vV = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}`;
+const TOON_V = `
+#include <common>
+#include <morphtarget_pars_vertex>
+#include <shadowmap_pars_vertex>
+uniform float uWaveH; uniform float frame;
+varying vec3 vN; varying vec3 vV;
+void main(){
+  #include <beginnormal_vertex>
+  #include <morphnormal_vertex>
+  #include <defaultnormal_vertex>
+  #include <begin_vertex>
+  #include <morphtarget_vertex>
+  #ifdef WAVE
+    vec4 wp0 = modelMatrix * vec4(transformed, 1.0);
+    transformed.z += uWaveH * (0.6 * sin(wp0.x * 0.9 + frame * 0.08) + 0.4 * sin(wp0.y * 1.3 - frame * 0.06 + wp0.x * 0.3));
+  #endif
+  #include <worldpos_vertex>
+  #include <shadowmap_vertex>
+  vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
+  vN = normalize(transformedNormal); vV = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}`;
+const GRADE_F = `
+uniform vec3 gain; uniform float sat;
+vec3 l2s(vec3 c){ c = max(c, 0.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
+vec3 s2l(vec3 c){ c = max(c, 0.0); return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 rgb2hsv(vec3 c){ vec4 K = vec4(0.0, -1.0/3.0, 2.0/3.0, -1.0); vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+  vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r)); float d = q.x - min(q.w, q.y); return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + 1e-10)), d / (q.x + 1e-10), q.x); }
+vec3 hsv2rgb(vec3 c){ vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0/3.0, 1.0/3.0)) * 6.0 - 3.0); return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y); }
+vec3 grade(vec3 c){ c = s2l(l2s(c) * gain); vec3 h = rgb2hsv(max(c, 0.0)); h.y = clamp(h.y * sat, 0.0, 1.0); c = hsv2rgb(h);
+  return l2s(clamp(c, 0.0, 1.0)); }`;
+const TOON_F = `
+#include <common>
+#include <packing>
+#include <shadowmap_pars_fragment>
+uniform bool receiveShadow;
+uniform vec3 uBase; uniform vec3 uShadeC; uniform vec3 uHi; uniform float uSpec; uniform float uFlat; uniform float uRim; uniform float uA; uniform float uEmit;
+uniform vec3 sunDirV; uniform float sunE; uniform vec3 sunCol; uniform float amb;
+uniform vec3 plPos[2]; uniform vec3 plCol[2]; uniform float plE[2];
+varying vec3 vN; varying vec3 vV;
+${GRADE_F}
+void main(){
+  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+  vec3 c;
+  if (uFlat > 0.5) c = uBase;
+  else {
+    float shd = 1.0;
+    #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+      if (receiveShadow) shd = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
+    #endif
+    vec3 L = (sunCol * sunE * shd * max(dot(n, sunDirV), 0.0) / 3.14159) + vec3(amb);
+    for (int i = 0; i < 2; i++) { vec3 d = plPos[i] + vV; float r2 = max(dot(d, d), 0.05);
+      L += 0.8 * plCol[i] * plE[i] / (4.0 * 3.14159 * 3.14159 * r2) * max(dot(n, normalize(d)), 0.0); }
+    float bw = dot(L, vec3(0.2126, 0.7152, 0.0722));
+    c = bw < 0.42 ? uShadeC : ((uSpec > 0.5 && bw > 0.86) ? uHi : uBase);
+    if (uRim > 0.5) { float f; f = 1.0 - pow(abs(dot(n, normalize(vV))), 0.36); if (f >= 0.72) c += vec3(0.09, 0.09, 0.11); }
+  }
+  gl_FragColor = vec4(grade(c * uEmit), uA);
+}`;
+const OUT_F = `uniform vec3 uBase; uniform float uA; ${GRADE_F}
+void main(){ gl_FragColor = vec4(grade(uBase), uA); }`;
+
+
+const SKY_V = `varying vec3 vP; varying vec3 vG; uniform vec3 bmin; uniform vec3 bsz;
+void main(){ vP = position; vG = (position - bmin) / bsz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const SKY_F = `uniform vec3 uTop; uniform vec3 uBot; uniform float uStars; varying vec3 vP; varying vec3 vG;
+${GRADE_F}
+vec3 h3(vec3 p){ p = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6))); return fract(sin(p) * 43758.5453); }
+void main(){
+  float t = clamp(-normalize(vP).z / 0.4, 0.0, 1.0); vec3 c = mix(uBot, uTop, t);
+  if (uStars > 0.5) { vec3 q = vG * 180.0; vec3 i = floor(q); float d = 9.0;
+    for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 g = vec3(x, y, z); d = min(d, length(g + h3(i + g) - fract(q))); }
+    c += vec3(clamp(1.0 - d / 0.035, 0.0, 1.0)); }
+  gl_FragColor = vec4(grade(c), 1.0);
+}`;
+function skyMat(x, geo) {
+  geo.computeBoundingBox(); const bb = geo.boundingBox; const sz = bb.max.clone().sub(bb.min);
+  return new THREE.ShaderMaterial({ uniforms: { ...G, uTop: { value: hex(x.tsky_top) }, uBot: { value: hex(x.tsky_bot) }, uStars: { value: x.tstars ? 1 : 0 },
+    bmin: { value: bb.min.clone() }, bsz: { value: sz } }, vertexShader: SKY_V, fragmentShader: SKY_F, side: THREE.DoubleSide, depthWrite: true });
+}
+function toonMat(x, alpha) {
+  const base = hex(x.tcol || '#888888'); const sh = base.clone().multiplyScalar(x.tshade ?? 0.62);
+  if (x.tcool ?? 1) { sh.r *= 0.88; sh.g *= 0.93; sh.b = Math.min(1, sh.b * 1.12 + 0.025); }
+  const hi = new THREE.Color(Math.min(1, base.r * 1.45 + 0.16), Math.min(1, base.g * 1.45 + 0.16), Math.min(1, base.b * 1.45 + 0.16));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), ...G, uWaveH: { value: 0 }, uBase: { value: base }, uShadeC: { value: sh }, uHi: { value: hi }, uSpec: { value: x.tspec ? 1 : 0 },
+      uFlat: { value: x.tflat ? 1 : 0 }, uRim: { value: (x.trim ?? 1) ? 1 : 0 }, uA: { value: 1 }, uEmit: { value: x.temit ?? 1 } },
+    vertexShader: TOON_V, fragmentShader: TOON_F, lights: true, side: THREE.DoubleSide, transparent: !!alpha, depthWrite: !alpha,
+  });
+  return m;
+}
+function outlineMat(col, ol) {
+  return new THREE.ShaderMaterial({ uniforms: { ...G, uWaveH: { value: 0 }, uBase: { value: hex(col || '#1d1418') }, uA: { value: 1 }, uOl: { value: ol } },
+    vertexShader: COMMON_V.replace('uniform float uWaveH;', 'uniform float uWaveH; uniform float uOl;'), fragmentShader: OUT_F, side: THREE.BackSide, defines: { OUTLINE: 1 } });
+}
+
+// ---------- curvas
+let META, BIN, CURV = [];
+function evalCurve(cv, f) {
+  const n = cv.c, co = cv.co, it = cv.it;
+  if (f <= co[0]) return co[1];
+  if (f >= co[2 * (n - 1)]) return co[2 * (n - 1) + 1];
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (co[2 * m] <= f) lo = m; else hi = m; }
+  if (it[lo] === 0) return co[2 * lo + 1];
+  const x0 = co[2 * lo], x1 = co[2 * hi], t = (f - x0) / (x1 - x0);
+  return co[2 * lo + 1] + (co[2 * hi + 1] - co[2 * lo + 1]) * t;
+}
+
+const NODES = {}; const ALPHA = {}; const WAVE = []; const ROOTS = []; const BILL = [];
+async function load() {
+  const base = 'data/';
+  META = await (await fetch(base + 'tracks.json')).json();
+  BIN = await (await fetch(base + 'tracks.bin')).arrayBuffer();
+  const gl = await new GLTFLoader().loadAsync(base + 'scene.glb');
+  const root = gl.scene; scene.add(root);
+  root.traverse((o) => { if (o.name) NODES[o.name] = o; });
+  // quem tem transparencia animada ganha material proprio
+  const alphaObj = new Set(META.curves.filter(c => c.k === 'obj' && c.p === 'color' && c.i === 3).map(c => c.n));
+  const cache = {};
+  const special = (name) => { const u = NODES[name].userData || {}; return !!(u.ol || u.wave || alphaObj.has(name)); };
+  const meshesOf = (node, name) => node.isMesh ? [node] : (special(name) ? node.children.filter(c => c.isMesh) : []);
+  const ORDER = Object.keys(NODES).sort((a, b) => special(b) - special(a));
+  root.traverse((o) => { if (o.isMesh) o.userData.__m = true; });
+  for (const name of ORDER) {
+    const node = NODES[name]; const ud = node.userData || {};
+    const ms = meshesOf(node, name); if (!ms.length || ms[0].userData.__done) continue;
+    const isA = alphaObj.has(name);
+    for (const m of ms) {
+      if (m.userData.__done) continue; m.userData.__done = true;
+      const x = (m.material && m.material.userData) || {};
+      if (x.tout) { m.visible = false; continue; }   // slot do contorno do Blender: o contorno e' desenhado aqui
+      let mat;
+      if (x.tsky) { m.material = skyMat(x, m.geometry); continue; }
+      if (isA || ud.wave) mat = toonMat(x, isA || x.talpha);
+      else { const k = JSON.stringify(x); mat = cache[k] || (cache[k] = toonMat(x, x.talpha)); }
+      if (ud.wave) { mat.defines = { WAVE: 1 }; WAVE.push(mat); }
+      let isChar = false; for (let q = m; q; q = q.parent) if (/root$/.test(q.name || '')) { isChar = true; break; }
+      m.material = mat; m.frustumCulled = true; m.receiveShadow = !isChar; m.castShadow = !(isA || x.talpha || /^rain\d+$/.test(name));
+      if (isA) (ALPHA[name] = ALPHA[name] || []).push(mat);
+      if (ud.ol && !x.talpha) {
+        const om = outlineMat(ud.olc, ud.ol); const o2 = new THREE.Mesh(m.geometry, om);
+        o2.morphTargetInfluences = m.morphTargetInfluences; o2.morphTargetDictionary = m.morphTargetDictionary;
+        m.add(o2); if (isA) ALPHA[name].push(om);
+      }
+    }
+  }
+  for (const name in NODES) { const n = NODES[name]; n.rotation.setFromQuaternion(n.quaternion, 'ZYX'); n.rotation.order = 'ZYX'; }
+  for (const name in NODES) { const s0 = (NODES[name].userData || {}).s0; if (s0) NODES[name].scale.set(...s0); }
+  // chuva presa a camera
+  for (const name in NODES) if (/^rain\d+$/.test(name)) camera.add(NODES[name]);
+  for (const name in NODES) if ((NODES[name].userData || {}).bill) BILL.push(NODES[name]);
+  // curvas
+  for (const c of META.curves) {
+    const co = new Float32Array(BIN, c.o, 2 * c.c); const it = new Uint8Array(BIN, c.o + 8 * c.c, c.c);
+    const cv = { ...c, co, it, node: NODES[c.n] };
+    if (c.k === 'obj' && !cv.node && c.n !== META.cam) continue;
+    CURV.push(cv);
+  }
+  // sombra de contato (disco escuro sob cada personagem)
+  const sm = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false });
+  for (const c of CURV) if (c.k === 'obj' && c.p === '["gz"]') {
+    const d = new THREE.Mesh(new THREE.CircleGeometry(0.32, 24), sm); d.renderOrder = 1; scene.add(d); ROOTS.push({ node: c.node, cv: c, disc: d });
+  }
+  const wc = META.world.map(v => v * META.world_strength);
+  scene.background = new THREE.Color(...wc);
+  { let no = 0, nol = 0; for (const name in NODES) { const u = NODES[name].userData || {}; if (u.ol) nol++; } scene.traverse(o => { if (o.material && o.material.defines && o.material.defines.OUTLINE) no++; }); console.log('OUTLINES', nol, no); }
+  window.ready = true;
+}
+
+const tmpV = new THREE.Vector3();
+const camPos = new THREE.Vector3(), tgtPos = new THREE.Vector3();
+window.renderFrame = (f) => {
+  G.frame.value = f; let lens = META.lens; const gain = [1, 1, 1]; let sat = 1; const LE = {};
+  for (const n in ALPHA) for (const m of ALPHA[n]) m.uniforms.uA.value = 1;
+  for (const cv of CURV) {
+    const v = evalCurve(cv, f); const n = cv.node;
+    if (cv.k === 'obj') {
+      if (cv.n === META.cam) { camPos.setComponent(cv.i, v); continue; }
+      if (cv.p === 'location') n.position.setComponent(cv.i, v);
+      else if (cv.p === 'rotation_euler') n.rotation[['x', 'y', 'z'][cv.i]] = v;
+      else if (cv.p === 'scale') n.scale.setComponent(cv.i, v);
+      else if (cv.p === 'color' && cv.i === 3) { for (const m of ALPHA[cv.n] || []) m.uniforms.uA.value = v; }
+      else if (cv.p === '["gz"]') cv.gz = v;
+      else if (cv.p.startsWith('modifiers["wave"]')) for (const m of WAVE) m.uniforms.uWaveH.value = v;
+    } else if (cv.k === 'shape') {
+      const key = cv.p.match(/"(.+)"/)[1];
+      n.traverse((o) => { if (o.morphTargetDictionary && key in o.morphTargetDictionary) o.morphTargetInfluences[o.morphTargetDictionary[key]] = v; });
+    } else if (cv.k === 'camdata') lens = v;
+    else if (cv.k === 'light') LE[cv.n] = v;
+    else if (cv.k === 'comp') { if (cv.p.includes('gain')) gain[cv.i] = v; else sat = v; }
+  }
+  for (const name in NODES) { const n = NODES[name]; n.visible = !(Math.abs(n.scale.x) < 1e-4 || Math.abs(n.scale.y) < 1e-4 || Math.abs(n.scale.z) < 1e-4); }
+  // camera
+  tgtPos.copy(NODES[META.tgt].position);
+  camera.position.copy(camPos); camera.lookAt(tgtPos); camera.updateMatrixWorld(true);
+  camera.fov = 2 * Math.atan(META.sensor / 2 / lens) * 180 / Math.PI; camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(); for (const b of BILL) b.quaternion.copy(camera.quaternion);
+  { const sl = META.lights.find(l => l.type === 'SUN'); if (sl) {
+    const d = new THREE.Vector3(...sl.dir).normalize(); const dist = camPos.distanceTo(tgtPos); const R = +(P.get("sr") || 0) || Math.min(70, Math.max(12, dist * 1.3 + 8));
+    const c = tgtPos.clone().addScaledVector(camPos.clone().sub(tgtPos).normalize(), -R * 0.35);   // centro um pouco alem do alvo
+    SUN.target.position.copy(c); SUN.position.copy(c).addScaledVector(d, -150); SUN.target.updateMatrixWorld();
+    const sc = SUN.shadow.camera; sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 1; sc.far = 400; sc.up.set(0, 0, 1); sc.updateProjectionMatrix(); } }
+  scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+  // luzes (em espaco de camera)
+  let pi = 0;
+  for (const l of META.lights) {
+    const e = LE[l.name] ?? l.energy;
+    if (l.type === 'SUN') { G.sunDirV.value.set(-l.dir[0], -l.dir[1], -l.dir[2]).transformDirection(camera.matrixWorldInverse); G.sunE.value = e; G.sunCol.value.setRGB(...l.color); }
+    else if (pi < 2) { G.plPos.value[pi].set(...l.pos).applyMatrix4(camera.matrixWorldInverse); G.plCol.value[pi].setRGB(...l.color); G.plE.value[pi] = e; pi++; }
+  }
+  G.gain.value.set(...gain); G.sat.value = sat;
+  { const sr = x => { x = Math.max(0, x); return x < 0.0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; };
+    const c = new THREE.Color(...META.world.map((v, i) => Math.min(1, sr(v * META.world_strength) * gain[i]))); const hsl = {}; c.getHSL(hsl);
+    c.setHSL(hsl.h, hsl.s * sat, hsl.l); scene.background.setRGB(c.r, c.g, c.b, THREE.LinearSRGBColorSpace); }
+  for (const r of ROOTS) {
+    const vis = r.node.visible && r.node.parent && r.node.parent.visible !== false;
+    r.disc.visible = vis; if (!vis) continue;
+    r.node.getWorldPosition(tmpV); const h = Math.max(0, tmpV.z - (r.cv.gz ?? 0));
+    r.disc.position.set(tmpV.x, tmpV.y, (r.cv.gz ?? 0) + 0.012); const s = Math.max(0.3, 1 - h * 0.35) * Math.abs(r.node.scale.x); r.disc.scale.set(s, s, s);
+  }
+  renderer.render(scene, camera);
+};
+window.getFrameDataURL = (q) => renderer.domElement.toDataURL('image/jpeg', q);
+load().catch((e) => { console.log('ERRO ' + e.stack); window.err = String(e); });
+window.pick = (x, y) => { const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(2 * x / W - 1, 1 - 2 * y / H), camera);
+  return rc.intersectObjects(scene.children, true).filter(h => h.object.visible).slice(0, 4).map(h => { let o = h.object, s = []; while (o && s.length < 4) { s.push(o.name || '?'); o = o.parent; } return s.join('<') + ' d=' + h.distance.toFixed(2); }); };
+
+window.dbg = () => ({ gain: G.gain.value.toArray(), sat: G.sat.value, sunE: G.sunE.value, plE: G.plE.value });
+window.dbg2 = () => { const out = {}; for (const n of ['sky_hs', 'sky_st', 'sky_h', 'sky_hd']) { const o = NODES[n]; if (!o) continue; let m = o.isMesh ? o : o.children[0]; m.geometry.computeBoundingBox();
+  out[n] = { pos: o.position.toArray().map(v => +v.toFixed(1)), sc: o.scale.toArray(), bb: [m.geometry.boundingBox.min.toArray().map(v => +v.toFixed(1)), m.geometry.boundingBox.max.toArray().map(v => +v.toFixed(1))], top: m.material.uniforms && m.material.uniforms.uTop.value.toArray(), vis: o.visible }; } return out; };
