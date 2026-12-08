@@ -117,6 +117,12 @@ for (const e of ENT) {
 const escolhidas = resultados.map((x) => ({ ...x, m: x.peds.map((p) => medir(p.map((o) => o.r))), tr: medir(x.peds.slice(0, 3).flat().map((o) => o.r)) }))
   .filter((x) => x.m.slice(0, 3).every((m) => m.ops >= 6 && m.lucro > 0) && x.tr.acerto >= 0.45)
   .sort((a, b) => Math.min(...b.m.slice(0, 3).map((m) => m.esp)) - Math.min(...a.m.slice(0, 3).map((m) => m.esp)));
+// referência quando nada passa: as mais constantes (pedaços com lucro, depois lucro total), 5+ operações por pedaço
+const todas = resultados.map((x) => ({ ...x, m: x.peds.map((p) => medir(p.map((o) => o.r))), tr: medir(x.peds.slice(0, 3).flat().map((o) => o.r)) }));
+const constantes = todas.filter((x) => x.m.every((m) => m.ops >= 5)).map((x) => ({ ...x, pos: x.m.filter((m) => m.lucro > 0).length, tot: medir(x.peds.flat().map((o) => o.r)) }))
+  .sort((a, b) => b.pos - a.pos || b.tot.lucro - a.tot.lucro);
+const porPos = [0, 1, 2, 3, 4].map((k) => constantes.filter((x) => x.pos === k).length);
+const altoAcerto = constantes.filter((x) => x.tot.acerto >= 0.45).sort((a, b) => b.tot.lucro - a.tot.lucro);
 const passaram = escolhidas.filter((x) => x.m[3].ops >= 5 && x.m[3].lucro > 0);
 
 // ---------- gestão de banca: mesma regra, banca de 2 SOL, tamanho pela banca, pausa e limite de perda ----------
@@ -145,7 +151,12 @@ const L = ['# Padrão antigo evoluído: acerto, risco-retorno e gestão de banca
   `Passaram na escolha: **${escolhidas.length}**. Também lucraram na prova cega: **${passaram.length}**.`, '',
   '| Regra | ' + PED.join(' | ') + ' | Ganho médio / perda média |', '|---|---|---|---|---|---|',
   ...escolhidas.slice(0, 20).map((x) => { const t = medir(x.peds.flat().map((o) => o.r)); return `| ${x.k} | ${x.m.map((m, i) => i === 3 ? `**${cel(m)}**` : cel(m)).join(' | ')} | +${br(t.ganhoMedio * 100, 1)}% / ${br(t.perdaMedia * 100, 1)}% |`; }), ''];
-const alvo = (passaram[0] || escolhidas[0]);
+L.push(`Com 5+ operações em cada pedaço: ${constantes.length} variações. Quantas lucraram em 4, 3, 2, 1 e 0 pedaços: ${porPos.slice().reverse().join(', ')}.`, '',
+  '### As mais constantes', '', '| Regra | ' + PED.join(' | ') + ' | Total: acerto / lucro / ganho médio / perda média |', '|---|---|---|---|---|---|',
+  ...constantes.slice(0, 12).map((x) => `| ${x.k} | ${x.m.map(cel).join(' | ')} | ${br(x.tot.acerto * 100, 0)}% / ${x.tot.lucro >= 0 ? '+' : ''}${br(x.tot.lucro, 3)} SOL / +${br(x.tot.ganhoMedio * 100, 1)}% / ${br(x.tot.perdaMedia * 100, 1)}% |`), '',
+  `### Acerto de 45% ou mais no total (${altoAcerto.length} variações): as de maior lucro`, '', '| Regra | ' + PED.join(' | ') + ' | Total: acerto / lucro |', '|---|---|---|---|---|---|',
+  ...altoAcerto.slice(0, 8).map((x) => `| ${x.k} | ${x.m.map(cel).join(' | ')} | ${br(x.tot.acerto * 100, 0)}% / ${x.tot.lucro >= 0 ? '+' : ''}${br(x.tot.lucro, 3)} SOL |`), '');
+const alvo = (passaram[0] || constantes[0]);
 if (alvo) {
   const ops = alvo.peds.flat();
   const bs = [banca(ops, '0,1 SOL fixo, sem regras', 0, false, 0), banca(ops, '5% da banca', 0.05, false, 0), banca(ops, '5% da banca + pausa de 10 min após 3 perdas', 0.05, true, 0),

@@ -97,7 +97,9 @@ export interface Estilo {
   alvo: number; stop: number; tempoS: number; protege: number; // saída (protege: devolve no máximo isso do pico; 0 = desligado)
   notaMin: number; mcapMin: number; mcapMax: number; idadeMaxMin: number;
   tempMin: Temperatura; // só opera moeda com pelo menos essa temperatura
-  propCompras?: number; devMax?: number; // filtros extras: compras ≥ fração dos negócios dos últimos 20 s; criador com no máximo essa fração das moedas
+  propCompras?: number; devMax?: number; fluxoMin?: number; baleiaMax?: number; // fluxo líquido mínimo em 20 s (SOL); maior compra até essa fração do volume comprado
+  parcial?: boolean; fracBanca?: number; perdaDiaFrac?: number; // vende metade no alvo e deixa o resto correr; tamanho = fração da banca; para no dia se perder essa fração
+  // filtros extras: compras ≥ fração dos negócios dos últimos 20 s; criador com no máximo essa fração das moedas
 }
 // Regras escolhidas no teste com 505 mil negócios reais (RELATORIO_SCALP_TESTE.md): só as que deram lucro no treino E na validação.
 // "Momento" (comprar o que está subindo) perdeu em 89% das regras e fica só como conta de comparação.
@@ -105,11 +107,11 @@ export const ESTILOS: Estilo[] = [
   { id: 'recuo', nome: 'Recuo rápido', desc: 'compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.10, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'recuolongo', nome: 'Recuo longo', desc: 'mesma entrada do recuo, deixa correr; alvo +40%, stop −20%, até 3 min (instável nos testes)', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.40, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'cedo', nome: 'Nascimento', desc: 'entra no primeiro minuto e meio de projeto aprovado com 8+ compradores; alvo +5%, stop −20%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 90, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.05, stop: 0.20, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio' },
-  { id: 'cedo2', nome: 'Nascimento melhorado', desc: 'formato antigo afinado na gravação antiga (47–63% de acerto lá): primeiros 30 s, 8+ compradores, compras ≥60% dos negócios dos últimos 20 s, criador com até 10%; alvo +8%, stop −30%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 30, janelaS: 20, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.08, stop: 0.30, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio', propCompras: 0.6, devMax: 0.1 },
+  { id: 'cedo2', nome: 'Nascimento evoluído', desc: 'primeiros 30 s, 5+ compradores, entrada líquida de 2+ SOL em 20 s, nenhuma compra maior que 30% do volume; vende metade a +8% e deixa o resto correr com stop no zero (até 3 min); stop −30%; 5% da banca por operação, para no dia se perder 15%. Na gravação: lucro em 3 de 4 pedaços, 31% de acerto, ganho médio +77%, perda média −14%', tipo: 'cedo', compradores: 5, idadeMaxS: 30, janelaS: 20, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.08, stop: 0.30, tempoS: 60, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio', fluxoMin: 2, baleiaMax: 0.3, parcial: true, fracBanca: 0.05, perdaDiaFrac: 0.15 },
   { id: 'hype', nome: 'Hype (radar diário)', desc: 'só moedas quentes ou mornas do radar diário, já na DEX com liquidez: compra o recuo de 6% a 14% do topo dos últimos 15 min quando as compras voltam a vencer as vendas; alvo +6%, stop −7%, até 15 min', tipo: 'hype', queda: 0.06, janelaS: 900, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.06, stop: 0.07, tempoS: 900, protege: 0, notaMin: 0, mcapMin: 0, mcapMax: Infinity, idadeMaxMin: Infinity, tempMin: 'morno' },
   { id: 'momento', nome: 'Momento (comparação)', desc: 'compra o que está disparando; perdeu nos testes, fica só para comparar', tipo: 'momento', janelaS: 40, minCompras: 15, minEntradaSol: 4, subidaMin: 0.08, subidaMax: 0.45, alvo: 0.15, stop: 0.08, tempoS: 180, protege: 0.07, notaMin: 55, mcapMin: 40, mcapMax: 450, idadeMaxMin: 120, tempMin: 'morno' },
 ];
-export interface Posicao { mint: string; simbolo: string; estilo: string; t0: number; solIn: number; tokens: number; precoIn: number; picoRes: number; motivoIn: string; real?: boolean; assinaturas?: string[] }
+export interface Posicao { mint: string; simbolo: string; estilo: string; t0: number; solIn: number; tokens: number; tokens0?: number; recebido?: number; metade?: boolean; precoIn: number; picoRes: number; motivoIn: string; real?: boolean; assinaturas?: string[] }
 export interface Fechada extends Posicao { t1: number; solOut: number; lucroSol: number; lucroUsd: number; motivo: string }
 export interface Conta { estilo: string; inicialSol: number; saldoSol: number; abertas: Posicao[]; fechadas: Fechada[] }
 export interface Config { tamanhoSol: number; maxAbertas: number; contaDemoSol: number; real: boolean; estiloReal: string; perdaMaxDiaSol: number; maxOpsHora: number }
@@ -311,6 +313,8 @@ export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(),
     if ((agora - m.nasceu) / 1000 > e.idadeMaxS!) return nao('sinal', 'passou da hora');
     if (gente < e.compradores!) return nao('sinal', 'pouca gente');
     if (e.devMax != null && (m.devPct == null || m.devPct > e.devMax)) return nao('sinal', 'criador com moedas demais');
+    if (e.fluxoMin != null) { const fl = m.negocios.filter((n) => n.t >= agora - 20000).reduce((a, n) => a + (n.compra ? n.sol : -n.sol), 0); if (fl < e.fluxoMin) return nao('sinal', `entrada líquida de ${fl.toFixed(1)} SOL em 20 s (quer ${e.fluxoMin})`); }
+    if (e.baleiaMax) { const cs = m.negocios.filter((n) => n.compra); const vol = cs.reduce((a, n) => a + n.sol, 0), maior = Math.max(0, ...cs.map((n) => n.sol)); if (maior > vol * e.baleiaMax) return nao('sinal', `uma compra é ${Math.round(maior / vol * 100)}% do volume (baleia)`); }
     if (e.propCompras) { const l = m.negocios.filter((n) => n.t >= agora - 20000); const c = l.filter((n) => n.compra).length; if (!l.length || c / l.length < e.propCompras) return nao('sinal', `compras só ${l.length ? Math.round(c / l.length * 100) : 0}% dos negócios em 20 s`); }
     motivo = `${Math.round((agora - m.nasceu) / 1000)} s de vida, ${gente} carteiras, mercado ${fx.temp}`;
   } else {
@@ -370,6 +374,15 @@ export function tokensCompra(m: Moeda, sol: number, solUsd: number): number {
 }
 
 export function deveSair(p: Posicao, m: Moeda, e: Estilo, solUsd: number, agora = Date.now()): string | null {
+  if (e.parcial) { // vende metade no alvo; o resto corre com stop no zero e 3× o tempo
+    const cheio = valorVenda(m, p.tokens0 || p.tokens, solUsd) / p.solIn - 1;
+    p.picoRes = Math.max(p.picoRes, cheio);
+    if (m.devVendeu) return 'criador vendeu';
+    if (!p.metade) { if (cheio >= e.alvo) return 'parcial'; if (cheio <= -e.stop) return 'stop'; if ((agora - p.t0) / 1000 >= e.tempoS) return 'tempo'; return null; }
+    if (cheio <= 0.005) return 'stop no zero';
+    if ((agora - p.t0) / 1000 >= e.tempoS * 3) return 'tempo';
+    return null;
+  }
   const res = valorVenda(m, p.tokens, solUsd) / p.solIn - 1;
   p.picoRes = Math.max(p.picoRes, res);
   if (m.devVendeu) return 'criador vendeu';

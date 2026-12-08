@@ -11,7 +11,8 @@ const nova = (): Moeda => ({ mint: 'M1', nome: 'Teste', simbolo: 'TST', nasceu: 
 // curva da pump.fun: k constante; compra de x SOL move as reservas
 let vS = 30, vT = 1_073_000_000;
 const neg = (m: Moeda, t: number, quem: string, compra: boolean, sol: number) => { const k = vS * vT; if (compra) { vS += sol; } else { vS -= sol; } const antes = vT; vT = k / vS; aplicarNegocio(m, t, quem, compra, sol, Math.abs(antes - vT), vS, vT, 60); };
-const [recuo, , cedo, momento] = ESTILOS;
+const est = (id: string) => ESTILOS.find((e) => e.id === id)!;
+const recuo = est('recuo'), cedo = est('cedo'), momento = est('momento');
 
 { // cedo: 8 compradores nos primeiros segundos passa por todas as etapas
   vS = 30; vT = 1_073_000_000; const m = nova();

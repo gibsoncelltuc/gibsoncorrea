@@ -274,7 +274,8 @@ export class Motor {
         const m = this.moedas.get(p.mint);
         if (!m) { if (agora - p.t0 > 300000) await this.fecharOrfa(c, p); continue; }
         const motivo = deveSair(p, m, this.estilo(p.estilo), this.solUsd, agora) || (agora - (m.amostras[m.amostras.length - 1]?.t || agora) > 90000 ? 'sem dados há 90 s' : null);
-        if (motivo) await this.fechar(c, p, m, motivo);
+        if (motivo === 'parcial') await this.venderMetade(c, p, m);
+        else if (motivo) await this.fechar(c, p, m, motivo);
       }
     }
     // 2) entradas pendentes (preço da amostra SEGUINTE à decisão: sem olhar o futuro e com o atraso real)
@@ -298,11 +299,12 @@ export class Motor {
         for (const m of cands) {
           if (c.abertas.length + this.pendentes.filter((x) => x.real === real && (real || x.estilo === e.id)).length >= this.cfg.maxAbertas) break;
           if (c.abertas.some((p) => p.mint === m.mint) || this.pendentes.some((x) => x.mint === m.mint && x.estilo === e.id && x.real === real)) continue;
-          if (!real && c.saldoSol < this.cfg.tamanhoSol) break;
+          if (!real && c.saldoSol < (e.fracBanca ? 0.02 : this.cfg.tamanhoSol)) break;
           if (c.fechadas.some((f) => f.mint === m.mint && agora - f.t1 < 300000)) continue; // não volta na mesma moeda por 5 min
           // auditoria de risco (poder de veto): 3 perdas seguidas nesta conta = 10 min parada
           const ult = c.fechadas.slice(0, 3);
           if (ult.length === 3 && ult.every((f) => f.lucroSol < 0) && agora - ult[0].t1 < 600000) break;
+          if (!real && e.perdaDiaFrac && -c.fechadas.filter((f) => agora - f.t1 < 86400000).reduce((s, f) => s + f.lucroSol, 0) >= c.inicialSol * e.perdaDiaFrac) break; // limite de perda do dia
           const d = decidir(m, e, this.solUsd, agora, this.cfg.tamanhoSol);
           if (e.id === ESTILOS[0].id || (e.tipo === 'hype' && m.radar)) m.veto = d.ok ? '' : `${d.etapa}: ${d.motivo}`;
           if (d.ok) this.pendentes.push({ mint: m.mint, estilo: e.id, t: agora, motivo: d.motivo, real });
@@ -312,7 +314,8 @@ export class Motor {
   }
 
   private async abrir(c: Conta, m: Moeda, estilo: string, motivo: string, real: boolean) {
-    const sol = this.cfg.tamanhoSol;
+    const fr = this.estilo(estilo).fracBanca;
+    const sol = !real && fr ? Math.max(0.02, +(c.saldoSol * fr).toFixed(4)) : this.cfg.tamanhoSol; // demo: fração da banca
     let tokens = tokensCompra(m, sol, this.solUsd), assinaturas: string[] | undefined, solIn = sol;
     if (real) {
       const hora = Date.now() - 3600000;
@@ -327,18 +330,29 @@ export class Motor {
         return;
       }
     } else c.saldoSol -= sol;
-    const p: Posicao = { mint: m.mint, simbolo: m.simbolo, estilo, t0: Date.now(), solIn, tokens, precoIn: m.preco, picoRes: 0, motivoIn: motivo, real, assinaturas };
+    const p: Posicao = { mint: m.mint, simbolo: m.simbolo, estilo, t0: Date.now(), solIn, tokens, tokens0: tokens, precoIn: m.preco, picoRes: 0, motivoIn: motivo, real, assinaturas };
     c.abertas.push(p);
     this.ev('entrou', `${real ? 'REAL ' : ''}${this.estilo(estilo).nome}: comprou ${m.simbolo} com ${sol} SOL · ${motivo}`, m.mint);
     this.mudou();
   }
 
-  private async fechar(c: Conta, p: Posicao, m: Moeda, motivo: string) {
-    let solOut = Math.max(0, valorVenda(m, p.tokens, this.solUsd));
+  private async venderMetade(c: Conta, p: Posicao, m: Moeda) {
+    const metade = p.tokens / 2;
+    let sol = Math.max(0, valorVenda(m, metade, this.solUsd));
     if (p.real) {
-      try { const r = await this.o.executor!.vender(m.mint, p.tokens); solOut = r.sol; p.assinaturas = [...(p.assinaturas || []), r.assinatura]; }
+      try { const r = await this.o.executor!.vender(m.mint, metade); sol = r.sol; p.assinaturas = [...(p.assinaturas || []), r.assinatura]; }
+      catch (e) { this.ev('erro', `venda parcial de ${m.simbolo} falhou (${(e as Error).message})`, m.mint); return; }
+    } else c.saldoSol += sol;
+    p.tokens -= metade; p.recebido = (p.recebido || 0) + sol; p.metade = true;
+    this.ev('saiu', `${this.estilo(p.estilo).nome}: vendeu metade de ${p.simbolo} no alvo (+${((sol * 2 / p.solIn - 1) * 100).toFixed(1)}%); o resto corre com stop no zero`, m.mint);
+    this.mudou();
+  }
+  private async fechar(c: Conta, p: Posicao, m: Moeda, motivo: string) {
+    let solOut = Math.max(0, valorVenda(m, p.tokens, this.solUsd)) + (p.recebido || 0);
+    if (p.real) {
+      try { const r = await this.o.executor!.vender(m.mint, p.tokens); solOut = r.sol + (p.recebido || 0); p.assinaturas = [...(p.assinaturas || []), r.assinatura]; }
       catch (e) { this.ev('erro', `venda real de ${m.simbolo} falhou (${(e as Error).message}); tento de novo no próximo ciclo`, m.mint); return; }
-    } else c.saldoSol += solOut;
+    } else c.saldoSol += solOut - (p.recebido || 0);
     c.abertas.splice(c.abertas.indexOf(p), 1);
     const lucroSol = solOut - p.solIn;
     const f: Fechada = { ...p, t1: Date.now(), solOut, lucroSol, lucroUsd: lucroSol * this.solUsd, motivo };
@@ -362,6 +376,7 @@ export class Motor {
       c.saldoSol += solOut;
     }
     c.abertas.splice(c.abertas.indexOf(p), 1);
+    solOut += p.recebido || 0;
     const lucroSol = solOut - p.solIn;
     c.fechadas.unshift({ ...p, t1: Date.now(), solOut, lucroSol, lucroUsd: lucroSol * this.solUsd, motivo: 'robô ficou desligado' }); c.fechadas = c.fechadas.slice(0, 500);
     this.ev('saiu', `${this.estilo(p.estilo).nome}: fechou ${p.simbolo} (robô ficou desligado) ${lucroSol >= 0 ? '+' : ''}${(lucroSol / p.solIn * 100).toFixed(1)}%`, p.mint);
