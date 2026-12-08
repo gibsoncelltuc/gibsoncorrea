@@ -31,7 +31,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + '\n'.join(lines) + '\n'
 open(os.path.join(H, 'legenda.ass'), 'w').write(ass)
 out = os.path.join(H, 'teste3d_E_SE.mp4')
-cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', os.path.join(H, 'frames', 'f_%04d.jpg'), '-i', os.path.join(S, 'work', 'mix_raw.wav'),
+cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-start_number', '0', '-i', os.path.join(H, 'frames', 'f_%04d.jpg'), '-i', os.path.join(S, 'work', 'mix_raw.wav'),
        '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,ass=' + os.path.join(H, 'legenda.ass'),
        '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', out]
 subprocess.run(cmd, check=True); print('OK', out)
