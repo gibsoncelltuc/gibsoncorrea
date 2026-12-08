@@ -197,7 +197,7 @@ def expv(a, b=None, t=0.0):
 
 class Ator:
     def __init__(self, P, cfg):
-        self.P = P; self.cfg = cfg; self.segs = []; self.J = {}; self.parts = {}
+        self.P = P; self.cfg = cfg; self.segs = []; self.J = {}; self.parts = {}; self.peso = None   # peso(f) -> 0..1 (argolas no corpo)
         self._build(cfg)
 
     def _build(self, cfg):
@@ -208,7 +208,7 @@ class Ator:
         iris = toon(P + 'iris', cfg.get('iris', '#6b4226'), shade=0.8)
         mouthm = toon('mouth', '#6e1d2a', shade=0.8); tong = toon('tongue', '#e2737e', shade=0.8)
         hi = toon('hi', '#ffffff', flat=True); blush = toon('blush', '#f4a3a0', flat=True)
-        metal = toon('metal', '#565a63', shade=0.5, spec=True); sk_d = toon(P + 'skin_d', cfg['skin'], shade=0.75)
+        metal = toon('metal', '#7d8592', shade=0.5, spec=True); sk_d = toon(P + 'skin_d', cfg['skin'], shade=0.75)
         browm = toon(P + 'brow', cfg.get('brow', cfg['hair']), shade=0.7)
         J['root'] = empty(P + 'root', (0, 0, 0))
         J['hips'] = empty(P + 'hips', (0, 0, 0.92), J['root'])
@@ -331,8 +331,8 @@ class Ator:
             make('sphere', (fx + 0.048 * X, -0.03, 0.055), (0.022, 0.07, 0.011), rot=(0.25, 0, 0), mat=white, parent=A, segs=12)
             make('torus:0.3', (fx, 0.0, 0.128), (0.06, 0.06, 0.05), mat=shoe, ol=0.006, parent=A, segs=16)
             if cfg.get('argolas'):
-                rings['w' + s] = make('torus:0.42', (0.245 * X, 0, 0.855), (0.07, 0.07, 0.07), mat=metal, ol=0.008, parent=J['el' + s], segs=24)
-                rings['a' + s] = make('torus:0.42', (0.1 * X, 0, 0.2), (0.085, 0.085, 0.085), mat=metal, ol=0.008, parent=J['kn' + s], segs=24)
+                rings['w' + s] = make('torus:0.62', (0.245 * X, 0, 0.855), (0.088, 0.088, 0.1), mat=metal, ol=0.01, parent=J['el' + s], segs=24)
+                rings['a' + s] = make('cylcap', (0.1 * X, 0, 0.2), (0.112, 0.112, 0.075), mat=metal, ol=0.01, subsurf=1, parent=J['kn' + s], segs=24)
         self.rings = rings
 
     # ------------ linha do tempo
@@ -343,8 +343,9 @@ class Ator:
     def state(self, f, nofaces=False):
         for d in self.segs:
             if d['f0'] <= f < d['f1']:
-                g = f - d['f0']
+                g = f - d['f0']; d['_w'] = self.peso(f) if self.peso else 0.0
                 p = d['act'](g, f, d)
+                if d['_w'] > 0: p = heavy(p, d, d['_w'], g, f)
                 at = d['at'](f) if callable(d['at']) else d['at']
                 rz = d['rz'](f) if callable(d['rz']) else d['rz']
                 if 'face' in d and not nofaces:   # vira para um ponto (ou para a camera) + desvio
@@ -372,7 +373,8 @@ class Ator:
         EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
-        hidden = []; BL = None; lastex = None; lastev = None
+        hidden = []; BL = None; lastex = None; lastev = None; evx = None; evv = None; evt_prev = None; acc_f = -999
+        ph = [rnd.uniform(0, 6.28) for _ in range(8)]
         # micro-movimento dos olhos (sacadas): alvo novo a cada 0.8-3 s, chega em 4 quadros
         sac = []; t = 0; cur_s = (0.0, 0.0)
         while t < NF:
@@ -416,6 +418,25 @@ class Ator:
                 rl = tuple(rl[i] + BL['rl'][i] * w for i in range(3)); rzz += BL['rz'] * w; rxx += BL['rx'] * w; ryy += BL['ry'] * w
                 ev = tuple(a + b_ * w for a, b_ in zip(ev, BL['ev']))
             lastev = ev
+            # expressao com mola: chega, passa um pouco e assenta (rosto vivo, nao troca seca)
+            if not contig or evx is None: evx = list(ev); evv = [0.0] * 8; evt_prev = ev
+            else:
+                for i in range(8): evv[i] += 0.16 * (ev[i] - evx[i]) - 0.42 * evv[i]; evx[i] += evv[i]
+                if sum(abs(a - b_) for a, b_ in zip(ev, evt_prev)) > 0.25: acc_f = f   # mudou de emocao: gesto de cabeca
+                evt_prev = ev
+            n1 = math.sin(f / 23.0 + ph[0]) + 0.5 * math.sin(f / 9.0 + ph[1]); n2 = math.sin(f / 31.0 + ph[2]) + 0.4 * math.sin(f / 11.0 + ph[3])
+            n3 = math.sin(f / 41.0 + ph[4]) + 0.5 * math.sin(f / 15.0 + ph[5]); n4 = math.sin(f / 27.0 + ph[6])
+            ev = list(evx)
+            ev[0] += 0.07 * n1 + 0.1 * flap; ev[1] += 0.003 * n2 + 0.006 * flap; ev[2] *= 1 + 0.05 * n3
+            if ev[4] > 0.1: ev[4] += 0.1 * n4
+            if ev[5] > 0.1: ev[5] += 0.1 * n4
+            for i in (4, 5, 6, 7): ev[i] = max(0.0, ev[i])
+            ev[6] = max(ev[6], 0.04 * (0.5 + 0.5 * math.sin(f / 19.0 + ph[7])))   # respiracao pela boca
+            # cabeca acompanha a fala e as emocoes
+            hd = list(R['head'][-1]); ga = f - acc_f
+            if 0 <= ga < 30: hd[0] += 0.12 * math.sin(ga / 3.2) * math.exp(-ga / 7.0); hd[1] += 0.05 * math.sin(ga / 4.0) * math.exp(-ga / 8.0)
+            hd[0] += 0.05 * flap * math.sin(f / 4.0); hd[2] += 0.025 * n2
+            R['head'][-1] = tuple(hd)
             RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
             bt, bh, eo, pz, sm, frn, op, oo = ev
             exname = d['expr'] if isinstance(d['expr'], str) else None
@@ -492,6 +513,23 @@ def run_pose(f, period, amp, lean, pump=1.0):
 def walk_pose(f, period=26, amp=0.35):
     p = run_pose(f, period, amp, 0.04, 0.6); p['elL'][0] = p['elR'][0] = -0.3; p['dz'] *= 0.5
     p['knL'][0] *= 0.6; p['knR'][0] *= 0.6; return p
+
+# peso das argolas: o corpo inteiro sente (passo afunda, joelho cede, bracos pendem, poeira)
+def heavy(p, d, w, g, f):
+    nm = getattr(d['act'], '__name__', '')
+    if 'run' in nm or 'walk' in nm or ('per' in d and abs(p.get('hipL', (0, 0, 0))[0]) > 0.05):
+        hp = p.get('hipL', (0, 0, 0))[0]; s = max(-1.0, min(1.0, hp / 0.6)) if hp else 0.0
+        c = abs(s) ** 3   # no apoio (passada aberta) o corpo afunda
+        p['knL'][0] += 0.32 * w * c; p['knR'][0] += 0.32 * w * c
+        p['dz'] = p.get('dz', 0) * (1 - 0.6 * w) - 0.07 * w * c
+        p['spine'][0] += 0.1 * w; p['head'][0] -= 0.06 * w
+        for sd in ('L', 'R'):
+            p['sh' + sd][0] *= (1 - 0.45 * w); p['el' + sd][0] *= (1 - 0.3 * w)
+    else:   # parado: bracos pesados pendem rentes ao corpo, ombros caidos
+        for sd, X in (('L', 1), ('R', -1)):
+            if abs(p['sh' + sd][0]) < 0.4: p['sh' + sd][1] *= (1 - 0.7 * w)
+        p['spine'][0] += 0.04 * w; p['dz'] = p.get('dz', 0) - 0.012 * w
+    return p
 
 # biblioteca de acoes: act(g, f, d) -> pose
 def A_idle(g, f, d): return idle(base(), f, d.get('k', 1.0))
@@ -703,11 +741,11 @@ class FX:
     def __init__(self):
         dm = toon('dust', '#e8d6bd', shade=0.72, alpha=True, rim=False)
         sm = toon('smoke', '#b9b3ad', shade=0.7, alpha=True, rim=False)
-        self.dust = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=dm if i % 3 else sm, segs=14, name='dust%d' % i), 160)
+        self.dust = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=dm if i % 3 else sm, segs=14, name='dust%d' % i), 260)
         cm = toon('debris', '#9c958c', shade=0.6, spec=True)
-        self.debris = Pool(lambda i: make('cube', HIDE, (1, 1, 1), mat=cm, ol=0.0, segs=4, smooth=False, name='deb%d' % i), 70)
+        self.debris = Pool(lambda i: make('cube', HIDE, (1, 1, 1), mat=cm, ol=0.0, segs=4, smooth=False, name='deb%d' % i), 120)
         wm = toon('shock', '#fff4dc', flat=True, alpha=True)
-        self.shock = Pool(lambda i: make('torus:0.08', HIDE, (1, 1, 1), mat=wm, segs=40, name='shock%d' % i), 6)
+        self.shock = Pool(lambda i: make('torus:0.08', HIDE, (1, 1, 1), mat=wm, segs=40, name='shock%d' % i), 16)
         spk = toon('spark', '#ffb43a', flat=True, emit=3.0)
         self.spark = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.05), mat=spk, segs=5, name='spark%d' % i), 90)
         wt = toon('drop', '#e9f6ff', shade=0.8, alpha=True, rim=False)
@@ -716,6 +754,9 @@ class FX:
         self.flash = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=fl, segs=16, name='flash%d' % i), 4)
         for o in self.dust.objs + self.shock.objs + self.drop.objs + self.flash.objs: o.color = (1, 1, 1, 0)
         self.spl = []
+        wd = toon('wind', '#ffffff', flat=True, alpha=True)
+        self.wind = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.5), mat=wd, segs=5, name='wind%d' % i), 70)
+        for o in self.wind.objs: o.color = (1, 1, 1, 0)
 
     def puff(self, f, pos, n=6, size=0.25, spread=0.6, up=0.5, life=30, seed=0, drift=(0, 0, 0)):
         r = random.Random(seed * 977 + f)
@@ -773,9 +814,21 @@ class FX:
             t = g / life; s = R * (0.4 + 0.8 * t); return pos, (s, s, s), 0.9 * (1 - t)
         self.flash.spawn(f, f + life, fn)
 
+    def gust(self, f, pos, vel, seed=0, n=2):
+        """riscos de vento passando pelo corredor: nascem na frente e correm para tras mais rapido que ele"""
+        r = random.Random(seed * 131 + f); sp = math.hypot(vel[0], vel[1]) or 1.0; ux, uy = vel[0] / sp, vel[1] / sp
+        rz = math.atan2(-ux, uy)
+        for j in range(n):
+            side = r.uniform(-0.7, 0.7); z = r.uniform(0.25, 1.9); L = r.uniform(0.6, 1.2); lf = r.randint(5, 8)
+            x0 = pos[0] + ux * 2.0 - uy * side; y0 = pos[1] + uy * 2.0 + ux * side
+            def fn(g, ff, x0=x0, y0=y0, z=z, L=L, lf=lf):
+                t = g / lf; d = -(sp * 1.0 + 25.0) / 30.0 * g
+                return (x0 + ux * d, y0 + uy * d, z), (1, 1, L), 0.55 * math.sin(math.pi * min(1, t)), (math.pi / 2, 0, rz)
+            self.wind.spawn(f, f + lf, fn)
+
     def bake(self):
         self.dust.bake(alpha=True); self.debris.bake(rot=True); self.shock.bake(alpha=True)
-        self.spark.bake(rot=True); self.drop.bake(alpha=True); self.flash.bake(alpha=True)
+        self.spark.bake(rot=True); self.drop.bake(alpha=True); self.flash.bake(alpha=True); self.wind.bake(alpha=True, rot=True)
 
 def rain(cam, frames, n=140, seed=3):
     """chuva presa a camera: tracos caindo em laco so' nos frames da tempestade"""

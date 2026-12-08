@@ -323,12 +323,21 @@ deg = math.radians
 # --- b0: o heroi anda e cada passo racha a pista; Rafa desconfia
 b = 0; a0, a1 = F[b]
 VT.seg(a0, a1, lambda g, f, d: M.walk_pose(g, 30) if g < 100 else M.A_idle(g, f, d), at=lambda f, a0=a0: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f)),
-       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0), face='cam', off=-55)
+       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0), face='cam', off=-55, per=30)
 RF.seg(a0, a1, M.A_cross, at=(1.6, 1.4, 0), expr='serious', face=lambda f: rootp(VT, f), look=(0.0, 0))
 STEPS0 = [a0 + 15 + 15 * k for k in range(6)]
 # --- b1: argolas aparecem (raio-x) com 125 KG
 b = 1; a0, a1 = F[b]
-VT.seg(a0, a1, M.A_show_wrists, at=(0.0, -0.4, 0), rz=deg(0), expr='proud')
+def heavy_show(g, f, d):
+    p = M.base(); lift = ss(30, 72, g); drop = min(1.0, max(0.0, (g - 100) / 7.0)) ** 2; up = lift * (1 - drop)
+    tr = 0.045 * math.sin(g * 1.9) * up + 0.02 * math.sin(g * 3.1) * up   # tremem com o peso
+    for sd in ('L', 'R'): p['sh' + sd][0] = -1.15 * up + tr; p['el' + sd][0] = -0.35 * up - 0.1; p['wr' + sd][0] = 0.2 * up
+    bo = math.exp(-(g - 107) / 5.0) * (1 if g > 107 else 0)
+    p['knL'][0] = p['knR'][0] = 0.28 * up + 0.45 * bo; p['hipL'][0] = p['hipR'][0] = -0.18 * up - 0.3 * bo
+    p['dz'] = -0.05 * up - 0.09 * bo; p['spine'][0] = -0.06 * up + 0.25 * bo; p['head'][0] = -0.1 * up + 0.15 * bo
+    return M.idle(p, f, 0.5)
+DROP1 = a0 + 107
+VT.seg(a0, a1, heavy_show, at=(0.0, -0.4, 0), rz=deg(0), expr=[(0, 'proud'), (28, 'strain'), (104, 'grin')])
 # --- b2: corrida: Rafa na frente, heroi ultimo
 b = 2; a0, a1 = F[b]
 def runner(x0, vx, y):
@@ -523,7 +532,12 @@ def follow(ac, off_c, off_t, l0=30, l1=None, drift=(0, 0, 0)):
     return fn
 CAMS = {}
 CAMS[0] = mv((2.6, -4.6, 0.45), (-1.6, -0.2, 0.75), (2.0, -3.9, 1.05), (0.4, 0.2, 1.0), 24, 28)
-CAMS[1] = lambda g, f, n: ((math.sin(lerp(-0.6, 0.6, g / n)) * 3.5, -0.4 - math.cos(lerp(-0.6, 0.6, g / n)) * 3.5, 1.05), (0.0, -0.4, 0.92), 27)
+def cam1(g, f, n):   # mostra o tamanho das argolas: tornozelo, sobe ate o pulso, abre no corpo inteiro
+    k0 = ss(0, 28, g); k1 = ss(30, 56, g); k2 = ss(84, 110, g)
+    c = lerpv(lerpv(lerpv((0.95, -2.05, 0.38), (0.75, -1.8, 0.33), k0), (0.95, -2.2, 1.2), k1), (0.25, -3.9, 1.1), k2)
+    t = lerpv(lerpv((0.05, -0.42, 0.22), (0.1, -0.8, 1.05), k1), (0.0, -0.4, 0.92), k2)
+    return c, t, lerp(32, 27, k2)
+CAMS[1] = cam1
 CAMS[2] = lambda g, f, n: (tuple((rootp(VT, f) + rootp(RF, f)) / 2 + Vector((5.5, -6.5, 1.3))), tuple((rootp(VT, f) + rootp(RF, f)) / 2 + Vector((0, 0, 0.8))), 22)
 CAMS[3] = mv((14.0, -1.4, 1.25), (14.6, -5.2, 0.8), (14.2, -1.9, 1.2), (14.6, -5.2, 0.8), 24, 26)
 CAMS[4] = mv((13.4, -7.3, 0.8), (14.4, -4.3, 0.7), (13.2, -7.6, 0.95), (14.4, -4.3, 0.85), 26, 26)
@@ -584,6 +598,12 @@ CAMS[42] = mv((PX + 0.2, HY + 14.8, 1.5 + 1.28), (PX + 0.05, HY + 18.2, 1.0 + 1.
 def CAMPOS(f):
     b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; return CAMS[b](f - B0(b), f, B1(b) - B0(b))[0]
 M.CAMPOS = CAMPOS
+def peso_vt(f):
+    if f < B0(31): return 1.0
+    return sum(1 for r in (R1, R2, R3, R4) if f < r) / 4.0
+VT.peso = peso_vt
+VB.peso = lambda f: 0.0 if WT('tirou', 18) + 6 <= f < B0(23) + 14 else 1.0
+KID.peso = lambda f: 1.0
 M.CUTS = set(B0(bb) for bb in BT)
 MARK('for i, ac in enumerate((VT, VB')
 for i, ac in enumerate((VT, VB, KID, RF, AV, PT)): ac.bake(seed=i + 1)
@@ -672,11 +692,38 @@ for s in SLABS:
     z = s.location.z; rx = s.rotation_euler.copy()
     key(s, 'location', 2, [(CRK - 1, -0.3), (CRK + 4, z), (NF - 1, z)])
 # b0 passos / b2 b14 poeira de passo pesado
-for f in range(F[2][0], F[2][1], 8):
-    sc.frame_set(f); a = VT.J['anL'].matrix_world.translation; fx.puff(f, (a.x, a.y, 0.04), n=2, size=0.08, spread=0.2, up=0.1, life=14, seed=f)
+# passos: cada pisada levanta poeira; com as argolas a pisada e' pesada (poeira grossa, lascas, onda no chao, tranco na camera)
+STEPSHAKE = []
+def passos(ac, nome):
+    for d in ac.segs:
+        if d['f0'] < F[1][0] and ac is VT: continue   # b0 tem passos proprios (rachaduras)
+        nm = getattr(d['act'], '__name__', '')
+        if not ('run' in nm or 'walk' in nm or 'per' in d): continue
+        per = d.get('per', 12 if 'run' in nm else 26); ph0 = d.get('ph', 0); k = 0
+        gust_on = False
+        for f in range(d['f0'], d['f1']):
+            at0 = d['at'](f) if callable(d['at']) else d['at']; at1 = d['at'](f + 1) if callable(d['at']) else d['at']
+            vel = ((at1[0] - at0[0]) * 30.0, (at1[1] - at0[1]) * 30.0); sp = math.hypot(*vel)
+            if sp < 0.6: continue
+            w = ac.peso(f) if ac.peso else 0.0
+            if sp > 5.5 and w < 0.3 and f % 2 == 0: fx.gust(f, (at0[0], at0[1], at0[2]), vel, seed=sum(map(ord, nome)), n=2)   # vento passando
+            g = f - d['f0'] + ph0; phase = (g / per) % 0.5
+            if not (0.25 <= phase < 0.25 + 1.0 / per): continue
+            sc.frame_set(f); k += 1
+            a = ac.J['anL' if k % 2 else 'anR'].matrix_world.translation; z0 = max(0.04, at0[2] + 0.04)
+            back = (-vel[0] * 0.25, -vel[1] * 0.25, 0.2)
+            fx.puff(f, (a.x, a.y, z0), n=2 + int(3 * w), size=0.08 + 0.12 * w, spread=0.25 + 0.4 * w, up=0.1 + 0.15 * w, life=16 + int(14 * w), seed=f + k, drift=back)
+            if w > 0.5:
+                fx.debris_burst(f, (a.x, a.y, z0), n=3, speed=1.4, seed=f + 7, size=0.025)
+                fx.shockwave(f, (a.x, a.y, z0 - 0.02), R=0.45 + 0.35 * w, life=9)
+                STEPSHAKE.append((f, 5, 0.012 * w))
+for nome, ac in (('vt', VT), ('vb', VB), ('kid', KID), ('rf', RF), ('pt', PT)): passos(ac, nome)
 for f in range(F[14][0], F[14][1], 9):
-    sc.frame_set(f); a = VT.J['anL' if (f // 9) % 2 else 'anR'].matrix_world.translation; fx.puff(f, (a.x, a.y, 0.04), n=3, size=0.11, spread=0.3, up=0.12, life=18, seed=f)
+    sc.frame_set(f); a = VT.J['anL' if (f // 9) % 2 else 'anR'].matrix_world.translation
     crack_at(CRACKS[ci % len(CRACKS)], f, (a.x, a.y, 0), 0.14) if ci < len(CRACKS) else None; ci += 1
+# b1: os bracos caem com o peso e o chao sente
+fx.puff(DROP1, (0.0, -0.4, 0.04), n=7, size=0.2, spread=0.8, up=0.2, life=26, seed=101); fx.shockwave(DROP1, (0.0, -0.4, 0.02), R=1.3, life=12)
+STEPSHAKE.append((DROP1, 8, 0.03))
 # b5/b6 forja: fagulhas
 for f in range(F[5][0] + 10, F[5][1], 7): fx.sparks(f, (FX0 - 0.35, 0.45, 0.14), n=4, speed=1.6, seed=f, up=1.0)
 for hf in HITS6: fx.sparks(hf, (FX0 + 0.2, 0.6, 0.78), n=16, speed=2.8, seed=hf, up=1.3)
@@ -883,7 +930,7 @@ for hf in HITS6: key(FL, 'energy', 0, [(hf, 2200), (hf + 3, 900)])
 
 MARK('# ======================================')
 # ================================================================== camera
-SHAKE = [(HIT4, 8, 0.03), (CRK - 1, 26, 0.09), (JMP - 2, 10, 0.05)] + [(hf, 5, 0.015) for hf in HITS6] + [(lf, 6, 0.03) for lf, _ in LAND] + [(BOOM, 8, 0.05)]
+SHAKE = STEPSHAKE + [(HIT4, 8, 0.03), (CRK - 1, 26, 0.09), (JMP - 2, 10, 0.05)] + [(hf, 5, 0.015) for hf in HITS6] + [(lf, 6, 0.03) for lf, _ in LAND] + [(BOOM, 8, 0.05)]
 CX = [[], [], []]; TX = [[], [], []]; LN = []; pc = pt = None; pb = None
 for f in range(NF):
     b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; a0, a1 = B0(b), B1(b)
