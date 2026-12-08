@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-2,0 h rodando · SOL a US$ 60,36 · 68 moedas novas vistas ao vivo · 319 analisadas · 148 aprovadas · 227 reprovadas · 151 vigiadas agora
+2,2 h rodando · SOL a US$ 60,31 · 121 moedas novas vistas ao vivo · 408 analisadas · 183 aprovadas · 303 reprovadas · 64 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 20 | 40% | -0,1512 SOL | −US$ 9,13 | 0 | Pox +19,0% | Saturnino -38,9% |
-| Recuo longo | 15 | 33% | -0,1029 SOL | −US$ 6,21 | 0 | PUMPCASH +50,0% | Saturnino -38,9% |
-| Nascimento | 12 | 17% | -0,1259 SOL | −US$ 7,60 | 0 | NOD +11,7% | USA -35,0% |
-| Momento (comparação) | 27 | 33% | -0,0218 SOL | −US$ 1,32 | 0 | MIM +98,0% | ? -17,9% |
-| Hype (radar diário) | 4 | 75% | +0,0097 SOL | +US$ 0,58 | 1 | GRINDOOR +9,5% | PINO -8,2% |
-| Nascimento evoluído | 1 | 100% | +0,0046 SOL | +US$ 0,28 | 0 | pwepwe +4,6% | pwepwe +4,6% |
+| Recuo rápido | 23 | 48% | -0,1031 SOL | −US$ 6,22 | 0 | EISSA +26,9% | Saturnino -38,9% |
+| Recuo longo | 15 | 33% | -0,1029 SOL | −US$ 6,20 | 0 | PUMPCASH +50,0% | Saturnino -38,9% |
+| Nascimento | 15 | 27% | -0,1089 SOL | −US$ 6,57 | 0 | BUSHOU +26,0% | USA -35,0% |
+| Momento (comparação) | 30 | 40% | +0,0110 SOL | +US$ 0,66 | 0 | MIM +98,0% | ? -17,9% |
+| Hype (radar diário) | 6 | 67% | +0,0087 SOL | +US$ 0,53 | 0 | GRINDOOR +9,5% | PINO -8,6% |
+| Nascimento evoluído | 2 | 50% | -0,0182 SOL | −US$ 1,10 | 0 | pwepwe +4,6% | BUSHOU -22,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,18 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 09:36:51 Momento (comparação): EISSA +10,5% (virou a pressão, 141 s) — entrou porque 15 compras x 0 vendas em 40s, +8.2 SOL entrando, preço +20%, custo 4.5%
+- 09:36:03 Momento (comparação): RFC1149 +1,6% (virou a pressão, 164 s) — entrou porque 15 compras x 2 vendas em 40s, +5.9 SOL entrando, preço +10%, custo 4.3%
+- 09:33:46 Nascimento: $COSMIC -20,6% (stop, 2 s) — entrou porque 40 s de vida, 8 carteiras, mercado morno, custo 4.7%
+- 09:32:08 Hype (radar diário): PINO -8,6% (stop, 348 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (37 x 18 em 5 min), custo 2.2%
+- 09:31:34 Momento (comparação): Crapto +20,8% (alvo, 37 s) — entrou porque 83 compras x 46 vendas em 40s, +4.6 SOL entrando, preço +19%, custo 4.4%
+- 09:31:05 Nascimento: APPLE +11,6% (alvo, 2 s) — entrou porque 28 s de vida, 31 carteiras, mercado quente, custo 4.5%
+- 09:30:51 Recuo rápido: Crapto +10,6% (alvo, 30 s) — entrou porque recuou 22% depois de subir 39%, 51 carteiras, mercado quente, custo 4.4%
+- 09:30:20 Hype (radar diário): GRINDOOR +7,7% (alvo, 160 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (694 x 387 em 5 min), custo 2.2%
+- 09:28:29 Recuo rápido: EISSA +26,9% (alvo, 68 s) — entrou porque recuou 23% depois de subir 50%, 34 carteiras, mercado morno, custo 4.5%
+- 09:28:15 Nascimento evoluído: BUSHOU -22,7% (criador vendeu, 43 s) — entrou porque 3 s de vida, 10 carteiras, mercado quente, custo 4.4%
+- 09:27:51 Recuo rápido: ? +10,6% (alvo, 6 s) — entrou porque recuou 21% depois de subir 38%, 13 carteiras, mercado quente, custo 4.6%
+- 09:27:32 Nascimento: BUSHOU +26,0% (alvo, 1 s) — entrou porque 2 s de vida, 9 carteiras, mercado morno, custo 4.5%
 - 09:26:42 Recuo rápido: Pox Inu -22,8% (stop, 102 s) — entrou porque recuou 26% depois de subir 56%, 31 carteiras, mercado morno, custo 4.6%
 - 09:26:42 Recuo longo: Pox Inu -22,8% (stop, 102 s) — entrou porque recuou 26% depois de subir 56%, 31 carteiras, mercado morno, custo 4.6%
 - 09:25:40 Nascimento: pwepwe +4,6% (criador vendeu, 1 s) — entrou porque 2 s de vida, 17 carteiras, mercado quente, custo 4.5%
@@ -40,32 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 09:05:11 Recuo longo: PUMPCASH +7,8% (tempo, 180 s) — entrou porque recuou 20% depois de subir 83%, 303 carteiras, mercado quente, custo 4.4%
 - 09:04:56 Recuo rápido: POXCAT -25,3% (stop, 5 s) — entrou porque recuou 24% depois de subir 75%, 269 carteiras, mercado quente, custo 4.4%
 - 09:04:32 Recuo rápido: PUMPCASH +10,0% (alvo, 141 s) — entrou porque recuou 20% depois de subir 83%, 303 carteiras, mercado quente, custo 4.4%
-- 09:04:23 Hype (radar diário): Flokimas +2,2% (tempo, 900 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (158 x 57 em 5 min), custo 2.2%
-- 09:04:13 Recuo rápido: MPOX +13,5% (alvo, 114 s) — entrou porque recuou 21% depois de subir 91%, 52 carteiras, mercado quente, custo 4.4%
-- 09:02:19 Hype (radar diário): GRINDOOR +9,5% (alvo, 704 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (422 x 292 em 5 min), custo 2.2%
-- 09:00:26 Recuo longo: POXCAT +44,7% (alvo, 66 s) — entrou porque recuou 21% depois de subir 61%, 122 carteiras, mercado quente, custo 4.4%
-- 08:59:40 Recuo rápido: POXCAT +12,7% (alvo, 20 s) — entrou porque recuou 21% depois de subir 61%, 122 carteiras, mercado quente, custo 4.4%
-- 08:58:57 Momento (comparação): POXCAT -8,8% (stop, 15 s) — entrou porque 59 compras x 30 vendas em 40s, +24.7 SOL entrando, preço +45%, custo 4.4%
-- 08:54:23 Momento (comparação): MPOX -9,4% (stop, 79 s) — entrou porque 16 compras x 0 vendas em 40s, +12.7 SOL entrando, preço +28%, custo 4.4%
-- 08:53:40 Recuo longo: PUMPCASH +50,0% (alvo, 88 s) — entrou porque recuou 23% depois de subir 86%, 243 carteiras, mercado quente, custo 4.4%
-- 08:53:14 Momento (comparação): RFC1149 -8,0% (stop, 12 s) — entrou porque 17 compras x 0 vendas em 40s, +7.6 SOL entrando, preço +10%, custo 4.3%
-- 08:52:59 Momento (comparação): PUMPCASH +1,3% (virou a pressão, 13 s) — entrou porque 64 compras x 27 vendas em 40s, +7.6 SOL entrando, preço +15%, custo 4.4%
-- 08:47:30 Momento (comparação): PUMPCASH -13,6% (stop, 154 s) — entrou porque 36 compras x 20 vendas em 40s, +11.3 SOL entrando, preço +18%, custo 4.4%
-- 08:47:00 Momento (comparação): SPW +15,4% (alvo, 12 s) — entrou porque 278 compras x 165 vendas em 40s, +19.8 SOL entrando, preço +27%, custo 4.3%
 
 ## Reprovadas recentes (por quê)
-- BIP-361: CRIADOR VENDEU
-- ? reprovada · nota 30 · 39 moedas antes (0 em 24 h, 36 morreram; a melhor chegou a US$ 36.702); sem perfil no X
-- WINNER : CRIADOR VENDEU
-- ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 50%
-- BASE reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- BASE reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- fomo: CRIADOR VENDEU
-- XAI: CRIADOR VENDEU
-- fomo reprovada · nota 30 · 12 moedas antes (12 em 24 h, 12 morreram; a melhor chegou a US$ 2.343); sem perfil no X
-- ?: CRIADOR VENDEU
-- ?: CRIADOR VENDEU
-- ? reprovada · nota 30 · 19 moedas antes (19 em 24 h, 19 morreram; a melhor chegou a US$ 2.577); sem perfil no X
-- ?: CRIADOR VENDEU
-- ? reprovada · nota 30 · 38 moedas antes (38 em 24 h, 37 morreram; a melhor chegou a US$ 12.125); sem perfil no X
-- ? reprovada · nota 30 · 46 moedas antes (16 em 24 h, 44 morreram; a melhor chegou a US$ 12.216); sem perfil no X
+- $COSMIC reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- $COSMIC reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+- $GOAT: CRIADOR VENDEU
+- FIGHT: CRIADOR VENDEU
+- $GOAT reprovada · nota 30 · 47 moedas antes (36 em 24 h, 45 morreram; a melhor chegou a US$ 15.171); sem perfil no X
+- FIGHT: CRIADOR VENDEU
+- RICK: CRIADOR VENDEU
+- WAFL reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- WAFL: CRIADOR VENDEU
+- $COSMIC reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- $COSMIC: CRIADOR VENDEU
+- FIGHT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- FIGHT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- MALE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- MALE: criador vendeu (RugCheck)
