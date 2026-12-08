@@ -16,6 +16,11 @@ import { Vyx } from './Vyx';
 import { MeuToken } from './MeuToken';
 import { Privacidade } from './Privacidade';
 import { Jogo } from './Jogo';
+import { Bot } from './Bot';
+import { Lancar } from './Lancar';
+import { Comunidade } from './Comunidade';
+import { Assistente } from './Assistente';
+import { contas as contasRobo, iniciarRobo } from '../core/bot';
 import { Mais, Seguranca, Recuperacao, Contatos, Instalar, Sobre, Apagar } from './Mais';
 import { Pix, Cartao } from './Pix';
 import { Pagar, Cobrar, PARCEIROS } from './Pagar';
@@ -44,6 +49,8 @@ export default function App() {
 
 function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) {
   const chaves = useMemo(() => derivarChaves(sessao.dados.frase), [sessao]);
+  // O robô demo continua rodando com o app aberto se alguma conta estiver ligada
+  useEffect(() => { if (contasRobo().some((c) => c.ligado)) iniciarRobo(); }, []);
   const end = useMemo(() => ({ btc: chaves.btc.endereco, evm: chaves.evm.endereco, sol: chaves.sol.endereco }), [chaves]);
   const [posicoes, setPosicoes] = useState<Posicao[] | null>(null);
   const [dolar, setDolar] = useState(5.5);
@@ -193,6 +200,10 @@ function Aberto({ sessao, bloquear }: { sessao: Sessao; bloquear: () => void }) 
       case 'meutoken': conteudo = <MeuToken />; break;
       case 'privacidade': conteudo = <Privacidade />; break;
       case 'jogo': conteudo = <Jogo />; break;
+      case 'bot': conteudo = <Bot />; break;
+      case 'lancar': conteudo = <Lancar />; break;
+      case 'comunidade': conteudo = <Comunidade />; break;
+      case 'assistente': conteudo = <Assistente />; break;
       case 'seguranca': conteudo = <Seguranca />; break;
       case 'recuperacao': conteudo = <Recuperacao />; break;
       case 'contatos': conteudo = <Contatos />; break;

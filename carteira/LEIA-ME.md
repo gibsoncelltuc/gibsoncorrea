@@ -26,7 +26,11 @@ App web instalável (PWA) para celular e computador. Sem servidor: as chaves fic
 - **Meu token**: cria a sua moeda na Solana (Token-2022, nome/símbolo/logo gravados nela, sem poder de congelar, taxa automática opcional, quantidade travada); treino grátis na rede de teste; distribuir para várias carteiras, coletar taxas, queimar, criar mais, travar.
 - **Jogo Caça-Moedas**: jogo original com o símbolo da sua moeda, placar e prêmio pago na moeda.
 - **Navegador e privacidade**: redes sociais e Web3 com detector de golpe em todo link, raio-X (IP, país, vazamento WebRTC, fuso) para conferir a VPN, e guias de VPN (Mullvad/Proton), DNS privado e Tor/Orbot. Um app web não consegue ser VPN nem Tor.
-- Guia de cartão cripto.
+- **Assistente de investimento** (Início → Assistente): fala e ouve em português (botão de microfone e conversa contínua de mãos livres). Modo local grátis: preços ao vivo, melhores memecoins agora, análise de uma moeda, situação do robô, resultado dos testes e explicações (scalp, stop, DeFi, imposto, cartão…). Modo Claude opcional com a chave da Anthropic do próprio usuário (guardada só no aparelho): conversa livre usando os dados ao vivo do app como ferramentas.
+- **Robô em conta demo** (Início → Robô): contas de US$ 1 mil, 5 mil e 10 mil para memecoins, cripto, forex e ações tokenizadas; dinheiro de mentira, preço de verdade. Cada mercado usa a configuração campeã dos testes (`RELATORIO_BOT.md`); se a conta cair 50% troca sozinho para a próxima e anota.
+- **Lançar token**: simulador da curva da pump.fun (500 lançamentos), lançamento real no pump.fun ou bonk.fun pelo PumpPortal (metadados pelo Pinata ou link próprio), e guia honesto de captação para o game (CVM, crowdfunding, custo de rede própria, servidor grátis).
+- **Comunidade**: divulgar em X, Telegram, WhatsApp, Facebook e Reddit e mural descentralizado (Nostr) assinado com a sua chave.
+- **Cartão**: comparação (Bitget Wallet Card recomendado, RedotPay, Bybit/Binance) e recarga em USDT.
 
 ## Desenvolver
 ```
@@ -37,6 +41,10 @@ NODE_USE_ENV_PROXY=1 npx tsx testes/simular.test.ts   # simulações na rede rea
 NODE_USE_ENV_PROXY=1 npx tsx testes/arbsol-simular.mts # robô de arbitragem: transação única + proteção, simulado na rede
 NODE_USE_ENV_PROXY=1 npx tsx testes/arb-ao-vivo.mts    # radar entre corretoras com preços reais
 NODE_USE_ENV_PROXY=1 npx tsx testes/vyx-ao-vivo.mts    # IA Vyx com dados reais
+NODE_USE_ENV_PROXY=1 npx tsx testes/otimizar.mts      # testa milhares de configurações por mercado e grava src/core/presets.json + RELATORIO_BOT.md
+NODE_USE_ENV_PROXY=1 HORAS=10 npx tsx testes/noite.mts # robô a noite toda em contas demo ao vivo → RELATORIO_NOITE.md
+NODE_USE_ENV_PROXY=1 npx tsx testes/assistente.mts   # assistente no modo local
+NODE_USE_ENV_PROXY=1 npx tsx testes/lancamento.mts   # curva da pump.fun + transação real de lançamento simulada
 npx tsx testes/token-devnet.mts                       # criar token de verdade numa Solana local (LiteSVM)
 npm run build      # gera ../docs (o que o GitHub Pages publica)
 ```

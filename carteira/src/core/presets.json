@@ -1,0 +1,337 @@
+{
+ "cripto": {
+  "params": {
+   "est": "scalp_rsi",
+   "a": 3,
+   "b": 15,
+   "lado": "ambos",
+   "sl": 3,
+   "tp": 0,
+   "trail": 0,
+   "hold": 12,
+   "risco": 0.01,
+   "tf": 60
+  },
+  "nome": "1h · RSI3<15 · stop 3ATR · alvo livre · máx 12 velas · compra e venda",
+  "treino": 0.04613390820083607,
+  "fora": -0.00601873429625301,
+  "maxDD": 0.039553981996140075,
+  "acerto": 0.36363636363636365,
+  "ops": 66,
+  "ativos": [
+   "BTC",
+   "ETH",
+   "SOL",
+   "BNB",
+   "XRP",
+   "DOGE"
+  ],
+  "dias": 62,
+  "testadas": 13392,
+  "quebraram": 1776,
+  "data": 1796697074006,
+  "alternativas": [
+   {
+    "params": {
+     "est": "scalp_rsi",
+     "a": 3,
+     "b": 15,
+     "lado": "ambos",
+     "sl": 3,
+     "tp": 3,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · RSI3<15 · stop 3ATR · alvo 3ATR · máx 12 velas · compra e venda",
+    "fora": -0.006519794039768971
+   },
+   {
+    "params": {
+     "est": "scalp_rsi",
+     "a": 7,
+     "b": 35,
+     "lado": "ambos",
+     "sl": 3,
+     "tp": 0,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · RSI7<35 · stop 3ATR · alvo livre · máx 12 velas · compra e venda",
+    "fora": -0.02309289513272489
+   },
+   {
+    "params": {
+     "est": "scalp_rsi",
+     "a": 7,
+     "b": 35,
+     "lado": "ambos",
+     "sl": 3,
+     "tp": 6,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · RSI7<35 · stop 3ATR · alvo 6ATR · máx 12 velas · compra e venda",
+    "fora": -0.02309289513272489
+   }
+  ]
+ },
+ "memecoin": {
+  "params": {
+   "est": "explosao",
+   "a": 2,
+   "b": 3,
+   "lado": "compra",
+   "sl": 3,
+   "tp": 1.5,
+   "trail": 0,
+   "hold": 48,
+   "risco": 0.01,
+   "tf": 15
+  },
+  "nome": "15min · Explosão 2% vol×3 · stop 3ATR · alvo 1.5ATR · máx 48 velas · só compra",
+  "treino": -0.0015779263042070557,
+  "fora": 0.012917254628254719,
+  "maxDD": 0.05264311740027388,
+  "acerto": 0.6608695652173913,
+  "ops": 115,
+  "ativos": [
+   "BONK",
+   "TRUMP",
+   "PENGU",
+   "MEW",
+   "GOAT",
+   "MOODENG",
+   "BOME",
+   "USELESS",
+   "CLAUDIA*",
+   "Pois*",
+   "mihao*",
+   "QI*",
+   "AVA*"
+  ],
+  "dias": 56,
+  "testadas": 6696,
+  "quebraram": 1330,
+  "data": 1796697076860,
+  "alternativas": [
+   {
+    "params": {
+     "est": "explosao",
+     "a": 1,
+     "b": 2,
+     "lado": "compra",
+     "sl": 3,
+     "tp": 6,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · Explosão 1% vol×2 · stop 3ATR · alvo 6ATR · máx 12 velas · só compra",
+    "fora": 0.004191997811429666
+   },
+   {
+    "params": {
+     "est": "explosao",
+     "a": 1,
+     "b": 2,
+     "lado": "compra",
+     "sl": 3,
+     "tp": 3,
+     "trail": 0,
+     "hold": 3,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · Explosão 1% vol×2 · stop 3ATR · alvo 3ATR · máx 3 velas · só compra",
+    "fora": -0.003308657350446933
+   },
+   {
+    "params": {
+     "est": "explosao",
+     "a": 1,
+     "b": 2,
+     "lado": "compra",
+     "sl": 3,
+     "tp": 3,
+     "trail": 0,
+     "hold": 4,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · Explosão 1% vol×2 · stop 3ATR · alvo 3ATR · máx 4 velas · só compra",
+    "fora": -0.00449305372957159
+   }
+  ]
+ },
+ "forex": {
+  "params": {
+   "est": "rompimento",
+   "a": 12,
+   "b": 0,
+   "lado": "ambos",
+   "sl": 3,
+   "tp": 3,
+   "trail": 0,
+   "hold": 12,
+   "risco": 0.01,
+   "tf": 60
+  },
+  "nome": "1h · Rompe12 · stop 3ATR · alvo 3ATR · máx 12 velas · compra e venda",
+  "treino": 0.01069793701444377,
+  "fora": 0.027670246668396146,
+  "maxDD": 0.03737179789598161,
+  "acerto": 0.6025641025641025,
+  "ops": 234,
+  "ativos": [
+   "EURUSD",
+   "GBPUSD",
+   "USDJPY",
+   "BRL",
+   "AUDUSD"
+  ],
+  "dias": 83,
+  "testadas": 9504,
+  "quebraram": 0,
+  "data": 1796697081132,
+  "alternativas": [
+   {
+    "params": {
+     "est": "rompimento",
+     "a": 12,
+     "b": 0,
+     "lado": "compra",
+     "sl": 2,
+     "tp": 1.5,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · Rompe12 · stop 2ATR · alvo 1.5ATR · máx 12 velas · só compra",
+    "fora": 0.007968388861344766
+   },
+   {
+    "params": {
+     "est": "rompimento",
+     "a": 12,
+     "b": 0,
+     "lado": "compra",
+     "sl": 2,
+     "tp": 0,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · Rompe12 · stop 2ATR · alvo livre · máx 12 velas · só compra",
+    "fora": 0.009333133431168617
+   },
+   {
+    "params": {
+     "est": "rompimento",
+     "a": 12,
+     "b": 0,
+     "lado": "compra",
+     "sl": 3,
+     "tp": 0,
+     "trail": 0,
+     "hold": 12,
+     "risco": 0.01,
+     "tf": 60
+    },
+    "nome": "1h · Rompe12 · stop 3ATR · alvo livre · máx 12 velas · só compra",
+    "fora": 0.009171462010310206
+   }
+  ]
+ },
+ "acoes": {
+  "params": {
+   "est": "scalp_rsi",
+   "a": 7,
+   "b": 35,
+   "lado": "ambos",
+   "sl": 3,
+   "tp": 6,
+   "trail": 0,
+   "hold": 48,
+   "risco": 0.01,
+   "tf": 15
+  },
+  "nome": "15min · RSI7<35 · stop 3ATR · alvo 6ATR · máx 48 velas · compra e venda",
+  "treino": 0.040868465175470936,
+  "fora": 0.002814362721059695,
+  "maxDD": 0.07046914037529105,
+  "acerto": 0.37142857142857144,
+  "ops": 70,
+  "ativos": [
+   "AAPL",
+   "NVDA",
+   "TSLA",
+   "MSFT",
+   "PETR4.SA",
+   "VALE3.SA",
+   "ITUB4.SA"
+  ],
+  "dias": 84,
+  "testadas": 9504,
+  "quebraram": 15,
+  "data": 1796697083128,
+  "alternativas": [
+   {
+    "params": {
+     "est": "scalp_rsi",
+     "a": 3,
+     "b": 15,
+     "lado": "ambos",
+     "sl": 3,
+     "tp": 0,
+     "trail": 0,
+     "hold": 48,
+     "risco": 0.01,
+     "tf": 15
+    },
+    "nome": "15min · RSI3<15 · stop 3ATR · alvo livre · máx 48 velas · compra e venda",
+    "fora": 0.0016775502253711144
+   },
+   {
+    "params": {
+     "est": "scalp_rsi",
+     "a": 7,
+     "b": 35,
+     "lado": "ambos",
+     "sl": 3,
+     "tp": 3,
+     "trail": 0,
+     "hold": 48,
+     "risco": 0.01,
+     "tf": 15
+    },
+    "nome": "15min · RSI7<35 · stop 3ATR · alvo 3ATR · máx 48 velas · compra e venda",
+    "fora": -0.005577098523108995
+   },
+   {
+    "params": {
+     "est": "scalp_rsi",
+     "a": 7,
+     "b": 35,
+     "lado": "ambos",
+     "sl": 3,
+     "tp": 1.5,
+     "trail": 0,
+     "hold": 48,
+     "risco": 0.01,
+     "tf": 15
+    },
+    "nome": "15min · RSI7<35 · stop 3ATR · alvo 1.5ATR · máx 48 velas · compra e venda",
+    "fora": -0.013294375526767535
+   }
+  ]
+ }
+}

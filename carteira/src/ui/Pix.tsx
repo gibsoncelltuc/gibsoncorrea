@@ -94,6 +94,22 @@ export function Cartao() {
       <div className="cartao destaque">
         Cartão (físico ou virtual) só quem emite é empresa autorizada pela Visa/Mastercard. Então o Vortyx funciona como o <b>cofre</b> e o cartão como a <b>carteira do bolso</b>: você recarrega o cartão com USDT quando quiser gastar.
       </div>
+      <h2>Qual cartão pedir</h2>
+      {[
+        { n: 'Bitget Wallet Card', b: 'Mastercard', melhor: true, v: 'Virtual grátis', t: 'Conversão ~1,7%; sem mensalidade', o: 'Melhor custo para começar: sai na hora, entra no Google Pay e Apple Pay.' },
+        { n: 'RedotPay', b: 'Visa', v: 'Virtual US$ 10', t: 'Conversão ~1,2%', o: 'Taxa por compra menor; vale a pena se você gasta mais de uns R$ 1.000 por mês.' },
+        { n: 'Bybit Card / Binance', b: 'Mastercard', v: 'Depende da corretora', t: 'Conversão 0,9 a 2%', o: 'Bom se você já usa a corretora; exige verificação de identidade completa.' },
+      ].map((c) => (
+        <div key={c.n} className={'cartao' + (c.melhor ? ' destaque' : '')}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><b>{c.n}</b><span className="chip">{c.b}</span></div>
+          {c.melhor && <div className="verde pequeno" style={{ fontWeight: 700 }}>Recomendado</div>}
+          <div className="linha-info"><span className="suave">Cartão virtual</span><span>{c.v}</span></div>
+          <div className="linha-info"><span className="suave">Custo</span><span>{c.t}</span></div>
+          <div className="pequeno suave" style={{ marginTop: 6 }}>{c.o}</div>
+        </div>
+      ))}
+      <p className="pequeno suave">Funcionam em qualquer maquininha do Brasil por aproximação (celular). Como o cartão é emitido fora do Brasil, não há IOF na fatura, mas existe a taxa de conversão. Lucro ao vender cripto entra no imposto anual de 15% sobre ganhos no exterior. Taxas mudam: confira no app do cartão antes de pedir.</p>
+      <h2>Como ligar ao Vortyx</h2>
       <ol className="passos">
         <li>Peça um cartão cripto num app sério (ex.: <b>RedotPay</b>, <b>Bitget Wallet Card</b>, <b>Binance Card</b>). O cartão virtual sai na hora e dá para pôr no Google Pay / Apple Pay.</li>
         <li>No app do cartão, toque em <b>Depositar → USDT → rede Solana</b> e copie o endereço.</li>

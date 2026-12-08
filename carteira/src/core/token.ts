@@ -7,7 +7,7 @@ import {
   TOKEN_2022_PROGRAM_ID, ExtensionType, getMintLen, createInitializeMetadataPointerInstruction, createInitializeMintInstruction,
   createInitializeTransferFeeConfigInstruction, getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction,
   createMintToInstruction, createSetAuthorityInstruction, AuthorityType, createTransferCheckedInstruction, createBurnCheckedInstruction,
-  getMint, getTokenMetadata, TYPE_SIZE, LENGTH_SIZE, createWithdrawWithheldTokensFromAccountsInstruction,
+  getMint, getTokenMetadata, TOKEN_PROGRAM_ID, TYPE_SIZE, LENGTH_SIZE, createWithdrawWithheldTokensFromAccountsInstruction,
 } from '@solana/spl-token';
 import { createInitializeInstruction, createUpdateFieldInstruction, pack, type TokenMetadata } from '@solana/spl-token-metadata';
 
@@ -98,34 +98,44 @@ export async function criarToken(t: NovoToken, priv: Uint8Array, r: Rede): Promi
 }
 
 // ---------- Trabalhar com o token ----------
+// Moedas criadas aqui usam Token-2022; moedas lançadas na pump.fun podem usar o programa antigo. Descobre sozinho.
+const progCache: Record<string, PublicKey> = {};
+async function programa(con: Connection, m: PublicKey): Promise<PublicKey> {
+  const k = m.toBase58(); if (progCache[k]) return progCache[k];
+  const a = await con.getAccountInfo(m);
+  return (progCache[k] = a && a.owner.equals(TOKEN_PROGRAM_ID) ? TOKEN_PROGRAM_ID : TOKEN_2022_PROGRAM_ID);
+}
 export interface InfoToken { mint: string; nome: string; simbolo: string; decimais: number; emCirculacao: number; podeCriarMais: boolean; podeCongelar: boolean; uri: string; extra: [string, string][] }
 export async function info(mint: string, r: Rede): Promise<InfoToken> {
   const con = conexao(r); const pk = new PublicKey(mint);
-  const m = await getMint(con, pk, 'confirmed', TOKEN_2022_PROGRAM_ID);
-  const md = await getTokenMetadata(con, pk, 'confirmed', TOKEN_2022_PROGRAM_ID);
+  const prog = await programa(con, pk);
+  const m = await getMint(con, pk, 'confirmed', prog);
+  const md = prog.equals(TOKEN_2022_PROGRAM_ID) ? await getTokenMetadata(con, pk, 'confirmed', prog).catch(() => null) : null;
   return {
     mint, nome: md?.name || '', simbolo: md?.symbol || '', decimais: m.decimals, emCirculacao: Number(m.supply) / 10 ** m.decimals,
     podeCriarMais: !!m.mintAuthority, podeCongelar: !!m.freezeAuthority, uri: md?.uri || '', extra: (md?.additionalMetadata || []) as [string, string][],
   };
 }
 export async function meuSaldo(mint: string, dono: string, r: Rede): Promise<number> {
-  const ata = getAssociatedTokenAddressSync(new PublicKey(mint), new PublicKey(dono), false, TOKEN_2022_PROGRAM_ID);
-  try { const b = await conexao(r).getTokenAccountBalance(ata); return Number(b.value.uiAmount || 0); } catch { return 0; }
+  try {
+    const con = conexao(r), m = new PublicKey(mint), prog = await programa(con, m);
+    const ata = getAssociatedTokenAddressSync(m, new PublicKey(dono), false, prog);
+    const b = await con.getTokenAccountBalance(ata); return Number(b.value.uiAmount || 0); } catch { return 0; }
 }
 
 // Distribuir para várias carteiras (airdrop para comunidade, prêmios do jogo, equipe...). Lotes de 6 por transação.
 export async function distribuir(mint: string, decimais: number, lista: { para: string; qtd: number }[], priv: Uint8Array, r: Rede, progresso?: (feito: number) => void): Promise<string[]> {
-  const con = conexao(r); const dono = Keypair.fromSeed(priv); const m = new PublicKey(mint);
-  const origem = getAssociatedTokenAddressSync(m, dono.publicKey, false, TOKEN_2022_PROGRAM_ID);
+  const con = conexao(r); const dono = Keypair.fromSeed(priv); const m = new PublicKey(mint); const prog = await programa(con, m);
+  const origem = getAssociatedTokenAddressSync(m, dono.publicKey, false, prog);
   const assinaturas: string[] = [];
   for (let i = 0; i < lista.length; i += 6) {
     const tx = new Transaction();
     for (const d of lista.slice(i, i + 6)) {
       const destPk = new PublicKey(d.para);
-      const destino = getAssociatedTokenAddressSync(m, destPk, true, TOKEN_2022_PROGRAM_ID);
+      const destino = getAssociatedTokenAddressSync(m, destPk, true, prog);
       tx.add(
-        createAssociatedTokenAccountIdempotentInstruction(dono.publicKey, destino, destPk, m, TOKEN_2022_PROGRAM_ID),
-        createTransferCheckedInstruction(origem, m, destino, dono.publicKey, BigInt(Math.round(d.qtd * 10 ** decimais)), decimais, [], TOKEN_2022_PROGRAM_ID),
+        createAssociatedTokenAccountIdempotentInstruction(dono.publicKey, destino, destPk, m, prog),
+        createTransferCheckedInstruction(origem, m, destino, dono.publicKey, BigInt(Math.round(d.qtd * 10 ** decimais)), decimais, [], prog),
       );
     }
     assinaturas.push(await enviar(con, tx, [dono]));
@@ -149,18 +159,18 @@ export async function coletarTaxas(mint: string, priv: Uint8Array, r: Rede, cart
 }
 
 export async function queimar(mint: string, decimais: number, qtd: number, priv: Uint8Array, r: Rede): Promise<string> {
-  const con = conexao(r); const dono = Keypair.fromSeed(priv); const m = new PublicKey(mint);
-  const ata = getAssociatedTokenAddressSync(m, dono.publicKey, false, TOKEN_2022_PROGRAM_ID);
-  return enviar(con, new Transaction().add(createBurnCheckedInstruction(ata, m, dono.publicKey, BigInt(Math.round(qtd * 10 ** decimais)), decimais, [], TOKEN_2022_PROGRAM_ID)), [dono]);
+  const con = conexao(r); const dono = Keypair.fromSeed(priv); const m = new PublicKey(mint); const prog = await programa(con, m);
+  const ata = getAssociatedTokenAddressSync(m, dono.publicKey, false, prog);
+  return enviar(con, new Transaction().add(createBurnCheckedInstruction(ata, m, dono.publicKey, BigInt(Math.round(qtd * 10 ** decimais)), decimais, [], prog)), [dono]);
 }
 export async function travarQuantidade(mint: string, priv: Uint8Array, r: Rede): Promise<string> {
-  const dono = Keypair.fromSeed(priv);
-  return enviar(conexao(r), new Transaction().add(createSetAuthorityInstruction(new PublicKey(mint), dono.publicKey, AuthorityType.MintTokens, null, [], TOKEN_2022_PROGRAM_ID)), [dono]);
+  const con = conexao(r); const dono = Keypair.fromSeed(priv); const prog = await programa(con, new PublicKey(mint));
+  return enviar(con, new Transaction().add(createSetAuthorityInstruction(new PublicKey(mint), dono.publicKey, AuthorityType.MintTokens, null, [], prog)), [dono]);
 }
 export async function criarMais(mint: string, decimais: number, qtd: number, priv: Uint8Array, r: Rede): Promise<string> {
-  const dono = Keypair.fromSeed(priv); const m = new PublicKey(mint);
-  const ata = getAssociatedTokenAddressSync(m, dono.publicKey, false, TOKEN_2022_PROGRAM_ID);
-  return enviar(conexao(r), new Transaction().add(createMintToInstruction(m, ata, dono.publicKey, BigInt(Math.round(qtd * 10 ** decimais)), [], TOKEN_2022_PROGRAM_ID)), [dono]);
+  const con = conexao(r); const dono = Keypair.fromSeed(priv); const m = new PublicKey(mint); const prog = await programa(con, m);
+  const ata = getAssociatedTokenAddressSync(m, dono.publicKey, false, prog);
+  return enviar(con, new Transaction().add(createMintToInstruction(m, ata, dono.publicKey, BigInt(Math.round(qtd * 10 ** decimais)), [], prog)), [dono]);
 }
 // SOL de teste grátis (só devnet; o servidor da Solana limita os pedidos).
 export async function solDeTeste(endereco: string): Promise<string> {

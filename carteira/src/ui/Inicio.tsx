@@ -51,6 +51,12 @@ export function Inicio() {
         <button className="acao" onClick={() => abrir('jogo')}><span className="bola"><Icone n="robo" /></span>Jogo</button>
         <button className="acao" onClick={() => abrir('privacidade')}><span className="bola"><Icone n="escudo" /></span>Navegar</button>
       </div>
+      <div className="acoes" style={{ marginTop: 4 }}>
+        <button className="acao" onClick={() => abrir('assistente')}><span className="bola" style={{ color: 'var(--verde)' }}><Icone n="mic" /></span>Assistente</button>
+        <button className="acao" onClick={() => abrir('bot')}><span className="bola"><Icone n="grafico" /></span>Robô</button>
+        <button className="acao" onClick={() => abrir('lancar')}><span className="bola"><Icone n="fogo" /></span>Lançar</button>
+        <button className="acao" onClick={() => abrir('comunidade')}><span className="bola"><Icone n="pessoas" /></span>Comunidade</button>
+      </div>
 
       {semKit && (
         <button className="cartao aviso" style={{ width: '100%', textAlign: 'left', display: 'flex', gap: 12, alignItems: 'center', marginTop: 12 }} onClick={() => abrir('kit')}>

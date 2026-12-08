@@ -68,6 +68,8 @@ export function Mercado() {
             <button className={'chip' + (aba === 'alta' ? ' ativo' : '')} onClick={() => setAba('alta')}><Icone n="fogo" t={14} /> Em alta agora</button>
             <button className={'chip' + (aba === 'alertas' ? ' ativo' : '')} onClick={() => setAba('alertas')}><Icone n="sino" t={14} /> Alertas</button>
             <button className="chip" onClick={() => abrir('vyx')}><Icone n="fogo" t={14} /> IA Vyx</button>
+            <button className="chip" onClick={() => abrir('bot')}><Icone n="grafico" t={14} /> Robô demo</button>
+            <button className="chip" onClick={() => abrir('assistente')}><Icone n="mic" t={14} /> Assistente</button>
             <button className="chip" onClick={() => abrir('arbitragem')}><Icone n="robo" t={14} /> Arbitragem</button>
           </div>
           {erro && <div className="cartao aviso">{erro}</div>}

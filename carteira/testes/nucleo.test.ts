@@ -57,4 +57,21 @@ const esticada = V.analisar({ ...base, vol:{m5:90000,h1:600000,h6:900000,h24:2e6
 ok(esticada.sinal!=='ENTRAR', 'Vyx: moeda que já explodiu não recebe ENTRAR ('+esticada.sinal+')');
 const rug = V.analisar({ ...base, vol:{m5:20000,h1:200000,h6:900000,h24:2e6}, muda:{m5:2,h1:6,h6:15,h24:40}, tx:{m5:[60,30],h1:[700,400],h6:[3000,2000],h24:[9000,7000]} } as any, { nota:10, perigos:['Dono pode criar mais moedas'], avisos:[], lpTravada:0, ok:false });
 ok(rug.sinal!=='ENTRAR', 'Vyx: moeda com perigo de golpe nunca vira ENTRAR');
+const ES = await import('../src/core/estrategias.ts');
+{ // backtest: em tendência de alta firme, seguir tendência ganha; taxa nunca deixa operação parada lucrar
+  const vs:any[] = []; let px = 100; for (let i=0;i<1500;i++){ const o=px; px*=1.0015+Math.sin(i/7)*0.004; vs.push({t:i*300000,o,h:Math.max(o,px)*1.002,l:Math.min(o,px)*0.998,c:px,v:1000+(i%10)*50}); }
+  const r = ES.backtest(vs, { est:'tendencia', a:9, b:21, sl:2, tp:0, trail:2, hold:144, lado:'compra', risco:0.01 } as any, 1000, ES.CUSTOS.cripto);
+  ok(r.retorno>0 && !r.quebrou && r.ops>0, 'Backtest: tendência de alta firme dá lucro ('+(r.retorno*100).toFixed(1)+'%, '+r.ops+' ops)');
+  const lat:any[] = []; for (let i=0;i<1500;i++){ const c=100+((i*7919)%13-6)*0.05; lat.push({t:i*300000,o:100,h:Math.max(100,c)+0.05,l:Math.min(100,c)-0.05,c,v:1000}); }
+  const r2 = ES.backtest(lat, { est:'scalp_rsi', a:3, b:25, sl:1, tp:1.5, trail:0, hold:12, lado:'ambos', risco:0.01 } as any, 1000, ES.CUSTOS.memecoin);
+  ok(r2.retorno<0.05, 'Backtest: scalp em mercado de lado com taxa de memecoin não vira máquina de dinheiro ('+(r2.retorno*100).toFixed(1)+'%)');
+  const a = ES.agregar(vs.slice(0,12), 3); ok(a.length===4 && a[0].o===vs[0].o && a[0].c===vs[2].c && a[0].v===vs[0].v+vs[1].v+vs[2].v, 'Backtest: agregar velas de 5 em 15 min');
+}
+const CM = await import('../src/core/comunidade.ts');
+{ const kk = CM.chaveNostr(new Uint8Array(32).fill(9)); const e = CM.assinar(kk.priv, 1, 'teste #vortyx', [['t','vortyx']]);
+  ok(e.pubkey.length===64 && e.sig.length===128 && CM.confere(e), 'Comunidade: post assinado e verificado (Nostr)');
+  ok(!CM.confere({ ...e, content: 'alterado' }), 'Comunidade: post alterado é recusado'); }
+const LA = await import('../src/core/lancamento.ts');
+{ const c0 = LA.curvaInicial(); const p0 = LA.precoCurva(c0); const q = LA.comprar(c0, 1); ok(q>0 && LA.precoCurva(c0) > p0, 'Lançamento: comprar na curva sobe o preço');
+  const sim = LA.simular({ devSol: 0.5, interesse: 0.3, rodadas: 60, solUsd: 150, passos: 300 }); ok(sim.formou >= 0 && sim.formou <= 1 && sim.rodadas===60, 'Lançamento: simulação roda ('+Math.round(sim.formou*100)+'% formaram)'); }
 console.log(falhas? `${falhas} FALHA(S)` : 'TUDO OK'); process.exit(falhas?1:0);
