@@ -86,19 +86,15 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**Recent commits:**
-- d8ea1edc0 bonecos 2D v2: olho pequeno tambem no estilo novo
-- dac44997e teste 3D no Blender (personagens 3D toon com esqueleto, rosto animado, estadio) + bonecos 2D v2 atras da chave TOON_V2
-- 09dc2d23e whatif_pesos: ajuste de camera (gate) e folhas
-- 060e2302b E SE piloto: pista de atletismo, argolas no boneco, bola de beisebol 3D, sono nao gruda no video inteiro (+teste)
-- 116a80387 whatif_pesos: folhas atualizadas
+**In-progress files (1):**
+- ferramenta-shorts/teste3d/motor3d.py
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 18:58:30 UTC
+**Hook generated:** 2026-12-08 20:27:32 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
