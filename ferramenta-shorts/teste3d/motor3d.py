@@ -304,15 +304,30 @@ class Ator:
             if longS:   # manga longa: pivo no cotovelo (encolhe = arregaca)
                 make('cyl', (0.245 * X, 0, 0.93), (0.056, 0.056, 0.12), mat=sh, ol=OLT, parent=J['slv' + s], segs=14)
                 make('torus:0.35', (0.245 * X, 0, 0.815), (0.056, 0.056, 0.056), mat=toon(P + 'cuff', cfg.get('stripe', cfg['shirt']), shade=0.7), parent=J['slv' + s], segs=16)
-            make('sphere', (0.245 * X, -0.005, 0.745), (0.05, 0.042, 0.066), mat=sk, ol=OLT, parent=J['wr' + s], segs=16)
-            make('sphere', (0.245 * X - 0.03 * X, -0.035, 0.775), (0.02, 0.02, 0.03), rot=(0.3, 0, 0), mat=sk, ol=0.006, parent=J['wr' + s], segs=10)
+            # mao modelada: palma + 4 dedos em 2 falanges (levemente dobrados) + polegar
+            W = J['wr' + s]; hx = 0.245 * X
+            make('sphere', (hx, -0.004, 0.748), (0.034, 0.05, 0.052), mat=sk, ol=OLT, parent=W, segs=16)
+            for fy, fl in ((-0.031, 0.92), (-0.011, 1.0), (0.01, 0.97), (0.029, 0.82)):
+                make('sphere', (hx - 0.004 * X, fy, 0.700 - 0.004 * (1 - fl)), (0.0125, 0.0125, 0.024 * fl), rot=(0, 0.25 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
+                make('sphere', (hx - 0.017 * X, fy, 0.663 + 0.01 * (1 - fl)), (0.0115, 0.0115, 0.02 * fl), rot=(0, 0.75 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
+            make('sphere', (hx - 0.016 * X, -0.05, 0.733), (0.015, 0.015, 0.026), rot=(-0.75, 0.35 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
+            make('sphere', (hx - 0.026 * X, -0.068, 0.708), (0.013, 0.013, 0.02), rot=(-1.0, 0.6 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
             make('cylcap', (0.1 * X, 0.005, 0.79), (0.085, 0.085, 0.085), mat=st, ol=OLT, parent=J['hip' + s], segs=16, subsurf=1)
             make('cyl', (0.1 * X, 0, 0.62), (0.07 if not longP else 0.08,) * 2 + (0.13,), mat=sk if not longP else st, ol=OLT, parent=J['hip' + s], segs=14)
             make('sphere', (0.1 * X, 0, 0.48), (0.066 if not longP else 0.078,) * 3, mat=sk if not longP else st, ol=OLT, parent=J['hip' + s], segs=14)
             make('cyl', (0.1 * X, 0, 0.31), (0.06 if not longP else 0.074,) * 2 + (0.17,), mat=sk if not longP else st, ol=OLT, parent=J['kn' + s], segs=14)
             if not longP: make('cylcap', (0.1 * X, 0, 0.13), (0.059, 0.059, 0.05), mat=white, ol=OLT, parent=J['kn' + s], segs=14)
-            make('sphere', (0.1 * X, -0.045, 0.055), (0.075, 0.13, 0.062), mat=shoe, ol=0.01, parent=J['an' + s], segs=18)
-            make('sphere', (0.1 * X, -0.045, 0.015), (0.078, 0.134, 0.022), mat=white, ol=0.006, parent=J['an' + s], segs=18)
+            # tenis modelado: solado, biqueira, calcanhar, lingua, cadarco e faixa lateral
+            A = J['an' + s]; fx = 0.1 * X
+            make('cube', (fx, -0.05, 0.017), (0.074, 0.142, 0.019), mat=white, ol=0.007, parent=A, subsurf=2)
+            make('sphere', (fx, -0.112, 0.05), (0.068, 0.078, 0.048), mat=shoe, ol=0.01, parent=A, segs=18)
+            make('sphere', (fx, 0.022, 0.066), (0.066, 0.068, 0.068), mat=shoe, ol=0.01, parent=A, segs=18)
+            make('sphere', (fx, -0.045, 0.072), (0.064, 0.085, 0.055), mat=shoe, ol=0.01, parent=A, segs=18)
+            make('sphere', (fx, -0.05, 0.112), (0.034, 0.06, 0.022), rot=(-0.35, 0, 0), mat=white, ol=0.005, parent=A, segs=12)
+            for k in range(3):
+                make('cyl', (fx, -0.082 + 0.024 * k, 0.106 + 0.009 * k), (0.004, 0.004, 0.04), rot=(0, math.pi / 2, 0), mat=white, ol=0.003, parent=A, segs=6)
+            make('sphere', (fx + 0.048 * X, -0.03, 0.055), (0.022, 0.07, 0.011), rot=(0.25, 0, 0), mat=white, parent=A, segs=12)
+            make('torus:0.3', (fx, 0.0, 0.128), (0.06, 0.06, 0.05), mat=shoe, ol=0.006, parent=A, segs=16)
             if cfg.get('argolas'):
                 rings['w' + s] = make('torus:0.42', (0.245 * X, 0, 0.855), (0.07, 0.07, 0.07), mat=metal, ol=0.008, parent=J['el' + s], segs=24)
                 rings['a' + s] = make('torus:0.42', (0.1 * X, 0, 0.2), (0.085, 0.085, 0.085), mat=metal, ol=0.008, parent=J['kn' + s], segs=24)
