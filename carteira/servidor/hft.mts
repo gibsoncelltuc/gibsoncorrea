@@ -5,6 +5,9 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { Motor } from '../src/core/motorScalp';
 import { ESTILOS, type Conta, type Fechada } from '../src/core/scalp';
 
+// SO_ESTILO=cedo2 → o robô opera só essa estratégia (as outras nem abrem conta)
+if (process.env.SO_ESTILO) ESTILOS.splice(0, ESTILOS.length, ...ESTILOS.filter((e) => e.id === process.env.SO_ESTILO));
+if (!ESTILOS.length) throw new Error('SO_ESTILO não existe');
 const MIN = +(process.env.MINUTOS || 60), PASTA = process.env.PASTA || './dados-hft';
 mkdirSync(PASTA, { recursive: true });
 const chamadas = { total: 0, limite: 0, erro: 0 };

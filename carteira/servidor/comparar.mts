@@ -7,7 +7,7 @@ import { ESTILOS, type Conta, type Fechada } from '../src/core/scalp';
 const desde = Date.parse(process.env.DESDE || new Date(Date.now() - 12 * 3600000).toISOString());
 const ler = (arq: string): Conta[] => existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')).contas : [];
 const normal = ler('./dados-scalp/estado.json');
-const hft = [...ler('./dados-hft/estado.json'), ...ler('./dados-hft2/estado.json')];
+const hft = (process.env.PASTAS_HFT || './dados-hft,./dados-hft2').split(',').flatMap((p) => ler(p + '/estado.json'));
 // taxa de cada operação: pump.fun 1,25% + PumpPortal 0,5% em cada lado + 0,0003 SOL de prioridade por lado; DEX (Hype) 0,3% + 0,5%
 const taxa = (x: Fechada) => { const p = x.estilo === 'hype' ? 0.008 : 0.0175; return x.solIn * p + x.solOut * p + 0.0006; };
 const br = (v: number, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -33,5 +33,5 @@ const L = [`# Robôs demo de ${new Date(desde).toLocaleString('pt-BR', { timeZon
   ...linhas(normal, 'Robô normal (radar 4 s, analista 2 s, operador 1 s, até 3 posições por estilo)'),
   ...linhas(hft, 'Robô de alta frequência (radar 1 s, analista 1 s, operador 0,25 s, até 10 posições por estilo)')];
 mkdirSync('./relatorios', { recursive: true });
-writeFileSync(`./relatorios/${dia}-robos.md`, L.join('\n') + '\n');
+writeFileSync(process.env.SAIDA || `./relatorios/${dia}-robos.md`, L.join('\n') + '\n');
 console.log(L.join('\n'));
