@@ -51,29 +51,32 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
+- e09d7be atualiza notas de recuperação de sessão
+- 36b9863 IA Vyx de memecoins, fábrica de token próprio, jogo Caça-Moedas, navegador anti-golpe e raio-X de privacidade
 - 5876260 Robô de arbitragem na Solana: compra e venda na mesma transação com lucro mínimo garantido, modo automático com limites e diário
 - 5a1be00 Radar de arbitragem: 5 corretoras ao vivo, lucro depois das taxas, robô vigia com alarme e alerta de golpe
 - a2dc3e4 vídeo de demonstração do Vortyx
-- 76da332 atualiza notas de recuperação de sessão
-- 04d4df2 Vortyx: pagar Pix por QR via parceiro, receber com QR Pix, dolarizar, finanças com assistente e postos perto
 
-**In-progress files (11):**
+**In-progress files (14):**
 - carteira/package-lock.json
 - carteira/package.json
-- carteira/src/ui/App.tsx
-- carteira/src/ui/Trocar.tsx
-- carteira/src/core/cacador.ts
-- carteira/src/core/privacidade.ts
 - carteira/src/core/token.ts
-- carteira/src/ui/MeuToken.tsx
-- carteira/src/ui/Vyx.tsx
-- carteira/testes/token-devnet.mts
-- carteira/testes/vyx-ao-vivo.mts
+- carteira/tsconfig.json
+- carteira/src/core/bot.ts
+- carteira/src/core/comunidade.ts
+- carteira/src/core/estrategias.ts
+- carteira/src/core/lancamento.ts
+- carteira/src/core/presets.json
+- carteira/src/ui/Bot.tsx
+- carteira/src/ui/Comunidade.tsx
+- carteira/src/ui/Lancar.tsx
+- carteira/testes/lancamento.mts
+- carteira/testes/otimizar.mts
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 01:59:50 UTC
+**Hook generated:** 2026-12-08 02:24:28 UTC
 <!-- post-compact-recovery-end -->
