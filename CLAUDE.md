@@ -87,18 +87,42 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/bold-sagan-dskrsj
 
 **Recent commits:**
-- 08bdcc9a9 sala de expulsao: cenario todo no Blender (escritorio com teto, rua de Toquio, tribunal) e interiores novos no motor
-- ca22ba79e ckpt(salaexpulsao): pronto
-- 954dd2bda ckpt(salaexpulsao): trecho 5
-- fc24a369a ckpt(salaexpulsao): trecho 4
-- f7fee7e29 ckpt(salaexpulsao): trecho 3
+- 116a80387 whatif_pesos: folhas atualizadas
+- 0c71f2d17 E SE: reganchos nos 10 roteiros (2a passada) e no piloto
+- 5b09972e7 whatif_pesos: folhas e pesquisa; ckpt da sala de expulsao (entregue) removido para liberar disco
+- e2fb7b32d canal E SE: formato longo (2-3 min), objetos 3D do piloto (argolas, bigorna, forja, poste do cais, barco de pesca), checagem de queda corrigida + testes
+- 1f2807916 canal E SE (What If): 10 roteiros de 2-3 min com formula de retencao
+
+**In-progress files (149):**
+- ferramenta-shorts/ckpt/cachorro1925/cenas.txt
+- ferramenta-shorts/ckpt/cachorro1925/seg_000.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_001.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_002.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_003.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_004.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_005.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_006.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_007.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_008.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_009.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_010.mp4
+- ferramenta-shorts/ckpt/cachorro1925/seg_011.mp4
+- ferramenta-shorts/ckpt/gansos390/cenas.txt
+- ferramenta-shorts/ckpt/gansos390/seg_000.mp4
+- ferramenta-shorts/ckpt/gansos390/seg_001.mp4
+- ferramenta-shorts/ckpt/gansos390/seg_002.mp4
+- ferramenta-shorts/ckpt/gansos390/seg_003.mp4
+- ferramenta-shorts/ckpt/gansos390/seg_004.mp4
+- ferramenta-shorts/ckpt/gansos390/seg_005.mp4
+- ferramenta-shorts/ckpt/gansos390/seg_006.mp4
+- [truncated — 128 more files]
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-03 12:11:19 UTC
+**Hook generated:** 2026-12-08 17:08:57 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)

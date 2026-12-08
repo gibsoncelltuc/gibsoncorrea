@@ -4,17 +4,17 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b0: "Você carrega meia tonelada de ferro no corpo há dez anos. Ninguém na escola sabe."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 11.5 m)
 - PERSONAGENS: VOC na esquerda, expressao smug; RAF na direita, expressao suspicious; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 - SOM: ding@20
 - TEXTO NA TELA: "MEIA TONELADA" flutuando no alto, na palavra 1 da frase
 
 ## b1: "Quatro argolas, cento e vinte e cinco quilos cada, escondidas debaixo do uniforme."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: VOC no centro, expressao neutral; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 - TEXTO NA TELA: "4 × 125 KG" numa placa atras dos personagens, na palavra 1 da frase
 
 ## b2: "Você é o último colocado em tudo. Três anos seguidos."
@@ -46,9 +46,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b6: "Na bigorna, ele forjou as quatro argolas."
 - LOCAL: forja; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: AVO no centro, expressao angry; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 - OBJETO kit/bigorna: MEIO, direita; tamanho na tela: 32% da altura da tela; estado: PARADO; 1.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 - SOM: hammer@10
 - SOM: hammer@40
@@ -73,9 +73,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b10: "Você odiou aquelas argolas por dez anos. Em trinta dias, elas iam salvar uma vida."
 - LOCAL: forja; hora: noite
-- CAMERA: close (rosto e ombros)
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: VOC no centro, expressao angry; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 - TEXTO NA TELA: "30 DIAS" numa placa atras dos personagens, na palavra 1 da frase
 
 ## b11: "Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso."
@@ -90,9 +90,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b13: "Você tinha quatro braços de arremesso. Dez anos seguidos."
 - LOCAL: forja; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 11.5 m)
 - PERSONAGENS: VOC na esquerda, expressao smug; AVO na direita, expressao proud; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 
 ## b14: "Na pista da escola, você corre cem metros em dezenove segundos."
 - LOCAL: estadio; hora: day
@@ -109,9 +109,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b16: "Hoje ele puxou sua manga, viu a argola e achou que era pulseira."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 11.5 m)
 - PERSONAGENS: RAF na esquerda, expressao suspicious; VOC na direita, expressao nervous; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 
 ## b17: "Tentou arrancar. Não conseguiu nem levantar o seu braço."
 - LOCAL: estadio; hora: day
@@ -121,9 +121,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b18: "Naquela noite, sozinho na praia, você tirou uma argola."
 - LOCAL: cais de madeira na beira do mar (agua e horizonte ao fundo); hora: noite
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: VOC no centro, expressao nervous; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 - TEXTO NA TELA: "UMA ARGOLA" numa placa atras dos personagens, na palavra 1 da frase
 
 ## b19: "Sem o peso, seu braço bateu no próprio queixo."
@@ -157,9 +157,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b23: "Você colocou a argola de volta. Ainda não era o dia."
 - LOCAL: cais de madeira na beira do mar (agua e horizonte ao fundo); hora: noite
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: VOC no centro, expressao neutral; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 
 ## b24: "O dia chegou setenta e duas horas depois. E não foi na pista."
 - LOCAL: cais de madeira na beira do mar (agua e horizonte ao fundo); hora: noite
@@ -209,9 +209,9 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b31: "Você tira a primeira argola. A segunda. A terceira. A quarta."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: VOC no centro, expressao angry; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 - SOM: clang@10
 - SOM: clang@30
 - SOM: clang@50
@@ -220,13 +220,13 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b32: "Meia tonelada cai no chão da pista e racha o concreto."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 11.5 m)
 - PERSONAGENS: VOL na esquerda, expressao angry; RAF na direita, expressao shock; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 
 ## b33: "Você pula o muro e dispara pela rua, seiscentos metros."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: travelling (camera acompanha andando)
 - PERSONAGENS: VOL no centro, expressao angry; sem multidao; acao: corre
 - OBJETOS: so cenario (nenhum objeto da historia nesta cena)
 - EFEITO speed: -; entra no quadro +0 da cena
@@ -239,7 +239,7 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b35: "A corda do barco chicoteia na água. Você agarra."
 - LOCAL: cais de madeira na beira do mar (agua e horizonte ao fundo); hora: day; clima: tempestade
-- CAMERA: plano medio, 2 personagens de corpo inteiro; plano aberto mirando o barco_pesca (alvo z -3.8, camera a 12.8 m, altura 2.4 m), sem multidao na frente
+- CAMERA: plano aberto (cenario inteiro); plano aberto mirando o barco_pesca (alvo z -3.8, camera a 12.8 m, altura 2.4 m), sem multidao na frente
 - PERSONAGENS: VOL no centro, expressao angry; sem multidao; acao: pega
 - OBJETO kit/barco_pesca: FUNDO, centro (objeto principal da cena); tamanho na tela: 30% da altura da tela; estado: PARADO; 6.2 m de altura x 12.7 m: ATRAS dos personagens, de lado, ocupando a largura do quadro (a ponta pode sair da tela); personagens na frente, menores
 
@@ -275,14 +275,14 @@ Cada cena: LOCAL, CAMERA, PERSONAGENS, OBJETOS (lugar, tamanho real e na tela, e
 
 ## b41: "No estádio, Rafa tenta levantar uma argola do chão. Não consegue."
 - LOCAL: estadio; hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 8.0 m)
 - PERSONAGENS: RAF no centro, expressao shock; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, direita (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: ao lado do personagem, mesmo plano, tamanho de uma pessoa
 
 ## b42: "Você teria tirado as argolas antes, ou esperado alguém precisar de você?"
 - LOCAL: cais de madeira na beira do mar (agua e horizonte ao fundo); hora: day
-- CAMERA: plano medio, 2 personagens de corpo inteiro
+- CAMERA: plano medio, 2 personagens de corpo inteiro; plano medio enquadrando personagens e argola_ferro juntos (camera a 11.5 m)
 - PERSONAGENS: VOL na esquerda, expressao neutral; AVO na direita, expressao smile; sem multidao; acao: fala/gesto
-- OBJETO kit/argola_ferro: FRENTE, centro (objeto principal da cena); tamanho na tela: 6% da altura da tela; estado: PARADO; objeto pequeno ampliado para 0.4 m (le de longe): NA FRENTE, entre os personagens, sem tapar rosto
+- OBJETO kit/argola_ferro: MEIO, centro (objeto principal da cena); tamanho na tela: 32% da altura da tela; estado: PARADO; 0.4 m: entre e um pouco atras dos personagens, mesmo plano, tamanho de uma pessoa
 - TEXTO NA TELA: "E VOCÊ?" numa placa atras dos personagens, na palavra 1 da frase
 

@@ -1,6 +1,6 @@
 # CRONOGRAMA - E Se EP 01 - E Se Você Usasse Meia Tonelada de Ferro no Corpo por 10 Anos?
 
-Gerado em 08/12 17:07 | 43 cenas | metricas: acoes_encenadas 100%, acoes_chave_com_efeito 100%, explicacoes_cobertas 100%, cenario_e_epoca_ok 100%
+Gerado em 08/12 17:21 | 43 cenas | metricas: acoes_encenadas 100%, acoes_chave_com_efeito 100%, explicacoes_cobertas 100%, cenario_e_epoca_ok 100%
 
 ## 1. Plano de cenas (o que cada frase vai mostrar)
 
@@ -39,9 +39,9 @@ b29 | chave | stadium | two | VOC, RAF | - | - | corpo: tropa/personagens encena
 b30 | chave | harbor | wide | AVO | - | barco_pesca | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | O barco do seu avô soltou a amarra e vai para as pedras.
 b31 | simples | stadium | two | VOC | - | argola_ferro | - | Você tira a primeira argola. A segunda. A terceira. A quarta.
 b32 | chave | stadium | two | VOL, RAF | - | argola_ferro | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Meia tonelada cai no chão da pista e racha o concreto.
-b33 | simples | stadium | close | VOL | - | - | - | Você pula o muro e dispara pela rua, seiscentos metros.
+b33 | simples | stadium | track | VOL | - | - | - | Você pula o muro e dispara pela rua, seiscentos metros.
 b34 | simples | stadium | wide | RAF, VOL | - | - | - | A arquibancada inteira vira para ver quem corre daquele jeito.
-b35 | simples | harbor | two | VOL | - | barco_pesca | - | A corda do barco chicoteia na água. Você agarra.
+b35 | simples | harbor | wide | VOL | - | barco_pesca | - | A corda do barco chicoteia na água. Você agarra.
 b36 | chave | harbor | two | VOL | - | - | corpo: tropa/personagens encenam a batalha; emissao: claroes de tiro, fumaca e poeira; luz: clarao; camera: 4 cameras em | Dez toneladas puxando. Nenhum braço do mundo segura isso sozinho.
 b37 | transicao | harbor | wide | VOL | - | poste_cais | - | Mas você dá três voltas da corda no poste de ferro do cais.
 b38 | explicativa | loc_estudio | two | sem personagem | - | - | corpo: kit/poste_cais (gira); emissao: rotulos/graficos; luz: estudio; camera: 2 enquadramentos sem corte seco; som: som | Cada volta multiplica o atrito. Com três, sua força vale cem vezes mai

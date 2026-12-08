@@ -37,9 +37,9 @@ b29 | stadium | two | 2 | reagir, INTERAGEM: avanca e o outro recua, batalha | -
 b30 | harbor | wide | 1 | reagir, batalha | kit/barco_pesca | - | -
 b31 | stadium | two | 1 | conversar | kit/argola_ferro | - | -
 b32 | stadium | two | 2 | conversar, INTERAGEM: susto, batalha | kit/argola_ferro | - | -
-b33 | stadium | close | 1 | corre | - | - | -
+b33 | stadium | track | 1 | corre, andando | - | - | -
 b34 | stadium | wide | 2 | corre | - | - | -
-b35 | harbor | two | 1 | pega | kit/barco_pesca | - | -
+b35 | harbor | wide | 1 | pega | kit/barco_pesca | - | -
 b36 | harbor | two | 1 | conversar, batalha | - | - | -
 b37 | harbor | wide | 1 | parados (so fala e pisca) | kit/poste_cais | - | -
 b38 | loc_estudio | two | 0 | parados (so fala e pisca) | - | - | -

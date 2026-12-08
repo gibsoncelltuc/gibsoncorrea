@@ -1,4 +1,180 @@
 {
- "fails": [],
+ "fails": [
+  {
+   "f": 1460,
+   "shot": "b13",
+   "why": [
+    "voc: head/torso cropped (box -0.051, 0.567, 0.449, 1.055)"
+   ]
+  },
+  {
+   "f": 1464,
+   "shot": "b13",
+   "why": [
+    "voc: head/torso cropped (box -0.092, 0.578, 0.457, 1.097)"
+   ]
+  },
+  {
+   "f": 1744,
+   "shot": "b16",
+   "why": [
+    "raf: head/torso cropped (box -0.12, 0.401, 0.564, 1.001)"
+   ]
+  },
+  {
+   "f": 1748,
+   "shot": "b16",
+   "why": [
+    "raf: head/torso cropped (box -0.104, 0.423, 0.547, 0.991)"
+   ]
+  },
+  {
+   "f": 1780,
+   "shot": "b16_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 1784,
+   "shot": "b16_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 1980,
+   "shot": "b18_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3155,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3156,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3160,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3164,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3168,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3170,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3172,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3176,
+   "shot": "b31_d",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3320,
+   "shot": "b32",
+   "why": [
+    "vol: head/torso cropped (box -0.186, 0.496, 0.602, 1.078)"
+   ]
+  },
+  {
+   "f": 3321,
+   "shot": "b32",
+   "why": [
+    "vol: head/torso cropped (box -0.205, 0.498, 0.604, 1.091)"
+   ]
+  },
+  {
+   "f": 3417,
+   "shot": "b34",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3420,
+   "shot": "b34",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3424,
+   "shot": "b34",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 3428,
+   "shot": "b34",
+   "why": [
+    "empty: characters are in the scene but none is in frame"
+   ]
+  },
+  {
+   "f": 4344,
+   "shot": "b42",
+   "why": [
+    "vol: head/torso cropped (box -0.237, 0.308, 0.683, 1.115)"
+   ]
+  },
+  {
+   "f": 4348,
+   "shot": "b42",
+   "why": [
+    "vol: head/torso cropped (box -0.214, 0.309, 0.683, 1.094)"
+   ]
+  },
+  {
+   "f": 4352,
+   "shot": "b42",
+   "why": [
+    "vol: head/torso cropped (box -0.124, 0.332, 0.665, 1.028)"
+   ]
+  },
+  {
+   "f": 4356,
+   "shot": "b42",
+   "why": [
+    "vol: head/torso cropped (box -0.034, 0.367, 0.638, 0.958)"
+   ]
+  }
+ ],
  "tiny": []
 }

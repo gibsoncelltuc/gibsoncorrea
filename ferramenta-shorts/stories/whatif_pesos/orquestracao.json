@@ -639,7 +639,7 @@
    "cenario": "stadium"
   },
   {
-   "camera": "close",
+   "camera": "track",
    "personagens": [
     "VOL"
    ],
@@ -672,7 +672,7 @@
    "cenario": "stadium"
   },
   {
-   "camera": "two",
+   "camera": "wide",
    "personagens": [
     "VOL"
    ],

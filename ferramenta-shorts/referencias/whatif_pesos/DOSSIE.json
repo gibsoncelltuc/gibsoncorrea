@@ -36,16 +36,14 @@
  ],
  "proibido_pelo_roteiro": [],
  "objetos_em_cena": [
-  "buildings/house_two",
   "buildings/shop",
   "kit/argola_ferro",
   "kit/ball",
   "kit/barco_pesca",
+  "kit/beisebol",
   "kit/bigorna",
   "kit/poste_cais",
   "kit/room_forja",
-  "nature/bench",
-  "nature/lamppost",
   "tools/anvil"
  ],
  "pesquisa_visual": {

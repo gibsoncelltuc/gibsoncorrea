@@ -35,9 +35,9 @@ b29 | two | -  | batalha aberta com tiros, tropa | - | -
 b30 | wide | - tempestade | batalha aberta com tiros, tropa | - | -
 b31 | two | -  | placa: AS QUATRO ARGOLAS | - | -
 b32 | two | -  | batalha aberta com tiros, tropa | - | -
-b33 | close | -  | - | encena: pula @1 (acao + som de efeito); encena: corre @5 (acao + som de efeito) | -
+b33 | track | -  | - | encena: pula @1 (acao + som de efeito); encena: corre @5 (acao + som de efeito) | -
 b34 | wide | -  | tropa | encena: corre @7 (acao + som de efeito) | -
-b35 | two | - tempestade | tropa | encena: pega (lift) @8 (acao + som de efeito) | -
+b35 | wide | - tempestade | tropa | encena: pega (lift) @8 (acao + som de efeito) | -
 b36 | two | - tempestade | batalha aberta com tiros, tropa | - | -
 b37 | wide | - tempestade | tropa, placa: 3 VOLTAS | - | -
 b38 | two | -  | tropa | - | -
@@ -46,5 +46,5 @@ b40 | two | -  | - | - | -
 b41 | two | -  | - | - | -
 b42 | two | -  | placa: E VOCÊ? | - | -
 
-Mistura de planos: close 13% | medio 66% | aberto 17% | detalhe 3%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
-Planos abertos: 10 | dentro do padrao do canal
+Mistura de planos: close 11% | medio 67% | aberto 19% | detalhe 3%  (canal: close 10% | medio+corpo 67% | aberto 19% | detalhe 5-15%)
+Planos abertos: 11 | dentro do padrao do canal
