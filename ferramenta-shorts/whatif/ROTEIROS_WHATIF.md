@@ -4,6 +4,7 @@ Referência estudada: canal Miko, "What If You Wore 1,000-Pound Weights for 10 Y
 Copiamos a TÉCNICA, não o conteúdo: a história, os personagens e os nomes são nossos.
 
 ## A fórmula (vale para os 10)
+0. **Reganchos (2ª passada):** a cada ~45 s, uma frase que adianta o futuro sem contar ("Em trinta dias, elas iam salvar uma vida."). É o que segura o espectador até o fim, como no Miko.
 1. **Gancho (0–15 s):** você, um número absurdo e uma coisa que ninguém sabe. Termina com um prazo ou um perigo.
 2. **Promessa:** frase que diz o que vai acontecer no fim ("e no último dia...").
 3. **Origem (flashback curto):** de onde veio aquilo, com um personagem que deixa uma REGRA.
@@ -35,6 +36,7 @@ E hoje o campeão da escola pisou no seu pé... e quem quebrou o dedo foi ele.
 Dez anos atrás, seu avô derreteu a corrente de uma âncora velha e forjou as argolas.
 Ele só disse uma regra: "Tira só no dia em que alguém precisar de você."
 No primeiro mês você não conseguia levantar um garfo. Dormia de bruços, sem mexer os braços.
+Você odiou aquelas argolas por dez anos. Em trinta dias, elas iam salvar uma vida.
 
 **[0:40] O osso aprende**
 Mas o corpo aprende. Osso que recebe carga todo dia fica mais grosso e mais denso.
@@ -53,6 +55,7 @@ Seu braço subiu tão rápido que bateu no próprio queixo.
 Você pulou e subiu dois metros. Caiu de costas na areia, com medo do próprio corpo.
 Corpo treinado com peso a mais, quando fica leve, explode. Os cientistas já mediram isso com coletes de peso.
 Você colocou a argola de volta. Ainda não era o dia.
+O dia chegou setenta e duas horas depois. E não foi na pista.
 
 **[1:35] A tempestade**
 Faltam três dias. O céu do porto fica preto.
@@ -98,6 +101,7 @@ E no último dia, alguém vai precisar que você levante um peso de verdade.
 **[0:18] A aposta**
 Seu tio é dono da academia do bairro. Ele aposta a moto dele: se você bater um por cento por dia durante um ano, ela é sua.
 Seu primo grava tudo, esperando você falhar.
+Esse vídeo dele vai viralizar. Só que não do jeito que ele queria.
 
 **[0:32] O bezerro**
 Tem uma lenda grega: Milo de Crotona carregava um bezerro todo dia. O bezerro crescia, e Milo ficava mais forte junto.
@@ -114,6 +118,7 @@ Dona Cida, a professora mais velha da academia, te para: "Músculo é cavalo. Te
 Dia cento e cinquenta. A conta pedia cento e setenta e oito quilos. A barra não sobe.
 Seu primo posta o vídeo. Cem mil pessoas riem de você.
 Pela conta, no dia duzentos e cinquenta e quatro você passaria o recorde mundial, quinhentos e um quilos. Ninguém passa assim.
+E o peso que ia importar de verdade ainda nem tinha aparecido.
 
 **[1:42] A nova regra**
 Você muda a regra: um por cento melhor em qualquer coisa. Técnica. Sono. Comida. Descanso.
@@ -141,6 +146,7 @@ Se você ficasse um por cento melhor por dia em uma coisa só... qual seria?
 Você vai entrar numa caverna de gelo, cem metros debaixo da terra. Sem relógio, sem sol, sem celular.
 O desafio é contar os dias sozinho.
 Quando te tirarem de lá, você vai jurar que errou por dois dias. Vai ser muito pior.
+E o seu rival, do outro lado da montanha, não vai chegar até o fim.
 
 **[0:18] O desafio**
 Uma universidade paga para quem aguentar sessenta dias. Na outra caverna, do outro lado da montanha, está Lucas, seu rival de faculdade.
@@ -161,6 +167,7 @@ Você liga cada vez que acorda e cada vez que come. Eles anotam. Você conta "di
 **[1:30] A memória**
 No silêncio total, os dias viram um dia só. Você esquece se já comeu. Esquece se já ligou.
 Você para de escrever o diário. Escreve só um número.
+Esse número estava errado desde a primeira semana.
 
 **[1:50] Lucas**
 Pelo telefone, a equipe avisa: Lucas desistiu. Pediu para sair chorando.
@@ -196,6 +203,7 @@ O ar lá dentro tem quase o dobro da pressão da superfície, por isso a água n
 **[0:35] A rotina**
 Comida chega num pote fechado, trazido por um mergulhador. Banho é com balde. O sol, só pela janela redonda, filtrado de verde.
 Um peixe-papagaio aparece todo dia às sete. Você dá a ele o nome de Seu Jorge.
+No dia sessenta e três, ele vai ser o único a te ver quase desistir.
 
 **[0:55] O corpo muda**
 Na terceira semana, o exame de sangue chega pelo pote. Seu colesterol caiu. Você dorme melhor do que em terra.
@@ -209,6 +217,7 @@ Você tem comida para dois dias. A tempestade dura quatro.
 No terceiro dia, o compressor que manda ar fresco para a casa faz um barulho e para.
 O ar fica pesado. Gás carbônico sobe. Dor de cabeça.
 Subir agora, rápido, depois de dois meses, é arriscado demais: o corpo está cheio de gás dissolvido.
+Você tem ar para algumas horas. A tempestade, para mais um dia.
 
 **[1:55] O balde**
 Você lembra do curso: pouco movimento, pouca fala, respiração lenta. Gasta menos ar.
@@ -239,6 +248,7 @@ Parece o melhor presente do mundo. Em trinta dias, ele quase vai te matar.
 **[0:12] Primeiro dia**
 Você pisa descalço no asfalto do meio-dia. Nada. Dá um soco na parede. Nada.
 Seus amigos filmam. O vídeo explode.
+O que ninguém filmou foi a noite do dia vinte e seis.
 
 **[0:28] O dono do desafio**
 Diego, o rival da escola, aposta que você não aguenta segurar gelo seco. Você segura um minuto.
@@ -255,6 +265,7 @@ Quatro dias depois, o pé está roxo e inchado. O osso estava trincado. Andar em
 **[1:25] O alarme**
 O médico explica: dor não é o problema. Dor é o alarme.
 Sem alarme, o corpo pega fogo e ninguém tira você de casa.
+E o seu corpo já estava pegando fogo por dentro. Você só não sabia.
 
 **[1:40] A febre**
 Dia vinte e seis. Você acorda com febre. Nenhuma dor na barriga.
@@ -296,6 +307,7 @@ Abra braços e pernas como uma estrela. Você vira um freio.
 
 **[0:52] O piloto**
 Pelo rádio do capacete, você ouve Nina, a copiloto: "Procura neve. Procura árvore. Procura qualquer coisa que amasse."
+Você tem cento e oitenta segundos para escolher onde vai bater.
 
 **[1:08] O que não serve**
 Água, dessa altura, é quase como concreto. Cidade, pior ainda.
@@ -304,13 +316,14 @@ Você vê lá embaixo um lago, uma estrada e uma encosta branca com pinheiros.
 **[1:25] A manobra**
 Inclinando o corpo, você desliza pro lado, como asa de avião de papel. Alguns metros por segundo. Cada metro conta.
 Você mira a encosta.
+Só que a encosta tem uma coisa que você ainda não viu.
 
 **[1:45] Dois mil metros**
 O chão cresce rápido demais. Você vê os pinheiros, a neve funda, a inclinação do morro.
 Encosta inclinada é melhor que chão reto: em vez de bater, você escorrega.
 
 **[2:00] Os galhos**
-Você atravessa os pinheiros. Cada galho quebra um pouco da velocidade.
+Os pinheiros. Era isso que você não tinha visto. Você atravessa os galhos, e cada um quebra um pouco da velocidade.
 Você cai na neve funda, rola morro abaixo e para.
 Silêncio. Você mexe os dedos. Mexem.
 
@@ -336,6 +349,7 @@ E um de vocês dois vai beber.
 **[0:15] A garrafa**
 Vocês têm uma garrafa de água doce. Um litro. Para os dois.
 Tomás quer dividir agora. Você quer guardar.
+Essa discussão vai decidir quem acorda no hospital.
 
 **[0:30] O sal**
 A água do mar tem três vírgula cinco por cento de sal. Seu rim só consegue jogar fora urina com uns dois por cento.
@@ -348,6 +362,7 @@ Você estica uma lona para pegar orvalho de manhã. Meio copo.
 **[1:10] Dia três**
 Tomás, escondido, bebe do mar. Uma caneca. Depois outra.
 No começo, alívio. Duas horas depois, uma sede maior que antes.
+E ele não para na segunda caneca.
 
 **[1:30] A chuva**
 Dia quatro. Nuvem escura. Vocês abrem a lona, a garrafa, as mãos.
@@ -376,7 +391,8 @@ No terceiro dia, com aquela sede... você conseguiria não beber?
 **Capa:** mesa cheia de batatas, balança com seta caindo. **Texto:** "-53 KG"
 
 **[0:00] A promessa**
-Você jura que vai comer só batata por um ano inteiro. Café, almoço, janta.
+Você jura que vai comer só batata por um ano inteiro. Café, almoço, janta. Trezentos e sessenta e cinco dias.
+Todo mundo diz que você vai passar mal. O seu corpo vai responder outra coisa.
 Sua irmã aposta que você não passa de uma semana.
 No fim do ano, ninguém da família vai te reconhecer.
 
@@ -391,6 +407,7 @@ Na Irlanda do século dezenove, muita gente vivia quase só de batata e leite.
 **[0:50] O que falta**
 Mas falta coisa: vitamina B12, por exemplo. Sem ela, em meses, vem cansaço e formigamento.
 Sua nutricionista, a doutora Helena, te obriga a tomar o suplemento. Esse é o acordo.
+E o maior teste nem vai ser a comida. Vai ser uma festa de aniversário.
 
 **[1:10] Mês três**
 Você já perdeu vinte quilos. Batata enche muito e tem poucas calorias por prato.
@@ -434,6 +451,7 @@ O dono da loja de tênis duvida. Dá um par por semana, se você durar.
 
 **[0:35] Semana um**
 Bolhas nos dois pés. Você corre com fita adesiva nos dedos.
+As bolhas não são o problema. O problema vai aparecer no dia oitenta e sete, sem nenhum aviso.
 Uma maratona gasta mais de duas mil e quinhentas calorias. Você come como três pessoas.
 
 **[0:55] O coração**
@@ -442,6 +460,7 @@ Na terceira semana, seu coração bate mais devagar em repouso. Ele ficou maior 
 **[1:10] Dia quarenta**
 O joelho direito começa a estalar. O médico fala em pausa.
 Pausa quebra a sequência. Você corre mais devagar, mas corre.
+Até que alguém, na rádio, chama você de mentiroso.
 
 **[1:30] O rival**
 Um corredor famoso da cidade diz na rádio que é golpe, que você corta caminho.
@@ -485,6 +504,7 @@ O metrô da sua cidade começa a encher de água. Sem bombas, túneis de metrô 
 
 **[1:15] Os cachorros**
 Os cachorros da rua se juntam. Você adota um, o Brigadeiro. Ele vira sua única conversa.
+Você fala com ele por oito meses. Até a noite em que alguém responde.
 
 **[1:30] O rádio**
 Você aprende a ligar um gerador e liga um rádio amador da escola de eletrônica.
@@ -493,6 +513,7 @@ Toda noite você chama: "Tem alguém aí?" Só chiado.
 **[1:50] Mês seis**
 As ruas viram mato. Prédios começam a vazar. A cidade já parece outra.
 Você quase desiste de chamar no rádio.
+Faltava uma noite. Você não sabia.
 
 **[2:05] A resposta**
 Noite duzentos e quarenta. O chiado muda. Uma voz, com sotaque:
