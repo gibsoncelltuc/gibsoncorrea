@@ -141,11 +141,11 @@ POUR = make('cylcap', (FX0 - 0.5, 0.6, 0.35), (0.03, 0.03, 0.18), rot=(0, 0.6, 0
 make('cube', (FX0 - 2.6, -0.8, 0.72), (0.7, 0.45, 0.04), mat=WOOD, ol=0.012, smooth=False)
 for X in (-1, 1):
     for Y in (-1, 1): make('cube', (FX0 - 2.6 + 0.6 * X, -0.8 + 0.37 * Y, 0.36), (0.04, 0.04, 0.36), mat=WOOD2, smooth=False)
-make('cylcap', (FX0 - 2.6, -0.9, 0.77), (0.17, 0.17, 0.01), mat=toon('plate', '#f4f1ea', shade=0.8), ol=0.006, segs=20)
-for i in range(4): make('sphere', (FX0 - 2.6 + random.uniform(-0.08, 0.08), -0.9 + random.uniform(-0.08, 0.08), 0.79), (0.035,) * 3, mat=toon('pea', '#6fb144', shade=0.7), segs=8)
-FORK = empty('fork', (FX0 - 2.38, -0.98, 0.78))
-make('cube', (FX0 - 2.38, -0.98, 0.78), (0.11, 0.012, 0.006), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
-make('cube', (FX0 - 2.24, -0.98, 0.78), (0.035, 0.022, 0.005), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
+make('cylcap', (FX0 - 2.6, -0.55, 0.77), (0.17, 0.17, 0.01), mat=toon('plate', '#f4f1ea', shade=0.8), ol=0.006, segs=20)
+for i in range(4): make('sphere', (FX0 - 2.6 + random.uniform(-0.08, 0.08), -0.55 + random.uniform(-0.08, 0.08), 0.79), (0.035,) * 3, mat=toon('pea', '#6fb144', shade=0.7), segs=8)
+FORK = empty('fork', (FX0 - 2.38, -0.6, 0.78))
+make('cube', (FX0 - 2.38, -0.6, 0.78), (0.11, 0.012, 0.006), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
+make('cube', (FX0 - 2.24, -0.6, 0.78), (0.035, 0.022, 0.005), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
 make('cube', (FX0 - 2.0, -0.8, 0.45), (0.2, 0.2, 0.03), mat=WOOD2, smooth=False)   # banquinho
 make('cube', (FX0 - 2.0, -0.8, 0.22), (0.04, 0.04, 0.22), mat=WOOD2, smooth=False)
 make('cube', (FX0 + 3.2, -1.2, 0.25), (0.75, 1.3, 0.25), mat=WOOD, ol=0.015, smooth=False)
@@ -263,8 +263,8 @@ LOADW = make('cube', (EX, 0, 2.38), (0.55, 0.3, 0.12), mat=IRON, ol=0.015, smoot
 T_CARGA = text3d('CARGA', (EX, -0.3, 3.9), 0.32, '#ffd23a')
 T_DENSO = text3d('MAIS DENSO', (EX, -0.3, 0.25), 0.3, '#7ee08a')
 # beisebol: bracos (ossos) comparados
-BONE_T = bone('boneT', (EX + 8.8, 0, 1.6), 0.9, rot=(0, 0, 0)); BONE_N = bone('boneN', (EX + 7.6, 0, 1.6), 0.9)
-T_ARR = text3d('BRAÇO QUE ARREMESSA', (EX + 8.8, -0.3, 2.5), 0.17, '#ffd23a'); T_OUT = text3d('OUTRO BRAÇO', (EX + 7.6, -0.3, 2.5), 0.17, '#ffffff')
+BONE_T = bone('boneT', (EX + 8.0, 0, 1.4), 0.9, rot=(0, 0, 0)); BONE_N = bone('boneN', (EX + 6.9, 0, 1.4), 0.9)
+T_ARR = text3d('ARREMESSO', (EX + 8.0, -0.3, 2.3), 0.16, '#ffd23a'); T_OUT = text3d('OUTRO', (EX + 6.9, -0.3, 2.3), 0.16, '#ffffff')
 BALL = make('sphere', (0, 0, 0), (0.06, 0.06, 0.06), mat=toon('ball', '#ffffff', shade=0.8), ol=0.006, segs=14, name='ball')
 # mola (sobrecarga)
 def spring_obj():
@@ -317,8 +317,8 @@ deg = math.radians
 # --- b0: o heroi anda e cada passo racha a pista; Rafa desconfia
 b = 0; a0, a1 = F[b]
 VT.seg(a0, a1, lambda g, f, d: M.walk_pose(g, 30) if g < 100 else M.A_idle(g, f, d), at=lambda f, a0=a0: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f)),
-       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0))
-RF.seg(a0, a1, M.A_cross, at=(2.2, 0.9, 0), rz=deg(-120), expr='serious', look=(-0.01, 0))
+       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0), face='cam', off=-55)
+RF.seg(a0, a1, M.A_cross, at=(1.6, 1.4, 0), expr='serious', face=lambda f: rootp(VT, f), look=(0.0, 0))
 STEPS0 = [a0 + 15 + 15 * k for k in range(6)]
 # --- b1: argolas aparecem (raio-x) com 125 KG
 b = 1; a0, a1 = F[b]
@@ -327,63 +327,63 @@ VT.seg(a0, a1, M.A_show_wrists, at=(0.0, -0.4, 0), rz=deg(0), expr='proud')
 b = 2; a0, a1 = F[b]
 def runner(x0, vx, y):
     return lambda f: (x0 + vx * (f - F[2][0]) / 30.0, y, 0)
-VT.seg(a0, a1, M.A_run, at=runner(-6, 5.6, -0.6), rz=deg(90), expr='panting', per=16, amp=0.6, lean=0.22)
-RF.seg(a0, a1, M.A_run, at=runner(2, 9.5, 1.8), rz=deg(90), expr='grin', per=11, amp=1.0, lean=0.35)
+VT.seg(a0, a1, M.A_run, at=runner(-6, 5.4, -0.6), rz=deg(90), expr='panting', per=16, amp=0.6, lean=0.22)
+RF.seg(a0, a1, M.A_run, at=runner(-2, 7.4, 1.0), rz=deg(90), expr='grin', per=11, amp=1.0, lean=0.35)
 # --- b3: heroi sentado no banco, Rafa aponta
 b = 3; a0, a1 = F[b]
-VT.seg(a0, a1, M.A_sit, at=(14.0, -5.45, 0.02), rz=0, expr='sad', look=(0.01, -0.006))
-RF.seg(a0, a1, M.A_point, at=(15.6, -3.9, 0), rz=deg(150), expr='smug', side='R', yaw=0.2)
+VT.seg(a0, a1, M.A_sit, at=(14.0, -5.75, 0.02), rz=deg(180), expr='sad', look=(0.0, -0.008))
+RF.seg(a0, a1, M.A_point, at=(15.3, -4.3, 0), expr='smug', side='R', yaw=0.0, face=(14.0, -5.6))
 # --- b4: Rafa pisa no pe e quebra o dedo dele
 b = 4; a0, a1 = F[b]; HIT4 = WT('pisou', 4) + 4
-VT.seg(a0, a1, M.A_idle, at=(14.0, -4.4, 0), rz=deg(90), expr=[(0, 'neutral'), (HIT4 - a0, 'shocked')])
-RF.seg(a0, a1, M.A_rafa_stomp, at=(14.55, -4.32, 0), rz=deg(-90), expr=[(0, 'smug'), (HIT4 - a0 + 2, 'pain')], hit=HIT4 - a0)
+VT.seg(a0, a1, M.A_idle, at=(14.0, -4.4, 0), expr=[(0, 'neutral'), (HIT4 - a0, 'shocked')], face='cam', off=40)
+RF.seg(a0, a1, M.A_rafa_stomp, at=(14.78, -4.2, 0), face=(14.0, -4.5), expr=[(0, 'smug'), (HIT4 - a0 + 2, 'pain')], hit=HIT4 - a0)
 # --- b5: forja, avo derrete ferro velho (cadinho -> molde), menino espia
 b = 5; a0, a1 = F[b]
-AV.seg(a0, a1, M.A_pour, at=(FX0 - 0.55, 1.25, 0), rz=deg(150), expr='serious')
-KID.seg(a0, a1, M.A_idle, at=(FX0 + 1.2, -1.0, 0), rz=deg(30), expr='listen', scale=0.72, look=(-0.012, 0))
+AV.seg(a0, a1, M.A_pour, at=(FX0 - 0.55, 1.25, 0), expr='serious', face=(FX0 - 0.2, 0.4), off=-20)
+KID.seg(a0, a1, M.A_idle, at=(FX0 + 0.9, -0.9, 0), expr='listen', scale=0.72, face=(FX0 - 0.4, 0.8), off=35)
 # --- b6: avo martela a argola em brasa
 b = 6; a0, a1 = F[b]
-AV.seg(a0, a1, M.A_hammer, at=(FX0 + 0.2, 1.22, 0), rz=deg(180), expr='angry', per=20)
-KID.seg(a0, a1, M.A_idle, at=(FX0 - 1.0, -0.6, 0), rz=deg(-40), expr='shocked', scale=0.72)
+AV.seg(a0, a1, M.A_hammer, at=(FX0 + 0.12, 1.12, 0), rz=deg(0), expr='angry', per=20)
+KID.seg(a0, a1, M.A_idle, at=(FX0 - 0.9, -0.2, 0), expr='shocked', scale=0.72, face=(FX0 + 0.2, 0.6), off=30)
 HITS6 = [a0 + 13 + 20 * k for k in range(4) if a0 + 13 + 20 * k < a1]
 # --- b7: avo coloca as argolas no menino e diz a regra
 b = 7; a0, a1 = F[b]
-AV.seg(a0, a1, lambda g, f, d: M.A_kneel(g, f, d) if g < 50 else M.A_rule(g - 50, f, d), at=(FX0 - 0.2, 0.0, 0), rz=deg(-160), expr=[(0, 'kind'), (50, 'serious')],
+AV.seg(a0, a1, lambda g, f, d: M.A_kneel(g, f, d) if g < 50 else M.A_rule(g - 50, f, d), at=(FX0 + 0.35, -0.35, 0), face=(FX0 - 0.55, -0.6), off=-30, expr=[(0, 'kind'), (50, 'serious')],
        give=lambda g: ss(5, 25, g) * (1 - ss(40, 50, g)), flap=lambda g: 0.45 * abs(math.sin(g / 3.1)) * ss(50, 56, g))
-KID.seg(a0, a1, M.A_show_wrists, at=(FX0 - 0.45, -0.85, 0), rz=deg(20), expr=[(0, 'listen'), (40, 'worried')], scale=0.72)
+KID.seg(a0, a1, M.A_show_wrists, at=(FX0 - 0.55, -0.6, 0), face=(FX0 + 0.35, -0.35), off=35, expr=[(0, 'listen'), (40, 'worried')], scale=0.72)
 # --- b8: nao levanta o garfo
 b = 8; a0, a1 = F[b]
-KID.seg(a0, a1, M.A_fork, at=(FX0 - 2.0, -0.18, 0.47 * 0), rz=deg(180), expr='strain', scale=0.72)
-AV.seg(a0, a1, M.A_cross, at=(FX0 - 3.6, 0.3, 0), rz=deg(-120), expr='kind')
+KID.seg(a0, a1, M.A_fork, at=(FX0 - 2.55, -0.05, 0), rz=deg(0), expr='strain', scale=0.72)
+AV.seg(a0, a1, M.A_cross, at=(FX0 - 3.7, 0.2, 0), expr='kind', face=(FX0 - 2.55, -0.05), off=-35)
 # --- b9: dorme de brucos
 b = 9; a0, a1 = F[b]
 KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.05, 0.62), rz=deg(0), expr='sleep', scale=0.72)
 # --- b10: odio das argolas
 b = 10; a0, a1 = F[b]
-KID.seg(a0, a1, lambda g, f, d: M.A_shocked(g, f, d) if g < 60 else M.A_show_wrists(g - 60, f, d), at=(FX0 - 1.2, 0.2, 0), rz=deg(-15), expr=[(0, 'angry'), (75, 'determined')], scale=0.72)
+KID.seg(a0, a1, lambda g, f, d: M.A_shocked(g, f, d) if g < 60 else M.A_show_wrists(g - 60, f, d), at=(FX0 - 1.2, 0.2, 0), face='cam', off=0, expr=[(0, 'angry'), (75, 'determined')], scale=0.72)
 # --- b11/b12 explica
 b = 12; a0, a1 = F[b]; REL12 = a0 + 34
-PT.seg(a0, a1, M.A_throw, at=(EX + 3.0, 0.3, 0), rz=deg(-70), expr=[(0, 'determined'), (34, 'grin')], rel=34)
+PT.seg(a0, a1, M.A_throw, at=(EX + 5.3, 0.3, 0), face=(EX + 9, -2.5), expr=[(0, 'determined'), (34, 'grin')], rel=34)
 # --- b13: treino (flexoes) com o avo orgulhoso
 b = 13; a0, a1 = F[b]
-KID.seg(a0, a1, M.A_push, at=(FX0 - 0.6, -0.3, 0), rz=deg(90), expr='grit', scale=0.85)
-AV.seg(a0, a1, M.A_cross, at=(FX0 + 1.3, 0.4, 0), rz=deg(-150), expr='proud')
+KID.seg(a0, a1, M.A_push, at=(FX0 - 1.6, -1.6, 0), rz=deg(70), expr='grit', scale=0.85)
+AV.seg(a0, a1, M.A_cross, at=(FX0 - 0.2, -1.0, 0), expr='proud', face=(FX0 - 1.4, -1.6), off=-30)
 # --- b14: corrida de 19 s (pesado)
 b = 14; a0, a1 = F[b]
 def run14(f): t = (f - F[14][0]) / 30.0; return (2 + 3.2 * t, -0.6, 0)
 VT.seg(a0, a1, M.A_run, at=run14, rz=deg(90), expr='strain', per=18, amp=0.55, lean=0.18)
-RF.seg(a0, a1, M.A_cross, at=(21.5, 1.6, 0), rz=deg(-110), expr='grin')
+RF.seg(a0, a1, M.A_cross, at=(21.5, 1.6, 0), expr='grin', face=lambda f: rootp(VT, f), off=-20)
 # --- b15: chega cansado, Rafa ri apontando
 b = 15; a0, a1 = F[b]
 VT.seg(a0, a1, lambda g, f, d: M.A_run(g, f, d) if g < 30 else M.A_tired(g, f, d), at=lambda f: (lerp(16.0, 20.6, ss(F[15][0], F[15][0] + 30, f)), -0.6, 0), rz=deg(90), expr='panting', per=18, amp=0.55, lean=0.2)
-RF.seg(a0, a1, M.A_laugh_point, at=(22.6, 0.6, 0), rz=deg(-120), expr='laugh', dirp=-1)
+RF.seg(a0, a1, M.A_laugh_point, at=(22.3, 0.6, 0), expr='laugh', dirp=-1, face=(20.6, -0.6), off=-25)
 # --- b16: Rafa puxa a manga e ve a argola
 b = 16; a0, a1 = F[b]; PULL16 = WT('puxou', 16)
-VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), rz=deg(60), expr=[(0, 'worried')], side='L', yaw=0.0)
+VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), face=(21.1, 0.35), off=-50, expr=[(0, 'worried')], side='L', yaw=0.0)
 RF.seg(a0, a1, M.A_grab_wrist, at=(21.1, 0.35, 0), rz=deg(-150), expr=[(0, 'serious'), (PULL16 - a0 + 10, 'listen')], look=(0.0, -0.01))
 # --- b17: tenta arrancar, nao levanta o braco
 b = 17; a0, a1 = F[b]
-VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), rz=deg(60), expr='smug', side='L')
+VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), face=(21.1, 0.35), off=-50, expr='smug', side='L')
 RF.seg(a0, a1, M.A_grab_wrist, at=(21.1, 0.35, 0), rz=deg(-150), expr=[(0, 'strain'), (50, 'shocked')], tug=1)
 # --- b18..b23 praia a noite
 b = 18; a0, a1 = F[b]
@@ -397,7 +397,7 @@ VB.seg(a0, a1, lambda g, f, d: M.A_fall_back(g, f, d) if g < 30 else M.A_lie_bac
 b = 23; a0, a1 = F[b]
 VB.seg(a0, a1, M.A_put_ring_back, at=(-2, HY + 2, 0), rz=deg(10), expr=[(0, 'neutral'), (40, 'serious')])
 b = 24; a0, a1 = F[b]
-VB.seg(a0, a1, M.A_idle, at=(PX, HY + 8, 1.28), rz=deg(160), expr='worried', look=(0.0, 0.01))
+VB.seg(a0, a1, M.A_idle, at=(PX, HY + 8, 1.28), face=(PX + 2.4, HY + 22), off=0, expr='worried', look=(0.0, 0.01))
 b = 25; a0, a1 = F[b]
 VB.seg(a0, a1, M.A_idle, at=(PX - 0.4, HY + 10, 1.28), rz=deg(170), expr='worried', look=(0, 0.012))
 AV.seg(a0, a1, M.A_idle, at=(PX + 0.5, HY + 10.4, 1.28), rz=deg(160), expr='serious', look=(0, 0.012))
@@ -421,7 +421,7 @@ RF.seg(a0, a1, lambda g, f, d: M.A_crouch_start(g, f, d) if f < GO27 else M.A_ru
 # --- b28: ultimo de novo; Rafa abre os bracos para a arquibancada
 b = 28; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_tired, at=(21.0, -0.8, 0), rz=deg(70), expr='sad')
-RF.seg(a0, a1, M.A_arms_open, at=(24.0, 1.6, 0), rz=deg(160), expr='laugh')
+RF.seg(a0, a1, M.A_arms_open, at=(24.0, 1.6, 0), rz=deg(150), expr='laugh')
 # --- b29: sirene: os dois viram
 b = 29; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_listen, at=(21.0, -0.8, 0), rz=deg(70), expr='listen', dir=1, look=(0.015, 0.005))
@@ -492,12 +492,91 @@ AV.seg(a0, a1, M.A_hand_shoulder, at=(PX + 0.55, HY + 21.2, 1.28), rz=deg(150), 
        flap=lambda g: 0.45 * abs(math.sin(g / 3.0)) * ss(50, 56, g) * (1 - ss(100, 108, g)), look=(0, -0.012))
 # --- b41: Rafa tenta levantar a argola e cai sentado
 b = 41; a0, a1 = F[b]; FALL41 = WT('consegue', 41) - a0
-RF.seg(a0, a1, M.A_lift_fail, at=(20.6, -1.25, 0), rz=deg(160), expr=[(0, 'strain'), (FALL41, 'shocked')], fall=FALL41)
+RF.seg(a0, a1, M.A_lift_fail, at=(21.0, -0.35, 0), rz=deg(0), expr=[(0, 'strain'), (FALL41, 'shocked')], fall=FALL41)
 # --- b42: final no pier, olhando para a camera
 b = 42; a0, a1 = F[b]
-VT.seg(a0, a1, M.A_idle, at=(PX - 0.3, HY + 18.0, 1.28), rz=deg(-20), expr=[(0, 'neutral'), (40, 'smug')], look=(0, 0))
-AV.seg(a0, a1, M.A_hand_shoulder, at=(PX + 0.45, HY + 18.6, 1.28), rz=deg(160), expr='kind', side='L', yaw=-0.5)
+VT.seg(a0, a1, M.A_idle, at=(PX - 0.4, HY + 18.0, 1.28), face='cam', off=-10, expr=[(0, 'neutral'), (40, 'smug')], look=(0, 0))
+AV.seg(a0, a1, M.A_hand_shoulder, at=(PX + 0.5, HY + 18.4, 1.28), face='cam', off=35, expr='kind', side='R', yaw=0.5)
 
+cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); M.COL.objects.link(cam); sc.camera = cam
+cam_d.clip_start = 0.05; cam_d.clip_end = 600; cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24
+tgt = bpy.data.objects.new('tgt', None); M.COL.objects.link(tgt)
+c = cam.constraints.new('TRACK_TO'); c.target = tgt; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+def rootp(ac, f):
+    st = ac.state(f, nofaces=True)
+    if not st: return Vector((0, 0, 0))
+    p, at, rz, ev, flap, look, d = st; return Vector((at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2]))
+def mv(c0, t0, c1, t1, l0=30, l1=None, e=(0, 1)):
+    def fn(g, f, n):
+        t = ss(e[0] * n, e[1] * n, g); return lerpv(c0, c1, t), lerpv(t0, t1, t), lerp(l0, l1 or l0, t)
+    return fn
+def follow(ac, off_c, off_t, l0=30, l1=None, drift=(0, 0, 0)):
+    def fn(g, f, n):
+        r = rootp(ac, f); t = g / max(1, n)
+        return tuple(r + Vector(off_c) + Vector(drift) * t), tuple(r + Vector(off_t)), lerp(l0, l1 or l0, ss(0, n, g))
+    return fn
+CAMS = {}
+CAMS[0] = mv((2.6, -4.6, 0.45), (-1.6, -0.2, 0.75), (2.0, -3.9, 1.05), (0.4, 0.2, 1.0), 24, 28)
+CAMS[1] = lambda g, f, n: ((math.sin(lerp(-0.6, 0.6, g / n)) * 3.5, -0.4 - math.cos(lerp(-0.6, 0.6, g / n)) * 3.5, 1.05), (0.0, -0.4, 0.92), 27)
+CAMS[2] = follow(RF, (3.4, -4.6, 1.0), (-2.2, -0.6, 0.9), 22)
+CAMS[3] = mv((14.2, -1.6, 1.25), (14.6, -5.2, 0.8), (14.4, -2.2, 1.2), (14.6, -5.2, 0.8), 26, 30)
+CAMS[4] = mv((13.4, -7.3, 0.8), (14.4, -4.3, 0.7), (13.2, -7.6, 0.95), (14.4, -4.3, 0.85), 26, 26)
+CAMS[5] = mv((FX0 + 0.4, -3.6, 1.5), (FX0 - 0.2, 0.5, 0.7), (FX0 + 0.1, -3.2, 1.3), (FX0 - 0.3, 0.6, 0.6), 22, 25)
+CAMS[6] = mv((FX0 + 1.2, -2.2, 1.2), (FX0 + 0.0, 0.7, 0.95), (FX0 + 0.9, -1.8, 1.05), (FX0 + 0.1, 0.7, 0.9), 26, 30)
+CAMS[7] = mv((FX0 - 0.4, -3.4, 1.0), (FX0 - 0.1, -0.4, 0.75), (FX0 - 0.2, -3.0, 0.95), (FX0 - 0.1, -0.45, 0.8), 24, 27)
+CAMS[8] = mv((FX0 - 2.3, -3.0, 1.25), (FX0 - 2.9, -0.3, 0.7), (FX0 - 2.4, -2.6, 1.15), (FX0 - 2.7, -0.4, 0.72), 24, 28)
+CAMS[9] = mv((FX0 + 2.0, -3.4, 1.7), (FX0 + 3.2, -1.3, 0.6), (FX0 + 2.2, -3.1, 1.5), (FX0 + 3.2, -1.4, 0.62), 26, 30)
+CAMS[10] = mv((FX0 - 0.6, -2.6, 0.85), (FX0 - 1.2, 0.2, 0.62), (FX0 - 0.8, -2.0, 0.8), (FX0 - 1.2, 0.2, 0.6), 26, 30)
+CAMS[11] = mv((EX + 0.6, -5.2, 2.0), (EX, 0, 1.9), (EX - 0.3, -4.6, 2.0), (EX, 0, 1.9), 30, 30)
+CAMS[12] = mv((EX + 6.2, -7.2, 1.5), (EX + 6.4, 0, 1.3), (EX + 6.8, -7.0, 1.6), (EX + 6.8, 0, 1.4), 24, 24)
+CAMS[13] = mv((FX0 - 0.6, -4.2, 0.9), (FX0 - 1.0, -1.3, 0.5), (FX0 - 0.3, -4.0, 1.0), (FX0 - 0.9, -1.3, 0.55), 24, 24)
+CAMS[14] = follow(VT, (4.2, -4.0, 1.0), (0.6, 0.2, 0.85), 24)
+CAMS[15] = mv((19.6, -4.0, 1.1), (21.2, 0.0, 0.95), (19.9, -3.7, 1.1), (21.4, 0.0, 0.95), 24, 26)
+CAMS[16] = mv((19.4, -3.4, 1.25), (20.9, -0.1, 0.95), (19.7, -2.9, 1.2), (20.9, -0.1, 0.95), 26, 32)
+CAMS[17] = mv((19.6, -3.2, 1.0), (20.9, -0.1, 0.95), (19.3, -3.4, 0.9), (20.9, -0.1, 0.95), 28, 28)
+CAMS[18] = mv((-2.4, HY - 1.4, 1.0), (-2, HY + 2, 0.8), (-2.2, HY - 0.8, 0.95), (-2, HY + 2, 0.85), 30, 36)
+CAMS[19] = mv((-1.2, HY - 0.2, 1.5), (-2, HY + 2, 1.35), (-1.3, HY - 0.1, 1.5), (-2, HY + 2, 1.4), 30, 32)
+CAMS[20] = mv((-2.8, HY - 2.2, 0.35), (-2, HY + 2, 1.6), (-2.9, HY - 2.5, 0.35), (-2, HY + 2, 2.6), 24, 22)
+CAMS[21] = mv((0.4, HY + 0.2, 1.4), (-2, HY + 2.8, 0.3), (0.2, HY + 0.4, 1.6), (-2, HY + 2.8, 0.3), 26, 30)
+CAMS[22] = mv((EX - 7.7, -3.4, 1.2), (EX - 8, 0, 1.0), (EX - 7.8, -4.4, 1.9), (EX - 8, 0, 1.7), 26, 24)
+CAMS[23] = mv((-2.8, HY - 1.0, 0.9), (-2, HY + 2, 0.55), (-2.6, HY - 0.6, 0.8), (-2, HY + 2, 0.55), 30, 34)
+CAMS[24] = mv((PX + 2.2, HY + 12.6, 2.4), (PX + 0.2, HY + 8.0, 2.3), (PX + 2.6, HY + 13.4, 2.6), (PX + 0.6, HY + 9.0, 2.0), 26, 24)
+CAMS[25] = mv((PX + 0.2, HY + 13.6, 1.9), (PX, HY + 10.2, 2.4), (PX + 0.1, HY + 13.2, 1.8), (PX, HY + 10.2, 2.6), 30, 30)
+CAMS[26] = lambda g, f, n: ((PX - 1.6, HY + 15.2, 2.9), tuple(Vector(boatpos(f)) + Vector((0, 0, 0.9))), 34)
+CAMS[27] = follow(VT, (3.6, -3.6, 0.9), (0.0, 0.6, 0.8), 24)
+CAMS[28] = mv((19.0, -4.4, 0.9), (23.4, 3.0, 2.0), (19.6, -4.8, 0.9), (24.0, 6.0, 2.8), 24, 22)
+CAMS[29] = mv((21.4, -3.9, 1.2), (22.4, 0.2, 1.1), (21.6, -4.1, 1.2), (22.4, 0.2, 1.1), 22, 22)
+CAMS[30] = lambda g, f, n: (tuple(Vector(boatpos(f)) + Vector((-6.5, -5.5, 3.0))), tuple(Vector(boatpos(f)) + Vector((2.0, 2.0, 0.8))), 26)
+def cam31(g, f, n):
+    if f < R3 - 14: return (20.3, -3.6, 1.2), (21.0, -0.8, 0.85), 26
+    return (20.3, -3.2, 0.6), (21.0, -0.8, 0.35), 24
+CAMS[31] = cam31
+def cam32(g, f, n):
+    c, t, l = (CTR.x - 1.4, CTR.y - 3.4, 0.5), (CTR.x, CTR.y, 0.15), 22
+    if f >= CRK - 2:
+        k = ss(CRK - 2, CRK + 30, f); c = lerpv(c, (CTR.x - 2.2, CTR.y - 4.4, 1.6), k); t = lerpv(t, (CTR.x + 0.6, CTR.y + 1.0, 0.7), k)
+    return c, t, l
+CAMS[32] = cam32
+def cam33(g, f, n):
+    if f < STREET:
+        r = rootp(VT, f); return tuple(r + Vector((-3.0, -4.6, 1.2))), tuple(r + Vector((2.0, 0, 1.0))), 26
+    r = rootp(VT, f); return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
+CAMS[33] = cam33
+CAMS[34] = mv((30.0, -5.0, 1.6), (34.0, -18.5, 3.4), (34.0, -5.0, 1.6), (40.0, -18.5, 3.4), 26, 26)
+def cam35(g, f, n):
+    if f < GRAB - 10: r = rootp(VT, f); return tuple(r + Vector((1.6, 2.6, 0.8))), tuple(r + Vector((0, 0, 1.0))), 26
+    return (PX - 2.4, HY + 22.0, 2.6), (PX + 1.2, HY + 26.4, 0.8), 26
+CAMS[35] = cam35
+CAMS[36] = mv((PX - 3.0, HY + 22.6, 2.2), (PX + 1.0, HY + 28, 1.2), (PX - 3.4, HY + 22.0, 2.8), (PX + 3.0, HY + 31, 1.0), 26, 22)
+CAMS[37] = mv((BOL[0] - 2.8, BOL[1] - 2.8, 2.4), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), (BOL[0] - 2.4, BOL[1] - 3.0, 2.5), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), 24, 26)
+CAMS[38] = mv((EB[0] + 0.6, -9.0, 1.6), (EB[0] + 0.4, 0, 1.0), (EB[0] + 0.3, -8.6, 1.6), (EB[0] + 0.3, 0, 1.0), 20, 20)
+CAMS[39] = mv((PX + 3.0, HY + 25.0, 4.5), (ROCKS[0] - 2.0, ROCKS[1] - 1.8, 0.5), (PX + 4.0, HY + 26.0, 4.0), (ROCKS[0] - 2.2, ROCKS[1] - 2.0, 0.5), 30, 34)
+CAMS[40] = mv((PX - 1.2, HY + 18.2, 1.8 + 1.28), (PX + 0.2, HY + 20.6, 1.1 + 1.28), (PX - 0.9, HY + 18.6, 1.7 + 1.28), (PX + 0.2, HY + 20.6, 1.2 + 1.28), 30, 34)
+CAMS[41] = mv((20.2, -3.8, 1.1), (21.0, -0.7, 0.55), (20.3, -3.4, 1.0), (21.0, -0.7, 0.5), 24, 26)
+CAMS[42] = mv((PX + 0.2, HY + 14.8, 1.5 + 1.28), (PX + 0.05, HY + 18.2, 1.0 + 1.28), (PX + 0.1, HY + 15.6, 1.45 + 1.28), (PX + 0.05, HY + 18.2, 1.05 + 1.28), 26, 30)
+def CAMPOS(f):
+    b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; return CAMS[b](f - B0(b), f, B1(b) - B0(b))[0]
+M.CAMPOS = CAMPOS
 MARK('for i, ac in enumerate((VT, VB')
 for i, ac in enumerate((VT, VB, KID, RF, AV, PT)): ac.bake(seed=i + 1)
 sc.frame_set(0)
@@ -566,7 +645,7 @@ for k, sf in enumerate(STEPS0):    # b0: cada passo racha a pista
 for i, (lf, lp) in enumerate(LAND):   # b31/32: argolas
     crack_at(CRACKS[ci], lf, (lp.x, lp.y, 0.0), 0.35, s1=1.7, f1=CRK, rz=i * 1.3); ci += 1
 # b4: estrela no pe
-STAR_P = (14.15, -4.4, 0.2)
+STAR_P = (14.25, -4.45, 0.2)
 key(STAR, 'location', 0, [(HIT4 - 1, M.HIDE[0]), (HIT4, STAR_P[0]), (HIT4 + 10, M.HIDE[0])], 'CONSTANT')
 key(STAR, 'location', 1, [(HIT4 - 1, M.HIDE[1]), (HIT4, STAR_P[1]), (HIT4 + 10, M.HIDE[1])], 'CONSTANT')
 key(STAR, 'location', 2, [(HIT4 - 1, M.HIDE[2]), (HIT4, STAR_P[2]), (HIT4 + 10, M.HIDE[2])], 'CONSTANT')
@@ -770,8 +849,8 @@ sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; N.clear()
 rl = N.new('CompositorNodeRLayers'); cb = N.new('CompositorNodeColorBalance'); cb.name = 'CB'; cb.correction_method = 'LIFT_GAMMA_GAIN'
 hs = N.new('CompositorNodeHueSat'); hs.name = 'HS'; comp = N.new('CompositorNodeComposite')
 nt.links.new(rl.outputs['Image'], cb.inputs['Image']); nt.links.new(cb.outputs[0], hs.inputs['Image']); nt.links.new(hs.outputs[0], comp.inputs[0])
-GRADE = {'day': ((1, 1, 1), 1.0, 1.0), 'clear': ((1.02, 1.0, 0.96), 1.0, 1.0), 'night': ((0.42, 0.5, 0.8), 0.75, 0.95), 'dawn': ((0.85, 0.72, 0.7), 0.85, 0.95),
-         'storm': ((0.55, 0.6, 0.68), 0.55, 0.92), 'forge': ((1.0, 0.82, 0.62), 0.95, 1.0), 'explica': ((1, 1, 1), 1.0, 1.0)}
+GRADE = {'day': ((1, 1, 1), 1.0, 1.0), 'clear': ((1.02, 1.0, 0.96), 1.0, 1.0), 'night': ((0.62, 0.7, 1.0), 0.8, 1.0), 'dawn': ((0.95, 0.82, 0.8), 0.85, 1.0),
+         'storm': ((0.72, 0.78, 0.88), 0.6, 1.0), 'forge': ((1.0, 0.82, 0.62), 0.95, 1.0), 'explica': ((1, 1, 1), 1.0, 1.0)}
 gain_pairs = {0: [], 1: [], 2: []}; sat_pairs = []
 flashes = []
 for f in range(B0(25), B1(39)):
@@ -796,82 +875,6 @@ for hf in HITS6: key(FL, 'energy', 0, [(hf, 2200), (hf + 3, 900)])
 
 MARK('# ======================================')
 # ================================================================== camera
-cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); M.COL.objects.link(cam); sc.camera = cam
-cam_d.clip_start = 0.05; cam_d.clip_end = 600; cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24
-tgt = bpy.data.objects.new('tgt', None); M.COL.objects.link(tgt)
-c = cam.constraints.new('TRACK_TO'); c.target = tgt; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
-def rootp(ac, f):
-    st = ac.state(f)
-    if not st: return Vector((0, 0, 0))
-    p, at, rz, ev, flap, look, d = st; return Vector((at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2]))
-def mv(c0, t0, c1, t1, l0=30, l1=None, e=(0, 1)):
-    def fn(g, f, n):
-        t = ss(e[0] * n, e[1] * n, g); return lerpv(c0, c1, t), lerpv(t0, t1, t), lerp(l0, l1 or l0, t)
-    return fn
-def follow(ac, off_c, off_t, l0=30, l1=None, drift=(0, 0, 0)):
-    def fn(g, f, n):
-        r = rootp(ac, f); t = g / max(1, n)
-        return tuple(r + Vector(off_c) + Vector(drift) * t), tuple(r + Vector(off_t)), lerp(l0, l1 or l0, ss(0, n, g))
-    return fn
-CAMS = {}
-CAMS[0] = mv((-5.0, -4.0, 0.35), (-1.6, -0.4, 0.6), (1.6, -3.4, 1.0), (0.4, -0.3, 1.1), 26, 32)
-CAMS[1] = lambda g, f, n: ((math.sin(lerp(-0.6, 0.6, g / n)) * 2.6, -0.4 - math.cos(lerp(-0.6, 0.6, g / n)) * 2.6, 1.1), (0.0, -0.4, 0.85), 30)
-CAMS[2] = follow(VT, (2.2, -5.5, 1.1), (5.0, 0.6, 0.9), 26)
-CAMS[3] = mv((14.6, -8.8, 1.3), (14.8, -4.8, 0.95), (14.4, -8.2, 1.2), (14.6, -4.8, 0.95), 30, 34)
-CAMS[4] = mv((13.2, -7.2, 0.6), (14.3, -4.3, 0.7), (13.0, -7.6, 0.8), (14.3, -4.3, 0.9), 30, 30)
-CAMS[5] = mv((FX0 - 0.8, -2.8, 1.4), (FX0 - 0.6, 0.8, 0.6), (FX0 - 0.2, -2.6, 1.2), (FX0 - 0.4, 0.7, 0.5), 26, 30)
-CAMS[6] = mv((FX0 + 1.4, -0.6, 1.0), (FX0 + 0.2, 0.8, 0.95), (FX0 + 1.1, -0.4, 0.9), (FX0 + 0.2, 0.8, 0.85), 30, 36)
-CAMS[7] = mv((FX0 - 1.8, -2.8, 1.0), (FX0 - 0.35, -0.4, 0.75), (FX0 - 1.4, -2.4, 0.95), (FX0 - 0.35, -0.45, 0.8), 28, 32)
-CAMS[8] = mv((FX0 - 2.2, -2.2, 1.0), (FX0 - 2.15, -0.5, 0.75), (FX0 - 2.2, -1.8, 0.95), (FX0 - 2.2, -0.6, 0.78), 30, 36)
-CAMS[9] = mv((FX0 + 3.6, -3.4, 2.2), (FX0 + 3.2, -1.2, 0.6), (FX0 + 3.4, -3.0, 1.8), (FX0 + 3.2, -1.3, 0.62), 30, 34)
-CAMS[10] = mv((FX0 - 1.1, -1.8, 0.9), (FX0 - 1.2, 0.2, 0.75), (FX0 - 1.15, -1.1, 0.8), (FX0 - 1.2, 0.2, 0.62), 30, 34)
-CAMS[11] = mv((EX + 0.6, -5.2, 2.0), (EX, 0, 1.9), (EX - 0.3, -4.6, 2.0), (EX, 0, 1.9), 30, 30)
-CAMS[12] = mv((EX + 5.2, -6.8, 1.6), (EX + 6.0, 0, 1.4), (EX + 7.4, -5.0, 1.8), (EX + 8.2, 0, 1.7), 30, 30)
-CAMS[13] = mv((FX0 - 0.2, -2.4, 0.8), (FX0 - 0.2, -0.1, 0.5), (FX0 + 0.2, -2.6, 1.0), (FX0 + 0.2, 0.0, 0.7), 28, 28)
-CAMS[14] = follow(VT, (-1.6, -4.6, 0.8), (1.2, 0.2, 0.9), 28)
-CAMS[15] = mv((18.6, -4.8, 1.0), (21.2, 0.0, 1.0), (19.2, -4.6, 1.1), (21.6, 0.0, 1.05), 26, 28)
-CAMS[16] = mv((20.0, -2.6, 1.3), (20.95, -0.15, 0.95), (20.2, -2.0, 1.2), (20.95, -0.15, 0.95), 30, 40)
-CAMS[17] = mv((19.6, -3.2, 1.0), (20.9, -0.1, 0.95), (19.3, -3.4, 0.9), (20.9, -0.1, 0.95), 28, 28)
-CAMS[18] = mv((-2.4, HY - 1.4, 1.0), (-2, HY + 2, 0.8), (-2.2, HY - 0.8, 0.95), (-2, HY + 2, 0.85), 30, 36)
-CAMS[19] = mv((-1.2, HY - 0.2, 1.5), (-2, HY + 2, 1.35), (-1.3, HY - 0.1, 1.5), (-2, HY + 2, 1.4), 30, 32)
-CAMS[20] = mv((-3.2, HY - 3.0, 0.3), (-2, HY + 2, 1.6), (-3.3, HY - 3.3, 0.3), (-2, HY + 2, 2.6), 24, 22)
-CAMS[21] = mv((0.4, HY + 0.2, 1.4), (-2, HY + 2.8, 0.3), (0.2, HY + 0.4, 1.6), (-2, HY + 2.8, 0.3), 26, 30)
-CAMS[22] = mv((EX - 8.2, -4.4, 1.6), (EX - 8, 0, 1.5), (EX - 8.0, -5.4, 2.2), (EX - 8, 0, 2.0), 30, 28)
-CAMS[23] = mv((-2.8, HY - 1.0, 0.9), (-2, HY + 2, 0.55), (-2.6, HY - 0.6, 0.8), (-2, HY + 2, 0.55), 30, 34)
-CAMS[24] = mv((PX - 1.2, HY + 3.8, 2.4), (PX + 1, HY + 22, 1.2), (PX - 0.8, HY + 4.6, 2.3), (PX + 1, HY + 22, 1.4), 30, 30)
-CAMS[25] = mv((PX + 0.2, HY + 13.6, 1.9), (PX, HY + 10.2, 2.4), (PX + 0.1, HY + 13.2, 1.8), (PX, HY + 10.2, 2.6), 30, 30)
-CAMS[26] = mv((PX - 1.5, HY + 14.5, 2.6), (PX - 0.5, HY + 26, 1.0), (PX - 1.3, HY + 15.0, 2.8), (PX - 2.4, HY + 34, 1.0), 30, 28)
-CAMS[27] = follow(RF, (-2.0, -4.6, 0.9), (2.0, -0.8, 0.9), 26)
-CAMS[28] = mv((19.0, -4.4, 0.9), (23.4, 3.0, 2.0), (19.6, -4.8, 0.9), (24.0, 6.0, 2.8), 24, 22)
-CAMS[29] = mv((21.6, -3.4, 1.2), (22.6, 0.5, 1.2), (21.8, -3.6, 1.2), (22.6, 0.5, 1.2), 26, 26)
-CAMS[30] = lambda g, f, n: (tuple(Vector(boatpos(f)) + Vector((-6.5, -5.5, 3.0))), tuple(Vector(boatpos(f)) + Vector((2.0, 2.0, 0.8))), 26)
-def cam31(g, f, n):
-    if f < R3 - 14: return (21.3, -2.6, 1.3), (21.0, -0.8, 1.0), 34
-    return (20.0, -2.8, 0.55), (21.0, -0.8, 0.25), 30
-CAMS[31] = cam31
-def cam32(g, f, n):
-    c, t, l = (CTR.x - 1.4, CTR.y - 3.4, 0.5), (CTR.x, CTR.y, 0.15), 22
-    if f >= CRK - 2:
-        k = ss(CRK - 2, CRK + 30, f); c = lerpv(c, (CTR.x - 2.2, CTR.y - 4.4, 1.6), k); t = lerpv(t, (CTR.x + 0.6, CTR.y + 1.0, 0.7), k)
-    return c, t, l
-CAMS[32] = cam32
-def cam33(g, f, n):
-    if f < STREET:
-        r = rootp(VT, f); return tuple(r + Vector((-3.0, -4.6, 1.2))), tuple(r + Vector((2.0, 0, 1.0))), 26
-    r = rootp(VT, f); return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
-CAMS[33] = cam33
-CAMS[34] = mv((30.0, -5.0, 1.6), (34.0, -18.5, 3.4), (34.0, -5.0, 1.6), (40.0, -18.5, 3.4), 26, 26)
-def cam35(g, f, n):
-    if f < GRAB - 10: r = rootp(VT, f); return tuple(r + Vector((1.6, 2.6, 0.8))), tuple(r + Vector((0, 0, 1.0))), 26
-    return (PX - 2.4, HY + 22.0, 2.6), (PX + 1.2, HY + 26.4, 0.8), 26
-CAMS[35] = cam35
-CAMS[36] = mv((PX - 3.0, HY + 22.6, 2.2), (PX + 1.0, HY + 28, 1.2), (PX - 3.4, HY + 22.0, 2.8), (PX + 3.0, HY + 31, 1.0), 26, 22)
-CAMS[37] = mv((BOL[0] - 2.4, BOL[1] - 2.0, 2.0), (BOL[0], BOL[1], 1.6), (BOL[0] - 1.8, BOL[1] - 2.2, 2.2), (BOL[0], BOL[1], 1.65), 30, 34)
-CAMS[38] = mv((EB[0] + 0.5, -7.5, 2.2), (EB[0] + 0.5, 0, 1.0), (EB[0], -7.0, 2.0), (EB[0], 0, 1.0), 30, 30)
-CAMS[39] = mv((PX + 3.0, HY + 25.0, 4.5), (ROCKS[0] - 2.0, ROCKS[1] - 1.8, 0.5), (PX + 4.0, HY + 26.0, 4.0), (ROCKS[0] - 2.2, ROCKS[1] - 2.0, 0.5), 30, 34)
-CAMS[40] = mv((PX - 1.2, HY + 18.2, 1.8 + 1.28), (PX + 0.2, HY + 20.6, 1.1 + 1.28), (PX - 0.9, HY + 18.6, 1.7 + 1.28), (PX + 0.2, HY + 20.6, 1.2 + 1.28), 30, 34)
-CAMS[41] = mv((19.8, -3.4, 0.9), (20.6, -1.2, 0.5), (19.9, -3.0, 0.8), (20.6, -1.2, 0.45), 30, 32)
-CAMS[42] = mv((PX - 0.6, HY + 15.4, 1.5 + 1.28), (PX, HY + 18.2, 1.2 + 1.28), (PX - 0.4, HY + 16.2, 1.45 + 1.28), (PX, HY + 18.2, 1.25 + 1.28), 30, 32)
 SHAKE = [(HIT4, 8, 0.03), (CRK - 1, 26, 0.09), (JMP - 2, 10, 0.05)] + [(hf, 5, 0.015) for hf in HITS6] + [(lf, 6, 0.03) for lf, _ in LAND] + [(BOOM, 8, 0.05)]
 CX = [[], [], []]; TX = [[], [], []]; LN = []
 for f in range(NF):
@@ -896,6 +899,9 @@ sc.eevee.taa_render_samples = int(os.environ.get('SAMPLES', '8'))
 sc.eevee.use_gtao = True; sc.eevee.gtao_distance = 0.4
 sc.eevee.use_bloom = True; sc.eevee.bloom_threshold = 1.15; sc.eevee.bloom_intensity = 0.06
 sc.eevee.use_soft_shadows = True; sc.eevee.shadow_cascade_size = '2048'
+cam_d.dof.use_dof = True; cam_d.dof.focus_object = tgt; cam_d.dof.aperture_fstop = 2.2
+sc.eevee.bokeh_max_size = 40
+
 sun.data.shadow_cascade_max_distance = 40; sun.data.shadow_cascade_count = 4
 sc.view_settings.view_transform = 'Standard'
 sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = int(os.environ.get('PCT', '67'))

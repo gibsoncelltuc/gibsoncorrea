@@ -173,6 +173,9 @@ def vis(obj, pairs):
     for i in range(3): key(obj, 'scale', i, [(f, float(v)) for f, v in pairs], 'CONSTANT')
 
 # ------------------------------------------------------------------ personagem
+CAMPOS = lambda f: (0, -10, 1)
+LAG = {'hips': 0.85, 'spine': 0.7, 'neck': 0.6, 'head': 0.5, 'shL': 0.7, 'shR': 0.7, 'elL': 0.5, 'elR': 0.5, 'wrL': 0.4, 'wrR': 0.4,
+       'hipL': 0.9, 'hipR': 0.9, 'knL': 0.8, 'knR': 0.8, 'anL': 0.6, 'anR': 0.6}
 JOINTS = ['hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR', 'hipL', 'knL', 'anL', 'hipR', 'knR', 'anR']
 
 EXP = {  # brow tilt, brow h, eye open, pupil z, smile, frown, open, o
@@ -320,13 +323,17 @@ class Ator:
         """act(g, f, d) -> pose dict (+ chaves especiais 'dz','dx','dy','drz','rx','ry'); at = posicao (ou funcao f->(x,y,z)); expr str ou [(g, nome)]"""
         d = dict(f0=f0, f1=f1, act=act, at=at, rz=rz, expr=expr); d.update(kw); self.segs.append(d); return d
 
-    def state(self, f):
+    def state(self, f, nofaces=False):
         for d in self.segs:
             if d['f0'] <= f < d['f1']:
                 g = f - d['f0']
                 p = d['act'](g, f, d)
                 at = d['at'](f) if callable(d['at']) else d['at']
                 rz = d['rz'](f) if callable(d['rz']) else d['rz']
+                if 'face' in d and not nofaces:   # vira para um ponto (ou para a camera) + desvio
+                    tg = d['face'](f) if callable(d['face']) else d['face']
+                    if isinstance(tg, str): tg = CAMPOS(f)
+                    rz = math.atan2(tg[0] - at[0], -(tg[1] - at[1])) + math.radians(d.get('off', 0))
                 ex = d['expr']
                 if isinstance(ex, str): ev = expv(ex)
                 else:
@@ -340,7 +347,7 @@ class Ator:
 
     def bake(self, seed=1):
         J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; RL = []; RZ = []; RX = []; RY = []; SC = []
-        EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}
+        EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
         hidden = []
@@ -349,7 +356,13 @@ class Ator:
             if st is None: hidden.append(f); continue
             p, at, rz, ev, flap, look, d = st
             fr_on.append(f)
-            for j in JOINTS: R[j].append(tuple(p.get(j, (0, 0, 0))))
+            newseg = (SEGID[-1] if SEGID else None) is not d or (fr_on[-2] if len(fr_on) > 1 else -9) != f - 1
+            SEGID.append(d)
+            for j in JOINTS:
+                cur = tuple(p.get(j, (0, 0, 0)))
+                if not newseg and d.get('lag', True):   # follow-through: pontas seguem o corpo com atraso (movimento organico)
+                    a = LAG.get(j, 1.0); pv = R[j][-1]; cur = tuple(pv[i] + (cur[i] - pv[i]) * a for i in range(3))
+                R[j].append(cur)
             RL.append((at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0)))
             RZ.append(rz + p.get('drz', 0)); RX.append(p.get('rx', 0)); RY.append(p.get('ry', 0)); SC.append(d.get('scale', 1.0))
             bt, bh, eo, pz, sm, frn, op, oo = ev
