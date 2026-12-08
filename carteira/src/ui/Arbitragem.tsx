@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from './contexto';
 import { Icone, Topo, Folha, Carregando, Interruptor, toast } from './comuns';
 import { brl } from '../core/mercado';
+import { RoboSolana } from './RoboSolana';
 import {
   lerTudo, calcular, taxas, salvarTaxas, registrarMaximo, maximoHoje, NOMES, LINKS, TAXAS_PADRAO,
   type Leitura, type Oportunidade, type Fonte,
@@ -28,6 +29,7 @@ export function Arbitragem() {
   const [leituras, setLeituras] = useState(0);
   const [verTaxas, setVerTaxas] = useState(false);
   const [verGolpe, setVerGolpe] = useState(false);
+  const [modo, setModo] = useState<'sol' | 'cex'>('sol');
   const [tx, setTx] = useState(taxas());
   const avisado = useRef(0);
   const trava = useRef<{ release: () => Promise<void> } | null>(null);
@@ -78,6 +80,12 @@ export function Arbitragem() {
   return (
     <div className="tela sem-menu">
       <Topo titulo="Radar de arbitragem" voltar={voltar} direita={<button className="voltar" onClick={() => setVerTaxas(true)} aria-label="Taxas"><Icone n="engrenagem" /></button>} />
+      <div className="chips">
+        <button className={'chip' + (modo === 'sol' ? ' ativo' : '')} onClick={() => setModo('sol')}><Icone n="robo" t={14} /> Robô na Solana (opera sozinho)</button>
+        <button className={'chip' + (modo === 'cex' ? ' ativo' : '')} onClick={() => setModo('cex')}>Entre corretoras (radar)</button>
+      </div>
+      {modo === 'sol' && <RoboSolana />}
+      {modo === 'cex' && (<>
 
       <div className="cartao destaque">
         <div className="pequeno suave">Quanto você colocaria em cada operação?</div>
@@ -160,6 +168,8 @@ export function Arbitragem() {
       <div className="cartao pequeno suave">
         <b>Como funciona de verdade:</b> você precisa de conta e saldo nas duas corretoras ao mesmo tempo (reais numa, cripto na outra), comprar e vender na mesma hora e depois rebalancear. A transferência entre elas demora (Bitcoin: 10 a 60 min) e o preço pode mudar no caminho. Quem lucra com isso são robôs profissionais com taxa quase zero e servidor ao lado da corretora. Lucro com cripto é tributável: guarde o extrato.
       </div>
+
+      </>)}
 
       <Folha aberta={verTaxas} fechar={() => setVerTaxas(false)} titulo="Suas taxas por corretora (%)">
         <p className="pequeno suave">Use a taxa da SUA conta (quem paga taxa com BNB ou tem nível VIP paga menos). Padrão: tabela pública de quem executa na hora.</p>

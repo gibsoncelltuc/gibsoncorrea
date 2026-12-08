@@ -19,6 +19,9 @@ App web instalável (PWA) para celular e computador. Sem servidor: as chaves fic
 - **Receber com Pix**: gera QR Code Pix (com ou sem valor) na chave Pix da sua conta no parceiro; ou QR cripto (USDT/USDC).
 - **Dolarizar**: troca direta para USDC na Solana; saldo em R$ ou US$ com "% dolarizado".
 - **Finanças**: gastos do mês por categoria, meta, extrato (planilha CSV), assistente de economia (roda no aparelho) e postos perto de você (OpenStreetMap) com o preço por litro que você pagou.
+- **Arbitragem** (Mercado → Arbitragem):
+  - *Robô na Solana (opera sozinho)*: procura diferença de preço entre 7 corretoras descentralizadas para 10 moedas e, se ligado, compra e vende **na mesma transação** com mínimo garantido — se não der lucro, a rede cancela tudo. Simula antes de enviar, limite de 20 por hora, pausa após 3 recusas, diário com link de cada operação.
+  - *Entre corretoras (radar)*: Binance, Foxbit, Mercado Bitcoin, OKX e Jupiter ao vivo, lucro depois de todas as taxas, robô vigia com alarme e alerta de golpe.
 - Guia de cartão cripto.
 
 ## Desenvolver
@@ -27,5 +30,7 @@ cd carteira && npm install
 npm run dev        # testar
 npm test           # testes do núcleo (chaves, cofre, kit, 2FA)
 NODE_USE_ENV_PROXY=1 npx tsx testes/simular.test.ts   # simulações na rede real (sem gastar)
+NODE_USE_ENV_PROXY=1 npx tsx testes/arbsol-simular.mts # robô de arbitragem: transação única + proteção, simulado na rede
+NODE_USE_ENV_PROXY=1 npx tsx testes/arb-ao-vivo.mts    # radar entre corretoras com preços reais
 npm run build      # gera ../docs (o que o GitHub Pages publica)
 ```
