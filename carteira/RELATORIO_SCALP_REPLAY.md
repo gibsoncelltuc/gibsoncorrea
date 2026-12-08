@@ -4,23 +4,23 @@
 
 | Estilo | Primeiros 60% | Últimos 40% | Tudo |
 |---|---|---|---|
-| Recuo rápido | 44 ops · 36% acerto · média -1,4% · total -0,061 SOL | 10 ops · 50% acerto · média 4,1% · total 0,041 SOL | 54 ops · 39% acerto · média -0,4% · total -0,020 SOL |
-| Recuo longo | 44 ops · 25% acerto · média 0,7% · total 0,031 SOL | 10 ops · 50% acerto · média 5,0% · total 0,050 SOL | 54 ops · 30% acerto · média 1,5% · total 0,081 SOL |
+| Recuo rápido | 23 ops · 26% acerto · média -1,9% · total -0,043 SOL | 6 ops · 50% acerto · média 7,0% · total 0,042 SOL | 29 ops · 31% acerto · média -0,0% · total -0,001 SOL |
+| Recuo longo | 23 ops · 17% acerto · média -5,3% · total -0,123 SOL | 6 ops · 50% acerto · média 8,6% · total 0,051 SOL | 29 ops · 24% acerto · média -2,5% · total -0,071 SOL |
 | Nascimento | 19 ops · 21% acerto · média 1,9% · total 0,036 SOL | 11 ops · 36% acerto · média 30,0% · total 0,330 SOL | 30 ops · 27% acerto · média 12,2% · total 0,365 SOL |
 | Momento (comparação) | 60 ops · 25% acerto · média -4,2% · total -0,250 SOL | 18 ops · 33% acerto · média -6,5% · total -0,117 SOL | 78 ops · 27% acerto · média -4,7% · total -0,367 SOL |
 
 Por temperatura do mercado na entrada (todos os estilos menos a comparação):
 - frio: 2 ops · 50% acerto · média 40,7% · total 0,081 SOL
-- morno: 22 ops · 27% acerto · média -2,2% · total -0,049 SOL
-- quente: 114 ops · 33% acerto · média 3,5% · total 0,394 SOL
+- morno: 20 ops · 30% acerto · média -0,9% · total -0,018 SOL
+- quente: 66 ops · 26% acerto · média 3,5% · total 0,230 SOL
 
 Por motivo de saída:
-- stop: 57 ops · 16% acerto · média -15,5% · total -0,884 SOL
-- alvo: 29 ops · 90% acerto · média 38,8% · total 1,125 SOL
-- criador vendeu: 21 ops · 19% acerto · média -0,3% · total -0,007 SOL
+- stop: 27 ops · 15% acerto · média -17,4% · total -0,470 SOL
+- alvo: 14 ops · 86% acerto · média 43,2% · total 0,605 SOL
+- criador vendeu: 18 ops · 17% acerto · média -1,7% · total -0,031 SOL
 - protegeu o lucro: sem operações
-- tempo: 21 ops · 19% acerto · média 9,7% · total 0,203 SOL
+- tempo: 20 ops · 20% acerto · média 11,5% · total 0,229 SOL
 - virou a pressão: sem operações
-- fim da gravação: 10 ops · 20% acerto · média -1,0% · total -0,010 SOL
+- fim da gravação: 9 ops · 11% acerto · média -4,5% · total -0,041 SOL
 
-Onde o funil barrou (estilo Recuo rápido, por negócio avaliado): projeto 386.953 · dados 42.845 · sinal 26.317 · integridade 8.927 · regime 902
+Onde o funil barrou (estilo Recuo rápido, por negócio avaliado): projeto 394.747 · sinal 48.806 · dados 42.845 · integridade 8.938 · regime 925

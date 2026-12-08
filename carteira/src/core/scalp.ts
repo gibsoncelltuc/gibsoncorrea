@@ -86,7 +86,7 @@ export type Temperatura = 'frio' | 'morno' | 'quente';
 export interface Estilo {
   id: string; nome: string; desc: string;
   tipo: 'recuo' | 'cedo' | 'momento';
-  queda?: number; alta?: number;        // recuo: caiu `queda` do topo recente depois de subir `alta` desde o primeiro preço
+  queda?: number; alta?: number; altaMax?: number; // recuo: caiu `queda` do topo recente depois de subir entre `alta` e `altaMax` desde o primeiro preço
   compradores?: number; idadeMaxS?: number; // gente diferente que comprou; cedo: idade máxima em segundos
   janelaS: number;      // janela de força de compra (segundos)
   minCompras: number; minEntradaSol: number;
@@ -98,8 +98,8 @@ export interface Estilo {
 // Regras escolhidas no teste com 505 mil negócios reais (RELATORIO_SCALP_TESTE.md): só as que deram lucro no treino E na validação.
 // "Momento" (comprar o que está subindo) perdeu em 89% das regras e fica só como conta de comparação.
 export const ESTILOS: Estilo[] = [
-  { id: 'recuo', nome: 'Recuo rápido', desc: 'compra a queda de 20% depois de alta forte, em projeto aprovado; alvo +10%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.10, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
-  { id: 'recuolongo', nome: 'Recuo longo', desc: 'mesma entrada do recuo, deixa correr; alvo +40%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.40, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
+  { id: 'recuo', nome: 'Recuo rápido', desc: 'compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.10, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
+  { id: 'recuolongo', nome: 'Recuo longo', desc: 'mesma entrada do recuo, deixa correr; alvo +40%, stop −20%, até 3 min (instável nos testes)', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.40, stop: 0.20, tempoS: 180, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 120, tempMin: 'frio' },
   { id: 'cedo', nome: 'Nascimento', desc: 'entra no primeiro minuto e meio de projeto aprovado com 8+ compradores; alvo +5%, stop −20%, até 20 s', tipo: 'cedo', compradores: 8, idadeMaxS: 90, janelaS: 30, minCompras: 0, minEntradaSol: 0, subidaMin: 0, subidaMax: 0, alvo: 0.05, stop: 0.20, tempoS: 20, protege: 0, notaMin: 55, mcapMin: 25, mcapMax: 400, idadeMaxMin: 2, tempMin: 'frio' },
   { id: 'momento', nome: 'Momento (comparação)', desc: 'compra o que está disparando; perdeu nos testes, fica só para comparar', tipo: 'momento', janelaS: 40, minCompras: 15, minEntradaSol: 4, subidaMin: 0.08, subidaMax: 0.45, alvo: 0.15, stop: 0.08, tempoS: 180, protege: 0.07, notaMin: 55, mcapMin: 40, mcapMax: 450, idadeMaxMin: 120, tempMin: 'morno' },
 ];
@@ -294,6 +294,8 @@ export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(),
     if (!m.alto || !m.precoBase) return nao('sinal', 'sem topo');
     const subiu = m.alto / m.precoBase - 1, caiu = 1 - m.preco / m.alto;
     if (subiu < e.alta!) return nao('sinal', `só subiu ${(subiu * 100).toFixed(0)}%`);
+    // nos dados gravados, comprar a queda de moeda que já mais que dobrou perdeu nas duas metades; até +100% ganhou nas duas
+    if (e.altaMax && subiu > e.altaMax) return nao('sinal', `já subiu ${(subiu * 100).toFixed(0)}%: queda de moeda que mais que dobrou costuma continuar`);
     if (caiu < e.queda! || caiu > e.queda! + 0.1) return nao('sinal', `recuo de ${(caiu * 100).toFixed(0)}% (quer ${(e.queda! * 100).toFixed(0)}-${((e.queda! + 0.1) * 100).toFixed(0)}%)`);
     if (gente < e.compradores!) return nao('sinal', 'pouca gente');
     motivo = `recuou ${(caiu * 100).toFixed(0)}% depois de subir ${(subiu * 100).toFixed(0)}%, ${gente} carteiras, mercado ${fx.temp}`;

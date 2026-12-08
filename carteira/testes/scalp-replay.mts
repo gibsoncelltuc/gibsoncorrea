@@ -13,10 +13,11 @@ const T0 = negs[0][0], T1 = negs[negs.length - 1][0], CORTE = T0 + (T1 - T0) * 0
 
 const moedas = new Map<string, Moeda>();
 const nova = (mint: string): Moeda => { const m: Moeda = { mint, nome: '', simbolo: mint.slice(0, 4), nasceu: 0, dex: '', liqUsd: 0, preco: 0, mcapSol: 0, picoMcapSol: 0, amostras: [], negocios: [], carteiras: {}, devPct: null, devVendeu: false, blocoInicial: null, topo10: null, checagens: [], nota: 0, estado: 'nova', fonte: '', analisada: 0, rugEm: 0, vistaDex: false }; moedas.set(mint, m); return m; };
-interface Op { estilo: string; mint: string; r: number; t: number; dur: number; motivo: string; temp: string }
+interface Op { estilo: string; mint: string; r: number; t: number; dur: number; motivo: string; temp: string; x?: Record<string, number | string> }
 const ops: Op[] = [];
-interface Pend { e: Estilo; mint: string; t: number }
-interface Ab { e: Estilo; p: Posicao; sairEm: number; motivo: string; temp: string }
+interface Pend { e: Estilo; mint: string; t: number; x?: Record<string, number | string> }
+const EXPLORAR = !!process.env.EXPLORAR; // ignora o veto do analista e guarda as medidas de cada entrada, para estudar filtros
+interface Ab { e: Estilo; p: Posicao; sairEm: number; motivo: string; temp: string; x?: Record<string, number | string> }
 let pend: Pend[] = []; let abertas: Ab[] = [];
 const ultima = new Map<string, number>(); // estilo|mint -> último fechamento
 const vetos: Record<string, number> = {};
@@ -36,18 +37,23 @@ for (const n of negs) {
   for (const pd of pend.filter((x) => x.mint === mint && t >= x.t + ATRASO)) {
     pend.splice(pend.indexOf(pd), 1);
     const tk = tokensCompra(m, TAM, SOL);
-    abertas.push({ e: pd.e, p: { mint, simbolo: '', estilo: pd.e.id, t0: t, solIn: TAM, tokens: tk, precoIn: m.preco, picoRes: 0, motivoIn: '' }, sairEm: 0, motivo: '', temp: fluxo(m, t).temp });
+    abertas.push({ e: pd.e, p: { mint, simbolo: '', estilo: pd.e.id, t0: t, solIn: TAM, tokens: tk, precoIn: m.preco, picoRes: 0, motivoIn: '' }, sairEm: 0, motivo: '', temp: fluxo(m, t).temp, x: pd.x });
   }
   for (const a of abertas.filter((x) => x.p.mint === mint)) {
     if (a.sairEm) {
-      if (t >= a.sairEm) { const r = valorVenda(m, a.p.tokens, SOL) / TAM - 1; ops.push({ estilo: a.e.id, mint, r, t: a.p.t0, dur: (t - a.p.t0) / 1000, motivo: a.motivo, temp: a.temp }); abertas.splice(abertas.indexOf(a), 1); ultima.set(a.e.id + mint, t); }
+      if (t >= a.sairEm) { const r = valorVenda(m, a.p.tokens, SOL) / TAM - 1; ops.push({ estilo: a.e.id, mint, r, t: a.p.t0, dur: (t - a.p.t0) / 1000, motivo: a.motivo, temp: a.temp, x: a.x }); abertas.splice(abertas.indexOf(a), 1); ultima.set(a.e.id + mint, t); }
     } else { const mot = deveSair(a.p, m, a.e, SOL, t); if (mot) { a.sairEm = t + ATRASO; a.motivo = mot; } }
   }
   for (const e of ESTILOS) {
     if (abertas.some((a) => a.e === e && a.p.mint === mint) || pend.some((x) => x.e === e && x.mint === mint)) continue;
     if (t - (ultima.get(e.id + mint) || 0) < 300000) continue;
+    const est = m.estado, nt = m.nota;
+    if (EXPLORAR && !m.devVendeu) { m.estado = 'aprovada'; m.nota = 100; }
     const d = decidir(m, e, SOL, t, TAM);
-    if (d.ok) pend.push({ e, mint, t }); else if (e === ESTILOS[0]) vetos[d.etapa] = (vetos[d.etapa] || 0) + 1;
+    m.estado = est; m.nota = nt;
+    let x: Pend['x'];
+    if (d.ok && EXPLORAR) { const fx = fluxo(m, t); x = { nota: nt, estado: est, temp: fx.temp, vol: fx.volSol, neg: fx.negocios, comp: fx.compradores, ofi: fx.ofi, acel: fx.aceleracao, vlt: fx.volatilidade, mcap: m.mcapSol, idade: m.nasceu ? (t - m.nasceu) / 1000 : -1, gente: Object.keys(m.carteiras).length, subiu: m.alto! / m.precoBase! - 1, caiu: 1 - m.preco / m.alto!, treino: t < CORTE ? 1 : 0 }; }
+    if (d.ok) pend.push({ e, mint, t, x }); else if (e === ESTILOS[0]) vetos[d.etapa] = (vetos[d.etapa] || 0) + 1;
   }
 }
 // posições que ficaram abertas: fecha no último estado conhecido
@@ -62,5 +68,6 @@ for (const tp of ['frio', 'morno', 'quente']) L.push(`- ${tp}: ${res(ops.filter(
 L.push('', 'Por motivo de saída:');
 for (const mo of [...new Set(ops.map((o) => o.motivo))]) L.push(`- ${mo}: ${res(ops.filter((o) => o.motivo === mo && o.estilo !== 'momento'))}`);
 L.push('', `Onde o funil barrou (estilo ${ESTILOS[0].nome}, por negócio avaliado): ` + Object.entries(vetos).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v.toLocaleString('pt-BR')}`).join(' · '));
-writeFileSync(process.env.SAIDA || 'RELATORIO_SCALP_REPLAY.md', L.join('\n'));
+if (EXPLORAR) writeFileSync(PASTA + '/explorar.json', JSON.stringify(ops.filter((o) => o.x).map((o) => ({ estilo: o.estilo, r: o.r, motivo: o.motivo, ...o.x }))));
+writeFileSync(process.env.SAIDA || (EXPLORAR ? PASTA + '/explorar.md' : 'RELATORIO_SCALP_REPLAY.md'), L.join('\n'));
 console.log(L.join('\n'));

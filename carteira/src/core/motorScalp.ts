@@ -269,7 +269,7 @@ export class Motor {
     for (const c of this.contas) {
       for (const p of [...c.abertas]) {
         const m = this.moedas.get(p.mint);
-        if (!m) continue;
+        if (!m) { if (agora - p.t0 > 300000) await this.fecharOrfa(c, p); continue; }
         const motivo = deveSair(p, m, this.estilo(p.estilo), this.solUsd, agora) || (agora - (m.amostras[m.amostras.length - 1]?.t || agora) > 90000 ? 'sem dados há 90 s' : null);
         if (motivo) await this.fechar(c, p, m, motivo);
       }
@@ -338,6 +338,27 @@ export class Motor {
     const f: Fechada = { ...p, t1: Date.now(), solOut, lucroSol, lucroUsd: lucroSol * this.solUsd, motivo };
     c.fechadas.unshift(f); c.fechadas = c.fechadas.slice(0, 500);
     this.ev('saiu', `${p.real ? 'REAL ' : ''}${this.estilo(p.estilo).nome}: vendeu ${p.simbolo} (${motivo}) ${lucroSol >= 0 ? '+' : ''}${(lucroSol / p.solIn * 100).toFixed(1)}% = ${lucroSol >= 0 ? '+' : '−'}US$ ${Math.abs(f.lucroUsd).toFixed(2)}`, m.mint);
+    this.mudou();
+  }
+
+  // posição cuja moeda saiu do radar (o robô ficou desligado): fecha pelo preço de agora na DexScreener; sem preço = moeda morta, vale zero
+  private async fecharOrfa(c: Conta, p: Posicao) {
+    let solOut = 0;
+    if (p.real) {
+      try { const r = await this.o.executor!.vender(p.mint, p.tokens); solOut = r.sol; p.assinaturas = [...(p.assinaturas || []), r.assinatura]; }
+      catch (e) { this.ev('erro', `venda real de ${p.simbolo} falhou (${(e as Error).message}); tento de novo no próximo ciclo`, p.mint); return; }
+    } else {
+      try {
+        const d = await (await this.f('https://api.dexscreener.com/tokens/v1/solana/' + p.mint, { signal: AbortSignal.timeout(8000) })).json();
+        const preco = +(d?.[0]?.priceNative || 0);
+        solOut = Math.max(0, p.tokens * preco * (1 - 0.0175) - 0.0003);
+      } catch { return; } // sem resposta: tenta de novo no próximo ciclo
+      c.saldoSol += solOut;
+    }
+    c.abertas.splice(c.abertas.indexOf(p), 1);
+    const lucroSol = solOut - p.solIn;
+    c.fechadas.unshift({ ...p, t1: Date.now(), solOut, lucroSol, lucroUsd: lucroSol * this.solUsd, motivo: 'robô ficou desligado' }); c.fechadas = c.fechadas.slice(0, 500);
+    this.ev('saiu', `${this.estilo(p.estilo).nome}: fechou ${p.simbolo} (robô ficou desligado) ${lucroSol >= 0 ? '+' : ''}${(lucroSol / p.solIn * 100).toFixed(1)}%`, p.mint);
     this.mudou();
   }
 
