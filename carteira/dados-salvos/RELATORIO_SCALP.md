@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-10,5 h rodando · SOL a US$ 59,96 · 6138 moedas novas vistas ao vivo · 4664 analisadas · 853 aprovadas · 4393 reprovadas · 83 vigiadas agora
+11,2 h rodando · SOL a US$ 59,81 · 6882 moedas novas vistas ao vivo · 5204 analisadas · 901 aprovadas · 4922 reprovadas · 53 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 44 | 34% | -0,2907 SOL | −US$ 17,43 | 0 | Rimior +29,6% | Dede -39,7% |
-| Recuo longo | 34 | 24% | -0,1853 SOL | −US$ 11,11 | 0 | Rimior +75,0% | Saturnino -38,9% |
-| Nascimento | 113 | 33% | -0,3909 SOL | −US$ 23,44 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 77 | 30% | -0,2219 SOL | −US$ 13,30 | 0 | MIM +98,0% | NIXIE -32,4% |
-| Hype (radar diário) | 45 | 42% | -0,0462 SOL | −US$ 2,77 | 0 | GRINDOOR +20,6% | LIANG -9,3% |
-| Nascimento evoluído | 90 | 33% | -0,2972 SOL | −US$ 17,82 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 48 | 35% | -0,3032 SOL | −US$ 18,13 | 0 | MAIL +39,7% | Dede -39,7% |
+| Recuo longo | 38 | 24% | -0,2548 SOL | −US$ 15,24 | 0 | Rimior +75,0% | VIBENT -61,0% |
+| Nascimento | 117 | 32% | -0,3959 SOL | −US$ 23,68 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 84 | 29% | -0,3597 SOL | −US$ 21,51 | 0 | MIM +98,0% | callouts -48,7% |
+| Hype (radar diário) | 45 | 42% | -0,0462 SOL | −US$ 2,76 | 0 | GRINDOOR +20,6% | LIANG -9,3% |
+| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 21,35 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,29 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 18:35:15 Recuo rápido: QS2 -37,8% (criador vendeu, 25 s) — entrou porque recuou 21% depois de subir 34%, 17 carteiras, mercado quente, custo 4.6%
+- 18:35:15 Recuo longo: QS2 -37,8% (criador vendeu, 25 s) — entrou porque recuou 21% depois de subir 34%, 17 carteiras, mercado quente, custo 4.6%
+- 18:35:15 Momento (comparação): QS2 -37,4% (criador vendeu, 28 s) — entrou porque 29 compras x 11 vendas em 40s, +12.6 SOL entrando, preço +32%, custo 4.5%
+- 18:35:07 Nascimento: QS2 -3,7% (tempo, 20 s) — entrou porque 17 s de vida, 17 carteiras, mercado quente, custo 4.5%
+- 18:35:02 Nascimento: Codes -4,4% (tempo, 20 s) — entrou porque 35 s de vida, 8 carteiras, mercado frio, custo 4.4%
+- 18:32:22 Momento (comparação): callouts -48,7% (stop, 27 s) — entrou porque 17 compras x 10 vendas em 40s, +23.4 SOL entrando, preço +23%, custo 4.2%
+- 18:31:28 Momento (comparação): TESTICULAR +17,9% (alvo, 3 s) — entrou porque 40 compras x 15 vendas em 40s, +11.9 SOL entrando, preço +37%, custo 4.6%
+- 18:31:27 Nascimento: TESTICULAR +11,2% (alvo, 2 s) — entrou porque 6 s de vida, 19 carteiras, mercado quente, custo 4.6%
+- 18:17:13 Momento (comparação): Quant Kid -9,0% (stop, 101 s) — entrou porque 19 compras x 4 vendas em 40s, +6.6 SOL entrando, preço +10%, custo 4.3%
+- 18:16:27 Momento (comparação): callouts -11,5% (stop, 2 s) — entrou porque 41 compras x 21 vendas em 40s, +6.7 SOL entrando, preço +14%, custo 4.3%
+- 18:10:05 Recuo rápido: callouts -24,4% (stop, 11 s) — entrou porque recuou 30% depois de subir 75%, 179 carteiras, mercado quente, custo 4.3%
+- 18:10:05 Recuo longo: callouts -24,4% (stop, 11 s) — entrou porque recuou 30% depois de subir 75%, 179 carteiras, mercado quente, custo 4.3%
+- 18:08:45 Nascimento evoluído: QDUSTPAN -11,6% (tempo, 60 s) — entrou porque 11 s de vida, 12 carteiras, mercado morno, custo 4.6%
+- 18:08:10 Nascimento evoluído: MEMPOODLE -67,3% (stop, 28 s) — entrou porque 14 s de vida, 35 carteiras, mercado quente, custo 4.4%
+- 18:06:00 Nascimento: Paladin -8,0% (criador vendeu, 3 s) — entrou porque 2 s de vida, 13 carteiras, mercado quente, custo 4.4%
+- 18:06:00 Nascimento evoluído: Paladin -8,1% (criador vendeu, 3 s) — entrou porque 2 s de vida, 13 carteiras, mercado quente, custo 4.4%
+- 18:05:30 Momento (comparação): Quantis -31,4% (criador vendeu, 28 s) — entrou porque 24 compras x 4 vendas em 40s, +16.2 SOL entrando, preço +43%, custo 4.6%
+- 18:05:30 Nascimento evoluído: Quantis +16,5% (criador vendeu, 36 s) — entrou porque 5 s de vida, 5 carteiras, mercado morno, custo 4.7%
+- 18:03:54 Momento (comparação): Quant Kid -17,8% (stop, 2 s) — entrou porque 34 compras x 19 vendas em 40s, +9.6 SOL entrando, preço +24%, custo 4.4%
+- 18:02:14 Recuo longo: MAIL +53,7% (alvo, 47 s) — entrou porque recuou 20% depois de subir 98%, 42 carteiras, mercado quente, custo 4.6%
+- 18:02:12 Recuo rápido: MAIL +39,7% (alvo, 45 s) — entrou porque recuou 20% depois de subir 98%, 42 carteiras, mercado quente, custo 4.6%
+- 18:01:38 Recuo longo: VIBENT -61,0% (criador vendeu, 11 s) — entrou porque recuou 27% depois de subir 67%, 16 carteiras, mercado quente, custo 4.5%
+- 18:01:29 Recuo rápido: VIBENT +10,0% (alvo, 2 s) — entrou porque recuou 27% depois de subir 67%, 16 carteiras, mercado quente, custo 4.5%
 - 17:59:35 Momento (comparação): QUORUM -11,0% (stop, 1 s) — entrou porque 138 compras x 75 vendas em 40s, +13.9 SOL entrando, preço +23%, custo 4.4%
 - 17:58:22 Momento (comparação): Quant Kid +43,0% (alvo, 21 s) — entrou porque 26 compras x 1 vendas em 40s, +15.8 SOL entrando, preço +32%, custo 4.6%
 - 17:55:30 Nascimento: Quantis -10,2% (tempo, 20 s) — entrou porque 5 s de vida, 19 carteiras, mercado quente, custo 4.6%
@@ -29,43 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 17:52:44 Nascimento: krakla -67,8% (stop, 10 s) — entrou porque 8 s de vida, 10 carteiras, mercado quente, custo 4.4%
 - 17:52:44 Nascimento evoluído: krakla -68,7% (stop, 9 s) — entrou porque 9 s de vida, 11 carteiras, mercado quente, custo 4.4%
 - 17:51:26 Recuo rápido: DearSanta -20,7% (stop, 6 s) — entrou porque recuou 20% depois de subir 60%, 513 carteiras, mercado quente, custo 4.4%
-- 17:51:26 Recuo longo: DearSanta -20,7% (stop, 6 s) — entrou porque recuou 20% depois de subir 60%, 513 carteiras, mercado quente, custo 4.4%
-- 17:47:31 Momento (comparação): STARKA -8,6% (stop, 15 s) — entrou porque 138 compras x 67 vendas em 40s, +36.8 SOL entrando, preço +36%, custo 4.4%
-- 17:46:43 Momento (comparação): BWICK -0,6% (criador vendeu, 99 s) — entrou porque 37 compras x 12 vendas em 40s, +9.9 SOL entrando, preço +18%, custo 4.4%
-- 17:46:40 Nascimento: STARKA +18,3% (alvo, 1 s) — entrou porque 3 s de vida, 18 carteiras, mercado quente, custo 4.4%
-- 17:44:08 Momento (comparação): DearSanta -10,4% (stop, 11 s) — entrou porque 119 compras x 69 vendas em 40s, +20.7 SOL entrando, preço +41%, custo 4.4%
-- 17:43:50 Nascimento: MUSKVS -4,5% (tempo, 20 s) — entrou porque 3 s de vida, 8 carteiras, mercado morno, custo 4.5%
-- 17:42:34 Nascimento evoluído: BWICK -13,1% (stop no zero, 7 s) — entrou porque 20 s de vida, 75 carteiras, mercado quente, custo 4.4%
-- 17:42:09 Nascimento: BWICK +21,6% (alvo, 1 s) — entrou porque 1 s de vida, 19 carteiras, mercado quente, custo 4.3%
-- 17:40:17 Hype (radar diário): GRINDOOR -7,7% (stop, 310 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (451 x 325 em 5 min), custo 2.2%
-- 17:38:44 Momento (comparação): DearSanta +19,7% (alvo, 1 s) — entrou porque 310 compras x 161 vendas em 40s, +16.9 SOL entrando, preço +25%, custo 4.4%
-- 17:32:25 Nascimento evoluído: DATA -13,7% (tempo, 60 s) — entrou porque 3 s de vida, 5 carteiras, mercado morno, custo 4.6%
-- 17:30:44 Nascimento: Tuzie -4,7% (criador vendeu, 1 s) — entrou porque 80 s de vida, 8 carteiras, mercado morno, custo 4.5%
-- 17:25:37 Hype (radar diário): GRINDOOR +9,5% (alvo, 204 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (537 x 283 em 5 min), custo 2.2%
-- 17:17:56 Momento (comparação): REFCARDS -20,2% (stop, 16 s) — entrou porque 31 compras x 18 vendas em 40s, +4.2 SOL entrando, preço +9%, custo 4.4%
-- 17:17:39 Nascimento: HELP -10,9% (criador vendeu, 3 s) — entrou porque 15 s de vida, 43 carteiras, mercado quente, custo 4.6%
-- 17:14:53 Hype (radar diário): GRINDOOR +20,6% (alvo, 620 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (413 x 167 em 5 min), custo 2.2%
-- 17:12:21 Momento (comparação): REFCARDS +1,2% (virou a pressão, 63 s) — entrou porque 40 compras x 6 vendas em 40s, +12.5 SOL entrando, preço +45%, custo 4.6%
-- 17:12:18 Nascimento evoluído: REFCARDS -3,9% (tempo, 60 s) — entrou porque 6 s de vida, 20 carteiras, mercado quente, custo 4.6%
-- 17:11:57 Momento (comparação): THICKEN -9,6% (criador vendeu, 1 s) — entrou porque 19 compras x 5 vendas em 40s, +13.1 SOL entrando, preço +24%, custo 4.6%
-- 17:11:38 Nascimento: REFCARDS -6,5% (tempo, 20 s) — entrou porque 6 s de vida, 20 carteiras, mercado quente, custo 4.6%
-- 17:11:23 Nascimento: 401c -32,4% (stop, 8 s) — entrou porque 5 s de vida, 25 carteiras, mercado quente, custo 4.5%
-- 17:11:23 Nascimento evoluído: 401c -32,4% (stop, 8 s) — entrou porque 5 s de vida, 25 carteiras, mercado quente, custo 4.5%
-- 17:06:55 Momento (comparação): SPURDO +36,8% (alvo, 4 s) — entrou porque 27 compras x 8 vendas em 40s, +6.4 SOL entrando, preço +18%, custo 4.3%
 
 ## Reprovadas recentes (por quê)
-- Comeandsee reprovada · nota 30 · 21 moedas antes (21 em 24 h, 21 morreram; a melhor chegou a US$ 5.238); sem perfil no X
-- ch reprovada · nota 45 · sem perfil no X; uma carteira tem muito
-- BOMDOONG reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- BOMDOONG: criador vendeu (RugCheck)
-- PM: CRIADOR VENDEU
-- Comeandsee reprovada · nota 30 · 33 moedas antes (33 em 24 h, 29 morreram; a melhor chegou a US$ 33.815); sem perfil no X
-- lilguydao: criador vendeu (RugCheck)
-- $AURA reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- $AURA: CRIADOR VENDEU
-- $AURA reprovada · nota 45 · sem perfil no X; uma carteira tem muito
-- Tamtry reprovada · nota 30 · 24 moedas antes (24 em 24 h, 24 morreram; a melhor chegou a US$ 5.476); sem perfil no X
-- $AURA reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- $AURA: CRIADOR VENDEU
-- att: CRIADOR VENDEU
+- up: CRIADOR VENDEU
+- up reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); sem grupo no Telegram
 - Comeandsee: CRIADOR VENDEU
+- Comeandsee reprovada · nota 30 · 32 moedas antes (32 em 24 h, 27 morreram; a melhor chegou a US$ 33.815); sem perfil no X
+- HOCKBAG reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- HOCKBAG: criador vendeu (RugCheck)
+- ch reprovada · nota 30 · 12 moedas antes (9 em 24 h, 11 morreram; a melhor chegou a US$ 9.117); sem perfil no X
+- TESSERACT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- QRL: CRIADOR VENDEU
+- KUM reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- KUM: CRIADOR VENDEU
+- Comeandsee reprovada · nota 30 · 32 moedas antes (32 em 24 h, 27 morreram; a melhor chegou a US$ 33.815); sem perfil no X
+- ALM reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- HEACK reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- HEACK: criador vendeu (RugCheck)
