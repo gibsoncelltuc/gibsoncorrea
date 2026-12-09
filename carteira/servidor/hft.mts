@@ -8,8 +8,11 @@ import { ESTILOS, type Conta, type Fechada } from '../src/core/scalp';
 // SO_ESTILO=cedo2 → o robô opera só essa estratégia (as outras nem abrem conta)
 if (process.env.SO_ESTILO) ESTILOS.splice(0, ESTILOS.length, ...ESTILOS.filter((e) => e.id === process.env.SO_ESTILO));
 if (!ESTILOS.length) throw new Error('SO_ESTILO não existe');
+// SEM_STOP_DIA=1 → variante de comparação sem o limite de perda do dia (para medir as entradas com mais amostra)
+if (process.env.SEM_STOP_DIA) for (const e of ESTILOS) delete e.perdaDiaFrac;
 const MIN = +(process.env.MINUTOS || 60), PASTA = process.env.PASTA || './dados-hft';
 mkdirSync(PASTA, { recursive: true });
+writeFileSync(PASTA + '/pid', String(process.pid)); // manter.sh usa para saber se este teste está vivo
 // CONTINUAR=1 → retoma as contas e o início gravados (a máquina reiniciou no meio do teste); ATE=ISO → termina nessa hora
 const ant = process.env.CONTINUAR && existsSync(PASTA + '/estado.json') ? JSON.parse(readFileSync(PASTA + '/estado.json', 'utf8')) : null;
 const chamadas = ant?.chamadas || { total: 0, limite: 0, erro: 0 };
