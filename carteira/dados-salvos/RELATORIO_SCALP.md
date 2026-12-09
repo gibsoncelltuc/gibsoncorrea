@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-24,2 h rodando · SOL a US$ 60,56 · 601 moedas novas vistas ao vivo · 856 analisadas · 152 aprovadas · 796 reprovadas · 32 vigiadas agora
+25,2 h rodando · SOL a US$ 60,92 · 168 moedas novas vistas ao vivo · 504 analisadas · 106 aprovadas · 447 reprovadas · 50 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 86 | 34% | -0,7371 SOL | −US$ 44,64 | 0 | MAIL +39,7% | GOUDVIUS -80,9% |
-| Recuo longo | 75 | 25% | -0,4348 SOL | −US$ 26,33 | 0 | ? +85,5% | GOUDVIUS -80,9% |
-| Nascimento | 200 | 33% | -0,7885 SOL | −US$ 47,75 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 183 | 35% | -0,4444 SOL | −US$ 26,91 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 132 | 32% | -0,4145 SOL | −US$ 25,10 | 0 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 21,62 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 90 | 33% | -0,7566 SOL | −US$ 46,09 | 0 | MAIL +39,7% | GOUDVIUS -80,9% |
+| Recuo longo | 78 | 24% | -0,4868 SOL | −US$ 29,66 | 0 | ? +85,5% | GOUDVIUS -80,9% |
+| Nascimento | 206 | 33% | -0,8882 SOL | −US$ 54,11 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 189 | 35% | -0,4710 SOL | −US$ 28,69 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 134 | 31% | -0,4269 SOL | −US$ 26,01 | 1 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 21,75 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,27 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 08:36:03 Nascimento: PAY -6,0% (tempo, 20 s) — entrou porque 22 s de vida, 8 carteiras, mercado morno, custo 4.7%
+- 08:35:31 Momento (comparação): RS +16,9% (alvo, 5 s) — entrou porque 122 compras x 65 vendas em 40s, +20.3 SOL entrando, preço +43%, custo 4.4%
+- 08:34:52 Nascimento: RS +8,3% (alvo, 6 s) — entrou porque 3 s de vida, 17 carteiras, mercado morno, custo 4.5%
+- 08:32:35 Recuo rápido: useprotox -4,6% (criador vendeu, 6 s) — entrou porque recuou 21% depois de subir 87%, 91 carteiras, mercado quente, custo 4.6%
+- 08:32:35 Recuo longo: useprotox -4,6% (criador vendeu, 6 s) — entrou porque recuou 21% depois de subir 87%, 91 carteiras, mercado quente, custo 4.6%
+- 08:29:10 Hype (radar diário): ALM -4,1% (tempo, 900 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (393 x 202 em 5 min), custo 2.2%
+- 08:28:59 Momento (comparação): useprotox -11,6% (stop, 18 s) — entrou porque 124 compras x 47 vendas em 40s, +17.3 SOL entrando, preço +27%, custo 4.6%
+- 08:21:54 Nascimento: CASHCOW -33,4% (stop, 1 s) — entrou porque 19 s de vida, 8 carteiras, mercado morno, custo 4.6%
+- 08:20:20 Recuo rápido: JOSEPH -20,4% (stop, 133 s) — entrou porque recuou 20% depois de subir 68%, 87 carteiras, mercado quente, custo 4.3%
+- 08:15:41 Recuo longo: QEPE -25,8% (stop, 49 s) — entrou porque recuou 24% depois de subir 77%, 122 carteiras, mercado quente, custo 4.5%
+- 08:15:06 Recuo rápido: QEPE +27,1% (alvo, 14 s) — entrou porque recuou 24% depois de subir 77%, 122 carteiras, mercado quente, custo 4.5%
+- 08:14:24 Momento (comparação): JOSEPH +2,1% (virou a pressão, 107 s) — entrou porque 17 compras x 7 vendas em 40s, +9.9 SOL entrando, preço +30%, custo 4.3%
+- 08:14:10 Hype (radar diário): bullieve -8,2% (stop, 48 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (109 x 49 em 5 min), custo 2.2%
+- 08:12:41 Nascimento: HUMAN -22,7% (stop, 15 s) — entrou porque 9 s de vida, 8 carteiras, mercado morno, custo 4.6%
+- 08:04:16 Nascimento: $BROKE -53,9% (stop, 2 s) — entrou porque 10 s de vida, 8 carteiras, mercado morno, custo 4.2%
+- 08:03:23 Recuo rápido: IF -21,6% (stop, 4 s) — entrou porque recuou 22% depois de subir 89%, 76 carteiras, mercado quente, custo 4.5%
+- 08:03:23 Recuo longo: IF -21,6% (stop, 4 s) — entrou porque recuou 22% depois de subir 89%, 76 carteiras, mercado quente, custo 4.5%
+- 08:02:11 Momento (comparação): 66 -15,5% (stop, 12 s) — entrou porque 18 compras x 5 vendas em 40s, +7.1 SOL entrando, preço +14%, custo 4.5%
+- 08:01:28 Momento (comparação): QUNO -10,4% (criador vendeu, 24 s) — entrou porque 16 compras x 2 vendas em 40s, +8.5 SOL entrando, preço +37%, custo 4.6%
+- 08:01:04 Nascimento: QUNO +8,0% (alvo, 9 s) — entrou porque 13 s de vida, 8 carteiras, mercado morno, custo 4.6%
+- 07:59:10 Momento (comparação): Balognese -8,1% (stop, 14 s) — entrou porque 123 compras x 63 vendas em 40s, +8.1 SOL entrando, preço +10%, custo 4.2%
 - 07:38:21 Hype (radar diário): UEI -8,7% (stop, 612 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (90 x 38 em 5 min), custo 2.2%
 - 07:36:57 Hype (radar diário): BITCAT -9,0% (stop, 160 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (220 x 172 em 5 min), custo 2.3%
 - 07:16:21 Hype (radar diário): BITCAT -12,2% (stop, 200 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (293 x 239 em 5 min), custo 2.2%
@@ -31,41 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 06:55:53 Momento (comparação): KOTAKO +0,4% (sem dados há 90 s, 98 s) — entrou porque 16 compras x 6 vendas em 40s, +8.4 SOL entrando, preço +25%, custo 4.5%
 - 06:54:41 Nascimento: FATCHY +9,3% (alvo, 2 s) — entrou porque 2 s de vida, 27 carteiras, mercado quente, custo 4.5%
 - 06:52:03 Nascimento: KOTAKO -13,5% (tempo, 20 s) — entrou porque 16 s de vida, 13 carteiras, mercado morno, custo 4.6%
-- 06:50:36 Nascimento: Winter +49,3% (alvo, 1 s) — entrou porque 2 s de vida, 20 carteiras, mercado quente, custo 4.5%
-- 06:50:02 Nascimento: CPTL -1,4% (tempo, 20 s) — entrou porque 8 s de vida, 21 carteiras, mercado quente, custo 4.5%
-- 06:49:57 Hype (radar diário): UEI -7,7% (stop, 632 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (181 x 57 em 5 min), custo 2.2%
-- 06:47:45 Nascimento: AAPL -4,6% (tempo, 20 s) — entrou porque 9 s de vida, 8 carteiras, mercado frio, custo 4.6%
-- 06:43:01 Hype (radar diário): FOLD +7,0% (alvo, 216 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (17 x 13 em 5 min), custo 2.2%
-- 06:40:21 Recuo rápido: BILLY -11,0% (sem dados há 90 s, 95 s) — entrou porque recuou 22% depois de subir 39%, 35 carteiras, mercado quente, custo 4.6%
-- 06:40:21 Recuo longo: BILLY -11,0% (sem dados há 90 s, 95 s) — entrou porque recuou 22% depois de subir 39%, 35 carteiras, mercado quente, custo 4.6%
-- 06:38:21 Nascimento: BILLY +13,8% (alvo, 2 s) — entrou porque 34 s de vida, 28 carteiras, mercado quente, custo 4.6%
-- 06:29:41 Hype (radar diário): BITCAT -7,7% (stop, 172 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (339 x 262 em 5 min), custo 2.2%
-- 06:27:45 Hype (radar diário): FOLD +6,2% (alvo, 48 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (7 x 5 em 5 min), custo 2.2%
-- 06:23:13 Hype (radar diário): UEI +1,8% (tempo, 900 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (189 x 42 em 5 min), custo 2.2%
-- 06:21:47 Nascimento: AAPL -4,6% (tempo, 20 s) — entrou porque 23 s de vida, 8 carteiras, mercado morno, custo 4.6%
-- 06:17:35 Recuo longo: JOSE +10,4% (sem dados há 90 s, 115 s) — entrou porque recuou 24% depois de subir 36%, 192 carteiras, mercado frio, custo 4.6%
-- 06:16:05 Recuo rápido: JOSE +10,4% (alvo, 25 s) — entrou porque recuou 24% depois de subir 36%, 192 carteiras, mercado frio, custo 4.6%
-- 06:14:13 Hype (radar diário): BITCAT -9,8% (stop, 164 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (410 x 300 em 5 min), custo 2.2%
-- 06:14:05 Recuo longo: Mizou +59,9% (alvo, 3 s) — entrou porque recuou 24% depois de subir 54%, 10 carteiras, mercado morno, custo 4.6%
-- 06:14:04 Recuo rápido: Mizou +19,1% (alvo, 2 s) — entrou porque recuou 24% depois de subir 54%, 10 carteiras, mercado morno, custo 4.6%
-- 06:10:51 Nascimento: ILYES -28,9% (stop, 1 s) — entrou porque 12 s de vida, 8 carteiras, mercado morno, custo 4.5%
-- 06:03:41 Momento (comparação): JOSE -4,5% (sem dados há 90 s, 90 s) — entrou porque 22 compras x 8 vendas em 40s, +8.9 SOL entrando, preço +25%, custo 4.5%
-- 05:57:44 Hype (radar diário): bullieve -7,7% (stop, 32 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (111 x 15 em 5 min), custo 2.2%
-- 05:57:44 Hype (radar diário): BITCAT -10,1% (stop, 32 s) — entrou porque radar morno: recuou 9% do topo de 15 min, compras voltaram (413 x 334 em 5 min), custo 2.2%
 
 ## Reprovadas recentes (por quê)
-- $TMAXX reprovada · nota 30 · 6 moedas antes (6 em 24 h, 5 morreram; a melhor chegou a US$ 94.272); sem perfil no X
-- BITCOINER reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- BITCOINER: criador vendeu (RugCheck)
-- Dwarf Alien reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- Dwarf Alien: criador vendeu (RugCheck)
-- idiot reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- idiot: criador vendeu (RugCheck)
-- vibeshift reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- vibeshift: criador vendeu (RugCheck)
-- BatDog reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- BatDog: criador vendeu (RugCheck)
-- FOX reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- FOX: criador vendeu (RugCheck)
-- TREND reprovada · nota 30 · 44 moedas antes (9 em 24 h, 44 morreram; a melhor chegou a US$ 3.407); o mesmo X aparece em 2 moedas recentes (fábrica de moedas)
-- MARS reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- GNut reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- GNut: criador vendeu (RugCheck)
+- AMC reprovada · nota 30 · 42 moedas antes (23 em 24 h, 42 morreram; a melhor chegou a US$ 3.397); o mesmo X aparece em 7 moedas recentes (fábrica de moedas)
+- AMC: CRIADOR VENDEU
+- AAPL: CRIADOR VENDEU
+- AAPL reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- AAPL: CRIADOR VENDEU
+- AMC reprovada · nota 30 · 42 moedas antes (22 em 24 h, 42 morreram; a melhor chegou a US$ 3.397); o mesmo X aparece em 6 moedas recentes (fábrica de moedas)
+- RS reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- RS: CRIADOR VENDEU
+- elizabuth: CRIADOR VENDEU
+- Pickle reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- Pickle: criador vendeu (RugCheck)
+- Pickle reprovada · nota 20 · sem perfil no X; dono pode criar moedas infinitas, Permanent Control Enabled
+- Polsia reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
