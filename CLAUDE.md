@@ -51,16 +51,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/laughing-bell-ipgd5h
 
 **Recent commits:**
+- e5c86a5 Capas dos 7 livros infantis novos (prévia)
+- e0c7d4e CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 58bc1e6 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 963f593 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 082f7cd CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
-- c94231e Remove pacotes baixados por engano
-- fb75492 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 14:15:33 UTC
+**Hook generated:** 2026-12-09 14:40:54 UTC
 <!-- post-compact-recovery-end -->
