@@ -51,16 +51,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
+- 5cf23ab placar do Vyx Scalp demo 08/12 20:37
+- 6b4ae7c Atualiza bloco de recuperação de sessão
+- 5838315 placar do Vyx Scalp demo 08/12 19:37
 - 84f3f81 placar do Vyx Scalp demo 08/12 18:37
 - 6194753 Teste da noite só com o Nascimento evoluído em alta frequência (SO_ESTILO no hft, pastas e saída configuráveis no comparativo)
-- 8b8d767 Relatório final do dia: robô normal x alta frequência (lucro bruto, taxas, líquido, ganhos e perdas por estilo)
-- 9d88d20 placar do Vyx Scalp demo 08/12 18:00
-- f64affa placar do Vyx Scalp demo 08/12 17:37
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 22:31:34 UTC
+**Hook generated:** 2026-12-09 00:31:27 UTC
 <!-- post-compact-recovery-end -->

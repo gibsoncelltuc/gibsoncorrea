@@ -10,15 +10,18 @@ if (process.env.SO_ESTILO) ESTILOS.splice(0, ESTILOS.length, ...ESTILOS.filter((
 if (!ESTILOS.length) throw new Error('SO_ESTILO não existe');
 const MIN = +(process.env.MINUTOS || 60), PASTA = process.env.PASTA || './dados-hft';
 mkdirSync(PASTA, { recursive: true });
-const chamadas = { total: 0, limite: 0, erro: 0 };
+// CONTINUAR=1 → retoma as contas e o início gravados (a máquina reiniciou no meio do teste); ATE=ISO → termina nessa hora
+const ant = process.env.CONTINUAR && existsSync(PASTA + '/estado.json') ? JSON.parse(readFileSync(PASTA + '/estado.json', 'utf8')) : null;
+const chamadas = ant?.chamadas || { total: 0, limite: 0, erro: 0 };
 const f: typeof fetch = async (u, o) => { chamadas.total++; try { const r = await fetch(u, o); if (r.status === 429) chamadas.limite++; else if (!r.ok) chamadas.erro++; return r; } catch (e) { chamadas.erro++; throw e; } };
 const motor = new Motor({
-  servidor: true, fetch: f,
+  servidor: true, fetch: f, contas: ant?.contas,
   config: { tamanhoSol: 0.1, maxAbertas: 10, real: false },
   ritmo: { vigiarMs: 1000, analisarMs: 1000, operarMs: 250, vigiarMax: 30, reentradaMs: 30000 },
   log: (s) => { if (/^\[(entrou|saiu|erro)\]/.test(s)) console.log(new Date().toISOString().slice(11, 19), s); },
 });
-const inicio = Date.now();
+const inicio: number = ant?.inicio || Date.now();
+const duracaoMs = process.env.ATE ? Math.max(60000, Date.parse(process.env.ATE) - Date.now()) : MIN * 60000;
 motor.iniciar();
 const salvar = () => writeFileSync(PASTA + '/estado.json', JSON.stringify({ inicio, contas: motor.contas, chamadas }));
 setInterval(salvar, 60000);
@@ -51,4 +54,4 @@ setTimeout(() => {
   writeFileSync(process.env.SAIDA || 'RELATORIO_ALTA_FREQUENCIA.md', L.join('\n') + '\n');
   console.log(L.join('\n'));
   process.exit(0);
-}, MIN * 60000);
+}, duracaoMs);
