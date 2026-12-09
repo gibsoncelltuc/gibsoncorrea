@@ -571,10 +571,10 @@ AV.seg(a0, a1, on_boat(M.A_idle), at=deck, rz=deg(190), expr=[(0, 'scared'), (30
 # --- b40: avo olha os pulsos vazios e sorri
 b = 40; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_show_wrists, at=(PX - 0.2, HY + 20.0, 1.28), rz=deg(-30), expr=[(0, 'happy')])
-AV40 = (PX + 0.62, HY + 19.72, 1.28); RZ40 = deg(-80)
+AV40 = (PX + 0.47, HY + 19.78, 1.28); RZ40 = deg(-75)
 def hand_on_shoulder40(g, f, d):   # mao da avo POUSA no ombro do heroi (IK ate o ombro de verdade, sem atravessar)
     p = M.A_idle(g, f, d); k = ss(4, 18, g)
-    sh = Vector((PX - 0.2, HY + 20.0, 1.28)) + M.Euler((0, 0, deg(-30))).to_matrix() @ Vector((0.235, 0.0, 1.30 + 0.07))
+    sh = Vector((PX - 0.2, HY + 20.0, 1.28)) + M.Euler((0, 0, deg(-30))).to_matrix() @ Vector((0.2, 0.0, 1.30 + 0.1))
     tg = M.Euler((0, 0, -RZ40)).to_matrix() @ (sh - Vector(AV40))
     q = {kk: list(v) for kk, v in p.items() if isinstance(v, list)}; M.ik_arm(q, 'R', tg, iters=30)
     for j in ('shR', 'elR'): p[j] = [a * (1 - k) + b * k for a, b in zip(p[j], q[j])]
