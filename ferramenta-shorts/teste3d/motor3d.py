@@ -194,6 +194,17 @@ EXP = {  # brow tilt, brow h, eye open, pupil z, smile, frown, open, o
     'serious': (-0.15, -0.004, 0.85, 0.0, 0, 0.3, 0, 0), 'proud': (0.05, 0.01, 0.55, 0.0, 1.0, 0, 0.25, 0),
     'sleep': (0.1, -0.004, 0.06, 0.0, 0, 0, 0.12, 0), 'listen': (0.25, 0.02, 1.15, 0.0, 0, 0, 0, 0.35),
 }
+EXP2 = {  # palpebra inclinada (+triste/-brava), palpebra de baixo (bochecha sobe), sorriso aberto com dentes, tamanho da pupila, boca de canto
+    'neutral': (0, 0.12, 0, 1, 0), 'worried': (0.45, 0, 0, 1, -0.2), 'sad': (0.55, 0, 0, 1.05, 0), 'smug': (-0.15, 0.45, 0.25, 1, 0.8),
+    'laugh': (0.1, 0.7, 1.0, 1, 0), 'strain': (-0.35, 0.55, 0.75, 0.9, 0), 'determined': (-0.45, 0.2, 0, 0.95, 0), 'grit': (-0.55, 0.3, 0.7, 0.9, 0.15),
+    'shocked': (0, 0, 0, 0.5, 0), 'grin': (-0.05, 0.5, 0.9, 1, 0.25), 'panting': (0.3, 0.2, 0, 1, 0), 'happy': (0, 0.55, 0.45, 1.05, 0),
+    'pain': (0.6, 0.6, 0.7, 0.85, -0.3), 'angry': (-0.7, 0.2, 0, 0.8, 0), 'scared': (0.45, 0, 0, 0.55, 0), 'kind': (0.15, 0.55, 0.15, 1.1, 0),
+    'serious': (-0.25, 0.15, 0, 0.95, 0), 'proud': (-0.05, 0.5, 0.5, 1, 0.45), 'sleep': (0.1, 0.3, 0, 1, 0), 'listen': (0.2, 0, 0, 1.1, 0.1),
+}
+for _k, _v in EXP2.items():
+    _b = list(EXP[_k])
+    if _v[2] > 0.3: _b[6] *= 0.3; _b[4] *= 0.5     # sorriso aberto substitui a boca aberta simples
+    EXP[_k] = tuple(_b) + tuple(_v)
 def expv(a, b=None, t=0.0):
     A = EXP[a]; Bv = EXP[b or a]; return tuple(lerp(x, y, t) for x, y in zip(A, Bv))
 
@@ -291,6 +302,18 @@ class Ator:
             make('sphere', (ex - 0.012 * X, -0.246, 1.662), (0.007, 0.004, 0.007), mat=hi, parent=p, segs=8)
             make('sphere', (ex, -0.214, 1.755), (0.062, 0.012, 0.008), rot=(0, 0.12 * X, 0), mat=dark, parent=e, segs=14)
             make('sphere', (0.09 * X, -0.198, 1.79), (0.046 * bw_, 0.011 * bw_, 0.009 * bw_ * 1.3), mat=browm, ol=0.005, parent=J['brow' + s], segs=14)
+        for s, X in (('L', 1), ('R', -1)):
+            ex = 0.088 * X; ez = 1.685; HL = 0.084
+            J['lidU' + s] = empty(P + 'lidU' + s, (ex, -0.205, ez + HL), J['head'])
+            make('sphere', (ex, -0.207, ez), (0.068, 0.036, HL), mat=sk, parent=J['lidU' + s], segs=20, cut=lambda c: c.z < -0.02)
+            J['lidD' + s] = empty(P + 'lidD' + s, (ex, -0.205, ez - HL), J['head'])
+            make('sphere', (ex, -0.207, ez), (0.068, 0.036, HL), mat=sk, parent=J['lidD' + s], segs=20, cut=lambda c: c.z > 0.02)
+            J['lash' + s] = empty(P + 'lash' + s, (ex, -0.205, ez + HL), J['head'])
+            make('sphere', (ex, -0.205, ez + HL), (0.07, 0.012, 0.0075), mat=dark, parent=J['lash' + s], segs=14)
+        J['m_grin'] = empty(P + 'm_grin', (0, -0.214, 1.575), J['mouth'])
+        make('sphere', (0, -0.214, 1.575), (0.088, 0.026, 0.066), mat=mouthm, ol=0.006, parent=J['m_grin'], segs=24, cut=lambda c: c.z > 0.03)
+        make('sphere', (0, -0.231, 1.566), (0.07, 0.012, 0.014), mat=white, parent=J['m_grin'], segs=16)
+        make('sphere', (0, -0.228, 1.528), (0.042, 0.012, 0.02), mat=tong, parent=J['m_grin'], segs=14)
         make('torus:0.2', (0, -0.218, 1.565), (0.042, 0.042, 0.042), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_smile'], segs=24, cut=lambda c: c.z > 0.004)
         make('torus:0.2', (0, -0.218, 1.535), (0.035, 0.035, 0.035), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_frown'], segs=24, cut=lambda c: c.z < -0.004)
         make('sphere', (0, -0.212, 1.555), (0.056, 0.02, 0.04), mat=mouthm, parent=J['m_open'], segs=20)
@@ -346,6 +369,14 @@ class Ator:
         for d in self.segs:
             if d['f0'] <= f < d['f1']:
                 g = f - d['f0']; d['_w'] = self.peso(f) if self.peso else 0.0
+                if d.get('autostep') and callable(d['at']):   # fase da passada = distancia andada / tamanho da passada
+                    cache = d.setdefault('_dist', {}); per, L = d['autostep']
+                    if f not in cache:
+                        fs = d['f0']; acc = 0.0; pv = d['at'](fs)
+                        for ff in range(fs, f + 1):
+                            if ff in cache: acc = cache[ff]; pv = d['at'](ff); continue
+                            q = d['at'](ff); acc += math.hypot(q[0] - pv[0], q[1] - pv[1]); pv = q; cache[ff] = acc
+                    d['_gs'] = cache[f] / L * per
                 p = d['act'](g, f, d)
                 if d['_w'] > 0: p = heavy(p, d, d['_w'], g, f)
                 at = d['at'](f) if callable(d['at']) else d['at']
@@ -372,7 +403,7 @@ class Ator:
 
     def bake(self, seed=1):
         J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; GZ = []; RL = []; RZ = []; RX = []; RY = []; SC = []
-        EYE = []; PUP = []; BR = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o')}; SEGID = []
+        EYE = []; PUP = []; BR = []; LID = []; MW = []; PS = []; MK = []; HS = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o', 'grin')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
         hidden = []; BL = None; lastex = None; lastev = None; evx = None; evv = None; evt_prev = None; acc_f = -999
@@ -402,6 +433,9 @@ class Ator:
             mv_ = sum(abs(raw[j][i] - prev_raw[j][i]) for j in JOINTS for i in range(3)) if prev_raw is not None else 0.0
             prev_raw = raw; still_s += ((1.0 - min(1.0, mv_ / 0.12)) - still_s) * 0.08
             if d.get('life', True): raw = life_layer(raw, f * lspd, lph, still_s, loco_of(d, raw))
+            # fisica: o corpo apoia no pe mais baixo (nao flutua nem afunda no chao); so' o pulo (dz > 0) tira do chao
+            if d.get('ground', True) and abs(p.get('rx', 0)) < 1e-3 and abs(p.get('ry', 0)) < 1e-3 and max(abs(raw['hipL'][0]), abs(raw['hipR'][0])) < 1.1:
+                p = dict(p); p['dz'] = max(p.get('dz', 0.0), 0.0) - fk_lowz(raw) * d.get('scale', 1.0)
             rl = (at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0))
             rzz = rz + p.get('drz', 0); rxx = p.get('rx', 0); ryy = p.get('ry', 0)
             if newseg:
@@ -427,9 +461,9 @@ class Ator:
                 ev = tuple(a + b_ * w for a, b_ in zip(ev, BL['ev']))
             lastev = ev
             # expressao com mola: chega, passa um pouco e assenta (rosto vivo, nao troca seca)
-            if not contig or evx is None: evx = list(ev); evv = [0.0] * 8; evt_prev = ev
+            if not contig or evx is None: evx = list(ev); evv = [0.0] * len(ev); evt_prev = ev
             else:
-                for i in range(8): evv[i] += 0.16 * (ev[i] - evx[i]) - 0.42 * evv[i]; evx[i] += evv[i]
+                for i in range(len(ev)): evv[i] += 0.16 * (ev[i] - evx[i]) - 0.42 * evv[i]; evx[i] += evv[i]
                 if sum(abs(a - b_) for a, b_ in zip(ev, evt_prev)) > 0.25: acc_f = f   # mudou de emocao: gesto de cabeca
                 evt_prev = ev
             n1 = math.sin(f / 23.0 + ph[0]) + 0.5 * math.sin(f / 9.0 + ph[1]); n2 = math.sin(f / 31.0 + ph[2]) + 0.4 * math.sin(f / 11.0 + ph[3])
@@ -446,7 +480,9 @@ class Ator:
             hd[0] += 0.05 * flap * math.sin(f / 4.0); hd[2] += 0.025 * n2
             R['head'][-1] = tuple(hd)
             GZ.append(at[2]); RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
-            bt, bh, eo, pz, sm, frn, op, oo = ev
+            if ev[9] > 0.1: ev[9] += 0.06 * n3
+            bt, bh, eo, pz, sm, frn, op, oo, lt, ll, gr, ps_, mk = ev
+            bt *= 1.35; bh *= 1.5
             exname = d['expr'] if isinstance(d['expr'], str) else None
             if newseg and lastex is not None and exname != lastex: blinks.append(f + 2)   # pisca ao mudar de emocao
             lastex = exname
@@ -454,9 +490,15 @@ class Ator:
             for bb in blinks:
                 if abs(f - bb) <= 3: b = min(b, abs(f - bb) / 3.0)
             sc_ = saccade(f)
-            EYE.append(max(0.05, eo * b)); PUP.append((look[0] + sc_[0], look[1] + pz + sc_[1])); BR.append((bt, bh - 0.004 * (1 - b)))
-            op2 = max(op, flap)
-            MO['smile'].append(sm * (1 - min(1, op2 * 1.5))); MO['frown'].append(frn * (1 - min(1, op2 * 1.5))); MO['open'].append(op2); MO['o'].append(oo)
+            EYE.append(1.0 + 0.8 * max(0.0, eo - 1.0)); PUP.append((look[0] + sc_[0], look[1] + pz + sc_[1])); BR.append((bt - 0.15 * lt, bh - 0.006 * (1 - b) - 0.004 * max(0, -lt)))
+            cov = 2.0 * (1.0 - max(0.0, min(1.0, eo)) * b)          # palpebra de cima: 0 aberta .. 2 fechada (pisca com a palpebra)
+            LID.append((cov, lt, max(0.0, ll) * (0.4 + 0.6 * b) + 0.5 * (1 - b)))
+            PS.append(max(0.4, ps_)); MK.append(mk)
+            ga2 = f - acc_f; HS.append(0.07 * math.sin(ga2 / 2.6) * math.exp(-ga2 / 6.0) if 0 <= ga2 < 30 else 0.0)   # cabeca estica e assenta ao mudar de emocao
+            op2 = max(op, flap) * (1 - min(1.0, gr * 1.2)); gr2 = max(gr, 0.0) * (0.85 + 0.25 * flap)
+            MW.append(0.75 + 0.35 * (0.5 + 0.5 * _nz(f, ph[3] + 1.0, 5.3, 2.9, 1.7)) if flap > 0.05 else 1.0)   # labios mudam de largura ao falar
+            sup = 1 - min(1, op2 * 1.5 + gr2 * 2)
+            MO['smile'].append(sm * sup); MO['frown'].append(frn * sup); MO['open'].append(op2); MO['o'].append(oo * (1 - min(1, gr2 * 2))); MO['grin'].append(gr2)
         # escondido: chaves em degrau na fronteira
         hid = set(hidden)
         hk = [f for f in hidden if (f - 1 not in hid) or (f + 1 not in hid)]
@@ -473,17 +515,36 @@ class Ator:
         key(J['root'], 'rotation_euler', 1, series(lambda k: RY[k], 0.0))
         for i in range(3): key(J['root'], 'scale', i, series(lambda k: SC[k], 1.0))
         for s, X in (('L', 1), ('R', -1)):
-            key(J['eye' + s], 'scale', 2, series(lambda k: EYE[k], 1.0))
+            for i in range(3): key(J['eye' + s], 'scale', i, series(lambda k: EYE[k], 1.0))
             b0 = J['pup' + s].location.copy()
             key(J['pup' + s], 'location', 0, series(lambda k: b0.x + PUP[k][0], b0.x))
             key(J['pup' + s], 'location', 2, series(lambda k: b0.z + PUP[k][1], b0.z))
             bb = J['brow' + s].location.copy()
             key(J['brow' + s], 'rotation_euler', 1, series(lambda k, X=X: BR[k][0] * X, 0.0))
             key(J['brow' + s], 'location', 2, series(lambda k: bb.z + BR[k][1], bb.z))
+        HL = 0.084
+        for s, X in (('L', 1), ('R', -1)):
+            key(J['pup' + s], 'scale', 0, series(lambda k: PS[k], 1.0)); key(J['pup' + s], 'scale', 2, series(lambda k: PS[k], 1.0))
+            key(J['lidU' + s], 'scale', 2, series(lambda k: max(0.001, LID[k][0]), 0.001))
+            key(J['lidU' + s], 'rotation_euler', 1, series(lambda k, X=X: 0.45 * LID[k][1] * X * min(1.0, LID[k][0] * 2.5), 0.0))
+            key(J['lidD' + s], 'scale', 2, series(lambda k: max(0.001, LID[k][2]), 0.001))
+            lb = J['lash' + s].location.copy()
+            def _lh(k): return min(2 * HL, LID[k][0] * HL)
+            def _lw(k): u = (HL - _lh(k)) / HL; return math.sqrt(max(0.0, 1 - u * u))
+            key(J['lash' + s], 'location', 2, series(lambda k: lb.z - _lh(k), lb.z))
+            key(J['lash' + s], 'location', 1, series(lambda k: lb.y - 0.034 * _lw(k), lb.y))
+            key(J['lash' + s], 'scale', 0, series(lambda k: max(0.001, _lw(k)) if LID[k][0] > 0.08 else 0.001, 0.001))
+            key(J['lash' + s], 'rotation_euler', 1, series(lambda k, X=X: 0.45 * LID[k][1] * X * min(1.0, LID[k][0] * 2.5), 0.0))
+        key(J['mouth'], 'rotation_euler', 1, series(lambda k: 0.28 * MK[k], 0.0))
+        mb = J['mouth'].location.copy(); key(J['mouth'], 'location', 0, series(lambda k: mb.x + 0.018 * MK[k], mb.x))
+        for i in range(3): key(J['head'], 'scale', i, series(lambda k, i=i: 1 + HS[k] if i == 2 else 1 - 0.5 * HS[k], 1.0))
         for k_, arr in MO.items():
             e = J['m_' + k_]
+            if k_ == 'grin':
+                for i in (0, 1): key(e, 'scale', i, series(lambda k: max(0.001, min(1, arr[k] * 2.5) * (0.85 + 0.15 * arr[k])), 0.001))
+                key(e, 'scale', 2, series(lambda k: max(0.001, arr[k]), 0.001)); continue
             if k_ == 'open':
-                for i in (0, 1): key(e, 'scale', i, series(lambda k: min(1, arr[k] * 3), 0.0))
+                key(e, 'scale', 0, series(lambda k: min(1, arr[k] * 3) * MW[k], 0.0)); key(e, 'scale', 1, series(lambda k: min(1, arr[k] * 3), 0.0))
                 key(e, 'scale', 2, series(lambda k: arr[k], 0.0))
                 b0 = e.location.copy(); key(e, 'location', 2, series(lambda k: b0.z - 0.012 * arr[k], b0.z))
             else:
@@ -523,7 +584,7 @@ def walk_pose(f, period=26, amp=0.35):
     p = run_pose(f, period, amp, 0.04, 0.6); ph = 2 * math.pi * f / period; sn = math.sin(ph)
     p['elL'][0] = -0.25 - 0.35 * max(0.0, sn); p['elR'][0] = -0.25 - 0.35 * max(0.0, -sn)   # cotovelo dobra quando o braco vai a frente
     p['knL'][0] *= 0.6; p['knR'][0] *= 0.6
-    p['dz'] = 0.028 * (1 - abs(math.cos(ph)))                     # sobe no meio do passo, desce no apoio
+    p['dz'] = 0.008 * (1 - abs(math.cos(ph)))                     # o sobe-desce vem da perna (contato com o chao)
     p['hips'][2] = -0.14 * sn * amp / 0.35; p['spine'][2] = 0.16 * sn * amp / 0.35   # quadril e ombro torcem ao contrario
     p['hips'][1] = 0.05 * math.cos(ph)                            # quadril cai para o lado da perna livre
     p['anL'][0] = 0.25 * max(0, math.cos(ph)) - 0.15 * max(0, -math.cos(ph)); p['anR'][0] = 0.25 * max(0, -math.cos(ph)) - 0.15 * max(0, math.cos(ph))
@@ -552,6 +613,18 @@ def _nz(f, ph, a, b, c):
 def loco_of(d, raw):
     nm = getattr(d.get('act'), '__name__', '')
     return 'run' in nm or 'walk' in nm or ('per' in d and abs(raw['hipL'][0]) > 0.05)
+_FKP = {'hips': (0, 0, 0.92), 'hipL': (0.1, 0, 0.86), 'knL': (0.1, 0, 0.48), 'anL': (0.1, 0, 0.09),
+        'hipR': (-0.1, 0, 0.86), 'knR': (-0.1, 0, 0.48), 'anR': (-0.1, 0, 0.09)}
+def _fkm(j, r):
+    pv = Vector(_FKP[j]); return Matrix.Translation(pv) @ Euler(r, 'XYZ').to_matrix().to_4x4() @ Matrix.Translation(-pv)
+def fk_lowz(raw):
+    """altura do ponto mais baixo dos pes (sola: calcanhar e ponta) com o corpo na posicao de descanso -> 0 = pe no chao"""
+    H = _fkm('hips', raw['hips']); lo = 9.0
+    for sd, X in (('L', 1), ('R', -1)):
+        M = H @ _fkm('hip' + sd, raw['hip' + sd]) @ _fkm('kn' + sd, raw['kn' + sd]) @ _fkm('an' + sd, raw['an' + sd])
+        for q in ((0.1 * X, 0.04, 0.0), (0.1 * X, -0.17, 0.006), (0.1 * X, -0.06, 0.0)):
+            lo = min(lo, (M @ Vector(q)).z)
+    return lo
 def life_layer(raw, f, ph, still, loco):
     """vida em cima de qualquer acao: forte quando o personagem esta parado, suave quando ja' se mexe"""
     A = 0.3 + 0.7 * still
@@ -609,7 +682,7 @@ def A_arms_open(g, f, d):
     p = idle(base(), f); k = ss(0, 12, g)
     p['shL'][1] = -1.35 * k; p['shR'][1] = 1.35 * k; p['shL'][0] = p['shR'][0] = -0.3 * k; p['elL'][0] = p['elR'][0] = -0.2
     p['spine'][0] = -0.15 * k; p['head'][0] = -0.2 * k; p['dz'] = 0.03 * abs(math.sin(f / 5)) * k; return p
-def A_run(g, f, d): return run_pose(g + d.get('ph', 0), d.get('per', 12), d.get('amp', 0.9), d.get('lean', 0.35), d.get('pump', 1.0))
+def A_run(g, f, d): return run_pose(d.get('_gs', g) + d.get('ph', 0), d.get('per', 12), d.get('amp', 0.9), d.get('lean', 0.35), d.get('pump', 1.0))
 def A_walk(g, f, d): return walk_pose(g + d.get('ph', 0), d.get('per', 26))
 def A_tired(g, f, d):
     p = base(); p['spine'][0] = 0.75 + 0.05 * math.sin(f * 0.5); p['head'][0] = -0.5
@@ -974,6 +1047,14 @@ def crowd_figure_mesh(name, variant):
             ang = -2.5 * sx; c, s = math.cos(ang), math.sin(ang)
             nx = rel.x * c - rel.z * s; nz = rel.x * s + rel.z * c
             up.data[i].co = sh + Vector((nx, rel.y, nz))
+    cl = o.shape_key_add(name='clap'); wv = o.shape_key_add(name='wave')
+    for i, v in enumerate(me.vertices):
+        x, y, z = v.co
+        if abs(x) > 0.15 and z > 0.18 and z < 0.62:
+            sx = 1 if x > 0 else -1; sh = Vector((0.19 * sx, 0, 0.56)); rel = Vector((x, y, z)) - sh
+            r1 = Matrix.Rotation(-1.75, 3, 'X'); r2 = Matrix.Rotation(-0.62 * sx, 3, 'Z')   # bracos a frente, maos se encontram (palmas)
+            cl.data[i].co = sh + r2 @ (r1 @ rel)
+            if sx > 0: wv.data[i].co = sh + Matrix.Rotation(-2.75, 3, 'Y') @ rel           # um braco la' em cima (aceno / punho)
     tmp.free()
     return o
 
@@ -1085,7 +1166,7 @@ def sky_dome(center, R, top, bottom, name='sky', stars=False):
     Lk.new(em.outputs[0], ou.inputs[0]); o.data.materials.append(m); o.data.flip_normals()
     return o, em
 
-def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.95, seed=11, ngroups=4):
+def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.95, seed=11, ngroups=4, rows_per=1, fill=0.9, z0=None):
     """torcida em POUCOS objetos (1 por grupo): mesma aparencia, render rapido. Shape keys: 'up' (bracos), 'turn' (cabeca vira)."""
     r = random.Random(seed)
     pal = [toon('csh%d' % i, c, shade=0.7) for i, c in enumerate(CROWD_SHIRTS)]
@@ -1100,30 +1181,32 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
     BT_ = []
     for b in bodies:
         me = b.data; kb = me.shape_keys.key_blocks
-        BT_.append(([tuple(v.co) for v in kb['Basis'].data], [tuple(v.co) for v in kb['up'].data], [(list(p.vertices), p.material_index) for p in me.polygons]))
+        BT_.append(([tuple(v.co) for v in kb['Basis'].data], {k: [tuple(v.co) for v in kb[k].data] for k in ('up', 'clap', 'wave')}, [(list(p.vertices), p.material_index) for p in me.polygons]))
         b.location = HIDE
     HT_ = [([tuple(v.co) for v in h.vertices], [(list(p.vertices), p.material_index) for p in h.polygons]) for h in heads]
-    G = [dict(V=[], U=[], T=[], F=[], M=[]) for _ in range(ngroups)]
+    G = [dict(V=[], U=[], C=[], W=[], T=[], F=[], M=[]) for _ in range(ngroups)]
     rot = 0.0 if side > 0 else math.pi; c_, s_ = math.cos(rot), math.sin(rot)
     def tr(p, ox, oy, oz, sc):
         x, y, z = p[0] * sc, p[1] * sc, p[2] * sc; return (x * c_ - y * s_ + ox, x * s_ + y * c_ + oy, z + oz)
     turn = 1.25 * (1 if side > 0 else -1)
-    for t in range(ntier):
-        y = (y_first + t * ytier) * side; z = ztier * (t + 1); x = x0 + r.uniform(0, 0.4)
+    rows = [(t, ro) for t in range(ntier) for ro in range(rows_per)]
+    for t, ro in rows:
+        y = (y_first + t * ytier + ro * ytier / rows_per) * side; z = z0 + ztier * t if z0 is not None else ztier * (t + 1); x = x0 + r.uniform(0, 0.4) + ro * spacing * 0.5
         while x < x1:
-            if r.random() < 0.9:
+            if r.random() < fill:
                 g = G[r.randrange(ngroups)]; v = r.randrange(4); sc = r.uniform(0.92, 1.15)
                 ox, oy = x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1)
                 ms = {0: iS + r.randrange(len(pal)), 1: iK + r.randrange(len(skins)), 2: iH + r.randrange(len(hairs)), 3: iP + r.randrange(len(pants))}
                 bv, bu, bf = BT_[v]; n0 = len(g['V'])
-                for p, q in zip(bv, bu):
-                    P = tr(p, ox, oy, z, sc); g['V'].append(P); g['U'].append(tr(q, ox, oy, z, sc)); g['T'].append(P)
+                for vi_, p in enumerate(bv):
+                    P = tr(p, ox, oy, z, sc); g['V'].append(P); g['T'].append(P)
+                    g['U'].append(tr(bu['up'][vi_], ox, oy, z, sc)); g['C'].append(tr(bu['clap'][vi_], ox, oy, z, sc)); g['W'].append(tr(bu['wave'][vi_], ox, oy, z, sc))
                 for vi, mi in bf: g['F'].append([n0 + i for i in vi]); g['M'].append(ms.get(mi, ms[0]))
                 hv, hf = HT_[r.randrange(3)]; n0 = len(g['V']); hz = 0.6
                 hm = {0: ms[1], 1: ms[1], 2: iH + r.randrange(len(hairs)), 3: iI, 4: iI, 5: iW}
                 ct, st = math.cos(turn), math.sin(turn)
                 for p in hv:
-                    P = tr((p[0], p[1], p[2] + hz), ox, oy, z, sc); g['V'].append(P); g['U'].append(P)
+                    P = tr((p[0], p[1], p[2] + hz), ox, oy, z, sc); g['V'].append(P); g['U'].append(P); g['C'].append(P); g['W'].append(P)
                     q = (p[0] * ct - p[1] * st, p[0] * st + p[1] * ct, p[2] + hz); g['T'].append(tr(q, ox, oy, z, sc))
                 for vi, mi in hf: g['F'].append([n0 + i for i in vi]); g['M'].append(hm.get(mi, ms[1]))
             x += spacing * r.uniform(0.9, 1.15)
@@ -1135,14 +1218,34 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
         o = bpy.data.objects.new('crowd%d_%d' % (seed, gi), me); COL.objects.link(o)
         o.shape_key_add(name='Basis'); ku = o.shape_key_add(name='up'); kt = o.shape_key_add(name='turn')
         ku.data.foreach_set('co', [c for p in g['U'] for c in p]); kt.data.foreach_set('co', [c for p in g['T'] for c in p])
+        kc = o.shape_key_add(name='clap'); kw = o.shape_key_add(name='wave')
+        kc.data.foreach_set('co', [c for p in g['C'] for c in p]); kw.data.foreach_set('co', [c for p in g['W'] for c in p])
         objs.append(o)
     return objs
 
-def animate_crowd(objs, inten, turn_pairs, nf, seed=0):
-    """bob (pulo), bracos ('up') por grupo com fase propria; cabeca ('turn') segue turn_pairs [(f, 0..1)]"""
+def animate_crowd(objs, inten, turn_pairs, nf, seed=0, floor=0.0):
+    """torcida viva: cada grupo alterna (com transicao) socar o ar pulando, bater palma e acenar; intensidade nunca abaixo de floor"""
+    r = random.Random(seed * 31 + 7)
     for gi, o in enumerate(objs):
-        ph = gi * 1.7 + seed
-        key(o, 'location', 2, [(f, 0.015 * math.sin(f / 9 + ph) + 0.16 * inten(f) * abs(math.sin(f / 4.5 + ph))) for f in range(0, nf, 2)])
+        ph = gi * 1.7 + seed; plan = []; t = -r.randint(0, 60)
+        while t < nf:
+            n = r.randint(45, 120); plan.append((t, t + n, r.choice(('pump', 'clap', 'clap', 'wave', 'pump')))); t += n
+        def wmode(f, m):
+            w = 0.0
+            for a_, b_, mm in plan:
+                if mm == m and a_ - 8 <= f <= b_ + 8: w = max(w, ss(a_ - 8, a_ + 8, f) * (1 - ss(b_ - 8, b_ + 8, f)))
+            return w
+        UP, CL, WV, BZ = [], [], [], []
+        for f in range(0, nf, 2):
+            I = max(floor, inten(f)); big = ss(0.75, 0.95, inten(f))
+            wp, wc, ww = wmode(f, 'pump'), wmode(f, 'clap'), wmode(f, 'wave')
+            wp = wp + (1 - wp) * big; wc *= 1 - big; ww *= 1 - big; sm = max(1e-6, wp + wc + ww); wp, wc, ww = wp / sm, wc / sm, ww / sm
+            pump = abs(math.sin(f / 4.6 + ph)); clap = 0.5 + 0.5 * math.sin(f * 0.75 + ph); wave = 0.5 + 0.5 * math.sin(f / 3.8 + ph)
+            UP.append((f, min(1, I * wp * (0.55 + 0.45 * pump))))
+            CL.append((f, min(1, I * wc * (0.72 + 0.28 * clap) * 1.15)))
+            WV.append((f, min(1, I * ww * (0.6 + 0.4 * wave) * 1.2)))
+            BZ.append((f, 0.012 * math.sin(f / 9 + ph) + I * (wp * (0.05 + 0.15 * big) * pump + wc * 0.025 * clap + ww * 0.02 * wave)))
+        key(o, 'location', 2, BZ)
         sk = o.data.shape_keys
-        key(sk, 'key_blocks["up"].value', 0, [(f, min(1, inten(f) * (0.6 + 0.4 * abs(math.sin(f / 6 + ph))))) for f in range(0, nf, 2)])
+        key(sk, 'key_blocks["up"].value', 0, UP); key(sk, 'key_blocks["clap"].value', 0, CL); key(sk, 'key_blocks["wave"].value', 0, WV)
         key(sk, 'key_blocks["turn"].value', 0, turn_pairs)

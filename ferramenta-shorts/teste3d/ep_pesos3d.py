@@ -97,7 +97,7 @@ def inten(f):
     for a_, b_, k_ in cheer_list(): v = max(v, k_ * ss(a_, a_ + 10, f) * (1 - ss(b_ - 10, b_, f)))
     return v
 for sd, sdd in ((1, 11), (-1, 12)):
-    M.animate_crowd(M.build_crowd_merged(-48, 56, 15.6, 1.6, 0.9, 6, side=sd, spacing=0.95, seed=sdd), inten, tp, NF, seed=sdd)
+    M.animate_crowd(M.build_crowd_merged(-34, 60, 15.35, 1.6, 0.9, 6, side=sd, spacing=0.68, seed=sdd, ngroups=8, rows_per=2, fill=0.97, z0=1.0), inten, tp, NF, seed=sdd, floor=0.6)
 
 
 MARK('# ======================================')
@@ -322,8 +322,8 @@ def act_walkstop(t0, t1, per=24):
 deg = math.radians
 # --- b0: o heroi anda e cada passo racha a pista; Rafa desconfia
 b = 0; a0, a1 = F[b]
-VT.seg(a0, a1, lambda g, f, d: M.walk_pose(g, 30) if g < 100 else M.A_idle(g, f, d), at=lambda f, a0=a0: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f)),
-       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0), face='cam', off=-55, per=30)
+VT.seg(a0, a1, lambda g, f, d: M.walk_pose(d.get('_gs', g), 30) if g < 100 else M.A_idle(g, f, d), at=lambda f, a0=a0: lerpv((-3.2, -0.4, 0), (0.0, -0.4, 0), ss(a0, a0 + 100, f)),
+       rz=deg(90), expr=[(0, 'smug')], look=(0.0, 0), face='cam', off=-55, per=30, autostep=(30, 1.15))
 RF.seg(a0, a1, M.A_cross, at=(1.6, 1.4, 0), expr='serious', face=lambda f: rootp(VT, f), look=(0.0, 0))
 STEPS0 = [a0 + 15 + 15 * k for k in range(6)]
 # --- b1: argolas aparecem (raio-x) com 125 KG
@@ -342,8 +342,8 @@ VT.seg(a0, a1, heavy_show, at=(0.0, -0.4, 0), rz=deg(0), expr=[(0, 'proud'), (28
 b = 2; a0, a1 = F[b]
 def runner(x0, vx, y):
     return lambda f: (x0 + vx * (f - F[2][0]) / 30.0, y, 0)
-VT.seg(a0, a1, M.A_run, at=runner(-4, 5.0, -0.6), rz=deg(90), expr='panting', per=16, amp=0.6, lean=0.22)
-RF.seg(a0, a1, M.A_run, at=runner(-4, 6.6, 1.0), rz=deg(90), expr='grin', per=11, amp=1.0, lean=0.35)
+VT.seg(a0, a1, M.A_run, at=runner(-4, 5.0, -0.6), rz=deg(90), expr='panting', per=16, amp=0.6, lean=0.22, autostep=(16, 2.66))
+RF.seg(a0, a1, M.A_run, at=runner(-4, 6.6, 1.0), rz=deg(90), expr='grin', per=11, amp=1.0, lean=0.35, autostep=(11, 3.96))
 # --- b3: heroi sentado no banco, Rafa aponta
 b = 3; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_sit, at=(14.0, -5.75, 0.02), rz=deg(180), expr='sad', look=(0.0, -0.008))
@@ -386,7 +386,7 @@ AV.seg(a0, a1, M.A_cross, at=(FX0 - 0.2, -1.0, 0), expr='proud', face=(FX0 - 1.4
 # --- b14: corrida de 19 s (pesado)
 b = 14; a0, a1 = F[b]
 def run14(f): t = (f - F[14][0]) / 30.0; return (2 + 3.2 * t, -0.6, 0)
-VT.seg(a0, a1, M.A_run, at=run14, rz=deg(90), expr='strain', per=18, amp=0.55, lean=0.18)
+VT.seg(a0, a1, M.A_run, at=run14, rz=deg(90), expr='strain', per=18, amp=0.55, lean=0.18, autostep=(18, 2.46))
 RF.seg(a0, a1, M.A_cross, at=(21.5, 1.6, 0), expr='grin', face=lambda f: rootp(VT, f), tocam=0.35)
 # --- b15: chega cansado, Rafa ri apontando
 b = 15; a0, a1 = F[b]
