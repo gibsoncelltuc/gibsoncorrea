@@ -304,7 +304,7 @@ T_X = [text3d(s, (EB[0], -0.6, 1.7), 0.32, '#ffd23a') for s in ('1 VOLTA', '2 VO
 def rope_obj(name, r=0.03):
     o = make('cylcap', (0, 0, 0), (r, r, 0.5), mat=ROPE_M, ol=0.006, segs=8, name=name)
     o.data.transform(M.Matrix.Translation((0, 0, 0.5))); return o
-NRS = 12   # corda = corrente de 12 pedacos: faz curva, apoia e desvia (nunca reta atravessando objeto)
+NRS = 18   # corda = corrente de 12 pedacos: faz curva, apoia e desvia (nunca reta atravessando objeto)
 def rope_chain(name, r=0.03):
     return [rope_obj('%s_%02d' % (name, k), r) for k in range(NRS)]
 ROPE1 = rope_chain('rope1'); ROPE2 = rope_chain('rope2'); EROPE1 = rope_chain('erope1', 0.05); EROPE2 = rope_chain('erope2', 0.05)
