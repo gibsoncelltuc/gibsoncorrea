@@ -923,13 +923,13 @@ def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
         out['wr' + sd][0] += 0.12 * _nz(f, ph[4 + o], 23, 11, 5.3) * A
     if not loco:   # postura natural (contrapposto): peso numa perna, a outra solta; troca de lado devagar
         S = math.tanh(2.5 * _nz(f, ph[20], 260, 140, 90) + 0.8 * (1 if ph[21] > 3.14 else -1)); C = 0.6 + 0.4 * still
-        out['hips'][1] += 0.12 * S * C; out['spine'][1] -= 0.1 * S * C; out['head'][1] += 0.08 * S * C
+        out['hips'][1] += 0.12 * S * C; out['spine'][1] -= 0.145 * S * C; out['head'][1] += 0.08 * S * C
         out['hips'][2] += 0.1 * S * C; out['spine'][2] -= 0.07 * S * C
         fk = 'knR' if S > 0 else 'knL'; fh = 'hipR' if S > 0 else 'hipL'; fa = 'anR' if S > 0 else 'anL'
         out[fk][0] += 0.42 * abs(S) * C; out[fh][0] -= 0.14 * abs(S) * C; out[fa][0] -= 0.12 * abs(S) * C
         out['shL'][1] -= 0.03 * S * C; out['shR'][1] -= 0.03 * S * C
         ws = _nz(f, ph[11], 71, 33, 15)                                    # peso passa de uma perna para outra
-        out['hips'][1] += 0.04 * ws * A; out['spine'][1] -= 0.035 * ws * A
+        out['hips'][1] += 0.04 * ws * A; out['spine'][1] -= 0.05 * ws * A
         out['knL'][0] += 0.07 * max(0, ws) * A; out['knR'][0] += 0.07 * max(0, -ws) * A
         out['hips'][2] += 0.05 * _nz(f, ph[12], 61, 27, 12) * A
     out['spine'][2] += 0.06 * _nz(f, ph[13], 53, 23, 10) * A

@@ -76,6 +76,7 @@ def run(actors, NF, beats, out, step=2, HIDE=None):
 import re
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
+FX2 = re.compile(r'^(ember|blob|cube_|cone_|sphere_|cyl|ico|torus_fx|part)', re.I)
 FXRX = re.compile(r'(rain|chuva|puff|dust|poeira|spark|faisca|confet|debris|caco|crack|racha|smoke|fuma|splash|gota|drop|ring_fx|shock|onda_fx|glow|halo|txt|text|label|seta|arrow|xray|ghost|trail|rastro|bolha|bubble|star|estrela|sky|ceu|water|agua|sea|mar|wave|crowd|torcida|cloud|nuvem|fog|light|lamp|sun|hud|flash|beam)', re.I)
 SEGS = [('hips', 'neck', 0.15, 'tronco'), ('hipL', 'knL', 0.08, 'coxa'), ('hipR', 'knR', 0.08, 'coxa'), ('knL', 'anL', 0.06, 'canela'), ('knR', 'anR', 0.06, 'canela'),
         ('shL', 'elL', 0.06, 'braco'), ('shR', 'elR', 0.06, 'braco'), ('elL', 'wrL', 0.05, 'antebraco'), ('elR', 'wrR', 0.05, 'antebraco')]
@@ -107,6 +108,7 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
     dyn, stat = [], []
     for o in bpy.data.objects:
         if o.type not in ('MESH', 'CURVE') or o.name in actset or FXRX.search(o.name) or o.hide_render: continue
+        if FX2.search(o.name) and _anim(o): continue
         (dyn if _anim(o) else stat).append(o)
     print('COLISAO dinamicos:', len(dyn), sorted(o.name for o in dyn)[:60])
     dg = bpy.context.evaluated_depsgraph_get()
