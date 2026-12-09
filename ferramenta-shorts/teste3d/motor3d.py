@@ -1201,7 +1201,7 @@ def rain(cam, frames, n=140, seed=3):
             S.append((fr[-1] + 1, 0.0))
         for i_ in range(3): key(o, 'location', i_, L[i_])
         for i_ in range(3): key(o, 'scale', i_, S, 'CONSTANT')
-        objs.append(o)
+        o['cg'] = gi // nch; objs.append(o)
     return objs
 
 def crack_mesh(name, seed, R=1.0):
@@ -1247,9 +1247,9 @@ def crowd_figure_mesh(name, variant):
         for fc in {fc for v in r['verts'] for fc in v.link_faces}: fc.material_index = mi; fc.smooth = True
         return r['verts']
     body = add_sphere((0, 0, 0.42), (0.17, 0.13, 0.22), 0)
-    add_sphere((0.07, 0, 0.12), (0.06, 0.06, 0.14), 3, 8); add_sphere((-0.07, 0, 0.12), (0.06, 0.06, 0.14), 3, 8)
-    armL = add_sphere((0.2, 0, 0.42), (0.045, 0.045, 0.16), 0, 8); armR = add_sphere((-0.2, 0, 0.42), (0.045, 0.045, 0.16), 0, 8)
-    hL = add_sphere((0.21, -0.01, 0.25), (0.045, 0.045, 0.045), 1, 8); hR = add_sphere((-0.21, -0.01, 0.25), (0.045, 0.045, 0.045), 1, 8)
+    add_sphere((0.07, 0, 0.12), (0.06, 0.06, 0.14), 3, 6); add_sphere((-0.07, 0, 0.12), (0.06, 0.06, 0.14), 3, 6)
+    armL = add_sphere((0.2, 0, 0.42), (0.045, 0.045, 0.16), 0, 6); armR = add_sphere((-0.2, 0, 0.42), (0.045, 0.045, 0.16), 0, 6)
+    hL = add_sphere((0.21, -0.01, 0.25), (0.045, 0.045, 0.045), 1, 6); hR = add_sphere((-0.21, -0.01, 0.25), (0.045, 0.045, 0.045), 1, 6)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     # shape key: bracos para cima (gira em torno do ombro)
     ids = {}
@@ -1285,15 +1285,15 @@ def crowd_head_mesh(name, hairstyle):
             v.co = Vector((v.co.x * s[0] + c[0], v.co.y * s[1] + c[1], v.co.z * s[2] + c[2]))
         for fc in {fc for v in r['verts'] for fc in v.link_faces}: fc.material_index = mi; fc.smooth = True
         if dele: bmesh.ops.delete(bm, geom=dele, context='VERTS')
-    add_sphere((0, 0, 0.16), (0.15, 0.14, 0.145), 1, 14)
-    if hairstyle == 0: add_sphere((0, 0.01, 0.175), (0.158, 0.152, 0.15), 2, 14, cut=lambda c: (c.z < 0.25 and c.y < -0.2) or c.z < -0.3)
+    add_sphere((0, 0, 0.16), (0.15, 0.14, 0.145), 1, 12)
+    if hairstyle == 0: add_sphere((0, 0.01, 0.175), (0.158, 0.152, 0.15), 2, 12, cut=lambda c: (c.z < 0.25 and c.y < -0.2) or c.z < -0.3)
     elif hairstyle == 1:
-        add_sphere((0, 0.01, 0.175), (0.158, 0.152, 0.15), 2, 14, cut=lambda c: (c.z < 0.35 and c.y < -0.1) or c.z < -0.5)
+        add_sphere((0, 0.01, 0.175), (0.158, 0.152, 0.15), 2, 12, cut=lambda c: (c.z < 0.35 and c.y < -0.1) or c.z < -0.5)
         add_sphere((0, 0.12, 0.08), (0.11, 0.06, 0.12), 2, 10)
-    else: add_sphere((0, 0.015, 0.2), (0.16, 0.155, 0.13), 2, 14, cut=lambda c: (c.z < 0.45 and c.y < 0.0) or c.z < -0.2)
+    else: add_sphere((0, 0.015, 0.2), (0.16, 0.155, 0.13), 2, 12, cut=lambda c: (c.z < 0.45 and c.y < 0.0) or c.z < -0.2)
     for X in (1, -1):
-        add_sphere((0.05 * X, -0.13, 0.18), (0.025, 0.012, 0.032), 4, 8)
-        add_sphere((0.05 * X - 0.008 * X, -0.141, 0.19), (0.008, 0.004, 0.009), 5, 6)
+        add_sphere((0.05 * X, -0.13, 0.18), (0.025, 0.012, 0.032), 4, 6)
+        add_sphere((0.05 * X - 0.008 * X, -0.141, 0.19), (0.008, 0.004, 0.009), 5, 5)
     add_sphere((0, -0.135, 0.11), (0.03, 0.01, 0.014), 4, 8)
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     return me
@@ -1401,7 +1401,8 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
         BT_.append(([tuple(v.co) for v in kb['Basis'].data], {k: [tuple(v.co) for v in kb[k].data] for k in ('up', 'clap', 'wave')}, [(list(p.vertices), p.material_index) for p in me.polygons]))
         b.location = HIDE
     HT_ = [([tuple(v.co) for v in h.vertices], [(list(p.vertices), p.material_index) for p in h.polygons]) for h in heads]
-    G = [dict(V=[], U=[], C=[], W=[], T=[], F=[], M=[]) for _ in range(ngroups)]
+    CH = 40.0; nch = max(1, int(math.ceil((x1 - x0) / CH)))   # torcida em blocos de 40 m: o motor so' desenha o bloco que aparece no quadro
+    G = [dict(V=[], U=[], C=[], W=[], T=[], F=[], M=[]) for _ in range(ngroups * nch)]
     rot = 0.0 if side > 0 else math.pi; c_, s_ = math.cos(rot), math.sin(rot)
     def tr(p, ox, oy, oz, sc):
         x, y, z = p[0] * sc, p[1] * sc, p[2] * sc; return (x * c_ - y * s_ + ox, x * s_ + y * c_ + oy, z + oz)
@@ -1411,7 +1412,7 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
         y = (y_first + t * ytier + ro * ytier / rows_per) * side; z = z0 + ztier * t if z0 is not None else ztier * (t + 1); x = x0 + r.uniform(0, 0.4) + ro * spacing * 0.5
         while x < x1:
             if r.random() < fill:
-                g = G[r.randrange(ngroups)]; v = r.randrange(4); sc = r.uniform(0.92, 1.15)
+                g = G[r.randrange(ngroups) * nch + min(nch - 1, int((x - x0) / CH))]; v = r.randrange(4); sc = r.uniform(0.92, 1.15)
                 ox, oy = x + r.uniform(-0.12, 0.12), y + r.uniform(-0.1, 0.1)
                 ms = {0: iS + r.randrange(len(pal)), 1: iK + r.randrange(len(skins)), 2: iH + r.randrange(len(hairs)), 3: iP + r.randrange(len(pants))}
                 bv, bu, bf = BT_[v]; n0 = len(g['V'])
@@ -1429,6 +1430,7 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
             x += spacing * r.uniform(0.9, 1.15)
     objs = []
     for gi, g in enumerate(G):
+        if not g['V']: continue
         me = bpy.data.meshes.new('crowd%d_%d' % (seed, gi)); me.from_pydata(g['V'], [], g['F'])
         for m in MATS_: me.materials.append(m)
         me.polygons.foreach_set('material_index', g['M']); me.polygons.foreach_set('use_smooth', [True] * len(g['F'])); me.update()
@@ -1442,9 +1444,9 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
 
 def animate_crowd(objs, inten, turn_pairs, nf, seed=0, floor=0.0):
     """torcida viva: cada grupo alterna (com transicao) socar o ar pulando, bater palma e acenar; intensidade nunca abaixo de floor"""
-    r = random.Random(seed * 31 + 7)
     for gi, o in enumerate(objs):
-        ph = gi * 1.7 + seed; plan = []; t = -r.randint(0, 60)
+        cg = o.get('cg', gi); r = random.Random(seed * 31 + 7 + cg * 97)   # mesmo grupo = mesmo ritmo em todos os blocos
+        ph = cg * 1.7 + seed; plan = []; t = -r.randint(0, 60)
         while t < nf:
             n = r.randint(45, 120); plan.append((t, t + n, r.choice(('pump', 'clap', 'clap', 'wave', 'pump')))); t += n
         def wmode(f, m):

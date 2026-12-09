@@ -5,13 +5,13 @@ import { GLTFLoader } from './lib/GLTFLoader.js';
 
 const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 540), H = +(P.get('h') || 960);
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: P.get('aa') !== '0', preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-renderer.sortObjects = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-document.body.appendChild(renderer.domElement);
-const scene = new THREE.Scene();
+renderer.sortObjects = true; renderer.shadowMap.enabled = P.get('nosh') !== '1'; renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement); window.R = renderer;
+const scene = new THREE.Scene(); window.S = scene;
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 3000); camera.up.set(0, 0, 1); scene.add(camera);
-const SUN = new THREE.DirectionalLight(0xffffff, 1); SUN.castShadow = true; SUN.shadow.mapSize.set(2048, 2048);
+const SUN = new THREE.DirectionalLight(0xffffff, 1); SUN.castShadow = true; SUN.shadow.mapSize.set(+(P.get('shm') || 2048), +(P.get('shm') || 2048));
 SUN.shadow.bias = -0.0006; SUN.shadow.normalBias = 0.03; scene.add(SUN); scene.add(SUN.target);
 
 const G = {   // uniforms globais (luz, cor da cena)
@@ -329,6 +329,7 @@ window.renderFrame = (f) => {
     else if (cv.k === 'comp') { if (cv.p.includes('gain')) gain[cv.i] = v; else sat = v; }
   }
   for (const name in NODES) { const n = NODES[name]; n.visible = !(Math.abs(n.scale.x) < 1e-4 || Math.abs(n.scale.y) < 1e-4 || Math.abs(n.scale.z) < 1e-4); }
+  if (P.get('nocrowd') === '1') for (const name in NODES) if (name.startsWith('crowd')) NODES[name].visible = false;
   // camera
   tgtPos.copy(NODES[META.tgt].position);
   camera.position.copy(camPos); camera.lookAt(tgtPos); camera.updateMatrixWorld(true);

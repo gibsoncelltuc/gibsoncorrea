@@ -1,0 +1,12 @@
+import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const root = path.dirname(fileURLToPath(import.meta.url));
+const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json' };
+const srv = http.createServer((qq, s) => { const p = path.join(root, decodeURIComponent(qq.url.split('?')[0])); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(s); }).listen(0);
+await new Promise(r => srv.on('listening', r));
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const pg = await br.newPage({ viewport: { width: 540, height: 960 } });
+await pg.goto(`http://localhost:${srv.address().port}/index.html?w=540&h=960&sr=0&d=data/`);
+await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 600000 });
+const r = await pg.evaluate(() => { const L = []; let tot = 0, n = 0; window.S.traverse(o => { if (o.isMesh) { const g = o.geometry; const t = (g.index ? g.index.count : g.attributes.position.count) / 3; tot += t; n++; L.push([o.name, t|0, o.material && o.material.defines && o.material.defines.OUTLINE ? 'OL' : '']); } }); L.sort((a,b)=>b[1]-a[1]); return {tot, n, top: L}; });
+console.log(JSON.stringify(r));
+await br.close(); srv.close();
