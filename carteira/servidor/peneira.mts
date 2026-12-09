@@ -30,6 +30,13 @@ const PENEIRA: Estilo[] = [
   { ...base, id: 'p11', nome: 'Hype recuo raso', desc: 'radar diário: recuo de 3–11% do topo de 15 min com compras voltando; alvo +5%, stop −5%, até 30 min', tipo: 'hype', queda: 0.03, janelaS: 900, notaMin: 0, mcapMin: 0, mcapMax: Infinity, idadeMaxMin: Infinity, tempMin: 'morno', alvo: 0.05, stop: 0.05, tempoS: 1800, ignoraDev: true },
   // 10) controle: comprar qualquer lançamento aprovado logo no começo (mede quanto as outras são melhores que o acaso)
   { ...base, id: 'p12', nome: 'Controle (compra qualquer lançamento)', desc: 'qualquer moeda aprovada com até 20 s de vida; alvo +20%, stop −20%, até 2 min — referência do acaso', tipo: 'cedo', compradores: 1, idadeMaxS: 20, idadeMaxMin: 2, alvo: 0.20, stop: 0.20, tempoS: 120 },
+  // --- as estratégias antigas do robô, com as variáveis ajustadas pelo que os testes mostraram (entraram às 08h30) ---
+  { ...base, id: 'p13', nome: 'Recuo rápido ajustado', desc: 'mesma entrada do Recuo rápido; stop mais curto (−12% em vez de −20%, a perda média era −24%), alvo +15%, até 5 min; não sai só pelo criador', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, alvo: 0.15, stop: 0.12, tempoS: 300, ignoraDev: true },
+  { ...base, id: 'p14', nome: 'Recuo longo com stop móvel', desc: 'mesma entrada do Recuo longo; stop −15%; depois de +20% sai se devolver 12% do pico; até 15 min', tipo: 'recuo', queda: 0.2, alta: 0.3, altaMax: 1, compradores: 10, alvo: 3, stop: 0.15, tempoS: 900, trailAtiva: 0.2, trail: 0.12, ignoraDev: true },
+  { ...base, id: 'p15', nome: 'Nascimento ajustado', desc: 'primeiro minuto, 10+ compradores, +1 SOL líquido em 20 s; alvo +10%, stop −10% (era −20%), até 45 s', tipo: 'cedo', compradores: 10, idadeMaxS: 60, janelaS: 20, idadeMaxMin: 2, fluxoMin: 1, alvo: 0.10, stop: 0.10, tempoS: 45, ignoraDev: true },
+  { ...base, id: 'p16', nome: 'Nascimento evoluído (original, referência)', desc: 'exatamente o Nascimento evoluído de ontem, com 0,1 SOL fixo e sem limite do dia — para comparar com as variações', tipo: 'cedo', compradores: 5, idadeMaxS: 30, janelaS: 20, idadeMaxMin: 2, fluxoMin: 2, baleiaMax: 0.3, alvo: 0.08, stop: 0.30, tempoS: 60, parcial: true },
+  { ...base, id: 'p17', nome: 'Hype original (referência)', desc: 'o Hype de ontem: recuo de 6–14% do topo de 15 min no radar diário; alvo +6%, stop −7%, até 15 min', tipo: 'hype', queda: 0.06, janelaS: 900, notaMin: 0, mcapMin: 0, mcapMax: Infinity, idadeMaxMin: Infinity, tempMin: 'morno', alvo: 0.06, stop: 0.07, tempoS: 900 },
+  { ...base, id: 'p18', nome: 'Momento ajustado', desc: 'força de compra mais cedo (12+ compras e 3+ SOL em 30 s, preço só +5% a +25%); stop −10%; depois de +10% sai se devolver 8%; até 5 min', tipo: 'momento', janelaS: 30, minCompras: 12, minEntradaSol: 3, subidaMin: 0.05, subidaMax: 0.25, mcapMin: 35, alvo: 2, stop: 0.10, tempoS: 300, trailAtiva: 0.10, trail: 0.08, ignoraDev: true },
 ];
 ESTILOS.splice(0, ESTILOS.length, ...PENEIRA);
 
@@ -46,7 +53,7 @@ const motor = new Motor({
 const inicio: number = ant?.inicio || Date.now();
 motor.iniciar();
 
-const taxa = (x: Fechada) => { const p = x.estilo === 'p10' || x.estilo === 'p11' ? 0.008 : 0.0175; return x.solIn * p + x.solOut * p + 0.0006; };
+const taxa = (x: Fechada) => { const p = PENEIRA.find((e) => e.id === x.estilo)?.tipo === 'hype' ? 0.008 : 0.0175; return x.solIn * p + x.solOut * p + 0.0006; };
 const br = (v: number, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const s = (v: number, d = 4) => `${v >= 0 ? '+' : ''}${br(v, d)}`;
 function relatorio(fim = false) {
@@ -80,3 +87,5 @@ setInterval(() => writeFileSync(PASTA + '/estado.json', JSON.stringify({ inicio,
 setInterval(() => relatorio(), 600000);
 const dur = process.env.ATE ? Math.max(60000, Date.parse(process.env.ATE) - Date.now()) : 4 * 3600000;
 setTimeout(() => { motor.parar(); relatorio(true); process.exit(0); }, dur);
+// desligado por fora (reinício do script): grava tudo antes de sair
+for (const sinal of ['SIGTERM', 'SIGINT'] as const) process.on(sinal, () => { relatorio(); process.exit(0); });
