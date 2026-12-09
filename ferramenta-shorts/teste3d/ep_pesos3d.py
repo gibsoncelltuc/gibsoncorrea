@@ -1150,7 +1150,7 @@ def rope_push(q, f, r):
     """empurra um ponto da corda para fora dos objetos: piso do pier, cabeco, postes, casco/cabine do barco, agua (boia)"""
     q = Vector(q)
     if PX - 1.25 - r < q.x < PX + 1.25 + r and HY + 2.0 < q.y < HY + 28.0 + r and 1.12 - r < q.z < 1.28 + r:   # tabuado do pier: sai pela face mais perto (cima, lados, ponta)
-        opts = [(1.28 + r - q.z, 'z'), (q.z - (1.12 - r), 'zb'), (q.x - (PX - 1.25 - r), 'x-'), ((PX + 1.25 + r) - q.x, 'x+'), ((HY + 28.0 + r) - q.y, 'y+')]
+        opts = [(1.28 + r - q.z, 'z'), (q.x - (PX - 1.25 - r), 'x-'), ((PX + 1.25 + r) - q.x, 'x+'), ((HY + 28.0 + r) - q.y, 'y+')]
         m, k = min(opts)
         if k == 'z': q.z = 1.28 + r
         elif k == 'zb': q.z = 1.12 - r
