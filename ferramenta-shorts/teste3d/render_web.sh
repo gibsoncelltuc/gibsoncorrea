@@ -1,6 +1,6 @@
 #!/bin/bash
 # Render do episodio pelo player em codigo (Three.js): trechos de 300 quadros -> segs_ep/NNNN.mp4. Retoma de onde parou.
-cd "$(dirname "$0")/.."; H=teste3d; NF=${NF:-4380}; CH=300; W=${W:-1080}; HH=${HH:-1920}; J=${J:-2}
+cd "$(dirname "$0")/.."; H=teste3d; NF=${NF:-4380}; CH=300; W=${W:-1080}; HH=${HH:-1920}; J=${J:-3}
 mkdir -p $H/segs_ep $H/frames_web
 run_chunk() {
   a=$1; b=$((a + CH - 1)); [ $b -ge $NF ] && b=$((NF - 1)); n=$(printf %04d $a)
