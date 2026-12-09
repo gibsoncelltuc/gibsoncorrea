@@ -88,7 +88,10 @@ export interface Radar { temp: Temperatura; desde: number; vol1h: number; txns1h
 export type Temperatura = 'frio' | 'morno' | 'quente';
 export interface Estilo {
   id: string; nome: string; desc: string;
-  tipo: 'recuo' | 'cedo' | 'momento' | 'hype';
+  tipo: 'recuo' | 'cedo' | 'momento' | 'hype' | 'graduacao';
+  ignoraDev?: boolean;                   // não sai só porque o criador vendeu (sai pelo stop/alvo/tempo); continua vetando a ENTRADA
+  trailAtiva?: number; trail?: number;   // stop móvel: depois de +trailAtiva, sai se devolver `trail` do pico (também vale para o resto da parcial)
+  idadeMinS?: number;                    // idade mínima em segundos (graduação: só moeda que já andou)
   queda?: number; alta?: number; altaMax?: number; // recuo: caiu `queda` do topo recente depois de subir entre `alta` e `altaMax` desde o primeiro preço
   compradores?: number; idadeMaxS?: number; // gente diferente que comprou; cedo: idade máxima em segundos
   janelaS: number;      // janela de força de compra (segundos)
@@ -317,6 +320,16 @@ export function decidir(m: Moeda, e: Estilo, solUsd: number, agora = Date.now(),
     if (e.baleiaMax) { const cs = m.negocios.filter((n) => n.compra); const vol = cs.reduce((a, n) => a + n.sol, 0), maior = Math.max(0, ...cs.map((n) => n.sol)); if (maior > vol * e.baleiaMax) return nao('sinal', `uma compra é ${Math.round(maior / vol * 100)}% do volume (baleia)`); }
     if (e.propCompras) { const l = m.negocios.filter((n) => n.t >= agora - 20000); const c = l.filter((n) => n.compra).length; if (!l.length || c / l.length < e.propCompras) return nao('sinal', `compras só ${l.length ? Math.round(c / l.length * 100) : 0}% dos negócios em 20 s`); }
     motivo = `${Math.round((agora - m.nasceu) / 1000)} s de vida, ${gente} carteiras, mercado ${fx.temp}`;
+  } else if (e.tipo === 'graduacao') {
+    // "completion rider": moeda ainda na curva, já perto de se formar (mcap alto), com dinheiro entrando agora
+    if (m.dex !== 'pumpfun' || !m.curva) return nao('sinal', 'fora da curva');
+    if (e.idadeMinS && m.nasceu && (agora - m.nasceu) / 1000 < e.idadeMinS) return nao('sinal', 'nova demais');
+    const fl = m.negocios.filter((n) => n.t >= agora - 30000).reduce((a, n) => a + (n.compra ? n.sol : -n.sol), 0);
+    if (fl < (e.fluxoMin ?? 1)) return nao('sinal', `entrada líquida de ${fl.toFixed(1)} SOL em 30 s`);
+    if (gente < (e.compradores ?? 0)) return nao('sinal', 'pouca gente');
+    const pen2 = a[a.length - 2];
+    if (pen2 && u.preco < pen2.preco) return nao('sinal', 'caindo neste negócio');
+    motivo = `curva em ${Math.round(m.mcapSol)} SOL de valor (perto de se formar), +${fl.toFixed(1)} SOL em 30 s, ${gente} carteiras`;
   } else {
     const f = forca(m, e.janelaS, solUsd, agora);
     if (f.compras < e.minCompras || f.entradaSol < e.minEntradaSol) return nao('sinal', 'pouca força de compra');
@@ -377,17 +390,19 @@ export function deveSair(p: Posicao, m: Moeda, e: Estilo, solUsd: number, agora 
   if (e.parcial) { // vende metade no alvo; o resto corre com stop no zero e 3× o tempo
     const cheio = valorVenda(m, p.tokens0 || p.tokens, solUsd) / p.solIn - 1;
     p.picoRes = Math.max(p.picoRes, cheio);
-    if (m.devVendeu) return 'criador vendeu';
+    if (m.devVendeu && !e.ignoraDev) return 'criador vendeu';
     if (!p.metade) { if (cheio >= e.alvo) return 'parcial'; if (cheio <= -e.stop) return 'stop'; if ((agora - p.t0) / 1000 >= e.tempoS) return 'tempo'; return null; }
     if (cheio <= 0.005) return 'stop no zero';
+    if (e.trail && p.picoRes >= (e.trailAtiva ?? 0) && cheio <= p.picoRes - e.trail) return 'stop móvel';
     if ((agora - p.t0) / 1000 >= e.tempoS * 3) return 'tempo';
     return null;
   }
   const res = valorVenda(m, p.tokens, solUsd) / p.solIn - 1;
   p.picoRes = Math.max(p.picoRes, res);
-  if (m.devVendeu) return 'criador vendeu';
+  if (m.devVendeu && !e.ignoraDev) return 'criador vendeu';
   if (res >= e.alvo) return 'alvo';
   if (res <= -e.stop) return 'stop';
+  if (e.trail && p.picoRes >= (e.trailAtiva ?? 0) && res <= p.picoRes - e.trail) return 'stop móvel';
   if (e.protege && p.picoRes >= e.alvo * 0.6 && res <= p.picoRes - e.protege) return 'protegeu o lucro';
   if ((agora - p.t0) / 1000 >= e.tempoS) return 'tempo';
   if (e.tipo === 'momento') {
