@@ -86,12 +86,24 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
+**Recent commits:**
+- 460e80029 post_ep: volume final normalizado em -14 LUFS
+- dc95fc798 PADRAO_3D rodada 5 + teste de rosto atualizado
+- 3fa206f4c sfx_lib: efeitos gravados usados no mix do E SE 3D
+- 4aecdf250 E SE 3D: maos nos joelhos de verdade, tira as argolas com a mao (cinematica do braco), sobrancelha/boca maiores, musica competicao/emocao + torcida + efeitos gravados
+- a60152a2f render_web: 3 trechos em paralelo (medido: 1,5x mais rapido)
+
+**In-progress files (3):**
+- ferramenta-shorts/teste3d/ep_pesos3d.py
+- ferramenta-shorts/teste3d/motor3d.py
+- ferramenta-shorts/teste3d/fisica_check.py
+
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 15:34:53 UTC
+**Hook generated:** 2026-12-09 17:15:08 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
