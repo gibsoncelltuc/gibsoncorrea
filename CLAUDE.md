@@ -51,19 +51,19 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- 2fb6217 Parcial da peneira
-- b3e7aaa placar do Vyx Scalp demo 09/12 09:37
-- ef283fa Atualiza bloco de recuperação de sessão
-- 0ce1c0b placar do Vyx Scalp demo 09/12 08:37
-- 88c1cfe Relatório diário 09/12
+- 45e8b87 Parcial do reteste de lançamentos
+- d9b3deb placar do Vyx Scalp demo 09/12 18:37
+- 6765722 Parcial do reteste de lançamentos
+- e3097a4 Peneira final (18h): nenhuma estratégia promissora; vigia na conexão de lançamentos (ficou muda desde 08h45) e reteste noturno das 6 estratégias de lançamento
+- 0a961d6 Parcial da peneira
 
 **In-progress files (1):**
-- carteira/RELATORIO_PENEIRA.md
+- carteira/RELATORIO_LANCAMENTOS.md
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 13:10:40 UTC
+**Hook generated:** 2026-12-09 22:31:45 UTC
 <!-- post-compact-recovery-end -->
