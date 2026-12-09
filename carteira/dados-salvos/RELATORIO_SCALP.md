@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-15,2 h rodando · SOL a US$ 59,89 · 687 moedas novas vistas ao vivo · 533 analisadas · 159 aprovadas · 453 reprovadas · 37 vigiadas agora
+16,2 h rodando · SOL a US$ 59,43 · 1036 moedas novas vistas ao vivo · 708 analisadas · 193 aprovadas · 612 reprovadas · 25 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 61 | 33% | -0,4756 SOL | −US$ 28,48 | 0 | MAIL +39,7% | qCATS -65,5% |
-| Recuo longo | 53 | 25% | -0,2779 SOL | −US$ 16,64 | 0 | ? +85,5% | VIBENT -61,0% |
-| Nascimento | 160 | 33% | -0,6240 SOL | −US$ 37,37 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 121 | 31% | -0,5110 SOL | −US$ 30,60 | 0 | MIM +98,0% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 70 | 39% | +0,1116 SOL | +US$ 6,68 | 2 | ALM +239,1% | UEI -14,9% |
-| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 21,38 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 61 | 33% | -0,4756 SOL | −US$ 28,26 | 0 | MAIL +39,7% | qCATS -65,5% |
+| Recuo longo | 53 | 25% | -0,2779 SOL | −US$ 16,51 | 0 | ? +85,5% | VIBENT -61,0% |
+| Nascimento | 160 | 33% | -0,6240 SOL | −US$ 37,08 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 121 | 31% | -0,5110 SOL | −US$ 30,37 | 0 | MIM +98,0% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 80 | 39% | +0,0910 SOL | +US$ 5,41 | 2 | ALM +239,1% | UEI -14,9% |
+| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 21,22 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,16 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 23:14:55 Hype (radar diário): UEI +6,3% (alvo, 124 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (169 x 41 em 5 min), custo 2.2%
+- 23:09:26 Hype (radar diário): AMEP -7,6% (stop, 148 s) — entrou porque radar quente: recuou 13% do topo de 15 min, compras voltaram (1424 x 265 em 5 min), custo 2.2%
+- 23:07:58 Hype (radar diário): LIANG +6,7% (alvo, 284 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (13 x 11 em 5 min), custo 2.2%
+- 23:02:54 Hype (radar diário): UEI -10,9% (stop, 155 s) — entrou porque radar morno: recuou 9% do topo de 15 min, compras voltaram (160 x 49 em 5 min), custo 2.2%
+- 23:01:50 Hype (radar diário): AMEP -8,6% (stop, 76 s) — entrou porque radar quente: recuou 11% do topo de 15 min, compras voltaram (508 x 101 em 5 min), custo 2.2%
+- 22:55:26 Hype (radar diário): AMEP +6,1% (alvo, 244 s) — entrou porque radar quente: recuou 8% do topo de 15 min, compras voltaram (1328 x 239 em 5 min), custo 2.2%
+- 22:54:26 Hype (radar diário): LIANG -7,1% (stop, 539 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (80 x 49 em 5 min), custo 2.2%
+- 22:45:31 Hype (radar diário): AMEP -8,8% (stop, 132 s) — entrou porque radar quente: recuou 13% do topo de 15 min, compras voltaram (1413 x 271 em 5 min), custo 2.2%
+- 22:39:47 Hype (radar diário): ALM -3,0% (tempo, 900 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (492 x 202 em 5 min), custo 2.2%
+- 22:38:11 Hype (radar diário): AMEP +6,2% (alvo, 236 s) — entrou porque radar quente: recuou 12% do topo de 15 min, compras voltaram (1363 x 249 em 5 min), custo 2.2%
 - 22:25:06 Hype (radar diário): AMEP -8,4% (stop, 240 s) — entrou porque radar quente: recuou 12% do topo de 15 min, compras voltaram (1536 x 478 em 5 min), custo 2.2%
 - 22:22:42 Momento (comparação): Whopper +1,6% (virou a pressão, 76 s) — entrou porque 16 compras x 4 vendas em 40s, +4.2 SOL entrando, preço +9%, custo 4.4%
 - 22:20:34 Momento (comparação): Bridge -7,1% (criador vendeu, 7 s) — entrou porque 26 compras x 3 vendas em 40s, +48.0 SOL entrando, preço +8%, custo 4.4%
@@ -42,30 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 21:58:09 Recuo rápido: GME +18,4% (alvo, 2 s) — entrou porque recuou 23% depois de subir 51%, 20 carteiras, mercado quente, custo 4.7%
 - 21:57:50 Hype (radar diário): UEI -14,9% (stop, 84 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (159 x 48 em 5 min), custo 2.2%
 - 21:55:58 Momento (comparação): Whopper -10,1% (stop, 19 s) — entrou porque 193 compras x 110 vendas em 40s, +25.8 SOL entrando, preço +42%, custo 4.3%
-- 21:55:53 Momento (comparação): NEW +28,2% (alvo, 4 s) — entrou porque 35 compras x 19 vendas em 40s, +12.9 SOL entrando, preço +15%, custo 4.3%
-- 21:54:35 Momento (comparação): LAUNCHMAXX -4,4% (criador vendeu, 1 s) — entrou porque 35 compras x 14 vendas em 40s, +7.4 SOL entrando, preço +17%, custo 4.4%
-- 21:54:33 Recuo longo: Whopper -23,2% (stop, 28 s) — entrou porque recuou 21% depois de subir 67%, 213 carteiras, mercado quente, custo 4.4%
-- 21:54:14 Nascimento: Cheungrilla -1,0% (tempo, 20 s) — entrou porque 72 s de vida, 27 carteiras, mercado morno, custo 4.7%
-- 21:54:05 Nascimento: Whopper -21,0% (stop, 16 s) — entrou porque 43 s de vida, 195 carteiras, mercado quente, custo 4.3%
-- 21:53:23 Nascimento: LAUNCHMAXX -12,5% (tempo, 20 s) — entrou porque 16 s de vida, 8 carteiras, mercado morno, custo 4.4%
-- 21:52:44 Nascimento: LLM +5,1% (alvo, 11 s) — entrou porque 55 s de vida, 82 carteiras, mercado quente, custo 4.4%
-- 21:52:32 Momento (comparação): stuke -8,4% (stop, 22 s) — entrou porque 30 compras x 16 vendas em 40s, +4.7 SOL entrando, preço +11%, custo 4.3%
-- 21:52:06 Momento (comparação): HUMAN +6,2% (protegeu o lucro, 40 s) — entrou porque 35 compras x 21 vendas em 40s, +5.6 SOL entrando, preço +24%, custo 4.5%
-- 21:51:18 Momento (comparação): FOG +6,5% (virou a pressão, 30 s) — entrou porque 49 compras x 28 vendas em 40s, +18.3 SOL entrando, preço +23%, custo 4.3%
 
 ## Reprovadas recentes (por quê)
-- cap reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- cap: criador vendeu (RugCheck)
-- PQC reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- AGPAD reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-- AGPAD: criador vendeu (RugCheck)
-- HERMIT reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- HERMIT: criador vendeu (RugCheck)
-- LFRANK reprovada · nota 53 · 15 moedas antes (1 em 24 h, 15 morreram; a melhor chegou a US$ 4.407); sem perfil no X
-- cap reprovada · nota 45 · sem perfil no X; uma carteira tem muito
-- cap reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- cap: criador vendeu (RugCheck)
-- $AURA reprovada · nota 30 · 34 moedas antes (34 em 24 h, 33 morreram; a melhor chegou a US$ 33.805); sem perfil no X
-- BOND reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- BOND: criador vendeu (RugCheck)
-- $AURA reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+- KOL reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+- gBTC reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- gBTC: criador vendeu (RugCheck)
+- FRG reprovada · nota 48 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 2.351); sem perfil no X
+- PIZZA reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- PIZZA: criador vendeu (RugCheck)
+- RUMORS reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- RUMORS: criador vendeu (RugCheck)
+- 0 reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- 0: criador vendeu (RugCheck)
+- CURSOR reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- CURSOR: criador vendeu (RugCheck)
+- Rake reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- Rake: criador vendeu (RugCheck)
+- Joe reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
