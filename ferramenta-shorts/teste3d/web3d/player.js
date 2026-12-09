@@ -24,13 +24,17 @@ const hex = (h) => new THREE.Color(h);  // r160: a cor em hex ja' entra converti
 const COMMON_V = `
 #include <common>
 #include <morphtarget_pars_vertex>
+#include <skinning_pars_vertex>
 uniform float uWaveH; uniform float frame;
 varying vec3 vN; varying vec3 vV;
 void main(){
   #include <beginnormal_vertex>
   #include <morphnormal_vertex>
+  #include <skinbase_vertex>
+  #include <skinnormal_vertex>
   #include <begin_vertex>
   #include <morphtarget_vertex>
+  #include <skinning_vertex>
   #ifdef OUTLINE
     transformed += normalize(objectNormal) * uOl;
   #endif
@@ -46,14 +50,18 @@ const TOON_V = `
 #include <common>
 #include <morphtarget_pars_vertex>
 #include <shadowmap_pars_vertex>
+#include <skinning_pars_vertex>
 uniform float uWaveH; uniform float frame;
 varying vec3 vN; varying vec3 vV;
 void main(){
   #include <beginnormal_vertex>
   #include <morphnormal_vertex>
+  #include <skinbase_vertex>
+  #include <skinnormal_vertex>
   #include <defaultnormal_vertex>
   #include <begin_vertex>
   #include <morphtarget_vertex>
+  #include <skinning_vertex>
   #ifdef WAVE
     vec4 wp0 = modelMatrix * vec4(transformed, 1.0);
     transformed.z += uWaveH * (0.6 * sin(wp0.x * 0.9 + frame * 0.08) + 0.4 * sin(wp0.y * 1.3 - frame * 0.06 + wp0.x * 0.3));
@@ -164,6 +172,31 @@ async function load() {
   const cache = {};
   const special = (name) => { const u = NODES[name].userData || {}; return !!(u.ol || u.wave || alphaObj.has(name)); };
   const meshesOf = (node, name) => node.isMesh ? [node] : (special(name) ? node.children.filter(c => c.isMesh) : []);
+  // PELE NO ESQUELETO: malhas com 'skin' viram SkinnedMesh presas aos ossos (os empties animados)
+  const SKINNED = [];
+  for (const name of Object.keys(NODES)) {
+    const nd = NODES[name]; const u = nd.userData || {}; if (!u.skin) continue;
+    const m = nd.isMesh ? nd : nd.children.find(c => c.isMesh); if (!m) continue;
+    const bones = u.skin.split(',').map(n => NODES[n]); if (bones.some(b => !b)) continue;
+    const geo = m.geometry, pos = geo.attributes.position, N = pos.count, zs = u.skz, bw = u.skw;
+    const si = new Uint16Array(4 * N), sw = new Float32Array(4 * N);
+    for (let i = 0; i < N; i++) {
+      const z = pos.getZ(i); let k = 0; for (let j = 1; j < zs.length; j++) if (Math.abs(z - zs[j]) < Math.abs(z - zs[k])) k = j;
+      let t = (zs[k] + bw - z) / (2 * bw); t = Math.min(1, Math.max(0, t)); t = t * t * (3 - 2 * t);   // 0 = osso de cima, 1 = de baixo
+      si[4 * i] = k; si[4 * i + 1] = k + 1; sw[4 * i] = 1 - t; sw[4 * i + 1] = t;
+    }
+    geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+    const inv = bones.map((b, i) => new THREE.Matrix4().makeTranslation(-u.skp[3 * i], -u.skp[3 * i + 1], -u.skp[3 * i + 2]));
+    const skel = new THREE.Skeleton(bones, inv);
+    const x = (m.material && m.material.userData) || {};
+    const k = JSON.stringify(x); const mat = cache[k] || (cache[k] = toonMat(x, x.talpha));
+    const sm = new THREE.SkinnedMesh(geo, mat); sm.name = name; sm.userData = u; sm.userData.__done = true;
+    sm.bind(skel, new THREE.Matrix4()); sm.frustumCulled = false; sm.castShadow = true; sm.receiveShadow = false;
+    if (u.ol) { const om = outlineMat(u.olc, u.ol); const o2 = new THREE.SkinnedMesh(geo, om); o2.bind(skel, new THREE.Matrix4()); o2.frustumCulled = false; sm.add(o2); }
+    const par = nd.parent; par.add(sm); sm.position.copy(nd.position); sm.quaternion.copy(nd.quaternion); sm.scale.copy(nd.scale); par.remove(nd);
+    NODES[name] = sm; SKINNED.push(sm);
+  }
+  console.log('SKINNED', SKINNED.length);
   const ORDER = Object.keys(NODES).sort((a, b) => special(b) - special(a));
   root.traverse((o) => { if (o.isMesh) o.userData.__m = true; });
   for (const name of ORDER) {

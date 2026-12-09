@@ -151,6 +151,35 @@ def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=Non
         o.location = loc
     return o
 
+def skin_tube(name, prof, axis, mat, root, bones, splits, bw=0.04, ol=0.0, segs=16, olcol='#1d1418'):
+    """tubo de revolucao (perfil [(z, raio)] de cima para baixo) em coordenadas de descanso; o player faz o skinning:
+    cada vertice segue o osso do seu trecho e mistura suave (largura bw) perto de cada junta"""
+    prof = sorted(prof, key=lambda q: -q[0]); zs = []
+    for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
+        n = max(1, int(math.ceil((z0 - z1) / 0.016)))
+        for k in range(n): t = k / n; zs.append((z0 + (z1 - z0) * t, r0 + (r1 - r0) * t))
+    zs.append(prof[-1])
+    bm = bmesh.new(); rings = []
+    for z, r in zs:
+        cx = axis(z); rings.append([bm.verts.new((cx + r * math.cos(2 * math.pi * k / segs), r * 0.94 * math.sin(2 * math.pi * k / segs), z)) for k in range(segs)])
+    for A, B in zip(rings, rings[1:]):
+        for k in range(segs): bm.faces.new((A[k], A[(k + 1) % segs], B[(k + 1) % segs], B[k]))
+    for R, z, up in ((rings[0], zs[0][0], True), (rings[-1], zs[-1][0], False)):   # tampas arredondadas
+        r = zs[0][1] if up else zs[-1][1]; c = bm.verts.new((axis(z), 0, z + (0.6 if up else -0.6) * r))
+        for k in range(segs):
+            q = (R[k], R[(k + 1) % segs], c) if not up else (R[(k + 1) % segs], R[k], c)
+            bm.faces.new(q[::-1] if up else q)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); COL.objects.link(o)
+    o.parent = root; o.location = (0, 0, 0)
+    o['skin'] = ','.join(bones); o['skz'] = list(splits); o['skw'] = bw
+    o['skp'] = [c for b in bones for c in REST[b]]
+    if ol > 0: o['ol'] = ol; o['olc'] = olcol
+    return o
+
 def empty(name, pos, parent=None):
     o = bpy.data.objects.new(name, None); COL.objects.link(o)
     o.empty_display_size = 0.04; o.rotation_mode = 'XYZ'
@@ -261,9 +290,11 @@ class Ator:
             for X in (1, -1): make('cyl', (0.1 * X, -0.05, 1.3), (0.012, 0.012, 0.1), rot=(0.5, 0, 0), mat=ap, parent=J['spine'], segs=6)
         make('cylcap', (0, 0, 1.40), (0.052, 0.052, 0.06), mat=sk, ol=OLT, parent=J['neck'], segs=14)
         make('sphere', (0, 0, 1.66), (0.25, 0.24, 0.245), mat=sk, ol=0.012, parent=J['head'], segs=32)
-        for X in (1, -1):
+        for s, X in (('L', 1), ('R', -1)):
             make('sphere', (0.246 * X, 0.005, 1.645), (0.025, 0.04, 0.055), mat=sk, ol=0.008, parent=J['head'], segs=12)
-            if cfg.get('blush', True): make('sphere', (0.148 * X, -0.192, 1.6), (0.038, 0.012, 0.022), mat=blush, parent=J['head'], segs=12)
+            J['chk' + s] = empty(P + 'chk' + s, (0.13 * X, -0.17, 1.6), J['head'])   # bochecha: sobe e incha no sorriso (aperta o olho por baixo)
+            make('sphere', (0.13 * X, -0.172, 1.6), (0.062, 0.05, 0.05), mat=sk, ol=0.0, parent=J['chk' + s], segs=16)
+            if cfg.get('blush', True): make('sphere', (0.148 * X, -0.205, 1.6), (0.038, 0.012, 0.022), mat=blush, parent=J['chk' + s], segs=12)
         make('sphere', (0, -0.243, 1.62), (0.022, 0.018, 0.02), mat=sk_d, ol=0.006, parent=J['head'], segs=12)
         hz = 1.665; sty = cfg.get('hairstyle', 'spiky')
         if sty in ('spiky', 'topete', 'short', 'pony'):
@@ -304,7 +335,7 @@ class Ator:
             make('sphere', (ex - 0.016 * X, -0.248, 1.7), (0.013, 0.006, 0.016), mat=hi, parent=p, segs=10)
             make('sphere', (ex - 0.012 * X, -0.246, 1.662), (0.007, 0.004, 0.007), mat=hi, parent=p, segs=8)
             make('sphere', (ex, -0.214, 1.755), (0.062, 0.012, 0.008), rot=(0, 0.12 * X, 0), mat=dark, parent=e, segs=14)
-            make('sphere', (0.09 * X, -0.198, 1.79), (0.046 * bw_, 0.011 * bw_, 0.009 * bw_ * 1.3), mat=browm, ol=0.005, parent=J['brow' + s], segs=14)
+            make('sphere', (0.09 * X, -0.198, 1.79), (0.052 * bw_, 0.012 * bw_, 0.0135 * bw_ * 1.3), mat=browm, ol=0.005, parent=J['brow' + s], segs=14)
         for s, X in (('L', 1), ('R', -1)):
             ex = 0.088 * X; ez = 1.685; HL = 0.084
             J['lidU' + s] = empty(P + 'lidU' + s, (ex, -0.205, ez + HL), J['head'])
@@ -325,12 +356,19 @@ class Ator:
         make('sphere', (0, -0.214, 1.553), (0.024, 0.016, 0.03), mat=mouthm, parent=J['m_o'], segs=16)
         make('torus:0.3', (0, -0.222, 1.553), (0.026, 0.026, 0.034), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_o'], segs=18)
         rings = {}
+        # PELE NO ESQUELETO: braco e perna sao um tubo continuo que dobra no cotovelo/joelho (o player liga cada vertice
+        # aos ossos sh/el/wr e hip/kn/an pelo peso) -> nada de boneco de madeira com pecas soltas
         for s, X in (('L', 1), ('R', -1)):
-            make('sphere', (0.235 * X, 0, 1.30), (0.068, 0.068, 0.068), mat=sh, ol=OLT, parent=J['sh' + s], segs=16)
-            make('cylcap', (0.24 * X, 0, 1.235), (0.066, 0.066, 0.06), mat=sh, ol=OLT, parent=J['sh' + s], segs=16, subsurf=1)
-            make('cyl', (0.244 * X, 0, 1.13), (0.047 if not longS else 0.058,) * 2 + (0.09,), mat=sk if not longS else sh, ol=OLT, parent=J['sh' + s], segs=14)
-            make('sphere', (0.245 * X, 0, 1.05), (0.047 if not longS else 0.058,) * 3, mat=sk if not longS else sh, ol=OLT, parent=J['sh' + s], segs=14)
-            make('cyl', (0.245 * X, 0, 0.93), (0.044, 0.044, 0.12), mat=sk, ol=OLT, parent=J['el' + s], segs=14)
+            make('sphere', (0.235 * X, 0, 1.30), (0.07, 0.07, 0.07), mat=sh, ol=OLT, parent=J['sh' + s], segs=16)
+            ax = lambda z, X=X: (0.235 + 0.01 * min(1.0, max(0.0, (1.30 - z) / 0.25))) * X
+            arm = [(1.33, .062), (1.29, .066), (1.22, .062), (1.14, .054), (1.07, .048), (1.03, .047), (0.97, .047), (0.90, .044), (0.84, .039), (0.79, .034)]
+            bones = [P + 'sh' + s, P + 'el' + s, P + 'wr' + s]; spl = (1.05, 0.80)
+            if longS:
+                skin_tube(P + 'armS' + s, [(z, r + 0.011) for z, r in arm if z >= 1.0], ax, sh, root=J['root'], bones=bones, splits=spl, bw=0.035, ol=OLT)
+                skin_tube(P + 'armK' + s, [(z, r) for z, r in arm if z <= 1.10], ax, sk, root=J['root'], bones=bones, splits=spl, bw=0.035, ol=OLT)
+            else:
+                skin_tube(P + 'armS' + s, [(z, r + 0.012) for z, r in arm if z >= 1.12], ax, sh, root=J['root'], bones=bones, splits=spl, bw=0.035, ol=OLT)
+                skin_tube(P + 'armK' + s, [(z, r) for z, r in arm if z <= 1.24], ax, sk, root=J['root'], bones=bones, splits=spl, bw=0.035, ol=OLT)
             if longS:   # manga longa: pivo no cotovelo (encolhe = arregaca)
                 make('cyl', (0.245 * X, 0, 0.93), (0.056, 0.056, 0.12), mat=sh, ol=OLT, parent=J['slv' + s], segs=14)
                 make('torus:0.35', (0.245 * X, 0, 0.815), (0.056, 0.056, 0.056), mat=toon(P + 'cuff', cfg.get('stripe', cfg['shirt']), shade=0.7), parent=J['slv' + s], segs=16)
@@ -342,11 +380,15 @@ class Ator:
                 make('sphere', (hx - 0.017 * X, fy, 0.663 + 0.01 * (1 - fl)), (0.0115, 0.0115, 0.02 * fl), rot=(0, 0.75 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
             make('sphere', (hx - 0.016 * X, -0.05, 0.733), (0.015, 0.015, 0.026), rot=(-0.75, 0.35 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
             make('sphere', (hx - 0.026 * X, -0.068, 0.708), (0.013, 0.013, 0.02), rot=(-1.0, 0.6 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
-            make('cylcap', (0.1 * X, 0.005, 0.79), (0.085, 0.085, 0.085), mat=st, ol=OLT, parent=J['hip' + s], segs=16, subsurf=1)
-            make('cyl', (0.1 * X, 0, 0.62), (0.07 if not longP else 0.08,) * 2 + (0.13,), mat=sk if not longP else st, ol=OLT, parent=J['hip' + s], segs=14)
-            make('sphere', (0.1 * X, 0, 0.48), (0.066 if not longP else 0.078,) * 3, mat=sk if not longP else st, ol=OLT, parent=J['hip' + s], segs=14)
-            make('cyl', (0.1 * X, 0, 0.31), (0.06 if not longP else 0.074,) * 2 + (0.17,), mat=sk if not longP else st, ol=OLT, parent=J['kn' + s], segs=14)
-            if not longP: make('cylcap', (0.1 * X, 0, 0.13), (0.059, 0.059, 0.05), mat=white, ol=OLT, parent=J['kn' + s], segs=14)
+            lx = lambda z, X=X: 0.1 * X
+            leg = [(0.90, .084), (0.84, .088), (0.76, .084), (0.66, .076), (0.56, .067), (0.50, .063), (0.45, .063), (0.38, .066), (0.30, .061), (0.22, .052), (0.15, .046), (0.07, .044)]
+            bones = [P + 'hip' + s, P + 'kn' + s, P + 'an' + s]; spl = (0.48, 0.12)
+            if longP:
+                skin_tube(P + 'leg' + s, [(z, r + 0.013) for z, r in leg if z >= 0.1], lx, st, root=J['root'], bones=bones, splits=spl, bw=0.04, ol=OLT)
+            else:
+                skin_tube(P + 'legS' + s, [(z, r + 0.014) for z, r in leg if z >= 0.62], lx, st, root=J['root'], bones=bones, splits=spl, bw=0.04, ol=OLT)
+                skin_tube(P + 'legK' + s, [(z, r) for z, r in leg if 0.14 <= z <= 0.70], lx, sk, root=J['root'], bones=bones, splits=spl, bw=0.04, ol=OLT)
+                skin_tube(P + 'sock' + s, [(z, r + 0.006) for z, r in leg if z <= 0.22], lx, white, root=J['root'], bones=bones, splits=spl, bw=0.04, ol=OLT)
             # tenis modelado: solado, biqueira, calcanhar, lingua, cadarco e faixa lateral
             A = J['an' + s]; fx = 0.1 * X
             make('cube', (fx, -0.05, 0.017), (0.074, 0.142, 0.019), mat=white, ol=0.007, parent=A, subsurf=2)
@@ -406,7 +448,7 @@ class Ator:
 
     def bake(self, seed=1):
         J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; GZ = []; RL = []; RZ = []; RX = []; RY = []; SC = []
-        EYE = []; PUP = []; BR = []; LID = []; MW = []; PS = []; MK = []; HS = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o', 'grin')}; SEGID = []
+        EYE = []; PUP = []; BR = []; LID = []; MW = []; PS = []; MK = []; HS = []; CHK = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o', 'grin')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
         hidden = []; BL = None; lastex = None; lastev = None; evx = None; evv = None; evt_prev = None; acc_f = -999
@@ -499,7 +541,7 @@ class Ator:
             GZ.append(at[2]); RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
             if ev[9] > 0.1: ev[9] += 0.06 * n3
             bt, bh, eo, pz, sm, frn, op, oo, lt, ll, gr, ps_, mk = ev
-            bt *= 1.35; bh *= 1.5
+            bt *= 1.7; bh *= 2.1
             exname = d['expr'] if isinstance(d['expr'], str) else None
             if newseg and lastex is not None and exname != lastex: blinks.append(f + 2)   # pisca ao mudar de emocao
             lastex = exname
@@ -515,7 +557,7 @@ class Ator:
             op2 = max(op, flap) * (1 - min(1.0, gr * 1.2)); gr2 = max(gr, 0.0) * (0.85 + 0.25 * flap)
             MW.append(0.75 + 0.35 * (0.5 + 0.5 * _nz(f, ph[3] + 1.0, 5.3, 2.9, 1.7)) if flap > 0.05 else 1.0)   # labios mudam de largura ao falar
             sup = 1 - min(1, op2 * 1.5 + gr2 * 2)
-            MO['smile'].append(sm * sup); MO['frown'].append(frn * sup); MO['open'].append(op2); MO['o'].append(oo * (1 - min(1, gr2 * 2))); MO['grin'].append(gr2)
+            CHK.append(max(sm * sup, gr2, 0.8 * max(0.0, ll), 0.5 * frn * 0)); MO['smile'].append(sm * sup); MO['frown'].append(frn * sup); MO['open'].append(op2); MO['o'].append(oo * (1 - min(1, gr2 * 2))); MO['grin'].append(gr2)
         # escondido: chaves em degrau na fronteira
         hid = set(hidden)
         hk = [f for f in hidden if (f - 1 not in hid) or (f + 1 not in hid)]
@@ -552,6 +594,10 @@ class Ator:
             key(J['lash' + s], 'location', 1, series(lambda k: lb.y - 0.034 * _lw(k), lb.y))
             key(J['lash' + s], 'scale', 0, series(lambda k: max(0.001, _lw(k)) if LID[k][0] > 0.08 else 0.001, 0.001))
             key(J['lash' + s], 'rotation_euler', 1, series(lambda k, X=X: 0.45 * LID[k][1] * X * min(1.0, LID[k][0] * 2.5), 0.0))
+        for s, X in (('L', 1), ('R', -1)):
+            cb = J['chk' + s].location.copy()
+            key(J['chk' + s], 'location', 2, series(lambda k: cb.z + 0.022 * CHK[k], cb.z)); key(J['chk' + s], 'location', 1, series(lambda k: cb.y - 0.016 * CHK[k], cb.y))
+            for i in range(3): key(J['chk' + s], 'scale', i, series(lambda k: 0.75 + 0.4 * CHK[k], 1.0))
         key(J['mouth'], 'rotation_euler', 1, series(lambda k: 0.28 * MK[k], 0.0))
         mb = J['mouth'].location.copy(); key(J['mouth'], 'location', 0, series(lambda k: mb.x + 0.018 * MK[k], mb.x))
         for i in range(3): key(J['head'], 'scale', i, series(lambda k, i=i: 1 + HS[k] if i == 2 else 1 - 0.5 * HS[k], 1.0))
@@ -586,16 +632,21 @@ def idle(p, f, k=1.0):
     p['head'][2] += 0.05 * math.sin(f / 37) * k; p['head'][1] += 0.03 * math.sin(f / 29) * k
     return p
 def run_pose(f, period, amp, lean, pump=1.0):
+    """corrida humana de verdade: a perna que VOLTA para a frente (balanco) dobra o joelho forte (calcanhar sobe atras),
+    a coxa sobe na frente, o pe toca o chao embaixo do quadril com o joelho quase esticado, amortece no apoio e empurra
+    com a ponta do pe no fim; braco oposto a perna, cotovelo dobrado; o corpo sobe no voo e desce no apoio"""
     p = base(); ph = 2 * math.pi * f / period; s = math.sin(ph); c = math.cos(ph)
-    p['hipL'][0] = -amp * s; p['hipR'][0] = amp * s
-    p['knL'][0] = amp * 1.3 * max(0, -c) + 0.25 + amp * 0.4 * max(0, s)
-    p['knR'][0] = amp * 1.3 * max(0, c) + 0.25 + amp * 0.4 * max(0, -s)
-    p['shL'][0] = amp * 0.9 * pump * s; p['shR'][0] = -amp * 0.9 * pump * s
-    p['elL'][0] = -1.3; p['elR'][0] = -1.3
-    p['spine'][0] = lean; p['head'][0] = -lean * 0.6; p['spine'][2] = 0.12 * s * amp
-    p['anL'][0] = -0.2 * s; p['anR'][0] = 0.2 * s
-    p['dz'] = abs(math.sin(ph)) * 0.06 * amp
-    p['head'][0] += -0.06 * abs(s) * amp; p['elL'][0] += 0.18 * s; p['elR'][0] -= 0.18 * s; p['hips'][2] = -0.1 * s * amp
+    for sd, sg in (('L', 1), ('R', -1)):
+        ss, cc = sg * s, sg * c                 # perna R anda meio ciclo atrasada
+        sw = max(0.0, cc); st = max(0.0, -cc)   # balanco (coxa indo para a frente) / apoio (pe no chao, coxa indo para tras)
+        p['hip' + sd][0] = -amp * ss - 0.22 * amp * sw * max(0.0, ss + 0.3)   # joelho sobe na frente no fim do balanco
+        p['kn' + sd][0] = 0.1 + amp * 1.85 * sw ** 1.4 * (1 - 0.35 * max(0.0, ss)) + 0.42 * amp * st ** 2 * max(0.0, ss + 0.2)
+        p['an' + sd][0] = 0.55 * amp * max(0.0, -ss) * st - 0.28 * amp * sw   # empurra com a ponta / ponta sobe no balanco
+    p['shL'][0] = amp * 0.95 * pump * s; p['shR'][0] = -amp * 0.95 * pump * s
+    p['elL'][0] = -1.35 + 0.2 * s; p['elR'][0] = -1.35 - 0.2 * s
+    p['spine'][0] = lean; p['head'][0] = -lean * 0.6 - 0.05 * abs(s) * amp
+    p['spine'][2] = 0.14 * s * amp; p['hips'][2] = -0.12 * s * amp
+    p['dz'] = abs(s) * 0.07 * amp
     return p
 def walk_pose(f, period=26, amp=0.35):
     p = run_pose(f, period, amp, 0.04, 0.6); ph = 2 * math.pi * f / period; sn = math.sin(ph)

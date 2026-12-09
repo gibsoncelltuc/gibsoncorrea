@@ -135,12 +135,7 @@ for i in range(14):
     make('cube', (FX0 - 3.2 + random.uniform(-0.6, 0.6), 1.9 + random.uniform(-0.5, 0.5), 0.15 + random.uniform(0, 0.25)), (random.uniform(0.08, 0.25), random.uniform(0.03, 0.12), random.uniform(0.03, 0.1)),
          rot=(random.uniform(0, 3), random.uniform(0, 3), random.uniform(0, 3)), mat=toon('rust%d' % (i % 3), ['#7a4a2e', '#5d5d62', '#8c6239'][i % 3], shade=0.6), ol=0.008, smooth=False)
 for i in range(4): make('cylcap', (FX0 - 3.0 + random.uniform(-0.5, 0.5), 1.5 + random.uniform(-0.3, 0.3), 0.06), (0.15, 0.15, 0.06), rot=(random.uniform(0, 1.2), 0, 0), mat=IRON, ol=0.008, segs=12)
-CRUC = empty('cruc', (FX0 - 0.9, 0.9, 0.0))
-make('cylcap', (FX0 - 0.9, 0.9, 0.25), (0.22, 0.22, 0.25), mat=toon('cruc', '#4a3a33', shade=0.55), ol=0.012, parent=CRUC, segs=16)
-make('cylcap', (FX0 - 0.9, 0.9, 0.5), (0.19, 0.19, 0.01), mat=GLOW2, parent=CRUC, segs=16)
-make('cube', (FX0 - 0.2, 0.4, 0.06), (0.35, 0.25, 0.06), mat=IRON, ol=0.01, smooth=False)
-MOLD = make('cylcap', (FX0 - 0.2, 0.4, 0.125), (0.24, 0.17, 0.005), mat=GLOW2, segs=16, name='moldglow')
-POUR = make('cylcap', (FX0 - 0.5, 0.6, 0.35), (0.03, 0.03, 0.18), rot=(0, 0.6, 0), mat=GLOW2, segs=8, name='pour')
+PIT = (FX0 - 1.3, -0.35); AVG = (FX0 - 0.55, 1.35)   # fogareiro do cadinho; onde o avo despeja
 # mesa com prato e garfo, cama
 make('cube', (FX0 - 2.6, -0.8, 0.72), (0.7, 0.45, 0.04), mat=WOOD, ol=0.012, smooth=False)
 for X in (-1, 1):
@@ -353,9 +348,10 @@ b = 4; a0, a1 = F[b]; HIT4 = WT('pisou', 4) + 4
 VT.seg(a0, a1, M.A_idle, at=(14.0, -4.4, 0), expr=[(0, 'neutral'), (HIT4 - a0, 'shocked')], face='cam', off=40)
 RF.seg(a0, a1, M.A_rafa_stomp, at=(14.85, -4.2, 0), face=(14.0, -4.5), tocam=0.25, expr=[(0, 'smug'), (HIT4 - a0 + 2, 'pain')], hit=HIT4 - a0)
 # --- b5: forja, avo derrete ferro velho (cadinho -> molde), menino espia
-b = 5; a0, a1 = F[b]
-AV.seg(a0, a1, M.A_pour, at=(FX0 - 0.55, 1.25, 0), expr='serious', face=(FX0 - 0.2, 0.4), tocam=0.3)
-KID.seg(a0, a1, M.A_idle, at=(FX0 + 0.9, -0.9, 0), expr='listen', scale=0.72, face=(FX0 - 0.4, 0.8), tocam=0.4)
+b = 5; a0, a1 = F[b]; CUT5 = B0(5) + 44
+AV.seg(a0, CUT5, M.A_idle, at=(PIT[0] + 0.05, PIT[1] + 0.75, 0), expr='serious', face=(PIT[0], PIT[1] - 1), tocam=0.2)
+AV.seg(CUT5, a1, M.A_pour, at=(AVG[0], AVG[1], 0), expr=[(0, 'serious'), (14, 'determined')], face=(AVG[0], AVG[1] - 2), tocam=0.15)
+KID.seg(a0, a1, M.A_idle, at=(AVG[0] - 0.95, AVG[1] - 0.55, 0), expr=[(0, 'listen'), (CUT5 - a0 + 22, 'shocked')], scale=0.72, face=(AVG[0] + 0.3, AVG[1] - 1.1), tocam=0.3)
 # --- b6: avo martela a argola em brasa
 b = 6; a0, a1 = F[b]
 AV.seg(a0, a1, M.A_hammer, at=(FX0 + 0.12, 1.12, 0), rz=deg(0), expr='angry', per=20)
@@ -541,7 +537,12 @@ CAMS[1] = cam1
 CAMS[2] = lambda g, f, n: (tuple((rootp(VT, f) + rootp(RF, f)) / 2 + Vector((5.5, -6.5, 1.3))), tuple((rootp(VT, f) + rootp(RF, f)) / 2 + Vector((0, 0, 0.8))), 22)
 CAMS[3] = mv((14.0, -1.4, 1.25), (14.6, -5.2, 0.8), (14.2, -1.9, 1.2), (14.6, -5.2, 0.8), 24, 26)
 CAMS[4] = mv((13.4, -7.3, 0.8), (14.4, -4.3, 0.7), (13.2, -7.6, 0.95), (14.4, -4.3, 0.85), 26, 26)
-CAMS[5] = mv((FX0 + 0.4, -3.6, 1.5), (FX0 - 0.2, 0.5, 0.7), (FX0 + 0.1, -3.2, 1.3), (FX0 - 0.3, 0.6, 0.6), 22, 25)
+def cam5(g, f, n):
+    if f < CUT5:   # close no cadinho no fogo: o ferro velho virando liquido
+        t = ss(0, CUT5 - B0(5), g); return lerpv((PIT[0] + 0.45, PIT[1] - 1.25, 1.45), (PIT[0] + 0.32, PIT[1] - 1.0, 1.3), t), (PIT[0], PIT[1] + 0.05, 0.45), 30
+    t = ss(CUT5 - B0(5), n, g)   # o avo despeja: rosto dele, o filete e o molde no mesmo quadro
+    return lerpv((AVG[0] + 2.2, AVG[1] - 2.5, 1.2), (AVG[0] + 1.9, AVG[1] - 2.15, 1.1), t), (AVG[0] + 0.2, AVG[1] - 0.75, 0.66), lerp(26, 29, t)
+CAMS[5] = cam5
 CAMS[6] = mv((FX0 + 1.2, -2.2, 1.2), (FX0 + 0.0, 0.7, 0.95), (FX0 + 0.9, -1.8, 1.05), (FX0 + 0.1, 0.7, 0.9), 26, 30)
 CAMS[7] = mv((FX0 - 0.4, -3.4, 1.0), (FX0 - 0.1, -0.4, 0.75), (FX0 - 0.2, -3.0, 0.95), (FX0 - 0.1, -0.45, 0.8), 24, 27)
 CAMS[8] = mv((FX0 - 2.3, -3.0, 1.25), (FX0 - 2.9, -0.3, 0.7), (FX0 - 2.4, -2.6, 1.15), (FX0 - 2.7, -0.4, 0.72), 24, 28)
@@ -605,7 +606,7 @@ def peso_vt(f):
 VT.peso = peso_vt
 VB.peso = lambda f: 0.0 if WT('tirou', 18) + 6 <= f < B0(23) + 14 else 1.0
 KID.peso = lambda f: 1.0
-M.CUTS = set(B0(bb) for bb in BT)
+M.CUTS = set(B0(bb) for bb in BT) | {CUT5}
 MARK('for i, ac in enumerate((VT, VB')
 for i, ac in enumerate((VT, VB, KID, RF, AV, PT)): ac.bake(seed=i + 1)
 sc.frame_set(0)
@@ -648,8 +649,11 @@ for i, (ro, fr, vel) in enumerate(REL):
     # Rafa (b41) mexe na argola 0
     for j in range(3): key(FREE[i], 'location', j, L[j])
     key(FREE[i], 'rotation_euler', 0, RX)
-    fx.puff(LAND[-1][0], (LAND[-1][1].x, LAND[-1][1].y, 0.05), n=5, size=0.14, spread=0.5, up=0.25, life=24, seed=i)
-    fx.debris_burst(LAND[-1][0], (LAND[-1][1].x, LAND[-1][1].y, 0.05), n=5, speed=1.8, seed=i, size=0.035)
+    lf_, lp_ = LAND[-1]   # cada argola que cai: pancada seca, poeira, lascas do concreto, onda no chao
+    fx.puff(lf_, (lp_.x, lp_.y, 0.05), n=6, size=0.15, spread=0.8, up=0.3, life=30, seed=i)
+    fx.puff(lf_ + 2, (lp_.x, lp_.y, 0.05), n=2, size=0.2, spread=0.4, up=0.6, life=40, seed=i + 40, drift=(0.1, 0.3, 0.3))
+    fx.debris_burst(lf_, (lp_.x, lp_.y, 0.05), n=12, speed=2.6, seed=i, size=0.05)
+    fx.shockwave(lf_, (lp_.x, lp_.y, 0.02), R=1.0, life=11)
 # argola na mao na praia (b18-b23)
 TAKE = WT('tirou', 18) + 6
 hand_pairs = [[], [], []]
@@ -672,7 +676,7 @@ for k, sf in enumerate(STEPS0):    # b0: cada passo racha a pista
     crack_at(CRACKS[ci], sf, (foot.x, foot.y, 0.0), 0.22, rz=k * 1.7); ci += 1
     fx.puff(sf, (foot.x, foot.y, 0.04), n=3, size=0.09, spread=0.25, up=0.12, life=18, seed=40 + k)
 for i, (lf, lp) in enumerate(LAND):   # b31/32: argolas
-    crack_at(CRACKS[ci], lf, (lp.x, lp.y, 0.0), 0.35, s1=1.7, f1=CRK, rz=i * 1.3); ci += 1
+    crack_at(CRACKS[ci], lf, (lp.x, lp.y, 0.0), 0.55, s1=2.6, f1=CRK, rz=i * 1.3); ci += 1
 # b4: estrela no pe
 STAR_P = (14.25, -4.45, 0.2)
 key(STAR, 'location', 0, [(HIT4 - 1, M.HIDE[0]), (HIT4, STAR_P[0]), (HIT4 + 10, M.HIDE[0])], 'CONSTANT')
@@ -684,11 +688,14 @@ fx.puff(HIT4, (14.2, -4.4, 0.05), n=3, size=0.1, spread=0.3, up=0.15, life=16, s
 CTR = Vector((sum(p.x for _, p in LAND) / 4, sum(p.y for _, p in LAND) / 4, 0.03))
 fx.shockwave(CRK, (CTR.x, CTR.y, 0.02), R=3.5, life=16); fx.shockwave(CRK + 4, (CTR.x, CTR.y, 0.02), R=2.2, life=14)
 pass
-for i, (lf, lp) in enumerate(LAND):
-    fx.puff(CRK + i, (lp.x, lp.y, 0.05), n=8, size=0.3, spread=1.4, up=0.7, life=40, seed=60 + i)
-    fx.debris_burst(CRK + i, (lp.x, lp.y, 0.05), n=10, speed=3.2, seed=70 + i, size=0.06)
+for i, (lf, lp) in enumerate(LAND):   # meia tonelada: o concreto estoura, nuvem grossa de poeira que sobe e fica pairando
+    fx.puff(CRK + i, (lp.x, lp.y, 0.05), n=8, size=0.28, spread=1.9, up=0.8, life=46, seed=60 + i)
+    fx.puff(CRK + 4 + i, (lp.x, lp.y, 0.1), n=2, size=0.42, spread=0.8, up=1.5, life=55, seed=80 + i, drift=(0.2, 0.5, 0.6))
+    fx.debris_burst(CRK + i, (lp.x, lp.y, 0.05), n=18, speed=4.4, seed=70 + i, size=0.075)
+fx.flash_at(CRK, (CTR.x, CTR.y, 0.2), R=1.2, life=5)
+fx.puff(CRK + 6, (CTR.x, CTR.y, 0.05), n=12, size=0.35, spread=3.4, up=0.3, life=48, seed=99)   # anel de poeira rasteira
 SLABS = []
-for i, (lf, lp) in enumerate(LAND): SLABS += M.slabs((lp.x, lp.y), 90 + i, n=5, R=0.5)
+for i, (lf, lp) in enumerate(LAND): SLABS += M.slabs((lp.x, lp.y), 90 + i, n=7, R=0.62)
 for s in SLABS:
     z = s.location.z; rx = s.rotation_euler.copy()
     key(s, 'location', 2, [(CRK - 1, -0.3), (CRK + 4, z), (NF - 1, z)])
@@ -726,8 +733,138 @@ for f in range(F[14][0], F[14][1], 9):
 fx.puff(DROP1, (0.0, -0.4, 0.04), n=7, size=0.2, spread=0.8, up=0.2, life=26, seed=101); fx.shockwave(DROP1, (0.0, -0.4, 0.02), R=1.3, life=12)
 STEPSHAKE.append((DROP1, 8, 0.03))
 # b5/b6 forja: fagulhas
-for f in range(F[5][0] + 10, F[5][1], 7): fx.sparks(f, (FX0 - 0.35, 0.45, 0.14), n=4, speed=1.6, seed=f, up=1.0)
-for hf in HITS6: fx.sparks(hf, (FX0 + 0.2, 0.6, 0.78), n=16, speed=2.8, seed=hf, up=1.3)
+# ===================== FORJA (b5-b10): fogo vivo, ferro velho derretendo, ferro liquido escorrendo do cadinho para o molde
+from mathutils import Matrix as _Mx, Euler as _Eu
+FA, FB = B0(5), B1(10)
+GLOW3 = toon('glow3', '#fff6c8', flat=True, emit=3.4); DARKI = toon('darkiron', '#2c2a2e', shade=0.5, spec=True)
+FLAME = toon('flame', '#ff9a2a', flat=True, emit=2.6); FLAME2 = toon('flame2', '#ffe070', flat=True, emit=3.2)
+_rf = random.Random(55)
+def flames(cx, cy, z0, R, n, h, seed):   # linguas de fogo: cones que tremem, crescem e encolhem a cada quadro
+    r = random.Random(seed)
+    for i in range(n):
+        a = 2 * math.pi * i / n + r.uniform(-0.3, 0.3); rr = R * r.uniform(0.3, 1.0); hh = h * r.uniform(0.6, 1.2)
+        o = make('cone', (cx + rr * math.cos(a), cy + rr * math.sin(a), z0 + hh * 0.5), (0.045 * hh / 0.25, 0.045 * hh / 0.25, hh * 0.5), mat=FLAME2 if i % 3 == 0 else FLAME, segs=7)
+        ph = r.uniform(0, 6.28); sp = r.uniform(0.5, 0.9)
+        sz = [(f, max(0.25, 0.75 + 0.35 * math.sin(f * sp + ph) + 0.2 * math.sin(f * 1.7 * sp + 2 * ph))) for f in range(FA - 2, FB + 2)]
+        key(o, 'scale', 2, sz); key(o, 'scale', 0, [(f, 0.8 + 0.25 * v) for f, v in sz]); key(o, 'scale', 1, [(f, 0.8 + 0.25 * v) for f, v in sz])
+        key(o, 'rotation_euler', 0, [(f, 0.18 * math.sin(f * 0.37 + ph)) for f in range(FA - 2, FB + 2, 2)])
+# fogareiro do cadinho (pedras + grelha + fogo) e mais fogo na forja do fundo
+for i in range(9):
+    a = 2 * math.pi * i / 9; make('sphere', (PIT[0] + 0.33 * math.cos(a), PIT[1] + 0.33 * math.sin(a), 0.08), (0.11, 0.1, 0.09), mat=STONE, ol=0.008, segs=8)
+for i in range(7): make('sphere', (PIT[0] + _rf.uniform(-0.2, 0.2), PIT[1] + _rf.uniform(-0.2, 0.2), 0.04), (0.06,) * 3, mat=GLOW if i % 2 else GLOW2, segs=8)
+for k in range(4): make('cylcap', (PIT[0] - 0.18 + 0.12 * k, PIT[1], 0.17), (0.012, 0.012, 0.3), rot=(math.pi / 2, 0, 0), mat=DARKI, segs=6)
+flames(PIT[0], PIT[1], 0.05, 0.3, 14, 0.44, 3)
+flames(FX0 + 1.6, 2.4, 1.0, 0.6, 12, 0.4, 4)
+# cadinho com cabo (o avo segura pelo cabo e gira para derramar)
+CRUC = empty('cruc', (0, 0, 0))
+make('cyl', (0, 0, -0.07), (0.2, 0.2, 0.25), mat=toon('cruc', '#4a3a33', shade=0.55), ol=0.012, parent=CRUC, segs=18)   # boca aberta: ve o ferro dentro
+make('cylcap', (0, 0, -0.31), (0.2, 0.2, 0.012), mat=toon('cruc', '#4a3a33', shade=0.55), parent=CRUC, segs=18)
+make('torus:0.25', (0, 0, 0.18), (0.2, 0.2, 0.2), mat=toon('crucr', '#5c4a40', shade=0.55), ol=0.008, parent=CRUC, segs=18)
+make('cone', (0.21, 0, 0.17), (0.05, 0.06, 0.03), rot=(0, math.pi / 2, 0), mat=toon('cruc', '#4a3a33', shade=0.55), parent=CRUC, segs=8)   # bico
+make('torus:0.12', (0, 0, -0.02), (0.215, 0.215, 0.215), mat=DARKI, parent=CRUC, segs=18)   # anel do cabo
+make('cylcap', (0, 0.4, -0.02), (0.016, 0.016, 0.2), rot=(math.pi / 2, 0, 0), mat=DARKI, ol=0.005, parent=CRUC, segs=8)
+make('cylcap', (0, 0.6, -0.02), (0.022, 0.022, 0.07), rot=(math.pi / 2, 0, 0), mat=WOOD, ol=0.005, parent=CRUC, segs=8)
+SURF = empty('crsurf', (0, 0, 0), CRUC)
+make('cylcap', (0, 0, 0), (0.17, 0.17, 0.008), mat=GLOW2, parent=SURF, segs=18)
+for k in range(5): make('sphere', (_rf.uniform(-0.1, 0.1), _rf.uniform(-0.1, 0.1), 0.01), (0.022, 0.022, 0.008), mat=GLOW3, parent=SURF, segs=8)
+SCRAP = []
+for k in range(7):
+    o = make('cube', (_rf.uniform(-0.09, 0.09), _rf.uniform(-0.09, 0.09), 0.12 + _rf.uniform(0, 0.08)), (_rf.uniform(0.03, 0.07), _rf.uniform(0.015, 0.03), _rf.uniform(0.02, 0.04)),
+             rot=(_rf.uniform(0, 1), _rf.uniform(0, 1), _rf.uniform(0, 3)), mat=GLOW if k % 2 else DARKI, ol=0.004, parent=CRUC, smooth=False)
+    SCRAP.append(o)
+BUB = [make('sphere', (0, 0, 0), (0.025,) * 3, mat=GLOW3, parent=SURF, segs=8) for _ in range(5)]
+# caminho do cadinho: no fogo ate o corte; depois nas maos do avo
+TILT = lambda g: 1.3 * ss(6, 20, g) * (1 - 0.55 * ss(48, 58, g))
+PATH = {}
+for f in range(FA, FB + 1):
+    if f < CUT5 or f > B1(5): PATH[f] = (Vector((PIT[0], PIT[1], 0.5)), 0.0); continue
+    sc.frame_set(f); h = (AV.J['wrL'].matrix_world.translation + AV.J['wrR'].matrix_world.translation) / 2
+    PATH[f] = (Vector((h.x, h.y - 0.66, h.z - 0.02)), TILT(f - CUT5))
+for j in range(3): key(CRUC, 'location', j, [(f, PATH[f][0][j]) for f in range(FA, FB + 1)])
+key(CRUC, 'rotation_euler', 1, [(f, PATH[f][1]) for f in range(FA, FB + 1)])
+def lip_at(f):
+    o, th = PATH[f]; return o + _Mx.Rotation(th, 4, 'Y') @ Vector((0.25, 0, 0.17))
+# o ferro velho afunda e some; o liquido sobe e borbulha
+WD = WT('derreteu', 5)
+for o in SCRAP:
+    z0 = o.location.z; key(o, 'location', 2, [(FA, z0), (WD + 6, z0 - 0.05), (CUT5, z0 - 0.16)])
+    for i in range(3): key(o, 'scale', i, [(FA, 1.0), (WD - 4, 1.0), (CUT5 - 4, 0.0)])
+key(SURF, 'location', 2, [(FA, 0.02), (WD, 0.06), (CUT5 - 2, 0.13), (CUT5 + 20, 0.13), (CUT5 + 50, 0.0)])
+for i, o in enumerate(BUB):
+    bx, by = _rf.uniform(-0.11, 0.11), _rf.uniform(-0.11, 0.11); o.location = (bx, by, 0.0)
+    pr = []
+    for f in range(FA, CUT5 + 30):
+        t = ((f + 7 * i) % 13) / 13.0; pr.append((f, 0.02 + 1.4 * t if t < 0.75 else 0.0))
+    for j in range(3): key(o, 'scale', j, pr)
+for f in range(FA + 6, CUT5, 6): fx.sparks(f, (PIT[0] + _rf.uniform(-0.08, 0.08), PIT[1] + _rf.uniform(-0.08, 0.08), 0.66), n=2, speed=0.9, seed=f + 500, up=1.8)
+# molde da argola: bloco escuro com canal em anel que se enche de ferro brilhante
+PF = CUT5 + 22; L0 = lip_at(PF); FALL = math.sqrt(2 * max(0.2, L0.z - 0.14) / 9.8); VH = 0.35
+D5 = Vector((L0.x + VH * FALL, L0.y, 0.14))
+make('cube', (D5.x - 0.02, D5.y - 0.12, 0.065), (0.24, 0.27, 0.065), mat=DARKI, ol=0.01, smooth=False)
+make('torus:0.3', (D5.x - 0.02, D5.y - 0.2, 0.13), (0.13, 0.13, 0.07), mat=toon('groove', '#141215', shade=0.8), segs=28)
+make('cylcap', (D5.x, D5.y, 0.13), (0.05, 0.05, 0.01), mat=toon('groove', '#141215', shade=0.8), segs=14)
+FILL = make('torus:0.3', (D5.x - 0.02, D5.y - 0.2, 0.135), (0.13, 0.13, 0.06), mat=GLOW2, segs=28, name='ringfill')
+SPRUE = make('cylcap', (D5.x, D5.y, 0.136), (0.045, 0.045, 0.012), mat=GLOW3, segs=14, name='sprue')
+P0, P1 = CUT5 + 18, CUT5 + 52   # filete de ferro liquido
+for j in range(2): key(FILL, 'scale', j, [(0, 0.0), (P0 + 3, 0.0), (P0 + 4, 1.0), (P1, 1.0), (B1(10), 1.0)])
+key(FILL, 'scale', 2, [(0, 0.0), (P0 + 3, 0.0), (P0 + 4, 0.15), (P1, 1.0), (P1 + 1, 1.0)])
+for j in range(3): key(SPRUE, 'scale', j, [(0, 0.0), (P0 + 2, 0.0), (P0 + 4, 1.0)] + [(f, 1.0 + 0.18 * math.sin(f * 1.3)) for f in range(P0 + 5, P1, 2)] + [(P1 + 6, 1.0)])
+# glints cintilando no metal liquido
+for i in range(8):
+    a = 2 * math.pi * i / 8; o = make('sphere', (D5.x - 0.02 + 0.13 * math.cos(a), D5.y - 0.2 + 0.13 * math.sin(a), 0.155), (0.012,) * 3, mat=GLOW3, segs=6)
+    for j in range(3): key(o, 'scale', j, [(f, (1.0 if ((f // 3 + i * 5) % 7) < 2 else 0.0) if f > P0 + 4 + 3 * i else 0.0) for f in range(P0, FB, 1)], 'CONSTANT')
+# filete continuo (8 gomos) + gotas correndo por dentro (fluxo) -> parece liquido descendo
+SEG = [make('cylcap', M.HIDE, (1, 1, 1), mat=GLOW2, segs=10, name='stream%d' % i) for i in range(8)]
+BL = M.Pool(lambda i: make('sphere', M.HIDE, (1, 1, 1), mat=GLOW3 if i % 3 == 0 else GLOW2, segs=8, name='blob%d' % i), 48)
+def strm(f, tau):
+    L = lip_at(f); T = math.sqrt(2 * max(0.05, L.z - D5.z) / 9.8); u = min(tau, T)
+    return Vector((lerp(L.x, D5.x, u / T), lerp(L.y, D5.y, u / T), L.z - 4.9 * u * u)), T
+SK = {i: ([[], [], []], [[], [], []], [[], [], []]) for i in range(8)}
+for f in range(FA, FB + 1):
+    on = P0 <= f <= P1; w = ss(P0, P0 + 3, f) * (1 - ss(P1 - 5, P1, f))
+    for i in range(8):
+        if not on:
+            for j in range(3): SK[i][0][j].append((f, M.HIDE[j])); SK[i][1][j].append((f, 0.0)); SK[i][2][j].append((f, 0.0))
+            continue
+        T = strm(f, 0)[1]; a, _ = strm(f, T * i / 8); b, _ = strm(f, T * (i + 1) / 8); c = (a + b) / 2; v = b - a
+        rot = v.normalized().to_track_quat('Z', 'Y').to_euler()
+        rr = (0.022 + 0.008 * i / 8) * w * (1 + 0.15 * math.sin(f * 1.7 + i * 2.1))   # afina e alarga, treme
+        for j in range(3): SK[i][0][j].append((f, c[j])); SK[i][2][j].append((f, rot[j]))
+        SK[i][1][0].append((f, rr)); SK[i][1][1].append((f, rr)); SK[i][1][2].append((f, v.length * 0.62))
+for i, o in enumerate(SEG):
+    for j in range(3): key(o, 'location', j, SK[i][0][j], 'CONSTANT'); key(o, 'scale', j, SK[i][1][j], 'CONSTANT'); key(o, 'rotation_euler', j, SK[i][2][j], 'CONSTANT')
+for f in range(P0, P1 - 4):
+    for q in range(3):
+        off = q / 3.0; lf = 12
+        def fn(g, ff, f0=f, off=off):
+            tau = (g + off) / 30.0; p, T = strm(ff, tau); sp = 1 + 9.8 * tau
+            if tau > T: return tuple(M.HIDE), (0, 0, 0), 1.0, (0, 0, 0)
+            r = 0.026 * (1 + 0.3 * math.sin(ff * 2.1 + off * 9)); return tuple(p), (r, r, r * min(2.5, sp)), 1.0, (0, 0, 0)
+        BL.spawn(f, f + lf, fn)
+BL.bake(rot=True)
+for f in range(P0, P1, 2): fx.sparks(f, (D5.x, D5.y, 0.16), n=3, speed=1.5, seed=f + 900, up=1.4)
+for f in range(P0, B1(5), 9): fx.puff(f, (D5.x - 0.02, D5.y + 0.05, 0.2), n=1, size=0.04, spread=0.08, up=0.5, life=26, seed=f + 77, drift=(0.03, 0.12, 0.2))
+# brasas subindo pelo ar da forja (o tempo todo)
+EMB = M.Pool(lambda i: make('sphere', M.HIDE, (0.012, 0.012, 0.012), mat=GLOW2 if i % 2 else GLOW, segs=6, name='ember%d' % i), 60)
+for f in range(FA, FB, 2):
+    for src in ((PIT[0], PIT[1], 0.4), (FX0 + 1.6, 2.4, 1.2)):
+        r = random.Random(f * 7 + int(src[0] * 10)); x0 = src[0] + r.uniform(-0.25, 0.25); y0 = src[1] + r.uniform(-0.2, 0.2); lf = r.randint(36, 60); ph = r.uniform(0, 6)
+        def fe(g, ff, x0=x0, y0=y0, z0=src[2], ph=ph, lf=lf):
+            t = g / 30.0; s = 0.9 * (1 - g / lf); return (x0 + 0.08 * math.sin(t * 3 + ph), y0 + 0.06 * math.cos(t * 2.3 + ph), z0 + 0.55 * t), (s, s, s)
+        EMB.spawn(f, f + lf, fe)
+EMB.bake()
+POURK = lambda f: 1.0 + 1.6 * ss(P0, P0 + 4, f) * (1 - ss(P1, P1 + 10, f))
+for hf in HITS6:   # cada martelada: chuva de faiscas, clarao, a argola amassa e volta
+    fx.sparks(hf, (FX0 + 0.2, 0.6, 0.78), n=26, speed=3.3, seed=hf, up=1.3); fx.flash_at(hf, (FX0 + 0.2, 0.6, 0.78), R=0.22, life=5)
+key(HOTRING, 'scale', 2, [(B0(6), 1.0)] + [q for hf in HITS6 for q in ((hf - 1, 1.0), (hf + 1, 0.62), (min(hf + 7, B1(6) - 2), 1.0))])
+for i in (0, 1): key(HOTRING, 'scale', i, [(B0(6), 1.0)] + [q for hf in HITS6 for q in ((hf - 1, 1.0), (hf + 1, 1.12), (min(hf + 7, B1(6) - 2), 1.0))])
+make('cube', (FX0 - 0.45, 0.62, 0.27), (0.25, 0.22, 0.27), mat=WOOD, ol=0.01, smooth=False)   # banco das argolas
+# as quatro argolas prontas aparecem uma a uma ao lado da bigorna (ainda em brasa, soltando vapor)
+for k in range(4):
+    o = make('torus:0.42', (FX0 - 0.56 + 0.22 * (k % 2), 0.52 + 0.2 * (k // 2), 0.575), (0.09, 0.09, 0.09), mat=GLOW, ol=0.006, segs=24, name='ring4_%d' % k)
+    t0 = HITS6[k] + 5 if k < len(HITS6) else B1(6) - 8
+    for j in range(3): key(o, 'scale', j, [(0, 0.0), (t0, 0.0), (t0 + 3, 1.15), (t0 + 6, 1.0)])
+    fx.puff(t0 + 2, (FX0 - 0.56 + 0.22 * (k % 2), 0.52 + 0.2 * (k // 2), 0.62), n=1, size=0.04, spread=0.06, up=0.4, life=22, seed=k + 333)
 for f in range(F[6][0], F[6][1], 11): fx.sparks(f, (FX0 + 1.6, 2.4, 1.1), n=3, speed=1.0, seed=f + 3, up=1.6)
 # b19/b20/b21 areia
 fx.puff(CHIN, (-2, HY + 1.75, 1.55), n=3, size=0.06, spread=0.12, up=0.05, life=10, seed=19)
@@ -811,9 +948,6 @@ for i, k in enumerate(('wL', 'wR', 'aL', 'aR')):
 
 # ---------------------------------------------- forja: argola em brasa, cadinho, molde
 vis(HOTRING, [(0, 0), (B0(6), 1), (B1(6), 0)])
-key(CRUC, 'rotation_euler', 1, [(B0(5), 0.0), (B0(5) + 20, 0.0), (B0(5) + 40, 0.8)])
-key(CRUC, 'location', 2, [(B0(5), 0.0), (B0(5) + 20, 0.0), (B0(5) + 40, 0.35)])
-vis(POUR, [(0, 0), (B0(5) + 38, 1), (B1(5), 0)]); vis(MOLD, [(0, 0), (B0(5) + 42, 1)])
 # martelo na mao do avo (b6)
 hp = [[], [], []]; hr = [[], [], []]
 for f in range(B0(6), B1(6)):
@@ -925,7 +1059,7 @@ for j in range(3):
     fcv.keyframe_points.add(len(pr)); fcv.keyframe_points.foreach_set('co', [c for p in pr for c in p]); fcv.keyframe_points.foreach_set('interpolation', [0] * len(pr)); fcv.update()
 fcv = nt_ad.action.fcurves.new('nodes["HS"].inputs[2].default_value'); fcv.keyframe_points.add(len(sat_pairs)); fcv.keyframe_points.foreach_set('co', [c for p in sat_pairs for c in p]); fcv.keyframe_points.foreach_set('interpolation', [0] * len(sat_pairs)); fcv.update()
 # luz da forja: pisca
-key(FL, 'energy', 0, [(f, (900 + 180 * math.sin(f * 0.9) + 120 * math.sin(f * 2.3)) if mood([b for b in BT if B0(b) <= f < B1(b)][0]) == 'forge' else 0) for f in range(0, NF, 2)])
+key(FL, 'energy', 0, [(f, POURK(f) * (900 + 180 * math.sin(f * 0.9) + 120 * math.sin(f * 2.3)) if mood([b for b in BT if B0(b) <= f < B1(b)][0]) == 'forge' else 0) for f in range(0, NF, 1)])
 key(FL2, 'energy', 0, [(f, 250 if m == 'forge' else 0) for f, m in MOODS], 'CONSTANT')
 for hf in HITS6: key(FL, 'energy', 0, [(hf, 2200), (hf + 3, 900)])
 
