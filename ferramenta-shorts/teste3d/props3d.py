@@ -162,3 +162,202 @@ def bollard(x, y, z0, mat=None):
     """cabeco de amarracao de cais (ferro fundido em forma de cogumelo)"""
     m = mat or toon('pboll', '#2f3238', shade=0.5, spec=True, tex='metal')
     lathe([(0, 0.26), (0.06, 0.26), (0.08, 0.2), (0.12, 0.17), (0.4, 0.15), (0.48, 0.17), (0.56, 0.26), (0.62, 0.27), (0.66, 0.24), (0.7, 0.0)], (x, y, z0), m, segs=22, ol=0.012)
+
+# ======================================================================== QUARTO (padrao 09/12, rodada 4)
+def nightstand(x, y, z0=0.0, rz=0.0, lamp=True):
+    """criado-mudo: caixa chanfrada com 2 gavetas e puxadores, pes curtos, abajur torneado com cupula e livro"""
+    P = _Place(x, y, z0, rz); fm = WOODM(); fd = WOODD()
+    make('cube', P.p(0, 0, 0.36), (0.24, 0.21, 0.26), rot=P.r(), mat=fm, ol=0.01, smooth=False, bevel=0.012)
+    make('cube', P.p(0, 0, 0.635), (0.26, 0.23, 0.018), rot=P.r(), mat=fd, ol=0.008, smooth=False, bevel=0.008)
+    for k in range(2):
+        make('cube', P.p(0, -0.215, 0.26 + k * 0.2), (0.2, 0.01, 0.075), rot=P.r(), mat=fd, smooth=False, bevel=0.006)
+        make('sphere', P.p(0, -0.235, 0.26 + k * 0.2), (0.018, 0.014, 0.018), mat=toon('pknob', '#c9a24a', shade=0.6, spec=True), segs=10)
+    for sx in (-1, 1):
+        for sy in (-1, 1): make('cube', P.p(sx * 0.2, sy * 0.17, 0.05), (0.02, 0.02, 0.05), rot=P.r(), mat=fd, smooth=False, bevel=0.005)
+    if lamp:
+        lathe([(0, 0.07), (0.02, 0.07), (0.035, 0.05), (0.08, 0.035), (0.2, 0.05), (0.26, 0.03), (0.32, 0.012), (0.36, 0.0)], P.p(0.08, 0.04, 0.653), toon('plampb', '#c8603c', shade=0.65), segs=16, ol=0.006)
+        lathe([(0, 0.15), (0.005, 0.15), (0.17, 0.09), (0.175, 0.0)], P.p(0.08, 0.04, 0.97), toon('pshade', '#f6e4b0', shade=0.85, emit=1.3, tex='fabric'), segs=20, ol=0.006)
+    make('cube', P.p(-0.12, -0.04, 0.668), (0.08, 0.11, 0.016), rot=P.r(0, 0, 0.2), mat=toon('pbook1', '#7a2f2f', shade=0.65), ol=0.004, smooth=False, bevel=0.004)
+
+def rug(x, y, w, d, col='#b0452f', border='#e8d6a8', z0=0.0, rz=0.0):
+    """tapete: base de tecido chanfrada, barra de outra cor, losango no meio, franjas nas pontas"""
+    P = _Place(x, y, z0, rz)
+    make('cube', P.p(0, 0, 0.006), (w / 2, d / 2, 0.006), rot=P.r(), mat=toon('prugb', border, shade=0.72, tex='fabric'), smooth=False, bevel=0.004)
+    make('cube', P.p(0, 0, 0.009), (w / 2 - 0.12, d / 2 - 0.12, 0.006), rot=P.r(), mat=toon('prug', col, shade=0.68, tex='fabric'), smooth=False, bevel=0.004)
+    make('cube', P.p(0, 0, 0.012), (min(w, d) * 0.22, min(w, d) * 0.22, 0.005), rot=P.r(0, 0, math.pi / 4), mat=toon('prugb', border, shade=0.72, tex='fabric'), smooth=False)
+    for sy in (-1, 1):
+        for k in range(int(w / 0.06)):
+            make('cube', P.p(-w / 2 + 0.03 + k * 0.06, sy * (d / 2 + 0.03), 0.004), (0.008, 0.03, 0.003), rot=P.r(), mat=toon('prugb', border, shade=0.72), smooth=False)
+
+def window(x, y, zc, rz=0.0, w=1.1, h=1.2, night=True, curtain='#c44a3a'):
+    """janela na parede (frente para -y local): batente, vidro com caixilho em cruz, peitoril, varao e
+    cortinas franzidas (pregas) presas dos dois lados"""
+    P = _Place(x, y, zc, rz); fr = WOODM()
+    gl = toon('pwinn', '#1d2f5c', flat=True) if night else toon('pwind', '#9cd0ee', shade=0.85, spec=True)
+    make('cube', P.p(0, 0, 0), (w / 2 + 0.07, 0.05, h / 2 + 0.07), rot=P.r(), mat=fr, ol=0.01, smooth=False, bevel=0.012)
+    make('cube', P.p(0, -0.03, 0), (w / 2, 0.03, h / 2), rot=P.r(), mat=gl, smooth=False)
+    make('cube', P.p(0, -0.06, 0), (0.022, 0.02, h / 2), rot=P.r(), mat=fr, smooth=False, bevel=0.004)
+    make('cube', P.p(0, -0.06, 0), (w / 2, 0.02, 0.022), rot=P.r(), mat=fr, smooth=False, bevel=0.004)
+    make('cube', P.p(0, -0.1, -h / 2 - 0.08), (w / 2 + 0.14, 0.1, 0.03), rot=P.r(), mat=fr, ol=0.006, smooth=False, bevel=0.01)
+    if night: make('sphere', P.p(w * 0.22, -0.035, h * 0.22), (0.09, 0.01, 0.09), mat=toon('pmoon', '#f6f2d4', flat=True), segs=14)
+    make('cylcap', P.p(0, -0.14, h / 2 + 0.16), (0.016, 0.016, w / 2 + 0.35), rot=P.r(0, math.pi / 2, 0), mat=toon('prod', '#6e4528', shade=0.6), ol=0.004, segs=8)
+    cm = toon('pcurt', curtain, shade=0.66, tex='fabric')
+    for sx in (-1, 1):   # cortina: 5 pregas (cilindros achatados) de cada lado
+        for k in range(5):
+            make('cylcap', P.p(sx * (w / 2 + 0.05 + k * 0.055), -0.15, 0.06), (0.04, 0.022, h / 2 + 0.2), rot=P.r(0, 0, 0.0), mat=cm, ol=0.004, segs=10)
+        make('torus:0.3', P.p(sx * (w / 2 + 0.16), -0.15, -0.1), (0.15, 0.06, 0.04), rot=P.r(math.pi / 2, 0, 0), mat=toon('ptie', '#e8c84a', shade=0.65), segs=14)   # laco
+
+def shelf(x, y, z, rz=0.0, w=1.2, seed=3):
+    """prateleira de parede (frente -y local) com maos-francesas e livros de alturas e cores variadas, um vaso"""
+    P = _Place(x, y, z, rz); fm = WOODM(); fd = WOODD(); rr = random.Random(seed)
+    make('cube', P.p(0, -0.13, 0), (w / 2, 0.13, 0.02), rot=P.r(), mat=fm, ol=0.008, smooth=False, bevel=0.006)
+    for sx in (-1, 1): make('cube', P.p(sx * (w / 2 - 0.12), -0.06, -0.1), (0.015, 0.06, 0.09), rot=P.r(), mat=fd, smooth=False, bevel=0.004)
+    cx = -w / 2 + 0.06; cols = ['#7a2f2f', '#2f4f7a', '#3e6b3a', '#c49a3a', '#5a3a6e', '#b85c38', '#264653']
+    while cx < w * 0.2:
+        bw = rr.uniform(0.025, 0.045); bh = rr.uniform(0.16, 0.24)
+        make('cube', P.p(cx + bw, -0.13, 0.02 + bh / 2), (bw, rr.uniform(0.07, 0.09), bh / 2), rot=P.r(0, rr.uniform(-0.06, 0.06), 0), mat=toon('pbk%d' % rr.randrange(7), rr.choice(cols), shade=0.65), ol=0.004, smooth=False, bevel=0.004)
+        cx += bw * 2 + 0.004
+    lathe([(0, 0.05), (0.04, 0.07), (0.12, 0.06), (0.16, 0.035), (0.2, 0.04)], P.p(w * 0.34, -0.13, 0.02), toon('pvase', '#3a7bd5', shade=0.6, spec=True), segs=14, ol=0.005)
+
+def picture(x, y, zc, rz=0.0, w=0.6, h=0.45):
+    """quadro na parede (frente -y local): moldura dourada chanfrada e paisagem (ceu, morro, sol)"""
+    P = _Place(x, y, zc, rz)
+    make('cube', P.p(0, 0, 0), (w / 2 + 0.05, 0.025, h / 2 + 0.05), rot=P.r(), mat=toon('pframe', '#b8892e', shade=0.6, spec=True), ol=0.006, smooth=False, bevel=0.015)
+    make('cube', P.p(0, -0.02, h * 0.12), (w / 2, 0.01, h * 0.38), rot=P.r(), mat=toon('psky', '#8cc7e8', flat=True), smooth=False)
+    make('cube', P.p(0, -0.021, -h * 0.3), (w / 2, 0.01, h * 0.2), rot=P.r(), mat=toon('pfield', '#5aa83c', flat=True), smooth=False)
+    make('sphere', P.p(-w * 0.18, -0.03, -h * 0.08), (w * 0.3, 0.008, h * 0.22), mat=toon('phill', '#3f8a2c', flat=True), segs=16)
+    make('sphere', P.p(w * 0.26, -0.03, h * 0.28), (0.04, 0.006, 0.04), mat=toon('psun', '#ffd23a', flat=True), segs=12)
+
+def chest(x, y, z0=0.0, rz=0.0, w=1.0, d=0.5, h=0.45):
+    """bau de madeira com tampa abaulada, cintas de ferro e fechadura"""
+    P = _Place(x, y, z0, rz); fm = WOODM(); im = toon('pchir', '#3d4048', shade=0.5, spec=True, tex='metal')
+    make('cube', P.p(0, 0, h / 2), (w / 2, d / 2, h / 2), rot=P.r(), mat=fm, ol=0.01, smooth=False, bevel=0.015)
+    make('cylcap', P.p(0, 0, h), (d / 2, d * 0.22, w / 2), rot=P.r(0, math.pi / 2, 0), mat=fm, ol=0.01, segs=18, cut=lambda c: c.y > 0.02)
+    for sx in (-0.32, 0.32):
+        make('cube', P.p(sx * w, 0, h / 2), (0.03, d / 2 + 0.006, h / 2 + 0.004), rot=P.r(), mat=im, smooth=False, bevel=0.004)
+    make('cube', P.p(0, -d / 2 - 0.01, h - 0.05), (0.05, 0.012, 0.07), rot=P.r(), mat=toon('plock', '#c9a24a', shade=0.6, spec=True), ol=0.004, smooth=False, bevel=0.006)
+
+# ======================================================================== OFICINA (ferramentas do ferreiro)
+def tongs(x, y, z, rz=0.0, ry=0.0, L=0.7):
+    """tenaz: dois bracos longos cruzados no pino, mandibulas curvas na ponta"""
+    P = _Place(x, y, z, rz); im = toon('ptool', '#2f3238', shade=0.5, spec=True, tex='metal')
+    for s in (-1, 1):
+        make('cube', P.p(s * 0.02, 0, 0), (0.012, 0.01, L / 2), rot=P.r(0, s * 0.05 + ry, 0), mat=im, ol=0.004, smooth=False, bevel=0.003)
+        make('cube', P.p(s * 0.03, 0, -L / 2 - 0.04), (0.012, 0.012, 0.05), rot=P.r(0, -s * 0.5, 0), mat=im, ol=0.004, smooth=False, bevel=0.003)
+    make('cylcap', P.p(0, -0.01, -L / 2 + 0.06), (0.018, 0.018, 0.012), rot=P.r(math.pi / 2, 0, 0), mat=im, segs=10)
+
+def hammer(x, y, z, rz=0.0, s=1.0, down=True):
+    """martelo pendurado (cabo de madeira torneado + cabeca chanfrada com pena)"""
+    P = _Place(x, y, z, rz); im = toon('ptool', '#2f3238', shade=0.5, spec=True, tex='metal')
+    lathe([(0, 0.016 * s), (0.05, 0.02 * s), (0.3 * s, 0.014 * s), (0.36 * s, 0.017 * s)], P.p(0, 0, -0.36 * s if down else 0), WOODM(), segs=10, ol=0.004)
+    make('cube', P.p(0, 0, (-0.38 if down else 0.38) * s), (0.06 * s, 0.025 * s, 0.03 * s), rot=P.r(), mat=im, ol=0.005, smooth=False, bevel=0.008 * s)
+
+def tool_rack(x, y, z, rz=0.0, w=1.6):
+    """painel de ferramentas na parede (frente -y local): tabua com pregos, tenazes, martelos, grosa, ferraduras"""
+    P = _Place(x, y, z, rz); fm = WOODD(); im = toon('ptool', '#2f3238', shade=0.5, spec=True, tex='metal')
+    make('cube', P.p(0, 0, 0), (w / 2, 0.025, 0.45), rot=P.r(), mat=fm, ol=0.01, smooth=False, bevel=0.01)
+    make('cube', P.p(0, -0.03, 0.3), (w / 2 - 0.05, 0.015, 0.02), rot=P.r(), mat=WOODM(), smooth=False)
+    xs = [-w / 2 + 0.15 + k * (w - 0.3) / 6 for k in range(7)]
+    tongs(*P.p(xs[0], -0.06, 0.0), rz=P.rz, L=0.62); tongs(*P.p(xs[1], -0.06, -0.02), rz=P.rz, L=0.55, ry=0.08)
+    hammer(*P.p(xs[2], -0.06, 0.3), rz=P.rz, s=1.0); hammer(*P.p(xs[3], -0.06, 0.3), rz=P.rz, s=0.8)
+    make('cube', P.p(xs[4], -0.06, -0.02), (0.018, 0.008, 0.28), rot=P.r(), mat=im, ol=0.004, smooth=False, bevel=0.003)   # grosa
+    lathe([(0, 0.015), (0.12, 0.018)], P.p(xs[4], -0.06, 0.26), WOODM(), segs=8, ol=0.003)
+    for k, xx in enumerate(xs[5:]):   # ferraduras
+        make('torus:0.25', P.p(xx, -0.05, 0.05), (0.07, 0.07, 0.03), rot=P.r(math.pi / 2, 0, 0), mat=im, ol=0.004, segs=18, cut=lambda c: c.z < -0.05)
+
+def barrel(x, y, z0=0.0, r=0.3, h=0.7, water=True):
+    """barril de tempera: aduelas abauladas, 3 aros de ferro, agua escura dentro"""
+    lathe([(0, r * 0.88), (h * 0.5, r), (h, r * 0.88)], (x, y, z0), toon('pbarrel', '#8a5a35', shade=0.6, tex='wood'), segs=18, ol=0.01)
+    for zz in (0.12, 0.5, 0.88):
+        rr = r * (0.88 + 0.12 * (1 - abs(zz - 0.5) * 2)) + 0.006
+        make('torus:0.12', (x, y, z0 + h * zz), (rr, rr, 0.18), mat=toon('phoop', '#3d4048', shade=0.5, spec=True), segs=20)
+    if water: make('cylcap', (x, y, z0 + h - 0.06), (r * 0.84, r * 0.84, 0.01), mat=toon('pwater', '#2a4a5c', shade=0.85, spec=True), segs=18)
+
+def bellows(x, y, z, rz=0.0):
+    """fole de couro: duas tabuas em gota, sanfona de couro, bico de ferro"""
+    P = _Place(x, y, z, rz)
+    for dz, rx in ((0.08, 0.1), (-0.08, -0.1)):
+        make('cylcap', P.p(0, 0, dz), (0.32, 0.22, 0.015), rot=P.r(rx, 0, 0), mat=WOODM(), ol=0.006, segs=16)
+    make('cylcap', P.p(0, 0, 0), (0.3, 0.2, 0.07), mat=toon('pleather', '#6b3a22', shade=0.6, tex='fabric'), ol=0.006, segs=16)
+    make('cone', P.p(0.4, 0, 0), (0.04, 0.04, 0.14), rot=P.r(0, math.pi / 2, 0), mat=toon('ptool', '#2f3238', shade=0.5, spec=True, tex='metal'), segs=10)
+    make('cylcap', P.p(-0.42, 0, 0), (0.025, 0.025, 0.14), rot=P.r(0, math.pi / 2, 0), mat=WOODD(), segs=8)
+
+# ======================================================================== ESTADIO / CENARIO ABERTO
+def starting_block(x, y, z0=0.0):
+    """bloco de partida de atletismo: trilho de metal, dois pedais inclinados com borracha"""
+    m = toon('psb', '#9aa3ad', shade=0.55, spec=True, tex='metal'); r = toon('psbr', '#1f2328', shade=0.7)
+    make('cube', (x, y, z0 + 0.02), (0.35, 0.04, 0.02), mat=m, ol=0.005, smooth=False, bevel=0.005)
+    for dx, dy in ((-0.15, 0.1), (0.1, -0.1)):
+        make('cube', (x + dx, y + dy, z0 + 0.09), (0.03, 0.08, 0.08), rot=(0, -0.7, 0), mat=m, ol=0.005, smooth=False, bevel=0.006)
+        make('cube', (x + dx - 0.02, y + dy, z0 + 0.1), (0.008, 0.07, 0.07), rot=(0, -0.7, 0), mat=r, smooth=False)
+
+def ad_board(x, y, z0, w, h, col, txt, txtcol='#ffffff', rz=0.0):
+    """placa de publicidade da beira do campo: chapa chanfrada, faixa, texto, pezinhos"""
+    from motor3d import text3d
+    P = _Place(x, y, z0, rz)
+    make('cube', P.p(0, 0, h / 2), (w / 2, 0.06, h / 2), rot=P.r(), mat=toon('pad_' + col, col, shade=0.72), ol=0.012, smooth=False, bevel=0.02)
+    make('cube', P.p(0, -0.065, 0.06), (w / 2 - 0.02, 0.006, 0.035), rot=P.r(), mat=toon('padst', '#ffffff', shade=0.8), smooth=False)
+    if txt: text3d(txt, P.p(0, -0.075, h * 0.56), h * 0.42, txtcol, rot=(math.pi / 2, 0, P.rz))
+    for sx in (-1, 1): make('cube', P.p(sx * (w / 2 - 0.2), 0.12, h * 0.3), (0.025, 0.1, h * 0.3), rot=P.r(-0.4, 0, 0), mat=toon('padleg', '#555a63', shade=0.6), smooth=False)
+
+def tree(x, y, z0=0.0, h=6.0, seed=1, col='#4f9a35'):
+    """arvore: tronco torneado com raizes, copa em 5-7 bolas de tons diferentes"""
+    rr = random.Random(seed)
+    lathe([(0, h * 0.07), (0.15, h * 0.05), (h * 0.45, h * 0.035), (h * 0.6, h * 0.025)], (x, y, z0), toon('ptrunk', '#6b4a2e', shade=0.6, tex='wood'), segs=10, ol=0.02)
+    tones = [col, '#5aa83c', '#3f8a2c', '#6bb84a']
+    for k in range(rr.randint(5, 7)):
+        a = rr.uniform(0, 2 * math.pi); d = rr.uniform(0, h * 0.18); s = rr.uniform(h * 0.17, h * 0.26)
+        make('sphere', (x + math.cos(a) * d, y + math.sin(a) * d, z0 + h * rr.uniform(0.62, 0.85)), (s, s, s * 0.9), mat=toon('pleaf%d' % (k % 4), tones[k % 4], shade=0.62, tex='grass'), ol=0.03, segs=12)
+
+def flag(x, y, z0, h=5.0, col='#c0392b', col2='#ffffff', nf=0, seed=0):
+    """mastro com bandeira de duas faixas que balanca (rotacao com chaves) -- devolve a bandeira"""
+    lathe([(0, 0.06), (0.1, 0.05), (h, 0.035), (h + 0.05, 0.06), (h + 0.1, 0.0)], (x, y, z0), toon('ppole', '#c9ced6', shade=0.55, spec=True), segs=10, ol=0.01)
+    piv = M.empty('flag%d' % seed, (x, y, z0 + h - 0.5))
+    make('cube', (x + 0.7, y, z0 + h - 0.32), (0.7, 0.012, 0.22), mat=toon('pflag', col, shade=0.7, tex='fabric'), ol=0.008, parent=piv, smooth=False)
+    make('cube', (x + 0.7, y, z0 + h - 0.68), (0.7, 0.012, 0.14), mat=toon('pflag2', col2, shade=0.7, tex='fabric'), ol=0.008, parent=piv, smooth=False)
+    if nf:
+        rr = random.Random(seed); ph = rr.uniform(0, 6)
+        M.key(piv, 'rotation_euler', 2, [(f, 0.35 * math.sin(f * 0.12 + ph) + 0.12 * math.sin(f * 0.37 + ph)) for f in range(0, nf + 1, 6)])
+    return piv
+
+def light_tower(x, y, h=24.0, face=1):
+    """torre de iluminacao: mastro de trelica (4 pernas + travessas), plataforma e grade 5x3 de refletores acesos"""
+    m = toon('ptower', '#7d828c', shade=0.6, spec=True, tex='metal')
+    for sx in (-1, 1):
+        for sy in (-1, 1): make('cylcap', (x + sx * 0.5, y + sy * 0.5, h / 2), (0.08, 0.08, h / 2), mat=m, segs=8, ol=0.01)
+    for k in range(1, int(h / 3)):
+        for sx in (-1, 1):
+            make('cube', (x + sx * 0.5, y, k * 3), (0.04, 0.5, 0.04), mat=m, smooth=False)
+            make('cube', (x, y + sx * 0.5, k * 3), (0.5, 0.04, 0.04), mat=m, smooth=False)
+    make('cube', (x, y, h + 0.1), (2.6, 0.8, 0.1), mat=m, ol=0.02, smooth=False, bevel=0.03)
+    make('cube', (x, y + 0.15 * face, h + 1.5), (2.5, 0.12, 1.3), rot=(0.25 * face, 0, 0), mat=toon('ptframe', '#3a3f47', shade=0.6), ol=0.03, smooth=False, bevel=0.03)
+    for i in range(5):
+        for j in range(3):
+            make('cylcap', (x - 2.0 + i, y - 0.05 * face, h + 0.7 + j * 0.8), (0.34, 0.34, 0.06), rot=(math.pi / 2 + 0.25 * face, 0, 0), mat=toon('plamp', '#fff6d8', flat=True, emit=1.6), segs=12)
+
+def scoreboard(x, y, z, w=16, h=8, face=-1):
+    """placar: moldura grossa chanfrada, painel escuro, faixa de luzes, duas pernas de trelica"""
+    m = toon('ptower', '#7d828c', shade=0.6, spec=True, tex='metal')
+    make('cube', (x, y, z), (w / 2 + 0.5, 0.5, h / 2 + 0.5), mat=toon('psbfr', '#2c5fa8', shade=0.7), ol=0.08, smooth=False, bevel=0.1)
+    make('cube', (x, y + 0.25 * face, z), (w / 2, 0.3, h / 2), mat=toon('board', '#1f2733', shade=0.8), smooth=False)
+    for k in range(int(w)):
+        make('sphere', (x - w / 2 + 0.5 + k, y + 0.56 * face, z + h / 2 + 0.2), (0.14, 0.05, 0.14), mat=toon('pbulb%d' % (k % 2), ['#ffd23a', '#ff6a3a'][k % 2], flat=True, emit=1.5), segs=8)
+    for sx in (-1, 1):
+        for sy in (-1, 1): make('cylcap', (x + sx * w * 0.3 + sy * 0.6, y, (z - h / 2) / 2), (0.15, 0.15, (z - h / 2) / 2), mat=m, segs=8)
+
+def tower_block(x, y, w, d, h, col, face=-1, seed=0, axis='x'):
+    """predio de apartamentos de fundo: corpo rebocado, base escura, grade de janelas com moldura na fachada
+    virada para o estadio (face -1 = -x), cornija, caixa d'agua e antena no teto"""
+    rr = random.Random(seed); wm = toon('ptb_' + col, col, shade=0.7, tex='plaster'); fr = toon('ptbfr', '#f4efe6', shade=0.75)
+    make('cube', (x, y, h / 2), (w / 2, d / 2, h / 2), mat=wm, ol=0.05, smooth=False, bevel=0.05)
+    make('cube', (x, y, 1.6), (w / 2 + 0.05, d / 2 + 0.05, 1.6), mat=toon('ptbbase', '#5d5a57', shade=0.65, tex='stone'), smooth=False, bevel=0.03)
+    make('cube', (x, y, h + 0.2), (w / 2 + 0.2, d / 2 + 0.2, 0.2), mat=fr, ol=0.02, smooth=False, bevel=0.04)
+    fx = x + face * (w / 2 + 0.03); nfl = int((h - 4.0) / 3.0); ncol = max(2, int(d / 2.6))
+    for i in range(nfl):
+        for k in range(ncol):
+            yy = y - d / 2 + d * (k + 0.5) / ncol; zz = 4.6 + i * 3.0
+            lit = rr.random() < 0.25
+            make('cube', (fx, yy, zz), (0.06, 0.55, 0.75), mat=fr, smooth=False)
+            make('cube', (fx + face * 0.03, yy, zz), (0.04, 0.45, 0.65), mat=toon('ptbwl', '#ffe39a', flat=True) if lit else toon('ptbgl', '#8fb6cf', shade=0.85, spec=True), smooth=False)
+    lathe([(0, 0.9), (1.4, 0.9), (1.6, 0.0)], (x + rr.uniform(-w / 4, w / 4), y + rr.uniform(-d / 4, d / 4), h + 0.4), toon('ptank', '#8a8f99', shade=0.6, tex='metal'), segs=12, ol=0.02)
+    make('cylcap', (x, y + d * 0.3, h + 2.5), (0.04, 0.04, 2.1), mat=toon('pant', '#3a3f47', shade=0.6), segs=6)

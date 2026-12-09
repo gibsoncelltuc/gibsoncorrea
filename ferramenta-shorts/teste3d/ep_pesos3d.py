@@ -48,6 +48,10 @@ SX0, SX1 = -100, 60
 plane(SX0, SX1, -4.2, 4.2, 0, TRK)
 for k in range(8): plane(SX0, SX1, -4.2 + k * 1.2 - 0.03, -4.2 + k * 1.2 + 0.03, 0.002, WL)
 for x in (-80.0, 20.0): plane(x - 0.05, x + 0.05, -4.2, 4.2, 0.003, WL)
+for sd in (1, -1): make('cube', ((SX0 + SX1) / 2, 4.25 * sd, 0.04), ((SX1 - SX0) / 2, 0.06, 0.04), mat=toon('curb', '#e8e6e0', shade=0.75, tex='concrete'), ol=0.01, smooth=False, bevel=0.01)   # meio-fio
+for k in range(7):   # numeros pintados nas raias (largada e chegada) + blocos de partida
+    for nx in (-81.2, 21.6): text3d(str(k + 1), (nx, -3.6 + k * 1.2, 0.006), 0.55, '#ffffff', rot=(0, 0, -math.pi / 2), extrude=0.0)
+    P3.starting_block(-80.55, -3.6 + k * 1.2)
 CHK = toon('chk', '#222222', shade=0.8)
 for k in range(14):
     for j in range(2):
@@ -62,6 +66,16 @@ for side in (1, -1):
         make('cube', ((SX0 + SX1) / 2, y + 0.8 * side, z / 2), ((SX1 - SX0) / 2, 0.8, z / 2), mat=CONC if t % 2 else CONC2, smooth=False)
     make('cube', ((SX0 + SX1) / 2, 21.5 * side, 9.0), ((SX1 - SX0) / 2, 4.5, 0.15), rot=(-0.12 * side, 0, 0), mat=toon('roof', '#e9e6df', shade=0.6), smooth=False, ol=0.05)
     for px in range(SX0, SX1, 14): make('cylcap', (px, 25.5 * side, 4.5), (0.15, 0.15, 4.5), mat=toon('pole', '#8a8f99', shade=0.6), segs=10)
+    for t in range(6):   # fileiras de cadeiras coloridas na quina de cada degrau
+        y = (15 + t * 1.6) * side; z = 1.0 + t * 0.9
+        make('cube', ((SX0 + SX1) / 2, y + 0.25 * side, z + 0.12), ((SX1 - SX0) / 2, 0.22, 0.12), mat=toon('seat%d' % (t % 2), ['#2c5fa8', '#f2c230'][t % 2], shade=0.65), ol=0.01, smooth=False, bevel=0.02)
+    for px in range(SX0, SX1, 3): make('cylcap', (px + 0.5, 14.75 * side, 1.5), (0.03, 0.03, 0.5), mat=toon('rail', '#c9ced6', shade=0.55, spec=True), segs=6)   # guarda-corpo
+    make('cylcap', ((SX0 + SX1) / 2, 14.75 * side, 2.0), (0.045, 0.045, (SX1 - SX0) / 2), rot=(0, math.pi / 2, 0), mat=toon('rail', '#c9ced6', shade=0.55, spec=True), segs=8, ol=0.008)
+    make('cube', ((SX0 + SX1) / 2, 17.1 * side, 9.55), ((SX1 - SX0) / 2, 0.08, 0.35), mat=toon('fascia', '#c0392b', shade=0.65), smooth=False, ol=0.03)   # faixa na borda da cobertura
+    for i, fx_ in enumerate(range(SX0 + 10, SX1, 20)): P3.flag(fx_, 17.3 * side, 9.6, h=3.5, col=['#c0392b', '#2c5fa8', '#27ae60'][i % 3], nf=NF, seed=i + (0 if side > 0 else 50))
+    ADW = ['CORRA', '125 KG', 'FORCA', 'VAI!', 'RECORDE', 'ESPORTE', 'TREINO', 'SUPERA']
+    for i, bx in enumerate(range(SX0 + 5, SX1 - 4, 10)):   # placas de publicidade na beira do campo
+        P3.ad_board(bx, 13.85 * side, 0, 9.4, 0.9, ['#c0392b', '#2c5fa8', '#f2c230', '#27ae60'][i % 4], ADW[i % len(ADW)] if i % 2 == 0 else '', '#1f2733' if i % 4 == 2 else '#ffffff', rz=0 if side > 0 else math.pi)
 # muro do fundo (o heroi pula) + portao
 make('cube', (58, 0, 0.6), (0.2, 14.2, 0.6), mat=toon('wall2', '#2c5fa8', shade=0.7, tex='plaster'), smooth=False, ol=0.03)
 make('cube', (58, 0, 1.25), (0.25, 14.3, 0.06), mat=toon('wallcap', '#f2c230', shade=0.7), smooth=False)
@@ -71,14 +85,16 @@ make('cube', (14, -5.6, 0.42), (1.4, 0.25, 0.04), mat=BENCH, ol=0.012, smooth=Fa
 for bx in (12.9, 15.1): make('cube', (bx, -5.6, 0.2), (0.05, 0.2, 0.2), mat=toon('benchleg', '#555a63', shade=0.6), smooth=False)
 # torres de luz, placar, predios de fundo
 for side in (1, -1):
-    for tx in (-60, -10, 40):
-        make('cylcap', (tx, 29 * side, 12), (0.35, 0.35, 12), mat=toon('tower', '#7d828c', shade=0.6), segs=10)
-        make('cube', (tx, 29 * side, 24.5), (2.2, 0.3, 1.2), mat=toon('lamp', '#fff6d8', flat=True), smooth=False, ol=0.06)
-make('cube', (30, 29, 17), (8, 0.4, 4), mat=toon('board', '#1f2733', shade=0.8), smooth=False, ol=0.08)
-BOARD = text3d('DIA DA PROVA', (30, 28.5, 17.4), 1.7, '#ffd23a')
-for i in range(9):
-    bx = 70 + i * 9; h = random.uniform(8, 22)
-    make('cube', (bx, random.uniform(-30, 30), h / 2), (3.5, 4, h / 2), mat=toon('bld%d' % (i % 4), ['#9fb4c9', '#c9b79f', '#b7c9a8', '#d4a5a5'][i % 4], shade=0.7, tex='plaster'), smooth=False, ol=0.05)
+    for tx in (-60, -10, 40): P3.light_tower(tx, 29 * side, h=24.0, face=side)   # torres de trelica com grade de refletores
+P3.scoreboard(30, 29, 17, w=16, h=8, face=-1)
+BOARD = text3d('DIA DA PROVA', (30, 28.3, 17.4), 1.7, '#ffd23a')
+_rt = random.Random(77)
+for i in range(9):   # predios de apartamentos com janelas no fundo (nao caixa crua)
+    bx = 72 + i * 9; h = _rt.uniform(10, 24)
+    P3.tower_block(bx, _rt.uniform(-28, 28), 7.0, 8.0, h, ['#9fb4c9', '#c9b79f', '#b7c9a8', '#d4a5a5'][i % 4], face=-1, seed=i)
+for side in (1, -1):   # arvores em volta do estadio
+    for i, tx in enumerate(range(-96, 60, 11)): P3.tree(tx + _rt.uniform(-2, 2), (32 + _rt.uniform(0, 4)) * side, h=_rt.uniform(5.5, 8.0), seed=i + (0 if side > 0 else 40))
+for i, ty in enumerate(range(-24, 26, 6)): P3.tree(63 + _rt.uniform(0, 3), ty + _rt.uniform(-1, 1), h=_rt.uniform(5, 7), seed=90 + i)
 sky_st, _ = M.sky_dome((0, 0, 0), 140, '#4a9be8', '#cfeaff', 'sky_st')
 CLOUD = toon('cloud', '#ffffff', shade=0.86)
 for i in range(12):
@@ -144,9 +160,21 @@ make('cube', (FX0 - 2.38, -0.6, 0.78), (0.11, 0.012, 0.006), mat=toon('silver', 
 make('cube', (FX0 - 2.24, -0.6, 0.78), (0.035, 0.022, 0.005), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
 P3.bed(FX0 + 3.2, -1.15, 0, 0, length=2.5, width=1.4)   # cama de madeira modelada (cabeceira para -y)
 # ferramentas na parede
-for i in range(4):
-    make('cylcap', (FX0 - 1.6 + i * 0.35, 3.1, 1.6), (0.02, 0.02, 0.35), mat=WOOD, segs=6)
-    make('cube', (FX0 - 1.6 + i * 0.35, 3.1, 1.25), (0.06, 0.03, 0.05), mat=IRON, smooth=False)
+P3.tool_rack(FX0 - 1.0, 3.13, 1.55, 0, w=1.8)   # painel com tenazes, martelos, grosa e ferraduras
+P3.barrel(FX0 + 2.95, 2.55)                     # barril de tempera
+P3.bellows(FX0 + 0.1, 2.65, 0.6)                # fole apontado para a forja
+# QUARTO do menino no canto da oficina: parede rebocada com lambri, janela com cortina, criado-mudo com abajur,
+# prateleira de livros, quadro, tapete e bau no pe da cama
+make('cube', (FX0 + 4.96, 0.1, 1.7), (0.02, 3.1, 1.7), mat=toon('bedwall', '#efe2c0', shade=0.72, tex='plaster'), smooth=False)
+make('cube', (FX0 + 4.93, 0.1, 0.5), (0.03, 3.1, 0.5), mat=toon('wains', '#9a6a40', shade=0.62, tex='wood'), ol=0.008, smooth=False, bevel=0.008)
+make('cube', (FX0 + 4.9, 0.1, 1.02), (0.04, 3.1, 0.03), mat=toon('wains2', '#6e4528', shade=0.6, tex='wood'), ol=0.006, smooth=False, bevel=0.008)
+for k in range(12): make('cube', (FX0 + 4.895, -2.9 + k * 0.52, 0.5), (0.006, 0.01, 0.42), mat=toon('wains2', '#6e4528', shade=0.6, tex='wood'), smooth=False)
+P3.window(FX0 + 4.92, -0.75, 1.75, rz=-math.pi / 2, w=1.0, h=1.1, night=True, curtain='#c44a3a')
+P3.shelf(FX0 + 4.94, 1.45, 1.65, rz=-math.pi / 2, w=1.3)
+P3.picture(FX0 + 4.93, -2.2, 1.7, rz=-math.pi / 2, w=0.55, h=0.42)
+P3.nightstand(FX0 + 4.45, -2.1, 0, rz=-math.pi / 2)
+P3.rug(FX0 + 3.2, -1.0, 2.4, 3.2, col='#b0452f')
+P3.chest(FX0 + 3.2, 0.55, 0, 0, w=1.1, d=0.45, h=0.42)
 HAMMER = empty('hammer', (0, 0, 0))
 make('cylcap', (0, 0, 0), (0.018, 0.018, 0.2), rot=(math.pi / 2, 0, 0), mat=WOOD, parent=HAMMER, segs=8)
 make('cube', (0, -0.2, 0), (0.05, 0.03, 0.09), mat=IRON, ol=0.006, parent=HAMMER, smooth=False)
@@ -282,7 +310,7 @@ ROPES = {o.name: [] for o in (ROPE1, ROPE2, EROPE1, EROPE2)}
 # ================================================================== efeitos
 fx = FX()
 CRACKS = [M.crack_mesh('crk%d' % i, i + 3, R=1.0) for i in range(12)]
-FREE = [make('torus:0.42', M.HIDE, (0.085, 0.085, 0.085), mat=toon('metal', '#565a63', shade=0.5, spec=True), ol=0.008, segs=24, name='free%d' % i) for i in range(4)]
+FREE = [M.cuff(M.HIDE, *((0.056, 0.098, 0.13) if i < 2 else (0.07, 0.122, 0.15)), toon('ironcuff', '#4a4e57', shade=0.48, spec=True, tex='metal'), name='free%d' % i, ol=0.01) for i in range(4)]   # mesma argola modelada do corpo
 LABELS = [text3d('125 KG', M.HIDE, 0.12, '#ffd23a') for i in range(4)]
 SPEED = [make('cylcap', M.HIDE, (0.012, 0.012, 1.0), rot=(0, math.pi / 2, 0), mat=toon('speed', '#ffffff', flat=True), segs=6, name='spd%d' % i) for i in range(18)]
 STAR = make('sphere', M.HIDE, (0.2, 0.2, 0.2), mat=toon('star', '#fff27a', flat=True, emit=1.5), segs=6, smooth=False, name='star')
@@ -355,7 +383,7 @@ KID.seg(a0, a1, M.A_fork, at=(FX0 - 2.55, -0.05, 0), rz=deg(0), expr='strain', s
 AV.seg(a0, a1, M.A_cross, at=(FX0 - 3.7, 0.2, 0), expr='kind', face=(FX0 - 2.55, -0.05), tocam=0.4)
 # --- b9: dorme de brucos
 b = 9; a0, a1 = F[b]
-KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.05, 0.62), rz=deg(0), expr='sleep', scale=0.72)
+KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.55, 0.62), rz=deg(0), expr='sleep', scale=0.72)
 # --- b10: odio das argolas
 b = 10; a0, a1 = F[b]
 KID.seg(a0, a1, lambda g, f, d: M.A_shocked(g, f, d) if g < 60 else M.A_show_wrists(g - 60, f, d), at=(FX0 - 1.2, 0.2, 0), face='cam', off=0, expr=[(0, 'angry'), (75, 'determined')], scale=0.72)
@@ -534,8 +562,8 @@ CAMS[5] = cam5
 CAMS[6] = mv((FX0 + 1.2, -2.2, 1.2), (FX0 + 0.0, 0.7, 0.95), (FX0 + 0.9, -1.8, 1.05), (FX0 + 0.1, 0.7, 0.9), 26, 30)
 CAMS[7] = mv((FX0 - 0.4, -3.4, 1.0), (FX0 - 0.1, -0.4, 0.75), (FX0 - 0.2, -3.0, 0.95), (FX0 - 0.1, -0.45, 0.8), 24, 27)
 CAMS[8] = mv((FX0 - 2.3, -3.0, 1.25), (FX0 - 2.9, -0.3, 0.7), (FX0 - 2.4, -2.6, 1.15), (FX0 - 2.7, -0.4, 0.72), 24, 28)
-CAMS[9] = mv((FX0 + 2.0, -3.4, 1.7), (FX0 + 3.2, -1.3, 0.6), (FX0 + 2.2, -3.1, 1.5), (FX0 + 3.2, -1.4, 0.62), 26, 30)
-CAMS[10] = mv((FX0 - 0.6, -2.6, 0.85), (FX0 - 1.2, 0.2, 0.62), (FX0 - 0.8, -2.0, 0.8), (FX0 - 1.2, 0.2, 0.6), 26, 30)
+CAMS[9] = mv((FX0 + 0.6, -2.95, 2.05), (FX0 + 3.7, -0.8, 0.9), (FX0 + 1.6, -2.95, 1.65), (FX0 + 3.4, -1.4, 0.7), 15, 21)   # abre no quarto (janela, criado-mudo, prateleira) e chega no menino
+CAMS[10] = mv((FX0 + 0.7, -2.1, 0.95), (FX0 - 1.2, 0.25, 0.7), (FX0 + 0.5, -1.7, 0.9), (FX0 - 1.2, 0.25, 0.68), 24, 28)   # de lado: o fogareiro/cadinho nao tapa o menino
 CAMS[11] = mv((EX + 0.6, -5.2, 2.0), (EX, 0, 1.9), (EX - 0.3, -4.6, 2.0), (EX, 0, 1.9), 30, 30)
 CAMS[12] = mv((EX + 6.2, -7.2, 1.5), (EX + 6.4, 0, 1.3), (EX + 6.8, -7.0, 1.6), (EX + 6.8, 0, 1.4), 24, 24)
 CAMS[13] = mv((FX0 - 0.6, -4.2, 0.9), (FX0 - 1.0, -1.3, 0.5), (FX0 - 0.3, -4.0, 1.0), (FX0 - 0.9, -1.3, 0.55), 24, 24)
@@ -632,7 +660,7 @@ for i, (ro, fr, vel) in enumerate(REL):
     for f in range(fr, NF, 1):
         if landed is None:
             v.z -= 9.8 / 30; p = p + v / 30; rot += 0.4
-            if p.z <= 0.035: p.z = 0.035; landed = f; LAND.append((f, p.copy()))
+            if p.z <= 0.075: p.z = 0.075; landed = f; LAND.append((f, p.copy()))
         sink = -0.02 * ss(CRK, CRK + 8, f)
         if landed is not None and f > landed + 6 and f % 6 and f < NF - 1 and not (B0(41) - 2 < f < B1(41) + 2): continue
         for j in range(3): L[j].append((f, (p.x, p.y, p.z + (sink if landed else 0))[j]))
@@ -649,9 +677,9 @@ for i, (ro, fr, vel) in enumerate(REL):
 TAKE = WT('tirou', 18) + 6
 hand_pairs = [[], [], []]
 for f in range(TAKE, B0(23) + 14, 2):
-    p = wpos(VB.J['wrR'], f) + Vector((0, 0, -0.07)) if f < B0(21) or f >= B0(23) else Vector((-2.6, HY + 1.6, 0.035))
+    p = wpos(VB.J['wrR'], f) + Vector((0, 0, -0.07)) if f < B0(21) or f >= B0(23) else Vector((-2.6, HY + 1.6, 0.11))
     for j in range(3): hand_pairs[j].append((f, p[j]))
-HOLD = make('torus:0.42', M.HIDE, (0.07, 0.07, 0.07), rot=(math.pi / 2, 0, 0), mat=toon('metal', '#565a63', shade=0.5, spec=True), ol=0.008, segs=24, name='holdring')
+HOLD = M.cuff(M.HIDE, 0.056, 0.098, 0.13, toon('ironcuff', '#4a4e57', shade=0.48, spec=True, tex='metal'), name='holdring', ol=0.01, axis='x')
 for j in range(3): key(HOLD, 'location', j, [(TAKE - 1, M.HIDE[j])] + hand_pairs[j] + [(B0(23) + 15, M.HIDE[j])])
 
 MARK('# --------------------------------------')
@@ -735,7 +763,7 @@ def _tongue(x, y, z, w, h, mat, par, al=None):   # lingua de fogo em gota: bulbo
     for o in (make('sphere', (x, y, z + w), (w, w, w * 1.1), mat=mat, parent=par, segs=12),
               make('cone', (x, y, z + w * 1.4 + h * 0.5), (w * 0.98, w * 0.98, h * 0.5), mat=mat, parent=par, segs=12)):
         if al is not None: key(o, 'color', 3, [(FA - 2, al), (FB + 2, al)])
-def flames(cx, cy, z0, R, n, h, seed):
+def flames(cx, cy, z0, R, n, h, seed, fade=None):
     """fogo em 3 camadas (vermelho por fora, laranja no meio, miolo amarelo-branco), gotas que tremem e balancam,
     halo de brilho e labaredas que se soltam e sobem apagando"""
     r = random.Random(seed)
@@ -747,18 +775,19 @@ def flames(cx, cy, z0, R, n, h, seed):
         _tongue(x, y, z0 + 0.01, w * 0.78, hh * 0.8, FLAME, E)
         _tongue(x, y, z0 + 0.02, w * 0.6, hh * 0.62, FLAME2, E)
         ph = r.uniform(0, 6.28); sp = r.uniform(0.45, 0.85)
-        sz = [(f, max(0.3, 0.78 + 0.3 * math.sin(f * sp + ph) + 0.18 * math.sin(f * 1.9 * sp + 2 * ph) + 0.08 * math.sin(f * 3.1 * sp + ph))) for f in range(FA - 2, FB + 2)]
+        fd = fade or (lambda f: 1.0)
+        sz = [(f, fd(f) * max(0.3, 0.78 + 0.3 * math.sin(f * sp + ph) + 0.18 * math.sin(f * 1.9 * sp + 2 * ph) + 0.08 * math.sin(f * 3.1 * sp + ph))) for f in range(FA - 2, FB + 2)]
         key(E, 'scale', 2, sz); key(E, 'scale', 0, [(f, 0.85 + 0.2 * v) for f, v in sz]); key(E, 'scale', 1, [(f, 0.85 + 0.2 * v) for f, v in sz])
         key(E, 'rotation_euler', 0, [(f, 0.16 * math.sin(f * 0.31 + ph) + 0.05 * math.sin(f * 0.9 + ph)) for f in range(FA - 2, FB + 2, 2)])
         key(E, 'rotation_euler', 1, [(f, 0.14 * math.sin(f * 0.27 + 2 * ph)) for f in range(FA - 2, FB + 2, 2)])
     make('cylcap', (cx, cy, z0 + 0.01), (R * 1.05, R * 1.05, 0.012), mat=FLAME2, segs=20)   # brasa viva na base do fogo
     hal = make('sphere', (cx, cy, z0 + h * 0.5), (R * 1.5, R * 1.5, h * 0.9), mat=FLH, segs=16)   # halo de brilho
-    key(hal, 'color', 3, [(f, 0.22 + 0.06 * math.sin(f * 0.5 + seed)) for f in range(FA - 2, FB + 2, 2)])
+    key(hal, 'color', 3, [(f, (fade or (lambda f: 1.0))(f) * (0.22 + 0.06 * math.sin(f * 0.5 + seed))) for f in range(FA - 2, FB + 2, 2)])
     P = M.Pool(lambda i: make('sphere', (0, 0, -50), (0.04, 0.04, 0.07), mat=(FLAME, FLR, FLAME2)[i % 3], segs=8), 3 * n)
     t = FA
     while t < FB:   # labaredas soltas: gotinhas que sobem, encolhem e somem
         d = r.randint(12, 20); a = r.uniform(0, 6.28); rr = R * r.uniform(0, 0.7); x0, y0 = cx + rr * math.cos(a), cy + rr * math.sin(a); sv = r.uniform(0.7, 1.3); wob = r.uniform(0, 6)
-        P.spawn(t, t + d, lambda g, ff, x0=x0, y0=y0, d=d, sv=sv, wob=wob: ((x0 + 0.04 * math.sin(ff * 0.5 + wob), y0, z0 + h * 0.6 + h * 1.3 * g / d), sv * max(0.05, 1 - g / d)))
+        if fade is None or fade(t) > 0.4: P.spawn(t, t + d, lambda g, ff, x0=x0, y0=y0, d=d, sv=sv, wob=wob: ((x0 + 0.04 * math.sin(ff * 0.5 + wob), y0, z0 + h * 0.6 + h * 1.3 * g / d), sv * max(0.05, 1 - g / d)))
         t += r.randint(1, 3)
     P.bake()
 _rf = random.Random(55)
@@ -767,7 +796,7 @@ for i in range(9):
     a = 2 * math.pi * i / 9; make('sphere', (PIT[0] + 0.33 * math.cos(a), PIT[1] + 0.33 * math.sin(a), 0.08), (0.11, 0.1, 0.09), mat=STONE, ol=0.008, segs=8)
 for i in range(7): make('sphere', (PIT[0] + _rf.uniform(-0.2, 0.2), PIT[1] + _rf.uniform(-0.2, 0.2), 0.04), (0.06,) * 3, mat=GLOW if i % 2 else GLOW2, segs=8)
 for k in range(4): make('cylcap', (PIT[0] - 0.18 + 0.12 * k, PIT[1], 0.17), (0.012, 0.012, 0.3), rot=(math.pi / 2, 0, 0), mat=DARKI, segs=6)
-flames(PIT[0], PIT[1], 0.05, 0.3, 14, 0.44, 3)
+flames(PIT[0], PIT[1], 0.05, 0.3, 14, 0.44, 3, fade=lambda f: 1 - 0.85 * ss(B1(7), B1(7) + 40, f))   # fogareiro apaga em brasa depois do despejo (b8+): nao fica fogo na frente do menino
 flames(FX0 + 1.6, 2.4, 1.0, 0.6, 12, 0.4, 4)
 # cadinho com cabo (o avo segura pelo cabo e gira para derramar)
 CRUC = empty('cruc', (0, 0, 0))

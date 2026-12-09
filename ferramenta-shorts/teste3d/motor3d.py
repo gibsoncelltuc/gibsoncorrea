@@ -178,6 +178,53 @@ def lathe(prof, loc, mat, segs=20, ol=0.0, parent=None, name=None, smooth=True):
         me.transform(Matrix.Translation(-REST[parent.name])); o.parent = parent; o.location = Vector((0, 0, 0))
     return o
 
+def cuff(loc, rin, rout, h, mat, parent=None, name=None, ol=0.01, segs=40, axis='z'):
+    """ARGOLA DE FERRO modelada (padrao 09/12): aro grosso com bordas salientes chanfradas, sulco no meio,
+    8 rebites de cabeca redonda, dobradica (2 nos + pino) e chapa de trava na frente -- tudo numa malha so'
+    (vis() pode escalar 0/1). Medidas reais: rin = furo, rout = face externa, h = altura do aro."""
+    bm = bmesh.new(); c = 0.006; lip = 0.012; lh = h * 0.2; hh = h / 2
+    prof = [(rin + c, -hh), (rout + lip - c, -hh), (rout + lip, -hh + c), (rout + lip, -hh + lh - c), (rout + lip - c, -hh + lh),
+            (rout, -hh + lh + 0.004), (rout, -0.012), (rout - 0.008, -0.004), (rout - 0.008, 0.004), (rout, 0.012), (rout, hh - lh - 0.004),
+            (rout + lip - c, hh - lh), (rout + lip, hh - lh + c), (rout + lip, hh - c), (rout + lip - c, hh), (rin + c, hh), (rin, hh - c), (rin, -hh + c)]
+    rings = [[bm.verts.new((r * math.cos(2 * math.pi * k / segs), r * math.sin(2 * math.pi * k / segs), z)) for k in range(segs)] for r, z in prof]
+    for i in range(len(rings)):
+        A, B = rings[i], rings[(i + 1) % len(rings)]
+        for k in range(segs): bm.faces.new((A[k], A[(k + 1) % segs], B[(k + 1) % segs], B[k]))
+    def blob(kind, M_):
+        g = bmesh.new()
+        if kind == 's': bmesh.ops.create_uvsphere(g, u_segments=10, v_segments=6, radius=1)
+        elif kind == 'c': bmesh.ops.create_cone(g, cap_ends=True, cap_tris=False, segments=12, radius1=1, radius2=1, depth=2)
+        else: bmesh.ops.create_cube(g, size=2)
+        g.transform(M_); me_ = bpy.data.meshes.new('tmp'); g.to_mesh(me_); g.free(); bm.from_mesh(me_); bpy.data.meshes.remove(me_)
+    for k in range(8):   # rebites
+        a = 2 * math.pi * (k + 0.5) / 8
+        for zz in (-hh + lh * 2.4, hh - lh * 2.4):
+            blob('s', Matrix.Translation((rout * math.cos(a), rout * math.sin(a), zz)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Diagonal((0.009, 0.011, 0.011, 1)))
+    a = math.pi / 2   # dobradica atras (+y)
+    for zz in (-hh * 0.5, hh * 0.5):
+        blob('c', Matrix.Translation(((rout + 0.012) * math.cos(a), (rout + 0.012) * math.sin(a), zz)) @ Matrix.Diagonal((0.016, 0.016, hh * 0.42, 1)))
+    blob('c', Matrix.Translation(((rout + 0.012) * math.cos(a), (rout + 0.012) * math.sin(a), 0)) @ Matrix.Diagonal((0.007, 0.007, hh * 0.98, 1)))
+    a = -math.pi / 2  # chapa de trava na frente (-y) com parafuso
+    blob('b', Matrix.Translation((0, -(rout + 0.006), 0)) @ Matrix.Diagonal((h * 0.32, 0.008, hh * 0.55, 1)))
+    blob('c', Matrix.Translation((0, -(rout + 0.016), 0)) @ Matrix.Rotation(math.pi / 2, 4, 'X') @ Matrix.Diagonal((0.013, 0.013, 0.006, 1)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if axis == 'x': bm.transform(Matrix.Rotation(math.pi / 2, 4, 'Y'))
+    bm.transform(Matrix.Translation(loc))
+    global _UID
+    _UID += 1; nm = name or 'cuff_%d' % _UID
+    me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    o = bpy.data.objects.new(nm, me); COL.objects.link(o)
+    me.materials.append(mat)
+    if ol > 0:
+        me.materials.append(outline_mat('#1d1418')); o['ol'] = ol; o['olc'] = '#1d1418'
+        m = o.modifiers.new('ol', 'SOLIDIFY'); m.thickness = ol; m.offset = 1; m.use_flip_normals = True; m.material_offset = len(me.materials) - 1; m.use_rim = False
+    if parent is not None:
+        me.transform(Matrix.Translation(-REST[parent.name])); o.parent = parent; o.location = Vector((0, 0, 0))
+    else:
+        me.transform(Matrix.Translation(-Vector(loc))); o.location = loc
+    return o
+
 def skin_tube(name, prof, axis, mat, root, bones, splits, bw=0.04, ol=0.0, segs=16, olcol='#1d1418', ys=0.94):
     """tubo de revolucao (perfil [(z, raio)] de cima para baixo) em coordenadas de descanso; o player faz o skinning:
     cada vertice segue o osso do seu trecho e mistura suave (largura bw) perto de cada junta"""
@@ -293,7 +340,7 @@ class Ator:
         iris = toon(P + 'iris', cfg.get('iris', '#6b4226'), shade=0.8)
         mouthm = toon('mouth', '#6e1d2a', shade=0.8); tong = toon('tongue', '#e2737e', shade=0.8)
         hi = toon('hi', '#ffffff', flat=True); blush = toon('blush', '#f4a3a0', flat=True)
-        metal = toon('metal', '#7d8592', shade=0.5, spec=True); sk_d = toon(P + 'skin_d', cfg['skin'], shade=0.75)
+        metal = toon('metal', '#7d8592', shade=0.5, spec=True); IRONM = toon('ironcuff', '#4a4e57', shade=0.48, spec=True, tex='metal'); sk_d = toon(P + 'skin_d', cfg['skin'], shade=0.75)
         browm = toon(P + 'brow', cfg.get('brow', cfg['hair']), shade=0.7)
         J['root'] = empty(P + 'root', (0, 0, 0))
         J['hips'] = empty(P + 'hips', (0, 0, 0.92), J['root'])
@@ -455,8 +502,8 @@ class Ator:
             make('sphere', (fx + 0.048 * X, -0.03, 0.055), (0.022, 0.07, 0.011), rot=(0.25, 0, 0), mat=white, parent=A, segs=12)
             make('torus:0.3', (fx, 0.0, 0.128), (0.06, 0.06, 0.05), mat=shoe, ol=0.006, parent=A, segs=16)
             if cfg.get('argolas'):
-                rings['w' + s] = make('torus:0.62', (0.245 * X, 0, 0.855), (0.088, 0.088, 0.1), mat=metal, ol=0.01, parent=J['el' + s], segs=24)
-                rings['a' + s] = make('cylcap', (0.1 * X, 0, 0.2), (0.112, 0.112, 0.075), mat=metal, ol=0.01, subsurf=1, parent=J['kn' + s], segs=24)
+                rings['w' + s] = cuff((0.245 * X, 0, 0.855), 0.056, 0.098, 0.13, IRONM, parent=J['el' + s], ol=0.01)   # argola de ferro modelada
+                rings['a' + s] = cuff((0.1 * X, 0, 0.2), 0.07, 0.122, 0.15, IRONM, parent=J['kn' + s], ol=0.01)
         self.rings = rings
 
     # ------------ linha do tempo
