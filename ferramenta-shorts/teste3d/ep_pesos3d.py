@@ -436,7 +436,12 @@ def boatpos(f):
     if f < F[37][1]:   # a deriva para as pedras, amarrado a partir de b35
         t = ss(F[30][0], F[36][1], f); return (lerp(PX + 1.0, ROCKS[0] - 4.3, t), lerp(HY + 30.5, ROCKS[1] - 3.2, t), 0.1)
     return (ROCKS[0] - 4.6, ROCKS[1] - 3.6, 0.1)
-AV.seg(a0, a1, M.A_idle, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(150), expr='serious')
+def deck(f, q=(0.0, -1.15, 0.68)):
+    """ponto do convés do barco no quadro f (mesmo balanco das chaves do barco): a avo fica EM CIMA do convés, na frente da cabine"""
+    p = boatpos(f); storm = 1.0 if (B0(25) <= f < B1(39)) else 0.3
+    R = M.Euler((0.08 * storm * math.sin(f / 11.0), 0, math.radians(-15) if f >= B0(30) else 0.0)).to_matrix()
+    return Vector((p[0], p[1], p[2] + 0.12 * storm * math.sin(f / 9.0))) + R @ Vector(q)
+AV.seg(a0, a1, M.A_idle, at=deck, rz=deg(150), expr='serious')
 VB.seg(a0, a1, M.A_idle, at=(PX - 0.3, HY + 18, 1.28), rz=deg(10), expr='worried', look=(0, 0.01))
 # --- b27: dia da prova
 b = 27; a0, a1 = F[b]; GO27 = WT('corre', 27)
@@ -454,7 +459,7 @@ VT.seg(a0, a1, M.A_listen, at=(21.0, -0.8, 0), rz=deg(70), expr='listen', dir=1,
 RF.seg(a0, a1, M.A_listen, at=(23.0, 1.0, 0), rz=deg(160), expr='listen', dir=-1)
 # --- b30: avo no barco a deriva
 b = 30; a0, a1 = F[b]
-AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
 # --- b31: tira as quatro argolas
 b = 31; a0, a1 = F[b]
 R1, R2, R3, R4 = WT('primeira', 31), WT('segunda', 31), WT('terceira', 31), WT('quarta', 31)
@@ -514,22 +519,22 @@ b = 35; a0, a1 = F[b]; GRAB = WT('agarra', 35)
 def run35(f): return (PX - 0.3, lerp(HY + 12, HY + 24.4, ss(F[35][0], GRAB - 4, f)), 1.28)
 VT.seg(a0, GRAB - 4, M.A_run, at=run35, rz=deg(180), expr='grit', per=9, amp=1.1, lean=0.45)
 VT.seg(GRAB - 4, a1, M.A_pull_rope, at=(PX - 0.3, HY + 24.4, 1.28), rz=deg(150), expr='grit')
-AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
 # --- b36: dez toneladas puxando
 b = 36; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_pull_rope, at=lambda f: (PX - 0.3 + 0.0, lerp(HY + 24.4, HY + 25.6, ss(F[36][0], F[36][1], f)), 1.28), rz=deg(150), expr='strain')
-AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
 # --- b37: tres voltas no cabeco
 b = 37; a0, a1 = F[b]; WR = [B0(37) + 14 + 24 * k for k in range(3)]
 VT.seg(a0, a1, M.A_wrap, at=(BOL[0] - 0.75, BOL[1] - 0.2, 1.28), rz=deg(-80), expr='grit')
-AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr='scared')
+AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
 # --- b38 explica: o heroi segura facil
 b = 38; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_hold_out, at=(EB[0] - 1.7, 0.0, 0), rz=deg(70), expr='smug', side='R', yaw=0.0)
 # --- b39: barco para a um metro
 b = 39; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_pull_rope, at=(BOL[0] - 0.75, BOL[1] - 0.7, 1.28), rz=deg(170), expr=[(0, 'strain'), (25, 'happy')])
-AV.seg(a0, a1, M.A_idle, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 0.62)), rz=deg(190), expr=[(0, 'scared'), (30, 'happy')])
+AV.seg(a0, a1, M.A_idle, at=deck, rz=deg(190), expr=[(0, 'scared'), (30, 'happy')])
 # --- b40: avo olha os pulsos vazios e sorri
 b = 40; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_show_wrists, at=(PX - 0.2, HY + 20.0, 1.28), rz=deg(-30), expr=[(0, 'happy')])
@@ -1246,6 +1251,10 @@ OUT = os.environ.get('OUT', os.path.join(HERE, 'frames_ep'))
 os.makedirs(OUT, exist_ok=True)
 print('BUILD_OK', len(bpy.data.objects))
 if 'save' in argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'ep_pesos3d.blend'), compress=True)
+if MODE == 'check':
+    sys.path.insert(0, HERE); import fisica_check
+    fisica_check.run([('VT', VT), ('VB', VB), ('KD', KID), ('RF', RF), ('AV', AV), ('PT', PT)], NF, {b: (B0(b), B1(b)) for b in BT}, os.environ.get('COUT', '/tmp/fisica.json'), step=int(os.environ.get('CSTEP', '3')), HIDE=M.HIDE)
+    raise SystemExit
 if MODE == 'export':
     sys.path.insert(0, HERE); import exp3d
     exp3d.run(os.environ.get('XOUT', os.path.join(HERE, 'web3d', 'data')), NF, cam, tgt)

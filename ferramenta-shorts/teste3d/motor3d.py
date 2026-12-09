@@ -330,7 +330,7 @@ def expv(a, b=None, t=0.0):
 class Ator:
     def __init__(self, P, cfg):
         self.P = P; self.cfg = cfg; self.segs = []; self.J = {}; self.parts = {}; self.peso = None   # peso(f) -> 0..1 (argolas no corpo)
-        self._build(cfg)
+        self._build(cfg); ATORES.append(self)
 
     def _build(self, cfg):
         P = self.P; J = self.J
@@ -584,9 +584,9 @@ class Ator:
             if flap - prev_flap > 0.25: beat_s = 1.0            # silaba forte: batida
             beat_s *= 0.86; prev_flap = flap
             if d.get('life', True): raw = life_layer(raw, f * lspd, lph, still_s, loco_of(d, raw), ACTS, speech_s, beat_s)
-            # fisica: o corpo apoia no pe mais baixo (nao flutua nem afunda no chao); so' o pulo (dz > 0) tira do chao
-            if d.get('ground', True) and abs(p.get('rx', 0)) < 1e-3 and abs(p.get('ry', 0)) < 1e-3 and max(abs(raw['hipL'][0]), abs(raw['hipR'][0])) < 1.1:
-                p = dict(p); p['dz'] = max(p.get('dz', 0.0), 0.0) - fk_lowz(raw) * d.get('scale', 1.0)
+            # pelve inclina para o lado, pernas ficam no prumo (senao o corpo inteiro tomba de lado)
+            hy = raw['hips'][1]
+            if hy: raw = dict(raw); raw['hipL'] = (raw['hipL'][0], raw['hipL'][1] - hy, raw['hipL'][2]); raw['hipR'] = (raw['hipR'][0], raw['hipR'][1] - hy, raw['hipR'][2])
             rl = (at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0))
             rzz = rz + p.get('drz', 0); rxx = p.get('rx', 0); ryy = p.get('ry', 0)
             if newseg:
@@ -620,6 +620,13 @@ class Ator:
             if w:
                 rl = tuple(rl[i] + BL['rl'][i] * w for i in range(3)); rzz += BL['rz'] * w; rxx += BL['rx'] * w; ryy += BL['ry'] * w
                 ev = tuple(a + b_ * w for a, b_ in zip(ev, BL['ev']))
+            # fisica: depois das molas, o ponto do corpo mais baixo (pe, joelho, bumbum, costas) encosta no piso real;
+            # so' o pulo (dz > 0 de pe, ou 'air') tira do chao. Nunca flutua, nunca afunda, sentado/ajoelhado apoia certo.
+            if d.get('ground', True):
+                fin = {j: R[j][-1] for j in JOINTS}; rot = abs(rxx) > 1e-3 or abs(ryy) > 1e-3
+                air = p.get('air', 0.0 if rot else max(p.get('dz', 0.0), 0.0))
+                fz = at[2] if callable(d.get('at')) else floor_at(rl[0], rl[1], at[2])
+                rl = (rl[0], rl[1], fz + air - contact_low(fin, rxx, ryy) * d.get('scale', 1.0))
             lastev = ev
             # expressao com mola: chega, passa um pouco e assenta (rosto vivo, nao troca seca)
             if not contig or evx is None: evx = list(ev); evv = [0.0] * len(ev); evt_prev = ev
@@ -805,6 +812,48 @@ CHAIN = {'handL': (('hips', 'spine', 'shL', 'elL', 'wrL'), (0.245, -0.01, 0.73))
          'cuffaL': (('hips', 'hipL', 'knL'), (0.1, 0, 0.2)), 'cuffaR': (('hips', 'hipR', 'knR'), (-0.1, 0, 0.2)),
          'kneeL': (('hips', 'hipL'), (0.135, -0.075, 0.55)), 'kneeR': (('hips', 'hipR'), (-0.135, -0.075, 0.55)),
          'soleL': (('hips', 'hipL', 'knL', 'anL'), (0.1, -0.03, -0.02)), 'soleR': (('hips', 'hipR', 'knR', 'anR'), (-0.1, -0.03, -0.02))}
+_FKP.update({'neck': (0, 0, 1.36), 'head': (0, 0, 1.43)})
+# pontos que encostam no chao (cadeia, ponto em repouso, raio): sola, joelho, canela, coxa, bumbum, costas, peito, cabeca
+CONTACT = []
+for _s, _X in (('L', 1), ('R', -1)):
+    _leg = ('hips', 'hip' + _s, 'kn' + _s, 'an' + _s)
+    CONTACT += [(_leg, (0.1 * _X, 0.04, 0.0), 0), (_leg, (0.1 * _X, -0.17, 0.006), 0), (_leg, (0.1 * _X, -0.06, 0.0), 0)]
+    CONTACT += [(_leg[:3], (0.1 * _X, -0.07, 0.48), 0), (_leg[:3], (0.1 * _X, -0.07, 0.27), 0), (_leg[:2], (0.1 * _X, 0.07, 0.62), 0),
+                (('hips',), (0.08 * _X, 0.11, 0.82), 0)]
+CONTACT += [(('hips',), (0, 0.0, 0.77), 0), (('hips', 'spine'), (0, 0.15, 1.1), 0), (('hips', 'spine'), (0, 0.15, 1.3), 0),
+            (('hips', 'spine'), (0, -0.16, 1.15), 0), (('hips', 'spine', 'neck', 'head'), (0, 0, 1.66), 0.25)]
+def contact_low(fin, rx=0.0, ry=0.0):
+    """altura do ponto do corpo mais baixo (pe, joelho, bumbum, costas, cabeca), com o giro do corpo inteiro -> 0 = encosta no chao"""
+    Rt = Euler((rx, ry, 0.0), 'XYZ').to_matrix().to_4x4(); cache = {}; lo = 9.0
+    for js, pt, r in CONTACT:
+        Mx = cache.get(js)
+        if Mx is None:
+            Mx = Rt
+            for j in js: Mx = Mx @ _fkm(j, tuple(fin[j]))
+            cache[js] = Mx
+        lo = min(lo, (Mx @ Vector(pt)).z - r)
+    return lo
+ATORES = []
+_FLOOR = {}
+def floor_at(x, y, zg):
+    """piso real do cenario sob (x, y): raio para baixo ignorando os personagens; so' vale perto da altura pedida"""
+    k = (round(x, 2), round(y, 2), round(zg, 2))
+    if k in _FLOOR: return _FLOOR[k]
+    if not _FLOOR.get('_skip'):
+        sk = set()
+        for A in ATORES:
+            st = [A.J['root']]
+            while st:
+                o = st.pop(); sk.add(o.name); st.extend(o.children)
+        _FLOOR['_skip'] = sk
+    sk = _FLOOR['_skip']; sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    org = Vector((x, y, zg + 0.45)); dn = Vector((0, 0, -1)); z = zg
+    for _ in range(10):
+        hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, dn, distance=0.9)
+        if not hit: break
+        if ob.name in sk or nrm.z < 0.5: org = loc + dn * 0.002; continue
+        z = loc.z; break
+    _FLOOR[k] = z; return z
 def fk_pt(p, name):
     js, pt = CHAIN[name]; Mx = Matrix.Identity(4)
     for j in js: Mx = Mx @ _fkm(j, tuple(p[j]))
