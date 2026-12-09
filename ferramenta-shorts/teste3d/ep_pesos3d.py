@@ -1200,9 +1200,10 @@ def bow(f):
 for f in range(B0(30), B1(39)):
     bp = bow(f)
     if f < GRAB:   # corda solta chicoteando na agua
-        tip = bp + Vector((math.sin(f / 4.0) * 2.0 - 3.0, -6.0 + math.cos(f / 3.0), 0.05 + 0.4 * abs(math.sin(f / 5.0))))
+        # corda solta chicoteia NA AGUA, rente a lateral do pier (lado do barco), indo na direcao do heroi; nunca em cima do tabuado
+        tip = Vector((max(PX + 1.25 + 0.35, bp.x + 0.25 + 0.25 * math.sin(f / 4.0)), bp.y - 5.0 + math.cos(f / 3.0), -0.1 + wave_amp(f) * wvh(bp.x, bp.y - 5, f) + 0.15 * abs(math.sin(f / 5.0))))
         for _ in range(3): tip = rope_push(tip, f, 0.03)   # ponta solta tambem nunca entra no pier
-        rope_seg(ROPE1, f, bp, tip, slack=0.02, wig=lambda t, f=f: Vector((0.5 * math.sin(t * 7.0 + f / 3.0), 0.35 * math.cos(t * 5.0 + f / 4.0), 0)) * t)
+        rope_seg(ROPE1, f, bp, tip, slack=0.02, wig=lambda t, f=f: Vector((0.3 * abs(math.sin(t * 7.0 + f / 3.0)), 0.35 * math.cos(t * 5.0 + f / 4.0), 0)) * t)
     else:
         if f < B0(37) + 10 or f < WR[0]:
             sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE1, f, bp, h, slack=0.015)
