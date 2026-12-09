@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-32,2 h rodando · SOL a US$ 62,19 · 227 moedas novas vistas ao vivo · 1758 analisadas · 448 aprovadas · 1645 reprovadas · 23 vigiadas agora
+33,2 h rodando · SOL a US$ 60,65 · 227 moedas novas vistas ao vivo · 1797 analisadas · 466 aprovadas · 1680 reprovadas · 16 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 123 | 35% | -1,0655 SOL | −US$ 66,26 | 0 | MAIL +39,7% | 958CAT -86,0% |
-| Recuo longo | 103 | 22% | -0,9503 SOL | −US$ 59,10 | 0 | ? +85,5% | 958CAT -86,0% |
-| Nascimento | 211 | 32% | -0,9276 SOL | −US$ 57,69 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 245 | 31% | -1,0243 SOL | −US$ 63,70 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 178 | 33% | -0,5516 SOL | −US$ 34,30 | 2 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 22,20 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 124 | 35% | -1,0465 SOL | −US$ 63,47 | 0 | MAIL +39,7% | 958CAT -86,0% |
+| Recuo longo | 104 | 23% | -0,9097 SOL | −US$ 55,17 | 0 | ? +85,5% | 958CAT -86,0% |
+| Nascimento | 211 | 32% | -0,9276 SOL | −US$ 56,26 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 248 | 31% | -1,0469 SOL | −US$ 63,50 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 186 | 34% | -0,5311 SOL | −US$ 32,21 | 1 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 21,65 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,19 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 16:32:00 Hype (radar diário): TWO +14,2% (alvo, 128 s) — entrou porque radar quente: recuou 13% do topo de 15 min, compras voltaram (116 x 92 em 5 min), custo 2.2%
+- 16:24:04 Hype (radar diário): TWO -7,0% (stop, 36 s) — entrou porque radar quente: recuou 6% do topo de 15 min, compras voltaram (149 x 112 em 5 min), custo 2.2%
+- 16:21:51 Recuo longo: Larry +40,7% (alvo, 17 s) — entrou porque recuou 28% depois de subir 52%, 126 carteiras, mercado quente, custo 4.4%
+- 16:21:50 Momento (comparação): Larry -9,6% (stop, 2 s) — entrou porque 366 compras x 159 vendas em 40s, +20.5 SOL entrando, preço +9%, custo 4.3%
+- 16:21:37 Recuo rápido: Larry +19,0% (alvo, 3 s) — entrou porque recuou 28% depois de subir 52%, 126 carteiras, mercado quente, custo 4.4%
+- 16:15:20 Hype (radar diário): TWO +6,1% (alvo, 176 s) — entrou porque radar quente: recuou 11% do topo de 15 min, compras voltaram (257 x 172 em 5 min), custo 2.2%
+- 16:05:38 Momento (comparação): Aliens -8,7% (stop, 7 s) — entrou porque 26 compras x 15 vendas em 40s, +27.6 SOL entrando, preço +36%, custo 4.2%
+- 16:05:00 Hype (radar diário): TWO -8,1% (stop, 448 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (377 x 299 em 5 min), custo 2.2%
+- 16:01:16 Hype (radar diário): ALM +0,8% (tempo, 900 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (603 x 169 em 5 min), custo 2.2%
+- 15:54:16 Momento (comparação): Aliens -4,3% (sem dados há 90 s, 90 s) — entrou porque 16 compras x 4 vendas em 40s, +5.7 SOL entrando, preço +8%, custo 4.3%
+- 15:52:00 Hype (radar diário): TWO +14,5% (alvo, 276 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (432 x 269 em 5 min), custo 2.2%
+- 15:42:20 Hype (radar diário): TWO +7,4% (alvo, 412 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (839 x 756 em 5 min), custo 2.2%
+- 15:40:40 Hype (radar diário): ALM -7,4% (stop, 428 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (508 x 128 em 5 min), custo 2.2%
 - 15:34:43 Momento (comparação): Aliens -8,9% (stop, 51 s) — entrou porque 15 compras x 4 vendas em 40s, +14.2 SOL entrando, preço +25%, custo 4.3%
 - 15:25:27 Hype (radar diário): ALM -7,4% (stop, 216 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (544 x 175 em 5 min), custo 2.2%
 - 15:22:04 Momento (comparação): DACHSHUND -16,9% (stop, 44 s) — entrou porque 33 compras x 9 vendas em 40s, +9.7 SOL entrando, preço +18%, custo 4.4%
@@ -39,33 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 15:13:19 Momento (comparação): DACHSHUND -10,1% (stop, 17 s) — entrou porque 40 compras x 17 vendas em 40s, +13.3 SOL entrando, preço +26%, custo 4.4%
 - 15:13:08 Momento (comparação): GETRICH +22,9% (alvo, 6 s) — entrou porque 65 compras x 26 vendas em 40s, +12.7 SOL entrando, preço +24%, custo 4.4%
 - 15:10:12 Recuo rápido: LDOG +21,1% (alvo, 16 s) — entrou porque recuou 23% depois de subir 69%, 91 carteiras, mercado quente, custo 4.3%
-- 15:09:57 Recuo rápido: Dachshund +13,1% (alvo, 4 s) — entrou porque recuou 28% depois de subir 97%, 184 carteiras, mercado quente, custo 4.3%
-- 15:09:14 Momento (comparação): JARVIS -3,8% (criador vendeu, 7 s) — entrou porque 102 compras x 58 vendas em 40s, +11.7 SOL entrando, preço +43%, custo 4.5%
-- 15:08:06 Recuo rápido: Aliens +10,7% (alvo, 124 s) — entrou porque recuou 21% depois de subir 87%, 129 carteiras, mercado morno, custo 4.3%
-- 15:07:25 Momento (comparação): LDOG -9,4% (stop, 24 s) — entrou porque 33 compras x 14 vendas em 40s, +10.5 SOL entrando, preço +27%, custo 4.3%
-- 15:06:04 Recuo rápido: SHED +16,9% (alvo, 34 s) — entrou porque recuou 27% depois de subir 35%, 195 carteiras, mercado quente, custo 4.3%
-- 15:05:00 Momento (comparação): MEME +17,0% (alvo, 51 s) — entrou porque 16 compras x 8 vendas em 40s, +15.8 SOL entrando, preço +31%, custo 4.5%
-- 15:04:08 Momento (comparação): NEWMAN -11,0% (stop, 4 s) — entrou porque 32 compras x 13 vendas em 40s, +14.8 SOL entrando, preço +27%, custo 4.4%
-- 15:04:03 Recuo rápido: enew -8,9% (tempo, 180 s) — entrou porque recuou 27% depois de subir 49%, 230 carteiras, mercado quente, custo 4.3%
-- 15:04:03 Recuo longo: enew -8,9% (tempo, 180 s) — entrou porque recuou 27% depois de subir 49%, 230 carteiras, mercado quente, custo 4.3%
-- 15:01:20 Hype (radar diário): ALM +13,5% (alvo, 164 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (406 x 177 em 5 min), custo 2.2%
-- 15:01:02 Momento (comparação): enew -2,6% (protegeu o lucro, 35 s) — entrou porque 32 compras x 16 vendas em 40s, +7.9 SOL entrando, preço +8%, custo 4.3%
-- 14:58:39 Momento (comparação): Aliens +5,4% (virou a pressão, 127 s) — entrou porque 16 compras x 4 vendas em 40s, +9.5 SOL entrando, preço +14%, custo 4.3%
-- 14:54:15 Recuo rápido: DOUBLET +14,7% (alvo, 2 s) — entrou porque recuou 26% depois de subir 47%, 323 carteiras, mercado quente, custo 4.3%
 
 ## Reprovadas recentes (por quê)
-- TWO reprovada · nota 45 · sem perfil no X; 25 carteiras ligadas ao criador
-- sol reprovada · nota 34 · sem perfil no X; usa o símbolo de SOL, moeda famosa (imitação)
-- KFK reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 50%
 - ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- MAD: criador vendeu (RugCheck)
-- GrenCAT: criador vendeu (RugCheck)
-- $BWIZ: criador vendeu (RugCheck)
+- ? reprovada · nota 36 · sem perfil no X; 10 maiores carteiras têm 50%
 - ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- BIBI: CRIADOR VENDEU
-- SNOW: criador vendeu (RugCheck)
-- LEVER reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- LEVER: CRIADOR VENDEU
-- ?: CRIADOR VENDEU
+- OTTER: CRIADOR VENDEU
+- FOMOCAT: CRIADOR VENDEU
+- FOMOCAT reprovada · nota 23 · 34 moedas antes (31 em 24 h, 33 morreram; a melhor chegou a US$ 9.923); sem perfil no X
+- OTTER reprovada · nota 23 · 40 moedas antes (6 em 24 h, 39 morreram; a melhor chegou a US$ 11.250); sem perfil no X
+- USELESS reprovada · nota 39 · 49 moedas antes (0 em 24 h, 41 morreram; a melhor chegou a US$ 21.817); o mesmo X aparece em 3 moedas recentes (fábrica de moedas)
+- SIAM reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- SIAM: CRIADOR VENDEU
+- DAYZ: CRIADOR VENDEU
+- ? reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 50%
+- ? reprovada · nota 45 · sem perfil no X; 10 maiores têm muito, uma carteira tem muito
+- MERKLE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- MERKLE: criador vendeu (RugCheck)
