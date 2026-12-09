@@ -51,16 +51,19 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- ceb1b3c placar do Vyx Scalp demo 08/12 21:38
-- 6407240 Teste de alta frequência retoma sozinho depois de reinício da máquina (CONTINUAR/ATE no hft, manter.sh religa)
-- 5cf23ab placar do Vyx Scalp demo 08/12 20:37
-- 6b4ae7c Atualiza bloco de recuperação de sessão
-- 5838315 placar do Vyx Scalp demo 08/12 19:37
+- ef283fa Atualiza bloco de recuperação de sessão
+- 0ce1c0b placar do Vyx Scalp demo 09/12 08:37
+- 88c1cfe Relatório diário 09/12
+- 2546851 Peneira estendida até 18h com mais 6 estratégias antigas ajustadas (stops mais curtos, stop móvel, nascimento ajustado, referências)
+- 06c0b0a Peneira de 12 estratégias de robôs de memecoin (sniper paciente, graduação, escada, stop móvel, fluxo, hype, controle) rodando juntas no demo até meio-dia
+
+**In-progress files (1):**
+- carteira/RELATORIO_PENEIRA.md
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 01:33:47 UTC
+**Hook generated:** 2026-12-09 12:31:48 UTC
 <!-- post-compact-recovery-end -->

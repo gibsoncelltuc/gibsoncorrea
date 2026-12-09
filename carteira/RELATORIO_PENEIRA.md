@@ -1,27 +1,27 @@
-# Peneira de estratégias — 09/12/2026, 08:09:43 até 08:34:47 (parcial)
+# Peneira de estratégias — 09/12/2026, 08:09:43 até 09:34:47 (parcial)
 
 18 estratégias ao mesmo tempo, nas mesmas moedas, conta demo de 2 SOL cada, 0,1 SOL por operação, preços e taxas reais. Ordenado pelo lucro líquido. "Promissora" = lucro nas duas metades do período, acerto acima do mínimo para empatar e pelo menos 15 operações.
 
 | # | Estratégia | Operações | Ganhos / perdas | Acerto | Acerto p/ empatar | Ganho médio / perda média | Bruto | Taxas | **Líquido** | 1ª metade / 2ª metade | Pior queda | Veredito |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Momento com stop móvel largo | 13 (+3 abertas) | 7 / 6 | 54% | 41% | +27,1% / -18,6% | +0,1328 | 0,0547 | **+0,0781** | +0,122 / -0,044 | 0,052 | positiva, mas instável/pouca amostra |
-| 2 | Momento com escada | 13 (+3 abertas) | 6 / 7 | 46% | 35% | +33,2% / -17,5% | +0,1315 | 0,0546 | **+0,0768** | +0,114 / -0,037 | 0,058 | positiva, mas instável/pouca amostra |
-| 3 | Graduação | 0 | 0 / 0 | 0% | - | +0,0% / 0,0% | +0,0000 | 0,0000 | **+0,0000** | +0,000 / +0,000 | 0,000 | não operou |
-| 4 | Hype original (referência) | 0 | 0 / 0 | 0% | - | +0,0% / 0,0% | +0,0000 | 0,0000 | **+0,0000** | +0,000 / +0,000 | 0,000 | não operou |
-| 5 | Hype com stop móvel | 1 | 0 / 1 | 0% | 100% | +0,0% / -2,3% | -0,0001 | 0,0022 | **-0,0023** | +0,000 / -0,002 | 0,002 | reprovada |
-| 6 | Graduação com stop móvel | 4 | 2 / 2 | 50% | 56% | +9,0% / -11,4% | +0,0115 | 0,0163 | **-0,0048** | -0,004 / -0,001 | 0,022 | reprovada |
-| 7 | Momento ajustado | 11 | 5 / 6 | 45% | 48% | +14,4% / -13,1% | +0,0384 | 0,0450 | **-0,0066** | +0,000 / -0,007 | 0,025 | reprovada |
-| 8 | Fluxo forte curto | 8 | 1 / 7 | 13% | 31% | +17,0% / -7,6% | -0,0044 | 0,0322 | **-0,0365** | -0,021 / -0,015 | 0,037 | reprovada |
-| 9 | Nascimento evoluído sem saída do criador | 3 | 0 / 3 | 0% | 100% | +0,0% / -13,6% | -0,0291 | 0,0116 | **-0,0407** | -0,023 / -0,018 | 0,041 | reprovada |
-| 10 | Nascimento com criador limpo | 3 | 0 / 3 | 0% | 100% | +0,0% / -13,6% | -0,0291 | 0,0116 | **-0,0407** | -0,023 / -0,018 | 0,041 | reprovada |
-| 11 | Controle (compra qualquer lançamento) | 10 | 4 / 6 | 40% | 48% | +32,5% / -30,3% | -0,0116 | 0,0401 | **-0,0517** | -0,001 / -0,050 | 0,073 | reprovada |
-| 12 | Nascimento ajustado | 2 | 0 / 2 | 0% | 100% | +0,0% / -26,8% | -0,0463 | 0,0073 | **-0,0536** | +0,000 / -0,054 | 0,054 | reprovada |
-| 13 | Recuo rápido ajustado | 3 | 0 / 3 | 0% | 100% | +0,0% / -18,4% | -0,0440 | 0,0113 | **-0,0553** | +0,000 / -0,055 | 0,055 | reprovada |
-| 14 | Recuo longo com stop móvel | 3 | 0 / 3 | 0% | 100% | +0,0% / -18,4% | -0,0440 | 0,0113 | **-0,0553** | +0,000 / -0,055 | 0,055 | reprovada |
-| 15 | Recuo com stop móvel | 3 | 0 / 3 | 0% | 100% | +0,0% / -22,3% | -0,0558 | 0,0111 | **-0,0669** | -0,033 / -0,034 | 0,067 | reprovada |
-| 16 | Sniper paciente | 4 | 0 / 4 | 0% | 100% | +0,0% / -23,9% | -0,0811 | 0,0147 | **-0,0958** | -0,078 / -0,017 | 0,096 | reprovada |
-| 17 | Hype recuo raso | 3 | 0 / 3 | 0% | 100% | +0,0% / -37,1% | -0,1056 | 0,0057 | **-0,1113** | -0,011 / -0,100 | 0,111 | reprovada |
-| 18 | Nascimento evoluído (original, referência) | 3 | 0 / 3 | 0% | 100% | +0,0% / -38,2% | -0,1044 | 0,0103 | **-0,1147** | +0,000 / -0,115 | 0,115 | reprovada |
+| 1 | Momento com stop móvel largo | 72 | 37 / 35 | 51% | 48% | +23,4% / -21,8% | +0,4007 | 0,2970 | **+0,1037** | +0,353 / -0,250 | 0,250 | positiva, mas instável/pouca amostra |
+| 2 | Hype original (referência) | 7 | 2 / 5 | 29% | 43% | +10,0% / -7,5% | -0,0021 | 0,0153 | **-0,0174** | -0,013 / -0,004 | 0,031 | reprovada |
+| 3 | Hype com stop móvel | 8 | 2 / 6 | 25% | 49% | +6,8% / -6,6% | -0,0087 | 0,0174 | **-0,0261** | -0,016 / -0,011 | 0,030 | reprovada |
+| 4 | Controle (compra qualquer lançamento) | 11 | 4 / 7 | 36% | 46% | +32,5% / -27,3% | -0,0172 | 0,0440 | **-0,0612** | -0,061 / +0,000 | 0,081 | reprovada |
+| 5 | Nascimento com criador limpo | 6 | 1 / 5 | 17% | 77% | +4,1% / -14,2% | -0,0432 | 0,0234 | **-0,0666** | -0,067 / +0,000 | 0,067 | reprovada |
+| 6 | Nascimento evoluído sem saída do criador | 7 | 1 / 6 | 14% | 77% | +4,1% / -13,7% | -0,0507 | 0,0273 | **-0,0780** | -0,078 / +0,000 | 0,078 | reprovada |
+| 7 | Graduação com stop móvel | 11 | 2 / 9 | 18% | 59% | +9,0% / -12,8% | -0,0536 | 0,0434 | **-0,0970** | -0,054 / -0,043 | 0,097 | reprovada |
+| 8 | Nascimento ajustado | 7 | 1 / 6 | 14% | 78% | +5,0% / -17,5% | -0,0730 | 0,0270 | **-0,1000** | -0,100 / +0,000 | 0,100 | reprovada |
+| 9 | Sniper paciente | 5 | 0 / 5 | 0% | 100% | +0,0% / -21,1% | -0,0867 | 0,0187 | **-0,1054** | -0,105 / +0,000 | 0,105 | reprovada |
+| 10 | Hype recuo raso | 8 (+1 abertas) | 2 / 6 | 25% | 63% | +13,9% / -23,3% | -0,0953 | 0,0167 | **-0,1120** | -0,130 / +0,018 | 0,140 | reprovada |
+| 11 | Recuo com stop móvel | 12 (+2 abertas) | 4 / 8 | 33% | 56% | +21,9% / -27,4% | -0,0848 | 0,0469 | **-0,1317** | -0,102 / -0,030 | 0,138 | reprovada |
+| 12 | Momento ajustado | 65 | 23 / 42 | 35% | 43% | +17,0% / -12,8% | +0,1187 | 0,2640 | **-0,1452** | +0,056 / -0,201 | 0,223 | reprovada |
+| 13 | Recuo rápido ajustado | 13 (+1 abertas) | 3 / 10 | 23% | 53% | +18,7% / -20,8% | -0,1016 | 0,0506 | **-0,1522** | -0,069 / -0,083 | 0,152 | reprovada |
+| 14 | Nascimento evoluído (original, referência) | 4 | 0 / 4 | 0% | 100% | +0,0% / -39,3% | -0,1436 | 0,0136 | **-0,1572** | -0,157 / +0,000 | 0,157 | reprovada |
+| 15 | Recuo longo com stop móvel | 8 | 0 / 8 | 0% | 100% | +0,0% / -21,0% | -0,1379 | 0,0299 | **-0,1677** | -0,090 / -0,078 | 0,168 | reprovada |
+| 16 | Graduação | 4 | 0 / 4 | 0% | 100% | +0,0% / -49,2% | -0,1840 | 0,0130 | **-0,1969** | -0,111 / -0,086 | 0,197 | reprovada |
+| 17 | Fluxo forte curto | 32 | 5 / 27 | 16% | 50% | +9,0% / -9,2% | -0,0743 | 0,1277 | **-0,2020** | -0,089 / -0,113 | 0,202 | reprovada |
+| 18 | Momento com escada | 59 (+2 abertas) | 20 / 39 | 34% | 45% | +23,7% / -19,1% | -0,0343 | 0,2371 | **-0,2715** | +0,018 / -0,289 | 0,404 | reprovada |
 
 ## O que cada estratégia faz
 
