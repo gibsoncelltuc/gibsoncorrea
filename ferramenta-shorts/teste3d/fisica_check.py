@@ -20,9 +20,9 @@ def run(actors, NF, beats, out, step=2, HIDE=None):
             hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, d, distance=50)
             if not hit: return None
             if ob.name in skip or (ob.original and ob.original.name in skip) or nrm.z < 0.3: org = loc + d * 0.002; continue
-            return loc.z
+            GOB[0] = ob.name; return loc.z
         return None
-    rows = {}
+    rows = {}; GOB = [None]
     def beat_of(f):
         for b, (a, e) in beats.items():
             if a <= f < e: return b
@@ -44,7 +44,9 @@ def run(actors, NF, beats, out, step=2, HIDE=None):
             r['n'] += 1
             if gz is not None:
                 gap = lo.z - gz
-                if gap > 0.04: r['flut'] += 1; r['wflut'] = max(r['wflut'], gap)
+                if gap > 0.04:
+                    r['flut'] += 1; r['wflut'] = max(r['wflut'], gap)
+                    if len(r['ex']) < 3: r['ex'].append((f, 'flut', GOB[0], round(gz, 2), round(lo.z, 2)))
                 if gap < -0.03: r['afund'] += 1; r['wafund'] = max(r['wafund'], -gap)
                 for j in ('hips', 'kn' + 'L', 'knR', 'wrL', 'wrR', 'head', 'hipL', 'hipR'):
                     p = W(j); g2 = ground(p.x, p.y, p.z + 0.6)

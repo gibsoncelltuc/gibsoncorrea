@@ -851,7 +851,7 @@ def floor_at(x, y, zg):
     for _ in range(10):
         hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, dn, distance=0.9)
         if not hit: break
-        if ob.name in sk or nrm.z < 0.5: org = loc + dn * 0.002; continue
+        if ob.name in sk or nrm.z < 0.5 or max(ob.dimensions.x, ob.dimensions.y) < 1.5: org = loc + dn * 0.002; continue   # objeto solto (peso, argola) nao e' piso
         z = loc.z; break
     _FLOOR[k] = z; return z
 def fk_pt(p, name):
