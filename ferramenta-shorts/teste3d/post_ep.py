@@ -41,5 +41,5 @@ open(os.path.join(seg, 'list.txt'), 'w').write(''.join("file '%s'\n" % p for p i
 out = os.path.join(H, 'E_SE_01_meia_tonelada_3D.mp4')
 cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(seg, 'list.txt'), '-i', os.path.join(S, 'work', 'mix_raw.wav'),
        '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,ass=' + os.path.join(H, 'legenda_ep.ass'),
-       '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', out]
+       '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', out]
 subprocess.run(cmd, check=True); print('OK', out)
