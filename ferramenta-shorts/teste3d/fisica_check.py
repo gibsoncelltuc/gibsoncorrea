@@ -5,6 +5,7 @@ import bpy, math, json, os
 from mathutils import Vector
 
 def run(actors, NF, beats, out, step=2, HIDE=None):
+    _sem_contorno()
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
     skip = set()
     for _, A in actors:
@@ -76,6 +77,11 @@ def run(actors, NF, beats, out, step=2, HIDE=None):
 import re
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
+def _sem_contorno():
+    # o contorno preto e' uma casca de normais invertidas (SOLIDIFY 'ol'): para medir, so' a malha real
+    for o in bpy.data.objects:
+        for m in getattr(o, 'modifiers', []):
+            if m.name == 'ol': m.show_viewport = False
 FX2 = re.compile(r'^(ember|blob|cube_|cone_|sphere_|cyl|ico|torus_fx|part)', re.I)
 FXRX = re.compile(r'(rain|chuva|puff|dust|poeira|spark|faisca|confet|debris|caco|crack|racha|smoke|fuma|splash|gota|drop|ring_fx|shock|onda_fx|glow|halo|txt|text|label|seta|arrow|xray|ghost|trail|rastro|bolha|bubble|star|estrela|sky|ceu|water|agua|sea|mar|wave|crowd|torcida|cloud|nuvem|fog|light|lamp|sun|hud|flash|beam)', re.I)
 SEGS = [('hips', 'neck', 0.15, 'tronco'), ('hipL', 'knL', 0.08, 'coxa'), ('hipR', 'knR', 0.08, 'coxa'), ('knL', 'anL', 0.06, 'canela'), ('knR', 'anR', 0.06, 'canela'),
@@ -99,6 +105,7 @@ def _anim(o):
         o = o.parent
     return False
 def colisao(actors, NF, beats, out, step=6, HIDE=None):
+    _sem_contorno()
     sc = bpy.context.scene; cam = sc.camera
     actset = set(); OWNER = {}
     for nm_, A in actors:
