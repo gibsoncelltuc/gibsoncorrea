@@ -94,10 +94,13 @@ export class Motor {
     if (!this.ligado) return;
     const ws = new WebSocket(WS);
     this.ws = ws;
-    ws.onopen = () => { this.conectado = true; ws.send(JSON.stringify({ method: 'subscribeNewToken' })); ws.send(JSON.stringify({ method: 'subscribeMigration' })); this.mudou(); };
-    ws.onclose = () => { this.conectado = false; if (this.ligado) setTimeout(() => this.conectar(), 3000); };
+    // vigia: a conexão de lançamentos pode ficar muda sem fechar (aconteceu na peneira de 09/12); sem nenhum lançamento em 2 min, reconecta
+    let ultimo = Date.now();
+    const vigia = setInterval(() => { if (Date.now() - ultimo > 120000) { this.ev('info', 'lançamentos da pump.fun parados há 2 min; reconectando'); try { ws.close(); } catch { /* */ } } }, 15000);
+    ws.onopen = () => { this.conectado = true; ultimo = Date.now(); ws.send(JSON.stringify({ method: 'subscribeNewToken' })); ws.send(JSON.stringify({ method: 'subscribeMigration' })); this.mudou(); };
+    ws.onclose = () => { clearInterval(vigia); this.conectado = false; if (this.ligado && this.ws === ws) setTimeout(() => this.conectar(), 3000); };
     ws.onerror = () => { try { ws.close(); } catch { /* */ } };
-    ws.onmessage = (e) => { try { this.mensagem(JSON.parse(String(e.data))); } catch { /* */ } };
+    ws.onmessage = (e) => { try { const d = JSON.parse(String(e.data)); if (d.txType === 'create') ultimo = Date.now(); this.mensagem(d); } catch { /* */ } };
   }
   private mensagem(d: any) {
     if (d.txType === 'create' && d.mint) {

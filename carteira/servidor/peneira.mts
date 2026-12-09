@@ -38,6 +38,8 @@ const PENEIRA: Estilo[] = [
   { ...base, id: 'p17', nome: 'Hype original (referência)', desc: 'o Hype de ontem: recuo de 6–14% do topo de 15 min no radar diário; alvo +6%, stop −7%, até 15 min', tipo: 'hype', queda: 0.06, janelaS: 900, notaMin: 0, mcapMin: 0, mcapMax: Infinity, idadeMaxMin: Infinity, tempMin: 'morno', alvo: 0.06, stop: 0.07, tempoS: 900 },
   { ...base, id: 'p18', nome: 'Momento ajustado', desc: 'força de compra mais cedo (12+ compras e 3+ SOL em 30 s, preço só +5% a +25%); stop −10%; depois de +10% sai se devolver 8%; até 5 min', tipo: 'momento', janelaS: 30, minCompras: 12, minEntradaSol: 3, subidaMin: 0.05, subidaMax: 0.25, mcapMin: 35, alvo: 2, stop: 0.10, tempoS: 300, trailAtiva: 0.10, trail: 0.08, ignoraDev: true },
 ];
+// SO=p01,p04,... roda só essas (ex.: refazer as de lançamento)
+if (process.env.SO) { const so = process.env.SO.split(','); PENEIRA.splice(0, PENEIRA.length, ...PENEIRA.filter((e) => so.includes(e.id))); }
 ESTILOS.splice(0, ESTILOS.length, ...PENEIRA);
 
 const PASTA = process.env.PASTA || './dados-peneira', SAIDA = process.env.SAIDA || 'RELATORIO_PENEIRA.md';
@@ -48,7 +50,7 @@ const motor = new Motor({
   servidor: true, contas: ant?.contas,
   config: { tamanhoSol: 0.1, maxAbertas: 10, real: false },
   ritmo: { vigiarMs: 1000, analisarMs: 1000, operarMs: 250, vigiarMax: 40, reentradaMs: 60000 },
-  log: (s) => { if (/^\[(entrou|saiu|erro)\]/.test(s)) console.log(new Date().toISOString().slice(11, 19), s); },
+  log: (s) => { if (/^\[(entrou|saiu|erro)\]|reconectando/.test(s)) console.log(new Date().toISOString().slice(11, 19), s); },
 });
 const inicio: number = ant?.inicio || Date.now();
 motor.iniciar();
