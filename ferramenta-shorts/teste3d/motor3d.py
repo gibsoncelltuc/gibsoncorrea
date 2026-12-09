@@ -377,6 +377,8 @@ class Ator:
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
         hidden = []; BL = None; lastex = None; lastev = None; evx = None; evv = None; evt_prev = None; acc_f = -999
         ph = [rnd.uniform(0, 6.28) for _ in range(8)]
+        lph = [rnd.uniform(0, 6.28) for _ in range(40)]; lspd = rnd.uniform(0.85, 1.15)   # camada de vida: cada personagem com seu ritmo
+        prev_raw = None; still_s = 1.0
         # micro-movimento dos olhos (sacadas): alvo novo a cada 0.8-3 s, chega em 4 quadros
         sac = []; t = 0; cur_s = (0.0, 0.0)
         while t < NF:
@@ -396,6 +398,10 @@ class Ator:
             newseg = (SEGID[-1] if SEGID else None) is not d or not contig
             SEGID.append(d)
             raw = {j: tuple(p.get(j, (0, 0, 0))) for j in JOINTS}
+            # ---- camada de vida (organica, nunca repete): respiracao, peso, cotovelos soltos, balanco do tronco e da cabeca
+            mv_ = sum(abs(raw[j][i] - prev_raw[j][i]) for j in JOINTS for i in range(3)) if prev_raw is not None else 0.0
+            prev_raw = raw; still_s += ((1.0 - min(1.0, mv_ / 0.12)) - still_s) * 0.08
+            if d.get('life', True): raw = life_layer(raw, f * lspd, lph, still_s, loco_of(d, raw))
             rl = (at[0] + p.get('dx', 0), at[1] + p.get('dy', 0), at[2] + p.get('dz', 0))
             rzz = rz + p.get('drz', 0); rxx = p.get('rx', 0); ryy = p.get('ry', 0)
             if newseg:
@@ -514,8 +520,14 @@ def run_pose(f, period, amp, lean, pump=1.0):
     p['head'][0] += -0.06 * abs(s) * amp; p['elL'][0] += 0.18 * s; p['elR'][0] -= 0.18 * s; p['hips'][2] = -0.1 * s * amp
     return p
 def walk_pose(f, period=26, amp=0.35):
-    p = run_pose(f, period, amp, 0.04, 0.6); p['elL'][0] = p['elR'][0] = -0.3; p['dz'] *= 0.5
-    p['knL'][0] *= 0.6; p['knR'][0] *= 0.6; return p
+    p = run_pose(f, period, amp, 0.04, 0.6); ph = 2 * math.pi * f / period; sn = math.sin(ph)
+    p['elL'][0] = -0.25 - 0.35 * max(0.0, sn); p['elR'][0] = -0.25 - 0.35 * max(0.0, -sn)   # cotovelo dobra quando o braco vai a frente
+    p['knL'][0] *= 0.6; p['knR'][0] *= 0.6
+    p['dz'] = 0.028 * (1 - abs(math.cos(ph)))                     # sobe no meio do passo, desce no apoio
+    p['hips'][2] = -0.14 * sn * amp / 0.35; p['spine'][2] = 0.16 * sn * amp / 0.35   # quadril e ombro torcem ao contrario
+    p['hips'][1] = 0.05 * math.cos(ph)                            # quadril cai para o lado da perna livre
+    p['anL'][0] = 0.25 * max(0, math.cos(ph)) - 0.15 * max(0, -math.cos(ph)); p['anR'][0] = 0.25 * max(0, -math.cos(ph)) - 0.15 * max(0, math.cos(ph))
+    return p
 
 # peso das argolas: o corpo inteiro sente (passo afunda, joelho cede, bracos pendem, poeira)
 def heavy(p, d, w, g, f):
@@ -534,12 +546,49 @@ def heavy(p, d, w, g, f):
         p['spine'][0] += 0.04 * w; p['dz'] = p.get('dz', 0) - 0.012 * w
     return p
 
+def _nz(f, ph, a, b, c):
+    """ruido suave (soma de senos incomensuraveis): -1..1, nunca repete igual"""
+    return (math.sin(f / a + ph) + 0.6 * math.sin(f / b + ph * 1.7 + 1.3) + 0.3 * math.sin(f / c + ph * 2.3 + 0.7)) / 1.9
+def loco_of(d, raw):
+    nm = getattr(d.get('act'), '__name__', '')
+    return 'run' in nm or 'walk' in nm or ('per' in d and abs(raw['hipL'][0]) > 0.05)
+def life_layer(raw, f, ph, still, loco):
+    """vida em cima de qualquer acao: forte quando o personagem esta parado, suave quando ja' se mexe"""
+    A = 0.3 + 0.7 * still
+    out = {j: list(v) for j, v in raw.items()}
+    br = math.sin(2 * math.pi * f / 84.0 + ph[0])                       # respiracao (~2,8 s)
+    out['spine'][0] += 0.022 * br * A; out['neck'][0] -= 0.012 * br * A; out['head'][0] -= 0.008 * br * A
+    for sd, X, o in (('L', 1, 0), ('R', -1, 5)):
+        out['sh' + sd][1] -= 0.018 * br * A * X                          # ombros sobem e descem com o ar
+        out['sh' + sd][0] += 0.07 * _nz(f, ph[1 + o], 37, 17, 7.3) * A     # braco balanca solto
+        out['sh' + sd][1] += 0.04 * _nz(f, ph[2 + o], 43, 19, 8.1) * A * X
+        hang = 1.0 - min(1.0, abs(raw['sh' + sd][0]) / 0.6)              # braco caido: cotovelo relaxado, nunca reto
+        out['el' + sd][0] += (-0.16 * hang - 0.09 * (0.5 + 0.5 * _nz(f, ph[3 + o], 29, 13, 6.1))) * A
+        out['wr' + sd][0] += 0.12 * _nz(f, ph[4 + o], 23, 11, 5.3) * A
+    if not loco:
+        ws = _nz(f, ph[11], 71, 33, 15)                                    # peso passa de uma perna para outra
+        out['hips'][1] += 0.04 * ws * A; out['spine'][1] -= 0.035 * ws * A
+        out['knL'][0] += 0.07 * max(0, ws) * A; out['knR'][0] += 0.07 * max(0, -ws) * A
+        out['hips'][2] += 0.05 * _nz(f, ph[12], 61, 27, 12) * A
+    out['spine'][2] += 0.06 * _nz(f, ph[13], 53, 23, 10) * A
+    out['spine'][1] += 0.025 * _nz(f, ph[14], 47, 21, 9) * A
+    out['head'][0] += 0.05 * _nz(f, ph[15], 41, 18, 8) * A
+    out['head'][2] += 0.09 * _nz(f, ph[16], 57, 26, 11) * A - 0.4 * (out['spine'][2] - raw['spine'][2])
+    out['head'][1] += 0.045 * _nz(f, ph[17], 49, 22, 9.7) * A
+    out['neck'][2] += 0.03 * _nz(f, ph[18], 39, 16, 7) * A
+    if loco:   # andar/correr: cabeca estabiliza contra a torcao do tronco
+        out['head'][2] -= 0.5 * raw['spine'][2]; out['neck'][2] -= 0.2 * raw['spine'][2]
+    return {j: tuple(v) for j, v in out.items()}
+
 # biblioteca de acoes: act(g, f, d) -> pose
 def A_idle(g, f, d): return idle(base(), f, d.get('k', 1.0))
 def A_talk(g, f, d):
-    p = idle(base(), f); s = math.sin(f / 7)
-    p['shR'][0] = -0.6 + 0.2 * s; p['elR'][0] = -1.2 + 0.25 * math.sin(f / 5); p['shR'][1] = 0.25
-    p['head'][0] += 0.05 * math.sin(f / 6); return p
+    p = idle(base(), f); ph = (id(g) % 97) * 0.37
+    a = _nz(f, ph, 13, 7.1, 3.7); b = _nz(f, ph + 2.1, 17, 9.3, 4.9); c = _nz(f, ph + 4.0, 23, 11, 5.5)
+    beat = max(0.0, _nz(f, ph + 1.3, 9, 5.3, 3.1)) ** 2          # batidas de enfase, irregulares como fala de verdade
+    p['shR'][0] = -0.55 + 0.22 * a - 0.12 * beat; p['elR'][0] = -1.15 + 0.3 * b - 0.2 * beat; p['shR'][1] = 0.22 + 0.1 * c
+    p['wrR'][0] = 0.25 * a; p['shL'][0] = -0.12 + 0.1 * max(0.0, c); p['elL'][0] = -0.3 - 0.25 * max(0.0, c)   # mao esquerda acompanha as vezes
+    p['head'][0] += 0.05 * b + 0.04 * beat; p['head'][2] += 0.07 * c; p['spine'][0] += 0.03 * beat; return p
 def A_sad(g, f, d):
     p = idle(base(), f, 0.6); p['spine'][0] = 0.16; p['head'][0] = 0.35; p['shL'][1] = p['shR'][1] = 0.0; p['shL'][0] = p['shR'][0] = 0.1; return p
 def A_cross(g, f, d):
