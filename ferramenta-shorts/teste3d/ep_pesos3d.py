@@ -1188,6 +1188,12 @@ def rope_seg(ch, f, p0, p1, slack=0.04, wig=None, r=0.03):
     for it in range(6):
         for k in range(1, NRS): pts[k] = rope_push(pts[k], f, r)
         if it < 5: pts = [pts[0]] + [pts[k] * 0.5 + (pts[k - 1] + pts[k + 1]) * 0.25 for k in range(1, NRS)] + [pts[-1]]
+    for it in range(4):   # trava: o MEIO de cada pedaco tambem fica fora dos objetos (pedaco reto nao corta quina)
+        for k in range(NRS):
+            mid = (pts[k] + pts[k + 1]) * 0.5; dm = rope_push(mid, f, r) - mid
+            if dm.length > 1e-4:
+                if 0 < k: pts[k] = pts[k] + dm
+                if k + 1 < NRS: pts[k + 1] = pts[k + 1] + dm
     ROPES[id(ch)].append((f, [tuple(q) for q in pts]))
 def bow(f):
     return deck(f, (0, -2.6, 0.7))
