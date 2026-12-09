@@ -97,7 +97,7 @@ def inten(f):
     for a_, b_, k_ in cheer_list(): v = max(v, k_ * ss(a_, a_ + 10, f) * (1 - ss(b_ - 10, b_, f)))
     return v
 for sd, sdd in ((1, 11), (-1, 12)):
-    M.animate_crowd(M.build_crowd_merged(-34, 60, 15.35, 1.6, 0.9, 6, side=sd, spacing=0.68, seed=sdd, ngroups=8, rows_per=2, fill=0.97, z0=1.0), inten, tp, NF, seed=sdd, floor=0.6)
+    M.animate_crowd(M.build_crowd_merged(-99, 59.5, 15.35, 1.6, 0.9, 6, side=sd, spacing=0.72, seed=sdd, ngroups=8, rows_per=2, fill=0.97, z0=1.0), inten, tp, NF, seed=sdd, floor=0.6)
 
 
 MARK('# ======================================')
