@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-27,2 h rodando · SOL a US$ 62,31 · 227 moedas novas vistas ao vivo · 841 analisadas · 200 aprovadas · 768 reprovadas · 45 vigiadas agora
+28,1 h rodando · SOL a US$ 62,10 · 227 moedas novas vistas ao vivo · 965 analisadas · 229 aprovadas · 887 reprovadas · 10 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 92 | 33% | -0,8274 SOL | −US$ 51,55 | 0 | MAIL +39,7% | GOUDVIUS -80,9% |
-| Recuo longo | 80 | 24% | -0,5576 SOL | −US$ 34,74 | 0 | ? +85,5% | GOUDVIUS -80,9% |
-| Nascimento | 211 | 32% | -0,9276 SOL | −US$ 57,80 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 197 | 34% | -0,5865 SOL | −US$ 36,55 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 154 | 32% | -0,4978 SOL | −US$ 31,02 | 0 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 22,25 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 95 | 33% | -0,8605 SOL | −US$ 53,44 | 0 | MAIL +39,7% | GOUDVIUS -80,9% |
+| Recuo longo | 83 | 24% | -0,6024 SOL | −US$ 37,41 | 0 | ? +85,5% | GOUDVIUS -80,9% |
+| Nascimento | 211 | 32% | -0,9276 SOL | −US$ 57,60 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 202 | 34% | -0,5879 SOL | −US$ 36,51 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 158 | 32% | -0,5166 SOL | −US$ 32,08 | 1 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 22,17 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,21 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 11:29:00 Hype (radar diário): ALM -8,2% (stop, 328 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (366 x 254 em 5 min), custo 2.2%
+- 11:25:11 Recuo longo: SPHX +2,1% (tempo, 180 s) — entrou porque recuou 23% depois de subir 72%, 144 carteiras, mercado morno, custo 4.5%
+- 11:24:11 Momento (comparação): SPHX -8,0% (stop, 16 s) — entrou porque 18 compras x 7 vendas em 40s, +5.3 SOL entrando, preço +15%, custo 4.5%
+- 11:23:54 Recuo rápido: SPHX +13,7% (alvo, 103 s) — entrou porque recuou 23% depois de subir 72%, 144 carteiras, mercado morno, custo 4.5%
+- 11:11:57 Recuo rápido: Zebi -20,3% (stop, 73 s) — entrou porque recuou 20% depois de subir 42%, 98 carteiras, mercado quente, custo 4.4%
+- 11:11:57 Recuo longo: Zebi -20,3% (stop, 73 s) — entrou porque recuou 20% depois de subir 42%, 98 carteiras, mercado quente, custo 4.4%
+- 11:11:03 Hype (radar diário): ALM +21,1% (alvo, 688 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (458 x 159 em 5 min), custo 2.2%
+- 11:08:02 Momento (comparação): Zebi +3,0% (protegeu o lucro, 24 s) — entrou porque 59 compras x 28 vendas em 40s, +5.4 SOL entrando, preço +10%, custo 4.4%
+- 11:07:26 Momento (comparação): QC +23,3% (alvo, 45 s) — entrou porque 42 compras x 22 vendas em 40s, +5.5 SOL entrando, preço +16%, custo 4.3%
+- 11:06:27 Hype (radar diário): P=NIS -9,8% (stop, 4 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (273 x 207 em 5 min), custo 2.2%
+- 10:56:31 Momento (comparação): QC -8,2% (stop, 8 s) — entrou porque 76 compras x 42 vendas em 40s, +5.1 SOL entrando, preço +9%, custo 4.3%
+- 10:55:47 Hype (radar diário): BITCAT -21,8% (stop, 128 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (163 x 124 em 5 min), custo 2.2%
+- 10:53:15 Recuo rápido: 42069 -26,6% (stop, 12 s) — entrou porque recuou 21% depois de subir 54%, 99 carteiras, mercado quente, custo 4.2%
+- 10:53:15 Recuo longo: 42069 -26,6% (stop, 12 s) — entrou porque recuou 21% depois de subir 54%, 99 carteiras, mercado quente, custo 4.2%
+- 10:46:02 Momento (comparação): P=VE -11,5% (stop, 8 s) — entrou porque 82 compras x 48 vendas em 40s, +9.5 SOL entrando, preço +16%, custo 4.4%
 - 10:35:52 Momento (comparação): P=PE -11,9% (stop, 9 s) — entrou porque 172 compras x 94 vendas em 40s, +22.4 SOL entrando, preço +40%, custo 4.4%
 - 10:35:01 Recuo rápido: WALRUSE -37,6% (stop, 20 s) — entrou porque recuou 22% depois de subir 87%, 119 carteiras, mercado quente, custo 4.4%
 - 10:35:01 Recuo longo: WALRUSE -37,6% (stop, 20 s) — entrou porque recuou 22% depois de subir 87%, 119 carteiras, mercado quente, custo 4.4%
@@ -37,35 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 10:13:29 Momento (comparação): QROOT -10,3% (stop, 15 s) — entrou porque 16 compras x 3 vendas em 40s, +11.1 SOL entrando, preço +17%, custo 4.4%
 - 10:10:07 Hype (radar diário): UEI +6,2% (alvo, 284 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (191 x 25 em 5 min), custo 2.2%
 - 10:00:10 Hype (radar diário): BITCAT +11,6% (alvo, 224 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (457 x 353 em 5 min), custo 2.2%
-- 09:58:10 Hype (radar diário): ALM -12,5% (stop, 104 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (389 x 192 em 5 min), custo 2.2%
-- 09:56:02 Hype (radar diário): UEI -7,4% (stop, 735 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (158 x 48 em 5 min), custo 2.2%
-- 09:51:15 Hype (radar diário): ALM +10,4% (alvo, 288 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (387 x 212 em 5 min), custo 2.2%
-- 09:49:39 Hype (radar diário): BITCAT -19,8% (stop, 200 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (1025 x 363 em 5 min), custo 2.2%
-- 09:38:27 Hype (radar diário): UEI +7,4% (alvo, 160 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (145 x 53 em 5 min), custo 2.2%
-- 09:25:19 Hype (radar diário): Punch -1,6% (tempo, 900 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (16 x 13 em 5 min), custo 2.2%
-- 09:24:11 Hype (radar diário): ALM -10,0% (stop, 8 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (399 x 164 em 5 min), custo 2.2%
-- 09:18:11 Hype (radar diário): ALM -9,2% (stop, 160 s) — entrou porque radar morno: recuou 11% do topo de 15 min, compras voltaram (401 x 190 em 5 min), custo 2.2%
-- 09:15:31 Hype (radar diário): UEI -7,5% (stop, 256 s) — entrou porque radar morno: recuou 9% do topo de 15 min, compras voltaram (160 x 42 em 5 min), custo 2.2%
-- 09:05:59 Hype (radar diário): ALM +6,7% (alvo, 668 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (428 x 154 em 5 min), custo 2.2%
-- 08:44:59 Momento (comparação): FIREMARK -11,9% (stop, 37 s) — entrou porque 24 compras x 4 vendas em 40s, +8.1 SOL entrando, preço +42%, custo 4.6%
-- 08:44:42 Nascimento: FIREMARK -1,0% (tempo, 20 s) — entrou porque 1 s de vida, 14 carteiras, mercado morno, custo 4.6%
-- 08:44:19 Nascimento: Pals -7,7% (criador vendeu, 11 s) — entrou porque 2 s de vida, 15 carteiras, mercado quente, custo 4.5%
-- 08:43:15 Momento (comparação): PPV -8,4% (stop, 12 s) — entrou porque 44 compras x 7 vendas em 40s, +6.7 SOL entrando, preço +19%, custo 4.6%
-- 08:42:20 Nascimento: PPV -23,3% (stop, 16 s) — entrou porque 2 s de vida, 19 carteiras, mercado quente, custo 4.6%
 
 ## Reprovadas recentes (por quê)
-- P reprovada · nota 45 · sem perfil no X; 4 carteiras ligadas ao criador
+- GTA6 Coin: criador vendeu (RugCheck)
+- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- ? reprovada · nota 36 · sem perfil no X; 10 maiores carteiras têm 45%
+- ? reprovada · nota 23 · 18 moedas antes (18 em 24 h, 18 morreram; a melhor chegou a US$ 3.956); sem perfil no X
+- $LOAD reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 44%
+- ? reprovada · nota 36 · sem perfil no X; 10 maiores carteiras têm 51%
+- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- BPCATE: CRIADOR VENDEU
 - ?: CRIADOR VENDEU
-- STENKS: criador vendeu (RugCheck)
-- ? reprovada · nota 23 · 24 moedas antes (24 em 24 h, 23 morreram; a melhor chegou a US$ 8.651); sem perfil no X
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- Rockstar: CRIADOR VENDEU
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- Solanka: CRIADOR VENDEU
-- OTTER: CRIADOR VENDEU
-- G$nake: CRIADOR VENDEU
-- ? reprovada · nota 23 · 36 moedas antes (19 em 24 h, 36 morreram; a melhor chegou a US$ 5.757); sem perfil no X
-- SCAT reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 41%
-- ? reprovada · nota 23 · 21 moedas antes (21 em 24 h, 21 morreram; a melhor chegou a US$ 7.952); sem perfil no X
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- ? reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 56%
+- BPCATE reprovada · nota 23 · 18 moedas antes (0 em 24 h, 17 morreram; a melhor chegou a US$ 10.443); sem perfil no X
+- ?: CRIADOR VENDEU
+- ? reprovada · nota 23 · 38 moedas antes (3 em 24 h, 36 morreram; a melhor chegou a US$ 105.112); sem perfil no X
