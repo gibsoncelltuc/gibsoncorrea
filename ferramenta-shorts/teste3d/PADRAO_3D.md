@@ -54,3 +54,12 @@ Pipeline: Blender SO' modela e exporta (`ep_*.py -- export` -> web3d/data); a an
 - Piso real: `floor_at` raio para baixo no cenario (ignora personagens e objeto solto < 1,5 m); `at` em funcao (barco, corrida) usa a altura dada -> personagem em barco usa `deck(f)` (ponto do convés com o mesmo balanco do barco), nunca dentro da cabine.
 - Quadril inclina de lado sem levar as pernas (contrapposto nao tomba o corpo).
 - Medidor: `blender -b -P ep_pesos3d.py -- check` (fisica_check.py): pe flutuando/afundando, corpo enterrado, inclinacao > 6 graus, por cena. Antes: 664 inclinados, 180 afundados, 164 enterrados; depois: 13 / 5 / 4 (restos = pulos, deitado, contorno do piso medido errado; conferidos no quadro).
+
+## Rodada 7 — COLISAO (trava definitiva, 09/12)
+- Medidor `fisica_check.colisao`: mede SEM a casca do contorno (ela tem normais invertidas e gerava falso "dentro"), diz o NOME do objeto atingido, ignora efeitos animados (faisca, brasa, vento, onda de choque). Itens: corpo-dentro-objeto, personagem-dentro-personagem, objeto atravessa, escondido-atras-de.
+- Piso medido embaixo de CADA ponto de apoio (pe, joelho, bumbum, costas, cabeca): deitado na areia em rampa a cabeca nao entra no morro.
+- Troca de cena com personagem em outro lugar = corte (nao desliza); contrapposto so' de pe (sentado/ajoelhado nao inclina de lado).
+- Corda: 18 pedacos; cada ponto E o meio de cada pedaco sao empurrados para fora de tabuado, estacas, cabeco (fuste e chapeu), casco, cabine e agua; ponta presa no cabeco chega tangente na volta; ponta solta chicoteia na agua, nunca no tabuado.
+- Barco: rota nunca cruza o pier (sai pela lateral, passa da ponta, depois vira).
+- Mao em alguem (ombro): IK ate o ponto real, personagem ao lado (camera ve os dois), cotovelo dobrado.
+- Resultado da medicao final: corda x cenario 0; afundar 0; inclinar 0; restos conferidos no quadro.
