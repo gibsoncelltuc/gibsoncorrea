@@ -386,7 +386,7 @@ KID.seg(a0, a1, M.A_fork, at=(FX0 - 2.55, -0.05, 0), rz=deg(0), expr='strain', s
 AV.seg(a0, a1, M.A_cross, at=(FX0 - 3.7, 0.2, 0), expr='kind', face=(FX0 - 2.55, -0.05), tocam=0.4)
 # --- b9: dorme de brucos
 b = 9; a0, a1 = F[b]
-KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.55, 0.62), rz=deg(0), expr='sleep', scale=0.72)
+KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.55, 0.555), rz=deg(0), expr='sleep', scale=0.72)
 # --- b10: odio das argolas
 b = 10; a0, a1 = F[b]
 KID.seg(a0, a1, lambda g, f, d: M.A_shocked(g, f, d) if g < 60 else M.A_show_wrists(g - 60, f, d), at=(FX0 - 1.2, 0.2, 0), face='cam', off=0, expr=[(0, 'angry'), (75, 'determined')], scale=0.72)
@@ -1179,8 +1179,13 @@ for f in range(B0(30), B1(39)):
         if f < B0(37) + 10 or f < WR[0]:
             sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE1, f, bp, h, slack=0.015)
         else:
-            top = Vector((BOL[0], BOL[1], BOL[2] + 0.3)); rope_seg(ROPE1, f, bp, top, slack=0.01)
-            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE2, f, top, h, slack=0.08)
+            # a corda chega TANGENTE na volta de fora do cabeco (nunca entra no ferro) e sai da volta de cima para a mao
+            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy()
+            def _rim(tg, z, R_=0.215):
+                dv = Vector((tg[0] - BOL[0], tg[1] - BOL[1], 0)); dv = dv.normalized() if dv.length > 1e-4 else Vector((0, -1, 0))
+                return Vector((BOL[0], BOL[1], BOL[2] + z)) + dv * R_
+            rope_seg(ROPE1, f, bp, _rim(bp, 0.2), slack=0.01)
+            rope_seg(ROPE2, f, _rim(h, 0.42), h, slack=0.08)
 EA = Vector((EB[0] + 6, 0, 0.6)); EB_ = Vector((EB[0], 0, 0.6))
 for f in range(B0(38), B1(38)):
     rope_seg(EROPE1, f, EA, EB_ + Vector((0.08, -0.44, -0.03)), slack=0.01, r=0.05)   # chega tangente na frente das voltas

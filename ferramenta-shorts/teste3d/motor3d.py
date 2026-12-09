@@ -611,9 +611,9 @@ class Ator:
             rzz = rz + p.get('drz', 0); rxx = p.get('rx', 0); ryy = p.get('ry', 0)
             if newseg:
                 BL = None
-                if contig:   # troca de acao sem corte: a pose anterior escorre para a nova (sem salto)
+                dl = tuple(RL[-1][i] - rl[i] for i in range(3)) if RL else (9, 9, 9)
+                if contig and math.sqrt(sum(x * x for x in dl)) < 0.3:   # troca de acao sem corte: a pose anterior escorre para a nova (sem salto); personagem que muda de lugar = corte de cena, sem deslizar
                     dzr = (RZ[-1] - rzz + math.pi) % (2 * math.pi) - math.pi
-                    dl = tuple(RL[-1][i] - rl[i] for i in range(3))
                     BL = dict(f0=f, j={j: tuple(R[j][-1][i] - raw[j][i] for i in range(3)) for j in JOINTS},
                               rl=dl if math.sqrt(sum(x * x for x in dl)) < 1.2 else (0, 0, 0), rz=dzr, rx=RX[-1] - rxx, ry=RY[-1] - ryy,
                               ev=tuple(a - b_ for a, b_ in zip(lastev, ev)))
@@ -923,7 +923,7 @@ def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
         out['wr' + sd][0] += 0.12 * _nz(f, ph[4 + o], 23, 11, 5.3) * A
     if not loco:   # postura natural (contrapposto): peso numa perna, a outra solta; troca de lado devagar
         S = math.tanh(2.5 * _nz(f, ph[20], 260, 140, 90) + 0.8 * (1 if ph[21] > 3.14 else -1)); C = 0.6 + 0.4 * still
-        out['hips'][1] += 0.12 * S * C; out['spine'][1] -= 0.145 * S * C; out['head'][1] += 0.08 * S * C
+        out['hips'][1] += 0.085 * S * C; out['spine'][1] -= 0.145 * S * C; out['head'][1] += 0.08 * S * C
         out['hips'][2] += 0.1 * S * C; out['spine'][2] -= 0.07 * S * C
         fk = 'knR' if S > 0 else 'knL'; fh = 'hipR' if S > 0 else 'hipL'; fa = 'anR' if S > 0 else 'anL'
         out[fk][0] += 0.42 * abs(S) * C; out[fh][0] -= 0.14 * abs(S) * C; out[fa][0] -= 0.12 * abs(S) * C

@@ -1,3 +1,4 @@
+import bisect
 """Medidor de fisica do episodio (roda dentro do Blender depois de montar a cena: `blender -b -P ep_pesos3d.py -- check`).
 Para cada personagem visivel, quadro a quadro: pe flutuando / afundando no chao real (raio para baixo no cenario),
 parte do corpo enterrada (joelho, quadril, mao, cabeca) e inclinacao lateral do corpo. Sai uma tabela por cena."""
@@ -119,20 +120,22 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
         (dyn if _anim(o) else stat).append(o)
     print('COLISAO dinamicos:', len(dyn), sorted(o.name for o in dyn)[:60])
     dg = bpy.context.evaluated_depsgraph_get()
-    V, P = [], []; big = []
+    V, P = [], []; big = []; PST = []
     for o in stat:
         if o.type != 'MESH': continue
         oe = o.evaluated_get(dg); me = oe.to_mesh(); mw = o.matrix_world
         if len(me.vertices) > 150000 or len(me.vertices) == 0: big.append(o.name); oe.to_mesh_clear(); continue
-        b = len(V); V.extend(mw @ v.co for v in me.vertices); P.extend([b + i for i in pl.vertices] for pl in me.polygons); oe.to_mesh_clear()
-    STAT = BVHTree.FromPolygons(V, P, epsilon=0.0); OWN = {}
+        PST.append((len(P), o.name)); b = len(V); V.extend(mw @ v.co for v in me.vertices); P.extend([b + i for i in pl.vertices] for pl in me.polygons); oe.to_mesh_clear()
+    STAT = BVHTree.FromPolygons(V, P, epsilon=0.0); PSTK = [a for a, _ in PST]; OWN = {}
     print('COLISAO estatico: verts', len(V), 'fora:', big[:8])
     def inside_static(p, r):
         loc, nrm, idx, dist = STAT.find_nearest(p, r + 0.3)
         if loc is None: return 0.0
         dv = p - loc
+        LASTOB[0] = PST[bisect.bisect_right(PSTK, idx) - 1][1] if idx is not None else '?'
         if dv.dot(nrm) < 0: return dist + r            # ponto dentro do objeto
         return max(0.0, r - dist)
+    LASTOB = ['?']
     rows = {}
     def beat_of(f):
         for b, (a, e) in beats.items():
@@ -157,9 +160,9 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
             for a, c, r, part in SEGS:
                 for t in (0.15, 0.5, 0.85):
                     p = W[a].lerp(W[c], t); d_ = inside_static(p, r * sc_ * 0.8)
-                    if d_ > worst: worst, what = d_, part
+                    if d_ > worst: worst, what = d_, part + '@' + LASTOB[0]
             d_ = inside_static(W['hc'], 0.22 * sc_)
-            if d_ > worst: worst, what = d_, 'cabeca'
+            if d_ > worst: worst, what = d_, 'cabeca@' + LASTOB[0]
             if worst > 0.04: hit(b, nm + ' corpo-dentro-objeto', worst, (f, what, round(worst, 2)))
         # personagem dentro de personagem (tronco, cabeca, pernas)
         for i in range(len(vis)):
@@ -183,7 +186,7 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
             if (cam.matrix_world.translation - pts[0]).length > 60: continue
             for p in pts:
                 d_ = inside_static(p, 0.0)
-                if d_ > worst: worst = d_; wa = 'cenario'
+                if d_ > worst: worst = d_; wa = 'cenario@' + LASTOB[0]
                 for nm, A, W, s_ in vis:
                     if min((W['wrL'] - p).length, (W['wrR'] - p).length) < 0.16: continue   # objeto na mao: pegar e' encostar
                     for a, c, r, part in SEGS[:5] + [('hc', 'hc', 0.22, 'cabeca')]:
