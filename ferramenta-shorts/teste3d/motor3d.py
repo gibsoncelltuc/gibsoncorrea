@@ -48,11 +48,12 @@ def keyvec(idb, path, frames, vecs, interp='LINEAR'):
 
 # ------------------------------------------------------------------ materiais
 MATS = {}
-def toon(name, col, shade=0.62, cool=True, spec=False, flat=False, rim=True, alpha=False, emit=1.0):
-    k = (name, col, shade, spec, flat, alpha, emit)
+TEX = {'wood': 1, 'brick': 2, 'stone': 3, 'sand': 4, 'asphalt': 5, 'concrete': 5, 'track': 6, 'fabric': 7, 'metal': 8, 'grass': 9, 'tile': 10, 'plaster': 11}
+def toon(name, col, shade=0.62, cool=True, spec=False, flat=False, rim=True, alpha=False, emit=1.0, tex=None):
+    k = (name, col, shade, spec, flat, alpha, emit, tex)
     if k in MATS: return MATS[k]
     m = bpy.data.materials.new(name); m.use_nodes = True
-    m['tcol'] = col; m['tshade'] = shade; m['tcool'] = int(cool); m['tspec'] = int(spec); m['tflat'] = int(flat); m['trim'] = int(rim); m['talpha'] = int(alpha); m['temit'] = emit
+    m['tcol'] = col; m['tshade'] = shade; m['tcool'] = int(cool); m['tspec'] = int(spec); m['tflat'] = int(flat); m['trim'] = int(rim); m['talpha'] = int(alpha); m['temit'] = emit; m['ttex'] = TEX.get(tex, 0) if tex else 0
     nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
     out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = emit
     base = lin(hexc(col))
@@ -126,11 +127,15 @@ def _prim(kind, segs):
     return o
 
 REST = {}
-def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=None, smooth=True, segs=24, name=None, cut=None, subsurf=0, olcol='#1d1418'):
+def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=None, smooth=True, segs=24, name=None, cut=None, subsurf=0, olcol='#1d1418', bevel=0.0):
     o = _prim(kind, segs)
     if name: o.name = name
     me = o.data
     me.transform(Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((*scale, 1)))
+    if bevel > 0:   # quinas chanfradas (nada de caixa crua)
+        bm = bmesh.new(); bm.from_mesh(me)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bevel, segments=2, profile=0.5, affect='EDGES', clamp_overlap=True)
+        bm.to_mesh(me); bm.free()
     if cut:
         bm = bmesh.new(); bm.from_mesh(me)
         vs = [v for v in bm.verts if cut(v.co)]
@@ -149,6 +154,28 @@ def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=Non
         o.parent = parent; o.location = Vector(loc) - REST[parent.name]
     else:
         o.location = loc
+    return o
+
+def lathe(prof, loc, mat, segs=20, ol=0.0, parent=None, name=None, smooth=True):
+    """peca torneada (perfil [(z, raio)] de baixo para cima): pes de mesa, poste do cais, bigorna, vasos"""
+    bm = bmesh.new(); rings = []
+    for z, r in prof: rings.append([bm.verts.new((loc[0] + r * math.cos(2 * math.pi * k / segs), loc[1] + r * math.sin(2 * math.pi * k / segs), loc[2] + z)) for k in range(segs)])
+    for A, B in zip(rings, rings[1:]):
+        for k in range(segs): bm.faces.new((A[k], A[(k + 1) % segs], B[(k + 1) % segs], B[k]))
+    for R_, up in ((rings[0], False), (rings[-1], True)):
+        f = bm.faces.new(R_ if up else R_[::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    global _UID
+    _UID += 1; nm = name or 'lathe_%d' % _UID
+    me = bpy.data.meshes.new(nm); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = smooth
+    o = bpy.data.objects.new(nm, me); COL.objects.link(o)
+    if mat: me.materials.append(mat)
+    if ol > 0:
+        me.materials.append(outline_mat('#1d1418')); o['ol'] = ol; o['olc'] = '#1d1418'
+        m = o.modifiers.new('ol', 'SOLIDIFY'); m.thickness = ol; m.offset = 1; m.use_flip_normals = True; m.material_offset = len(me.materials) - 1; m.use_rim = False
+    if parent is not None:
+        me.transform(Matrix.Translation(-REST[parent.name])); o.parent = parent; o.location = Vector((0, 0, 0))
     return o
 
 def skin_tube(name, prof, axis, mat, root, bones, splits, bw=0.04, ol=0.0, segs=16, olcol='#1d1418', ys=0.94):

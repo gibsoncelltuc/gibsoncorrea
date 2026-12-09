@@ -26,7 +26,7 @@ const COMMON_V = `
 #include <morphtarget_pars_vertex>
 #include <skinning_pars_vertex>
 uniform float uWaveH; uniform float frame;
-varying vec3 vN; varying vec3 vV;
+varying vec3 vN; varying vec3 vV; varying vec3 vO; varying vec3 vON;
 void main(){
   #include <beginnormal_vertex>
   #include <morphnormal_vertex>
@@ -52,7 +52,7 @@ const TOON_V = `
 #include <shadowmap_pars_vertex>
 #include <skinning_pars_vertex>
 uniform float uWaveH; uniform float frame;
-varying vec3 vN; varying vec3 vV;
+varying vec3 vN; varying vec3 vV; varying vec3 vO; varying vec3 vON;
 void main(){
   #include <beginnormal_vertex>
   #include <morphnormal_vertex>
@@ -69,7 +69,7 @@ void main(){
   #include <worldpos_vertex>
   #include <shadowmap_vertex>
   vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
-  vN = normalize(transformedNormal); vV = -mv.xyz;
+  vN = normalize(transformedNormal); vV = -mv.xyz; vO = transformed; vON = objectNormal;
   gl_Position = projectionMatrix * mv;
 }`;
 const GRADE_F = `
@@ -91,6 +91,66 @@ uniform vec3 sunDirV; uniform float sunE; uniform vec3 sunCol; uniform float amb
 uniform vec3 plPos[2]; uniform vec3 plCol[2]; uniform float plE[2];
 varying vec3 vN; varying vec3 vV;
 ${GRADE_F}
+uniform float uTex; varying vec3 vO; varying vec3 vON;
+
+float th(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float tn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(th(i), th(i + vec2(1, 0)), f.x), mix(th(i + vec2(0, 1)), th(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ return 0.5 * tn(p) + 0.25 * tn(p * 2.03 + 7.1) + 0.125 * tn(p * 4.01 + 3.3) + 0.0625 * tn(p * 8.1 + 1.7); }
+float vor(vec2 p){ vec2 i = floor(p), f = fract(p); float d = 9.0, d2 = 9.0;
+  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) { vec2 g = vec2(x, y); vec2 o = vec2(th(i + g), th(i + g + 17.0)); float e = length(g + o - f);
+    if (e < d) { d2 = d; d = e; } else if (e < d2) d2 = e; } return d2 - d; }
+// textura procedural no espaco do objeto (escala em metros): devolve multiplicador de cor
+vec3 texMul(float id, vec3 p, vec3 nn){
+  vec3 a = abs(nn); vec2 uv = a.z > a.x && a.z > a.y ? p.xy : (a.x > a.y ? p.yz : p.xz);
+  bool top = a.z > a.x && a.z > a.y;
+  if (id < 0.5) return vec3(1.0);
+  if (id < 1.5) {  // madeira: tabuas com veio e emenda
+    vec2 q = top ? uv : uv.yx; float pl = floor(q.y / 0.16); float gr = fbm(vec2(q.x * 1.5, q.y * 22.0 + pl * 7.0));
+    float ring = 0.5 + 0.5 * sin(q.y * 90.0 + gr * 9.0 + pl * 3.0); float seam = smoothstep(0.012, 0.0, abs(fract(q.y / 0.16) - 0.5) - 0.488);
+    float end = smoothstep(0.01, 0.0, abs(fract(q.x / 1.3 + th(vec2(pl, 3.0))) - 0.5) - 0.495);
+    return vec3(0.86 + 0.16 * gr + 0.06 * ring + 0.06 * (th(vec2(pl, 1.0)) - 0.5)) * (1.0 - 0.38 * max(seam, end));
+  }
+  if (id < 2.5) {  // tijolo
+    vec2 q = uv / vec2(0.24, 0.09); q.x += 0.5 * mod(floor(q.y), 2.0); vec2 f = fract(q); vec2 b = floor(q);
+    float mort = 1.0 - smoothstep(0.0, 0.06, min(min(f.x, 1.0 - f.x) * 2.6, min(f.y, 1.0 - f.y)));
+    vec3 bc = vec3(0.88 + 0.22 * th(b)) * (0.92 + 0.12 * fbm(uv * 30.0));
+    return mix(bc, vec3(1.25, 1.2, 1.12), mort);
+  }
+  if (id < 3.5) {  // pedra / rocha
+    float v = vor(uv * 3.2); float c = smoothstep(0.0, 0.07, v); return vec3((0.7 + 0.35 * fbm(uv * 6.0)) * (0.62 + 0.38 * c));
+  }
+  if (id < 4.5) {  // areia: grao + ondinhas do vento
+    float g = th(floor(uv * 260.0)); float rip = 0.5 + 0.5 * sin(uv.x * 9.0 + fbm(uv * 1.5) * 6.0);
+    return vec3(0.9 + 0.12 * g + 0.07 * rip + 0.08 * (fbm(uv * 0.7) - 0.5));
+  }
+  if (id < 5.5) {  // asfalto / concreto: grao fino + manchas
+    float g = th(floor(uv * 180.0)); return vec3(0.88 + 0.16 * g + 0.14 * (fbm(uv * 0.9) - 0.5));
+  }
+  if (id < 6.5) {  // pista emborrachada
+    float g = th(floor(uv * 300.0)); return vec3(0.9 + 0.12 * g + 0.06 * (fbm(uv * 2.0) - 0.5));
+  }
+  if (id < 7.5) {  // tecido: trama + dobras macias
+    float w = 0.5 + 0.25 * sin(uv.x * 380.0) * sin(uv.y * 380.0); float fold = fbm(uv * 3.0);
+    return vec3(0.9 + 0.08 * w + 0.16 * (fold - 0.5));
+  }
+  if (id < 8.5) {  // metal escovado com manchas
+    float br = fbm(vec2(uv.x * 2.0, uv.y * 60.0)); float sp = smoothstep(0.62, 0.8, fbm(uv * 5.0));
+    return vec3(0.9 + 0.14 * br) * (1.0 - 0.18 * sp);
+  }
+  if (id < 9.5) {  // grama cortada em faixas
+    float band = step(0.5, fract(uv.x / 6.0)); float bl = th(floor(uv * vec2(90.0, 30.0)));
+    return vec3(0.9 + 0.1 * band + 0.1 * bl + 0.1 * (fbm(uv * 0.5) - 0.5));
+  }
+  if (id < 10.5) { // telha: fileiras de telhas curvas
+    vec2 q = uv / vec2(0.2, 0.16); q.x += 0.5 * mod(floor(q.y), 2.0); vec2 f = fract(q);
+    float cur = 0.75 + 0.3 * sin(f.x * 3.14159); float sh = smoothstep(0.0, 0.18, f.y); return vec3(cur * (0.75 + 0.25 * sh) * (0.92 + 0.12 * th(floor(q))));
+  }
+  if (id < 11.5) { // reboco / parede pintada
+    return vec3(0.93 + 0.1 * fbm(uv * 4.0) + 0.04 * th(floor(uv * 120.0)));
+  }
+  return vec3(1.0);
+}
 void main(){
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
   vec3 c;
@@ -107,6 +167,7 @@ void main(){
     c = bw < 0.42 ? uShadeC : ((uSpec > 0.5 && bw > 0.86) ? uHi : uBase);
     if (uRim > 0.5) { float f; f = 1.0 - pow(abs(dot(n, normalize(vV))), 0.36); if (f >= 0.72) c += vec3(0.09, 0.09, 0.11); }
   }
+  if (uTex > 0.5) c *= texMul(uTex, vO, normalize(vON));
   gl_FragColor = vec4(grade(c * uEmit), uA);
 }`;
 const OUT_F = `uniform vec3 uBase; uniform float uA; ${GRADE_F}
@@ -136,7 +197,7 @@ function toonMat(x, alpha) {
   const hi = new THREE.Color(Math.min(1, base.r * 1.45 + 0.16), Math.min(1, base.g * 1.45 + 0.16), Math.min(1, base.b * 1.45 + 0.16));
   const m = new THREE.ShaderMaterial({
     uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), ...G, uWaveH: { value: 0 }, uBase: { value: base }, uShadeC: { value: sh }, uHi: { value: hi }, uSpec: { value: x.tspec ? 1 : 0 },
-      uFlat: { value: x.tflat ? 1 : 0 }, uRim: { value: (x.trim ?? 1) ? 1 : 0 }, uA: { value: 1 }, uEmit: { value: x.temit ?? 1 } },
+      uFlat: { value: x.tflat ? 1 : 0 }, uRim: { value: (x.trim ?? 1) ? 1 : 0 }, uA: { value: 1 }, uEmit: { value: x.temit ?? 1 }, uTex: { value: x.ttex ?? 0 } },
     vertexShader: TOON_V, fragmentShader: TOON_F, lights: true, side: THREE.DoubleSide, transparent: !!alpha, depthWrite: !alpha,
   });
   return m;

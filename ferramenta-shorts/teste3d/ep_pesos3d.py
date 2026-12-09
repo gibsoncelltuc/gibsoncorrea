@@ -3,6 +3,7 @@ blender -b -P ep_pesos3d.py -- still 100,500   |   -- render   (env: SAMPLES, PC
 import bpy, sys, os, json, math, random, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import motor3d as M
+import props3d as P3
 import time as _t
 _T0 = _t.time()
 def MARK(s): print('MARK %6.1f %s' % (_t.time() - _T0, s), flush=True)
@@ -40,9 +41,9 @@ VT = Ator('VT', HERO_T); VB = Ator('VB', HERO_B); KID = Ator('KD', HERO_B); RF =
 # ================================================================== cenario: ESTADIO (origem)
 def plane(x0, x1, y0, y1, z, mat):
     return make('plane', ((x0 + x1) / 2, (y0 + y1) / 2, z), ((x1 - x0) / 2, (y1 - y0) / 2, 1), mat=mat, smooth=False, segs=4)
-TRK = toon('track', '#c9503a', shade=0.7); WL = toon('line', '#f5f2ea', shade=0.8)
-GR1 = toon('grass1', '#5aa83c', shade=0.7); GR2 = toon('grass2', '#4f9a35', shade=0.7)
-CONC = toon('conc', '#c7c3bb', shade=0.72); CONC2 = toon('conc2', '#a9a59e', shade=0.72)
+TRK = toon('track', '#c9503a', shade=0.7, tex='track'); WL = toon('line', '#f5f2ea', shade=0.8)
+GR1 = toon('grass1', '#5aa83c', shade=0.7, tex='grass'); GR2 = toon('grass2', '#4f9a35', shade=0.7, tex='grass')
+CONC = toon('conc', '#c7c3bb', shade=0.72, tex='concrete'); CONC2 = toon('conc2', '#a9a59e', shade=0.72, tex='concrete')
 SX0, SX1 = -100, 60
 plane(SX0, SX1, -4.2, 4.2, 0, TRK)
 for k in range(8): plane(SX0, SX1, -4.2 + k * 1.2 - 0.03, -4.2 + k * 1.2 + 0.03, 0.002, WL)
@@ -55,14 +56,14 @@ for side in (1, -1):
     y0 = 4.2 if side > 0 else -14
     for i, gx in enumerate(range(SX0, SX1, 8)):
         plane(gx, gx + 8, min(y0, y0 + 9.8 * side), max(y0, y0 + 9.8 * side), -0.01, GR1 if i % 2 else GR2)
-    make('cube', ((SX0 + SX1) / 2, 14.2 * side, 0.5), ((SX1 - SX0) / 2, 0.15, 0.5), mat=toon('wall', '#2c5fa8', shade=0.7), smooth=False, ol=0.03)
+    make('cube', ((SX0 + SX1) / 2, 14.2 * side, 0.5), ((SX1 - SX0) / 2, 0.15, 0.5), mat=toon('wall', '#2c5fa8', shade=0.7, tex='plaster'), smooth=False, ol=0.03)
     for t in range(6):
         y = (15 + t * 1.6) * side; z = 1.0 + t * 0.9
         make('cube', ((SX0 + SX1) / 2, y + 0.8 * side, z / 2), ((SX1 - SX0) / 2, 0.8, z / 2), mat=CONC if t % 2 else CONC2, smooth=False)
     make('cube', ((SX0 + SX1) / 2, 21.5 * side, 9.0), ((SX1 - SX0) / 2, 4.5, 0.15), rot=(-0.12 * side, 0, 0), mat=toon('roof', '#e9e6df', shade=0.6), smooth=False, ol=0.05)
     for px in range(SX0, SX1, 14): make('cylcap', (px, 25.5 * side, 4.5), (0.15, 0.15, 4.5), mat=toon('pole', '#8a8f99', shade=0.6), segs=10)
 # muro do fundo (o heroi pula) + portao
-make('cube', (58, 0, 0.6), (0.2, 14.2, 0.6), mat=toon('wall2', '#2c5fa8', shade=0.7), smooth=False, ol=0.03)
+make('cube', (58, 0, 0.6), (0.2, 14.2, 0.6), mat=toon('wall2', '#2c5fa8', shade=0.7, tex='plaster'), smooth=False, ol=0.03)
 make('cube', (58, 0, 1.25), (0.25, 14.3, 0.06), mat=toon('wallcap', '#f2c230', shade=0.7), smooth=False)
 # banco na lateral da pista
 BENCH = toon('bench', '#3a7bd5', shade=0.65)
@@ -77,7 +78,7 @@ make('cube', (30, 29, 17), (8, 0.4, 4), mat=toon('board', '#1f2733', shade=0.8),
 BOARD = text3d('DIA DA PROVA', (30, 28.5, 17.4), 1.7, '#ffd23a')
 for i in range(9):
     bx = 70 + i * 9; h = random.uniform(8, 22)
-    make('cube', (bx, random.uniform(-30, 30), h / 2), (3.5, 4, h / 2), mat=toon('bld%d' % (i % 4), ['#9fb4c9', '#c9b79f', '#b7c9a8', '#d4a5a5'][i % 4], shade=0.7), smooth=False, ol=0.05)
+    make('cube', (bx, random.uniform(-30, 30), h / 2), (3.5, 4, h / 2), mat=toon('bld%d' % (i % 4), ['#9fb4c9', '#c9b79f', '#b7c9a8', '#d4a5a5'][i % 4], shade=0.7, tex='plaster'), smooth=False, ol=0.05)
 sky_st, _ = M.sky_dome((0, 0, 0), 140, '#4a9be8', '#cfeaff', 'sky_st')
 CLOUD = toon('cloud', '#ffffff', shade=0.86)
 for i in range(12):
@@ -103,10 +104,10 @@ for sd, sdd in ((1, 11), (-1, 12)):
 MARK('# ======================================')
 # ================================================================== cenario: FORJA (300, 0)
 FX0 = 300
-WOOD = toon('wood', '#8a5a35', shade=0.6); WOOD2 = toon('wood2', '#6e4528', shade=0.6)
-STONE = toon('stone', '#7d7a76', shade=0.65); BRICK = toon('brick', '#9c4f36', shade=0.6)
-IRON = toon('iron', '#3d4048', shade=0.5, spec=True); GLOW = toon('glow', '#ff7a1a', flat=True, emit=2.5); GLOW2 = toon('glow2', '#ffd060', flat=True, emit=3.0)
-plane(FX0 - 5, FX0 + 5, -3, 3.2, 0, toon('floorF', '#5e4a3a', shade=0.7))
+WOOD = toon('wood', '#8a5a35', shade=0.6, tex='wood'); WOOD2 = toon('wood2', '#6e4528', shade=0.6, tex='wood')
+STONE = toon('stone', '#7d7a76', shade=0.65, tex='stone'); BRICK = toon('brick', '#9c4f36', shade=0.6, tex='brick')
+IRON = toon('iron', '#3d4048', shade=0.5, spec=True, tex='metal'); GLOW = toon('glow', '#ff7a1a', flat=True, emit=2.5); GLOW2 = toon('glow2', '#ffd060', flat=True, emit=3.0)
+plane(FX0 - 5, FX0 + 5, -3, 3.2, 0, toon('floorF', '#5e4a3a', shade=0.7, tex='wood'))
 for i in range(10): plane(FX0 - 5 + i, FX0 - 5 + i + 0.02, -3, 3.2, 0.002, WOOD2)
 make('cube', (FX0, 3.3, 1.7), (5, 0.12, 1.7), mat=BRICK, smooth=False, ol=0.02)
 for i in range(7):
@@ -125,10 +126,7 @@ for i in range(26):
 make('cone', (FX0 + 1.6, 2.5, 2.4), (1.1, 0.8, 0.9), mat=STONE, ol=0.02, segs=4, rot=(0, 0, math.pi / 4))
 make('cube', (FX0 + 1.6, 2.6, 3.0), (0.3, 0.3, 0.5), mat=STONE, smooth=False)
 # bigorna
-make('cube', (FX0 + 0.2, 0.6, 0.3), (0.22, 0.18, 0.3), mat=WOOD2, smooth=False, ol=0.01)
-make('cube', (FX0 + 0.2, 0.6, 0.66), (0.36, 0.15, 0.06), mat=IRON, ol=0.012, smooth=False)
-make('cone', (FX0 + 0.66, 0.6, 0.66), (0.06, 0.12, 0.18), rot=(0, math.pi / 2, 0), mat=IRON, ol=0.01, segs=10)
-make('cube', (FX0 + 0.2, 0.6, 0.53), (0.15, 0.11, 0.08), mat=IRON, smooth=False)
+P3.anvil(FX0 + 0.2, 0.6, 0.015)   # bigorna modelada (toco, pe, cintura, mesa, chifre, calcanhar)
 HOTRING = make('torus:0.42', (FX0 + 0.2, 0.6, 0.745), (0.1, 0.1, 0.1), mat=GLOW, ol=0.006, segs=24, name='hotring')
 # monte de ferro velho + cadinho + molde
 for i in range(14):
@@ -137,20 +135,14 @@ for i in range(14):
 for i in range(4): make('cylcap', (FX0 - 3.0 + random.uniform(-0.5, 0.5), 1.5 + random.uniform(-0.3, 0.3), 0.06), (0.15, 0.15, 0.06), rot=(random.uniform(0, 1.2), 0, 0), mat=IRON, ol=0.008, segs=12)
 PIT = (FX0 - 1.3, -0.35); AVG = (FX0 - 0.55, 1.35)   # fogareiro do cadinho; onde o avo despeja
 # mesa com prato e garfo, cama
-make('cube', (FX0 - 2.6, -0.8, 0.72), (0.7, 0.45, 0.04), mat=WOOD, ol=0.012, smooth=False)
-for X in (-1, 1):
-    for Y in (-1, 1): make('cube', (FX0 - 2.6 + 0.6 * X, -0.8 + 0.37 * Y, 0.36), (0.04, 0.04, 0.36), mat=WOOD2, smooth=False)
-make('cylcap', (FX0 - 2.6, -0.55, 0.77), (0.17, 0.17, 0.01), mat=toon('plate', '#f4f1ea', shade=0.8), ol=0.006, segs=20)
+P3.table(FX0 - 2.6, -0.8, 0, 0, w=1.4, d=0.9, h=0.76, cloth='#d8c9a8')
+P3.plate(FX0 - 2.6, -0.55, 0.766, r=0.17)
+P3.chair(FX0 - 1.55, -0.85, 0, -math.pi / 2)
 for i in range(4): make('sphere', (FX0 - 2.6 + random.uniform(-0.08, 0.08), -0.55 + random.uniform(-0.08, 0.08), 0.79), (0.035,) * 3, mat=toon('pea', '#6fb144', shade=0.7), segs=8)
 FORK = empty('fork', (FX0 - 2.38, -0.6, 0.78))
 make('cube', (FX0 - 2.38, -0.6, 0.78), (0.11, 0.012, 0.006), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
 make('cube', (FX0 - 2.24, -0.6, 0.78), (0.035, 0.022, 0.005), mat=toon('silver', '#c9ced6', shade=0.6, spec=True), parent=FORK, smooth=False)
-make('cube', (FX0 - 2.0, -0.8, 0.45), (0.2, 0.2, 0.03), mat=WOOD2, smooth=False)   # banquinho
-make('cube', (FX0 - 2.0, -0.8, 0.22), (0.04, 0.04, 0.22), mat=WOOD2, smooth=False)
-make('cube', (FX0 + 3.2, -1.2, 0.25), (0.75, 1.3, 0.25), mat=WOOD, ol=0.015, smooth=False)
-make('cube', (FX0 + 3.2, -1.2, 0.55), (0.7, 1.25, 0.07), mat=toon('sheet', '#e8e2d2', shade=0.75), ol=0.01, smooth=False, subsurf=1)
-make('cube', (FX0 + 3.2, -2.25, 0.68), (0.45, 0.18, 0.08), mat=toon('pillow', '#ffffff', shade=0.8), ol=0.01, smooth=True, subsurf=2)
-make('cube', (FX0 + 3.2, -0.6, 0.64), (0.72, 0.7, 0.04), mat=toon('blanket', '#3c6fb0', shade=0.65), ol=0.01, smooth=True, subsurf=1)
+P3.bed(FX0 + 3.2, -1.15, 0, 0, length=2.5, width=1.4)   # cama de madeira modelada (cabeceira para -y)
 # ferramentas na parede
 for i in range(4):
     make('cylcap', (FX0 - 1.6 + i * 0.35, 3.1, 1.6), (0.02, 0.02, 0.35), mat=WOOD, segs=6)
@@ -167,10 +159,10 @@ M.sky_dome((FX0, 0, 0), 60, '#0e1a3a', '#24345e', 'sky_fo', stars=True)
 MARK('# ======================================')
 # ================================================================== cenario: PRAIA/PORTO (0, 400)
 HY = 400
-SAND = toon('sand', '#e8cf98', shade=0.7); SEA = toon('sea', '#2b6f9e', shade=0.62, spec=True)
+SAND = toon('sand', '#e8cf98', shade=0.7, tex='sand'); SEA = toon('sea', '#2b6f9e', shade=0.62, spec=True)
 plane(-60, 60, HY - 30, HY + 8, 0, SAND)
 for i in range(40):
-    make('sphere', (random.uniform(-40, 40), HY + random.uniform(-25, 6), 0), (random.uniform(0.3, 1.2), random.uniform(0.3, 1.2), 0.06), mat=toon('sand2', '#d9bd85', shade=0.7), segs=10)
+    make('sphere', (random.uniform(-40, 40), HY + random.uniform(-25, 6), 0), (random.uniform(0.3, 1.2), random.uniform(0.3, 1.2), 0.06), mat=toon('sand2', '#d9bd85', shade=0.7, tex='sand'), segs=10)
 sea = make('grid:110', (0, HY + 48, -0.1), (70, 42, 1), mat=SEA, name='sea', smooth=True)
 wv = sea.modifiers.new('wave', 'WAVE'); wv.height = 0.18; wv.width = 3.5; wv.speed = 0.08; wv.narrowness = 1.2
 wv2 = sea.modifiers.new('wave2', 'WAVE'); wv2.height = 0.1; wv2.width = 2.2; wv2.speed = 0.06; wv2.start_position_x = 30; wv2.start_position_y = 12
@@ -183,20 +175,18 @@ for j in range(26): plane(PX - 1.2, PX + 1.2, HY + 2.2 + j - 0.015, HY + 2.2 + j
 for j in range(0, 27, 3):
     for X in (-1, 1): make('cylcap', (PX + 1.1 * X, HY + 2.5 + j, 0.4), (0.12, 0.12, 1.0), mat=WOOD2, ol=0.012, segs=10)
 BOL = (PX + 0.7, HY + 26.6, 1.28)
-make('cylcap', (BOL[0], BOL[1], BOL[2] + 0.3), (0.17, 0.17, 0.3), mat=IRON, ol=0.014, segs=16)
-make('cylcap', (BOL[0], BOL[1], BOL[2] + 0.64), (0.25, 0.25, 0.05), mat=IRON, ol=0.012, segs=16)
-make('sphere', (BOL[0], BOL[1], BOL[2] + 0.7), (0.2, 0.2, 0.08), mat=IRON, segs=16)
+P3.bollard(BOL[0], BOL[1], BOL[2])
 for X in (-1, 1): make('cylcap', (PX + 0.9 * X, HY + 3, 1.9), (0.05, 0.05, 0.6), mat=IRON, segs=8)
-ROPE_M = toon('rope', '#c9a46a', shade=0.6)
+ROPE_M = toon('rope', '#c9a46a', shade=0.6, tex='fabric')
 TURNS = [make('torus:0.22', (BOL[0], BOL[1], BOL[2] + 0.2 + 0.11 * k), (0.2, 0.2, 0.2), mat=ROPE_M, ol=0.008, segs=24, name='turn%d' % k) for k in range(3)]
 # pedras
 ROCKS = (PX + 10, HY + 36)
 for i in range(9):
     make('sphere', (ROCKS[0] + random.uniform(-4, 4), ROCKS[1] + random.uniform(-1.5, 3), random.uniform(-0.2, 0.5)), (random.uniform(0.9, 2.0), random.uniform(0.8, 1.6), random.uniform(0.8, 1.7)),
-         rot=(random.uniform(0, 1), random.uniform(0, 1), random.uniform(0, 3)), mat=toon('rock%d' % (i % 2), ['#5d5a57', '#6f6b66'][i % 2], shade=0.55), ol=0.03, segs=10, smooth=False)
+         rot=(random.uniform(0, 1), random.uniform(0, 1), random.uniform(0, 3)), mat=toon('rock%d' % (i % 2), ['#5d5a57', '#6f6b66'][i % 2], shade=0.55, tex='stone'), ol=0.03, segs=10, smooth=False)
 # barco de pesca
 BOAT = empty('boat', (0, 0, 0))
-HULL = toon('hull', '#e9e4da', shade=0.65); HULL2 = toon('hull2', '#c0392b', shade=0.65)
+HULL = toon('hull', '#e9e4da', shade=0.65, tex='wood'); HULL2 = toon('hull2', '#c0392b', shade=0.65)
 make('sphere', (0, 0, 0.35), (1.1, 2.8, 0.75), mat=HULL, ol=0.03, parent=BOAT, segs=24, cut=lambda c: c.z > 0.42)
 make('sphere', (0, 0, 0.33), (1.12, 2.82, 0.4), mat=HULL2, parent=BOAT, segs=24, cut=lambda c: c.z > 0.0 or c.z < -0.5)
 make('cylcap', (0, 0, 0.66), (1.0, 2.6, 0.02), mat=WOOD, parent=BOAT, segs=24)
@@ -210,9 +200,7 @@ text3d('MARIA', (0, -2.6, 0.55), 0.22, '#1f2a44', rot=(math.pi / 2, 0, math.pi),
 WIN = toon('winlit', '#ffd46b', flat=True, emit=1.6)
 for i in range(10):
     hx = -36 + i * 7.5 + random.uniform(-1, 1); hy = HY - 24 + random.uniform(-2, 2); hw = random.uniform(2.2, 3.2); hh = random.uniform(2.2, 3.6)
-    make('cube', (hx, hy, hh / 2), (hw / 2, 1.6, hh / 2), mat=toon('house%d' % (i % 5), ['#f2e3c6', '#d98b6a', '#9fc4c9', '#f0c75e', '#e7e2da'][i % 5], shade=0.7), ol=0.03, smooth=False)
-    make('cone', (hx, hy, hh + 0.8), (hw / 2 * 1.45, 2.3, 0.8), rot=(0, 0, math.pi / 4), mat=toon('roofH', '#a8432c', shade=0.6), segs=4, ol=0.02)
-    for X in (-0.5, 0.5): make('cube', (hx + X * hw * 0.5, hy + 1.61, hh * 0.55), (0.22, 0.02, 0.28), mat=WIN, smooth=False)
+    P3.house(hx, hy, hw + 1.2, hh, ['#f2e3c6', '#d98b6a', '#9fc4c9', '#f0c75e', '#e7e2da'][i % 5], rz=math.pi, roof=['#a8432c', '#8a3b2a', '#b5553a'][i % 3])
 MOON = make('sphere', (-30, HY + 110, 38), (4, 4, 4), mat=toon('moon', '#fbf6dc', flat=True, emit=1.4), segs=24)
 sky_h, sky_h_em = M.sky_dome((0, HY, 0), 140, '#0d1a3d', '#2a3d6e', 'sky_h', stars=True)
 DAYSKY = M.sky_dome((0, HY, 0), 139, '#5fa8e8', '#dff0ff', 'sky_hd')[0]
@@ -227,15 +215,14 @@ for i in range(14):
 
 # ================================================================== cenario: RUA (0, -300)
 RY = -300
-plane(-60, 120, RY - 4, RY + 4, 0, toon('asphalt', '#4b4f57', shade=0.7))
+plane(-60, 120, RY - 4, RY + 4, 0, toon('asphalt', '#4b4f57', shade=0.7, tex='asphalt'))
 for i in range(-60, 120, 6): plane(i, i + 3, RY - 0.08, RY + 0.08, 0.003, toon('dash', '#f2e3a0', flat=True))
 for Y in (-1, 1):
-    plane(-60, 120, RY + 4 * Y if Y > 0 else RY - 7, RY + 7 if Y > 0 else RY - 4, 0.12, toon('sidewalk', '#c9c4ba', shade=0.7))
+    plane(-60, 120, RY + 4 * Y if Y > 0 else RY - 7, RY + 7 if Y > 0 else RY - 4, 0.12, toon('sidewalk', '#c9c4ba', shade=0.7, tex='concrete'))
     for i in range(22):
         hx = -55 + i * 8 + random.uniform(-1, 1); hh = random.uniform(4, 9)
-        make('cube', (hx, RY + 10 * Y, hh / 2), (3.4, 3, hh / 2), mat=toon('shop%d' % (i % 5), ['#f2e3c6', '#d98b6a', '#9fc4c9', '#f0c75e', '#b9d98a'][i % 5], shade=0.7), ol=0.04, smooth=False)
-        make('cube', (hx, RY + 6.95 * Y, 1.3), (1.6, 0.05, 0.9), mat=toon('shopwin', '#bfe3f5', shade=0.85), smooth=False)
-        make('cube', (hx, RY + 6.6 * Y, 2.5), (2.2, 0.6, 0.06), rot=(0.25 * Y, 0, 0), mat=toon('awn%d' % (i % 3), ['#e2382f', '#2f6fd6', '#3cae5a'][i % 3], shade=0.65), smooth=False)
+        P3.shop(hx, RY + 10 * Y, 6.8, max(5.0, hh + 1.5), ['#f2e3c6', '#d98b6a', '#9fc4c9', '#f0c75e', '#b9d98a'][i % 5], rz=0 if Y > 0 else math.pi, d=6.0,
+                awn=(['#e2382f', '#2f6fd6', '#3cae5a'][i % 3], '#ffffff'))
     for i in range(0, 180, 15): make('cylcap', (-60 + i, RY + 4.6 * Y, 2.2), (0.07, 0.07, 2.2), mat=toon('pole', '#8a8f99', shade=0.6), segs=8)
 M.sky_dome((0, RY, 0), 140, '#4a9be8', '#cfeaff', 'sky_rua')
 
