@@ -84,7 +84,7 @@ def _sem_contorno():
     for o in bpy.data.objects:
         for m in getattr(o, 'modifiers', []):
             if m.name == 'ol': m.show_viewport = False
-FX2 = re.compile(r'^(ember|blob|cube_|cone_|sphere_|cyl|ico|torus_fx|part)', re.I)
+FX2 = re.compile(r'^(ember|blob|cube_|cone_|sphere_|cyl|ico|torus_|part|wind|stream)', re.I)
 FXRX = re.compile(r'(rain|chuva|puff|dust|poeira|spark|faisca|confet|debris|caco|crack|racha|smoke|fuma|splash|gota|drop|ring_fx|shock|onda_fx|glow|halo|txt|text|label|seta|arrow|xray|ghost|trail|rastro|bolha|bubble|star|estrela|sky|ceu|water|agua|sea|mar|wave|crowd|torcida|cloud|nuvem|fog|light|lamp|sun|hud|flash|beam)', re.I)
 SEGS = [('hips', 'neck', 0.15, 'tronco'), ('hipL', 'knL', 0.08, 'coxa'), ('hipR', 'knR', 0.08, 'coxa'), ('knL', 'anL', 0.06, 'canela'), ('knR', 'anR', 0.06, 'canela'),
         ('shL', 'elL', 0.06, 'braco'), ('shR', 'elR', 0.06, 'braco'), ('elL', 'wrL', 0.05, 'antebraco'), ('elR', 'wrR', 0.05, 'antebraco')]
@@ -156,7 +156,7 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
             J = A.J; rt = J['root'].matrix_world.translation
             if (HIDE is not None and (rt - Vector(HIDE)).length < 5) or J['root'].scale[0] < 0.01: continue
             W = {j: J[j].matrix_world.translation.copy() for j in ('hips', 'neck', 'head', 'shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'hipL', 'hipR', 'knL', 'knR', 'anL', 'anR')}
-            W['hc'] = J['head'].matrix_world @ Vector((0, 0, 1.66)); sc_ = J['root'].scale[0]
+            W['hc'] = J['head'].matrix_world @ Vector((0, 0, 1.66 - 1.43)); sc_ = J['root'].scale[0]
             vis.append((nm, A, W, sc_))
             # corpo dentro de objeto do cenario (banco, barco, cabine, poste, parede)
             worst = 0.0; what = None

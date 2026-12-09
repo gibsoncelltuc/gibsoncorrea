@@ -434,10 +434,11 @@ b = 26; a0, a1 = F[b]
 def boatpos(f):
     a0_, a1_ = F[26]
     if f < F[26][0]: return (PX + 2.4, HY + 22, 0.1)
-    if f < F[26][1]: t = ss(a0_ + 10, a1_ + 60, f); return (PX + 2.4 - 6 * t, HY + 22 + 18 * t, 0.1)
+    if f < F[26][1]:   # sai pela lateral do pier, passa da ponta e so' entao vira para o largo (nunca atravessa o pier)
+        t = ss(a0_ + 10, a1_ + 60, f); return (PX + 2.4 - 6 * ss(0.5, 1.0, t), HY + 22 + 18 * t, 0.1)
     if f < F[30][0]: return (PX - 3.6, HY + 40, 0.1)
     if f < F[37][1]:   # a deriva para as pedras, amarrado a partir de b35
-        t = ss(F[30][0], F[36][1], f); return (lerp(PX + 1.0, ROCKS[0] - 4.3, t), lerp(HY + 30.5, ROCKS[1] - 3.2, t), 0.1)
+        t = ss(F[30][0], F[36][1], f); return (lerp(PX + 1.0, ROCKS[0] - 4.3, t), lerp(HY + 31.6, ROCKS[1] - 3.2, t), 0.1)
     return (ROCKS[0] - 4.6, ROCKS[1] - 3.6, 0.1)
 STORMB = {25, 26, 30, 35, 36, 37, 39}   # cenas de temporal (mar alto)
 def wave_amp(f):
