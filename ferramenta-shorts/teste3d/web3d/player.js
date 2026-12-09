@@ -161,7 +161,7 @@ function evalCurve(cv, f) {
 
 const NODES = {}; const ALPHA = {}; const WAVE = []; const ROOTS = []; const BILL = [];
 async function load() {
-  const base = 'data/';
+  const base = P.get('d') || 'data/';
   META = await (await fetch(base + 'tracks.json')).json();
   BIN = await (await fetch(base + 'tracks.bin')).arrayBuffer();
   const gl = await new GLTFLoader().loadAsync(base + 'scene.glb');

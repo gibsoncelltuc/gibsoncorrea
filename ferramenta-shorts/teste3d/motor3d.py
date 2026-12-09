@@ -237,6 +237,18 @@ for _k, _v in EXP2.items():
     _b = list(EXP[_k])
     if _v[2] > 0.3: _b[6] *= 0.3; _b[4] *= 0.5     # sorriso aberto substitui a boca aberta simples
     EXP[_k] = tuple(_b) + tuple(_v)
+EXP3 = {  # boca cerrada com dentes (0..1), rugas: + testa (espanto/medo/tristeza), - entre as sobrancelhas (raiva/forca)
+    'neutral': (0, 0), 'worried': (0, 0.6), 'sad': (0, 0.7), 'smug': (0, 0), 'laugh': (0, 0), 'strain': (1.0, -0.8), 'determined': (0, -0.5),
+    'grit': (1.0, -0.7), 'shocked': (0, 1.0), 'grin': (0, 0), 'panting': (0, 0.2), 'happy': (0, 0), 'pain': (0.9, -0.4), 'angry': (0.85, -1.0),
+    'scared': (0.75, 1.0), 'kind': (0, 0), 'serious': (0, -0.3), 'proud': (0, 0), 'sleep': (0, 0), 'listen': (0, 0.35)}
+EXP_FIX = {  # ajustes para a emocao ler de longe (sobrancelha, olho, boca)
+    'happy': {4: 1.0, 9: 0.6, 10: 0.5, 1: 0.012}, 'sad': {0: 0.62, 5: 1.0, 8: 0.6, 2: 0.7}, 'angry': {0: -0.68, 1: -0.02, 8: -0.75, 2: 0.78},
+    'shocked': {1: 0.03, 2: 1.35, 7: 1.0, 11: 0.45}, 'scared': {0: 0.55, 1: 0.026, 2: 1.32, 11: 0.5, 6: 0.0}, 'worried': {0: 0.5, 1: 0.016},
+    'grit': {0: -0.5, 10: 0.0}, 'strain': {0: 0.2, 10: 0.0, 6: 0.0}, 'pain': {0: 0.55, 10: 0.0, 6: 0.0}}
+for _k, _v in EXP3.items():
+    _b = list(EXP[_k])
+    for _i, _x in EXP_FIX.get(_k, {}).items(): _b[_i] = _x
+    EXP[_k] = tuple(_b) + tuple(_v)
 def expv(a, b=None, t=0.0):
     A = EXP[a]; Bv = EXP[b or a]; return tuple(lerp(x, y, t) for x, y in zip(A, Bv))
 
@@ -269,7 +281,7 @@ class Ator:
             J['an' + s] = empty(P + 'an' + s, (0.1 * X, 0, 0.09), J['kn' + s])
             J['eye' + s] = empty(P + 'eye' + s, (0.088 * X, -0.205, 1.685), J['head'])
             J['pup' + s] = empty(P + 'pup' + s, (0.088 * X, -0.205, 1.685), J['eye' + s])
-            J['brow' + s] = empty(P + 'brow' + s, (0.09 * X, -0.192, 1.79), J['head'])
+            J['brow' + s] = empty(P + 'brow' + s, (0.09 * X, -0.222, 1.77), J['head'])
             J['slv' + s] = empty(P + 'slv' + s, (0.245 * X, 0, 1.05), J['el' + s])
         J['mouth'] = empty(P + 'mouth', (0, -0.214, 1.555), J['head'])
         for k in ('smile', 'frown', 'open', 'o'):
@@ -293,7 +305,6 @@ class Ator:
         for s, X in (('L', 1), ('R', -1)):
             make('sphere', (0.246 * X, 0.005, 1.645), (0.025, 0.04, 0.055), mat=sk, ol=0.008, parent=J['head'], segs=12)
             J['chk' + s] = empty(P + 'chk' + s, (0.13 * X, -0.17, 1.6), J['head'])   # bochecha: sobe e incha no sorriso (aperta o olho por baixo)
-            make('sphere', (0.13 * X, -0.172, 1.6), (0.062, 0.05, 0.05), mat=sk, ol=0.0, parent=J['chk' + s], segs=16)
             if cfg.get('blush', True): make('sphere', (0.148 * X, -0.205, 1.6), (0.038, 0.012, 0.022), mat=blush, parent=J['chk' + s], segs=12)
         make('sphere', (0, -0.243, 1.62), (0.022, 0.018, 0.02), mat=sk_d, ol=0.006, parent=J['head'], segs=12)
         hz = 1.665; sty = cfg.get('hairstyle', 'spiky')
@@ -326,7 +337,7 @@ class Ator:
             cm = toon(P + 'cap', cfg['cap'], shade=0.7)
             make('sphere', (0, 0.01, 1.7), (0.27, 0.265, 0.2), mat=cm, ol=0.01, parent=J['head'], segs=24, cut=lambda c: c.z < 0.0)
             make('cylcap', (0, -0.27, 1.72), (0.18, 0.12, 0.008), mat=cm, ol=0.008, parent=J['head'], segs=20)
-        bw_ = 1.4 if cfg.get('bushy') else 1.0
+        bw_ = 1.15 if cfg.get('bushy') else 1.0
         for s, X in (('L', 1), ('R', -1)):
             e = J['eye' + s]; p = J['pup' + s]; ex = 0.088 * X
             make('sphere', (ex, -0.205, 1.685), (0.06, 0.03, 0.078), mat=white, ol=0.006, parent=e, segs=20)
@@ -335,7 +346,8 @@ class Ator:
             make('sphere', (ex - 0.016 * X, -0.248, 1.7), (0.013, 0.006, 0.016), mat=hi, parent=p, segs=10)
             make('sphere', (ex - 0.012 * X, -0.246, 1.662), (0.007, 0.004, 0.007), mat=hi, parent=p, segs=8)
             make('sphere', (ex, -0.214, 1.755), (0.062, 0.012, 0.008), rot=(0, 0.12 * X, 0), mat=dark, parent=e, segs=14)
-            make('sphere', (0.09 * X, -0.198, 1.79), (0.052 * bw_, 0.012 * bw_, 0.0135 * bw_ * 1.3), mat=browm, ol=0.005, parent=J['brow' + s], segs=14)
+            make('torus:0.34', (0.09 * X, -0.224, 1.728), (0.058 * bw_, 0.058 * bw_, 0.03 * bw_), rot=(math.pi / 2, 0, 0), mat=browm, ol=0.005, parent=J['brow' + s], segs=20,
+                 cut=lambda c: c.z < 0.012)   # arco grosso: forma de sobrancelha de desenho
         for s, X in (('L', 1), ('R', -1)):
             ex = 0.088 * X; ez = 1.685; HL = 0.084
             J['lidU' + s] = empty(P + 'lidU' + s, (ex, -0.205, ez + HL), J['head'])
@@ -348,13 +360,25 @@ class Ator:
         make('sphere', (0, -0.214, 1.575), (0.088, 0.026, 0.066), mat=mouthm, ol=0.006, parent=J['m_grin'], segs=24, cut=lambda c: c.z > 0.03)
         make('sphere', (0, -0.231, 1.566), (0.07, 0.012, 0.014), mat=white, parent=J['m_grin'], segs=16)
         make('sphere', (0, -0.228, 1.528), (0.042, 0.012, 0.02), mat=tong, parent=J['m_grin'], segs=14)
-        make('torus:0.24', (0, -0.218, 1.57), (0.062, 0.062, 0.05), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_smile'], segs=24, cut=lambda c: c.z > 0.004)
-        make('torus:0.24', (0, -0.218, 1.53), (0.05, 0.05, 0.042), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_frown'], segs=24, cut=lambda c: c.z < -0.004)
+        make('torus:0.3', (0, -0.218, 1.575), (0.07, 0.07, 0.055), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_smile'], segs=24, cut=lambda c: c.z > 0.004)
+        make('torus:0.3', (0, -0.218, 1.497 if cfg.get('mustache') else 1.525), (0.062, 0.062, 0.05), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_frown'], segs=24, cut=lambda c: c.z < -0.004)
         make('sphere', (0, -0.212, 1.555), (0.056, 0.02, 0.04), mat=mouthm, parent=J['m_open'], segs=20)
         make('sphere', (0, -0.222, 1.534), (0.032, 0.012, 0.015), mat=tong, parent=J['m_open'], segs=14)
         make('sphere', (0, -0.224, 1.585), (0.042, 0.01, 0.009), mat=white, parent=J['m_open'], segs=14)
-        make('sphere', (0, -0.214, 1.553), (0.024, 0.016, 0.03), mat=mouthm, parent=J['m_o'], segs=16)
-        make('torus:0.3', (0, -0.222, 1.553), (0.026, 0.026, 0.034), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_o'], segs=18)
+        make('sphere', (0, -0.214, 1.545), (0.038, 0.018, 0.05), mat=mouthm, parent=J['m_o'], segs=16)
+        make('torus:0.25', (0, -0.222, 1.545), (0.04, 0.04, 0.052), rot=(math.pi / 2, 0, 0), mat=dark, parent=J['m_o'], segs=18)
+        make('sphere', (0, -0.226, 1.518), (0.022, 0.01, 0.012), mat=tong, parent=J['m_o'], segs=12)
+        # C: boca cerrada (raiva, forca, dor, medo): retangulo arredondado com as duas fileiras de dentes
+        J['m_cl'] = empty(P + 'm_cl', (0, -0.214, 1.55), J['mouth'])
+        make('cube', (0, -0.214, 1.55), (0.078, 0.016, 0.03), mat=mouthm, ol=0.006, parent=J['m_cl'], subsurf=2)
+        make('cube', (0, -0.226, 1.561), (0.068, 0.008, 0.011), mat=white, parent=J['m_cl'], subsurf=1)
+        make('cube', (0, -0.226, 1.539), (0.066, 0.008, 0.01), mat=white, parent=J['m_cl'], subsurf=1)
+        for tx in (-0.04, -0.013, 0.013, 0.04): make('cube', (tx, -0.233, 1.55), (0.0022, 0.002, 0.022), mat=dark, parent=J['m_cl'])
+        # F: rugas da testa (espanto/medo/tristeza) e de raiva entre as sobrancelhas
+        J['wrU'] = empty(P + 'wrU', (0, -0.2, 1.86), J['head'])
+        for zz, ww in ((1.845, 0.075), (1.875, 0.06)): make('torus:0.12', (0, -0.175 + 0.6 * (zz - 1.845), zz - 0.06), (ww, ww, 0.06), rot=(math.pi / 2, 0, 0), mat=sk_d, parent=J['wrU'], segs=24, cut=lambda c: c.z < 0.035)
+        J['wrA'] = empty(P + 'wrA', (0, -0.225, 1.75), J['head'])
+        for X in (1, -1): make('cube', (0.017 * X, -0.226, 1.75), (0.0035, 0.004, 0.022), rot=(0, 0.25 * X, 0), mat=sk_d, parent=J['wrA'])
         rings = {}
         # PELE NO ESQUELETO: braco e perna sao um tubo continuo que dobra no cotovelo/joelho (o player liga cada vertice
         # aos ossos sh/el/wr e hip/kn/an pelo peso) -> nada de boneco de madeira com pecas soltas
@@ -448,7 +472,7 @@ class Ator:
 
     def bake(self, seed=1):
         J = self.J; fr_on = []; R = {j: [] for j in JOINTS}; GZ = []; RL = []; RZ = []; RX = []; RY = []; SC = []
-        EYE = []; PUP = []; BR = []; LID = []; MW = []; PS = []; MK = []; HS = []; CHK = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o', 'grin')}; SEGID = []
+        EYE = []; PUP = []; BR = []; LID = []; MW = []; PS = []; MK = []; HS = []; CHK = []; CLW = []; MO = {k: [] for k in ('smile', 'frown', 'open', 'o', 'grin')}; SEGID = []
         rnd = random.Random(seed); blinks = []; t = 0
         while t < NF: t += rnd.randint(55, 110); blinks.append(t)
         hidden = []; BL = None; lastex = None; lastev = None; evx = None; evv = None; evt_prev = None; acc_f = -999
@@ -532,7 +556,6 @@ class Ator:
             if ev[4] > 0.1: ev[4] += 0.1 * n4
             if ev[5] > 0.1: ev[5] += 0.1 * n4
             for i in (4, 5, 6, 7): ev[i] = max(0.0, ev[i])
-            ev[6] = max(ev[6], 0.04 * (0.5 + 0.5 * math.sin(f / 19.0 + ph[7])))   # respiracao pela boca
             # cabeca acompanha a fala e as emocoes
             hd = list(R['head'][-1]); ga = f - acc_f
             if 0 <= ga < 30: hd[0] += 0.12 * math.sin(ga / 3.2) * math.exp(-ga / 7.0); hd[1] += 0.05 * math.sin(ga / 4.0) * math.exp(-ga / 8.0)
@@ -540,8 +563,8 @@ class Ator:
             R['head'][-1] = tuple(hd)
             GZ.append(at[2]); RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
             if ev[9] > 0.1: ev[9] += 0.06 * n3
-            bt, bh, eo, pz, sm, frn, op, oo, lt, ll, gr, ps_, mk = ev
-            bt *= 1.7; bh *= 2.1
+            bt, bh, eo, pz, sm, frn, op, oo, lt, ll, gr, ps_, mk, cl, wr = ev; cl = max(0.0, min(1.0, cl))
+            bt *= 1.7; bh = max(-0.022, min(0.036, bh * 1.6))
             exname = d['expr'] if isinstance(d['expr'], str) else None
             if newseg and lastex is not None and exname != lastex: blinks.append(f + 2)   # pisca ao mudar de emocao
             lastex = exname
@@ -556,7 +579,7 @@ class Ator:
             ga2 = f - acc_f; HS.append(0.07 * math.sin(ga2 / 2.6) * math.exp(-ga2 / 6.0) if 0 <= ga2 < 30 else 0.0)   # cabeca estica e assenta ao mudar de emocao
             op2 = max(op, flap) * (1 - min(1.0, gr * 1.2)); gr2 = max(gr, 0.0) * (0.85 + 0.25 * flap)
             MW.append(0.75 + 0.35 * (0.5 + 0.5 * _nz(f, ph[3] + 1.0, 5.3, 2.9, 1.7)) if flap > 0.05 else 1.0)   # labios mudam de largura ao falar
-            sup = 1 - min(1, op2 * 1.5 + gr2 * 2)
+            sup = (1 - min(1, op2 * 1.5 + gr2 * 2)) * (1 - cl); op2 *= (1 - cl); gr2 *= (1 - cl); CLW.append((cl, wr, flap))
             CHK.append(max(sm * sup, gr2, 0.8 * max(0.0, ll), 0.5 * frn * 0)); MO['smile'].append(sm * sup); MO['frown'].append(frn * sup); MO['open'].append(op2); MO['o'].append(oo * (1 - min(1, gr2 * 2))); MO['grin'].append(gr2)
         # escondido: chaves em degrau na fronteira
         hid = set(hidden)
@@ -597,7 +620,9 @@ class Ator:
         for s, X in (('L', 1), ('R', -1)):
             cb = J['chk' + s].location.copy()
             key(J['chk' + s], 'location', 2, series(lambda k: cb.z + 0.022 * CHK[k], cb.z)); key(J['chk' + s], 'location', 1, series(lambda k: cb.y - 0.016 * CHK[k], cb.y))
-            for i in range(3): key(J['chk' + s], 'scale', i, series(lambda k: 0.75 + 0.4 * CHK[k], 1.0))
+        for i in range(3): key(J['m_cl'], 'scale', i, series(lambda k, i=i: max(0.001, CLW[k][0] * ((1 + 0.6 * CLW[k][2]) if i == 2 else 1.0)), 0.001))
+        for i in range(3): key(J['wrU'], 'scale', i, series(lambda k: max(0.001, min(1.0, CLW[k][1])), 0.001))
+        for i in range(3): key(J['wrA'], 'scale', i, series(lambda k: max(0.001, min(1.0, -CLW[k][1])), 0.001))
         key(J['mouth'], 'rotation_euler', 1, series(lambda k: 0.28 * MK[k], 0.0))
         mb = J['mouth'].location.copy(); key(J['mouth'], 'location', 0, series(lambda k: mb.x + 0.018 * MK[k], mb.x))
         for i in range(3): key(J['head'], 'scale', i, series(lambda k, i=i: 1 + HS[k] if i == 2 else 1 - 0.5 * HS[k], 1.0))
@@ -742,7 +767,7 @@ def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
             if g < 0: break
             if g > dur: continue
             e = _env(g, dur) * still * mg
-            if k == 'look': out['head'][2] += 0.38 * sg * e; out['neck'][2] += 0.12 * sg * e; out['spine'][2] += 0.07 * sg * e; out['head'][0] -= 0.05 * e
+            if k == 'look': out['head'][2] += 0.22 * sg * e; out['neck'][2] += 0.07 * sg * e; out['spine'][2] += 0.07 * sg * e; out['head'][0] -= 0.05 * e
             elif k == 'shift':
                 out['hips'][1] += 0.09 * sg * e; out['spine'][1] -= 0.08 * sg * e; out['head'][1] += 0.04 * sg * e
                 out['knL' if sg > 0 else 'knR'][0] += 0.22 * e; out['hipL' if sg > 0 else 'hipR'][0] -= 0.08 * e
@@ -763,7 +788,7 @@ def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
             out['sh' + sd][0] -= (0.22 + 0.18 * beat) * w_; out['el' + sd][0] -= (0.5 + 0.35 * beat) * w_
             out['wr' + sd][1] += 0.25 * beat * w_ * X; out['sh' + sd][1] += 0.12 * w_ * X
     for j in ('hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR'):   # exagero de desenho animado
-        for i in range(3): out[j][i] = raw[j][i] + 1.7 * (out[j][i] - raw[j][i])
+        for i in range(3): out[j][i] = raw[j][i] + (1.0 if (j in ("head", "neck") and i == 2) else 1.7) * (out[j][i] - raw[j][i])
     if loco:   # andar/correr: cabeca estabiliza contra a torcao do tronco
         out['head'][2] -= 0.5 * raw['spine'][2]; out['neck'][2] -= 0.2 * raw['spine'][2]
     return {j: tuple(v) for j, v in out.items()}

@@ -540,8 +540,9 @@ CAMS[4] = mv((13.4, -7.3, 0.8), (14.4, -4.3, 0.7), (13.2, -7.6, 0.95), (14.4, -4
 def cam5(g, f, n):
     if f < CUT5:   # close no cadinho no fogo: o ferro velho virando liquido
         t = ss(0, CUT5 - B0(5), g); return lerpv((PIT[0] + 0.45, PIT[1] - 1.25, 1.45), (PIT[0] + 0.32, PIT[1] - 1.0, 1.3), t), (PIT[0], PIT[1] + 0.05, 0.45), 30
-    t = ss(CUT5 - B0(5), n, g)   # o avo despeja: rosto dele, o filete e o molde no mesmo quadro
-    return lerpv((AVG[0] + 2.2, AVG[1] - 2.5, 1.2), (AVG[0] + 1.9, AVG[1] - 2.15, 1.1), t), (AVG[0] + 0.2, AVG[1] - 0.75, 0.66), lerp(26, 29, t)
+    t = (g - (CUT5 - B0(5))) / max(1, n - (CUT5 - B0(5)))   # o avo despeja: a camera gira em volta (rosto dele, filete e molde)
+    a = math.radians(lerp(-22, -78, t)); cx, cy = AVG[0] + 0.15, AVG[1] - 0.8; R = lerp(3.3, 2.9, t)
+    return (cx + R * math.cos(a), cy + R * math.sin(a), lerp(1.25, 1.05, t)), (cx, cy, 0.68), lerp(26, 29, t)
 CAMS[5] = cam5
 CAMS[6] = mv((FX0 + 1.2, -2.2, 1.2), (FX0 + 0.0, 0.7, 0.95), (FX0 + 0.9, -1.8, 1.05), (FX0 + 0.1, 0.7, 0.9), 26, 30)
 CAMS[7] = mv((FX0 - 0.4, -3.4, 1.0), (FX0 - 0.1, -0.4, 0.75), (FX0 - 0.2, -3.0, 0.95), (FX0 - 0.1, -0.45, 0.8), 24, 27)
@@ -568,16 +569,16 @@ CAMS[27] = follow(VT, (3.6, -3.6, 0.9), (0.0, 0.6, 0.8), 24)
 CAMS[28] = mv((19.0, -4.4, 0.9), (23.4, 3.0, 2.0), (19.6, -4.8, 0.9), (24.0, 6.0, 2.8), 24, 22)
 CAMS[29] = mv((21.6, -5.5, 1.3), (22.2, 0.2, 1.1), (21.7, -5.7, 1.3), (22.2, 0.2, 1.1), 22, 22)
 CAMS[30] = lambda g, f, n: (tuple(Vector(boatpos(f)) + Vector((-6.5, -5.5, 3.0))), tuple(Vector(boatpos(f)) + Vector((2.0, 2.0, 0.8))), 26)
-def cam31(g, f, n):
-    if f < R3 - 14: return (20.3, -3.9, 1.3), (21.0, -0.8, 0.95), 24
-    return (20.3, -3.2, 0.6), (21.0, -0.8, 0.35), 24
-CAMS[31] = cam31
-def cam32(g, f, n):
-    c, t, l = (CTR.x - 1.4, CTR.y - 3.4, 0.5), (CTR.x, CTR.y, 0.15), 22
-    if f >= CRK - 2:
-        k = ss(CRK - 2, CRK + 30, f); c = lerpv(c, (CTR.x - 2.2, CTR.y - 4.4, 1.6), k); t = lerpv(t, (CTR.x + 0.6, CTR.y + 1.0, 0.7), k)
-    return c, t, l
-CAMS[32] = cam32
+def orbit31(g, f, n):
+    """plano-sequencia: a camera da' uma volta inteira (360 graus) em volta dele enquanto as argolas caem e o chao racha"""
+    O0, O1 = B0(31), B1(32); u = (f - O0) / (O1 - O0); hx, hy = 21.0, -0.8
+    a = -math.pi / 2 - 0.45 + 2 * math.pi * (0.45 * u + 0.55 * ss(0, 1, u))
+    low = ss(R3 - 16, R3 - 4, f) * (1 - ss(CRK - 8, CRK - 2, f))   # desce no agachamento (argolas do tornozelo)
+    imp = ss(CRK - 6, CRK, f)                                    # no impacto: rente ao chao, ve a rachadura
+    R = 3.4 + 0.5 * imp; h = lerp(lerp(1.2, 0.7, low), lerp(0.45, 1.6, ss(CRK + 4, O1, f)), imp)
+    tz = lerp(lerp(0.9, 0.45, low), lerp(0.2, 0.7, ss(CRK + 4, O1, f)), imp)
+    return (hx + R * math.cos(a), hy + R * math.sin(a), h), (hx, hy, tz), 24
+CAMS[31] = orbit31; CAMS[32] = orbit31
 def cam33(g, f, n):
     if f < STREET:
         r = rootp(VT, f); st = VT.state(f, nofaces=True); jz = max(0.0, st[0].get('dz', 0)) * 0.75 if st else 0.0   # camera sobe junto no pulo
@@ -737,17 +738,40 @@ STEPSHAKE.append((DROP1, 8, 0.03))
 from mathutils import Matrix as _Mx, Euler as _Eu
 FA, FB = B0(5), B1(10)
 GLOW3 = toon('glow3', '#fff6c8', flat=True, emit=3.4); DARKI = toon('darkiron', '#2c2a2e', shade=0.5, spec=True)
-FLAME = toon('flame', '#ff9a2a', flat=True, emit=2.6); FLAME2 = toon('flame2', '#ffe070', flat=True, emit=3.2)
-_rf = random.Random(55)
-def flames(cx, cy, z0, R, n, h, seed):   # linguas de fogo: cones que tremem, crescem e encolhem a cada quadro
+FLAME = toon('flame', '#ff8200', flat=True, emit=1.15); FLAME2 = toon('flame2', '#ffd21e', flat=True, emit=1.6)
+FLR = toon('flamer', '#ff2800', flat=True, alpha=True, emit=1.05); FLC = toon('flamec', '#fff0a8', flat=True, emit=1.6)
+FLH = toon('flameh', '#ff6a14', flat=True, alpha=True, emit=1.6)
+def _tongue(x, y, z, w, h, mat, par, al=None):   # lingua de fogo em gota: bulbo redondo embaixo + ponta fina em cima
+    for o in (make('sphere', (x, y, z + w), (w, w, w * 1.1), mat=mat, parent=par, segs=12),
+              make('cone', (x, y, z + w * 1.4 + h * 0.5), (w * 0.98, w * 0.98, h * 0.5), mat=mat, parent=par, segs=12)):
+        if al is not None: key(o, 'color', 3, [(FA - 2, al), (FB + 2, al)])
+def flames(cx, cy, z0, R, n, h, seed):
+    """fogo em 3 camadas (vermelho por fora, laranja no meio, miolo amarelo-branco), gotas que tremem e balancam,
+    halo de brilho e labaredas que se soltam e sobem apagando"""
     r = random.Random(seed)
     for i in range(n):
-        a = 2 * math.pi * i / n + r.uniform(-0.3, 0.3); rr = R * r.uniform(0.3, 1.0); hh = h * r.uniform(0.6, 1.2)
-        o = make('cone', (cx + rr * math.cos(a), cy + rr * math.sin(a), z0 + hh * 0.5), (0.045 * hh / 0.25, 0.045 * hh / 0.25, hh * 0.5), mat=FLAME2 if i % 3 == 0 else FLAME, segs=7)
-        ph = r.uniform(0, 6.28); sp = r.uniform(0.5, 0.9)
-        sz = [(f, max(0.25, 0.75 + 0.35 * math.sin(f * sp + ph) + 0.2 * math.sin(f * 1.7 * sp + 2 * ph))) for f in range(FA - 2, FB + 2)]
-        key(o, 'scale', 2, sz); key(o, 'scale', 0, [(f, 0.8 + 0.25 * v) for f, v in sz]); key(o, 'scale', 1, [(f, 0.8 + 0.25 * v) for f, v in sz])
-        key(o, 'rotation_euler', 0, [(f, 0.18 * math.sin(f * 0.37 + ph)) for f in range(FA - 2, FB + 2, 2)])
+        a = 2 * math.pi * i / n + r.uniform(-0.3, 0.3); rr = R * r.uniform(0.78, 1.08); hh = h * r.uniform(0.6, 1.25)
+        x, y = cx + rr * math.cos(a), cy + rr * math.sin(a); w = 0.07 * hh / 0.4
+        E = empty('fl%d_%d' % (seed, i), (x, y, z0))
+        _tongue(x, y, z0, w * 1.15, hh * 1.1, FLR, E, 0.35)
+        _tongue(x, y, z0 + 0.01, w * 0.78, hh * 0.8, FLAME, E)
+        _tongue(x, y, z0 + 0.02, w * 0.6, hh * 0.62, FLAME2, E)
+        ph = r.uniform(0, 6.28); sp = r.uniform(0.45, 0.85)
+        sz = [(f, max(0.3, 0.78 + 0.3 * math.sin(f * sp + ph) + 0.18 * math.sin(f * 1.9 * sp + 2 * ph) + 0.08 * math.sin(f * 3.1 * sp + ph))) for f in range(FA - 2, FB + 2)]
+        key(E, 'scale', 2, sz); key(E, 'scale', 0, [(f, 0.85 + 0.2 * v) for f, v in sz]); key(E, 'scale', 1, [(f, 0.85 + 0.2 * v) for f, v in sz])
+        key(E, 'rotation_euler', 0, [(f, 0.16 * math.sin(f * 0.31 + ph) + 0.05 * math.sin(f * 0.9 + ph)) for f in range(FA - 2, FB + 2, 2)])
+        key(E, 'rotation_euler', 1, [(f, 0.14 * math.sin(f * 0.27 + 2 * ph)) for f in range(FA - 2, FB + 2, 2)])
+    make('cylcap', (cx, cy, z0 + 0.01), (R * 1.05, R * 1.05, 0.012), mat=FLAME2, segs=20)   # brasa viva na base do fogo
+    hal = make('sphere', (cx, cy, z0 + h * 0.5), (R * 1.5, R * 1.5, h * 0.9), mat=FLH, segs=16)   # halo de brilho
+    key(hal, 'color', 3, [(f, 0.22 + 0.06 * math.sin(f * 0.5 + seed)) for f in range(FA - 2, FB + 2, 2)])
+    P = M.Pool(lambda i: make('sphere', (0, 0, -50), (0.04, 0.04, 0.07), mat=(FLAME, FLR, FLAME2)[i % 3], segs=8), 3 * n)
+    t = FA
+    while t < FB:   # labaredas soltas: gotinhas que sobem, encolhem e somem
+        d = r.randint(12, 20); a = r.uniform(0, 6.28); rr = R * r.uniform(0, 0.7); x0, y0 = cx + rr * math.cos(a), cy + rr * math.sin(a); sv = r.uniform(0.7, 1.3); wob = r.uniform(0, 6)
+        P.spawn(t, t + d, lambda g, ff, x0=x0, y0=y0, d=d, sv=sv, wob=wob: ((x0 + 0.04 * math.sin(ff * 0.5 + wob), y0, z0 + h * 0.6 + h * 1.3 * g / d), sv * max(0.05, 1 - g / d)))
+        t += r.randint(1, 3)
+    P.bake()
+_rf = random.Random(55)
 # fogareiro do cadinho (pedras + grelha + fogo) e mais fogo na forja do fundo
 for i in range(9):
     a = 2 * math.pi * i / 9; make('sphere', (PIT[0] + 0.33 * math.cos(a), PIT[1] + 0.33 * math.sin(a), 0.08), (0.11, 0.1, 0.09), mat=STONE, ol=0.008, segs=8)

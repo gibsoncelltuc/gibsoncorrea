@@ -10,11 +10,11 @@ await new Promise(r => srv.on('listening', r));
 const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await br.newPage({ viewport: { width: +w, height: +h } });
 pg.on('console', m => console.log('PAGE', m.text())); pg.on('pageerror', e => console.log('ERR', e.message));
-await pg.goto(`http://localhost:${srv.address().port}/index.html?w=${w}&h=${h}&sr=${process.env.SR || 0}`);
+await pg.goto(`http://localhost:${srv.address().port}/index.html?w=${w}&h=${h}&sr=${process.env.SR || 0}&d=${process.env.DATA || "data/"}`);
 await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 600000 });
 if (await pg.evaluate(() => window.err)) { console.log('page error'); process.exit(1); }
 const t0 = Date.now(); let n = 0;
-for (let f = a; f <= b; f++) {
+for (let f = a; f <= b; f += +(process.env.STEP || 1)) {
   const fn = path.join(outdir, `f_${String(f).padStart(4, '0')}.jpg`); if (process.env.RESUME && fs.existsSync(fn)) continue;
   const d = await pg.evaluate(([f, q]) => { window.renderFrame(f); return window.getFrameDataURL(q); }, [f, +q]);
   fs.writeFileSync(fn, Buffer.from(d.split(',')[1], 'base64')); n++;
