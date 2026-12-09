@@ -387,9 +387,9 @@ class Ator:
         hz = 1.665; sty = cfg.get('hairstyle', 'spiky')
         if sty in ('spiky', 'topete', 'short', 'pony'):
             make('sphere', (0, 0.012, hz), (0.268, 0.262, 0.27), mat=hr, ol=0.012, parent=J['head'], segs=32,
-                 cut=lambda c: (c.z < 0.135 and c.y < -0.05) or c.z < -0.12 or (c.y < -0.2 and c.z < 0.16))
+                 cut=lambda c: (c.z < 0.165 and c.y < -0.05) or c.z < -0.12 or (c.y < -0.2 and c.z < 0.16))
         if sty == 'spiky':
-            for a, el, ln in ((-0.5, 0.55, 0.12), (-0.2, 0.7, 0.14), (0.15, 0.62, 0.13), (0.45, 0.5, 0.11), (-0.75, 0.3, 0.1), (0.75, 0.3, 0.1), (0, 1.05, 0.13), (-0.3, 1.1, 0.12), (0.35, 1.05, 0.12)):
+            for a, el, ln in ((-0.5, 0.55, 0.12), (-0.2, 0.7, 0.14), (0.15, 0.62, 0.13), (0.45, 0.5, 0.11), (-0.78, 0.5, 0.1), (0.78, 0.5, 0.1), (0, 1.05, 0.13), (-0.3, 1.1, 0.12), (0.35, 1.05, 0.12)):
                 d = Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el), math.sin(el)))
                 make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.5), (0.065, 0.05, ln * 0.75), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=J['head'], segs=10)
         elif sty == 'topete':
@@ -423,8 +423,8 @@ class Ator:
             make('sphere', (ex - 0.016 * X, -0.248, 1.7), (0.013, 0.006, 0.016), mat=hi, parent=p, segs=10)
             make('sphere', (ex - 0.012 * X, -0.246, 1.662), (0.007, 0.004, 0.007), mat=hi, parent=p, segs=8)
             make('sphere', (ex, -0.214, 1.755), (0.062, 0.012, 0.008), rot=(0, 0.12 * X, 0), mat=dark, parent=e, segs=14)
-            make('torus:0.34', (0.09 * X, -0.224, 1.728), (0.058 * bw_, 0.058 * bw_, 0.03 * bw_), rot=(math.pi / 2, 0, 0), mat=browm, ol=0.005, parent=J['brow' + s], segs=20,
-                 cut=lambda c: c.z < 0.012)   # arco grosso: forma de sobrancelha de desenho
+            make('torus:0.46', (0.09 * X, -0.228, 1.73), (0.064 * bw_, 0.064 * bw_, 0.034 * bw_), rot=(math.pi / 2, 0, 0), mat=browm, ol=0.005, parent=J['brow' + s], segs=20,
+                 cut=lambda c: c.z < 0.016)   # arco grosso: forma de sobrancelha de desenho
         for s, X in (('L', 1), ('R', -1)):
             ex = 0.088 * X; ez = 1.685; HL = 0.084
             J['lidU' + s] = empty(P + 'lidU' + s, (ex, -0.205, ez + HL), J['head'])
@@ -433,6 +433,7 @@ class Ator:
             make('sphere', (ex, -0.207, ez), (0.068, 0.036, HL), mat=sk, parent=J['lidD' + s], segs=20, cut=lambda c: c.z > 0.02)
             J['lash' + s] = empty(P + 'lash' + s, (ex, -0.205, ez + HL), J['head'])
             make('sphere', (ex, -0.205, ez + HL), (0.07, 0.012, 0.0075), mat=dark, parent=J['lash' + s], segs=14)
+        J['mouth'].scale = (1.25, 1.0, 1.22)   # boca maior: expressao le no plano aberto
         J['m_grin'] = empty(P + 'm_grin', (0, -0.214, 1.575), J['mouth'])
         make('sphere', (0, -0.214, 1.575), (0.088, 0.026, 0.066), mat=mouthm, ol=0.006, parent=J['m_grin'], segs=24, cut=lambda c: c.z > 0.03)
         make('sphere', (0, -0.231, 1.566), (0.07, 0.012, 0.014), mat=white, parent=J['m_grin'], segs=16)
@@ -524,7 +525,7 @@ class Ator:
                             q = d['at'](ff); acc += math.hypot(q[0] - pv[0], q[1] - pv[1]); pv = q; cache[ff] = acc
                     d['_gs'] = cache[f] / L * per
                 p = d['act'](g, f, d)
-                if d['_w'] > 0: p = heavy(p, d, d['_w'], g, f)
+                if d['_w'] > 0 and not d.get('noheavy'): p = heavy(p, d, d['_w'], g, f)
                 at = d['at'](f) if callable(d['at']) else d['at']
                 rz = d['rz'](f) if callable(d['rz']) else d['rz']
                 if 'face' in d and not nofaces:   # vira para um ponto (ou para a camera) + desvio
@@ -641,7 +642,7 @@ class Ator:
             GZ.append(at[2]); RL.append(rl); RZ.append(rzz); RX.append(rxx); RY.append(ryy); SC.append(d.get('scale', 1.0))
             if ev[9] > 0.1: ev[9] += 0.06 * n3
             bt, bh, eo, pz, sm, frn, op, oo, lt, ll, gr, ps_, mk, cl, wr = ev; cl = max(0.0, min(1.0, cl))
-            bt *= 1.7; bh = max(-0.022, min(0.036, bh * 1.6))
+            bt *= 2.0; bh = max(-0.026, min(0.042, bh * 1.9))   # sobrancelha bem marcada: a emocao le de longe
             exname = d['expr'] if isinstance(d['expr'], str) else None
             if newseg and lastex is not None and exname != lastex: blinks.append(f + 2)   # pisca ao mudar de emocao
             lastex = exname
@@ -795,6 +796,36 @@ def fk_lowz(raw):
         for q in ((0.1 * X, 0.04, 0.0), (0.1 * X, -0.17, 0.006), (0.1 * X, -0.06, 0.0)):
             lo = min(lo, (M @ Vector(q)).z)
     return lo
+# ---- cinematica do braco: mao alcanca um ponto do proprio corpo (argola no pulso/tornozelo)
+_FKP.update({'spine': (0, 0, 0.98), 'shL': (0.235, 0, 1.30), 'elL': (0.245, 0, 1.05), 'wrL': (0.245, 0, 0.81),
+             'shR': (-0.235, 0, 1.30), 'elR': (-0.245, 0, 1.05), 'wrR': (-0.245, 0, 0.81)})
+CHAIN = {'handL': (('hips', 'spine', 'shL', 'elL', 'wrL'), (0.245, -0.01, 0.73)), 'handR': (('hips', 'spine', 'shR', 'elR', 'wrR'), (-0.245, -0.01, 0.73)),
+         'cuffwL': (('hips', 'spine', 'shL', 'elL'), (0.245, 0, 0.855)), 'cuffwR': (('hips', 'spine', 'shR', 'elR'), (-0.245, 0, 0.855)),
+         'tipwL': (('hips', 'spine', 'shL', 'elL', 'wrL'), (0.245, 0, 0.62)), 'tipwR': (('hips', 'spine', 'shR', 'elR', 'wrR'), (-0.245, 0, 0.62)),
+         'cuffaL': (('hips', 'hipL', 'knL'), (0.1, 0, 0.2)), 'cuffaR': (('hips', 'hipR', 'knR'), (-0.1, 0, 0.2)),
+         'kneeL': (('hips', 'hipL'), (0.135, -0.075, 0.55)), 'kneeR': (('hips', 'hipR'), (-0.135, -0.075, 0.55)),
+         'soleL': (('hips', 'hipL', 'knL', 'anL'), (0.1, -0.03, -0.02)), 'soleR': (('hips', 'hipR', 'knR', 'anR'), (-0.1, -0.03, -0.02))}
+def fk_pt(p, name):
+    js, pt = CHAIN[name]; Mx = Matrix.Identity(4)
+    for j in js: Mx = Mx @ _fkm(j, tuple(p[j]))
+    return Mx @ Vector(pt)
+def ik_arm(p, s, target, iters=40):
+    """ajusta ombro (frente/lado/giro) e cotovelo para a mao do lado s chegar em target (coordenadas do corpo)"""
+    tg = Vector(target); ks = [('sh' + s, 0), ('sh' + s, 1), ('sh' + s, 2), ('el' + s, 0)]
+    lim = {('el' + s, 0): (-2.5, 0.0), ('sh' + s, 0): (-3.0, 1.2), ('sh' + s, 1): (-1.6, 1.6), ('sh' + s, 2): (-1.2, 1.2)}
+    def err(): return (fk_pt(p, 'hand' + s) - tg).length
+    e = err(); st = 0.25
+    for _ in range(iters):
+        imp = False
+        for j, i in ks:
+            for dv in (st, -st):
+                old = p[j][i]; nv = max(lim[(j, i)][0], min(lim[(j, i)][1], old + dv)); p[j][i] = nv; e2 = err()
+                if e2 < e - 1e-5: e = e2; imp = True; break
+                p[j][i] = old
+        if not imp:
+            st *= 0.5
+            if st < 0.004: break
+    return e
 def make_acts(rnd, nf):
     """atos espontaneos de quem esta parado: olhar em volta, trocar o peso, ombro, ajeitar o braco, acenar com a cabeca, respirar fundo"""
     acts = []; t = rnd.randint(10, 50)
@@ -901,10 +932,16 @@ def A_arms_open(g, f, d):
     p['spine'][0] = -0.15 * k; p['head'][0] = -0.2 * k; p['dz'] = 0.03 * abs(math.sin(f / 5)) * k; return p
 def A_run(g, f, d): return run_pose(d.get('_gs', g) + d.get('ph', 0), d.get('per', 12), d.get('amp', 0.9), d.get('lean', 0.35), d.get('pump', 1.0))
 def A_walk(g, f, d): return walk_pose(g + d.get('ph', 0), d.get('per', 26))
-def A_tired(g, f, d):
-    p = base(); p['spine'][0] = 0.75 + 0.05 * math.sin(f * 0.5); p['head'][0] = -0.5
-    p['hipL'][0] = p['hipR'][0] = -0.25; p['knL'][0] = p['knR'][0] = 0.45; p['shL'][0] = p['shR'][0] = -0.75; p['elL'][0] = p['elR'][0] = -0.15
-    p['dz'] = -0.1; return p
+def A_tired(g, f, d):   # cansado, maos nos joelhos: quadril para tras dos calcanhares, joelhos a frente, costas curvas, cabeca levantada, ofegante
+    p = base(); br = math.sin(f * 0.36); a = 0.45                    # respiracao ofegante ~1.7 Hz; inclinacao da pelve
+    p['hips'][0] = a + 0.015 * br; p['spine'][0] = 0.42 + 0.05 * br; p['neck'][0] = -0.3; p['head'][0] = -0.38 - 0.04 * br
+    for s_, X in (('L', 1), ('R', -1)):
+        th = -0.62; kn = 1.0                                          # coxa a frente, canela inclinada, pe chapado
+        p['hip' + s_][0] = th - a; p['hip' + s_][1] = 0.07 * X; p['kn' + s_][0] = kn; p['an' + s_][0] = -(th + kn)
+    for s_ in ('L', 'R'):   # maos apoiadas logo acima dos joelhos (cinematica do braco)
+        p['sh' + s_][0] = -0.6; p['el' + s_][0] = -0.2
+        ik_arm(p, s_, fk_pt(p, 'knee' + s_) + Vector((0, 0, 0.012 * br)), iters=25)
+    return p
 def A_crouch_start(g, f, d):
     p = base(); p['spine'][0] = 0.4; p['hipL'][0] = -0.5; p['knL'][0] = 0.7; p['knR'][0] = 0.35; p['hipR'][0] = 0.15
     p['shL'][0] = 0.4; p['shR'][0] = -0.4; p['elL'][0] = p['elR'][0] = -0.6; p['dz'] = -0.08; return p
@@ -1031,10 +1068,13 @@ def A_hand_shoulder(g, f, d):
 def A_show_wrists(g, f, d):
     p = idle(base(), f); k = ss(0, 12, g)
     p['shL'][0] = p['shR'][0] = -1.1 * k; p['elL'][0] = p['elR'][0] = -0.6 * k; p['shL'][1] = 0.2 * k; p['shR'][1] = -0.2 * k; return p
-def A_lift_fail(g, f, d):   # rafa agachado puxando a argola do chao
-    p = base(); t = math.sin(f * 1.1) * 0.05
-    p['spine'][0] = 1.0 + t; p['hipL'][0] = p['hipR'][0] = -0.7; p['knL'][0] = p['knR'][0] = 1.3; p['dz'] = -0.3
-    p['shL'][0] = p['shR'][0] = 0.3; p['elL'][0] = p['elR'][0] = -0.2; p['head'][0] = -0.6
+def A_lift_fail(g, f, d):   # rafa agachado puxando a argola do chao: agacha com a pelve, costas retas inclinadas, treme de forca
+    p = base(); t = math.sin(f * 1.1) * 0.04; a = 0.28
+    p['hips'][0] = a; p['spine'][0] = 0.55 + t; p['neck'][0] = -0.2; p['head'][0] = -0.35
+    for s_, X in (('L', 1), ('R', -1)):
+        th = -0.8; kn = 1.45
+        p['hip' + s_][0] = th - a; p['hip' + s_][1] = 0.12 * X; p['kn' + s_][0] = kn; p['an' + s_][0] = -(th + kn)
+        p['sh' + s_][0] = -0.62 + t; p['sh' + s_][1] = -0.12 * X; p['el' + s_][0] = -0.1
     fall = ss(d.get('fall', 999), d.get('fall', 999) + 8, g)
     if fall > 0:
         q = A_sit_ground(g, f, d); q['spine'][0] = -0.35; q['shL'][0] = q['shR'][0] = 0.4; q['head'][0] = -0.2; return mixp(p, q, fall)
@@ -1201,7 +1241,7 @@ def rain(cam, frames, n=140, seed=3):
             S.append((fr[-1] + 1, 0.0))
         for i_ in range(3): key(o, 'location', i_, L[i_])
         for i_ in range(3): key(o, 'scale', i_, S, 'CONSTANT')
-        o['cg'] = gi // nch; objs.append(o)
+        objs.append(o)
     return objs
 
 def crack_mesh(name, seed, R=1.0):
@@ -1439,7 +1479,7 @@ def build_crowd_merged(x0, x1, y_first, ytier, ztier, ntier, side=1, spacing=0.9
         ku.data.foreach_set('co', [c for p in g['U'] for c in p]); kt.data.foreach_set('co', [c for p in g['T'] for c in p])
         kc = o.shape_key_add(name='clap'); kw = o.shape_key_add(name='wave')
         kc.data.foreach_set('co', [c for p in g['C'] for c in p]); kw.data.foreach_set('co', [c for p in g['W'] for c in p])
-        objs.append(o)
+        o['cg'] = gi // nch; objs.append(o)
     return objs
 
 def animate_crowd(objs, inten, turn_pairs, nf, seed=0, floor=0.0):

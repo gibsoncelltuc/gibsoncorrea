@@ -86,19 +86,12 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**Recent commits:**
-- b43b800f4 3D: objetos modelados no Blender (props3d: cama, mesa, cadeira, bigorna, casas, lojas, cabeco), quinas chanfradas, pecas torneadas e texturas procedurais (madeira, tijolo, pedra, areia, asfalto, pista, tecido, metal, grama, telha, reboco)
-- 3a13116fc 3D: corpo de adolescente (tronco moldado com skinning, braco e perna com musculo), catalogo de expressoes rotulado, camera diretora (arco, dolly, close no evento), particulas (brasas e estalos na forja, barreira do som na corrida, papel picado no estadio)
-- 16081ce5b PADRAO_3D.md: padrao de corpo, rosto, camera e efeitos para os proximos videos
-- fb718914a 3D: fogo em camadas (miolo amarelo, laranja, pontas vermelhas, brasa, labaredas soltas), camera em plano-sequencia 360 graus na retirada das argolas e arco no despejo, rostos com dentes cerrados/rugas/sobrancelhas grossas, boca triste abaixo do bigode
-- 6febefdfa CLAUDE.md (recuperacao de sessao)
-
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 13:21:00 UTC
+**Hook generated:** 2026-12-09 15:34:53 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)

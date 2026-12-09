@@ -401,7 +401,7 @@ VT.seg(a0, a1, M.A_run, at=run14, rz=deg(90), expr='strain', per=18, amp=0.55, l
 RF.seg(a0, a1, M.A_cross, at=(21.5, 1.6, 0), expr='grin', face=lambda f: rootp(VT, f), tocam=0.35)
 # --- b15: chega cansado, Rafa ri apontando
 b = 15; a0, a1 = F[b]
-VT.seg(a0, a1, lambda g, f, d: M.A_run(g, f, d) if g < 30 else M.A_tired(g, f, d), at=lambda f: (lerp(16.0, 20.6, ss(F[15][0], F[15][0] + 30, f)), -0.6, 0), rz=deg(90), expr='panting', per=18, amp=0.55, lean=0.2)
+VT.seg(a0, a1, lambda g, f, d: M.mixp(M.A_run(g, f, d), M.A_tired(g, f, d), ss(22, 38, g)), at=lambda f: (lerp(16.0, 20.6, ss(F[15][0], F[15][0] + 30, f)), -0.6, 0), rz=deg(90), expr='panting', per=18, amp=0.55, lean=0.2)
 RF.seg(a0, a1, M.A_laugh_point, at=(22.3, 0.6, 0), expr='laugh', dirp=-1, face=(20.6, -0.6), tocam=0.4)
 # --- b16: Rafa puxa a manga e ve a argola
 b = 16; a0, a1 = F[b]; PULL16 = WT('puxou', 16)
@@ -458,27 +458,46 @@ AV.seg(a0, a1, M.A_shocked, at=lambda f: Vector(boatpos(f)) + Vector((0.0, 0.2, 
 # --- b31: tira as quatro argolas
 b = 31; a0, a1 = F[b]
 R1, R2, R3, R4 = WT('primeira', 31), WT('segunda', 31), WT('terceira', 31), WT('quarta', 31)
-def take4(g, f, d):
+def _arm_to(p, s, tg, w):   # mao do lado s vai ate tg (peso w): cinematica do braco, misturada com a pose atual
+    if w <= 0.001: return
+    q = {k: list(v) for k, v in p.items() if isinstance(v, list)}; M.ik_arm(q, s, tg)
+    for j in ('sh' + s, 'el' + s):
+        for i in range(3): p[j][i] = lerp(p[j][i], q[j][i], w)
+def take4(g, f, d):   # tira as 4 argolas DE VERDADE: a mao vai na argola, abre, puxa para fora e joga no chao
     p = M.base(); fr = f
-    def pull(tr, s):   # mao oposta puxa a argola do pulso s e joga para baixo
-        o = 'R' if s == 'L' else 'L'; X = 1 if s == 'L' else -1; k = ss(tr - 12, tr - 2, fr); th = ss(tr - 2, tr + 6, fr)
-        p['sh' + s][0] = -0.9 * k * (1 - th); p['el' + s][0] = -0.8 * k * (1 - th); p['sh' + s][1] = 0.4 * X * k * (1 - th)
-        p['sh' + o][0] = lerp(-0.9 * k, 0.4, th); p['el' + o][0] = -1.2 * k * (1 - th); p['sh' + o][1] = -0.5 * X * k * (1 - th)
-    if fr < R2 - 12: pull(R1, 'L')
-    elif fr < R3 - 14: pull(R2, 'R')
-    else:   # agacha e puxa nos tornozelos
-        k = ss(R3 - 14, R3 - 4, fr) * (1 - ss(R4 + 6, R4 + 18, fr))
-        p['spine'][0] = 1.1 * k; p['hipL'][0] = p['hipR'][0] = -0.6 * k; p['knL'][0] = p['knR'][0] = 0.9 * k; p['dz'] = -0.2 * k
-        p['shL'][0] = p['shR'][0] = 0.25 * k; p['head'][0] = -0.6 * k
-        tug = 0.15 * (tri_((fr - R3) / 6.0) + tri_((fr - R4) / 6.0)); p['spine'][0] -= tug
-    p['spine'][0] += 0.0; return p
+    def wrist(tr, s):   # braco s levanta na frente do peito; a outra mao agarra a argola e puxa por cima da mao
+        o = 'R' if s == 'L' else 'L'; X = 1 if s == 'L' else -1
+        up = ss(tr - 18, tr - 9, fr) * (1 - ss(tr + 4, tr + 12, fr))
+        p['sh' + s][0] = -1.05 * up; p['el' + s][0] = -0.75 * up; p['sh' + s][1] = 0.38 * X * up; p['sh' + s][2] = -0.25 * X * up
+        p['spine'][0] = 0.1 * up; p['head'][0] = 0.32 * up; p['head'][2] = 0.18 * X * up
+        a = M.fk_pt(p, 'cuffw' + s); tip = M.fk_pt(p, 'tipw' + s); dv = (tip - a).normalized()
+        pull = ss(tr - 2, tr + 4, fr); tg = a.lerp(tip + dv * 0.1, pull) + Vector((0, -0.035, 0))
+        _arm_to(p, o, tg, ss(tr - 15, tr - 6, fr) * (1 - ss(tr + 4, tr + 12, fr)))
+    def ankle(tr, s):   # levanta o joelho (fica num pe so'), curva e as duas maos puxam a argola pelo pe
+        o = 'R' if s == 'L' else 'L'; X = 1 if s == 'L' else -1
+        lift = ss(tr - 16, tr - 8, fr) * (1 - ss(tr + 2, tr + 12, fr)); a = 0.35 * lift
+        p['hips'][0] = a; p['spine'][0] = 0.85 * lift; p['neck'][0] = -0.05 * lift; p['head'][0] = 0.15 * lift
+        p['hip' + o][0] = -a - 0.1 * lift; p['kn' + o][0] = 0.2 * lift; p['an' + o][0] = -0.1 * lift; p['hip' + o][1] = -0.05 * X * lift
+        p['hip' + s][0] = (-1.3) * lift - a; p['kn' + s][0] = 1.95 * lift; p['an' + s][0] = 0.35 * lift; p['hip' + s][1] = 0.08 * X * lift
+        c = M.fk_pt(p, 'cuffa' + s); sole = M.fk_pt(p, 'sole' + s); pull = ss(tr - 4, tr + 2, fr)
+        grab = ss(tr - 12, tr - 5, fr) * (1 - ss(tr + 2, tr + 10, fr))
+        for h, sx in (('L', 1), ('R', -1)):
+            tg = c.lerp(sole + Vector((0, 0, -0.12)), pull) + Vector((0.075 * sx, -0.03, 0))
+            _arm_to(p, h, tg, grab)
+        p['dz'] = -M.fk_lowz({k: tuple(v) for k, v in p.items() if isinstance(v, list)})
+    if fr < R1 + 13: wrist(R1, 'L')
+    elif fr < R2 + 13: wrist(R2, 'R')
+    elif fr < R3 + 12: ankle(R3, 'L')
+    else: ankle(R4, 'R')
+    return p
+CARRY = {'wL': (R1 - 2, R1 + 4, ('R',), 'elL'), 'wR': (R2 - 2, R2 + 4, ('L',), 'elR'), 'aL': (R3 - 4, R3 + 2, ('L', 'R'), 'knL'), 'aR': (R4 - 4, R4 + 2, ('L', 'R'), 'knR')}
 def tri_(x): return max(0.0, 1 - abs(x))
-VT.seg(a0, a1, take4, at=(21.0, -0.8, 0), rz=deg(-20), expr='grit')
-RF.seg(a0, a1, M.A_idle, at=(23.0, 1.0, 0), rz=deg(-150), expr='listen')
+VT.seg(a0, a1, take4, at=(21.0, -0.8, 0), rz=deg(-20), expr=[(0, 'determined'), (R1 - a0 - 4, 'grit'), (R4 - a0 + 6, 'determined')], lag=False, life=False, noheavy=True)
+RF.seg(a0, a1, M.A_idle, at=(24.6, 1.5, 0), rz=deg(-140), expr='listen')
 # --- b32: meia tonelada cai e racha o concreto
 b = 32; a0, a1 = F[b]; CRK = WT('racha', 32)
 VT.seg(a0, a1, M.A_idle, at=(21.0, -0.8, 0), rz=deg(-20), expr='determined', k=0.4)
-RF.seg(a0, a1, M.A_shocked, at=(23.4, 1.2, 0), rz=deg(-150), expr='shocked')
+RF.seg(a0, a1, M.A_shocked, at=(24.8, 1.6, 0), rz=deg(-140), expr='shocked')
 # --- b33: pula o muro e dispara pela rua
 b = 33; a0, a1 = F[b]; JW = WT('muro', 33); STREET = WT('dispara', 33) - 2
 def run33(f):
@@ -631,10 +650,10 @@ for i, ac in enumerate((VT, VB, KID, RF, AV, PT)): ac.bake(seed=i + 1)
 sc.frame_set(0)
 
 # ---------------------------------------------- argolas presas: visiveis so' quando a historia mostra
-RV = {'wL': [(0, 0), (B0(1), 1), (B1(1), 0), (PULL16 + 6, 1), (B1(17), 0), (B0(31), 1), (R1, 0)],
-      'wR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (R2, 0)],
-      'aL': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (R3, 0)],
-      'aR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (R4, 0)]}
+RV = {'wL': [(0, 0), (B0(1), 1), (B1(1), 0), (PULL16 + 6, 1), (B1(17), 0), (B0(31), 1), (CARRY['wL'][0], 0)],
+      'wR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (CARRY['wR'][0], 0)],
+      'aL': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (CARRY['aL'][0], 0)],
+      'aR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (CARRY['aR'][0], 0)]}
 for k, pairs in RV.items(): vis(VT.rings[k], pairs)
 vis(VB.rings['wL'], [(0, 1), (WT('tirou', 18) + 6, 0), (B0(23) + 14, 1)])
 # manga puxada (b16-17) e mangas/calcas sobem ao tirar as argolas (b31)
@@ -653,24 +672,36 @@ MARK('# --------------------------------------')
 def wpos(obj, f):
     sc.frame_set(f); return obj.matrix_world.translation.copy()
 LAND = []
-REL = [(VT.rings['wL'], R1, (0.3, -0.6, 0.4)), (VT.rings['wR'], R2, (-0.3, -0.6, 0.4)), (VT.rings['aL'], R3 + 2, (0.6, -0.4, 0.8)), (VT.rings['aR'], R4 + 2, (-0.5, -0.5, 0.8))]
-for i, (ro, fr, vel) in enumerate(REL):
-    p = wpos(ro, fr); v = Vector(vel); L = [[], [], []]; RX = []; landed = None; rot = 0.0
-    L[0].append((fr - 1, M.HIDE[0])); L[1].append((fr - 1, M.HIDE[1])); L[2].append((fr - 1, M.HIDE[2]))
-    for f in range(fr, NF, 1):
+def handpt(h, f):
+    sc.frame_set(f); mw = VT.J['wr' + h].matrix_world; return mw @ Vector((0, -0.01, -0.08))
+REL = [('wL', (0.4, -0.5, 0.6)), ('wR', (-0.4, -0.5, 0.6)), ('aL', (0.5, -0.3, 0.3)), ('aR', (-0.5, -0.3, 0.3))]
+for i, (rk, vel) in enumerate(REL):
+    c0, c1, hands, limb = CARRY[rk]
+    L = [[], [], []]; RR = [[], [], []]; landed = None; rot = 0.0; prev = None
+    for j in range(3): L[j].append((c0 - 1, M.HIDE[j]))
+    for f in range(c0, c1 + 1):   # argola na mao: segue a mao (ou o meio das duas) com o giro do membro de onde saiu
+        hp = [handpt(h, f) for h in hands]; p = sum(hp, Vector()) / len(hp)
+        sc.frame_set(f); e = VT.J[limb].matrix_world.to_euler()
+        if f == c0: off = VT.rings[rk].matrix_world.translation - p   # sem salto na troca presa -> solta
+        p = p + off * (1 - ss(c0, c0 + 3, f))
+        for j in range(3): L[j].append((f, p[j])); RR[j].append((f, e[j]))
+        if prev is not None: vcur = (p - prev) * 30
+        prev = p.copy()
+    v = Vector(vel) * 0.5 + vcur * 0.5; eu = list(e)
+    for f in range(c1 + 1, NF, 1):
         if landed is None:
-            v.z -= 9.8 / 30; p = p + v / 30; rot += 0.4
+            v.z -= 9.8 / 30; p = p + v / 30; rot += 0.35
             if p.z <= 0.075: p.z = 0.075; landed = f; LAND.append((f, p.copy()))
         sink = -0.02 * ss(CRK, CRK + 8, f)
         if landed is not None and f > landed + 6 and f % 6 and f < NF - 1 and not (B0(41) - 2 < f < B1(41) + 2): continue
         for j in range(3): L[j].append((f, (p.x, p.y, p.z + (sink if landed else 0))[j]))
-        RX.append((f, 0.0 if landed else rot))
+        # no ar gira; ao pousar deita no chao (furo para cima)
+        RR[0].append((f, eu[0] + rot if landed is None else 0.0)); RR[1].append((f, eu[1] if landed is None else 0.0)); RR[2].append((f, eu[2] if landed is None else eu[2]))
+    for j in range(3): key(FREE[i], 'location', j, L[j]); key(FREE[i], 'rotation_euler', j, RR[j])
     # Rafa (b41) mexe na argola 0
-    for j in range(3): key(FREE[i], 'location', j, L[j])
-    key(FREE[i], 'rotation_euler', 0, RX)
     lf_, lp_ = LAND[-1]   # cada argola que cai: pancada seca, poeira, lascas do concreto, onda no chao
-    fx.puff(lf_, (lp_.x, lp_.y, 0.05), n=6, size=0.15, spread=0.8, up=0.3, life=30, seed=i)
-    fx.puff(lf_ + 2, (lp_.x, lp_.y, 0.05), n=2, size=0.2, spread=0.4, up=0.6, life=40, seed=i + 40, drift=(0.1, 0.3, 0.3))
+    fx.puff(lf_, (lp_.x, lp_.y, 0.04), n=5, size=0.07, spread=0.5, up=0.16, life=20, seed=i)
+    fx.puff(lf_ + 2, (lp_.x, lp_.y, 0.04), n=2, size=0.09, spread=0.3, up=0.35, life=26, seed=i + 40, drift=(0.05, 0.15, 0.15))
     fx.debris_burst(lf_, (lp_.x, lp_.y, 0.05), n=12, speed=2.6, seed=i, size=0.05)
     fx.shockwave(lf_, (lp_.x, lp_.y, 0.02), R=1.0, life=11)
 # argola na mao na praia (b18-b23)
