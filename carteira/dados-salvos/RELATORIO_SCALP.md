@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-35,2 h rodando · SOL a US$ 62,18 · 227 moedas novas vistas ao vivo · 2413 analisadas · 591 aprovadas · 2317 reprovadas · 15 vigiadas agora
+36,2 h rodando · SOL a US$ 62,29 · 227 moedas novas vistas ao vivo · 2687 analisadas · 660 aprovadas · 2570 reprovadas · 17 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 137 | 37% | -1,0978 SOL | −US$ 68,26 | 1 | MAIL +39,7% | 958CAT -86,0% |
-| Recuo longo | 112 | 22% | -1,0294 SOL | −US$ 64,01 | 1 | ? +85,5% | 958CAT -86,0% |
-| Nascimento | 211 | 32% | -0,9276 SOL | −US$ 57,68 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 264 | 31% | -1,1094 SOL | −US$ 68,98 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 192 | 33% | -0,5727 SOL | −US$ 35,61 | 0 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 22,20 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 146 | 38% | -1,1641 SOL | −US$ 72,51 | 0 | MAIL +39,7% | 958CAT -86,0% |
+| Recuo longo | 122 | 25% | -0,9786 SOL | −US$ 60,96 | 0 | ? +85,5% | 958CAT -86,0% |
+| Nascimento | 211 | 32% | -0,9276 SOL | −US$ 57,78 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 269 | 30% | -1,1928 SOL | −US$ 74,30 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 202 | 33% | -0,6289 SOL | −US$ 39,17 | 2 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 94 | 33% | -0,3570 SOL | −US$ 22,24 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,50 +22,50 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
-- 18:37:04 Recuo rápido: Elf +12,4% (alvo, 55 s) — entrou porque recuou 22% depois de subir 46%, 343 carteiras, mercado morno, custo 4.4%
-- 18:35:33 Hype (radar diário): TripleT -7,3% (stop, 104 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (19 x 8 em 5 min), custo 2.2%
-- 18:34:37 Hype (radar diário): Cupsey -8,0% (stop, 8 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (1024 x 480 em 5 min), custo 2.2%
-- 18:34:37 Hype (radar diário): REVBTC -8,7% (stop, 8 s) — entrou porque radar quente: recuou 11% do topo de 15 min, compras voltaram (677 x 603 em 5 min), custo 2.2%
-- 18:33:28 Momento (comparação): Elf -9,1% (stop, 12 s) — entrou porque 83 compras x 36 vendas em 40s, +4.8 SOL entrando, preço +9%, custo 4.3%
-- 18:31:44 Recuo longo: Elf +42,5% (alvo, 82 s) — entrou porque recuou 24% depois de subir 41%, 176 carteiras, mercado quente, custo 4.4%
-- 18:30:53 Recuo rápido: Elf +11,3% (alvo, 31 s) — entrou porque recuou 24% depois de subir 41%, 176 carteiras, mercado quente, custo 4.4%
-- 18:23:10 Momento (comparação): MIGGLES -1,2% (protegeu o lucro, 73 s) — entrou porque 27 compras x 8 vendas em 40s, +16.9 SOL entrando, preço +27%, custo 4.4%
-- 18:21:17 Recuo rápido: TTT -44,8% (stop, 91 s) — entrou porque recuou 22% depois de subir 40%, 234 carteiras, mercado quente, custo 4.3%
-- 18:19:32 Momento (comparação): TTT -8,0% (stop, 2 s) — entrou porque 61 compras x 23 vendas em 40s, +7.7 SOL entrando, preço +15%, custo 4.3%
-- 18:18:59 Momento (comparação): QWALLET -9,7% (stop, 59 s) — entrou porque 32 compras x 15 vendas em 40s, +4.2 SOL entrando, preço +9%, custo 4.3%
-- 18:18:13 Recuo rápido: SQL -26,5% (stop, 5 s) — entrou porque recuou 23% depois de subir 47%, 461 carteiras, mercado quente, custo 4.3%
-- 18:18:13 Recuo longo: SQL -26,5% (stop, 5 s) — entrou porque recuou 23% depois de subir 47%, 461 carteiras, mercado quente, custo 4.3%
-- 18:16:57 Momento (comparação): SQL +15,5% (alvo, 126 s) — entrou porque 124 compras x 74 vendas em 40s, +15.1 SOL entrando, preço +25%, custo 4.3%
-- 18:16:42 Momento (comparação): MIGGLES +1,7% (protegeu o lucro, 128 s) — entrou porque 16 compras x 1 vendas em 40s, +10.0 SOL entrando, preço +12%, custo 4.3%
-- 18:15:19 Momento (comparação): higher -19,7% (stop, 7 s) — entrou porque 25 compras x 15 vendas em 40s, +5.8 SOL entrando, preço +17%, custo 4.6%
-- 18:13:50 Recuo rápido: higher +13,2% (alvo, 28 s) — entrou porque recuou 22% depois de subir 79%, 61 carteiras, mercado quente, custo 4.5%
-- 18:10:20 Recuo rápido: SQL +11,8% (alvo, 13 s) — entrou porque recuou 25% depois de subir 83%, 344 carteiras, mercado quente, custo 4.3%
-- 18:05:29 Recuo longo: SQL -33,0% (stop, 26 s) — entrou porque recuou 21% depois de subir 31%, 81 carteiras, mercado quente, custo 4.3%
-- 18:05:06 Recuo rápido: SQL +11,9% (alvo, 3 s) — entrou porque recuou 21% depois de subir 31%, 81 carteiras, mercado quente, custo 4.3%
-- 18:04:18 Momento (comparação): ROY -8,3% (stop, 4 s) — entrou porque 28 compras x 8 vendas em 40s, +19.0 SOL entrando, preço +44%, custo 4.4%
-- 17:41:20 Momento (comparação): PERRY -4,3% (sem dados há 90 s, 89 s) — entrou porque 15 compras x 5 vendas em 40s, +5.8 SOL entrando, preço +9%, custo 4.3%
-- 17:35:02 Momento (comparação): VLX -4,9% (tempo, 180 s) — entrou porque 33 compras x 0 vendas em 40s, +18.9 SOL entrando, preço +16%, custo 4.2%
-- 17:26:48 Momento (comparação): DICKBUTT +5,2% (virou a pressão, 98 s) — entrou porque 20 compras x 7 vendas em 40s, +12.2 SOL entrando, preço +26%, custo 4.4%
-- 17:23:59 Momento (comparação): PERRY +2,4% (virou a pressão, 49 s) — entrou porque 15 compras x 2 vendas em 40s, +10.4 SOL entrando, preço +14%, custo 4.3%
-- 17:22:14 Momento (comparação): Stimmy +16,3% (alvo, 6 s) — entrou porque 58 compras x 28 vendas em 40s, +7.6 SOL entrando, preço +24%, custo 4.4%
-- 17:19:45 Recuo rápido: PERRY -13,6% (tempo, 180 s) — entrou porque recuou 22% depois de subir 77%, 89 carteiras, mercado quente, custo 4.3%
-- 17:17:36 Recuo longo: Stimmy -24,6% (stop, 108 s) — entrou porque recuou 24% depois de subir 43%, 112 carteiras, mercado quente, custo 4.3%
-- 17:16:13 Recuo rápido: Stimmy +10,2% (alvo, 25 s) — entrou porque recuou 24% depois de subir 43%, 112 carteiras, mercado quente, custo 4.3%
-- 17:16:08 Recuo longo: Stimmy -26,0% (stop, 29 s) — entrou porque recuou 30% depois de subir 50%, 127 carteiras, mercado quente, custo 4.4%
+- 19:36:00 Hype (radar diário): CLAWDE -14,9% (stop, 16 s) — entrou porque radar quente: recuou 7% do topo de 15 min, compras voltaram (784 x 140 em 5 min), custo 2.2%
+- 19:33:36 Hype (radar diário): TWO -7,5% (stop, 36 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (341 x 339 em 5 min), custo 2.2%
+- 19:32:52 Hype (radar diário): REVBTC +6,3% (alvo, 88 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (610 x 430 em 5 min), custo 2.2%
+- 19:29:55 Momento (comparação): SPATE -8,2% (stop, 36 s) — entrou porque 33 compras x 12 vendas em 40s, +5.9 SOL entrando, preço +14%, custo 4.3%
+- 19:21:00 Hype (radar diário): Cupsey -7,3% (stop, 568 s) — entrou porque radar quente: recuou 8% do topo de 15 min, compras voltaram (1225 x 357 em 5 min), custo 2.2%
+- 19:19:50 Recuo longo: SQL +17,7% (tempo, 180 s) — entrou porque recuou 22% depois de subir 90%, 214 carteiras, mercado morno, custo 4.3%
+- 19:18:48 Recuo rápido: SQL +11,8% (alvo, 118 s) — entrou porque recuou 22% depois de subir 90%, 214 carteiras, mercado morno, custo 4.3%
+- 19:17:12 Hype (radar diário): CLAWDE -9,7% (stop, 264 s) — entrou porque radar quente: recuou 7% do topo de 15 min, compras voltaram (647 x 250 em 5 min), custo 2.2%
+- 19:15:52 Recuo longo: SPATE +0,6% (tempo, 180 s) — entrou porque recuou 24% depois de subir 37%, 92 carteiras, mercado quente, custo 4.3%
+- 19:15:24 Momento (comparação): SQL -6,2% (protegeu o lucro, 50 s) — entrou porque 21 compras x 10 vendas em 40s, +8.6 SOL entrando, preço +9%, custo 4.3%
+- 19:12:48 Hype (radar diário): REVBTC -8,9% (stop, 4 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (716 x 522 em 5 min), custo 2.2%
+- 19:08:03 Recuo longo: MAXX +40,1% (alvo, 31 s) — entrou porque recuou 21% depois de subir 55%, 371 carteiras, mercado quente, custo 4.3%
+- 19:03:52 Recuo rápido: Scooby -20,3% (stop, 4 s) — entrou porque recuou 23% depois de subir 48%, 117 carteiras, mercado quente, custo 4.4%
+- 19:03:47 Recuo longo: GBD -29,9% (stop, 91 s) — entrou porque recuou 23% depois de subir 66%, 53 carteiras, mercado morno, custo 4.5%
+- 19:03:47 Recuo rápido: GBD -29,9% (stop, 91 s) — entrou porque recuou 23% depois de subir 66%, 53 carteiras, mercado morno, custo 4.5%
+- 19:03:39 Momento (comparação): Scooby -11,5% (stop, 72 s) — entrou porque 42 compras x 14 vendas em 40s, +7.6 SOL entrando, preço +15%, custo 4.4%
+- 19:01:09 Recuo rápido: STRKFUN -12,4% (tempo, 180 s) — entrou porque recuou 22% depois de subir 82%, 98 carteiras, mercado quente, custo 4.3%
+- 19:01:09 Recuo longo: STRKFUN -12,4% (tempo, 180 s) — entrou porque recuou 22% depois de subir 82%, 98 carteiras, mercado quente, custo 4.3%
+- 19:01:01 Hype (radar diário): TripleT -3,3% (tempo, 900 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (20 x 18 em 5 min), custo 2.2%
+- 18:58:53 Recuo longo: Scooby +63,5% (alvo, 26 s) — entrou porque recuou 29% depois de subir 47%, 46 carteiras, mercado quente, custo 4.5%
+- 18:58:29 Recuo rápido: Scooby +14,9% (alvo, 2 s) — entrou porque recuou 29% depois de subir 47%, 46 carteiras, mercado quente, custo 4.5%
+- 18:57:56 Recuo rápido: CALLPOT -20,4% (stop, 77 s) — entrou porque recuou 21% depois de subir 34%, 53 carteiras, mercado quente, custo 4.4%
+- 18:57:56 Recuo longo: CALLPOT -20,4% (stop, 77 s) — entrou porque recuou 21% depois de subir 34%, 53 carteiras, mercado quente, custo 4.4%
+- 18:57:40 Recuo longo: TABBY -21,4% (stop, 115 s) — entrou porque recuou 21% depois de subir 34%, 35 carteiras, mercado morno, custo 4.5%
+- 18:57:40 Recuo rápido: TABBY -21,4% (stop, 115 s) — entrou porque recuou 21% depois de subir 34%, 35 carteiras, mercado morno, custo 4.5%
+- 18:55:37 Hype (radar diário): Cupsey -9,1% (stop, 428 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (1201 x 598 em 5 min), custo 2.2%
+- 18:53:01 Hype (radar diário): TWO -8,5% (stop, 300 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (114 x 98 em 5 min), custo 2.2%
+- 18:51:18 Momento (comparação): STRKFUN -9,7% (stop, 71 s) — entrou porque 36 compras x 19 vendas em 40s, +10.7 SOL entrando, preço +20%, custo 4.4%
+- 18:50:43 Momento (comparação): Vanish -47,7% (stop, 13 s) — entrou porque 40 compras x 16 vendas em 40s, +10.8 SOL entrando, preço +9%, custo 4.2%
+- 18:46:09 Hype (radar diário): REVBTC +6,7% (alvo, 12 s) — entrou porque radar quente: recuou 12% do topo de 15 min, compras voltaram (689 x 435 em 5 min), custo 2.2%
 
 ## Reprovadas recentes (por quê)
-- laptoptit: criador vendeu (RugCheck)
-- TTT: criador vendeu (RugCheck)
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- ? reprovada · nota 45 · sem perfil no X; 10 maiores carteiras têm 62%
+- ?: CRIADOR VENDEU
+- ? reprovada · nota 23 · 34 moedas antes (34 em 24 h, 31 morreram; a melhor chegou a US$ 17.567); sem perfil no X
+- PILL: criador vendeu (RugCheck)
+- Vexa: criador vendeu (RugCheck)
+- HOLD reprovada · nota 45 · 16 moedas antes (3 em 24 h, 12 morreram; a melhor chegou a US$ 90.589); link é só um post de outra pessoa (narrativa emprestada)
+- CAT: criador vendeu (RugCheck)
+- MAXX reprovada · nota 42 · 19 moedas antes (0 em 24 h, 19 morreram; a melhor chegou a US$ 2.883); sem perfil no X
+- GTA$$$$$ reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 50%
 - CHARLOT: CRIADOR VENDEU
-- ? reprovada · nota 23 · 23 moedas antes (23 em 24 h, 20 morreram; a melhor chegou a US$ 154.714); sem perfil no X
-- ? reprovada · nota 23 · 48 moedas antes (48 em 24 h, 45 morreram; a melhor chegou a US$ 120.721); sem perfil no X
-- TTT reprovada · nota 30 · 31 moedas antes (8 em 24 h, 31 morreram; a melhor chegou a US$ 4.761); sem perfil no X
-- $71: CRIADOR VENDEU
-- $71 reprovada · nota 30 · 18 moedas antes (11 em 24 h, 17 morreram; a melhor chegou a US$ 10.105); sem perfil no X
-- ? reprovada · nota 30 · 40 moedas antes (40 em 24 h, 35 morreram; a melhor chegou a US$ 33.252); sem perfil no X
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- ? reprovada · nota 45 · sem perfil no X; 10 maiores carteiras têm 55%
-- hurt reprovada · nota 30 · 22 moedas antes (22 em 24 h, 19 morreram; a melhor chegou a US$ 154.714); sem perfil no X
-- ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- ? reprovada · nota 23 · 40 moedas antes (40 em 24 h, 38 morreram; a melhor chegou a US$ 21.745); sem perfil no X
+- Isaac: CRIADOR VENDEU
+- SJ: CRIADOR VENDEU
+- Vexa reprovada · nota 30 · 37 moedas antes (34 em 24 h, 34 morreram; a melhor chegou a US$ 26.157); sem perfil no X
+- ? reprovada · nota 45 · sem perfil no X; 10 maiores carteiras têm 74%
