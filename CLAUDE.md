@@ -87,29 +87,18 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/bold-sagan-dskrsj
 
 **Recent commits:**
+- b43b800f4 3D: objetos modelados no Blender (props3d: cama, mesa, cadeira, bigorna, casas, lojas, cabeco), quinas chanfradas, pecas torneadas e texturas procedurais (madeira, tijolo, pedra, areia, asfalto, pista, tecido, metal, grama, telha, reboco)
+- 3a13116fc 3D: corpo de adolescente (tronco moldado com skinning, braco e perna com musculo), catalogo de expressoes rotulado, camera diretora (arco, dolly, close no evento), particulas (brasas e estalos na forja, barreira do som na corrida, papel picado no estadio)
+- 16081ce5b PADRAO_3D.md: padrao de corpo, rosto, camera e efeitos para os proximos videos
+- fb718914a 3D: fogo em camadas (miolo amarelo, laranja, pontas vermelhas, brasa, labaredas soltas), camera em plano-sequencia 360 graus na retirada das argolas e arco no despejo, rostos com dentes cerrados/rugas/sobrancelhas grossas, boca triste abaixo do bigode
 - 6febefdfa CLAUDE.md (recuperacao de sessao)
-- 7b5c74c93 3D: pele no esqueleto (bracos/pernas continuos com skinning no player), corrida humana correta, forja com ferro derretendo e escorrendo no molde, argolas quebrando o chao, bochechas e sobrancelhas mais expressivas
-- 84acaecff 3D: fim do robo - mola de 2a ordem nas articulacoes, atos espontaneos (olhar, trocar o peso, ombro, braco, cabeca), postura com peso numa perna, gesto na fala, exagero de desenho animado
-- 06edf3d60 3D: boca maior (sorriso/tristeza), torcida em todo o estadio (largada tinha arquibancada vazia)
-- 8e7170f0b 3D: rosto novo (palpebras com inclinacao, piscar pela palpebra, bochecha sobe, riso aberto com dentes, boca de canto, pupila encolhe no susto, cabeca estica ao mudar de emocao, labios variam ao falar); fisica (pe apoiado no chao por cinematica, passada pelo deslocamento sem patinar, torcida sentada no degrau); torcida lotada (2 fileiras por degrau) pulando, batendo palma e acenando sem parar
-
-**In-progress files (9):**
-- ferramenta-shorts/teste3d/ep_pesos3d.py
-- ferramenta-shorts/teste3d/motor3d.py
-- ferramenta-shorts/teste3d/web3d/player.js
-- ferramenta-shorts/teste3d/web3d/render3d.mjs
-- ferramenta-shorts/teste3d/face_sheet.sh
-- ferramenta-shorts/teste3d/face_test.py
-- ferramenta-shorts/teste3d/web3d/data_face/scene.glb
-- ferramenta-shorts/teste3d/web3d/data_face/tracks.bin
-- ferramenta-shorts/teste3d/web3d/data_face/tracks.json
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 11:33:26 UTC
+**Hook generated:** 2026-12-09 13:21:00 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
