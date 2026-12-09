@@ -48,3 +48,9 @@ Pipeline: Blender SO' modela e exporta (`ep_*.py -- export` -> web3d/data); a an
 - **Rosto**: sobrancelha grossa e abaixo da franja (cabelo nao cobre), ganho de sobrancelha 2.0, boca 25% maior. Conferir com `face_test.py` (VT e RF).
 - **Poeira de objeto pequeno caindo**: pequena (size ~0.07), nunca bolas que tapam o personagem.
 - **Audio** (`mix_ep.py`, depois de `audio_story.py`): trilha de verdade por cenario (`musica_lib/competicao.mp3` no estadio, `emocao.mp3` na forja/praia/final) com crossfade e abaixando sob a voz (sidechain); torcida sintetizada (rugido em faixas de vogal, palmas, assobios) com intensidade por quadro; efeitos gravados da `sfx_lib/` (booms, whoosh, ooh/gasp/risada de plateia, trovao, chicote) via `lib(nome, t, ganho)` no cues.py.
+
+## Rodada 6 — FISICA (pedido do Gibson: "corpo torto de lado, acima/dentro do chao, sentado com as pernas na terra")
+- Chao resolvido DEPOIS das molas e da mistura entre acoes (motor3d `contact_low`): o ponto do corpo mais baixo (sola, joelho, canela, coxa, bumbum, costas, peito, cabeca) encosta no piso. Vale de pe, sentado, ajoelhado e deitado (com o giro do corpo). `dz` negativo da acao e' ignorado; so' pulo (`dz > 0` de pe, ou `air`) tira do chao.
+- Piso real: `floor_at` raio para baixo no cenario (ignora personagens e objeto solto < 1,5 m); `at` em funcao (barco, corrida) usa a altura dada -> personagem em barco usa `deck(f)` (ponto do convés com o mesmo balanco do barco), nunca dentro da cabine.
+- Quadril inclina de lado sem levar as pernas (contrapposto nao tomba o corpo).
+- Medidor: `blender -b -P ep_pesos3d.py -- check` (fisica_check.py): pe flutuando/afundando, corpo enterrado, inclinacao > 6 graus, por cena. Antes: 664 inclinados, 180 afundados, 164 enterrados; depois: 13 / 5 / 4 (restos = pulos, deitado, contorno do piso medido errado; conferidos no quadro).
