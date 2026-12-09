@@ -27,6 +27,9 @@ const COMMON_V = `
 #include <skinning_pars_vertex>
 uniform float uWaveH; uniform float frame;
 varying vec3 vN; varying vec3 vV; varying vec3 vO; varying vec3 vON;
+float wvh(vec2 p, float t){ float h = 0.42 * sin(dot(p, vec2(0.9, 0.15)) + t * 0.08) + 0.28 * sin(dot(p, vec2(-0.35, 1.25)) - t * 0.065)
+  + 0.17 * sin(dot(p, vec2(1.7, -0.9)) + t * 0.11 + 1.3) + 0.1 * sin(dot(p, vec2(-2.6, -1.9)) + t * 0.15 + 2.1) + 0.05 * sin(dot(p, vec2(4.1, 2.7)) + t * 0.21);
+  return h + 0.3 * max(h, 0.0) * max(h, 0.0); }
 void main(){
   #include <beginnormal_vertex>
   #include <morphnormal_vertex>
@@ -40,7 +43,7 @@ void main(){
   #endif
   #ifdef WAVE
     vec4 wp = modelMatrix * vec4(transformed, 1.0);
-    transformed.z += uWaveH * (0.6 * sin(wp.x * 0.9 + frame * 0.08) + 0.4 * sin(wp.y * 1.3 - frame * 0.06 + wp.x * 0.3));
+    transformed.z += uWaveH * 0.75 * wvh(wp.xy, frame);
   #endif
   vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
   vN = normalize(normalMatrix * objectNormal); vV = -mv.xyz;
@@ -52,7 +55,10 @@ const TOON_V = `
 #include <shadowmap_pars_vertex>
 #include <skinning_pars_vertex>
 uniform float uWaveH; uniform float frame;
-varying vec3 vN; varying vec3 vV; varying vec3 vO; varying vec3 vON;
+varying vec3 vN; varying vec3 vV; varying vec3 vO; varying vec3 vON; varying float vWH; varying vec3 vWP;
+float wvh(vec2 p, float t){ float h = 0.42 * sin(dot(p, vec2(0.9, 0.15)) + t * 0.08) + 0.28 * sin(dot(p, vec2(-0.35, 1.25)) - t * 0.065)
+  + 0.17 * sin(dot(p, vec2(1.7, -0.9)) + t * 0.11 + 1.3) + 0.1 * sin(dot(p, vec2(-2.6, -1.9)) + t * 0.15 + 2.1) + 0.05 * sin(dot(p, vec2(4.1, 2.7)) + t * 0.21);
+  return h + 0.3 * max(h, 0.0) * max(h, 0.0); }
 void main(){
   #include <beginnormal_vertex>
   #include <morphnormal_vertex>
@@ -64,7 +70,10 @@ void main(){
   #include <skinning_vertex>
   #ifdef WAVE
     vec4 wp0 = modelMatrix * vec4(transformed, 1.0);
-    transformed.z += uWaveH * (0.6 * sin(wp0.x * 0.9 + frame * 0.08) + 0.4 * sin(wp0.y * 1.3 - frame * 0.06 + wp0.x * 0.3));
+    float h0 = wvh(wp0.xy, frame); float A = uWaveH * 0.75; transformed.z += A * h0;
+    float hx = (wvh(wp0.xy + vec2(0.2, 0.0), frame) - h0) * 5.0 * A, hy = (wvh(wp0.xy + vec2(0.0, 0.2), frame) - h0) * 5.0 * A;
+    transformedNormal = normalize((viewMatrix * vec4(normalize(vec3(-hx, -hy, 1.0)), 0.0)).xyz);   // luz acompanha a onda
+    vWH = h0; vWP = wp0.xyz;
   #endif
   #include <worldpos_vertex>
   #include <shadowmap_vertex>
@@ -91,7 +100,10 @@ uniform vec3 sunDirV; uniform float sunE; uniform vec3 sunCol; uniform float amb
 uniform vec3 plPos[2]; uniform vec3 plCol[2]; uniform float plE[2];
 varying vec3 vN; varying vec3 vV;
 ${GRADE_F}
-uniform float uTex; varying vec3 vO; varying vec3 vON;
+uniform float uTex; varying vec3 vO; varying vec3 vON; varying float vWH; varying vec3 vWP;
+#ifdef WAVE
+uniform float uWaveH; uniform float frame;
+#endif
 
 float th(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float tn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -168,6 +180,11 @@ void main(){
     if (uRim > 0.5) { float f; f = 1.0 - pow(abs(dot(n, normalize(vV))), 0.36); if (f >= 0.72) c += vec3(0.09, 0.09, 0.11); }
   }
   if (uTex > 0.5) c *= texMul(uTex, vO, normalize(vON));
+  #ifdef WAVE   // espuma nas cristas (mais no temporal) + reflexo quebrado
+    float fo = smoothstep(0.6, 0.95, vWH + 0.45 * (fbm(vWP.xy * 0.9 + vec2(frame * 0.012, -frame * 0.009)) - 0.5)) * clamp(uWaveH * 2.2, 0.0, 1.0);
+    float st = smoothstep(0.62, 0.7, fbm(vWP.xy * 2.3 + vec2(frame * 0.02, 0.0))) * 0.12;
+    c = mix(c, vec3(0.88, 0.93, 0.97), clamp(fo + st * (0.4 + uWaveH), 0.0, 0.92));
+  #endif
   gl_FragColor = vec4(grade(c * uEmit), uA);
 }`;
 const OUT_F = `uniform vec3 uBase; uniform float uA; ${GRADE_F}

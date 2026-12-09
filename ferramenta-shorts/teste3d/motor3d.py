@@ -280,12 +280,32 @@ def vis(obj, pairs):
 # ------------------------------------------------------------------ personagem
 CAMPOS = lambda f: (0, -10, 1)
 CUTS = set()   # quadros de corte (o episodio preenche): transicao suave nunca atravessa corte
-BLEND_N = 12   # quadros de mistura entre uma acao e a seguinte
+BLEND_N = 16   # quadros de mistura entre uma acao e a seguinte
+# acao sobreposta: na troca de pose o quadril sai primeiro, o tronco vem atras, depois ombro, cotovelo, mao e cabeca (nada muda tudo junto = robo)
+BLEND_DELAY = {'hips': 0, 'hipL': 0, 'hipR': 0, 'knL': 1, 'knR': 1, 'anL': 2, 'anR': 2, 'spine': 2, 'shL': 4, 'shR': 4,
+               'neck': 4, 'elL': 6, 'elR': 6, 'head': 6, 'wrL': 8, 'wrR': 8}
+def joint_limits(j, v):
+    """limites do corpo: braco nao entra no tronco, joelho/cotovelo nao dobram ao contrario, pescoco e cabeca nao viram demais"""
+    x, y, z = v; c = lambda a, lo, hi: max(lo, min(hi, a))
+    if j == 'spine': return (c(x, -0.5, 1.15), c(y, -0.35, 0.35), c(z, -0.8, 0.8))
+    if j == 'neck': return (c(x, -0.45, 0.5), c(y, -0.25, 0.25), c(z, -0.6, 0.6))
+    if j == 'head': return (c(x, -0.6, 0.55), c(y, -0.35, 0.35), c(z, -1.0, 1.0))
+    if j in ('shL', 'shR'):
+        X = 1 if j[-1] == 'L' else -1; inmax = 0.06 + 0.9 * min(1.0, max(0.0, -x) / 1.2)   # braco caido nao cruza o corpo
+        y = min(y, inmax) if X > 0 else max(y, -inmax); return (c(x, -3.1, 1.3), c(y, -2.9, 2.9), z)
+    if j in ('elL', 'elR'): return (c(x, -2.6, 0.05), y, z)
+    if j in ('knL', 'knR'): return (c(x, -0.02, 2.6), y, z)
+    if j in ('hipL', 'hipR'):
+        X = 1 if j[-1] == 'L' else -1; y = min(y, 0.12) if X > 0 else max(y, -0.12)   # perna nao cruza a outra
+        return (c(x, -2.3, 0.75), y, z)
+    if j in ('wrL', 'wrR'): return (c(x, -1.3, 1.3), c(y, -0.8, 0.8), z)
+    return v
 LAG = {'hips': 0.85, 'spine': 0.7, 'neck': 0.6, 'head': 0.5, 'shL': 0.7, 'shR': 0.7, 'elL': 0.5, 'elR': 0.5, 'wrL': 0.4, 'wrR': 0.4,
        'hipL': 0.9, 'hipR': 0.9, 'knL': 0.8, 'knR': 0.8, 'anL': 0.6, 'anR': 0.6}
 SPRING = {  # frequencia (Hz), amortecimento, resposta inicial -> cada parte do corpo tem seu peso
     'hips': (2.6, 0.8, 0.0), 'spine': (2.2, 0.7, 0.0), 'neck': (2.4, 0.62, 0.3), 'head': (2.3, 0.55, 0.4),
-    'shL': (1.9, 0.6, 0.0), 'shR': (1.9, 0.6, 0.0), 'elL': (2.1, 0.52, 0.0), 'elR': (2.1, 0.52, 0.0), 'wrL': (2.4, 0.45, 0.0), 'wrR': (2.4, 0.45, 0.0)}
+    'shL': (1.9, 0.6, 0.0), 'shR': (1.9, 0.6, 0.0), 'elL': (2.1, 0.52, 0.0), 'elR': (2.1, 0.52, 0.0), 'wrL': (2.4, 0.45, 0.0), 'wrR': (2.4, 0.45, 0.0),
+    'hipL': (3.2, 0.85, 0.0), 'hipR': (3.2, 0.85, 0.0), 'knL': (3.4, 0.85, 0.0), 'knR': (3.4, 0.85, 0.0)}   # pernas: mola firme (peso), sem tremer
 JOINTS = ['hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR', 'hipL', 'knL', 'anL', 'hipR', 'knR', 'anR']
 
 EXP = {  # brow tilt, brow h, eye open, pupil z, smile, frown, open, o
@@ -600,10 +620,12 @@ class Ator:
             w = 0.0
             if BL:
                 w = 1 - ss(BL['f0'], BL['f0'] + BLEND_N, f)
-                if w <= 0: BL = None
+                if f > BL['f0'] + BLEND_N + 8: BL = None; w = 0.0
             for j in JOINTS:
                 cur = raw[j]
-                if w: cur = tuple(cur[i] + BL['j'][j][i] * w for i in range(3))
+                if BL:
+                    wj = 1 - ss(BL['f0'] + BLEND_DELAY[j], BL['f0'] + BLEND_DELAY[j] + BLEND_N, f)
+                    if wj > 0: cur = tuple(cur[i] + BL['j'][j][i] * wj for i in range(3))
                 sp = SPR.get(j)
                 if j in SPRING and d.get('lag', True) and contig and sp is not None:   # mola de 2a ordem: acelera, passa um pouco e assenta
                     fq, zz, rr = SPRING[j]
@@ -616,7 +638,7 @@ class Ator:
                     SPR[j] = (y, yd, cur); cur = tuple(y)
                 else:
                     SPR[j] = (list(cur), [0.0, 0.0, 0.0], cur)
-                R[j].append(cur)
+                R[j].append(joint_limits(j, cur))
             if w:
                 rl = tuple(rl[i] + BL['rl'][i] * w for i in range(3)); rzz += BL['rz'] * w; rxx += BL['rx'] * w; ryy += BL['ry'] * w
                 ev = tuple(a + b_ * w for a, b_ in zip(ev, BL['ev']))
@@ -1034,9 +1056,14 @@ def A_fork(g, f, d):   # tenta levantar o garfo e nao consegue
 def A_sit(g, f, d):
     p = idle(base(), f, 0.5); p['hipL'][0] = p['hipR'][0] = -1.5; p['knL'][0] = p['knR'][0] = 1.5; p['dz'] = -0.42
     p['shL'][0] = p['shR'][0] = -0.3; p['elL'][0] = p['elR'][0] = -0.7; return p
-def A_sit_ground(g, f, d):
-    p = idle(base(), f, 0.5); p['hipL'][0] = p['hipR'][0] = -1.45; p['knL'][0] = p['knR'][0] = 0.25; p['dz'] = -0.82
-    p['spine'][0] = -0.15; p['shL'][0] = p['shR'][0] = 0.5; p['elL'][0] = p['elR'][0] = -0.2; return p
+def A_sit_ground(g, f, d):   # sentado no chao: bumbum no chao, joelhos um pouco dobrados, pes para fora, maos apoiadas atras
+    p = idle(base(), f, 0.5); p['spine'][0] = -0.12
+    for s_, X in (('L', 1), ('R', -1)):
+        p['hip' + s_][0] = -1.35; p['hip' + s_][1] = -0.1 * X; p['kn' + s_][0] = 0.55; p['an' + s_][0] = 0.25
+    lz = contact_low(p)
+    for s_, X in (('L', 1), ('R', -1)):
+        p['sh' + s_][0] = 0.45; p['el' + s_][0] = -0.15; ik_arm(p, s_, Vector((0.27 * X, 0.3, lz + 0.03)), iters=25)
+    return p
 def A_prone(g, f, d):   # deitado de brucos, bracos abertos pesados
     p = base(); p['rx'] = math.pi / 2; p['dz'] = 0.2
     p['shL'][1] = -1.2; p['shR'][1] = 1.2; p['shL'][0] = p['shR'][0] = 0.0; p['elL'][0] = p['elR'][0] = -0.1
@@ -1124,9 +1151,12 @@ def A_lift_fail(g, f, d):   # rafa agachado puxando a argola do chao: agacha com
         th = -0.8; kn = 1.45
         p['hip' + s_][0] = th - a; p['hip' + s_][1] = 0.12 * X; p['kn' + s_][0] = kn; p['an' + s_][0] = -(th + kn)
         p['sh' + s_][0] = -0.62 + t; p['sh' + s_][1] = -0.12 * X; p['el' + s_][0] = -0.1
-    fall = ss(d.get('fall', 999), d.get('fall', 999) + 8, g)
-    if fall > 0:
-        q = A_sit_ground(g, f, d); q['spine'][0] = -0.35; q['shL'][0] = q['shR'][0] = 0.4; q['head'][0] = -0.2; return mixp(p, q, fall)
+    if d.get('grab') is not None:   # as duas maos na argola do chao (cinematica do braco ate a argola de verdade)
+        lz = contact_low(p); gy = d['grab']
+        for s_, X in (('L', 1), ('R', -1)): ik_arm(p, s_, Vector((0.1 * X, gy, lz + 0.07 + 0.01 * t)), iters=30)
+    fall = ss(d.get('fall', 999), d.get('fall', 999) + 10, g)
+    if fall > 0:   # solta a argola e cai sentado PARA TRAS (pernas abertas, a argola fica entre os pes)
+        q = A_sit_ground(g, f, d); q['head'][0] = -0.15; q['dy'] = 0.6; out = mixp(p, q, fall); return out
     return p
 def A_throw(g, f, d):   # arremesso de beisebol
     rel = d.get('rel', 25); wind = ss(0, rel - 6, g); thr = ss(rel - 6, rel + 2, g)

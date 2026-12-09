@@ -191,7 +191,7 @@ SAND = toon('sand', '#e8cf98', shade=0.7, tex='sand'); SEA = toon('sea', '#2b6f9
 plane(-60, 60, HY - 30, HY + 8, 0, SAND)
 for i in range(40):
     make('sphere', (random.uniform(-40, 40), HY + random.uniform(-25, 6), 0), (random.uniform(0.3, 1.2), random.uniform(0.3, 1.2), 0.06), mat=toon('sand2', '#d9bd85', shade=0.7, tex='sand'), segs=10)
-sea = make('grid:110', (0, HY + 48, -0.1), (70, 42, 1), mat=SEA, name='sea', smooth=True)
+sea = make('grid:200', (0, HY + 48, -0.1), (70, 42, 1), mat=SEA, name='sea', smooth=True)
 wv = sea.modifiers.new('wave', 'WAVE'); wv.height = 0.18; wv.width = 3.5; wv.speed = 0.08; wv.narrowness = 1.2
 wv2 = sea.modifiers.new('wave2', 'WAVE'); wv2.height = 0.1; wv2.width = 2.2; wv2.speed = 0.06; wv2.start_position_x = 30; wv2.start_position_y = 12
 FOAM = toon('foam', '#f2f8ff', shade=0.85)
@@ -276,11 +276,11 @@ for X in (-0.5, 0.5):
     make('cone', (EX + X, 0, 2.85), (0.13, 0.13, 0.15), rot=(math.pi, 0, 0), mat=RED, ol=0.01, parent=a, segs=12)
     ARROWS.append(a)
 LOADW = make('cube', (EX, 0, 2.38), (0.55, 0.3, 0.12), mat=IRON, ol=0.015, smooth=False, name='loadw')
-T_CARGA = text3d('CARGA', (EX, -0.3, 3.9), 0.32, '#ffd23a')
-T_DENSO = text3d('MAIS DENSO', (EX, -0.3, 0.25), 0.3, '#7ee08a')
+T_CARGA = text3d('CARGA', (EX, -0.3, 3.5), 0.32, '#ffd23a')
+T_DENSO = text3d('MAIS DENSO', (EX, -0.3, 0.42), 0.28, '#7ee08a')
 # beisebol: bracos (ossos) comparados
 BONE_T = bone('boneT', (EX + 8.0, 0, 1.4), 0.9, rot=(0, 0, 0)); BONE_N = bone('boneN', (EX + 6.9, 0, 1.4), 0.9)
-T_ARR = text3d('ARREMESSO', (EX + 8.0, -0.3, 2.3), 0.16, '#ffd23a'); T_OUT = text3d('OUTRO', (EX + 6.9, -0.3, 2.3), 0.16, '#ffffff')
+T_ARR = text3d('ARREMESSO', (EX + 8.15, -0.3, 2.25), 0.22, '#ffd23a'); T_OUT = text3d('OUTRO', (EX + 6.75, -0.3, 2.25), 0.22, '#ffffff')
 BALL = make('sphere', (0, 0, 0), (0.06, 0.06, 0.06), mat=toon('ball', '#ffffff', shade=0.8), ol=0.006, segs=14, name='ball')
 # mola (sobrecarga)
 def spring_obj():
@@ -297,15 +297,18 @@ EB = (EX + 16, 0, 0)
 make('cylcap', (EB[0], 0, 0.6), (0.35, 0.35, 0.6), mat=IRON, ol=0.02, segs=20)
 make('cylcap', (EB[0], 0, 1.25), (0.5, 0.5, 0.08), mat=IRON, ol=0.02, segs=20)
 ETURNS = [make('torus:0.2', (EB[0], 0, 0.35 + 0.22 * k), (0.4, 0.4, 0.4), mat=ROPE_M, ol=0.01, segs=28, name='eturn%d' % k) for k in range(3)]
-T_10T = text3d('10 TONELADAS', (EB[0] + 2.0, -0.3, 1.0), 0.24, '#ff6b5b'); T_100 = text3d('= 100 KG', (EB[0] - 1.6, -0.3, 2.1), 0.26, '#7ee08a')
+T_10T = text3d('10 TONELADAS', (EB[0] + 1.45, -0.5, 1.05), 0.2, '#ff6b5b'); T_100 = text3d('= 100 KG', (EB[0] - 1.6, -0.3, 2.1), 0.26, '#7ee08a')
 T_X = [text3d(s, (EB[0], -0.6, 1.7), 0.32, '#ffd23a') for s in ('1 VOLTA', '2 VOLTAS', '3 VOLTAS')]
 
 # ================================================================== ropes (cilindros orientados por frame)
 def rope_obj(name, r=0.03):
     o = make('cylcap', (0, 0, 0), (r, r, 0.5), mat=ROPE_M, ol=0.006, segs=8, name=name)
     o.data.transform(M.Matrix.Translation((0, 0, 0.5))); return o
-ROPE1 = rope_obj('rope1'); ROPE2 = rope_obj('rope2'); EROPE1 = rope_obj('erope1', 0.05); EROPE2 = rope_obj('erope2', 0.05)
-ROPES = {o.name: [] for o in (ROPE1, ROPE2, EROPE1, EROPE2)}
+NRS = 12   # corda = corrente de 12 pedacos: faz curva, apoia e desvia (nunca reta atravessando objeto)
+def rope_chain(name, r=0.03):
+    return [rope_obj('%s_%02d' % (name, k), r) for k in range(NRS)]
+ROPE1 = rope_chain('rope1'); ROPE2 = rope_chain('rope2'); EROPE1 = rope_chain('erope1', 0.05); EROPE2 = rope_chain('erope2', 0.05)
+ROPES = {id(c): [] for c in (ROPE1, ROPE2, EROPE1, EROPE2)}
 
 # ================================================================== efeitos
 fx = FX()
@@ -401,16 +404,16 @@ VT.seg(a0, a1, M.A_run, at=run14, rz=deg(90), expr='strain', per=18, amp=0.55, l
 RF.seg(a0, a1, M.A_cross, at=(21.5, 1.6, 0), expr='grin', face=lambda f: rootp(VT, f), tocam=0.35)
 # --- b15: chega cansado, Rafa ri apontando
 b = 15; a0, a1 = F[b]
-VT.seg(a0, a1, lambda g, f, d: M.mixp(M.A_run(g, f, d), M.A_tired(g, f, d), ss(22, 38, g)), at=lambda f: (lerp(16.0, 20.6, ss(F[15][0], F[15][0] + 30, f)), -0.6, 0), rz=deg(90), expr='panting', per=18, amp=0.55, lean=0.2)
-RF.seg(a0, a1, M.A_laugh_point, at=(22.3, 0.6, 0), expr='laugh', dirp=-1, face=(20.6, -0.6), tocam=0.4)
+VT.seg(a0, a1, lambda g, f, d: M.mixp(M.A_run(g, f, d), M.A_tired(g, f, d), ss(22, 38, g)), at=lambda f: (lerp(16.0, 20.39, ss(F[15][0], F[15][0] + 30, f)), lerp(-0.6, -0.24, ss(F[15][0], F[15][0] + 30, f)), 0), rz=deg(90), expr='panting', per=18, amp=0.55, lean=0.2)
+RF.seg(a0, a1, M.A_laugh_point, at=(22.3, 0.6, 0), expr='laugh', dirp=-1, face=(20.39, -0.24), tocam=0.4)
 # --- b16: Rafa puxa a manga e ve a argola
 b = 16; a0, a1 = F[b]; PULL16 = WT('puxou', 16)
-VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), face=(21.1, 0.35), tocam=0.55, expr=[(0, 'worried')], side='L', yaw=0.0)
-RF.seg(a0, a1, M.A_grab_wrist, at=(21.1, 0.35, 0), face=(20.6, -0.6), tocam=0.3, expr=[(0, 'serious'), (PULL16 - a0 + 10, 'listen')], look=(0.0, -0.01))
+VT.seg(a0, a1, M.A_hold_out, at=(20.39, -0.24, 0), face=(21.31, -0.66), tocam=0.55, expr=[(0, 'worried')], side='L', yaw=0.0)
+RF.seg(a0, a1, M.A_grab_wrist, at=(21.31, -0.66, 0), face=(20.39, -0.24), tocam=0.3, expr=[(0, 'serious'), (PULL16 - a0 + 10, 'listen')], look=(0.0, -0.01))
 # --- b17: tenta arrancar, nao levanta o braco
 b = 17; a0, a1 = F[b]
-VT.seg(a0, a1, M.A_hold_out, at=(20.6, -0.6, 0), face=(21.1, 0.35), tocam=0.55, expr='smug', side='L')
-RF.seg(a0, a1, M.A_grab_wrist, at=(21.1, 0.35, 0), face=(20.6, -0.6), tocam=0.3, expr=[(0, 'strain'), (50, 'shocked')], tug=1)
+VT.seg(a0, a1, M.A_hold_out, at=(20.39, -0.24, 0), face=(21.31, -0.66), tocam=0.55, expr='smug', side='L')
+RF.seg(a0, a1, M.A_grab_wrist, at=(21.31, -0.66, 0), face=(20.39, -0.24), tocam=0.3, expr=[(0, 'strain'), (50, 'shocked')], tug=1)
 # --- b18..b23 praia a noite
 b = 18; a0, a1 = F[b]
 VB.seg(a0, a1, M.A_take_ring, at=(-2, HY + 2, 0), rz=deg(10), expr='worried')
@@ -436,12 +439,41 @@ def boatpos(f):
     if f < F[37][1]:   # a deriva para as pedras, amarrado a partir de b35
         t = ss(F[30][0], F[36][1], f); return (lerp(PX + 1.0, ROCKS[0] - 4.3, t), lerp(HY + 30.5, ROCKS[1] - 3.2, t), 0.1)
     return (ROCKS[0] - 4.6, ROCKS[1] - 3.6, 0.1)
-def deck(f, q=(0.0, -1.15, 0.68)):
-    """ponto do convés do barco no quadro f (mesmo balanco das chaves do barco): a avo fica EM CIMA do convés, na frente da cabine"""
-    p = boatpos(f); storm = 1.0 if (B0(25) <= f < B1(39)) else 0.3
-    R = M.Euler((0.08 * storm * math.sin(f / 11.0), 0, math.radians(-15) if f >= B0(30) else 0.0)).to_matrix()
-    return Vector((p[0], p[1], p[2] + 0.12 * storm * math.sin(f / 9.0))) + R @ Vector(q)
-AV.seg(a0, a1, M.A_idle, at=deck, rz=deg(150), expr='serious')
+STORMB = {25, 26, 30, 35, 36, 37, 39}   # cenas de temporal (mar alto)
+def wave_amp(f):
+    b = max((bb for bb in BT if B0(bb) <= f), default=0); return 0.75 * (0.65 if b in STORMB else 0.16)
+def wvh(x, y, t):   # MESMA onda do mar desenhado (player.js wvh): o barco sobe e desce na onda de verdade
+    h = (0.42 * math.sin(0.9 * x + 0.15 * y + t * 0.08) + 0.28 * math.sin(-0.35 * x + 1.25 * y - t * 0.065) + 0.17 * math.sin(1.7 * x - 0.9 * y + t * 0.11 + 1.3)
+         + 0.1 * math.sin(-2.6 * x - 1.9 * y + t * 0.15 + 2.1) + 0.05 * math.sin(4.1 * x + 2.7 * y + t * 0.21))
+    return h + 0.3 * max(h, 0.0) ** 2
+_BTF = {}
+def boat_tf(f):
+    """posicao e giro do barco no quadro f: flutua na onda (altura media do casco), arfa (proa/popa) e joga (bordo a bordo)"""
+    if f in _BTF: return _BTF[f]
+    p = boatpos(f); A = wave_amp(f); yaw = math.radians(-15) if f >= B0(30) else 0.0
+    Rz = M.Euler((0, 0, yaw)).to_matrix(); pt = lambda lx, ly: Vector(p) + Rz @ Vector((lx, ly, 0))
+    hb = [A * wvh(q.x, q.y, f) for q in (pt(0, -2.4), pt(0, 2.4), pt(-0.9, 0), pt(0.9, 0), pt(0, 0))]
+    heave = 0.85 * (0.4 * hb[4] + 0.15 * sum(hb[:4]))
+    pitch = math.atan2(hb[0] - hb[1], 4.8) * 0.8; roll = math.atan2(hb[3] - hb[2], 1.8) * 0.7
+    R = M.Euler((-pitch, roll, yaw)).to_matrix(); loc = Vector((p[0], p[1], p[2] + heave))
+    _BTF[f] = (loc, R, pitch, roll); return _BTF[f]
+def deck(f, q=(0.15, -0.95, 0.68)):
+    """ponto do convés do barco no quadro f (mesmo balanco do barco): a avo fica EM CIMA do convés, perto do mastro"""
+    loc, R, _, _ = boat_tf(f); return loc + R @ Vector(q)
+def on_boat(act, hand='R'):
+    """avo no barco: segura no mastro com uma mao e equilibra o corpo contra o balanco (o barco joga, ela compensa)"""
+    def A(g, f, d):
+        p = act(g, f, d); loc, R, pitch, roll = boat_tf(f)
+        p['hips'][1] -= 0.5 * roll; p['spine'][1] -= 0.4 * roll; p['head'][1] -= 0.3 * roll; p['hips'][0] += 0.3 * pitch; p['spine'][0] += 0.25 * pitch
+        p['knL'][0] += 0.15 + 0.6 * max(0.0, roll); p['knR'][0] += 0.15 + 0.6 * max(0.0, -roll)   # joelhos soltos, amortecem
+        rzz = d['rz'](f) if callable(d['rz']) else d['rz']
+        mast = deck(f, (0.0, -0.6, 1.45 + 0.05 * math.sin(f / 7.0))) - deck(f)
+        tg = M.Euler((0, 0, -rzz)).to_matrix() @ mast
+        q = {k: list(v) for k, v in p.items() if isinstance(v, list)}; M.ik_arm(q, hand, tg, iters=30)
+        for j in ('sh' + hand, 'el' + hand): p[j] = q[j]
+        return p
+    A.__name__ = 'boat_' + getattr(act, '__name__', 'act'); return A
+AV.seg(a0, a1, on_boat(M.A_idle), at=deck, rz=deg(150), expr='serious')
 VB.seg(a0, a1, M.A_idle, at=(PX - 0.3, HY + 18, 1.28), rz=deg(10), expr='worried', look=(0, 0.01))
 # --- b27: dia da prova
 b = 27; a0, a1 = F[b]; GO27 = WT('corre', 27)
@@ -459,7 +491,7 @@ VT.seg(a0, a1, M.A_listen, at=(21.0, -0.8, 0), rz=deg(70), expr='listen', dir=1,
 RF.seg(a0, a1, M.A_listen, at=(23.0, 1.0, 0), rz=deg(160), expr='listen', dir=-1)
 # --- b30: avo no barco a deriva
 b = 30; a0, a1 = F[b]
-AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
+AV.seg(a0, a1, on_boat(M.A_shocked), at=deck, rz=deg(190), expr='scared')
 # --- b31: tira as quatro argolas
 b = 31; a0, a1 = F[b]
 R1, R2, R3, R4 = WT('primeira', 31), WT('segunda', 31), WT('terceira', 31), WT('quarta', 31)
@@ -519,22 +551,22 @@ b = 35; a0, a1 = F[b]; GRAB = WT('agarra', 35)
 def run35(f): return (PX - 0.3, lerp(HY + 12, HY + 24.4, ss(F[35][0], GRAB - 4, f)), 1.28)
 VT.seg(a0, GRAB - 4, M.A_run, at=run35, rz=deg(180), expr='grit', per=9, amp=1.1, lean=0.45)
 VT.seg(GRAB - 4, a1, M.A_pull_rope, at=(PX - 0.3, HY + 24.4, 1.28), rz=deg(150), expr='grit')
-AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
+AV.seg(a0, a1, on_boat(M.A_shocked), at=deck, rz=deg(190), expr='scared')
 # --- b36: dez toneladas puxando
 b = 36; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_pull_rope, at=lambda f: (PX - 0.3 + 0.0, lerp(HY + 24.4, HY + 25.6, ss(F[36][0], F[36][1], f)), 1.28), rz=deg(150), expr='strain')
-AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
+AV.seg(a0, a1, on_boat(M.A_shocked), at=deck, rz=deg(190), expr='scared')
 # --- b37: tres voltas no cabeco
 b = 37; a0, a1 = F[b]; WR = [B0(37) + 14 + 24 * k for k in range(3)]
 VT.seg(a0, a1, M.A_wrap, at=(BOL[0] - 0.75, BOL[1] - 0.2, 1.28), rz=deg(-80), expr='grit')
-AV.seg(a0, a1, M.A_shocked, at=deck, rz=deg(190), expr='scared')
+AV.seg(a0, a1, on_boat(M.A_shocked), at=deck, rz=deg(190), expr='scared')
 # --- b38 explica: o heroi segura facil
 b = 38; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_hold_out, at=(EB[0] - 1.7, 0.0, 0), rz=deg(70), expr='smug', side='R', yaw=0.0)
 # --- b39: barco para a um metro
 b = 39; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_pull_rope, at=(BOL[0] - 0.75, BOL[1] - 0.7, 1.28), rz=deg(170), expr=[(0, 'strain'), (25, 'happy')])
-AV.seg(a0, a1, M.A_idle, at=deck, rz=deg(190), expr=[(0, 'scared'), (30, 'happy')])
+AV.seg(a0, a1, on_boat(M.A_idle), at=deck, rz=deg(190), expr=[(0, 'scared'), (30, 'happy')])
 # --- b40: avo olha os pulsos vazios e sorri
 b = 40; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_show_wrists, at=(PX - 0.2, HY + 20.0, 1.28), rz=deg(-30), expr=[(0, 'happy')])
@@ -542,7 +574,7 @@ AV.seg(a0, a1, M.A_hand_shoulder, at=(PX + 0.55, HY + 21.2, 1.28), rz=deg(150), 
        flap=lambda g: 0.45 * abs(math.sin(g / 3.0)) * ss(50, 56, g) * (1 - ss(100, 108, g)), look=(0, -0.012))
 # --- b41: Rafa tenta levantar a argola e cai sentado
 b = 41; a0, a1 = F[b]; FALL41 = WT('consegue', 41) - a0
-RF.seg(a0, a1, M.A_lift_fail, at=(21.0, -0.35, 0), rz=deg(0), expr=[(0, 'strain'), (FALL41, 'shocked')], fall=FALL41)
+RF.seg(a0, a1, M.A_lift_fail, at=(20.09, -0.52, 0), rz=deg(0), expr=[(0, 'strain'), (FALL41, 'shocked')], fall=FALL41, grab=-0.43)   # argola wR pousou em (20.09, -0.95)
 # --- b42: final no pier, olhando para a camera
 b = 42; a0, a1 = F[b]
 VT.seg(a0, a1, M.A_idle, at=(PX - 0.4, HY + 18.0, 1.28), face='cam', off=-10, expr=[(0, 'neutral'), (40, 'smug')], look=(0, 0))
@@ -588,13 +620,13 @@ CAMS[7] = mv((FX0 - 0.4, -3.4, 1.0), (FX0 - 0.1, -0.4, 0.75), (FX0 - 0.2, -3.0, 
 CAMS[8] = mv((FX0 - 2.3, -3.0, 1.25), (FX0 - 2.9, -0.3, 0.7), (FX0 - 2.4, -2.6, 1.15), (FX0 - 2.7, -0.4, 0.72), 24, 28)
 CAMS[9] = mv((FX0 + 0.6, -2.95, 2.05), (FX0 + 3.7, -0.8, 0.9), (FX0 + 1.6, -2.95, 1.65), (FX0 + 3.4, -1.4, 0.7), 15, 21)   # abre no quarto (janela, criado-mudo, prateleira) e chega no menino
 CAMS[10] = mv((FX0 + 0.7, -2.1, 0.95), (FX0 - 1.2, 0.25, 0.7), (FX0 + 0.5, -1.7, 0.9), (FX0 - 1.2, 0.25, 0.68), 24, 28)   # de lado: o fogareiro/cadinho nao tapa o menino
-CAMS[11] = mv((EX + 0.6, -5.2, 2.0), (EX, 0, 1.9), (EX - 0.3, -4.6, 2.0), (EX, 0, 1.9), 30, 30)
-CAMS[12] = mv((EX + 6.2, -7.2, 1.5), (EX + 6.4, 0, 1.3), (EX + 6.8, -7.0, 1.6), (EX + 6.8, 0, 1.4), 24, 24)
+CAMS[11] = mv((EX + 0.6, -6.6, 2.0), (EX, 0, 1.95), (EX - 0.3, -6.0, 2.0), (EX, 0, 1.95), 30, 30)
+CAMS[12] = mv((EX + 6.3, -5.4, 1.45), (EX + 6.6, 0, 1.35), (EX + 6.9, -5.0, 1.55), (EX + 6.9, 0, 1.4), 26, 26)
 CAMS[13] = mv((FX0 - 0.6, -4.2, 0.9), (FX0 - 1.0, -1.3, 0.5), (FX0 - 0.3, -4.0, 1.0), (FX0 - 0.9, -1.3, 0.55), 24, 24)
 CAMS[14] = follow(VT, (4.2, -4.0, 1.0), (0.6, 0.2, 0.85), 24)
 CAMS[15] = mv((19.6, -4.0, 1.1), (21.2, 0.0, 0.95), (19.9, -3.7, 1.1), (21.4, 0.0, 0.95), 24, 26)
-CAMS[16] = mv((19.4, -3.4, 1.25), (20.9, -0.1, 0.95), (19.7, -2.9, 1.2), (20.9, -0.1, 0.95), 26, 32)
-CAMS[17] = mv((19.6, -3.2, 1.0), (20.9, -0.1, 0.95), (19.3, -3.4, 0.9), (20.9, -0.1, 0.95), 28, 28)
+CAMS[16] = mv((19.6, -3.6, 1.25), (20.85, -0.45, 0.95), (19.9, -3.1, 1.2), (20.85, -0.45, 0.95), 30, 34)
+CAMS[17] = mv((19.8, -3.4, 1.0), (20.85, -0.45, 0.95), (19.5, -3.6, 0.9), (20.85, -0.45, 0.95), 30, 30)
 CAMS[18] = mv((-2.4, HY - 1.4, 1.0), (-2, HY + 2, 0.8), (-2.2, HY - 0.8, 0.95), (-2, HY + 2, 0.85), 30, 36)
 CAMS[19] = mv((-1.2, HY - 0.2, 1.5), (-2, HY + 2, 1.35), (-1.3, HY - 0.1, 1.5), (-2, HY + 2, 1.4), 30, 32)
 CAMS[20] = mv((-2.8, HY - 2.2, 0.35), (-2, HY + 2, 1.6), (-2.9, HY - 2.5, 0.35), (-2, HY + 2, 2.6), 24, 22)
@@ -609,9 +641,9 @@ CAMS[28] = mv((19.0, -4.4, 0.9), (23.4, 3.0, 2.0), (19.6, -4.8, 0.9), (24.0, 6.0
 CAMS[29] = mv((21.6, -5.5, 1.3), (22.2, 0.2, 1.1), (21.7, -5.7, 1.3), (22.2, 0.2, 1.1), 22, 22)
 CAMS[30] = lambda g, f, n: (tuple(Vector(boatpos(f)) + Vector((-6.5, -5.5, 3.0))), tuple(Vector(boatpos(f)) + Vector((2.0, 2.0, 0.8))), 26)
 def orbit31(g, f, n):
-    """plano-sequencia: a camera da' uma volta inteira (360 graus) em volta dele enquanto as argolas caem e o chao racha"""
+    """plano-sequencia: a camera passeia pela frente dele (de um lado ao outro) enquanto as argolas caem e o chao racha"""
     O0, O1 = B0(31), B1(32); u = (f - O0) / (O1 - O0); hx, hy = 21.0, -0.8
-    a = -math.pi / 2 - 0.45 + 2 * math.pi * (0.45 * u + 0.55 * ss(0, 1, u))
+    a = -1.92 + lerp(-1.15, 1.15, 0.35 * u + 0.65 * ss(0, 1, u))   # meia volta PELA FRENTE: sempre ve o rosto, as maos e a argola (nunca de costas)
     low = ss(R3 - 16, R3 - 4, f) * (1 - ss(CRK - 8, CRK - 2, f))   # desce no agachamento (argolas do tornozelo)
     imp = ss(CRK - 6, CRK, f)                                    # no impacto: rente ao chao, ve a rachadura
     R = 3.4 + 0.5 * imp; h = lerp(lerp(1.2, 0.7, low), lerp(0.45, 1.6, ss(CRK + 4, O1, f)), imp)
@@ -638,7 +670,7 @@ CAMS[37] = mv((BOL[0] - 2.8, BOL[1] - 2.8, 2.4), (BOL[0] - 0.3, BOL[1] - 0.1, 1.
 CAMS[38] = mv((EB[0] + 0.3, -7.2, 1.5), (EB[0] + 0.2, 0, 1.1), (EB[0] + 0.1, -6.8, 1.5), (EB[0] + 0.1, 0, 1.1), 20, 20)
 CAMS[39] = mv((PX + 3.0, HY + 25.0, 4.5), (ROCKS[0] - 2.0, ROCKS[1] - 1.8, 0.5), (PX + 4.0, HY + 26.0, 4.0), (ROCKS[0] - 2.2, ROCKS[1] - 2.0, 0.5), 30, 34)
 CAMS[40] = mv((PX - 1.2, HY + 18.2, 1.8 + 1.28), (PX + 0.2, HY + 20.6, 1.1 + 1.28), (PX - 0.9, HY + 18.6, 1.7 + 1.28), (PX + 0.2, HY + 20.6, 1.2 + 1.28), 30, 34)
-CAMS[41] = mv((20.2, -3.8, 1.1), (21.0, -0.7, 0.55), (20.3, -3.4, 1.0), (21.0, -0.7, 0.5), 24, 26)
+CAMS[41] = mv((19.1, -3.6, 1.1), (20.1, -0.75, 0.5), (19.3, -3.2, 1.0), (20.1, -0.6, 0.45), 24, 26)
 CAMS[42] = mv((PX + 0.2, HY + 14.8, 1.5 + 1.28), (PX + 0.05, HY + 18.2, 1.0 + 1.28), (PX + 0.1, HY + 15.6, 1.45 + 1.28), (PX + 0.05, HY + 18.2, 1.05 + 1.28), 26, 30)
 def CAMPOS(f):
     b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; return CAMS[b](f - B0(b), f, B1(b) - B0(b))[0]
@@ -679,6 +711,7 @@ def wpos(obj, f):
 LAND = []
 def handpt(h, f):
     sc.frame_set(f); mw = VT.J['wr' + h].matrix_world; return mw @ Vector((0, -0.01, -0.08))
+RING_T = {'wL': (0.8, -0.45), 'wR': (-0.8, -0.45), 'aL': (0.55, 0.45), 'aR': (-0.55, 0.45)}   # pouso (local do heroi): afastadas 0,8 m
 REL = [('wL', (0.4, -0.5, 0.6)), ('wR', (-0.4, -0.5, 0.6)), ('aL', (0.5, -0.3, 0.3)), ('aR', (-0.5, -0.3, 0.3))]
 for i, (rk, vel) in enumerate(REL):
     c0, c1, hands, limb = CARRY[rk]
@@ -692,16 +725,20 @@ for i, (rk, vel) in enumerate(REL):
         for j in range(3): L[j].append((f, p[j])); RR[j].append((f, e[j]))
         if prev is not None: vcur = (p - prev) * 30
         prev = p.copy()
-    v = Vector(vel) * 0.5 + vcur * 0.5; eu = list(e)
+    # voo ate um ponto proprio do chao (para fora do corpo, longe das outras): nunca cai uma argola em cima da outra
+    tl = RING_T[rk]; T = Vector((21.0, -0.8, 0.075)) + M.Euler((0, 0, deg(-20))).to_matrix() @ Vector((tl[0], tl[1], 0))
+    p0 = p.copy(); NFL = 15; tt = NFL / 30.0; v0 = (T - p0) / tt + Vector((0, 0, 0.5 * 9.8 * tt)); eu = list(e)
+    exT = 2 * math.pi * round((eu[0] + 3 * math.pi) / (2 * math.pi))
     for f in range(c1 + 1, NF, 1):
-        if landed is None:
-            v.z -= 9.8 / 30; p = p + v / 30; rot += 0.35
-            if p.z <= 0.075: p.z = 0.075; landed = f; LAND.append((f, p.copy()))
+        k = f - c1
+        if k <= NFL:
+            t = k / 30.0; p = p0 + v0 * t - Vector((0, 0, 0.5 * 9.8 * t * t)); u = k / NFL
+            if k == NFL: p = T.copy(); landed = f; LAND.append((f, p.copy()))
         sink = -0.02 * ss(CRK, CRK + 8, f)
         if landed is not None and f > landed + 6 and f % 6 and f < NF - 1 and not (B0(41) - 2 < f < B1(41) + 2): continue
         for j in range(3): L[j].append((f, (p.x, p.y, p.z + (sink if landed else 0))[j]))
-        # no ar gira; ao pousar deita no chao (furo para cima)
-        RR[0].append((f, eu[0] + rot if landed is None else 0.0)); RR[1].append((f, eu[1] if landed is None else 0.0)); RR[2].append((f, eu[2] if landed is None else eu[2]))
+        uu = min(1.0, k / NFL)   # gira no ar e chega deitada (furo para cima)
+        RR[0].append((f, lerp(eu[0], exT, uu))); RR[1].append((f, lerp(eu[1], 0.0, uu))); RR[2].append((f, eu[2]))
     for j in range(3): key(FREE[i], 'location', j, L[j]); key(FREE[i], 'rotation_euler', j, RR[j])
     # Rafa (b41) mexe na argola 0
     lf_, lp_ = LAND[-1]   # cada argola que cai: pancada seca, poeira, lascas do concreto, onda no chao
@@ -1094,52 +1131,80 @@ key(FORK, 'location', 2, [(f, FORK.location.z + 0.012 * abs(math.sin(f * 1.9))) 
 
 MARK('# --------------------------------------')
 # ---------------------------------------------- barco e cordas
-bx, by, bz = [], [], []; brz = []; brx = []
-for f in range(0, NF, 2):
-    p = boatpos(f); storm = 1.0 if (B0(25) <= f < B1(39)) else 0.3
-    bx.append((f, p[0])); by.append((f, p[1])); bz.append((f, p[2] + 0.12 * storm * math.sin(f / 9.0)))
-    brx.append((f, 0.08 * storm * math.sin(f / 11.0))); brz.append((f, math.radians(-15) if f >= B0(30) else 0.0))
+bx, by, bz = [], [], []; brz = []; brx = []; bry = []
+for f in range(0, NF, 1):
+    loc, R, pitch, roll = boat_tf(f); e = R.to_euler('XYZ')
+    bx.append((f, loc[0])); by.append((f, loc[1])); bz.append((f, loc[2])); brx.append((f, e[0])); bry.append((f, e[1])); brz.append((f, e[2]))
 key(BOAT, 'location', 0, bx); key(BOAT, 'location', 1, by); key(BOAT, 'location', 2, bz)
-key(BOAT, 'rotation_euler', 0, brx); key(BOAT, 'rotation_euler', 2, brz)
-def rope_seg(o, f, p0, p1):
-    d = Vector(p1) - Vector(p0); L = max(0.01, d.length); q = d.normalized().to_track_quat('Z', 'Y').to_euler()
-    ROPES[o.name].append((f, tuple(p0), tuple(q), L))
+key(BOAT, 'rotation_euler', 0, brx); key(BOAT, 'rotation_euler', 1, bry); key(BOAT, 'rotation_euler', 2, brz)
+def rope_push(q, f, r):
+    """empurra um ponto da corda para fora dos objetos: piso do pier, cabeco, postes, casco/cabine do barco, agua (boia)"""
+    q = Vector(q)
+    if PX - 1.25 < q.x < PX + 1.25 and HY + 2.0 < q.y < HY + 28.0 and 0.3 < q.z < 1.28 + r: q.z = 1.28 + r
+    d = Vector((q.x - BOL[0], q.y - BOL[1], 0))
+    if d.length < 0.17 + r and q.z < BOL[2] + 0.5: q = q + d.normalized() * (0.17 + r - d.length) if d.length > 1e-4 else q
+    d = Vector((q.x - EB[0], q.y - EB[1], 0))
+    if d.length < 0.45 + r and q.z < 1.35 and abs(q.x - EB[0]) < 3: q = q + d.normalized() * (0.45 + r - d.length) if d.length > 1e-4 else q
+    loc, R, _, _ = boat_tf(f); lq = R.transposed() @ (q - loc)
+    if (lq.x / 1.12) ** 2 + (lq.y / 2.85) ** 2 < 1.0 and lq.z < 0.7 + r: lq.z = 0.7 + r
+    if abs(lq.x) < 0.62 + r and -0.02 < lq.y < 1.22 + r and lq.z < 1.78:   # cabine: sai pelo lado mais perto
+        dx = 0.62 + r - abs(lq.x); dy1 = lq.y + 0.02; dy2 = 1.22 + r - lq.y; dz = 1.78 - lq.z; m = min(dx, dy1, dy2, dz)
+        if m == dx: lq.x = math.copysign(0.62 + r, lq.x)
+        elif m == dy1: lq.y = -0.02
+        elif m == dy2: lq.y = 1.22 + r
+        else: lq.z = 1.78
+    q = loc + R @ lq
+    wz = -0.1 + wave_amp(f) * wvh(q.x, q.y, f) + r * 0.6
+    if q.z < wz and not (PX - 1.25 < q.x < PX + 1.25 and HY + 2.0 < q.y < HY + 28.0 and q.z > 0.3): q.z = wz
+    return q
+def rope_seg(ch, f, p0, p1, slack=0.04, wig=None, r=0.03):
+    """corda de p0 a p1: curva de peso (catenaria simples) + desvio dos objetos + suavizacao; wig(t) -> deslocamento (chicote)"""
+    p0 = Vector(p0); p1 = Vector(p1); L = (p1 - p0).length; pts = []
+    for k in range(NRS + 1):
+        t = k / NRS; q = p0.lerp(p1, t) - Vector((0, 0, 4 * slack * L * t * (1 - t)))
+        if wig is not None and 0 < k < NRS: q = q + wig(t)
+        pts.append(q)
+    for it in range(6):
+        for k in range(1, NRS): pts[k] = rope_push(pts[k], f, r)
+        if it < 5: pts = [pts[0]] + [pts[k] * 0.5 + (pts[k - 1] + pts[k + 1]) * 0.25 for k in range(1, NRS)] + [pts[-1]]
+    ROPES[id(ch)].append((f, [tuple(q) for q in pts]))
 def bow(f):
-    p = boatpos(f); storm = 1.0 if (B0(25) <= f < B1(39)) else 0.3
-    R = M.Euler((0.08 * storm * math.sin(f / 11.0), 0, math.radians(-15) if f >= B0(30) else 0.0)).to_matrix()
-    return Vector((p[0], p[1], p[2] + 0.12 * storm * math.sin(f / 9.0))) + R @ Vector((0, -2.6, 0.7))
+    return deck(f, (0, -2.6, 0.7))
 for f in range(B0(30), B1(39)):
     bp = bow(f)
     if f < GRAB:   # corda solta chicoteando na agua
         tip = bp + Vector((math.sin(f / 4.0) * 2.0 - 3.0, -6.0 + math.cos(f / 3.0), 0.05 + 0.4 * abs(math.sin(f / 5.0))))
-        rope_seg(ROPE1, f, bp, tip)
+        rope_seg(ROPE1, f, bp, tip, slack=0.02, wig=lambda t, f=f: Vector((0.5 * math.sin(t * 7.0 + f / 3.0), 0.35 * math.cos(t * 5.0 + f / 4.0), 0)) * t)
     else:
         if f < B0(37) + 10 or f < WR[0]:
-            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE1, f, bp, h)
+            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE1, f, bp, h, slack=0.015)
         else:
-            top = Vector((BOL[0], BOL[1], BOL[2] + 0.3)); rope_seg(ROPE1, f, bp, top)
-            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE2, f, top, h)
+            top = Vector((BOL[0], BOL[1], BOL[2] + 0.3)); rope_seg(ROPE1, f, bp, top, slack=0.01)
+            sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(ROPE2, f, top, h, slack=0.08)
 EA = Vector((EB[0] + 6, 0, 0.6)); EB_ = Vector((EB[0], 0, 0.6))
 for f in range(B0(38), B1(38)):
-    rope_seg(EROPE1, f, EA, EB_ + Vector((0.4, 0, 0.0)))
-    sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(EROPE2, f, EB_ + Vector((-0.4, 0, 0.1)), h)
-for o in (ROPE1, ROPE2, EROPE1, EROPE2):
-    tr = sorted(ROPES[o.name]);
-    if not tr:
-        for j in range(3): key(o, 'location', j, [(0, M.HIDE[j])])
-        continue
-    fs = [t[0] for t in tr]; L = [[], [], []]; R = [[], [], []]; Sz = []
-    L[0].append((fs[0] - 1, M.HIDE[0])); L[1].append((fs[0] - 1, M.HIDE[1])); L[2].append((fs[0] - 1, M.HIDE[2]))
-    prev = None
-    for f, p0, q, ln in tr:
-        if prev is not None and f != prev + 1:
-            for j in range(3): L[j].append((prev + 1, M.HIDE[j]))
-            for j in range(3): L[j].append((f - 1, M.HIDE[j]))
-        for j in range(3): L[j].append((f, p0[j])); R[j].append((f, q[j]))
-        Sz.append((f, ln)); prev = f
-    for j in range(3): L[j].append((prev + 1, M.HIDE[j]))
-    for j in range(3): key(o, 'location', j, L[j]); key(o, 'rotation_euler', j, R[j])
-    key(o, 'scale', 2, Sz)
+    rope_seg(EROPE1, f, EA, EB_ + Vector((0.08, -0.44, -0.03)), slack=0.01, r=0.05)   # chega tangente na frente das voltas
+    sc.frame_set(f); h = VT.J['wrR'].matrix_world.translation.copy(); rope_seg(EROPE2, f, EB_ + Vector((-0.08, -0.44, 0.19)), h, slack=0.05, r=0.05)
+for ch in (ROPE1, ROPE2, EROPE1, EROPE2):
+    tr = sorted(ROPES[id(ch)], key=lambda t: t[0])
+    for ki, o in enumerate(ch):
+        if not tr:
+            for j in range(3): key(o, 'location', j, [(0, M.HIDE[j])])
+            continue
+        fs = [t[0] for t in tr]; L = [[], [], []]; R = [[], [], []]; Sz = []
+        for j in range(3): L[j].append((fs[0] - 1, M.HIDE[j]))
+        prev = None
+        for f, pts in tr:
+            a_, b_ = Vector(pts[ki]), Vector(pts[ki + 1]); dv = b_ - a_; ln = max(0.005, dv.length) * 1.06   # pedacos se sobrepoem um pouco: sem fresta
+            q = dv.normalized().to_track_quat('Z', 'Y').to_euler() if dv.length > 1e-5 else M.Euler((0, 0, 0))
+            if prev is not None and f != prev + 1:
+                for j in range(3): L[j].append((prev + 1, M.HIDE[j]))
+                for j in range(3): L[j].append((f - 1, M.HIDE[j]))
+            for j in range(3): L[j].append((f, a_[j])); R[j].append((f, q[j]))
+            Sz.append((f, ln)); prev = f
+        for j in range(3): L[j].append((prev + 1, M.HIDE[j]))
+        for j in range(3): key(o, 'location', j, L[j]); key(o, 'rotation_euler', j, R[j])
+        key(o, 'scale', 2, Sz)
 for k, o in enumerate(TURNS): vis(o, [(0, 0), (WR[k], 1), (B1(39) + 1, 1)])
 
 # ---------------------------------------------- ceu/mar/clima por cena
@@ -1254,6 +1319,7 @@ if 'save' in argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'ep_p
 if MODE == 'check':
     sys.path.insert(0, HERE); import fisica_check
     fisica_check.run([('VT', VT), ('VB', VB), ('KD', KID), ('RF', RF), ('AV', AV), ('PT', PT)], NF, {b: (B0(b), B1(b)) for b in BT}, os.environ.get('COUT', '/tmp/fisica.json'), step=int(os.environ.get('CSTEP', '3')), HIDE=M.HIDE)
+    fisica_check.colisao([('VT', VT), ('VB', VB), ('KD', KID), ('RF', RF), ('AV', AV), ('PT', PT)], NF, {b: (B0(b), B1(b)) for b in BT}, os.environ.get('COUT', '/tmp/fisica.json') + '.col.json', step=int(os.environ.get('CSTEP2', '6')), HIDE=M.HIDE)
     raise SystemExit
 if MODE == 'export':
     sys.path.insert(0, HERE); import exp3d

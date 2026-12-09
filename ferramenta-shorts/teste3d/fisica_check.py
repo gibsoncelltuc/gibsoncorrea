@@ -70,3 +70,131 @@ def run(actors, NF, beats, out, step=2, HIDE=None):
     for r in rep:
         if r['ruim']: print('b%-3d %-3s n=%-3d flut=%-3d(%.2f) afund=%-3d(%.2f) enterr=%-3d(%.2f) incl=%-3d(%.0f) %s' % (
             r['beat'], r['ator'], r['n'], r['flut'], r['wflut'], r['afund'], r['wafund'], r['ent'], r['went'], r['incl'], r['wincl'], r['ex']))
+
+# ---------------------------------------------------------------------------------------------
+# TRAVA DE COLISAO E DE ENQUADRAMENTO (pedido do Gibson: nada atravessa nada, ninguem some atras de ninguem)
+import re
+from mathutils.bvhtree import BVHTree
+from bpy_extras.object_utils import world_to_camera_view
+FXRX = re.compile(r'(rain|chuva|puff|dust|poeira|spark|faisca|confet|debris|caco|crack|racha|smoke|fuma|splash|gota|drop|ring_fx|shock|onda_fx|glow|halo|txt|text|label|seta|arrow|xray|ghost|trail|rastro|bolha|bubble|star|estrela|sky|ceu|water|agua|sea|mar|wave|crowd|torcida|cloud|nuvem|fog|light|lamp|sun|hud|flash|beam)', re.I)
+SEGS = [('hips', 'neck', 0.15, 'tronco'), ('hipL', 'knL', 0.08, 'coxa'), ('hipR', 'knR', 0.08, 'coxa'), ('knL', 'anL', 0.06, 'canela'), ('knR', 'anR', 0.06, 'canela'),
+        ('shL', 'elL', 0.06, 'braco'), ('shR', 'elR', 0.06, 'braco'), ('elL', 'wrL', 0.05, 'antebraco'), ('elR', 'wrR', 0.05, 'antebraco')]
+def _segd(p1, q1, p2, q2):
+    d1 = q1 - p1; d2 = q2 - p2; r = p1 - p2; a = d1.dot(d1); e = d2.dot(d2); f = d2.dot(r)
+    if a < 1e-9 and e < 1e-9: return (p1 - p2).length
+    if a < 1e-9: s = 0.0; t = max(0, min(1, f / e))
+    else:
+        c = d1.dot(r)
+        if e < 1e-9: t = 0.0; s = max(0, min(1, -c / a))
+        else:
+            b = d1.dot(d2); den = a * e - b * b; s = max(0, min(1, (b * f - c * e) / den)) if den > 1e-9 else 0.0
+            t = (b * s + f) / e
+            if t < 0: t = 0.0; s = max(0, min(1, -c / a))
+            elif t > 1: t = 1.0; s = max(0, min(1, (b - c) / a))
+    return ((p1 + d1 * s) - (p2 + d2 * t)).length
+def _anim(o):
+    while o is not None:
+        if o.animation_data is not None and o.animation_data.action is not None: return True
+        o = o.parent
+    return False
+def colisao(actors, NF, beats, out, step=6, HIDE=None):
+    sc = bpy.context.scene; cam = sc.camera
+    actset = set(); OWNER = {}
+    for nm_, A in actors:
+        st = [A.J['root']]
+        while st:
+            o = st.pop(); actset.add(o.name); OWNER[o.name] = nm_; st.extend(o.children)
+    dyn, stat = [], []
+    for o in bpy.data.objects:
+        if o.type not in ('MESH', 'CURVE') or o.name in actset or FXRX.search(o.name) or o.hide_render: continue
+        (dyn if _anim(o) else stat).append(o)
+    print('COLISAO dinamicos:', len(dyn), sorted(o.name for o in dyn)[:60])
+    dg = bpy.context.evaluated_depsgraph_get()
+    V, P = [], []; big = []
+    for o in stat:
+        if o.type != 'MESH': continue
+        oe = o.evaluated_get(dg); me = oe.to_mesh(); mw = o.matrix_world
+        if len(me.vertices) > 150000 or len(me.vertices) == 0: big.append(o.name); oe.to_mesh_clear(); continue
+        b = len(V); V.extend(mw @ v.co for v in me.vertices); P.extend([b + i for i in pl.vertices] for pl in me.polygons); oe.to_mesh_clear()
+    STAT = BVHTree.FromPolygons(V, P, epsilon=0.0); OWN = {}
+    print('COLISAO estatico: verts', len(V), 'fora:', big[:8])
+    def inside_static(p, r):
+        loc, nrm, idx, dist = STAT.find_nearest(p, r + 0.3)
+        if loc is None: return 0.0
+        dv = p - loc
+        if dv.dot(nrm) < 0: return dist + r            # ponto dentro do objeto
+        return max(0.0, r - dist)
+    rows = {}
+    def beat_of(f):
+        for b, (a, e) in beats.items():
+            if a <= f < e: return b
+        return -1
+    def R(b, k):
+        return rows.setdefault((b, k), dict(n=0, worst=0.0, ex=[]))
+    def hit(b, k, depth, info):
+        r = R(b, k); r['n'] += 1; r['worst'] = max(r['worst'], depth)
+        if len(r['ex']) < 3: r['ex'].append(info)
+    for f in range(0, NF, step):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); b = beat_of(f)
+        vis = []
+        for nm, A in actors:
+            J = A.J; rt = J['root'].matrix_world.translation
+            if (HIDE is not None and (rt - Vector(HIDE)).length < 5) or J['root'].scale[0] < 0.01: continue
+            W = {j: J[j].matrix_world.translation.copy() for j in ('hips', 'neck', 'head', 'shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'hipL', 'hipR', 'knL', 'knR', 'anL', 'anR')}
+            W['hc'] = J['head'].matrix_world @ Vector((0, 0, 1.66)); sc_ = J['root'].scale[0]
+            vis.append((nm, A, W, sc_))
+            # corpo dentro de objeto do cenario (banco, barco, cabine, poste, parede)
+            worst = 0.0; what = None
+            for a, c, r, part in SEGS:
+                for t in (0.15, 0.5, 0.85):
+                    p = W[a].lerp(W[c], t); d_ = inside_static(p, r * sc_ * 0.8)
+                    if d_ > worst: worst, what = d_, part
+            d_ = inside_static(W['hc'], 0.22 * sc_)
+            if d_ > worst: worst, what = d_, 'cabeca'
+            if worst > 0.04: hit(b, nm + ' corpo-dentro-objeto', worst, (f, what, round(worst, 2)))
+        # personagem dentro de personagem (tronco, cabeca, pernas)
+        for i in range(len(vis)):
+            for k in range(i + 1, len(vis)):
+                n1, _, W1, s1 = vis[i]; n2, _, W2, s2 = vis[k]
+                if (W1['hips'] - W2['hips']).length > 2.5: continue
+                worst = 0.0
+                for a, c, r, part in SEGS[:5] + [('hc', 'hc', 0.22, 'cabeca')]:
+                    for a2, c2, r2, part2 in SEGS[:5] + [('hc', 'hc', 0.22, 'cabeca')]:
+                        d_ = (r * s1 + r2 * s2) - _segd(W1[a], W1[c], W2[a2], W2[c2])
+                        if d_ > worst: worst = d_; ww = (part, part2)
+                if worst > 0.05: hit(b, n1 + '-' + n2 + ' personagem-dentro-personagem', worst, (f, ww, round(worst, 2)))
+        # objeto que se mexe (argola, corda, barco) atravessando cenario ou corpo
+        for o in dyn:
+            if o.type != 'MESH': continue
+            mw = o.matrix_world
+            if mw.to_scale().length < 0.02: continue
+            oe = o.evaluated_get(dg); me = oe.to_mesh(); vs = me.vertices; n = len(vs)
+            if n == 0: oe.to_mesh_clear(); continue
+            stp = max(1, n // 120); worst = 0.0; wa = None; pts = [mw @ vs[i].co for i in range(0, n, stp)]; oe.to_mesh_clear()
+            if (cam.matrix_world.translation - pts[0]).length > 60: continue
+            for p in pts:
+                d_ = inside_static(p, 0.0)
+                if d_ > worst: worst = d_; wa = 'cenario'
+                for nm, A, W, s_ in vis:
+                    if min((W['wrL'] - p).length, (W['wrR'] - p).length) < 0.16: continue   # objeto na mao: pegar e' encostar
+                    for a, c, r, part in SEGS[:5] + [('hc', 'hc', 0.22, 'cabeca')]:
+                        d2 = r * s_ * 0.8 - _segd(W[a], W[c], p, p)
+                        if d2 > worst: worst = d2; wa = nm + ':' + part
+            if worst > 0.04: hit(b, o.name + ' atravessa', worst, (f, wa, round(worst, 2)))
+        # ninguem escondido: raio da camera ate cabeca e peito de cada personagem no quadro
+        cp = cam.matrix_world.translation
+        for nm, A, W, s_ in vis:
+            pv = world_to_camera_view(sc, cam, W['hc'])
+            if not (0.02 < pv.x < 0.98 and 0.0 < pv.y < 1.05 and pv.z > 0): continue
+            tot = 0; occ = 0; by = None
+            for q in (W['hc'], W['neck'].lerp(W['hips'], 0.4)):
+                tot += 1; d = q - cp; L = d.length
+                hit_, loc, nrm, idx, ob, mx = sc.ray_cast(dg, cp, d.normalized(), distance=L - 0.3)
+                if hit_ and ob is not None:
+                    on = ob.original.name if ob.original else ob.name
+                    if OWNER.get(on) not in (None, nm): occ += 1; by = OWNER[on]
+            if occ == tot: hit(b, nm + ' escondido-atras-de-' + str(by), 1.0, (f,))
+    rep = [dict(beat=b, item=k, **r) for (b, k), r in sorted(rows.items(), key=lambda x: (x[0][0], x[0][1]))]
+    json.dump(rep, open(out, 'w'), indent=0)
+    print('COLISAO itens', len(rep))
+    for r in rep: print('b%-3d %-55s n=%-3d pior=%.2f %s' % (r['beat'], r['item'][:55], r['n'], r['worst'], r['ex']))
