@@ -51,16 +51,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/laughing-bell-ipgd5h
 
 **Recent commits:**
+- 3da3468 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 7603e90 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - f1a78d9 Olvayo: foto de perfil e capa da marca para os cadastros
 - 2eaa4f8 Olvayo: fotos do site com o globo (computador e celular)
 - 0900e5d CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
-- c0f9b56 Olvayo: fotos do painel com os 16 negócios, classificação, página do negócio e opiniões
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 03:43:57 UTC
+**Hook generated:** 2026-12-09 04:27:04 UTC
 <!-- post-compact-recovery-end -->
