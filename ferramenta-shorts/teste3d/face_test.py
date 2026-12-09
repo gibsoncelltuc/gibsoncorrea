@@ -8,6 +8,8 @@ SEG = 30; NF = SEG * len(EXS)
 sc = M.reset(NF); sc.render.fps = 30
 CH = os.environ.get('CH', 'VT')
 CFG = dict(VT=dict(shirt='#2f6fd6', pants='#1d2b4d', skin='#f6cfa8', hair='#2b2330', iris='#7a4a26', shoe='#e8443a', hairstyle='spiky', numero='7', sleeves='long', legs='long', stripe='#ffffff'),
+           RF=dict(shirt='#e2382f', pants='#7a1b22', skin='#eec08f', hair='#f2b93b', iris='#2f8f55', shoe='#1f1f24', hairstyle='topete', numero='1', stripe='#ffd23a'),
+           PT=dict(shirt='#f4f4f4', pants='#9aa0a8', skin='#c99067', hair='#1a1a1a', iris='#3a2a1e', shoe='#1f1f24', hairstyle='short', cap='#c0392b', numero='9', stripe='#c0392b'),
            AV=dict(shirt='#8a7a62', pants='#4a3d30', skin='#e6b48c', hair='#ece8e0', brow='#f4f1ea', iris='#5a4632', shoe='#3a2a1e', hairstyle='avo', mustache='#f1eee8', bushy=True, apron='#6b4a2e', belly=1.12))[CH]
 A = Ator(CH, CFG)
 for i, e in enumerate(EXS): A.seg(i * SEG, (i + 1) * SEG, M.A_idle, at=(0, 0, 0), expr=e, k=0.3)

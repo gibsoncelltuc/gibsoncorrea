@@ -1,6 +1,6 @@
 """MOTOR 3D (E SE): personagens toon 3D com esqueleto, rosto animado, efeitos e cenarios, tudo por codigo no Blender.
 Importado pelos roteiros 3D (ex.: ep_pesos3d.py). Tudo e' funcao do frame (deterministico)."""
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random, os
 from mathutils import Matrix, Vector, Euler
 
 FPS = 30
@@ -151,7 +151,7 @@ def make(kind, loc, scale=(1, 1, 1), rot=(0, 0, 0), mat=None, ol=0.0, parent=Non
         o.location = loc
     return o
 
-def skin_tube(name, prof, axis, mat, root, bones, splits, bw=0.04, ol=0.0, segs=16, olcol='#1d1418'):
+def skin_tube(name, prof, axis, mat, root, bones, splits, bw=0.04, ol=0.0, segs=16, olcol='#1d1418', ys=0.94):
     """tubo de revolucao (perfil [(z, raio)] de cima para baixo) em coordenadas de descanso; o player faz o skinning:
     cada vertice segue o osso do seu trecho e mistura suave (largura bw) perto de cada junta"""
     prof = sorted(prof, key=lambda q: -q[0]); zs = []
@@ -161,7 +161,7 @@ def skin_tube(name, prof, axis, mat, root, bones, splits, bw=0.04, ol=0.0, segs=
     zs.append(prof[-1])
     bm = bmesh.new(); rings = []
     for z, r in zs:
-        cx = axis(z); rings.append([bm.verts.new((cx + r * math.cos(2 * math.pi * k / segs), r * 0.94 * math.sin(2 * math.pi * k / segs), z)) for k in range(segs)])
+        cx = axis(z); rings.append([bm.verts.new((cx + r * math.cos(2 * math.pi * k / segs), r * ys * math.sin(2 * math.pi * k / segs), z)) for k in range(segs)])
     for A, B in zip(rings, rings[1:]):
         for k in range(segs): bm.faces.new((A[k], A[(k + 1) % segs], B[(k + 1) % segs], B[k]))
     for R, z, up in ((rings[0], zs[0][0], True), (rings[-1], zs[-1][0], False)):   # tampas arredondadas
@@ -242,6 +242,7 @@ EXP3 = {  # boca cerrada com dentes (0..1), rugas: + testa (espanto/medo/tristez
     'grit': (1.0, -0.7), 'shocked': (0, 1.0), 'grin': (0, 0), 'panting': (0, 0.2), 'happy': (0, 0), 'pain': (0.9, -0.4), 'angry': (0.85, -1.0),
     'scared': (0.75, 1.0), 'kind': (0, 0), 'serious': (0, -0.3), 'proud': (0, 0), 'sleep': (0, 0), 'listen': (0, 0.35)}
 EXP_FIX = {  # ajustes para a emocao ler de longe (sobrancelha, olho, boca)
+    'serious': {5: 0.7, 0: -0.3},
     'happy': {4: 1.0, 9: 0.6, 10: 0.5, 1: 0.012}, 'sad': {0: 0.62, 5: 1.0, 8: 0.6, 2: 0.7}, 'angry': {0: -0.68, 1: -0.02, 8: -0.75, 2: 0.78},
     'shocked': {1: 0.03, 2: 1.35, 7: 1.0, 11: 0.45}, 'scared': {0: 0.55, 1: 0.026, 2: 1.32, 11: 0.5, 6: 0.0}, 'worried': {0: 0.5, 1: 0.016},
     'grit': {0: -0.5, 10: 0.0}, 'strain': {0: 0.2, 10: 0.0, 6: 0.0}, 'pain': {0: 0.55, 10: 0.0, 6: 0.0}}
@@ -287,20 +288,22 @@ class Ator:
         for k in ('smile', 'frown', 'open', 'o'):
             J['m_' + k] = empty(P + 'm_' + k, (0, -0.214, 1.555), J['mouth'])
         OLT = 0.011; longS = cfg.get('sleeves') == 'long'; longP = cfg.get('legs') == 'long'
-        make('sphere', (0, 0.005, 0.9), (0.19, 0.145, 0.13), mat=st, ol=OLT, parent=J['hips'])
-        make('cone', (0, 0, 1.16), (0.2, 0.15, 0.22), rot=(math.pi, 0, 0), mat=sh, parent=J['spine'], segs=20, subsurf=2)
-        make('cylcap', (0, 0, 1.15), (0.2 * cfg.get('belly', 1), 0.148 * cfg.get('belly', 1), 0.2), mat=sh, ol=OLT, parent=J['spine'], segs=20, subsurf=2)
+        make('sphere', (0, 0.005, 0.9), (0.192, 0.145, 0.13), mat=st, ol=OLT, parent=J['hips'])
+        # tronco de adolescente: peito, cintura e ombros arredondados num tubo so' que dobra entre quadril e coluna
+        bl = cfg.get('belly', 1)
+        torso = [(1.39, .09), (1.37, .135), (1.34, .165), (1.29, .178), (1.21, .176), (1.13, .166 * bl), (1.06, .16 * bl), (1.0, .166 * bl), (0.94, .176)]
+        skin_tube(P + 'torso', torso, lambda z: 0.0, sh, root=J['root'], bones=[P + 'hips', P + 'spine'], splits=(1.0,), bw=0.05, ol=OLT, segs=24, ys=0.74)
         if cfg.get('stripe'):
-            for X in (1, -1): make('cylcap', (0.17 * X, -0.07, 1.15), (0.012, 0.012, 0.19), mat=toon(P + 'stripe', cfg['stripe'], shade=0.8), parent=J['spine'], segs=8)
+            for X in (1, -1): make('cylcap', (0.155 * X, -0.09, 1.15), (0.012, 0.012, 0.19), mat=toon(P + 'stripe', cfg['stripe'], shade=0.8), parent=J['spine'], segs=8)
         if cfg.get('numero'):
-            make('cylcap', (0, -0.145, 1.17), (0.075, 0.075, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
-            text3d(cfg['numero'], (0, -0.153, 1.17), 0.1, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
+            make('cylcap', (0, -0.15, 1.18), (0.075, 0.075, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
+            text3d(cfg['numero'], (0, -0.158, 1.18), 0.1, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
         if cfg.get('apron'):
             ap = toon(P + 'apron', cfg['apron'], shade=0.7, spec=True)
             make('cube', (0, -0.158, 1.08), (0.165, 0.012, 0.21), mat=ap, ol=0.008, parent=J['spine'], subsurf=1)
             make('cube', (0, -0.168, 0.74), (0.175, 0.012, 0.17), mat=ap, ol=0.008, parent=J['hips'], subsurf=1)
             for X in (1, -1): make('cyl', (0.1 * X, -0.05, 1.3), (0.012, 0.012, 0.1), rot=(0.5, 0, 0), mat=ap, parent=J['spine'], segs=6)
-        make('cylcap', (0, 0, 1.40), (0.052, 0.052, 0.06), mat=sk, ol=OLT, parent=J['neck'], segs=14)
+        make('cylcap', (0, 0, 1.40), (0.064, 0.06, 0.065), mat=sk, ol=OLT, parent=J['neck'], segs=14)
         make('sphere', (0, 0, 1.66), (0.25, 0.24, 0.245), mat=sk, ol=0.012, parent=J['head'], segs=32)
         for s, X in (('L', 1), ('R', -1)):
             make('sphere', (0.246 * X, 0.005, 1.645), (0.025, 0.04, 0.055), mat=sk, ol=0.008, parent=J['head'], segs=12)
@@ -383,9 +386,9 @@ class Ator:
         # PELE NO ESQUELETO: braco e perna sao um tubo continuo que dobra no cotovelo/joelho (o player liga cada vertice
         # aos ossos sh/el/wr e hip/kn/an pelo peso) -> nada de boneco de madeira com pecas soltas
         for s, X in (('L', 1), ('R', -1)):
-            make('sphere', (0.235 * X, 0, 1.30), (0.07, 0.07, 0.07), mat=sh, ol=OLT, parent=J['sh' + s], segs=16)
+            make('sphere', (0.235 * X, 0, 1.30), (0.08, 0.076, 0.078), mat=sh, ol=OLT, parent=J['sh' + s], segs=16)
             ax = lambda z, X=X: (0.235 + 0.01 * min(1.0, max(0.0, (1.30 - z) / 0.25))) * X
-            arm = [(1.33, .062), (1.29, .066), (1.22, .062), (1.14, .054), (1.07, .048), (1.03, .047), (0.97, .047), (0.90, .044), (0.84, .039), (0.79, .034)]
+            arm = [(1.34, .07), (1.30, .076), (1.25, .072), (1.18, .064), (1.11, .059), (1.06, .056), (1.03, .055), (0.99, .059), (0.95, .058), (0.90, .052), (0.85, .045), (0.80, .04), (0.78, .039)]   # ombro, biceps, cotovelo, antebraco e punho
             bones = [P + 'sh' + s, P + 'el' + s, P + 'wr' + s]; spl = (1.05, 0.80)
             if longS:
                 skin_tube(P + 'armS' + s, [(z, r + 0.011) for z, r in arm if z >= 1.0], ax, sh, root=J['root'], bones=bones, splits=spl, bw=0.035, ol=OLT)
@@ -405,7 +408,7 @@ class Ator:
             make('sphere', (hx - 0.016 * X, -0.05, 0.733), (0.015, 0.015, 0.026), rot=(-0.75, 0.35 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
             make('sphere', (hx - 0.026 * X, -0.068, 0.708), (0.013, 0.013, 0.02), rot=(-1.0, 0.6 * X, 0), mat=sk, ol=0.005, parent=W, segs=10)
             lx = lambda z, X=X: 0.1 * X
-            leg = [(0.90, .084), (0.84, .088), (0.76, .084), (0.66, .076), (0.56, .067), (0.50, .063), (0.45, .063), (0.38, .066), (0.30, .061), (0.22, .052), (0.15, .046), (0.07, .044)]
+            leg = [(0.90, .096), (0.84, .102), (0.76, .097), (0.66, .087), (0.57, .076), (0.51, .069), (0.46, .068), (0.40, .075), (0.33, .076), (0.26, .065), (0.19, .055), (0.13, .05), (0.07, .048)]   # coxa, joelho, panturrilha, tornozelo
             bones = [P + 'hip' + s, P + 'kn' + s, P + 'an' + s]; spl = (0.48, 0.12)
             if longP:
                 skin_tube(P + 'leg' + s, [(z, r + 0.013) for z, r in leg if z >= 0.1], lx, st, root=J['root'], bones=bones, splits=spl, bw=0.04, ol=OLT)
@@ -479,7 +482,7 @@ class Ator:
         ph = [rnd.uniform(0, 6.28) for _ in range(8)]
         lph = [rnd.uniform(0, 6.28) for _ in range(40)]; lspd = rnd.uniform(0.85, 1.15)   # camada de vida: cada personagem com seu ritmo
         prev_raw = None; still_s = 1.0
-        ACTS = make_acts(rnd, NF); speech_s = 0.0; beat_s = 0.0; prev_flap = 0.0; SPR = {}
+        ACTS = [] if os.environ.get("NOACTS") else make_acts(rnd, NF); speech_s = 0.0; beat_s = 0.0; prev_flap = 0.0; SPR = {}
         # micro-movimento dos olhos (sacadas): alvo novo a cada 0.8-3 s, chega em 4 quadros
         sac = []; t = 0; cur_s = (0.0, 0.0)
         while t < NF:
@@ -1012,7 +1015,7 @@ class FX:
         wm = toon('shock', '#fff4dc', flat=True, alpha=True)
         self.shock = Pool(lambda i: make('torus:0.08', HIDE, (1, 1, 1), mat=wm, segs=40, name='shock%d' % i), 16)
         spk = toon('spark', '#ffb43a', flat=True, emit=3.0)
-        self.spark = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.05), mat=spk, segs=5, name='spark%d' % i), 90)
+        self.spark = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.05), mat=spk, segs=5, name='spark%d' % i), 220)
         wt = toon('drop', '#e9f6ff', shade=0.8, alpha=True, rim=False)
         self.drop = Pool(lambda i: make('sphere', HIDE, (1, 1, 1), mat=wt, segs=10, name='drop%d' % i), 120)
         fl = toon('flash', '#ffffff', flat=True, alpha=True)
@@ -1020,7 +1023,7 @@ class FX:
         for o in self.dust.objs + self.shock.objs + self.drop.objs + self.flash.objs: o.color = (1, 1, 1, 0)
         self.spl = []
         wd = toon('wind', '#ffffff', flat=True, alpha=True)
-        self.wind = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.5), mat=wd, segs=5, name='wind%d' % i), 70)
+        self.wind = Pool(lambda i: make('cylcap', HIDE, (0.006, 0.006, 0.5), mat=wd, segs=5, name='wind%d' % i), 140)
         for o in self.wind.objs: o.color = (1, 1, 1, 0)
 
     def puff(self, f, pos, n=6, size=0.25, spread=0.6, up=0.5, life=30, seed=0, drift=(0, 0, 0)):

@@ -23,3 +23,9 @@ Pipeline: Blender SO' modela e exporta (`ep_*.py -- export` -> web3d/data); a an
 
 ## Conferencia
 - Tiras de quadros (`STEP=n node render3d.mjs <pasta> a-b 360 640`) das cenas-chave antes do render inteiro; olhar cada uma.
+
+## Atualizacao 09/12 (2a rodada)
+- CORPO DE ADOLESCENTE: tronco moldado (peito, cintura, ombro redondo) num tubo com skinning entre quadril e coluna; braco com ombro, biceps, cotovelo, antebraco e punho; perna com coxa, joelho, panturrilha e tornozelo; pescoco mais grosso. Nada de boneco palito.
+- CATALOGO DE EXPRESSOES (base de todo personagem novo): `bash catalogo_expressoes.sh [CH...]` gera `catalogo_expressoes/<CH>.jpg` com as 16 emocoes rotuladas (nome em portugues + chave usada no roteiro). Personagem novo: adicionar a config em face_test.py, gerar a folha e OLHAR antes de usar.
+- CAMERA DIRETORA (em toda cena, no laco da camera): arco lateral alternando o lado a cada cena, dolly lento (entra/sai), CLOSE automatico em cada evento (EVT: impacto, martelada, despejo, pulo, agarrar) que aproxima, segura e abre de novo; giro 360 graus nos grandes momentos; plano aberto de lado nos estouros.
+- PARTICULAS onde a cena pede: forja = brasas flutuando no ar o tempo todo + estalos com faiscas; corrida rapida = estouro da barreira do som (cone de vapor, anel de choque, clarao, poeira, lascas) + riscos de vento; estadio = papel picado; impacto = poeira/lascas/onda/rachadura.

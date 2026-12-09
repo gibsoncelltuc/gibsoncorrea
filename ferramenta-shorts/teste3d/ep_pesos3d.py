@@ -583,7 +583,10 @@ def cam33(g, f, n):
     if f < STREET:
         r = rootp(VT, f); st = VT.state(f, nofaces=True); jz = max(0.0, st[0].get('dz', 0)) * 0.75 if st else 0.0   # camera sobe junto no pulo
         return tuple(r + Vector((-1.6, -5.8, 1.3 + jz * 0.6))), tuple(r + Vector((0.7, 0, 1.0 + jz))), 24
-    r = rootp(VT, f); return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
+    r = rootp(VT, f); bs = STREET + 5
+    if f < bs + 26:   # estouro: plano aberto de lado (ve o cone de vapor e o anel de choque) e vai fechando
+        k = ss(bs + 8, bs + 26, f); return tuple(r + Vector(lerpv((0.6, -6.0, 1.3), (2.2, -2.8, 0.6), k))), tuple(r + Vector(lerpv((-0.8, 0, 0.9), (-0.6, 0, 1.0), k))), lerp(22, 24, k)
+    return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
 CAMS[33] = cam33
 CAMS[34] = mv((30.0, -5.0, 1.6), (34.0, -18.5, 3.4), (34.0, -5.0, 1.6), (40.0, -18.5, 3.4), 26, 26)
 def cam35(g, f, n):
@@ -907,6 +910,60 @@ for f in range(F[36][0], F[36][1], 14):
 # b33: poeira do salto e da largada na rua
 fx.puff(JW - 4, (58.6, -0.8, 0.05), n=6, size=0.18, spread=0.6, up=0.3, life=24, seed=33)
 for f in range(STREET, F[33][1], 3): fx.puff(f, (-20 + 20 * (f - STREET) / 30.0 - 0.6, RY - 1.0, 0.05), n=1, size=0.16, spread=0.3, up=0.2, life=16, seed=f, drift=(-1.0, 0, 0))
+# ================= PARTICULAS (padrao 09/12): a cena sempre tem algo vivo no ar onde faz sentido
+_rp = random.Random(909)
+# FORJA: brasas flutuando no ar (subindo, balancando e piscando) + a forja estalando e cuspindo faiscas
+EMB_M = (toon('embA', '#ffb43a', flat=True, emit=1.9), toon('embB', '#ff7a1e', flat=True, emit=1.7), toon('embC', '#ffe68a', flat=True, emit=2.2))
+EMBP = M.Pool(lambda i: make('sphere', M.HIDE, (0.02, 0.02, 0.02), mat=EMB_M[i % 3], segs=6), 170)
+FIRES = [((PIT[0], PIT[1], 0.25), 0.3), ((FX0 + 1.6, 2.4, 1.1), 0.6)]
+for fr0, fr1 in ((B0(5), B1(10)), (B0(13), B1(13))):
+    for f in range(fr0, fr1):
+        for _ in range(2):
+            if _rp.random() < 0.55:   # sai do fogo e sobe alto
+                (fx_, fy_, fz_), rr = FIRES[_rp.randrange(2)]; a = _rp.uniform(0, 6.28); rr *= _rp.uniform(0, 1)
+                p0 = (fx_ + rr * math.cos(a), fy_ + rr * math.sin(a), fz_ + 0.2); rise = _rp.uniform(1.0, 2.2)
+            else:                     # ja' solta no ar da oficina
+                p0 = (FX0 + _rp.uniform(-3.2, 2.6), _rp.uniform(-2.4, 2.6), _rp.uniform(0.3, 1.6)); rise = _rp.uniform(0.4, 1.0)
+            lf = _rp.randint(55, 110); sw = _rp.uniform(0.08, 0.22); ph = _rp.uniform(0, 6.28); bl = _rp.uniform(0.25, 0.5); sz = _rp.uniform(0.6, 1.5)
+            EMBP.spawn(f, min(fr1 - 1, f + lf), lambda g, ff, p0=p0, rise=rise, lf=lf, sw=sw, ph=ph, bl=bl, sz=sz: (
+                (p0[0] + sw * math.sin(g * 0.07 + ph), p0[1] + sw * 0.6 * math.cos(g * 0.05 + ph), p0[2] + rise * (1 - (1 - g / lf) ** 1.5)),
+                sz * max(0.0, 1 - g / lf) ** 0.5 * (0.65 + 0.35 * math.sin(g * bl + ph))))
+        if _rp.random() < 0.09:   # estalo: punhado de faiscas pulando do fogo
+            (fx_, fy_, fz_), rr = FIRES[_rp.randrange(2)]
+            fx.sparks(f, (fx_ + _rp.uniform(-rr, rr) * 0.5, fy_ + _rp.uniform(-rr, rr) * 0.5, fz_ + 0.15), n=_rp.randint(4, 9), speed=_rp.uniform(1.4, 2.4), seed=f, up=1.8)
+EMBP.bake()
+# CORRIDA DE 600 m: estouro da barreira do som na largada (cone de vapor + anel de choque + clarao + poeira) e rastro de vento
+VAP = make('cone', M.HIDE, (0.7, 0.7, 1.2), rot=(0, math.pi / 2, 0), mat=toon('vapor', '#ffffff', flat=True, alpha=True, rim=False), segs=28)
+VAP.color = (1, 1, 1, 0)
+RNG = make('torus:0.06', M.HIDE, (1, 1, 1), rot=(0, math.pi / 2, 0), mat=toon('shockv', '#fff4dc', flat=True, alpha=True), segs=40); RNG.color = (1, 1, 1, 0)
+BST = STREET + 5; rpos = lambda f: (-20 + 20 * (f - STREET) / 30.0, RY - 1.0, 0)
+L = [[], [], []]; S = []; A = []; L2 = [[], [], []]; S2 = []; A2 = []
+for f in range(BST - 1, BST + 20):
+    on = BST <= f < BST + 18; g = f - BST; x, y, z = rpos(f)
+    for j, v in enumerate((x - 0.9, y, 1.0) if on else M.HIDE): L[j].append((f, v))
+    S.append((f, (0.6 + 0.6 * ss(0, 6, g)) if on else 0)); A.append((f, 0.75 * (1 - ss(4, 17, g)) if on else 0))
+    bx = rpos(BST)[0] - 0.4
+    for j, v in enumerate((bx, y, 1.0) if on else M.HIDE): L2[j].append((f, v))
+    S2.append((f, (0.4 + 3.6 * (1 - (1 - g / 17) ** 2)) if on else 0)); A2.append((f, 0.85 * (1 - g / 17) if on else 0))
+for j in range(3): key(VAP, 'location', j, L[j]); key(RNG, 'location', j, L2[j])
+for j in range(3): key(VAP, 'scale', j, [(f, v) for f, v in S]); key(RNG, 'scale', j, [(f, v * (0.35 if j == 0 else 1.0)) for f, v in S2])
+key(VAP, 'color', 3, A); key(RNG, 'color', 3, A2)
+fx.flash_at(BST, (rpos(BST)[0], RY - 1.0, 1.0), R=1.6, life=6)
+fx.puff(BST, (rpos(BST)[0], RY - 1.0, 0.1), n=12, size=0.3, spread=1.6, up=0.5, life=34, seed=611)
+fx.debris_burst(BST, (rpos(BST)[0], RY - 1.0, 0.05), n=10, speed=3.2, seed=612, size=0.03)
+for f in range(STREET, F[33][1], 1):   # riscos de vento grossos dos dois lados (velocidade)
+    fx.gust(f, rpos(f), (20.0, 0.0), seed=33, n=2)
+# ESTADIO: chuva de papel picado quando o Rafa abre os bracos para a arquibancada (b28) e no fim (b41)
+CONF_M = [toon('cf%d' % k, c, flat=True) for k, c in enumerate(('#ff4d6d', '#ffd23f', '#3ec1ff', '#7bdc4a', '#ffffff', '#c77dff'))]
+CONF = M.Pool(lambda i: make('cube', M.HIDE, (0.025, 0.016, 0.002), mat=CONF_M[i % 6], segs=4, smooth=False), 160)
+for bb, cx_, cy_ in ((28, 22.0, 0.5), (41, 21.0, -0.5)):
+    for f in range(B0(bb), B1(bb)):
+        for _ in range(2):
+            p0 = (cx_ + _rp.uniform(-4, 4), cy_ + _rp.uniform(-3, 4), _rp.uniform(3.0, 4.5)); lf = _rp.randint(70, 110); ph = _rp.uniform(0, 6.28); sp = _rp.uniform(0.15, 0.3)
+            CONF.spawn(f, min(B1(bb) - 1, f + lf), lambda g, ff, p0=p0, lf=lf, ph=ph, sp=sp: (
+                (p0[0] + 0.25 * math.sin(g * 0.12 + ph), p0[1] + 0.2 * math.cos(g * 0.09 + ph), max(0.01, p0[2] - 0.045 * g)), 1.0 if p0[2] - 0.045 * g > 0.01 else 0.6, 1.0,
+                (g * sp + ph, g * sp * 0.7, ph)))
+CONF.bake(rot=True)
 # b22 mola
 MARK('fx.bake()')
 fx.bake()
@@ -1090,12 +1147,23 @@ for hf in HITS6: key(FL, 'energy', 0, [(hf, 2200), (hf + 3, 900)])
 MARK('# ======================================')
 # ================================================================== camera
 SHAKE = STEPSHAKE + [(HIT4, 8, 0.03), (CRK - 1, 26, 0.09), (JMP - 2, 10, 0.05)] + [(hf, 5, 0.015) for hf in HITS6] + [(lf, 6, 0.03) for lf, _ in LAND] + [(BOOM, 8, 0.05)]
+EVT = sorted(set([HIT4, CRK, JMP, BOOM, CUT5 + 16, GRAB, HITS6[0]] + [lf for lf, _ in LAND]))   # eventos que ganham close
 CX = [[], [], []]; TX = [[], [], []]; LN = []; pc = pt = None; pb = None
 for f in range(NF):
     b = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]; a0, a1 = B0(b), B1(b)
     c, t, l = CAMS[b](f - a0, f, a1 - a0)
     if b != pb or math.dist(c, pc) > 1.5 or math.dist(t, pt) > 3.0: pc, pt = c, t   # corte (ou troca de cenario no meio da cena): comeca no lugar exato
     pc, pt, pb = c, t, b
+    if b not in (31, 32):   # DIRECAO: arco lateral (alterna lado a cada cena), dolly lento e CLOSE no evento (aproxima, segura, abre de novo)
+        T = (f - a0) / max(1, a1 - a0); sg = 1 if b % 2 else -1
+        ang = sg * math.radians(11) * (2 * ss(0, 1, T) - 1)
+        d = Vector(c) - Vector(t); d = Vector((d.x * math.cos(ang) - d.y * math.sin(ang), d.x * math.sin(ang) + d.y * math.cos(ang), d.z))
+        k = lerp(1.07, 0.92, ss(0, 1, T)) if b % 3 else lerp(0.93, 1.06, ss(0, 1, T))
+        for e in EVT:
+            if a0 <= e < a1 and -12 <= f - e < 44:
+                gg = f - e; w = ss(-12, -2, gg) * (1 - ss(16, 44, gg)); k *= 1 - 0.32 * w
+        if d.length * k < min(1.6, d.length): k = min(1.6, d.length) / max(0.01, d.length)
+        c = tuple(Vector(t) + d * k)
     hh = 0.012   # respiracao de camera na mao
     c = (c[0] + hh * (math.sin(f / 31.0) + 0.6 * math.sin(f / 13.0 + 1.3)), c[1] + hh * 0.5 * math.sin(f / 41.0 + 2.0), c[2] + hh * (math.sin(f / 37.0 + 0.7) + 0.5 * math.sin(f / 17.0)))
     sh = [0.0, 0.0, 0.0]
