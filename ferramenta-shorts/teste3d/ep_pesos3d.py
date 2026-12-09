@@ -667,10 +667,10 @@ def cam35(g, f, n):
     return lerpv((PX + 0.8, HY + 27.7, 1.28 + 1.4), (PX + 0.6, HY + 27.2, 1.28 + 1.2), k), (PX - 0.3, HY + 24.4, 1.28 + 0.95), 26
 CAMS[35] = cam35
 CAMS[36] = mv((PX - 1.6, HY + 21.0, 2.9), (PX + 0.6, HY + 27, 1.6), (PX - 2.0, HY + 20.4, 3.0), (PX + 1.2, HY + 29.0, 1.4), 26, 22)
-CAMS[37] = mv((BOL[0] - 2.8, BOL[1] - 2.8, 2.4), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), (BOL[0] - 2.4, BOL[1] - 3.0, 2.5), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), 24, 26)
+CAMS[37] = mv((BOL[0] - 2.2, BOL[1] - 3.2, 2.5), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), (BOL[0] - 2.4, BOL[1] - 3.0, 2.5), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), 24, 26)
 CAMS[38] = mv((EB[0] + 0.3, -7.2, 1.5), (EB[0] + 0.2, 0, 1.1), (EB[0] + 0.1, -6.8, 1.5), (EB[0] + 0.1, 0, 1.1), 20, 20)
 CAMS[39] = mv((PX + 3.0, HY + 25.0, 4.5), (ROCKS[0] - 2.0, ROCKS[1] - 1.8, 0.5), (PX + 4.0, HY + 26.0, 4.0), (ROCKS[0] - 2.2, ROCKS[1] - 2.0, 0.5), 30, 34)
-CAMS[40] = mv((PX - 1.2, HY + 18.2, 1.8 + 1.28), (PX + 0.2, HY + 20.6, 1.1 + 1.28), (PX - 0.9, HY + 18.6, 1.7 + 1.28), (PX + 0.2, HY + 20.6, 1.2 + 1.28), 30, 34)
+CAMS[40] = mv((PX + 1.75, HY + 18.3, 1.75 + 1.28), (PX + 0.15, HY + 20.6, 1.1 + 1.28), (PX + 1.45, HY + 18.6, 1.7 + 1.28), (PX + 0.15, HY + 20.6, 1.2 + 1.28), 30, 34)   # lado de fora: avo e heroi lado a lado, ninguem tapa ninguem
 CAMS[41] = mv((19.1, -3.6, 1.1), (20.1, -0.75, 0.5), (19.3, -3.2, 1.0), (20.1, -0.6, 0.45), 24, 26)
 CAMS[42] = mv((PX + 0.2, HY + 14.8, 1.5 + 1.28), (PX + 0.05, HY + 18.2, 1.0 + 1.28), (PX + 0.1, HY + 15.6, 1.45 + 1.28), (PX + 0.05, HY + 18.2, 1.05 + 1.28), 26, 30)
 def CAMPOS(f):
@@ -1141,7 +1141,18 @@ key(BOAT, 'rotation_euler', 0, brx); key(BOAT, 'rotation_euler', 1, bry); key(BO
 def rope_push(q, f, r):
     """empurra um ponto da corda para fora dos objetos: piso do pier, cabeco, postes, casco/cabine do barco, agua (boia)"""
     q = Vector(q)
-    if PX - 1.25 < q.x < PX + 1.25 and HY + 2.0 < q.y < HY + 28.0 and 0.3 < q.z < 1.28 + r: q.z = 1.28 + r
+    if PX - 1.25 - r < q.x < PX + 1.25 + r and HY + 2.0 < q.y < HY + 28.0 + r and 1.12 - r < q.z < 1.28 + r:   # tabuado do pier: sai pela face mais perto (cima, lados, ponta)
+        opts = [(1.28 + r - q.z, 'z'), (q.z - (1.12 - r), 'zb'), (q.x - (PX - 1.25 - r), 'x-'), ((PX + 1.25 + r) - q.x, 'x+'), ((HY + 28.0 + r) - q.y, 'y+')]
+        m, k = min(opts)
+        if k == 'z': q.z = 1.28 + r
+        elif k == 'zb': q.z = 1.12 - r
+        elif k == 'x-': q.x = PX - 1.25 - r
+        elif k == 'x+': q.x = PX + 1.25 + r
+        else: q.y = HY + 28.0 + r
+    for X in (-1, 1):   # estacas do pier
+        for j in range(0, 26, 3):
+            c = Vector((PX + 1.1 * X, HY + 2.5 + j, 0)); dv = Vector((q.x - c.x, q.y - c.y, 0))
+            if q.z < 1.4 + r and dv.length < 0.12 + r: q = q + (dv.normalized() if dv.length > 1e-4 else Vector((X, 0, 0))) * (0.12 + r - dv.length)
     d = Vector((q.x - BOL[0], q.y - BOL[1], 0))
     rb = 0.17 if q.z < BOL[2] + 0.47 else 0.28   # fuste e chapeu (cogumelo) do cabeco
     if d.length < rb + r and q.z < BOL[2] + 0.74: q = q + d.normalized() * (rb + r - d.length) if d.length > 1e-4 else q
@@ -1157,7 +1168,7 @@ def rope_push(q, f, r):
         else: lq.z = 1.78
     q = loc + R @ lq
     wz = -0.1 + wave_amp(f) * wvh(q.x, q.y, f) + r * 0.6
-    if q.z < wz and not (PX - 1.25 < q.x < PX + 1.25 and HY + 2.0 < q.y < HY + 28.0 and q.z > 0.3): q.z = wz
+    if q.z < wz and not (PX - 1.25 - r < q.x < PX + 1.25 + r and HY + 2.0 < q.y < HY + 28.0 + r and q.z > 1.0): q.z = wz
     return q
 def rope_seg(ch, f, p0, p1, slack=0.04, wig=None, r=0.03):
     """corda de p0 a p1: curva de peso (catenaria simples) + desvio dos objetos + suavizacao; wig(t) -> deslocamento (chicote)"""

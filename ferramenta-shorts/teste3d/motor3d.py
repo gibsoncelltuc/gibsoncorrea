@@ -940,7 +940,7 @@ def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
         hang = 1.0 - min(1.0, abs(raw['sh' + sd][0]) / 0.6)              # braco caido: cotovelo relaxado, nunca reto
         out['el' + sd][0] += (-0.16 * hang - 0.09 * (0.5 + 0.5 * _nz(f, ph[3 + o], 29, 13, 6.1))) * A
         out['wr' + sd][0] += 0.12 * _nz(f, ph[4 + o], 23, 11, 5.3) * A
-    if not loco:   # postura natural (contrapposto): peso numa perna, a outra solta; troca de lado devagar
+    if not loco and abs(raw['hipL'][0]) < 0.8 and abs(raw['hipR'][0]) < 0.8:   # (sentado/ajoelhado nao tem contrapposto) postura natural (contrapposto): peso numa perna, a outra solta; troca de lado devagar
         S = math.tanh(2.5 * _nz(f, ph[20], 260, 140, 90) + 0.8 * (1 if ph[21] > 3.14 else -1)); C = 0.6 + 0.4 * still
         out['hips'][1] += 0.085 * S * C; out['spine'][1] -= 0.145 * S * C; out['head'][1] += 0.08 * S * C
         out['hips'][2] += 0.1 * S * C; out['spine'][2] -= 0.07 * S * C
