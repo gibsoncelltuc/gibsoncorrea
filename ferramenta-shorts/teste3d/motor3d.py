@@ -180,6 +180,9 @@ CUTS = set()   # quadros de corte (o episodio preenche): transicao suave nunca a
 BLEND_N = 12   # quadros de mistura entre uma acao e a seguinte
 LAG = {'hips': 0.85, 'spine': 0.7, 'neck': 0.6, 'head': 0.5, 'shL': 0.7, 'shR': 0.7, 'elL': 0.5, 'elR': 0.5, 'wrL': 0.4, 'wrR': 0.4,
        'hipL': 0.9, 'hipR': 0.9, 'knL': 0.8, 'knR': 0.8, 'anL': 0.6, 'anR': 0.6}
+SPRING = {  # frequencia (Hz), amortecimento, resposta inicial -> cada parte do corpo tem seu peso
+    'hips': (2.6, 0.8, 0.0), 'spine': (2.2, 0.7, 0.0), 'neck': (2.4, 0.62, 0.3), 'head': (2.3, 0.55, 0.4),
+    'shL': (1.9, 0.6, 0.0), 'shR': (1.9, 0.6, 0.0), 'elL': (2.1, 0.52, 0.0), 'elR': (2.1, 0.52, 0.0), 'wrL': (2.4, 0.45, 0.0), 'wrR': (2.4, 0.45, 0.0)}
 JOINTS = ['hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR', 'hipL', 'knL', 'anL', 'hipR', 'knR', 'anR']
 
 EXP = {  # brow tilt, brow h, eye open, pupil z, smile, frown, open, o
@@ -410,6 +413,7 @@ class Ator:
         ph = [rnd.uniform(0, 6.28) for _ in range(8)]
         lph = [rnd.uniform(0, 6.28) for _ in range(40)]; lspd = rnd.uniform(0.85, 1.15)   # camada de vida: cada personagem com seu ritmo
         prev_raw = None; still_s = 1.0
+        ACTS = make_acts(rnd, NF); speech_s = 0.0; beat_s = 0.0; prev_flap = 0.0; SPR = {}
         # micro-movimento dos olhos (sacadas): alvo novo a cada 0.8-3 s, chega em 4 quadros
         sac = []; t = 0; cur_s = (0.0, 0.0)
         while t < NF:
@@ -432,7 +436,10 @@ class Ator:
             # ---- camada de vida (organica, nunca repete): respiracao, peso, cotovelos soltos, balanco do tronco e da cabeca
             mv_ = sum(abs(raw[j][i] - prev_raw[j][i]) for j in JOINTS for i in range(3)) if prev_raw is not None else 0.0
             prev_raw = raw; still_s += ((1.0 - min(1.0, mv_ / 0.12)) - still_s) * 0.08
-            if d.get('life', True): raw = life_layer(raw, f * lspd, lph, still_s, loco_of(d, raw))
+            speech_s += ((1.0 if flap > 0.15 else 0.0) - speech_s) * (0.2 if flap > 0.15 else 0.04)
+            if flap - prev_flap > 0.25: beat_s = 1.0            # silaba forte: batida
+            beat_s *= 0.86; prev_flap = flap
+            if d.get('life', True): raw = life_layer(raw, f * lspd, lph, still_s, loco_of(d, raw), ACTS, speech_s, beat_s)
             # fisica: o corpo apoia no pe mais baixo (nao flutua nem afunda no chao); so' o pulo (dz > 0) tira do chao
             if d.get('ground', True) and abs(p.get('rx', 0)) < 1e-3 and abs(p.get('ry', 0)) < 1e-3 and max(abs(raw['hipL'][0]), abs(raw['hipR'][0])) < 1.1:
                 p = dict(p); p['dz'] = max(p.get('dz', 0.0), 0.0) - fk_lowz(raw) * d.get('scale', 1.0)
@@ -453,8 +460,18 @@ class Ator:
             for j in JOINTS:
                 cur = raw[j]
                 if w: cur = tuple(cur[i] + BL['j'][j][i] * w for i in range(3))
-                if contig and not newseg and d.get('lag', True):   # follow-through: pontas seguem o corpo com atraso
-                    a = LAG.get(j, 1.0); pv = R[j][-1]; cur = tuple(pv[i] + (cur[i] - pv[i]) * a for i in range(3))
+                sp = SPR.get(j)
+                if j in SPRING and d.get('lag', True) and contig and sp is not None:   # mola de 2a ordem: acelera, passa um pouco e assenta
+                    fq, zz, rr = SPRING[j]
+                    if loco_of(d, raw): fq *= 2.2; zz = max(zz, 0.8)
+                    k1 = zz / (math.pi * fq); k2 = 1 / (2 * math.pi * fq) ** 2; k3 = rr * zz / (2 * math.pi * fq); T = 1 / 30.0
+                    k2 = max(k2, T * T / 2 + T * k1 / 2, T * k1)
+                    y, yd, xp = sp; xd = [(cur[i] - xp[i]) / T for i in range(3)]
+                    y = [y[i] + T * yd[i] for i in range(3)]
+                    yd = [yd[i] + T * (cur[i] + k3 * xd[i] - y[i] - k1 * yd[i]) / k2 for i in range(3)]
+                    SPR[j] = (y, yd, cur); cur = tuple(y)
+                else:
+                    SPR[j] = (list(cur), [0.0, 0.0, 0.0], cur)
                 R[j].append(cur)
             if w:
                 rl = tuple(rl[i] + BL['rl'][i] * w for i in range(3)); rzz += BL['rz'] * w; rxx += BL['rx'] * w; ryy += BL['ry'] * w
@@ -625,9 +642,20 @@ def fk_lowz(raw):
         for q in ((0.1 * X, 0.04, 0.0), (0.1 * X, -0.17, 0.006), (0.1 * X, -0.06, 0.0)):
             lo = min(lo, (M @ Vector(q)).z)
     return lo
-def life_layer(raw, f, ph, still, loco):
+def make_acts(rnd, nf):
+    """atos espontaneos de quem esta parado: olhar em volta, trocar o peso, ombro, ajeitar o braco, acenar com a cabeca, respirar fundo"""
+    acts = []; t = rnd.randint(10, 50)
+    while t < nf:
+        k = rnd.choice(('look', 'look', 'shift', 'shrug', 'arm', 'nod', 'sigh', 'tilt'))
+        dur = {'look': rnd.randint(40, 75), 'shift': rnd.randint(50, 90), 'shrug': 26, 'arm': rnd.randint(35, 60), 'nod': 22, 'sigh': 45, 'tilt': rnd.randint(35, 60)}[k]
+        acts.append((t, dur, k, rnd.choice((-1, 1)), rnd.uniform(0.7, 1.2))); t += dur + rnd.randint(15, 55)
+    return acts
+def _env(g, dur, a=0.3, r=0.35):
+    if g < 0 or g > dur: return 0.0
+    return ss(0, dur * a, g) * (1 - ss(dur * (1 - r), dur, g))
+def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
     """vida em cima de qualquer acao: forte quando o personagem esta parado, suave quando ja' se mexe"""
-    A = 0.3 + 0.7 * still
+    A = 0.6 + 0.7 * still
     out = {j: list(v) for j, v in raw.items()}
     br = math.sin(2 * math.pi * f / 84.0 + ph[0])                       # respiracao (~2,8 s)
     out['spine'][0] += 0.022 * br * A; out['neck'][0] -= 0.012 * br * A; out['head'][0] -= 0.008 * br * A
@@ -638,7 +666,13 @@ def life_layer(raw, f, ph, still, loco):
         hang = 1.0 - min(1.0, abs(raw['sh' + sd][0]) / 0.6)              # braco caido: cotovelo relaxado, nunca reto
         out['el' + sd][0] += (-0.16 * hang - 0.09 * (0.5 + 0.5 * _nz(f, ph[3 + o], 29, 13, 6.1))) * A
         out['wr' + sd][0] += 0.12 * _nz(f, ph[4 + o], 23, 11, 5.3) * A
-    if not loco:
+    if not loco:   # postura natural (contrapposto): peso numa perna, a outra solta; troca de lado devagar
+        S = math.tanh(2.5 * _nz(f, ph[20], 260, 140, 90) + 0.8 * (1 if ph[21] > 3.14 else -1)); C = 0.6 + 0.4 * still
+        out['hips'][1] += 0.12 * S * C; out['spine'][1] -= 0.1 * S * C; out['head'][1] += 0.08 * S * C
+        out['hips'][2] += 0.1 * S * C; out['spine'][2] -= 0.07 * S * C
+        fk = 'knR' if S > 0 else 'knL'; fh = 'hipR' if S > 0 else 'hipL'; fa = 'anR' if S > 0 else 'anL'
+        out[fk][0] += 0.42 * abs(S) * C; out[fh][0] -= 0.14 * abs(S) * C; out[fa][0] -= 0.12 * abs(S) * C
+        out['shL'][1] -= 0.03 * S * C; out['shR'][1] -= 0.03 * S * C
         ws = _nz(f, ph[11], 71, 33, 15)                                    # peso passa de uma perna para outra
         out['hips'][1] += 0.04 * ws * A; out['spine'][1] -= 0.035 * ws * A
         out['knL'][0] += 0.07 * max(0, ws) * A; out['knR'][0] += 0.07 * max(0, -ws) * A
@@ -649,6 +683,36 @@ def life_layer(raw, f, ph, still, loco):
     out['head'][2] += 0.09 * _nz(f, ph[16], 57, 26, 11) * A - 0.4 * (out['spine'][2] - raw['spine'][2])
     out['head'][1] += 0.045 * _nz(f, ph[17], 49, 22, 9.7) * A
     out['neck'][2] += 0.03 * _nz(f, ph[18], 39, 16, 7) * A
+    # atos espontaneos (so' quando parado): o corpo nunca congela numa pose
+    if not loco:
+        still = max(still, 0.6)
+        for t0, dur, k, sg, mg in acts:
+            g = f - t0
+            if g < 0: break
+            if g > dur: continue
+            e = _env(g, dur) * still * mg
+            if k == 'look': out['head'][2] += 0.38 * sg * e; out['neck'][2] += 0.12 * sg * e; out['spine'][2] += 0.07 * sg * e; out['head'][0] -= 0.05 * e
+            elif k == 'shift':
+                out['hips'][1] += 0.09 * sg * e; out['spine'][1] -= 0.08 * sg * e; out['head'][1] += 0.04 * sg * e
+                out['knL' if sg > 0 else 'knR'][0] += 0.22 * e; out['hipL' if sg > 0 else 'hipR'][0] -= 0.08 * e
+            elif k == 'shrug':
+                for sd, X in (('L', 1), ('R', -1)): out['sh' + sd][1] -= 0.2 * X * e; out['el' + sd][0] -= 0.25 * e
+                out['head'][1] += 0.08 * sg * e; out['neck'][0] -= 0.05 * e
+            elif k == 'arm':
+                sd = 'L' if sg > 0 else 'R'; hang = 1.0 - min(1.0, abs(raw['sh' + sd][0]) / 0.6)
+                out['sh' + sd][0] -= 0.35 * e * hang; out['el' + sd][0] -= 0.75 * e * hang; out['wr' + sd][0] += 0.3 * e * hang; out['head'][0] += 0.06 * e
+            elif k == 'nod': out['head'][0] += 0.16 * math.sin(math.pi * 2 * g / dur) * e; out['neck'][0] += 0.05 * e
+            elif k == 'sigh': out['spine'][0] -= 0.06 * math.sin(math.pi * g / dur) * mg; out['head'][0] -= 0.06 * math.sin(math.pi * g / dur) * mg
+            elif k == 'tilt': out['head'][1] += 0.16 * sg * e; out['head'][0] += 0.04 * e
+    # fala: gesto de batida na silaba forte + cabeca acompanha
+    if speech > 0.05:
+        out['head'][0] += 0.07 * beat * speech; out['spine'][0] += 0.025 * beat * speech
+        for sd, X in (('L', 1), ('R', -1)):
+            hang = 1.0 - min(1.0, abs(raw['sh' + sd][0]) / 0.6); w_ = speech * hang * (0.55 if sd == 'L' else 1.0)
+            out['sh' + sd][0] -= (0.22 + 0.18 * beat) * w_; out['el' + sd][0] -= (0.5 + 0.35 * beat) * w_
+            out['wr' + sd][1] += 0.25 * beat * w_ * X; out['sh' + sd][1] += 0.12 * w_ * X
+    for j in ('hips', 'spine', 'neck', 'head', 'shL', 'elL', 'wrL', 'shR', 'elR', 'wrR'):   # exagero de desenho animado
+        for i in range(3): out[j][i] = raw[j][i] + 1.7 * (out[j][i] - raw[j][i])
     if loco:   # andar/correr: cabeca estabiliza contra a torcao do tronco
         out['head'][2] -= 0.5 * raw['spine'][2]; out['neck'][2] -= 0.2 * raw['spine'][2]
     return {j: tuple(v) for j, v in out.items()}
