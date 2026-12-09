@@ -87,30 +87,21 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/bold-sagan-dskrsj
 
 **Recent commits:**
-- fcc53fbdd 3D: peso real (passo afunda, poeira, lascas, onda e tranco a cada pisada), vento ao correr leve, argolas maiores com camera tornozelo->pulso, bracos tremem e caem com o peso, rosto vivo (mola nas expressoes, sobrancelha/olhos/boca/cabeca sempre se mexendo)
-- 85a7b9726 3D: movimento fluido (transicao entre acoes, expressoes misturadas, piscar/sacadas, peso, pulo com amortecimento, queda com gravidade), camera com tremor suave, nuvens andando
-- 066341c58 3D: maos modeladas (palma, 4 dedos em 2 falanges, polegar) e tenis modelado (solado, biqueira, calcanhar, lingua, cadarco)
-- 27aced13e ignora saidas do render 3D; CLAUDE.md
-- 1dc681aa6 3D: torcida fundida (render rapido), atraso nas juntas, sem clarao, cena 26 reenquadrada, script de render em trechos
+- e451dfc63 ignora legenda gerada
+- 8cb78177a 3D: b35 'voce agarra' em plano frontal 3/4 (cabeca cortada antes), b36 com heroi e barco alinhados
+- 7eac5b352 CLAUDE.md (recuperacao de sessao); ignora log do render web
+- 91e706e86 3D: link da biblioteca three no player
+- 09b043213 3D: animacao em codigo (Blender so' modela) - exportador glb+curvas e player Three.js com toon igual ao Blender (contorno, ceu, cor Standard+ganho, sombra do sol, chuva presa a camera, etiquetas viradas p/ camera); render no navegador ~0,6 s/quadro em 1080x1920
 
-**In-progress files (10):**
-- ferramenta-shorts/teste3d/ep_pesos3d.py
+**In-progress files (1):**
 - ferramenta-shorts/teste3d/motor3d.py
-- ferramenta-shorts/teste3d/exp3d.py
-- ferramenta-shorts/teste3d/web3d/data/scene.glb
-- ferramenta-shorts/teste3d/web3d/data/tracks.bin
-- ferramenta-shorts/teste3d/web3d/data/tracks.json
-- ferramenta-shorts/teste3d/web3d/index.html
-- ferramenta-shorts/teste3d/web3d/lib
-- ferramenta-shorts/teste3d/web3d/player.js
-- ferramenta-shorts/teste3d/web3d/render3d.mjs
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-08 23:26:27 UTC
+**Hook generated:** 2026-12-09 00:42:47 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
