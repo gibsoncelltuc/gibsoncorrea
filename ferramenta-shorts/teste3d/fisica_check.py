@@ -1,3 +1,4 @@
+import os
 import bisect
 """Medidor de fisica do episodio (roda dentro do Blender depois de montar a cena: `blender -b -P ep_pesos3d.py -- check`).
 Para cada personagem visivel, quadro a quadro: pe flutuando / afundando no chao real (raio para baixo no cenario),
@@ -113,6 +114,8 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
         st = [A.J['root']]
         while st:
             o = st.pop(); actset.add(o.name); OWNER[o.name] = nm_; st.extend(o.children)
+    for qn in os.environ.get('QUEM', '').split(','):
+        if qn in bpy.data.objects: qo = bpy.data.objects[qn]; print('QUEM', qn, tuple(round(x, 2) for x in qo.matrix_world.translation), tuple(round(x, 2) for x in qo.dimensions), qo.parent.name if qo.parent else '-', [m.name for m in qo.data.materials] if qo.data else '')
     dyn, stat = [], []
     for o in bpy.data.objects:
         if o.type not in ('MESH', 'CURVE') or o.name in actset or FXRX.search(o.name) or o.hide_render: continue

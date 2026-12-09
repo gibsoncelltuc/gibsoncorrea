@@ -647,8 +647,16 @@ class Ator:
             if d.get('ground', True):
                 fin = {j: R[j][-1] for j in JOINTS}; rot = abs(rxx) > 1e-3 or abs(ryy) > 1e-3
                 air = p.get('air', 0.0 if rot else max(p.get('dz', 0.0), 0.0))
-                fz = at[2] if callable(d.get('at')) else floor_at(rl[0], rl[1], at[2])
-                rl = (rl[0], rl[1], fz + air - contact_low(fin, rxx, ryy) * d.get('scale', 1.0))
+                sc_ = d.get('scale', 1.0)
+                if callable(d.get('at')):
+                    rl = (rl[0], rl[1], at[2] + air - contact_low(fin, rxx, ryy) * sc_)
+                else:   # piso medido EMBAIXO de cada ponto de apoio (areia em rampa, degrau): deitado, a cabeca nao entra no morro
+                    cps = contact_pts(fin, rxx, ryy); lo = min(q.z - r for q, r in cps); cz, sz = math.cos(rzz), math.sin(rzz); need = -9.0
+                    for q, r in cps:
+                        if q.z - r > lo + 0.25: continue
+                        wx = rl[0] + sc_ * (cz * q.x - sz * q.y); wy = rl[1] + sc_ * (sz * q.x + cz * q.y)
+                        need = max(need, floor_at(wx, wy, at[2]) - (q.z - r) * sc_)
+                    rl = (rl[0], rl[1], need + air)
             lastev = ev
             # expressao com mola: chega, passa um pouco e assenta (rosto vivo, nao troca seca)
             if not contig or evx is None: evx = list(ev); evv = [0.0] * len(ev); evt_prev = ev
@@ -844,6 +852,17 @@ for _s, _X in (('L', 1), ('R', -1)):
                 (('hips',), (0.08 * _X, 0.11, 0.82), 0)]
 CONTACT += [(('hips',), (0, 0.0, 0.77), 0), (('hips', 'spine'), (0, 0.15, 1.1), 0), (('hips', 'spine'), (0, 0.15, 1.3), 0),
             (('hips', 'spine'), (0, -0.16, 1.15), 0), (('hips', 'spine', 'neck', 'head'), (0, 0, 1.66), 0.25)]
+def contact_pts(fin, rx=0.0, ry=0.0):
+    """pontos de apoio do corpo (pe, joelho, bumbum, costas, cabeca) ja' girados pelo corpo inteiro: [(ponto, raio)]"""
+    Rt = Euler((rx, ry, 0.0), 'XYZ').to_matrix().to_4x4(); cache = {}; out = []
+    for js, pt, r in CONTACT:
+        Mx = cache.get(js)
+        if Mx is None:
+            Mx = Rt
+            for j in js: Mx = Mx @ _fkm(j, tuple(fin[j]))
+            cache[js] = Mx
+        out.append((Mx @ Vector(pt), r))
+    return out
 def contact_low(fin, rx=0.0, ry=0.0):
     """altura do ponto do corpo mais baixo (pe, joelho, bumbum, costas, cabeca), com o giro do corpo inteiro -> 0 = encosta no chao"""
     Rt = Euler((rx, ry, 0.0), 'XYZ').to_matrix().to_4x4(); cache = {}; lo = 9.0

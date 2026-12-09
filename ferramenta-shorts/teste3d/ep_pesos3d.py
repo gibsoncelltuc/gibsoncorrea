@@ -1142,7 +1142,8 @@ def rope_push(q, f, r):
     q = Vector(q)
     if PX - 1.25 < q.x < PX + 1.25 and HY + 2.0 < q.y < HY + 28.0 and 0.3 < q.z < 1.28 + r: q.z = 1.28 + r
     d = Vector((q.x - BOL[0], q.y - BOL[1], 0))
-    if d.length < 0.17 + r and q.z < BOL[2] + 0.5: q = q + d.normalized() * (0.17 + r - d.length) if d.length > 1e-4 else q
+    rb = 0.17 if q.z < BOL[2] + 0.47 else 0.28   # fuste e chapeu (cogumelo) do cabeco
+    if d.length < rb + r and q.z < BOL[2] + 0.74: q = q + d.normalized() * (rb + r - d.length) if d.length > 1e-4 else q
     d = Vector((q.x - EB[0], q.y - EB[1], 0))
     if d.length < 0.45 + r and q.z < 1.35 and abs(q.x - EB[0]) < 3: q = q + d.normalized() * (0.45 + r - d.length) if d.length > 1e-4 else q
     loc, R, _, _ = boat_tf(f); lq = R.transposed() @ (q - loc)
