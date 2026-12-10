@@ -38,6 +38,7 @@ AVO = dict(shirt='#8a7a62', pants='#4a3d30', skin='#e6b48c', hair='#ece8e0', bro
 PITCH = dict(shirt='#f4f4f4', pants='#9aa0a8', skin='#c99067', hair='#1a1a1a', iris='#3a2a1e', shoe='#1f1f24', hairstyle='short', cap='#c0392b', numero='9', stripe='#c0392b')
 if os.environ.get('PALITO'):   # versao boneco palito 3D (estilo do modelo antigo): so' os personagens mudam
     for _c in (HERO_T, HERO_B, RAFA, AVO, PITCH): _c['palito'] = True
+    HERO_T['exmap'] = HERO_B['exmap'] = M.HERO_EXMAP
     AVO.update(hair='#b8b2aa', brow='#bdb7af', mustache='#c4beb6')   # rosto branco: cabelo/bigode cinza para ler
     M.palito_contato()
 VT = Ator('VT', HERO_T); VB = Ator('VB', HERO_B); KID = Ator('KD', HERO_B); RF = Ator('RF', RAFA); AV = Ator('AV', AVO); PT = Ator('PT', PITCH)
@@ -413,11 +414,60 @@ RF.seg(a0, a1, M.A_laugh_point, at=(22.3, 0.6, 0), expr='laugh', dirp=-1, face=(
 # --- b16: Rafa puxa a manga e ve a argola
 b = 16; a0, a1 = F[b]; PULL16 = WT('puxou', 16)
 VT.seg(a0, a1, M.A_hold_out, at=(20.39, -0.24, 0), face=(21.31, -0.66), tocam=0.55, expr=[(0, 'worried')], side='L', yaw=0.0)
-RF.seg(a0, a1, M.A_grab_wrist, at=(21.31, -0.66, 0), face=(20.39, -0.24), tocam=0.3, expr=[(0, 'serious'), (PULL16 - a0 + 10, 'listen')], look=(0.0, -0.01))
+if os.environ.get('PALITO'): B16 = (a0, a1)
+else: RF.seg(a0, a1, M.A_grab_wrist, at=(21.31, -0.66, 0), face=(20.39, -0.24), tocam=0.3, expr=[(0, 'serious'), (PULL16 - a0 + 10, 'listen')], look=(0.0, -0.01))
 # --- b17: tenta arrancar, nao levanta o braco
 b = 17; a0, a1 = F[b]
-VT.seg(a0, a1, M.A_hold_out, at=(20.39, -0.24, 0), face=(21.31, -0.66), tocam=0.55, expr='smug', side='L')
-RF.seg(a0, a1, M.A_grab_wrist, at=(21.31, -0.66, 0), face=(20.39, -0.24), tocam=0.3, expr=[(0, 'strain'), (50, 'shocked')], tug=1)
+if os.environ.get('PALITO'):
+    # PUXAO DE VERDADE: ciclos de ~1 s (prepara, arranca para tras, segura tremendo, solta e reagarra), forca diferente a cada vez;
+    # as duas maozinhas pretas agarram a argola do heroi (IK no ponto real da argola) e o braco dele quase nao cede
+    T17 = a0
+    def tug17(f, t0=None):
+        g = f - (T17 if t0 is None else t0); per = 30.0; k = int(g // per); u = (g % per) / per; amp = (0.75, 1.0, 0.85, 1.15, 0.95, 1.2, 1.0, 1.1)[k % 8]
+        if u < 0.2: v = -0.25 * ss(0, 0.2, u)                       # antecipa: chega para a frente
+        elif u < 0.34: v = -0.25 + 1.25 * ss(0.2, 0.34, u)          # arranca para tras
+        elif u < 0.72: v = 1.0 + 0.06 * math.sin(g * 2.1) * (1 - ss(0.6, 0.72, u))   # segura tremendo de forca
+        else: v = 1.0 - ss(0.72, 1.0, u)                             # solta o corpo e reagarra
+        return v * amp * ss(0, 12, g)
+    RZ17 = math.atan2(20.39 - 21.31, -(-0.24 + 0.66)) + math.radians(18)
+    def cuff_center(f):
+        sc.frame_set(f); E = VT.J['elL'].matrix_world; W = VT.J['wrL'].matrix_world.translation
+        c = E @ (Vector((0.245, 0, 0.855)) - M.REST['VTelL']); return c, (W - E.translation).normalized()
+    def rafa_tug(g, f, d):
+        v = tug17(f, d.get('t0')) * d.get('amp', 1.0); p = M.base()
+        p['spine'][0] = -0.12 - 0.3 * v; p['head'][0] = 0.1 + 0.18 * v; p['neck'][0] = 0.05 * v     # inclina para tras, cabeca para frente (forca)
+        p['hipL'][0] = -0.35 - 0.25 * v; p['knL'][0] = 0.35 + 0.35 * v; p['anL'][0] = -0.05       # perna da frente firma
+        p['hipR'][0] = 0.25 + 0.15 * v; p['knR'][0] = 0.45 + 0.25 * v; p['anR'][0] = 0.15         # perna de tras empurra
+        p['spine'][2] = 0.12 * math.sin(f / 13.0); p['hips'][2] = -0.06 * math.sin(f / 13.0)
+        p['dx'] = 0.0; p['dy'] = 0.0
+        c, ax = cuff_center(f); up = Vector((0, 0, 1)); sd = ax.cross(up).normalized()
+        Rm = M.Euler((0, 0, -RZ17)).to_matrix(); low = M.contact_low({j: tuple(p[j]) for j in M.JOINTS})
+        base_ = Vector((21.31, -0.66, -low))
+        hands = d.get('hands', ('L', 'R')); w = d['reach'](f) if 'reach' in d else 1.0
+        if w < 1.0:
+            q = M.A_talk(g, f, d) if hasattr(M, 'A_talk') else M.idle(M.base(), f)
+            for j in M.JOINTS: q[j] = list(q[j])
+        for s_, off in (('L', 0.055), ('R', -0.055)):   # uma mao de cada lado da argola, um pouco para o lado do Rafa
+            if s_ not in hands: continue
+            tg = c + ax * off + Vector((0.0, 0.0, 0.03 if s_ == 'L' else -0.03))
+            tg += (Vector((21.31, -0.66, c.z)) - c).normalized() * 0.07
+            M.ik_arm(p, s_, Rm @ (tg - base_), iters=40)
+            p['wr' + s_][0] = -0.3
+        if w < 1.0: p = M.mixp(q, p, w)
+        return p
+    def hero_held(g, f, d):
+        p = M.A_hold_out(g, f, d); v = tug17(f)
+        p['shL'][2] += -0.1 * v; p['shL'][0] += 0.06 * v; p['spine'][2] += 0.05 * v; p['spine'][0] += 0.03 * v   # o braco cede so' um pouco
+        p['head'][1] += 0.05 * math.sin(f / 9.0) * min(1.0, g / 20.0)   # balanca a cabeca rindo
+        return p
+    VT.seg(a0, a1, hero_held, at=(20.39, -0.24, 0), face=(21.31, -0.66), tocam=0.55, expr=[(0, 'smug'), (40, 'laugh'), (75, 'smug')], side='L')
+    RF.seg(a0, a1, rafa_tug, at=(21.31, -0.66, 0), rz=RZ17, expr=[(0, 'strain'), (50, 'shocked')], life=False)
+    # b16: o Rafa conversa, estica a mao, agarra a manga/argola com uma mao e da' puxadinhas curiosas
+    RF.seg(B16[0], B16[1], rafa_tug, at=(21.31, -0.66, 0), rz=RZ17, expr=[(0, 'grin'), (PULL16 - B16[0] + 10, 'listen')], life=False,
+           t0=PULL16 - 6, amp=0.3, hands=('R',), reach=lambda f: ss(PULL16 - 16, PULL16 - 2, f))
+else:
+    VT.seg(a0, a1, M.A_hold_out, at=(20.39, -0.24, 0), face=(21.31, -0.66), tocam=0.55, expr='smug', side='L')
+    RF.seg(a0, a1, M.A_grab_wrist, at=(21.31, -0.66, 0), face=(20.39, -0.24), tocam=0.3, expr=[(0, 'strain'), (50, 'shocked')], tug=1)
 # --- b18..b23 praia a noite
 b = 18; a0, a1 = F[b]
 VB.seg(a0, a1, M.A_take_ring, at=(-2, HY + 2, 0), rz=deg(10), expr='worried')
@@ -704,6 +754,8 @@ RV = {'wL': [(0, 0), (B0(1), 1), (B1(1), 0), (PULL16 + 6, 1), (B1(17), 0), (B0(3
       'wR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (CARRY['wR'][0], 0)],
       'aL': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (CARRY['aL'][0], 0)],
       'aR': [(0, 0), (B0(1), 1), (B1(1), 0), (B0(31), 1), (CARRY['aR'][0], 0)]}
+if os.environ.get('PALITO'):   # palito nao tem agasalho: as argolas aparecem o video todo, ate' ele tirar (b31)
+    RV = {k: [(0, 1), (CARRY[k][0], 0)] for k in RV}
 for k, pairs in RV.items(): vis(VT.rings[k], pairs)
 vis(VB.rings['wL'], [(0, 1), (WT('tirou', 18) + 6, 0), (B0(23) + 14, 1)])
 # manga puxada (b16-17) e mangas/calcas sobem ao tirar as argolas (b31)
@@ -838,6 +890,24 @@ for nome, ac in (('vt', VT), ('vb', VB), ('kid', KID), ('rf', RF), ('pt', PT)): 
 for f in range(F[14][0], F[14][1], 9):
     sc.frame_set(f); a = VT.J['anL' if (f // 9) % 2 else 'anR'].matrix_world.translation
     crack_at(CRACKS[ci % len(CRACKS)], f, (a.x, a.y, 0), 0.14) if ci < len(CRACKS) else None; ci += 1
+if os.environ.get('PALITO'):   # efeitos a mais: cada puxao do Rafa arrasta o pe (poeira), estala a argola (faisca) e espirra suor
+    a17, e17 = F[17]
+    for f in range(a17 + 6, e17 - 4):
+        g = f - a17; u = (g % 30) / 30.0
+        if abs(u - 0.27) < 1 / 60.0:   # instante do arranque
+            sc.frame_set(f); fp = RF.J['anR'].matrix_world.translation; hd = RF.J['head'].matrix_world @ Vector((0, 0, 0.23))
+            fx.puff(f, (fp.x, fp.y, 0.04), n=4, size=0.1, spread=0.35, up=0.12, life=18, seed=f, drift=(0.3, -0.2, 0.1))
+            c_ = VT.J['elL'].matrix_world @ (Vector((0.245, 0, 0.855)) - M.REST['VTelL'])
+            fx.sparks(f + 1, tuple(c_), n=6, speed=1.2, seed=f + 3, up=0.4)
+            fx.splash(f + 2, (hd.x, hd.y, hd.z + 0.1), n=5, speed=1.1, seed=f + 5, size=0.022)
+            STEPSHAKE.append((f, 5, 0.01))
+    # suor de esforco nas cenas de forca (garfo, flexao, corda)
+    for ac, bb in ((KID, 8), (KID, 10), (VT, 35), (VT, 36), (VT, 37), (RF, 41)):
+        a_, e_ = F[bb]
+        for f in range(a_ + 10, e_ - 6, 22):
+            sc.frame_set(f); hd = ac.J['head'].matrix_world @ Vector((0, 0, 0.23))
+            if (ac.J['root'].matrix_world.translation - Vector(M.HIDE)).length < 5: continue
+            fx.splash(f, (hd.x, hd.y, hd.z + 0.12), n=3, speed=0.9, seed=f + bb, size=0.02)
 # b1: os bracos caem com o peso e o chao sente
 fx.puff(DROP1, (0.0, -0.4, 0.04), n=7, size=0.2, spread=0.8, up=0.2, life=26, seed=101); fx.shockwave(DROP1, (0.0, -0.4, 0.02), R=1.3, life=12)
 STEPSHAKE.append((DROP1, 8, 0.03))
@@ -1333,6 +1403,58 @@ for f in range(NF):
     c = (c[0] + sh[0], c[1] + sh[1], c[2] + sh[2])
     for j in range(3): CX[j].append((f, c[j])); TX[j].append((f, t[j]))
     LN.append((f, l))
+# ENQUADRAMENTO AUTOMATICO: cabeca que esta no quadro nunca sai cortada (topo/lados); a camera sobe, anda de lado ou recua,
+# suave e dentro da mesma cena (corte continua seco). Mede a cabeca real de cada personagem (palito = cabeca maior).
+if os.environ.get('PALITO') or os.environ.get('AUTOFRAME'):
+    _t0 = _t.time(); STF = 2; UPV = Vector((0, 0, 1)); OFF = {}
+    HD_ = [(ac, bpy.data.objects.get(ac.P + 'hdS')) for ac in M.ATORES]
+    for f in range(0, NF, STF):
+        sc.frame_set(f)
+        c = Vector([CX[j][f][1] for j in range(3)]); t = Vector([TX[j][f][1] for j in range(3)]); tv = 12.0 / LN[f][1]; th = tv * 9 / 16
+        fw = (t - c).normalized(); rt = fw.cross(UPV).normalized(); up = rt.cross(fw)
+        heads = []
+        for ac, hs in HD_:
+            R_ = ac.J['root']
+            if R_.matrix_world.to_scale()[0] < 0.01 or (R_.matrix_world.translation - Vector(M.HIDE)).length < 5: continue
+            o = hs or ac.J['head']; hc = o.matrix_world @ Vector((0, 0, 0.23)); rad = 0.255 * o.matrix_world.to_scale()[0] + 0.07   # + cabelo
+            heads.append((hc, rad))
+        upw = side = back = 0.0
+        for _ in range(8):
+            cc = c - fw * back + rt * side + UPV * upw; tt = t + rt * side + UPV * upw
+            bad = False; L_ = R2_ = T_ = 0.0
+            for hc, rad in heads:
+                v = hc - cc; z = v.dot(fw)
+                if z < 0.4 or z > 12: continue
+                x = v.dot(rt) / (z * th); y = v.dot(up) / (z * tv); ry = rad / (z * tv); rx = rad / (z * th)
+                if abs(x) > 0.98 or abs(y) > 0.98: continue          # cabeca fora de proposito (close de outra coisa)
+                if y + ry > 0.9: T_ = max(T_, (y + ry - 0.9) * z * tv)
+                if x + rx > 0.94: R2_ = max(R2_, (x + rx - 0.94) * z * th)
+                if x - rx < -0.94: L_ = max(L_, (-0.94 - (x - rx)) * z * th)
+            if T_ > 0.005: upw += T_ * 1.05; bad = True
+            if R2_ > 0.005 and L_ > 0.005: back += 0.25; bad = True
+            elif R2_ > 0.005: side += R2_ * 1.05; bad = True
+            elif L_ > 0.005: side -= L_ * 1.05; bad = True
+            if not bad: break
+        OFF[f] = (upw, side, back, rt.copy(), fw.copy())
+    # suaviza dentro de cada cena: pega o maximo numa janela (antecipa) e alisa
+    segs_ = sorted(set([B0(b) for b in BT] + [NF]))
+    for i in range(len(segs_) - 1):
+        a, e = segs_[i], segs_[i + 1]; ks = [f for f in range(a - a % STF, e, STF) if a <= f < e and f in OFF]
+        if not ks: continue
+        def win(f, idx):
+            vals = [OFF[k][idx] for k in ks if abs(k - f) <= 18]
+            return max(vals, key=abs) if vals else 0.0
+        sm = {k: [win(k, 0), win(k, 1), win(k, 2)] for k in ks}
+        for f in range(a, e):
+            ws = [(k, max(0.0, 1 - abs(k - f) / 14.0)) for k in ks if abs(k - f) < 14]
+            tw = sum(w for _, w in ws) or 1.0
+            o = [sum(sm[k][q] * w for k, w in ws) / tw for q in range(3)]
+            if max(abs(x) for x in o) < 1e-4: continue
+            k0 = min(ks, key=lambda k: abs(k - f)); rt, fw = OFF[k0][3], OFF[k0][4]
+            dc = UPV * o[0] + rt * o[1] - fw * o[2]; dt = UPV * o[0] + rt * o[1]
+            for j in range(3):
+                CX[j][f] = (f, CX[j][f][1] + dc[j]); TX[j][f] = (f, TX[j][f][1] + dt[j])
+    print('AUTOFRAME %.0fs quadros corrigidos %d' % (_t.time() - _t0, sum(1 for v in OFF.values() if max(abs(v[0]), abs(v[1]), abs(v[2])) > 0.005)))
 for j in range(3): key(cam, 'location', j, CX[j]); key(tgt, 'location', j, TX[j])
 key(cam_d, 'lens', 0, LN)
 # chuva presa a camera nas cenas de tempestade

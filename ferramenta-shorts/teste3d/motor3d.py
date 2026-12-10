@@ -344,6 +344,15 @@ for _k, _v in EXP3.items():
     _b = list(EXP[_k])
     for _i, _x in EXP_FIX.get(_k, {}).items(): _b[_i] = _x
     EXP[_k] = tuple(_b) + tuple(_v)
+def _exp_mix(base_, **over):   # expressao nova a partir de outra (indices: 0 sobrancelha incl., 1 altura, 2 olho aberto, 4 sorriso, 5 boca triste, 6 aberta, 7 'o')
+    v = list(EXP[base_])
+    for k, x in over.items(): v[int(k[1:])] = x
+    return tuple(v)
+EXP['confiante'] = _exp_mix('happy', i0=-0.3, i2=0.9, i4=0.85)          # sobrancelha firme + sorriso: decidido e feliz
+EXP['curioso'] = _exp_mix('happy', i0=0.2, i1=0.016, i2=1.1, i4=0.6)      # sobrancelha sobe, olho aberto, sorriso leve
+EXP['animado'] = _exp_mix('happy', i0=-0.1, i2=1.0, i4=0.6, i6=0.4)        # sorriso de boca aberta
+HERO_EXMAP = {'sad': 'curioso', 'worried': 'curioso', 'determined': 'confiante', 'serious': 'confiante', 'angry': 'confiante',
+              'grit': 'animado', 'neutral': 'happy', 'listen': 'curioso'}   # palito: heroi feliz, nunca de boca virada para baixo
 def expv(a, b=None, t=0.0):
     A = EXP[a]; Bv = EXP[b or a]; return tuple(lerp(x, y, t) for x, y in zip(A, Bv))
 
@@ -502,7 +511,8 @@ class Ator:
                 ax = lambda z, X=X: (0.235 + 0.01 * min(1.0, max(0.0, (1.30 - z) / 0.25))) * X
                 prof = [(round(1.32 - 0.04 * k, 3), RL) for k in range(14)] + [(0.78, RL * 0.9)]
                 skin_tube(P + 'armK' + s, prof, ax, LINE, root=J['root'], bones=[P + 'sh' + s, P + 'el' + s, P + 'wr' + s], splits=(1.05, 0.80), bw=0.035, ol=0.0, segs=10, ys=1.0)
-                make('sphere', (0.245 * X, 0, 0.765), (0.03, 0.03, 0.034), mat=LINE, parent=J['wr' + s], segs=12)
+                make('sphere', (0.245 * X, -0.004, 0.752), (0.042, 0.034, 0.05), mat=LINE, parent=J['wr' + s], segs=16)   # mãozinha preta (luva)
+                make('sphere', (0.245 * X - 0.012 * X, -0.036, 0.766), (0.017, 0.017, 0.026), rot=(-0.6, 0.3 * X, 0), mat=LINE, parent=J['wr' + s], segs=10)   # polegar
                 lx = lambda z, X=X: 0.1 * X
                 prof = [(round(0.88 - 0.05 * k, 3), RL * 1.1) for k in range(16)] + [(0.08, RL)]
                 skin_tube(P + 'leg' + s, prof, lx, LINE, root=J['root'], bones=[P + 'hip' + s, P + 'kn' + s, P + 'an' + s], splits=(0.48, 0.12), bw=0.04, ol=0.0, segs=10, ys=1.0)
@@ -563,6 +573,8 @@ class Ator:
     # ------------ linha do tempo
     def seg(self, f0, f1, act, at=(0, 0, 0), rz=0.0, expr='neutral', **kw):
         """act(g, f, d) -> pose dict (+ chaves especiais 'dz','dx','dy','drz','rx','ry'); at = posicao (ou funcao f->(x,y,z)); expr str ou [(g, nome)]"""
+        em = self.cfg.get('exmap')
+        if em: expr = em.get(expr, expr) if isinstance(expr, str) else [(gg, em.get(nm, nm)) for gg, nm in expr]
         d = dict(f0=f0, f1=f1, act=act, at=at, rz=rz, expr=expr); d.update(kw); self.segs.append(d); return d
 
     def state(self, f, nofaces=False):
