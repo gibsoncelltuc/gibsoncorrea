@@ -86,12 +86,19 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
+**Recent commits:**
+- cc0f34cf9 palito3D: envelope de altura na corrida, close do cadinho sem o menino, cena 36 mira o heroi
+- 91ac1fcf2 palito3D: corrida sem afundar a cada passo (altura suave + fase de voo), perna nao abre demais, depuradores de trajetoria
+- 474a1940a palito3D: close do cadinho sem pernas cortadas, cena 36 de lado sem nuca na tela
+- 0f0028358 palito3D: passada presa ao chao em toda corrida (sem moonwalk), fala sem tremor, maos/sapatos pretos maiores, caras felizes de esforco, medidor de tremor
+- e47c46268 CLAUDE.md: nota de recuperacao de sessao
+
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 10:41:18 UTC
+**Hook generated:** 2026-12-10 23:19:36 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)
