@@ -1,14 +1,14 @@
-# Peneira de estratégias — 09/12/2026, 21:00:10 até 23:27:35 (parcial)
+# Peneira de estratégias — 09/12/2026, 21:00:10 até 00:27:35 (parcial)
 
 5 estratégias ao mesmo tempo, nas mesmas moedas, conta demo de 2 SOL cada, 0,1 SOL por operação, preços e taxas reais. Ordenado pelo lucro líquido. "Promissora" = lucro nas duas metades do período, acerto acima do mínimo para empatar e pelo menos 15 operações.
 
 | # | Estratégia | Operações | Ganhos / perdas | Acerto | Acerto p/ empatar | Ganho médio / perda média | Bruto | Taxas | **Líquido** | 1ª metade / 2ª metade | Pior queda | Veredito |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Criador limpo com stop curto | 20 | 5 / 15 | 25% | 30% | +39,2% / -17,1% | +0,0205 | 0,0809 | **-0,0604** | -0,017 / -0,043 | 0,136 | reprovada |
-| 2 | Recuo rápido ajustado | 17 | 3 / 14 | 18% | 46% | +20,9% / -17,9% | -0,1221 | 0,0664 | **-0,1885** | -0,169 / -0,019 | 0,208 | reprovada |
-| 3 | Hype original (referência) | 48 (+2 abertas) | 23 / 25 | 48% | 67% | +8,1% / -16,4% | -0,1211 | 0,1038 | **-0,2249** | -0,217 / -0,008 | 0,248 | reprovada |
-| 4 | Sniper deixa correr | 20 | 1 / 19 | 5% | 57% | +10,7% / -14,0% | -0,1776 | 0,0775 | **-0,2551** | -0,097 / -0,158 | 0,255 | reprovada |
-| 5 | Momento com stop móvel largo | 44 (+1 abertas) | 16 / 28 | 36% | 63% | +16,8% / -28,1% | -0,3469 | 0,1713 | **-0,5182** | -0,383 / -0,135 | 0,526 | reprovada |
+| 1 | Criador limpo com stop curto | 22 | 5 / 17 | 23% | 30% | +39,2% / -16,9% | -0,0030 | 0,0886 | **-0,0916** | -0,027 / -0,064 | 0,160 | reprovada |
+| 2 | Hype original (referência) | 70 (+3 abertas) | 34 / 36 | 49% | 62% | +8,3% / -13,7% | -0,0579 | 0,1523 | **-0,2102** | -0,182 / -0,028 | 0,280 | reprovada |
+| 3 | Recuo rápido ajustado | 19 | 3 / 16 | 16% | 45% | +20,9% / -17,4% | -0,1409 | 0,0741 | **-0,2150** | -0,208 / -0,007 | 0,215 | reprovada |
+| 4 | Sniper deixa correr | 21 | 1 / 20 | 5% | 57% | +10,7% / -14,3% | -0,1949 | 0,0813 | **-0,2762** | -0,167 / -0,109 | 0,276 | reprovada |
+| 5 | Momento com stop móvel largo | 46 | 17 / 29 | 37% | 64% | +16,0% / -27,9% | -0,3579 | 0,1792 | **-0,5371** | -0,494 / -0,043 | 0,545 | reprovada |
 
 ## O que cada estratégia faz
 

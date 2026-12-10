@@ -51,13 +51,14 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- a141fcc Parciais da noite
-- 3bc097e Parciais da noite
-- 08fb166 placar do Vyx Scalp demo 09/12 21:37
-- 8cbd021 Parcial das top da noite
-- 3747895 Corrige venda falsa de −100% depois de reiniciar (moeda sem preço espera 90 s e fecha pelo preço da DexScreener); tira as 4 vendas falsas dos placares e refaz o relatório final da peneira
+- 5b6cff3 Parciais da noite
+- 9b0f572 placar do Vyx Scalp demo 09/12 23:37
+- f7b24d2 Parciais da noite
+- 61bfb56 Grid com hedge (perpétuo vendido do tamanho da moeda do grid) junto do grid e do rebalanceamento
+- 7f50911 Grid (grade) e rebalanceamento em demo com preço real (SOL, POPCAT, BONK) rodando até 9h
 
-**In-progress files (2):**
+**In-progress files (3):**
+- carteira/RELATORIO_GRADE.md
 - carteira/RELATORIO_LANCAMENTOS.md
 - carteira/RELATORIO_TOP.md
 
@@ -66,5 +67,5 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 01:31:44 UTC
+**Hook generated:** 2026-12-10 03:31:24 UTC
 <!-- post-compact-recovery-end -->
