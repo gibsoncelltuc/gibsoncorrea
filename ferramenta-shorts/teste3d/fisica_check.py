@@ -156,7 +156,7 @@ def colisao(actors, NF, beats, out, step=6, HIDE=None):
             J = A.J; rt = J['root'].matrix_world.translation
             if (HIDE is not None and (rt - Vector(HIDE)).length < 5) or J['root'].scale[0] < 0.01: continue
             W = {j: J[j].matrix_world.translation.copy() for j in ('hips', 'neck', 'head', 'shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'hipL', 'hipR', 'knL', 'knR', 'anL', 'anR')}
-            W['hc'] = J['head'].matrix_world @ Vector((0, 0, 1.66 - 1.43)); sc_ = J['root'].scale[0]
+            _hs = bpy.data.objects.get(A.P + 'hdS'); W['hc'] = (_hs or J['head']).matrix_world @ Vector((0, 0, 1.66 - 1.43)); sc_ = J['root'].scale[0] * (_hs.scale[0] if _hs else 1.0)
             vis.append((nm, A, W, sc_))
             # corpo dentro de objeto do cenario (banco, barco, cabine, poste, parede)
             worst = 0.0; what = None

@@ -36,6 +36,10 @@ HERO_B = dict(shirt='#f08a24', pants='#2a3550', skin=SKIN, hair='#2b2330', iris=
 RAFA = dict(shirt='#e2382f', pants='#7a1b22', skin='#eec08f', hair='#f2b93b', iris='#2f8f55', shoe='#1f1f24', hairstyle='topete', numero='1', stripe='#ffd23a')
 AVO = dict(shirt='#8a7a62', pants='#4a3d30', skin='#e6b48c', hair='#ece8e0', brow='#f4f1ea', iris='#5a4632', shoe='#3a2a1e', hairstyle='avo', mustache='#f1eee8', bushy=True, apron='#6b4a2e', belly=1.12, blush=True)
 PITCH = dict(shirt='#f4f4f4', pants='#9aa0a8', skin='#c99067', hair='#1a1a1a', iris='#3a2a1e', shoe='#1f1f24', hairstyle='short', cap='#c0392b', numero='9', stripe='#c0392b')
+if os.environ.get('PALITO'):   # versao boneco palito 3D (estilo do modelo antigo): so' os personagens mudam
+    for _c in (HERO_T, HERO_B, RAFA, AVO, PITCH): _c['palito'] = True
+    AVO.update(hair='#a9a39b', brow='#8f8981', mustache='#b3ada5')   # rosto branco: cabelo/bigode cinza para ler
+    M.palito_contato()
 VT = Ator('VT', HERO_T); VB = Ator('VB', HERO_B); KID = Ator('KD', HERO_B); RF = Ator('RF', RAFA); AV = Ator('AV', AVO); PT = Ator('PT', PITCH)
 
 # ================================================================== cenario: ESTADIO (origem)

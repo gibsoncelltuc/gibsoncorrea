@@ -86,19 +86,12 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**Recent commits:**
-- 1d793871b 3D: limites de junta, transicao em cascata, mola nas pernas, trava de colisao/escondido, argolas sem sobrepor, Rafa visivel, barco na onda, avo no mastro, corda com desvio, mar com espuma, explicacao enquadrada
-- 35dd4eff0 PADRAO_3D: regras de fisica (rodada 6)
-- 4989f0177 fisica: piso ignora objeto solto; medidor mostra o que esta embaixo do pe
-- a4a3cd5b8 CLAUDE.md: recuperacao de sessao
-- 6281af9ae fisica: chao por contato (pe/joelho/bumbum/costas) depois das molas, piso real por raio, avo no convés do barco, medidor fisica_check
-
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 18:29:32 UTC
+**Hook generated:** 2026-12-10 01:51:09 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)

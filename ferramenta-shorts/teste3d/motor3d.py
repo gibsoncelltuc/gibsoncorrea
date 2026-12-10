@@ -354,6 +354,9 @@ class Ator:
 
     def _build(self, cfg):
         P = self.P; J = self.J
+        pal = bool(cfg.get('palito'))
+        if pal: cfg = dict(cfg, skin=cfg.get('skin_pal', '#fbf7f0')); self.cfg = cfg   # palito: rosto branco como no modelo antigo
+        LINE = toon('palito_line', '#1d1418', shade=0.9)
         sk = toon(P + 'skin', cfg['skin']); sh = toon(P + 'shirt', cfg['shirt']); st = toon(P + 'pants', cfg['pants'])
         hr = toon(P + 'hair', cfg['hair'], shade=0.55, spec=True); shoe = toon(P + 'shoe', cfg['shoe'], spec=True)
         white = toon('white', '#fbfbf8', shade=0.82); dark = toon('dark', '#2a1c20', shade=0.9)
@@ -367,6 +370,9 @@ class Ator:
         J['spine'] = empty(P + 'spine', (0, 0, 0.98), J['hips'])
         J['neck'] = empty(P + 'neck', (0, 0, 1.36), J['spine'])
         J['head'] = empty(P + 'head', (0, 0, 1.43), J['neck'])
+        HD = J['head']
+        if pal:   # boneco palito: cabeca grande (escala fixa num no' entre a cabeca e o rosto; a cabeca continua com o squash animado)
+            HD = empty(P + 'hdS', (0, 0, 1.43), J['head']); HD.scale = (PAL_HEAD,) * 3; HD.location.z = 1.66 - 1.43 - 0.23 * PAL_HEAD   # centro da cabeca fica na altura de sempre (encosta no casaco)
         for s, X in (('L', 1), ('R', -1)):
             J['sh' + s] = empty(P + 'sh' + s, (0.235 * X, 0, 1.30), J['spine'])
             J['el' + s] = empty(P + 'el' + s, (0.245 * X, 0, 1.05), J['sh' + s])
@@ -374,66 +380,78 @@ class Ator:
             J['hip' + s] = empty(P + 'hip' + s, (0.1 * X, 0, 0.86), J['hips'])
             J['kn' + s] = empty(P + 'kn' + s, (0.1 * X, 0, 0.48), J['hip' + s])
             J['an' + s] = empty(P + 'an' + s, (0.1 * X, 0, 0.09), J['kn' + s])
-            J['eye' + s] = empty(P + 'eye' + s, (0.088 * X, -0.205, 1.685), J['head'])
+            J['eye' + s] = empty(P + 'eye' + s, (0.088 * X, -0.205, 1.685), HD)
             J['pup' + s] = empty(P + 'pup' + s, (0.088 * X, -0.205, 1.685), J['eye' + s])
-            J['brow' + s] = empty(P + 'brow' + s, (0.09 * X, -0.222, 1.77), J['head'])
+            J['brow' + s] = empty(P + 'brow' + s, (0.09 * X, -0.222, 1.77), HD)
             J['slv' + s] = empty(P + 'slv' + s, (0.245 * X, 0, 1.05), J['el' + s])
-        J['mouth'] = empty(P + 'mouth', (0, -0.214, 1.555), J['head'])
+        J['mouth'] = empty(P + 'mouth', (0, -0.214, 1.555), HD)
         for k in ('smile', 'frown', 'open', 'o'):
             J['m_' + k] = empty(P + 'm_' + k, (0, -0.214, 1.555), J['mouth'])
         OLT = 0.011; longS = cfg.get('sleeves') == 'long'; longP = cfg.get('legs') == 'long'
-        make('sphere', (0, 0.005, 0.9), (0.192, 0.145, 0.13), mat=st, ol=OLT, parent=J['hips'])
-        # tronco de adolescente: peito, cintura e ombros arredondados num tubo so' que dobra entre quadril e coluna
-        bl = cfg.get('belly', 1)
-        torso = [(1.39, .09), (1.37, .135), (1.34, .165), (1.29, .178), (1.21, .176), (1.13, .166 * bl), (1.06, .16 * bl), (1.0, .166 * bl), (0.94, .176)]
-        skin_tube(P + 'torso', torso, lambda z: 0.0, sh, root=J['root'], bones=[P + 'hips', P + 'spine'], splits=(1.0,), bw=0.05, ol=OLT, segs=24, ys=0.74)
-        if cfg.get('stripe'):
-            for X in (1, -1): make('cylcap', (0.155 * X, -0.09, 1.15), (0.012, 0.012, 0.19), mat=toon(P + 'stripe', cfg['stripe'], shade=0.8), parent=J['spine'], segs=8)
-        if cfg.get('numero'):
-            make('cylcap', (0, -0.15, 1.18), (0.075, 0.075, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
-            text3d(cfg['numero'], (0, -0.158, 1.18), 0.1, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
-        if cfg.get('apron'):
-            ap = toon(P + 'apron', cfg['apron'], shade=0.7, spec=True)
-            make('cube', (0, -0.158, 1.08), (0.165, 0.012, 0.21), mat=ap, ol=0.008, parent=J['spine'], subsurf=1)
-            make('cube', (0, -0.168, 0.74), (0.175, 0.012, 0.17), mat=ap, ol=0.008, parent=J['hips'], subsurf=1)
-            for X in (1, -1): make('cyl', (0.1 * X, -0.05, 1.3), (0.012, 0.012, 0.1), rot=(0.5, 0, 0), mat=ap, parent=J['spine'], segs=6)
-        make('cylcap', (0, 0, 1.40), (0.064, 0.06, 0.065), mat=sk, ol=OLT, parent=J['neck'], segs=14)
-        make('sphere', (0, 0, 1.66), (0.25, 0.24, 0.245), mat=sk, ol=0.012, parent=J['head'], segs=32)
+        if not pal:
+            make('sphere', (0, 0.005, 0.9), (0.192, 0.145, 0.13), mat=st, ol=OLT, parent=J['hips'])
+            # tronco de adolescente: peito, cintura e ombros arredondados num tubo so' que dobra entre quadril e coluna
+            bl = cfg.get('belly', 1)
+            torso = [(1.39, .09), (1.37, .135), (1.34, .165), (1.29, .178), (1.21, .176), (1.13, .166 * bl), (1.06, .16 * bl), (1.0, .166 * bl), (0.94, .176)]
+            skin_tube(P + 'torso', torso, lambda z: 0.0, sh, root=J['root'], bones=[P + 'hips', P + 'spine'], splits=(1.0,), bw=0.05, ol=OLT, segs=24, ys=0.74)
+            if cfg.get('stripe'):
+                for X in (1, -1): make('cylcap', (0.155 * X, -0.09, 1.15), (0.012, 0.012, 0.19), mat=toon(P + 'stripe', cfg['stripe'], shade=0.8), parent=J['spine'], segs=8)
+            if cfg.get('numero'):
+                make('cylcap', (0, -0.15, 1.18), (0.075, 0.075, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
+                text3d(cfg['numero'], (0, -0.158, 1.18), 0.1, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
+            if cfg.get('apron'):
+                ap = toon(P + 'apron', cfg['apron'], shade=0.7, spec=True)
+                make('cube', (0, -0.158, 1.08), (0.165, 0.012, 0.21), mat=ap, ol=0.008, parent=J['spine'], subsurf=1)
+                make('cube', (0, -0.168, 0.74), (0.175, 0.012, 0.17), mat=ap, ol=0.008, parent=J['hips'], subsurf=1)
+                for X in (1, -1): make('cyl', (0.1 * X, -0.05, 1.3), (0.012, 0.012, 0.1), rot=(0.5, 0, 0), mat=ap, parent=J['spine'], segs=6)
+            make('cylcap', (0, 0, 1.40), (0.064, 0.06, 0.065), mat=sk, ol=OLT, parent=J['neck'], segs=14)
+        else:   # palito: casaco curto (tronco), pescoco de traco
+            jk = [(1.38, .05), (1.372, .11), (1.36, .15), (1.34, .175), (1.31, .188), (1.27, .19), (1.2, .188), (1.12, .185), (1.04, .183), (0.97, .182), (0.92, .18), (0.89, .174), (0.87, .16), (0.858, .13), (0.852, .08)]
+            skin_tube(P + 'torso', jk, lambda z: 0.0, sh, root=J['root'], bones=[P + 'hips', P + 'spine'], splits=(1.0,), bw=0.05, ol=OLT, segs=32, ys=0.72)
+            for X in (1, -1): make('sphere', (0.2 * X, 0, 1.29), (0.05, 0.05, 0.05), mat=sh, ol=OLT, parent=J['sh' + ('L' if X > 0 else 'R')], segs=12)   # ombro do casaco
+            make('cylcap', (0, 0, 1.40), (0.026, 0.026, 0.06), mat=LINE, parent=J['neck'], segs=10)
+            if cfg.get('numero'):
+                make('cylcap', (0, -0.138, 1.17), (0.07, 0.07, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
+                text3d(cfg['numero'], (0, -0.145, 1.17), 0.095, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
+            if cfg.get('apron'):
+                ap = toon(P + 'apron', cfg['apron'], shade=0.7, spec=True)
+                make('cube', (0, -0.138, 1.06), (0.14, 0.01, 0.2), mat=ap, ol=0.008, parent=J['spine'], subsurf=1)
+        make('sphere', (0, 0, 1.66), (0.25, 0.24, 0.245), mat=sk, ol=0.012, parent=HD, segs=32)
         for s, X in (('L', 1), ('R', -1)):
-            make('sphere', (0.246 * X, 0.005, 1.645), (0.025, 0.04, 0.055), mat=sk, ol=0.008, parent=J['head'], segs=12)
-            J['chk' + s] = empty(P + 'chk' + s, (0.13 * X, -0.17, 1.6), J['head'])   # bochecha: sobe e incha no sorriso (aperta o olho por baixo)
+            if not pal: make('sphere', (0.246 * X, 0.005, 1.645), (0.025, 0.04, 0.055), mat=sk, ol=0.008, parent=HD, segs=12)
+            J['chk' + s] = empty(P + 'chk' + s, (0.13 * X, -0.17, 1.6), HD)   # bochecha: sobe e incha no sorriso (aperta o olho por baixo)
             if cfg.get('blush', True): make('sphere', (0.148 * X, -0.205, 1.6), (0.038, 0.012, 0.022), mat=blush, parent=J['chk' + s], segs=12)
-        make('sphere', (0, -0.243, 1.62), (0.022, 0.018, 0.02), mat=sk_d, ol=0.006, parent=J['head'], segs=12)
+        if not pal: make('sphere', (0, -0.243, 1.62), (0.022, 0.018, 0.02), mat=sk_d, ol=0.006, parent=HD, segs=12)
         hz = 1.665; sty = cfg.get('hairstyle', 'spiky')
         if sty in ('spiky', 'topete', 'short', 'pony'):
-            make('sphere', (0, 0.012, hz), (0.268, 0.262, 0.27), mat=hr, ol=0.012, parent=J['head'], segs=32,
+            make('sphere', (0, 0.012, hz), (0.268, 0.262, 0.27), mat=hr, ol=0.012, parent=HD, segs=32,
                  cut=lambda c: (c.z < 0.165 and c.y < -0.05) or c.z < -0.12 or (c.y < -0.2 and c.z < 0.16))
         if sty == 'spiky':
             for a, el, ln in ((-0.5, 0.55, 0.12), (-0.2, 0.7, 0.14), (0.15, 0.62, 0.13), (0.45, 0.5, 0.11), (-0.78, 0.5, 0.1), (0.78, 0.5, 0.1), (0, 1.05, 0.13), (-0.3, 1.1, 0.12), (0.35, 1.05, 0.12)):
                 d = Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el), math.sin(el)))
-                make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.5), (0.065, 0.05, ln * 0.75), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=J['head'], segs=10)
+                make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.5), (0.065, 0.05, ln * 0.75), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=HD, segs=10)
         elif sty == 'topete':
             for a, el, ln in ((-0.35, 0.95, 0.2), (0.0, 1.0, 0.22), (0.35, 0.95, 0.2), (-0.6, 0.6, 0.14), (0.6, 0.6, 0.14), (0, 1.35, 0.16)):
                 d = Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el) + 0.35, math.sin(el))).normalized()
-                make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.45), (0.08, 0.06, ln * 0.8), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=J['head'], segs=10)
+                make('cone', tuple(Vector((0, 0.01, hz)) + d * 0.24 + d * ln * 0.45), (0.08, 0.06, ln * 0.8), rot=tuple(d.to_track_quat('Z', 'Y').to_euler()), mat=hr, ol=0.009, parent=HD, segs=10)
         elif sty == 'pony':
-            make('sphere', (0, 0.25, 1.62), (0.08, 0.08, 0.14), mat=hr, ol=0.009, parent=J['head'], segs=14)
+            make('sphere', (0, 0.25, 1.62), (0.08, 0.08, 0.14), mat=hr, ol=0.009, parent=HD, segs=14)
         elif sty == 'avo':   # careca em cima, cabelo branco dos lados e atras
-            make('sphere', (0, 0.02, hz - 0.01), (0.262, 0.255, 0.26), mat=hr, ol=0.011, parent=J['head'], segs=32,
+            make('sphere', (0, 0.02, hz - 0.01), (0.262, 0.255, 0.26), mat=hr, ol=0.011, parent=HD, segs=32,
                  cut=lambda c: c.z > 0.07 or c.z < -0.14 or c.y < -0.07)
             for X in (1, -1):
-                make('sphere', (0.23 * X, -0.03, 1.69), (0.06, 0.07, 0.06), mat=hr, ol=0.009, parent=J['head'], segs=12)
+                make('sphere', (0.23 * X, -0.03, 1.69), (0.06, 0.07, 0.06), mat=hr, ol=0.009, parent=HD, segs=12)
         if cfg.get('mustache'):
             mm = toon(P + 'must', cfg['mustache'], shade=0.75)
-            for X in (1, -1): make('sphere', (0.045 * X, -0.236, 1.585), (0.055, 0.022, 0.024), rot=(0, -0.3 * X, 0), mat=mm, ol=0.006, parent=J['head'], segs=14)
+            for X in (1, -1): make('sphere', (0.045 * X, -0.236, 1.585), (0.055, 0.022, 0.024), rot=(0, -0.3 * X, 0), mat=mm, ol=0.006, parent=HD, segs=14)
         if cfg.get('glasses'):
             gm = toon('glass', '#3a2c22', shade=0.8)
-            for X in (1, -1): make('torus:0.12', (0.088 * X, -0.255, 1.685), (0.072, 0.072, 0.072), rot=(math.pi / 2, 0, 0), mat=gm, parent=J['head'], segs=20)
-            make('cyl', (0, -0.262, 1.69), (0.008, 0.008, 0.02), rot=(0, math.pi / 2, 0), mat=gm, parent=J['head'], segs=6)
+            for X in (1, -1): make('torus:0.12', (0.088 * X, -0.255, 1.685), (0.072, 0.072, 0.072), rot=(math.pi / 2, 0, 0), mat=gm, parent=HD, segs=20)
+            make('cyl', (0, -0.262, 1.69), (0.008, 0.008, 0.02), rot=(0, math.pi / 2, 0), mat=gm, parent=HD, segs=6)
         if cfg.get('cap'):
             cm = toon(P + 'cap', cfg['cap'], shade=0.7)
-            make('sphere', (0, 0.01, 1.7), (0.27, 0.265, 0.2), mat=cm, ol=0.01, parent=J['head'], segs=24, cut=lambda c: c.z < 0.0)
-            make('cylcap', (0, -0.27, 1.72), (0.18, 0.12, 0.008), mat=cm, ol=0.008, parent=J['head'], segs=20)
+            make('sphere', (0, 0.01, 1.7), (0.27, 0.265, 0.2), mat=cm, ol=0.01, parent=HD, segs=24, cut=lambda c: c.z < 0.0)
+            make('cylcap', (0, -0.27, 1.72), (0.18, 0.12, 0.008), mat=cm, ol=0.008, parent=HD, segs=20)
         bw_ = 1.15 if cfg.get('bushy') else 1.0
         for s, X in (('L', 1), ('R', -1)):
             e = J['eye' + s]; p = J['pup' + s]; ex = 0.088 * X
@@ -447,11 +465,11 @@ class Ator:
                  cut=lambda c: c.z < 0.016)   # arco grosso: forma de sobrancelha de desenho
         for s, X in (('L', 1), ('R', -1)):
             ex = 0.088 * X; ez = 1.685; HL = 0.084
-            J['lidU' + s] = empty(P + 'lidU' + s, (ex, -0.205, ez + HL), J['head'])
+            J['lidU' + s] = empty(P + 'lidU' + s, (ex, -0.205, ez + HL), HD)
             make('sphere', (ex, -0.207, ez), (0.068, 0.036, HL), mat=sk, parent=J['lidU' + s], segs=20, cut=lambda c: c.z < -0.02)
-            J['lidD' + s] = empty(P + 'lidD' + s, (ex, -0.205, ez - HL), J['head'])
+            J['lidD' + s] = empty(P + 'lidD' + s, (ex, -0.205, ez - HL), HD)
             make('sphere', (ex, -0.207, ez), (0.068, 0.036, HL), mat=sk, parent=J['lidD' + s], segs=20, cut=lambda c: c.z > 0.02)
-            J['lash' + s] = empty(P + 'lash' + s, (ex, -0.205, ez + HL), J['head'])
+            J['lash' + s] = empty(P + 'lash' + s, (ex, -0.205, ez + HL), HD)
             make('sphere', (ex, -0.205, ez + HL), (0.07, 0.012, 0.0075), mat=dark, parent=J['lash' + s], segs=14)
         J['mouth'].scale = (1.25, 1.0, 1.22)   # boca maior: expressao le no plano aberto
         J['m_grin'] = empty(P + 'm_grin', (0, -0.214, 1.575), J['mouth'])
@@ -473,11 +491,26 @@ class Ator:
         make('cube', (0, -0.226, 1.539), (0.066, 0.008, 0.01), mat=white, parent=J['m_cl'], subsurf=1)
         for tx in (-0.04, -0.013, 0.013, 0.04): make('cube', (tx, -0.233, 1.55), (0.0022, 0.002, 0.022), mat=dark, parent=J['m_cl'])
         # F: rugas da testa (espanto/medo/tristeza) e de raiva entre as sobrancelhas
-        J['wrU'] = empty(P + 'wrU', (0, -0.2, 1.86), J['head'])
+        J['wrU'] = empty(P + 'wrU', (0, -0.2, 1.86), HD)
         for zz, ww in ((1.845, 0.075), (1.875, 0.06)): make('torus:0.12', (0, -0.175 + 0.6 * (zz - 1.845), zz - 0.06), (ww, ww, 0.06), rot=(math.pi / 2, 0, 0), mat=sk_d, parent=J['wrU'], segs=24, cut=lambda c: c.z < 0.035)
-        J['wrA'] = empty(P + 'wrA', (0, -0.225, 1.75), J['head'])
+        J['wrA'] = empty(P + 'wrA', (0, -0.225, 1.75), HD)
         for X in (1, -1): make('cube', (0.017 * X, -0.226, 1.75), (0.0035, 0.004, 0.022), rot=(0, 0.25 * X, 0), mat=sk_d, parent=J['wrA'])
         rings = {}
+        if pal:   # BONECO PALITO 3D: bracos e pernas sao um traco preto (tubo fino com pele nos ossos: dobra no cotovelo/joelho), mao = bolinha, pe = gota preta
+            RL = 0.02
+            for s, X in (('L', 1), ('R', -1)):
+                ax = lambda z, X=X: (0.235 + 0.01 * min(1.0, max(0.0, (1.30 - z) / 0.25))) * X
+                prof = [(round(1.32 - 0.04 * k, 3), RL) for k in range(14)] + [(0.78, RL * 0.9)]
+                skin_tube(P + 'armK' + s, prof, ax, LINE, root=J['root'], bones=[P + 'sh' + s, P + 'el' + s, P + 'wr' + s], splits=(1.05, 0.80), bw=0.035, ol=0.0, segs=10, ys=1.0)
+                make('sphere', (0.245 * X, 0, 0.765), (0.03, 0.03, 0.034), mat=LINE, parent=J['wr' + s], segs=12)
+                lx = lambda z, X=X: 0.1 * X
+                prof = [(round(0.88 - 0.05 * k, 3), RL * 1.1) for k in range(16)] + [(0.08, RL)]
+                skin_tube(P + 'leg' + s, prof, lx, LINE, root=J['root'], bones=[P + 'hip' + s, P + 'kn' + s, P + 'an' + s], splits=(0.48, 0.12), bw=0.04, ol=0.0, segs=10, ys=1.0)
+                make('sphere', (0.1 * X, -0.05, 0.032), (0.05, 0.095, 0.034), mat=LINE, parent=J['an' + s], segs=14)
+                if cfg.get('argolas'):
+                    rings['w' + s] = cuff((0.245 * X, 0, 0.855), 0.04, 0.085, 0.12, IRONM, parent=J['el' + s], ol=0.01)
+                    rings['a' + s] = cuff((0.1 * X, 0, 0.2), 0.045, 0.1, 0.14, IRONM, parent=J['kn' + s], ol=0.01)
+            self.rings = rings; return
         # PELE NO ESQUELETO: braco e perna sao um tubo continuo que dobra no cotovelo/joelho (o player liga cada vertice
         # aos ossos sh/el/wr e hip/kn/an pelo peso) -> nada de boneco de madeira com pecas soltas
         for s, X in (('L', 1), ('R', -1)):
@@ -875,6 +908,10 @@ def contact_low(fin, rx=0.0, ry=0.0):
         lo = min(lo, (Mx @ Vector(pt)).z - r)
     return lo
 ATORES = []
+PAL_HEAD = 1.28
+def palito_contato():
+    """cabeca do palito e' maior: ajusta o ponto de apoio da cabeca (deitado)"""
+    CONTACT[-1] = (('hips', 'spine', 'neck', 'head'), (0, 0, 1.66), 0.245 * PAL_HEAD)
 _FLOOR = {}
 def floor_at(x, y, zg):
     """piso real do cenario sob (x, y): raio para baixo ignorando os personagens; so' vale perto da altura pedida"""
