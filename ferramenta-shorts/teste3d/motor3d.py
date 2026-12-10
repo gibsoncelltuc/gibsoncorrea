@@ -351,8 +351,11 @@ def _exp_mix(base_, **over):   # expressao nova a partir de outra (indices: 0 so
 EXP['confiante'] = _exp_mix('happy', i0=-0.3, i2=0.9, i4=0.85)          # sobrancelha firme + sorriso: decidido e feliz
 EXP['curioso'] = _exp_mix('happy', i0=0.2, i1=0.016, i2=1.1, i4=0.6)      # sobrancelha sobe, olho aberto, sorriso leve
 EXP['animado'] = _exp_mix('happy', i0=-0.1, i2=1.0, i4=0.6, i6=0.4)        # sorriso de boca aberta
+EXP['esforco_feliz'] = _exp_mix('grin', i0=0.28, i1=0.004, i2=0.55)       # forca sorrindo: sobrancelha arqueada, olho apertado, sorriso de dentes
+EXP['ofegante_feliz'] = _exp_mix('grin', i0=0.15, i2=0.75, i6=0.75)       # cansado mas feliz: boca aberta sorrindo
+OTHER_EXMAP = {'neutral': 'happy', 'serious': 'confiante', 'determined': 'confiante', 'listen': 'curioso'}   # palito: ninguem de cara fechada sem motivo
 HERO_EXMAP = {'sad': 'curioso', 'worried': 'curioso', 'determined': 'confiante', 'serious': 'confiante', 'angry': 'confiante',
-              'grit': 'animado', 'neutral': 'happy', 'listen': 'curioso'}   # palito: heroi feliz, nunca de boca virada para baixo
+              'grit': 'animado', 'neutral': 'happy', 'listen': 'curioso', 'strain': 'esforco_feliz', 'panting': 'ofegante_feliz', 'pain': 'esforco_feliz'}   # palito: heroi feliz, nunca de boca virada para baixo
 def expv(a, b=None, t=0.0):
     A = EXP[a]; Bv = EXP[b or a]; return tuple(lerp(x, y, t) for x, y in zip(A, Bv))
 
@@ -511,12 +514,13 @@ class Ator:
                 ax = lambda z, X=X: (0.235 + 0.01 * min(1.0, max(0.0, (1.30 - z) / 0.25))) * X
                 prof = [(round(1.32 - 0.04 * k, 3), RL) for k in range(14)] + [(0.78, RL * 0.9)]
                 skin_tube(P + 'armK' + s, prof, ax, LINE, root=J['root'], bones=[P + 'sh' + s, P + 'el' + s, P + 'wr' + s], splits=(1.05, 0.80), bw=0.035, ol=0.0, segs=10, ys=1.0)
-                make('sphere', (0.245 * X, -0.004, 0.752), (0.042, 0.034, 0.05), mat=LINE, parent=J['wr' + s], segs=16)   # mãozinha preta (luva)
-                make('sphere', (0.245 * X - 0.012 * X, -0.036, 0.766), (0.017, 0.017, 0.026), rot=(-0.6, 0.3 * X, 0), mat=LINE, parent=J['wr' + s], segs=10)   # polegar
+                make('sphere', (0.245 * X, -0.004, 0.748), (0.052, 0.042, 0.06), mat=LINE, parent=J['wr' + s], segs=18)   # mãozinha preta (luva), maior para ler no plano aberto
+                make('sphere', (0.245 * X - 0.014 * X, -0.044, 0.764), (0.021, 0.021, 0.032), rot=(-0.6, 0.3 * X, 0), mat=LINE, parent=J['wr' + s], segs=12)   # polegar
                 lx = lambda z, X=X: 0.1 * X
                 prof = [(round(0.88 - 0.05 * k, 3), RL * 1.1) for k in range(16)] + [(0.08, RL)]
                 skin_tube(P + 'leg' + s, prof, lx, LINE, root=J['root'], bones=[P + 'hip' + s, P + 'kn' + s, P + 'an' + s], splits=(0.48, 0.12), bw=0.04, ol=0.0, segs=10, ys=1.0)
-                make('sphere', (0.1 * X, -0.05, 0.032), (0.05, 0.095, 0.034), mat=LINE, parent=J['an' + s], segs=14)
+                make('sphere', (0.1 * X, -0.06, 0.04), (0.062, 0.118, 0.042), mat=LINE, parent=J['an' + s], segs=18)   # sapatinho preto
+                make('cube', (0.1 * X, -0.055, 0.008), (0.06, 0.112, 0.008), mat=LINE, parent=J['an' + s], subsurf=2)   # sola reta (pisa chapado)
                 if cfg.get('argolas'):
                     rings['w' + s] = cuff((0.245 * X, 0, 0.855), 0.04, 0.085, 0.12, IRONM, parent=J['el' + s], ol=0.01)
                     rings['a' + s] = cuff((0.1 * X, 0, 0.2), 0.045, 0.1, 0.14, IRONM, parent=J['kn' + s], ol=0.01)
@@ -575,7 +579,13 @@ class Ator:
         """act(g, f, d) -> pose dict (+ chaves especiais 'dz','dx','dy','drz','rx','ry'); at = posicao (ou funcao f->(x,y,z)); expr str ou [(g, nome)]"""
         em = self.cfg.get('exmap')
         if em: expr = em.get(expr, expr) if isinstance(expr, str) else [(gg, em.get(nm, nm)) for gg, nm in expr]
-        d = dict(f0=f0, f1=f1, act=act, at=at, rz=rz, expr=expr); d.update(kw); self.segs.append(d); return d
+        d = dict(f0=f0, f1=f1, act=act, at=at, rz=rz, expr=expr); d.update(kw)
+        if 'per' in kw and 'autostep' not in kw and callable(at):   # toda corrida: passada presa ao chao (sem moonwalk)
+            try:
+                q0, q1 = at(f0), at(max(f0, f1 - 1))
+                if math.hypot(q1[0] - q0[0], q1[1] - q0[1]) > 1.0: d['autostep'] = (kw['per'], 0.71 + 3.25 * kw.get('amp', 0.9))
+            except Exception: pass
+        self.segs.append(d); return d
 
     def state(self, f, nofaces=False):
         for d in self.segs:
@@ -1050,7 +1060,7 @@ def life_layer(raw, f, ph, still, loco, acts=(), speech=0.0, beat=0.0):
 # biblioteca de acoes: act(g, f, d) -> pose
 def A_idle(g, f, d): return idle(base(), f, d.get('k', 1.0))
 def A_talk(g, f, d):
-    p = idle(base(), f); ph = (id(g) % 97) * 0.37
+    p = idle(base(), f); ph = (d.get('f0', 0) % 97) * 0.37 + d.get('ph', 0.0)   # fase fixa por cena (antes id(g) mudava todo quadro = tremor)
     a = _nz(f, ph, 13, 7.1, 3.7); b = _nz(f, ph + 2.1, 17, 9.3, 4.9); c = _nz(f, ph + 4.0, 23, 11, 5.5)
     beat = max(0.0, _nz(f, ph + 1.3, 9, 5.3, 3.1)) ** 2          # batidas de enfase, irregulares como fala de verdade
     p['shR'][0] = -0.55 + 0.22 * a - 0.12 * beat; p['elR'][0] = -1.15 + 0.3 * b - 0.2 * beat; p['shR'][1] = 0.22 + 0.1 * c

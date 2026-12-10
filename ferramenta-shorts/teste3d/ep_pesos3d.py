@@ -39,6 +39,7 @@ PITCH = dict(shirt='#f4f4f4', pants='#9aa0a8', skin='#c99067', hair='#1a1a1a', i
 if os.environ.get('PALITO'):   # versao boneco palito 3D (estilo do modelo antigo): so' os personagens mudam
     for _c in (HERO_T, HERO_B, RAFA, AVO, PITCH): _c['palito'] = True
     HERO_T['exmap'] = HERO_B['exmap'] = M.HERO_EXMAP
+    RAFA['exmap'] = AVO['exmap'] = PITCH['exmap'] = M.OTHER_EXMAP
     AVO.update(hair='#b8b2aa', brow='#bdb7af', mustache='#c4beb6')   # rosto branco: cabelo/bigode cinza para ler
     M.palito_contato()
 VT = Ator('VT', HERO_T); VB = Ator('VB', HERO_B); KID = Ator('KD', HERO_B); RF = Ator('RF', RAFA); AV = Ator('AV', AVO); PT = Ator('PT', PITCH)
@@ -1405,6 +1406,31 @@ for f in range(NF):
     LN.append((f, l))
 # ENQUADRAMENTO AUTOMATICO: cabeca que esta no quadro nunca sai cortada (topo/lados); a camera sobe, anda de lado ou recua,
 # suave e dentro da mesma cena (corte continua seco). Mede a cabeca real de cada personagem (palito = cabeca maior).
+if os.environ.get('JITDBG'):   # medidor de tremor: residuo de alta frequencia (posicao - media de 7 quadros) de cabeca, maos e pes
+    _t0 = _t.time(); PTS = {}
+    for f in range(NF):
+        sc.frame_set(f)
+        for ac in M.ATORES:
+            R_ = ac.J['root']
+            if R_.matrix_world.to_scale()[0] < 0.01 or (R_.matrix_world.translation - Vector(M.HIDE)).length < 5: continue
+            for jn in ('head', 'wrL', 'wrR', 'anL', 'anR', 'hips'):
+                PTS.setdefault((ac.P, jn), {})[f] = ac.J[jn].matrix_world.translation.copy()
+    rep = {}
+    for (an, jn), d in PTS.items():
+        for f in d:
+            nb = [d.get(f + k) for k in range(-3, 4)]
+            if any(q is None for q in nb): continue
+            av = sum(nb, Vector()) / 7.0; acc = (nb[4] - 2 * nb[3] + nb[2]).length
+            r = (d[f] - av).length
+            # tremor = muda de direcao em 1-2 quadros: 2a diferenca grande comparada com o movimento suave
+            sm = ((nb[6] - nb[0]) / 6.0 - (nb[4] - nb[2]) / 2.0).length
+            if acc > 0.012 and acc > 2.5 * sm:
+                b_ = [bb for bb in BT if B0(bb) <= f < B1(bb)][0]
+                rep.setdefault((b_, an, jn), []).append((f, round(acc, 3)))
+    for k in sorted(rep, key=lambda k: -len(rep[k]))[:60]:
+        print('JIT b%d %s %s n=%d ex=%s' % (k[0], k[1], k[2], len(rep[k]), rep[k][:4]))
+    print('JITDBG %.0fs grupos %d' % (_t.time() - _t0, len(rep)))
+    raise SystemExit
 if os.environ.get('PALITO') or os.environ.get('AUTOFRAME'):
     _t0 = _t.time(); STF = 2; UPV = Vector((0, 0, 1)); OFF = {}
     HD_ = [(ac, bpy.data.objects.get(ac.P + 'hdS')) for ac in M.ATORES]
