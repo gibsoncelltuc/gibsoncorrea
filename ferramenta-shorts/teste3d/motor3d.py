@@ -707,7 +707,7 @@ class Ator:
                 if callable(d.get('at')):
                     tz = at[2] + air - contact_low(fin, rxx, ryy) * sc_
                     if loco_of(d, p) and contig and ZSM[0] is not None:   # corrida: corpo em altura suave (sem afundar a cada passo); pe so' nao atravessa o chao
-                        ZSM[0] += 0.18 * (tz - ZSM[0]); tz = max(tz, ZSM[0])
+                        ZSM[0] += (0.45 if tz > ZSM[0] else 0.06) * (tz - ZSM[0]); tz = max(tz, ZSM[0])   # envelope: sobe junto, desce devagar
                     else: ZSM[0] = tz
                     rl = (rl[0], rl[1], tz)
                 else:   # piso medido EMBAIXO de cada ponto de apoio (areia em rampa, degrau): deitado, a cabeca nao entra no morro
