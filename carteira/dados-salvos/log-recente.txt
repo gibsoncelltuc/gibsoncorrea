@@ -1,266 +1,4 @@
- no X; 10 maiores carteiras têm 47%
-00:33:18 [aprovada] ? aprovada · nota 61
-00:33:20 [reprovada] mi  reprovada · nota 45 · sem perfil no X; 10 maiores carteiras têm 34%
-00:33:20 [reprovada] END THE FED reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:33:20 [reprovada] ? reprovada · nota 30 · 26 moedas antes (10 em 24 h, 22 morreram; a melhor chegou a US$ 38.163); sem perfil no X
-00:33:20 [reprovada] ROB reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:33:22 [reprovada] Archive  reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:33:24 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 50%
-00:33:24 [reprovada] ? reprovada · nota 30 · 29 moedas antes (9 em 24 h, 29 morreram; a melhor chegou a US$ 6.990); sem perfil no X
-00:33:26 [reprovada] ? reprovada · nota 30 · 9 moedas antes (9 em 24 h, 9 morreram; a melhor chegou a US$ 6.777); sem perfil no X
-00:33:30 [reprovada] ? reprovada · nota 30 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 1.546); sem perfil no X
-00:33:30 [reprovada] ?: CRIADOR VENDEU
-00:33:32 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 49%
-00:33:34 [reprovada] ? reprovada · nota 30 · 44 moedas antes (7 em 24 h, 44 morreram; a melhor chegou a US$ 6.592); sem perfil no X
-00:33:34 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 46%
-00:33:35 [reprovada] PLYX: CRIADOR VENDEU
-00:33:36 [reprovada] PLYX reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:33:36 [reprovada] SATOIMO reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:33:36 [reprovada] BABY: CRIADOR VENDEU
-00:33:38 [reprovada] ? reprovada · nota 30 · 38 moedas antes (38 em 24 h, 36 morreram; a melhor chegou a US$ 11.873); sem perfil no X
-00:33:40 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 43%
-00:33:43 [reprovada] ROB: CRIADOR VENDEU
-00:33:44 [reprovada] DOLPHIN: CRIADOR VENDEU
-00:33:44 [reprovada] ? reprovada · nota 30 · 18 moedas antes (6 em 24 h, 18 morreram; a melhor chegou a US$ 3.698); sem perfil no X
-00:33:44 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 57%
-00:33:44 [reprovada] ROB reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:33:46 [reprovada] ?: CRIADOR VENDEU
-00:33:46 [aprovada] ? aprovada · nota 68
-00:33:46 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 47%
-00:33:48 [reprovada] ? reprovada · nota 30 · 25 moedas antes (9 em 24 h, 25 morreram; a melhor chegou a US$ 6.582); sem perfil no X
-00:33:48 [reprovada] ? reprovada · nota 30 · 42 moedas antes (17 em 24 h, 40 morreram; a melhor chegou a US$ 22.431); sem perfil no X
-00:33:48 [reprovada] BABY reprovada · nota 20 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.490); CRIADOR JÁ VENDEU
-00:33:50 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 46%
-00:33:51 [reprovada] KY: CRIADOR VENDEU
-00:33:51 [reprovada] BRAIN: CRIADOR VENDEU
-00:33:52 [reprovada] END THE FED reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:33:52 [aprovada] ? aprovada · nota 68
-00:33:54 [aprovada] ? aprovada · nota 68
-00:33:54 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 49%
-00:33:55 [reprovada] $CCOW: CRIADOR VENDEU
-00:33:56 [reprovada] ? reprovada · nota 30 · 35 moedas antes (31 em 24 h, 35 morreram; a melhor chegou a US$ 7.971); sem perfil no X
-00:33:56 [reprovada] BetOnBlak: criador vendeu (RugCheck)
-00:33:56 [aprovada] ? aprovada · nota 68
-00:33:58 [reprovada] sol: CRIADOR VENDEU
-00:33:58 [reprovada] ? reprovada · nota 30 · 29 moedas antes (10 em 24 h, 29 morreram; a melhor chegou a US$ 6.990); sem perfil no X
-00:33:58 [aprovada] ? aprovada · nota 68
-00:33:59 [reprovada] klown: CRIADOR VENDEU
-00:34:00 [reprovada] QEPE reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); 10 maiores carteiras têm 33%
-00:34:00 [reprovada] QEPE reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:34:00 [reprovada] Qepe reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:34:00 [aprovada] ? aprovada · nota 68
-00:34:00 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 50%
-00:34:02 [reprovada] ? reprovada · nota 30 · 31 moedas antes (31 em 24 h, 29 morreram; a melhor chegou a US$ 8.197); sem perfil no X
-00:34:03 [reprovada] RUNES: CRIADOR VENDEU
-00:34:04 [reprovada] ?: CRIADOR VENDEU
-00:34:04 [reprovada] ? reprovada · nota 30 · 50 moedas antes (50 em 24 h, 49 morreram; a melhor chegou a US$ 10.495); sem perfil no X
-00:34:06 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 44%
-00:34:06 [aprovada] ? aprovada · nota 65
-00:34:06 [reprovada] ? reprovada · nota 30 · 36 moedas antes (36 em 24 h, 33 morreram; a melhor chegou a US$ 77.873); sem perfil no X
-00:34:08 [reprovada] ? reprovada · nota 30 · 38 moedas antes (38 em 24 h, 36 morreram; a melhor chegou a US$ 11.873); sem perfil no X
-00:34:08 [reprovada] ? reprovada · nota 30 · 30 moedas antes (28 em 24 h, 30 morreram; a melhor chegou a US$ 5.724); sem perfil no X
-00:34:08 [reprovada] sol reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:34:09 [reprovada] SOOTS: CRIADOR VENDEU
-00:34:10 [aprovada] ? aprovada · nota 65
-00:34:10 [reprovada] GABERIL reprovada · nota 29 · 20 moedas antes (3 em 24 h, 20 morreram; a melhor chegou a US$ 5.310); sem perfil no X
-00:34:10 [reprovada] GNB: CRIADOR VENDEU
-00:34:14 [aprovada] ? aprovada · nota 68
-00:34:16 [reprovada] GABERIL: CRIADOR VENDEU
-00:34:17 [reprovada] ?: CRIADOR VENDEU
-00:34:18 [entrou] Recuo rápido: comprou aoc com 0.1 SOL · recuou 21% depois de subir 55%, 83 carteiras, mercado quente, custo 4.3%
-00:34:19 [reprovada] lsd: CRIADOR VENDEU
-00:34:24 [aprovada] ? aprovada · nota 68
-00:34:24 [reprovada] ? reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 50%
-00:34:24 [reprovada] ?: CRIADOR VENDEU
-00:34:26 [reprovada] FIGHT: CRIADOR VENDEU
-00:34:28 [reprovada] END THE FED reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:34:28 [reprovada] GABERIL reprovada · nota 45 · sem perfil no X; 4 carteiras ligadas ao criador
-00:34:28 [entrou] Momento (comparação): comprou HomeAlone com 0.1 SOL · 16 compras x 0 vendas em 40s, +12.6 SOL entrando, preço +34%, custo 4.5%
-00:34:30 [reprovada] ? reprovada · nota 30 · 50 moedas antes (50 em 24 h, 49 morreram; a melhor chegou a US$ 10.495); sem perfil no X
-00:34:30 [reprovada] ? reprovada · nota 30 · 26 moedas antes (10 em 24 h, 26 morreram; a melhor chegou a US$ 6.582); sem perfil no X
-00:34:34 [reprovada] ? reprovada · nota 30 · 31 moedas antes (31 em 24 h, 29 morreram; a melhor chegou a US$ 8.197); sem perfil no X
-00:34:34 [reprovada] PIZZA: CRIADOR VENDEU
-00:34:34 [reprovada] sol: CRIADOR VENDEU
-00:34:36 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 45%
-00:34:38 [saiu] Momento (comparação): vendeu HomeAlone (stop) -9.4% = −US$ 0.58
-00:34:38 [reprovada] PIZZA reprovada · nota 20 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.490); CRIADOR JÁ VENDEU
-00:34:40 [reprovada] END THE FED reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:34:41 [saiu] Momento (comparação): vendeu NETANYACHTHU (stop) -11.6% = −US$ 0.72
-00:34:41 [reprovada] DOLPHIN: CRIADOR VENDEU
-00:34:42 [reprovada] MAYHEM G: CRIADOR VENDEU
-00:34:42 [reprovada] ?: CRIADOR VENDEU
-00:34:46 [reprovada] mayhem: criador vendeu (RugCheck)
-00:34:48 [reprovada] GETPAID: criador vendeu (RugCheck)
-00:34:50 [reprovada] sol reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:34:52 [reprovada] NO reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:34:54 [reprovada] sol reprovada · nota 28 · 39 moedas antes (39 em 24 h, 38 morreram; a melhor chegou a US$ 12.273); sem perfil no X
-00:34:57 [reprovada] sol: CRIADOR VENDEU
-00:35:04 [reprovada] mayhem: criador vendeu (RugCheck)
-00:35:06 [reprovada] GABERIL: CRIADOR VENDEU
-00:35:32 [reprovada] mocat: CRIADOR VENDEU
-00:35:38 [reprovada] KOALA reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.490); sem perfil no X
-00:35:38 [aprovada] gigachad aprovada · nota 55
-00:35:39 [reprovada] NO: CRIADOR VENDEU
-00:35:39 [reprovada] KOALA: CRIADOR VENDEU
-00:35:40 [aprovada] HIRE aprovada · nota 71
-00:35:42 [reprovada] gigachad reprovada · nota 47 · sem perfil no X; 10 maiores carteiras têm 31%
-00:35:48 [reprovada] NO reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:35:55 [reprovada] gigachad: CRIADOR VENDEU
-00:36:04 [reprovada] BANKLESS: CRIADOR VENDEU
-00:36:15 [reprovada] NO: CRIADOR VENDEU
-00:36:20 [reprovada] TOAD: criador vendeu (RugCheck)
-00:36:28 [reprovada] ollong: criador vendeu (RugCheck)
-00:36:30 [reprovada] HIRE: CRIADOR VENDEU
-00:36:32 [reprovada] HIRE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:36:32 [reprovada] ? reprovada · nota 46 · 36 moedas antes (0 em 24 h, 36 morreram; a melhor chegou a US$ 4.968); sem perfil no X
-00:36:33 [aprovada] STONK aprovada · nota 70
-00:36:34 [reprovada] NO reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:36:36 [reprovada] TOAD: criador vendeu (RugCheck)
-00:36:40 [reprovada] FLUFFYSI reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.490); sem perfil no X
-00:36:43 [reprovada] FLUFFYSI: CRIADOR VENDEU
-00:36:45 [reprovada] BRAIN reprovada · nota 20 · CRIADOR JÁ VENDEU; sem site
-00:36:51 [reprovada] $MSAM reprovada · nota 50 · 44 moedas antes (2 em 24 h, 41 morreram; a melhor chegou a US$ 39.476); sem perfil no X
-00:37:06 [reprovada] SATOIMO: criador vendeu (RugCheck)
-00:37:06 [reprovada] SATOIMO reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:37:06 [reprovada] NO: CRIADOR VENDEU
-00:37:08 [reprovada] NEMO: criador vendeu (RugCheck)
-00:37:08 [reprovada] NEMO reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:37:12 [reprovada] DEKO reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); 10 maiores carteiras têm 38%
-00:37:12 [reprovada] DEKO reprovada · nota 45 · sem perfil no X; 10 maiores carteiras têm 37%
-00:37:18 [saiu] Recuo rápido: vendeu aoc (tempo) -10.4% = −US$ 0.64
-00:37:23 [reprovada] $MSAM: CRIADOR VENDEU
-00:37:28 [reprovada] NO reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:37:32 [reprovada] GLAS reprovada · nota 20 · sem perfil no X; dono pode criar moedas infinitas, liquidez destravada
-00:37:32 [reprovada] mayhem reprovada · nota 43 · sem perfil no X; 10 maiores carteiras têm 47%
-00:37:34 [reprovada] bin reprovada · nota 30 · 10 moedas antes (5 em 24 h, 10 morreram; a melhor chegou a US$ 2.569); sem perfil no X
-00:37:36 [aprovada] TWO aprovada · nota 65
-00:37:36 [reprovada] RUNES reprovada · nota 45 · sem perfil no X; Low Liquidity, 180 carteiras ligadas ao criador
-00:37:36 [aprovada] QC aprovada · nota 58
-00:37:38 [reprovada] 1 reprovada · nota 45 · sem perfil no X; 10 maiores têm muito, uma carteira tem muito
-00:37:38 [aprovada] SOQ aprovada · nota 65
-00:37:40 [reprovada] READ reprovada · nota 41 · 7 moedas antes (3 em 24 h, 7 morreram; a melhor chegou a US$ 3.061); sem perfil no X
-00:37:40 [aprovada] Davinci aprovada · nota 68
-00:37:45 [reprovada] NO: CRIADOR VENDEU
-00:37:48 [reprovada] SUPERAXO: CRIADOR VENDEU
-00:37:48 [reprovada] FATIGUE: CRIADOR VENDEU
-00:38:04 [aprovada] CLAUDIA aprovada · nota 58
-00:38:04 [reprovada] Crack reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:38:04 [aprovada] READ aprovada · nota 68
-00:38:06 [aprovada] QC aprovada · nota 65
-00:38:06 [aprovada] BETCUIN aprovada · nota 68
-00:38:08 [reprovada] ZOGE reprovada · nota 45 · sem perfil no X; liquidez destravada, Low Liquidity
-00:38:10 [reprovada] mayhem: criador vendeu (RugCheck)
-00:38:16 [aprovada] QTRUMP aprovada · nota 68
-00:38:20 [reprovada] broke reprovada · nota 47 · 5 moedas antes (1 em 24 h, 5 morreram; a melhor chegou a US$ 3.765); link é só um post de outra pessoa (narrativa emprestada)
-00:38:20 [reprovada] FIGHT reprovada · nota 30 · 6 moedas antes (6 em 24 h, 6 morreram; a melhor chegou a US$ 3.094); sem perfil no X
-00:38:20 [reprovada] SUPERAXO reprovada · nota 20 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.578); CRIADOR JÁ VENDEU
-00:38:22 [aprovada] Bitcoin aprovada · nota 74
-00:38:22 [reprovada] NO reprovada · nota 28 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:38:24 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 49%
-00:38:24 [reprovada] 1SOL reprovada · nota 30 · 39 moedas antes (39 em 24 h, 37 morreram; a melhor chegou a US$ 10.891); sem perfil no X
-00:38:24 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 45%
-00:38:26 [reprovada] broke: CRIADOR VENDEU
-00:38:26 [aprovada] ? aprovada · nota 56
-00:38:26 [reprovada] ? reprovada · nota 50 · sem perfil no X; 10 maiores carteiras têm 51%
-00:38:26 [aprovada] Bobinu aprovada · nota 74
-00:38:28 [aprovada] ? aprovada · nota 56
-00:38:28 [reprovada] ch reprovada · nota 30 · 39 moedas antes (39 em 24 h, 38 morreram; a melhor chegou a US$ 12.273); sem perfil no X
-00:38:28 [reprovada] $MSAM reprovada · nota 43 · 44 moedas antes (3 em 24 h, 41 morreram; a melhor chegou a US$ 39.476); sem perfil no X
-00:38:32 [reprovada] mayhem: criador vendeu (RugCheck)
-00:38:38 [reprovada] NO: CRIADOR VENDEU
-00:38:41 [reprovada] 1SOL: CRIADOR VENDEU
-00:38:49 [reprovada] NO reprovada · nota 21 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:38:50 [reprovada] QUANTUMC reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.578); sem perfil no X
-00:38:52 [reprovada] ch: CRIADOR VENDEU
-00:38:57 [reprovada] QUANTUMC: CRIADOR VENDEU
-00:38:58 [reprovada] ? reprovada · nota 30 · 24 moedas antes (21 em 24 h, 24 morreram; a melhor chegou a US$ 4.681); sem perfil no X
-00:39:01 [reprovada] FIGHT: CRIADOR VENDEU
-00:39:08 [reprovada] ch reprovada · nota 30 · 39 moedas antes (39 em 24 h, 38 morreram; a melhor chegou a US$ 12.273); sem perfil no X
-00:39:08 [reprovada] TWO reprovada · nota 30 · 5 moedas antes (5 em 24 h, 0 morreram; a melhor chegou a US$ 3.140.199.831); sem perfil no X
-00:39:13 [reprovada] ch: CRIADOR VENDEU
-00:39:14 [reprovada] $MSAM: CRIADOR VENDEU
-00:39:14 [aprovada] Mittens aprovada · nota 74
-00:39:22 [reprovada] NO: CRIADOR VENDEU
-00:39:26 [reprovada] mcap: CRIADOR VENDEU
-00:39:26 [reprovada] mcap reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:39:35 [aprovada] STOCK aprovada · nota 83
-00:39:41 [reprovada] Mittens: CRIADOR VENDEU
-00:39:42 [reprovada] Mittens reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-00:39:46 [reprovada] 401K9 reprovada · nota 36 · 4 moedas antes (4 em 24 h, 4 morreram; a melhor chegou a US$ 1.785); sem perfil no X
-00:39:47 [aprovada] GG aprovada · nota 83
-00:40:01 [entrou] Nascimento evoluído: comprou GG com 0.0821 SOL · 15 s de vida, 6 carteiras, mercado morno, custo 4.6%
-00:40:02 [reprovada] GG: CRIADOR VENDEU
-00:40:02 [reprovada] GG reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
-00:40:02 [saiu] Nascimento evoluído: vendeu GG (criador vendeu) -13.2% = −US$ 0.67
-00:40:04 [reprovada] 401K9 reprovada · nota 43 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 1.782); sem perfil no X
-00:40:11 [reprovada] RETARD reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:40:14 [aprovada] Mittens aprovada · nota 72
-00:40:16 [reprovada] ROYALHED reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.578); sem perfil no X
-00:40:18 [reprovada] STOCK: CRIADOR VENDEU
-00:40:20 [reprovada] STOCK reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
-00:40:20 [reprovada] SHRINCS: CRIADOR VENDEU
-00:40:21 [reprovada] Mittens: CRIADOR VENDEU
-00:40:22 [reprovada] Mittens reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-00:40:22 [reprovada] ROYALHED: CRIADOR VENDEU
-00:40:22 [reprovada] SHRINCS reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:40:28 [reprovada] 401K9 reprovada · nota 29 · 4 moedas antes (4 em 24 h, 4 morreram; a melhor chegou a US$ 1.938); sem perfil no X
-00:40:28 [reprovada] 401K9: CRIADOR VENDEU
-00:40:36 [reprovada] RETARD: CRIADOR VENDEU
-00:40:44 [reprovada] RETARD reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:40:50 [reprovada] 401K9: CRIADOR VENDEU
-00:40:54 [reprovada] 401K9 reprovada · nota 29 · 5 moedas antes (5 em 24 h, 5 morreram; a melhor chegou a US$ 2.078); sem perfil no X
-00:40:55 [saiu] Hype (radar diário): vendeu UEI (stop) -7.7% = −US$ 0.47
-00:40:56 [aprovada] $CLAUS aprovada · nota 89
-00:41:03 [reprovada] Mittens reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); o mesmo X aparece em 3 moedas recentes (fábrica de moedas)
-00:41:08 [reprovada] 401K9: CRIADOR VENDEU
-00:41:09 [reprovada] Mittens: CRIADOR VENDEU
-00:41:12 [reprovada] Everypair reprovada · nota 47 · sem perfil no X; 10 maiores carteiras têm 100%
-00:41:21 [reprovada] POST reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.578); sem perfil no X
-00:41:24 [reprovada] ICE: CRIADOR VENDEU
-00:41:26 [reprovada] Mittens reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); o mesmo X aparece em 4 moedas recentes (fábrica de moedas)
-00:41:27 [aprovada] LUMEN aprovada · nota 71
-00:41:27 [reprovada] RETARD: CRIADOR VENDEU
-00:41:27 [reprovada] Mittens: CRIADOR VENDEU
-00:41:30 [reprovada] POST: CRIADOR VENDEU
-00:41:34 [reprovada] 401K9: CRIADOR VENDEU
-00:41:39 [reprovada] RETARD reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:41:40 [reprovada] 401K9 reprovada · nota 29 · 5 moedas antes (5 em 24 h, 5 morreram; a melhor chegou a US$ 2.073); sem perfil no X
-00:41:40 [reprovada] Mittens: criador vendeu (RugCheck)
-00:41:40 [reprovada] Mittens reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-00:41:54 [reprovada] Everypair: CRIADOR VENDEU
-00:41:55 [reprovada] Gemini reprovada · nota 30 · 11 moedas antes (11 em 24 h, 11 morreram; a melhor chegou a US$ 1.760); sem perfil no X
-00:41:58 [reprovada] Mittens: criador vendeu (RugCheck)
-00:41:58 [reprovada] Mittens reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-00:42:03 [saiu] Hype (radar diário): vendeu CLAWDE (alvo) +6.2% = +US$ 0.38
-00:42:17 [reprovada] 401K9: CRIADOR VENDEU
-00:42:18 [reprovada] CCC reprovada · nota 50 · 8 moedas antes (4 em 24 h, 8 morreram; a melhor chegou a US$ 1.991); sem perfil no X
-00:42:28 [reprovada] RETARD: CRIADOR VENDEU
-00:42:31 [entrou] Hype (radar diário): comprou REVBTC com 0.1 SOL · radar morno: recuou 10% do topo de 15 min, compras voltaram (679 x 586 em 5 min), custo 2.2%
-00:42:31 [entrou] Hype (radar diário): comprou TWO com 0.1 SOL · radar morno: recuou 12% do topo de 15 min, compras voltaram (147 x 114 em 5 min), custo 2.2%
-00:42:32 [reprovada] BULL reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.578); sem perfil no X
-00:42:34 [reprovada] Gemini: CRIADOR VENDEU
-00:42:35 [reprovada] BULL: CRIADOR VENDEU
-00:42:36 [reprovada] Mittens reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); o mesmo X aparece em 7 moedas recentes (fábrica de moedas)
-00:42:38 [reprovada] RETARD reprovada · nota 30 · 50 moedas antes (50 em 24 h, 45 morreram; a melhor chegou a US$ 48.627); sem perfil no X
-00:42:48 [reprovada] RETARD: CRIADOR VENDEU
-00:42:49 [aprovada] kik aprovada · nota 62
-00:42:49 [aprovada] kittylick aprovada · nota 65
-00:42:51 [reprovada] kik: CRIADOR VENDEU
-00:42:51 [reprovada] kittylick: CRIADOR VENDEU
-00:42:51 [entrou] Nascimento: comprou kik com 0.1 SOL · 8 s de vida, 14 carteiras, mercado quente, custo 4.4%
-00:42:52 [reprovada] kittylick reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:42:52 [reprovada] kik reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:42:52 [saiu] Nascimento: vendeu kik (criador vendeu) -4.7% = −US$ 0.29
-00:42:56 [reprovada] RETARD: criador vendeu (RugCheck)
-00:42:56 [reprovada] RETARD reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-00:43:00 [aprovada] JACKALOPE aprovada · nota 69
-00:43:01 [reprovada] 401K9 reprovada · nota 29 · 6 moedas antes (6 em 24 h, 6 morreram; a melhor chegou a US$ 2.078); sem perfil no X
-00:43:02 [reprovada] HENRY reprovada · nota 30 · 34 moedas antes (23 em 24 h, 34 morreram; a melhor chegou a US$ 7.859); sem perfil no X
-00:43:08 [aprovada] CCC aprovada · nota 55
-00:43:22 [reprovada] ? reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-00:43:27 [reprovada] ?: CRIADOR VENDEU
-00:43:45 [reprovada] Mittens: CRIADOR VENDEU
-00:43:46 [reprovada] 401K9: CRIADOR VENDEU
+CRIADOR VENDEU
 00:43:47 [reprovada] hppy reprovada · nota 50 · 6 moedas antes (1 em 24 h, 6 morreram; a melhor chegou a US$ 2.646); sem perfil no X
 00:43:48 [reprovada] COFFEE reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 5.578); sem perfil no X
 00:43:56 [reprovada] COFFEE: CRIADOR VENDEU
@@ -2300,3 +2038,250 @@
 03:36:24 [entrou] Hype (radar diário): comprou CLAWDE com 0.1 SOL · radar morno: recuou 7% do topo de 15 min, compras voltaram (536 x 250 em 5 min), custo 2.2%
 03:36:40 [aprovada] MAXX aprovada · nota 76
 03:37:12 [aprovada] LP aprovada · nota 67
+03:37:41 [reprovada] Haaland reprovada · nota 38 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 1.725); sem perfil no X
+03:37:42 [aprovada] poo aprovada · nota 73
+03:38:17 [reprovada] Haaland: criador vendeu (RugCheck)
+03:38:17 [reprovada] Haaland reprovada · nota 20 · 13 moedas antes (3 em 24 h, 13 morreram; a melhor chegou a US$ 1.749); CRIADOR JÁ VENDEU
+03:38:20 [reprovada] JEET reprovada · nota 33 · 7 moedas antes (3 em 24 h, 7 morreram; a melhor chegou a US$ 7.075); sem perfil no X
+03:38:37 [aprovada] KINK aprovada · nota 73
+03:38:37 [reprovada] NIGEL: criador vendeu (RugCheck)
+03:38:37 [reprovada] NIGEL reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:38:52 [saiu] Hype (radar diário): vendeu HOLD (tempo) -0.2% = −US$ 0.01
+03:39:01 [reprovada] Haaland reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+03:39:56 [aprovada] LEAN aprovada · nota 73
+03:39:57 [reprovada] WSBULL reprovada · nota 30 · 8 moedas antes (8 em 24 h, 8 morreram; a melhor chegou a US$ 2.050); sem perfil no X
+03:40:04 [saiu] Hype (radar diário): vendeu REVBTC (stop) -8.7% = −US$ 0.53
+03:40:33 [reprovada] MINTLETOE: criador vendeu (RugCheck)
+03:40:33 [reprovada] MINTLETOE reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+03:40:33 [reprovada] Gemini reprovada · nota 30 · 33 moedas antes (33 em 24 h, 33 morreram; a melhor chegou a US$ 2.339); sem perfil no X
+03:40:33 [reprovada] Drip: criador vendeu (RugCheck)
+03:40:33 [reprovada] Drip reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
+03:40:58 [info] TOAD completou a curva e foi para a corretora (PumpSwap)
+03:41:41 [reprovada] mrbeast: criador vendeu (RugCheck)
+03:41:41 [reprovada] mrbeast reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:41:44 [aprovada] PILLED aprovada · nota 73
+03:42:09 [info] Starknet completou a curva e foi para a corretora (PumpSwap)
+03:42:22 [reprovada] JEET: criador vendeu (RugCheck)
+03:42:33 [reprovada] JENSAI reprovada · nota 30 · 9 moedas antes (9 em 24 h, 9 morreram; a melhor chegou a US$ 2.711); link é só um post de outra pessoa (narrativa emprestada)
+03:42:33 [reprovada] TOAD reprovada · nota 30 · 6 moedas antes (6 em 24 h, 5 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+03:43:33 [aprovada] ORDINALS aprovada · nota 88
+03:43:33 [reprovada] long: criador vendeu (RugCheck)
+03:43:33 [reprovada] long reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:45:33 [aprovada] Clavmas aprovada · nota 73
+03:45:33 [aprovada] THREE aprovada · nota 73
+03:45:33 [reprovada] TOAD reprovada · nota 30 · 7 moedas antes (7 em 24 h, 6 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+03:46:21 [reprovada] TP reprovada · nota 45 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 1.604); sem perfil no X
+03:46:34 [aprovada] JENSAI aprovada · nota 67
+03:46:40 [reprovada] ORDINALS: criador vendeu (RugCheck)
+03:46:40 [reprovada] ORDINALS reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
+03:47:29 [reprovada] Gemini reprovada · nota 30 · 34 moedas antes (34 em 24 h, 34 morreram; a melhor chegou a US$ 2.569); sem perfil no X
+03:47:48 [saiu] Hype (radar diário): vendeu CLAWDE (stop) -7.1% = −US$ 0.43
+03:47:48 [entrou] Hype (radar diário): comprou REVBTC com 0.1 SOL · radar morno: recuou 8% do topo de 15 min, compras voltaram (966 x 450 em 5 min), custo 2.2%
+03:47:48 [reprovada] mew: criador vendeu (RugCheck)
+03:47:48 [reprovada] mew reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+03:48:33 [reprovada] FARM: criador vendeu (RugCheck)
+03:48:33 [reprovada] FARM reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:49:05 [reprovada] QEPE: criador vendeu (RugCheck)
+03:49:05 [reprovada] QEPE reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+03:49:09 [reprovada] mmrich reprovada · nota 30 · 8 moedas antes (8 em 24 h, 7 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+03:50:13 [reprovada] FIGHT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+03:50:25 [aprovada] TP aprovada · nota 73
+03:50:52 [aprovada] POPDOG aprovada · nota 76
+03:51:29 [aprovada] QUANTUMAS aprovada · nota 73
+03:52:37 [reprovada] PRL reprovada · nota 20 · sem perfil no X; dono pode criar moedas infinitas, 10 maiores têm muito
+03:52:45 [aprovada] NETOUT aprovada · nota 73
+03:53:24 [saiu] Hype (radar diário): vendeu REVBTC (stop) -7.2% = −US$ 0.44
+03:53:25 [reprovada] BAOLA: criador vendeu (RugCheck)
+03:53:25 [reprovada] BAOLA reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:54:04 [reprovada] Butcher: criador vendeu (RugCheck)
+03:54:04 [reprovada] Butcher reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+03:55:22 [aprovada] YW aprovada · nota 86
+03:56:30 [info] Cupsey entrou no radar (morno)
+03:56:30 [info] Hype: 2 quentes, 9 mornas; no radar: HOLD, REVBTC, Cupsey, TWO, UEI, CLAWDE, TripleT
+03:56:33 [reprovada] chud: criador vendeu (RugCheck)
+03:56:33 [reprovada] chud reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:56:34 [aprovada] Cupsey aprovada · nota 70
+03:57:05 [info] HODL completou a curva e foi para a corretora (PumpSwap)
+03:57:05 [reprovada] PDA: criador vendeu (RugCheck)
+03:57:05 [reprovada] PDA reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+03:57:37 [reprovada] ATT: criador vendeu (RugCheck)
+03:57:37 [reprovada] ATT reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:58:50 [reprovada] MR BEAST: criador vendeu (RugCheck)
+03:58:50 [reprovada] MR BEAST reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:58:50 [reprovada] Mad: criador vendeu (RugCheck)
+03:58:50 [reprovada] Mad reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+03:59:07 [reprovada] VIBE: criador vendeu (RugCheck)
+03:59:07 [reprovada] VIBE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:59:13 [reprovada] QEPE: criador vendeu (RugCheck)
+03:59:13 [reprovada] QEPE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+03:59:32 [info] FIGHT completou a curva e foi para a corretora (PumpSwap)
+03:59:34 [reprovada] 2SIG: criador vendeu (RugCheck)
+03:59:34 [reprovada] 2SIG reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:00:14 [reprovada] world reprovada · nota 30 · 22 moedas antes (9 em 24 h, 22 morreram; a melhor chegou a US$ 2.325); Creator history of rugged tokens
+04:00:14 [aprovada] SPCX aprovada · nota 67
+04:00:15 [aprovada] Qmail aprovada · nota 73
+04:00:17 [aprovada] 2SIG aprovada · nota 78
+04:00:33 [reprovada] LIL PUMP COIN: criador vendeu (RugCheck)
+04:00:33 [reprovada] LIL PUMP COIN reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:01:05 [aprovada] TIRED aprovada · nota 73
+04:01:47 [reprovada] Qmail: criador vendeu (RugCheck)
+04:01:47 [reprovada] Qmail reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:01:49 [reprovada] 2SIG: criador vendeu (RugCheck)
+04:01:49 [reprovada] 2SIG reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:02:57 [info] Clavmas completou a curva e foi para a corretora (PumpSwap)
+04:03:21 [aprovada] QKD aprovada · nota 73
+04:04:00 [entrou] Hype (radar diário): comprou Cupsey com 0.1 SOL · radar morno: recuou 8% do topo de 15 min, compras voltaram (368 x 171 em 5 min), custo 2.2%
+04:04:00 [entrou] Hype (radar diário): comprou TWO com 0.1 SOL · radar morno: recuou 8% do topo de 15 min, compras voltaram (46 x 29 em 5 min), custo 2.2%
+04:04:34 [reprovada] BPCATE reprovada · nota 30 · 9 moedas antes (9 em 24 h, 8 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:05:32 [entrou] Hype (radar diário): comprou REVBTC com 0.1 SOL · radar morno: recuou 8% do topo de 15 min, compras voltaram (877 x 401 em 5 min), custo 2.2%
+04:05:33 [aprovada] Starknet aprovada · nota 73
+04:05:42 [reprovada] TOAD reprovada · nota 30 · 10 moedas antes (10 em 24 h, 9 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:05:57 [reprovada] Starknet reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+04:06:33 [aprovada] QUANTUMAS aprovada · nota 73
+04:06:50 [reprovada] Starknet reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+04:06:58 [reprovada] Supercoin: criador vendeu (RugCheck)
+04:06:58 [reprovada] Supercoin reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:07:36 [saiu] Hype (radar diário): vendeu Cupsey (stop) -8.9% = −US$ 0.54
+04:07:37 [aprovada] TANGYUAN aprovada · nota 73
+04:07:38 [reprovada] Starknet reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+04:08:42 [reprovada] kittylick reprovada · nota 30 · 11 moedas antes (11 em 24 h, 10 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:08:44 [saiu] Hype (radar diário): vendeu TWO (stop) -7.9% = −US$ 0.48
+04:08:46 [reprovada] PUPPIES reprovada · nota 30 · 29 moedas antes (5 em 24 h, 29 morreram; a melhor chegou a US$ 5.930); sem perfil no X
+04:09:27 [info] TOAD completou a curva e foi para a corretora (PumpSwap)
+04:09:27 [info] kittylick completou a curva e foi para a corretora (PumpSwap)
+04:09:29 [reprovada] HEALTHY reprovada · nota 30 · 29 moedas antes (6 em 24 h, 29 morreram; a melhor chegou a US$ 5.930); sem perfil no X
+04:09:30 [reprovada] Starknet reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+04:09:30 [reprovada] JENSEN reprovada · nota 30 · 11 moedas antes (11 em 24 h, 11 morreram; a melhor chegou a US$ 1.775); link é só um post de outra pessoa (narrativa emprestada)
+04:10:33 [aprovada] Qrog aprovada · nota 64
+04:10:34 [reprovada] PUPPIES reprovada · nota 30 · 29 moedas antes (7 em 24 h, 29 morreram; a melhor chegou a US$ 5.882); sem perfil no X
+04:11:06 [reprovada] Starknet reprovada · nota 45 · sem perfil no X; 10 maiores têm muito, uma carteira tem muito
+04:12:02 [aprovada] JOE aprovada · nota 68
+04:12:06 [aprovada] DRFR aprovada · nota 64
+04:13:02 [reprovada] FDIT: criador vendeu (RugCheck)
+04:13:02 [reprovada] FDIT reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:13:06 [aprovada] VIEWBAG aprovada · nota 78
+04:13:33 [aprovada] FILES aprovada · nota 82
+04:13:58 [aprovada] Lean Proof aprovada · nota 68
+04:14:30 [reprovada] q: criador vendeu (RugCheck)
+04:14:30 [reprovada] q reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:14:37 [reprovada] VIEWBAG: criador vendeu (RugCheck)
+04:14:37 [reprovada] VIEWBAG reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:15:06 [reprovada] FILES: criador vendeu (RugCheck)
+04:15:06 [reprovada] FILES reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
+04:15:06 [reprovada] att reprovada · nota 30 · 12 moedas antes (12 em 24 h, 11 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:15:07 [reprovada] SCAT: criador vendeu (RugCheck)
+04:15:07 [reprovada] SCAT reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:15:43 [saiu] Hype (radar diário): vendeu REVBTC (stop) -7.7% = −US$ 0.47
+04:15:46 [reprovada] Fidelity: criador vendeu (RugCheck)
+04:15:46 [reprovada] Fidelity reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:16:34 [reprovada] ISRAEL reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+04:16:42 [reprovada] alon reprovada · nota 30 · 31 moedas antes (10 em 24 h, 31 morreram; a melhor chegou a US$ 5.882); sem perfil no X
+04:16:43 [reprovada] $ reprovada · nota 45 · sem perfil no X; 7 carteiras ligadas ao criador
+04:16:46 [reprovada] NEBULA: criador vendeu (RugCheck)
+04:16:46 [reprovada] NEBULA reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:17:26 [aprovada] SENDMAS aprovada · nota 73
+04:17:26 [reprovada] ISRAEL reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+04:18:05 [reprovada] 67mas: criador vendeu (RugCheck)
+04:18:05 [reprovada] 67mas reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:18:06 [reprovada] Tinsnip: criador vendeu (RugCheck)
+04:18:06 [reprovada] Tinsnip reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:18:06 [reprovada] Murai: criador vendeu (RugCheck)
+04:18:06 [reprovada] Murai reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:19:34 [reprovada] QUANTUM: criador vendeu (RugCheck)
+04:19:34 [reprovada] QUANTUM reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:19:34 [reprovada] ONE MORE: criador vendeu (RugCheck)
+04:19:34 [reprovada] ONE MORE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:19:35 [reprovada] WWD: criador vendeu (RugCheck)
+04:19:35 [reprovada] WWD reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:20:24 [info] Starknet completou a curva e foi para a corretora (PumpSwap)
+04:20:34 [aprovada] pqchain aprovada · nota 88
+04:20:34 [reprovada] ISRAEL reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+04:20:37 [reprovada] Qoomer: criador vendeu (RugCheck)
+04:20:37 [reprovada] Qoomer reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:20:38 [reprovada] QUANTUM: criador vendeu (RugCheck)
+04:20:38 [reprovada] QUANTUM reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:20:42 [reprovada] att reprovada · nota 30 · 13 moedas antes (13 em 24 h, 12 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:20:43 [reprovada] alon: criador vendeu (RugCheck)
+04:21:20 [info] att completou a curva e foi para a corretora (PumpSwap)
+04:21:22 [reprovada] ISRAEL reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+04:22:57 [info] NEBULA completou a curva e foi para a corretora (PumpSwap)
+04:22:58 [reprovada] QUANTICULA: criador vendeu (RugCheck)
+04:22:58 [reprovada] QUANTICULA reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
+04:22:58 [reprovada] ARCHI: criador vendeu (RugCheck)
+04:22:58 [reprovada] ARCHI reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
+04:23:46 [reprovada] sol reprovada · nota 28 · 14 moedas antes (14 em 24 h, 13 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:23:58 [aprovada] CR aprovada · nota 64
+04:24:37 [reprovada] NEBULA: criador vendeu (RugCheck)
+04:24:37 [reprovada] NEBULA reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:24:38 [aprovada] $JUAN aprovada · nota 61
+04:25:09 [reprovada] pqchain: criador vendeu (RugCheck)
+04:25:09 [reprovada] pqchain reprovada · nota 20 · CRIADOR JÁ VENDEU; sem grupo no Telegram
+04:25:18 [reprovada] HALH reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+04:25:18 [reprovada] $AURA reprovada · nota 30 · 15 moedas antes (15 em 24 h, 14 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:25:34 [reprovada] bondorelse: criador vendeu (RugCheck)
+04:25:34 [reprovada] bondorelse reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:25:50 [aprovada] QCATE aprovada · nota 78
+04:25:52 [entrou] Hype (radar diário): comprou REVBTC com 0.1 SOL · radar morno: recuou 9% do topo de 15 min, compras voltaram (538 x 463 em 5 min), custo 2.2%
+04:25:54 [reprovada] 币: criador vendeu (RugCheck)
+04:25:54 [reprovada] 币 reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:26:04 [entrou] Hype (radar diário): comprou HOLD com 0.1 SOL · radar quente: recuou 8% do topo de 15 min, compras voltaram (593 x 288 em 5 min), custo 2.2%
+04:26:04 [entrou] Hype (radar diário): comprou UEI com 0.1 SOL · radar morno: recuou 13% do topo de 15 min, compras voltaram (244 x 87 em 5 min), custo 2.2%
+04:26:30 [info] Hype: 1 quentes, 8 mornas; no radar: REVBTC, Cupsey, HOLD, UEI, TWO, CLAWDE
+04:26:34 [reprovada] TOAD reprovada · nota 30 · 16 moedas antes (16 em 24 h, 15 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:27:26 [reprovada] cap reprovada · nota 30 · 22 moedas antes (13 em 24 h, 17 morreram; a melhor chegou a US$ 75.020); sem perfil no X
+04:27:32 [info] TOAD completou a curva e foi para a corretora (PumpSwap)
+04:28:18 [reprovada] CRB2 reprovada · nota 50 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 3.544); sem perfil no X
+04:28:18 [reprovada] GREG: criador vendeu (RugCheck)
+04:28:18 [reprovada] GREG reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:29:06 [reprovada] WDWDW: criador vendeu (RugCheck)
+04:29:06 [reprovada] WDWDW reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:29:38 [aprovada] AgentGames aprovada · nota 73
+04:29:38 [aprovada] TOGI aprovada · nota 73
+04:29:38 [reprovada] TOAD reprovada · nota 30 · 17 moedas antes (17 em 24 h, 16 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:29:41 [reprovada] lil: criador vendeu (RugCheck)
+04:29:41 [reprovada] lil reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:29:41 [aprovada] DWDWDW aprovada · nota 65
+04:30:05 [reprovada] CR reprovada · nota 50 · 3 moedas antes (3 em 24 h, 3 morreram; a melhor chegou a US$ 1.747); sem perfil no X
+04:30:07 [reprovada] DWDWDW reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); 4 carteiras ligadas ao criador
+04:30:14 [reprovada] DWDWDW reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); o mesmo X aparece em 2 moedas recentes (fábrica de moedas)
+04:31:04 [saiu] Hype (radar diário): vendeu UEI (alvo) +8.6% = +US$ 0.52
+04:31:06 [reprovada] SEPE: criador vendeu (RugCheck)
+04:31:06 [reprovada] SEPE reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:31:06 [reprovada] DWDWDW reprovada · nota 45 · link é só um post de outra pessoa (narrativa emprestada); o mesmo X aparece em 3 moedas recentes (fábrica de moedas)
+04:31:09 [aprovada] h'morphic aprovada · nota 55
+04:31:46 [reprovada] STOCKING reprovada · nota 30 · 27 moedas antes (5 em 24 h, 26 morreram; a melhor chegou a US$ 9.741); sem perfil no X
+04:31:46 [reprovada] mmrich reprovada · nota 30 · 18 moedas antes (18 em 24 h, 17 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:31:50 [reprovada] GRU: criador vendeu (RugCheck)
+04:31:50 [reprovada] GRU reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:32:04 [saiu] Hype (radar diário): vendeu HOLD (alvo) +6.4% = +US$ 0.39
+04:32:04 [entrou] Hype (radar diário): comprou TWO com 0.1 SOL · radar morno: recuou 7% do topo de 15 min, compras voltaram (21 x 17 em 5 min), custo 2.2%
+04:32:21 [reprovada] SCAT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+04:32:35 [info] mmrich completou a curva e foi para a corretora (PumpSwap)
+04:32:42 [reprovada] h'morphic: criador vendeu (RugCheck)
+04:32:42 [reprovada] h'morphic reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:32:43 [reprovada] AgentGames: criador vendeu (RugCheck)
+04:32:43 [reprovada] AgentGames reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:32:44 [saiu] Hype (radar diário): vendeu REVBTC (stop) -9.9% = −US$ 0.60
+04:32:54 [reprovada] $LT reprovada · nota 45 · 13 moedas antes (0 em 24 h, 11 morreram; a melhor chegou a US$ 20.427); sem perfil no X
+04:33:38 [reprovada] GPU: criador vendeu (RugCheck)
+04:33:38 [reprovada] GPU reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:33:38 [reprovada] MOOTOO: criador vendeu (RugCheck)
+04:33:38 [reprovada] MOOTOO reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:34:06 [aprovada] ARCHI aprovada · nota 80
+04:34:26 [reprovada] DERP reprovada · nota 30 · 19 moedas antes (19 em 24 h, 18 morreram; a melhor chegou a US$ 118.983); sem perfil no X
+04:34:26 [aprovada] QPENIS aprovada · nota 78
+04:34:30 [reprovada] $QMUSK reprovada · nota 48 · 33 moedas antes (1 em 24 h, 31 morreram; a melhor chegou a US$ 39.077); sem perfil no X
+04:35:04 [entrou] Hype (radar diário): comprou CLAWDE com 0.1 SOL · radar morno: recuou 7% do topo de 15 min, compras voltaram (435 x 285 em 5 min), custo 2.2%
+04:35:26 [reprovada] goap: criador vendeu (RugCheck)
+04:35:26 [reprovada] goap reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+04:36:06 [reprovada] SEPE: criador vendeu (RugCheck)
+04:36:06 [reprovada] SEPE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:36:32 [entrou] Hype (radar diário): comprou Cupsey com 0.1 SOL · radar morno: recuou 8% do topo de 15 min, compras voltaram (433 x 181 em 5 min), custo 2.2%
+04:36:56 [reprovada] $LT: criador vendeu (RugCheck)
+04:37:02 [aprovada] TIKO aprovada · nota 64
+04:37:02 [reprovada] kitty: criador vendeu (RugCheck)
+04:37:02 [reprovada] kitty reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+04:37:06 [reprovada] SEPE reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+04:37:08 [saiu] Hype (radar diário): vendeu Cupsey (stop) -7.0% = −US$ 0.43
+04:37:23 [info] RUMORS completou a curva e foi para a corretora (PumpSwap)
+04:37:32 [entrou] Hype (radar diário): comprou UEI com 0.1 SOL · radar morno: recuou 8% do topo de 15 min, compras voltaram (201 x 160 em 5 min), custo 2.2%
