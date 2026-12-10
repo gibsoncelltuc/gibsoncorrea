@@ -47,7 +47,9 @@ ESTILOS.splice(0, ESTILOS.length, ...PENEIRA);
 
 const PASTA = process.env.PASTA || './dados-peneira', SAIDA = process.env.SAIDA || 'RELATORIO_PENEIRA.md';
 mkdirSync(PASTA, { recursive: true });
-writeFileSync(PASTA + '/pid', String(process.pid));
+// RELATORIO_ATE=ISO: só refaz o relatório final a partir do estado salvo, sem operar
+const SO_REL = process.env.RELATORIO_ATE ? Date.parse(process.env.RELATORIO_ATE) : 0;
+if (!SO_REL) writeFileSync(PASTA + '/pid', String(process.pid));
 const ant = process.env.CONTINUAR && existsSync(PASTA + '/estado.json') ? JSON.parse(readFileSync(PASTA + '/estado.json', 'utf8')) : null;
 const motor = new Motor({
   servidor: true, contas: ant?.contas,
@@ -56,13 +58,13 @@ const motor = new Motor({
   log: (s) => { if (/^\[(entrou|saiu|erro)\]|reconectando/.test(s)) console.log(new Date().toISOString().slice(11, 19), s); },
 });
 const inicio: number = ant?.inicio || Date.now();
-motor.iniciar();
+if (!SO_REL) motor.iniciar();
 
 const taxa = (x: Fechada) => { const p = PENEIRA.find((e) => e.id === x.estilo)?.tipo === 'hype' ? 0.008 : 0.0175; return x.solIn * p + x.solOut * p + 0.0006; };
 const br = (v: number, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const s = (v: number, d = 4) => `${v >= 0 ? '+' : ''}${br(v, d)}`;
 function relatorio(fim = false) {
-  const agora = Date.now();
+  const agora = SO_REL || Date.now();
   const linhas = PENEIRA.map((e) => {
     const c = motor.contas.find((x) => x.estilo === e.id) as Conta | undefined;
     const fs = (c?.fechadas || []).filter((x) => x.t0 >= inicio);
@@ -89,6 +91,7 @@ function relatorio(fim = false) {
   writeFileSync(PASTA + '/estado.json', JSON.stringify({ inicio, contas: motor.contas }));
 }
 setInterval(() => writeFileSync(PASTA + '/estado.json', JSON.stringify({ inicio, contas: motor.contas })), 60000);
+if (SO_REL) { relatorio(true); process.exit(0); }
 setInterval(() => relatorio(), 600000);
 const dur = process.env.ATE ? Math.max(60000, Date.parse(process.env.ATE) - Date.now()) : 4 * 3600000;
 setTimeout(() => { motor.parar(); relatorio(true); process.exit(0); }, dur);

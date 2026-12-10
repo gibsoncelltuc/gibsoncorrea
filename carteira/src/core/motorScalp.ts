@@ -32,6 +32,7 @@ export class Motor {
   private pendentes: { mint: string; estilo: string; t: number; motivo: string; real: boolean }[] = [];
   private analisando = new Set<string>();
   private timers: ReturnType<typeof setInterval>[] = [];
+  private semPreco = new Map<string, number>();
   private ws?: WebSocket;
   private wsLogs?: WebSocket;
   conectadoRede = false;
@@ -281,6 +282,11 @@ export class Motor {
       for (const p of [...c.abertas]) {
         const m = this.moedas.get(p.mint);
         if (!m) { if (agora - p.t0 > 300000) await this.fecharOrfa(c, p); continue; }
+        // moeda ainda sem preço (ex.: depois de reiniciar): não calcula saída com preço zero (dava −100% falso);
+        // espera 90 s pelos dados e, se não vierem, fecha pelo preço da DexScreener como órfã
+        const k = c.estilo + ':' + p.mint;
+        if (!(m.preco > 0) || !m.amostras.length) { const d0 = this.semPreco.get(k) ?? agora; this.semPreco.set(k, d0); if (agora - d0 > 90000) { this.semPreco.delete(k); await this.fecharOrfa(c, p); } continue; }
+        this.semPreco.delete(k);
         const motivo = deveSair(p, m, this.estilo(p.estilo), this.solUsd, agora) || (agora - (m.amostras[m.amostras.length - 1]?.t || agora) > 90000 ? 'sem dados há 90 s' : null);
         if (motivo === 'parcial') await this.venderMetade(c, p, m);
         else if (motivo) await this.fechar(c, p, m, motivo);
