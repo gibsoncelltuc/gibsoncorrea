@@ -51,21 +51,20 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- a901fef Parciais da noite
-- a51151e Parciais da noite
-- d06a662 placar do Vyx Scalp demo 10/12 05:37
-- 0b4f0ae Parciais da noite
-- d03212e Parciais da noite
+- add3aba Resultado da noite; corrige conexões que travavam sem fechar (negócios da rede parados desde 23h40) e preço maluco no grid (SOL +107% falso); reteste de dia até 18h
+- 0495d2e Parciais da noite
+- 8d9b685 Parciais da noite
+- 81e8fdb placar do Vyx Scalp demo 10/12 08:37
+- 3ce3747 Índice dos relatórios
 
-**In-progress files (3):**
+**In-progress files (2):**
 - carteira/RELATORIO_GRADE.md
-- carteira/RELATORIO_LANCAMENTOS.md
-- carteira/RELATORIO_TOP.md
+- carteira/RELATORIO_DIA.md
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 09:31:46 UTC
+**Hook generated:** 2026-12-10 12:37:36 UTC
 <!-- post-compact-recovery-end -->
