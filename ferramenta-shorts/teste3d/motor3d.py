@@ -1064,7 +1064,7 @@ def A_cross(g, f, d):
         p['sh' + s][0] = -0.55; p['sh' + s][1] = 0.55 * X; p['el' + s][0] = -1.55; p['el' + s][2] = -0.6 * X
     p['spine'][0] = -0.06; p['head'][0] = -0.12; return p
 def A_laugh_point(g, f, d):
-    p = base(); r = math.sin(f * 1.3)
+    p = base(); r = math.sin(f * 0.62)
     p['shL'][0] = -1.45; p['shL'][2] = -0.3 * d.get('dirp', 1); p['elL'][0] = -0.1
     p['shR'][0] = -0.5; p['shR'][1] = 0.4; p['elR'][0] = -1.6
     p['spine'][0] = -0.2 + 0.06 * r; p['head'][0] = -0.3 + 0.08 * r; p['dz'] = 0.015 * abs(r); return p
@@ -1102,9 +1102,9 @@ def A_shocked(g, f, d):
     p['shL'][0] = p['shR'][0] = -0.9 * k; p['elL'][0] = p['elR'][0] = -1.5 * k; p['shL'][1] = -0.3 * k; p['shR'][1] = 0.3 * k
     p['spine'][0] = -0.2 * k; p['head'][0] = -0.15 * k; return p
 def A_strain_lift(g, f, d):
-    p = idle(base(), f); tr = 0.035 * math.sin(f * 2.3); s = d.get('side', 'R'); X = 1 if s == 'L' else -1
+    p = idle(base(), f); tr = 0.022 * math.sin(f * 0.55) + 0.01 * math.sin(f * 0.93 + 1.0); s = d.get('side', 'R'); X = 1 if s == 'L' else -1
     p['sh' + s][0] = lerp(-0.2, d.get('h', -0.7), ss(0, 18, g)) + tr; p['el' + s][0] = -0.5; p['spine'][2] = 0.1 * X
-    p['spine'][0] = 0.12 + 0.03 * math.sin(f * 2.3); p['head'][0] = 0.15; p['knL'][0] = p['knR'][0] = 0.15; return p
+    p['spine'][0] = 0.12 + 0.02 * math.sin(f * 0.5); p['head'][0] = 0.15; p['knL'][0] = p['knR'][0] = 0.15; return p
 def A_point(g, f, d):
     p = idle(base(), f); s = d.get('side', 'R'); k = ss(0, 8, g)
     p['sh' + s][0] = -1.45 * k; p['el' + s][0] = -0.05; p['sh' + s][2] = d.get('yaw', 0) * k; return p
@@ -1125,7 +1125,7 @@ def A_pour(g, f, d):
     p = idle(base(), f, 0.4); k = ss(0, 20, g)
     p['shL'][0] = p['shR'][0] = -1.0; p['elL'][0] = p['elR'][0] = -0.7; p['spine'][0] = 0.3 * k; p['wrR'][1] = 0.5 * k; p['head'][0] = 0.3; return p
 def A_fork(g, f, d):   # tenta levantar o garfo e nao consegue
-    p = base(); tr = 0.05 * math.sin(f * 2.7)
+    p = base(); tr = 0.03 * math.sin(f * 0.6) + 0.012 * math.sin(f * 1.0 + 0.7)
     p['shR'][0] = -0.55 + 0.06 * math.sin(f / 9) + tr; p['elR'][0] = -1.0 + tr; p['spine'][0] = 0.3; p['head'][0] = 0.35
     p['shL'][0] = -0.35; p['elL'][0] = -1.0; return p
 def A_sit(g, f, d):
@@ -1158,7 +1158,7 @@ def A_grab_wrist(g, f, d):   # rafa puxa a manga / tenta arrancar (puxando para 
     p = base(); tug = d.get('tug', 0)
     p['shL'][0] = p['shR'][0] = -1.2; p['elL'][0] = p['elR'][0] = -0.35; p['shL'][1] = 0.35; p['shR'][1] = -0.35
     if tug:
-        t = 0.5 + 0.5 * math.sin(f * 0.9)
+        t = 0.5 + 0.5 * math.sin(f * 0.42)
         p['spine'][0] = -0.35 - 0.1 * t; p['hipL'][0] = -0.4; p['knL'][0] = 0.3; p['hipR'][0] = 0.3; p['knR'][0] = 0.5; p['dz'] = -0.06; p['dx'] = -0.04 * t
     return p
 def A_hold_out(g, f, d):   # heroi com o braco estendido para o rafa
@@ -1205,7 +1205,7 @@ def A_push(g, f, d):   # flexao (treino com as argolas)
     p = base(); t = 0.5 + 0.5 * math.sin(f / 9); p['rx'] = math.pi / 2 - 0.35; p['dz'] = 0.32 + 0.1 * t
     p['shL'][0] = p['shR'][0] = -1.57 + 0.0; p['elL'][0] = p['elR'][0] = -0.9 * (1 - t) - 0.1; p['head'][0] = -0.6; return p
 def A_pull_rope(g, f, d):
-    p = base(); t = math.sin(f * 0.8) * 0.06
+    p = base(); t = math.sin(f * 0.38) * 0.05
     p['spine'][0] = -0.45 + t; p['shL'][0] = p['shR'][0] = -1.4; p['elL'][0] = p['elR'][0] = -0.1
     p['hipL'][0] = -0.6; p['knL'][0] = 0.5; p['hipR'][0] = 0.4; p['knR'][0] = 0.7; p['dz'] = -0.1; p['head'][0] = 0.2; return p
 def A_wrap(g, f, d):   # da voltas com a corda: bracos circulando
@@ -1220,7 +1220,7 @@ def A_show_wrists(g, f, d):
     p = idle(base(), f); k = ss(0, 12, g)
     p['shL'][0] = p['shR'][0] = -1.1 * k; p['elL'][0] = p['elR'][0] = -0.6 * k; p['shL'][1] = 0.2 * k; p['shR'][1] = -0.2 * k; return p
 def A_lift_fail(g, f, d):   # rafa agachado puxando a argola do chao: agacha com a pelve, costas retas inclinadas, treme de forca
-    p = base(); t = math.sin(f * 1.1) * 0.04; a = 0.28
+    p = base(); t = math.sin(f * 0.5) * 0.035; a = 0.28
     p['hips'][0] = a; p['spine'][0] = 0.55 + t; p['neck'][0] = -0.2; p['head'][0] = -0.35
     for s_, X in (('L', 1), ('R', -1)):
         th = -0.8; kn = 1.45

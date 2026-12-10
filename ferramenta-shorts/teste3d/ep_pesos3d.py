@@ -348,7 +348,7 @@ STEPS0 = [a0 + 15 + 15 * k for k in range(6)]
 b = 1; a0, a1 = F[b]
 def heavy_show(g, f, d):
     p = M.base(); lift = ss(30, 72, g); drop = min(1.0, max(0.0, (g - 100) / 7.0)) ** 2; up = lift * (1 - drop)
-    tr = 0.045 * math.sin(g * 1.9) * up + 0.02 * math.sin(g * 3.1) * up   # tremem com o peso
+    tr = 0.03 * math.sin(g * 0.6) * up + 0.012 * math.sin(g * 0.97 + 0.5) * up   # tremem com o peso
     for sd in ('L', 'R'): p['sh' + sd][0] = -1.15 * up + tr; p['el' + sd][0] = -0.35 * up - 0.1; p['wr' + sd][0] = 0.2 * up
     bo = math.exp(-(g - 107) / 5.0) * (1 if g > 107 else 0)
     p['knL'][0] = p['knR'][0] = 0.28 * up + 0.45 * bo; p['hipL'][0] = p['hipR'][0] = -0.18 * up - 0.3 * bo
@@ -426,7 +426,7 @@ if os.environ.get('PALITO'):
         g = f - (T17 if t0 is None else t0); per = 30.0; k = int(g // per); u = (g % per) / per; amp = (0.75, 1.0, 0.85, 1.15, 0.95, 1.2, 1.0, 1.1)[k % 8]
         if u < 0.2: v = -0.25 * ss(0, 0.2, u)                       # antecipa: chega para a frente
         elif u < 0.34: v = -0.25 + 1.25 * ss(0.2, 0.34, u)          # arranca para tras
-        elif u < 0.72: v = 1.0 + 0.06 * math.sin(g * 2.1) * (1 - ss(0.6, 0.72, u))   # segura tremendo de forca
+        elif u < 0.72: v = 1.0 + 0.04 * math.sin(g * 0.7) * (1 - ss(0.6, 0.72, u))   # segura tremendo de forca
         else: v = 1.0 - ss(0.72, 1.0, u)                             # solta o corpo e reagarra
         return v * amp * ss(0, 12, g)
     RZ17 = math.atan2(20.39 - 21.31, -(-0.24 + 0.66)) + math.radians(18)
@@ -722,7 +722,7 @@ def cam33(g, f, n):
         k = ss(bs + 8, bs + 26, f); return tuple(r + Vector(lerpv((0.6, -6.0, 1.3), (2.2, -2.8, 0.6), k))), tuple(r + Vector(lerpv((-0.8, 0, 0.9), (-0.6, 0, 1.0), k))), lerp(22, 24, k)
     return tuple(r + Vector((2.2, -2.8, 0.6))), tuple(r + Vector((-0.6, 0, 1.0))), 24
 CAMS[33] = cam33
-CAMS[34] = mv((30.0, -5.0, 1.6), (34.0, -18.5, 3.4), (34.0, -5.0, 1.6), (40.0, -18.5, 3.4), 26, 26)
+CAMS[34] = mv((20.8, 3.8, 1.6), (24.2, 0.4, 1.4), (20.2, 4.6, 2.0), (25.6, -1.6, 1.9), 26, 22)   # Rafa em choque de 3/4, arquibancada virando ao fundo (antes: camera olhava so a arquibancada, Rafa ficava atras)
 def cam35(g, f, n):
     if f < GRAB - 10: r = rootp(VT, f); return tuple(r + Vector((1.6, 2.6, 0.8))), tuple(r + Vector((0, 0, 1.0))), 26
     k = ss(GRAB - 10, GRAB + 40, f)   # 3/4 de frente: rosto e maos na corda, corpo inteiro
@@ -1214,7 +1214,7 @@ for f in range(B0(6), B1(6)):
 for j in range(3):
     key(HAMMER, 'location', j, [(B0(6) - 1, M.HIDE[j])] + hp[j] + [(B1(6), M.HIDE[j])]); key(HAMMER, 'rotation_euler', j, hr[j])
 # garfo tremendo (b8)
-key(FORK, 'location', 2, [(f, FORK.location.z + 0.012 * abs(math.sin(f * 1.9))) for f in range(B0(8), B1(8), 2)])
+key(FORK, 'location', 2, [(f, FORK.location.z + 0.012 * abs(math.sin(f * 0.45))) for f in range(B0(8), B1(8), 2)])
 
 MARK('# --------------------------------------')
 # ---------------------------------------------- barco e cordas
@@ -1408,7 +1408,8 @@ for f in range(NF):
 if os.environ.get('PALITO') or os.environ.get('AUTOFRAME'):
     _t0 = _t.time(); STF = 2; UPV = Vector((0, 0, 1)); OFF = {}
     HD_ = [(ac, bpy.data.objects.get(ac.P + 'hdS')) for ac in M.ATORES]
-    for f in range(0, NF, STF):
+    _AFO = [int(x) for x in os.environ.get('AFONLY', '').split(',') if x]
+    for f in (_AFO or range(0, NF, STF)):
         sc.frame_set(f)
         c = Vector([CX[j][f][1] for j in range(3)]); t = Vector([TX[j][f][1] for j in range(3)]); tv = 12.0 / LN[f][1]; th = tv * 9 / 16
         fw = (t - c).normalized(); rt = fw.cross(UPV).normalized(); up = rt.cross(fw)
@@ -1418,23 +1419,22 @@ if os.environ.get('PALITO') or os.environ.get('AUTOFRAME'):
             if R_.matrix_world.to_scale()[0] < 0.01 or (R_.matrix_world.translation - Vector(M.HIDE)).length < 5: continue
             o = hs or ac.J['head']; hc = o.matrix_world @ Vector((0, 0, 0.23)); rad = 0.255 * o.matrix_world.to_scale()[0] + 0.07   # + cabelo
             heads.append((hc, rad))
+        hv = []
+        for hc, rad in heads:
+            v = hc - c; z = v.dot(fw)
+            if z < 0.4 or z > 14: continue
+            x = v.dot(rt) / (z * th); y = v.dot(up) / (z * tv)
+            if abs(x) - rad / (z * th) > 1.0 or abs(y) > 1.1: continue     # cabeca fora de proposito
+            hv.append((v.dot(rt), v.dot(up), z, rad))
         upw = side = back = 0.0
-        for _ in range(8):
-            cc = c - fw * back + rt * side + UPV * upw; tt = t + rt * side + UPV * upw
-            bad = False; L_ = R2_ = T_ = 0.0
-            for hc, rad in heads:
-                v = hc - cc; z = v.dot(fw)
-                if z < 0.4 or z > 12: continue
-                x = v.dot(rt) / (z * th); y = v.dot(up) / (z * tv); ry = rad / (z * tv); rx = rad / (z * th)
-                if abs(x) > 0.98 or abs(y) > 0.98: continue          # cabeca fora de proposito (close de outra coisa)
-                if y + ry > 0.9: T_ = max(T_, (y + ry - 0.9) * z * tv)
-                if x + rx > 0.94: R2_ = max(R2_, (x + rx - 0.94) * z * th)
-                if x - rx < -0.94: L_ = max(L_, (-0.94 - (x - rx)) * z * th)
-            if T_ > 0.005: upw += T_ * 1.05; bad = True
-            if R2_ > 0.005 and L_ > 0.005: back += 0.25; bad = True
-            elif R2_ > 0.005: side += R2_ * 1.05; bad = True
-            elif L_ > 0.005: side -= L_ * 1.05; bad = True
-            if not bad: break
+        for bk in [0.25 * k for k in range(14)]:
+            lo, hi = -1e9, 1e9; un = 0.0
+            for vx, vy, z, rad in hv:
+                zz = z + bk; lo = max(lo, vx + rad - 0.92 * zz * th); hi = min(hi, vx - rad + 0.92 * zz * th)
+                un = max(un, vy + rad + 0.1 - 0.88 * zz * tv)
+            if lo <= hi or bk >= 3.25:
+                side = min(max(0.0, lo), hi) if lo <= hi else (lo + hi) / 2; back = bk; upw = max(0.0, un); break
+        if _AFO: print('AFDBG', f, [round(q,2) for q in c], [(round(h[0]/(h[2]*th),2), round(h[1]/(h[2]*tv),2)) for h in hv], 'fix', round(upw,2), round(side,2), round(back,2))
         OFF[f] = (upw, side, back, rt.copy(), fw.copy())
     # suaviza dentro de cada cena: pega o maximo numa janela (antecipa) e alisa
     segs_ = sorted(set([B0(b) for b in BT] + [NF]))
@@ -1454,6 +1454,9 @@ if os.environ.get('PALITO') or os.environ.get('AUTOFRAME'):
             dc = UPV * o[0] + rt * o[1] - fw * o[2]; dt = UPV * o[0] + rt * o[1]
             for j in range(3):
                 CX[j][f] = (f, CX[j][f][1] + dc[j]); TX[j][f] = (f, TX[j][f][1] + dt[j])
+    if _AFO:
+        for f in _AFO: print('AFCAM', f, [round(CX[j][f][1],2) for j in range(3)], [round(TX[j][f][1],2) for j in range(3)], round(LN[f][1],1))
+        raise SystemExit
     print('AUTOFRAME %.0fs quadros corrigidos %d' % (_t.time() - _t0, sum(1 for v in OFF.values() if max(abs(v[0]), abs(v[1]), abs(v[2])) > 0.005)))
 for j in range(3): key(cam, 'location', j, CX[j]); key(tgt, 'location', j, TX[j])
 key(cam_d, 'lens', 0, LN)
