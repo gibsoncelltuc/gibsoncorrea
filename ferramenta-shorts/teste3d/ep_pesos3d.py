@@ -38,7 +38,7 @@ AVO = dict(shirt='#8a7a62', pants='#4a3d30', skin='#e6b48c', hair='#ece8e0', bro
 PITCH = dict(shirt='#f4f4f4', pants='#9aa0a8', skin='#c99067', hair='#1a1a1a', iris='#3a2a1e', shoe='#1f1f24', hairstyle='short', cap='#c0392b', numero='9', stripe='#c0392b')
 if os.environ.get('PALITO'):   # versao boneco palito 3D (estilo do modelo antigo): so' os personagens mudam
     for _c in (HERO_T, HERO_B, RAFA, AVO, PITCH): _c['palito'] = True
-    AVO.update(hair='#a9a39b', brow='#8f8981', mustache='#b3ada5')   # rosto branco: cabelo/bigode cinza para ler
+    AVO.update(hair='#b8b2aa', brow='#bdb7af', mustache='#c4beb6')   # rosto branco: cabelo/bigode cinza para ler
     M.palito_contato()
 VT = Ator('VT', HERO_T); VB = Ator('VB', HERO_B); KID = Ator('KD', HERO_B); RF = Ator('RF', RAFA); AV = Ator('AV', AVO); PT = Ator('PT', PITCH)
 
@@ -390,7 +390,7 @@ KID.seg(a0, a1, M.A_fork, at=(FX0 - 2.55, -0.05, 0), rz=deg(0), expr='strain', s
 AV.seg(a0, a1, M.A_cross, at=(FX0 - 3.7, 0.2, 0), expr='kind', face=(FX0 - 2.55, -0.05), tocam=0.4)
 # --- b9: dorme de brucos
 b = 9; a0, a1 = F[b]
-KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.55, 0.555), rz=deg(0), expr='sleep', scale=0.72)
+KID.seg(a0, a1, M.A_prone, at=(FX0 + 3.2, -0.55, 0.505 if os.environ.get('PALITO') else 0.555), rz=deg(0), expr='sleep', scale=0.72)
 # --- b10: odio das argolas
 b = 10; a0, a1 = F[b]
 KID.seg(a0, a1, lambda g, f, d: M.A_shocked(g, f, d) if g < 60 else M.A_show_wrists(g - 60, f, d), at=(FX0 - 1.2, 0.2, 0), face='cam', off=0, expr=[(0, 'angry'), (75, 'determined')], scale=0.72)
@@ -764,6 +764,10 @@ TAKE = WT('tirou', 18) + 6
 hand_pairs = [[], [], []]
 for f in range(TAKE, B0(23) + 14, 2):
     p = wpos(VB.J['wrR'], f) + Vector((0, 0, -0.07)) if f < B0(21) or f >= B0(23) else Vector((-2.6, HY + 1.6, 0.11))
+    if os.environ.get('PALITO') and (f < B0(21) or f >= B0(23)):   # cabeca do palito e' maior: argola na mao nunca encosta nela
+        sc.frame_set(f); hc = VB.J['head'].matrix_world @ Vector((0, 0, 0.23))
+        dv = p - hc; rr = 0.245 * M.PAL_HEAD + 0.13
+        if dv.length < rr: p = hc + dv.normalized() * rr
     for j in range(3): hand_pairs[j].append((f, p[j]))
 HOLD = M.cuff(M.HIDE, 0.056, 0.098, 0.13, toon('ironcuff', '#4a4e57', shade=0.48, spec=True, tex='metal'), name='holdring', ol=0.01, axis='x')
 for j in range(3): key(HOLD, 'location', j, [(TAKE - 1, M.HIDE[j])] + hand_pairs[j] + [(B0(23) + 15, M.HIDE[j])])
