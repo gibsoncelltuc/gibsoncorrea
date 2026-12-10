@@ -1,19 +1,19 @@
-# Peneira de estratégias — 10/12/2026, 09:07:05 até 15:37:05 (parcial)
+# Peneira de estratégias — 10/12/2026, 09:07:05 até 16:27:05 (parcial)
 
 10 estratégias ao mesmo tempo, nas mesmas moedas, conta demo de 2 SOL cada, 0,1 SOL por operação, preços e taxas reais. Ordenado pelo lucro líquido. "Promissora" = lucro nas duas metades do período, acerto acima do mínimo para empatar e pelo menos 15 operações.
 
 | # | Estratégia | Operações | Ganhos / perdas | Acerto | Acerto p/ empatar | Ganho médio / perda média | Bruto | Taxas | **Líquido** | 1ª metade / 2ª metade | Pior queda | Veredito |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Criador limpo com stop curto | 56 | 11 / 45 | 20% | 23% | +41,0% / -12,3% | +0,1231 | 0,2278 | **-0,1047** | -0,185 / +0,080 | 0,313 | reprovada |
-| 2 | Nascimento ajustado | 69 | 20 / 49 | 29% | 39% | +20,4% / -12,9% | +0,0569 | 0,2790 | **-0,2221** | -0,212 / -0,010 | 0,222 | reprovada |
-| 3 | Momento com stop móvel largo | 79 | 30 / 49 | 38% | 44% | +31,4% / -24,2% | +0,0763 | 0,3196 | **-0,2433** | -0,138 / -0,105 | 0,454 | reprovada |
-| 4 | Recuo rápido ajustado | 25 | 4 / 21 | 16% | 48% | +17,2% / -16,0% | -0,1688 | 0,0978 | **-0,2666** | -0,120 / -0,147 | 0,283 | reprovada |
-| 5 | Nascimento evoluído (original, referência) | 70 | 19 / 51 | 27% | 41% | +24,3% / -17,1% | -0,1319 | 0,2798 | **-0,4117** | -0,450 / +0,038 | 0,504 | reprovada |
-| 6 | Sniper deixa correr | 73 | 9 / 64 | 12% | 23% | +41,7% / -12,6% | -0,1405 | 0,2917 | **-0,4322** | -0,317 / -0,115 | 0,432 | reprovada |
-| 7 | Nascimento com criador limpo | 47 | 10 / 37 | 21% | 39% | +34,9% / -22,4% | -0,2941 | 0,1843 | **-0,4785** | -0,484 / +0,005 | 0,619 | reprovada |
-| 8 | Nascimento evoluído sem saída do criador | 104 | 36 / 68 | 35% | 44% | +27,0% / -21,5% | -0,0750 | 0,4178 | **-0,4928** | -0,421 / -0,072 | 0,735 | reprovada |
-| 9 | Sniper paciente | 66 | 6 / 60 | 9% | 25% | +37,8% / -12,6% | -0,2652 | 0,2614 | **-0,5266** | -0,321 / -0,206 | 0,527 | reprovada |
-| 10 | Controle (compra qualquer lançamento) | 85 | 18 / 67 | 21% | 39% | +26,8% / -17,0% | -0,3185 | 0,3370 | **-0,6555** | -0,368 / -0,288 | 0,656 | reprovada |
+| 1 | Criador limpo com stop curto | 62 | 12 / 50 | 19% | 24% | +39,1% / -12,4% | +0,1028 | 0,2516 | **-0,1488** | -0,201 / +0,052 | 0,313 | reprovada |
+| 2 | Momento com stop móvel largo | 87 | 36 / 51 | 41% | 45% | +31,2% / -25,7% | +0,1681 | 0,3535 | **-0,1854** | -0,197 / +0,012 | 0,480 | reprovada |
+| 3 | Recuo rápido ajustado | 28 | 5 / 23 | 18% | 47% | +17,9% / -15,9% | -0,1660 | 0,1100 | **-0,2760** | -0,133 / -0,143 | 0,313 | reprovada |
+| 4 | Nascimento ajustado | 78 | 23 / 55 | 29% | 41% | +19,2% / -13,2% | +0,0296 | 0,3148 | **-0,2852** | -0,147 / -0,138 | 0,285 | reprovada |
+| 5 | Nascimento evoluído (original, referência) | 73 | 19 / 54 | 26% | 42% | +24,3% / -17,3% | -0,1804 | 0,2911 | **-0,4714** | -0,388 / -0,083 | 0,504 | reprovada |
+| 6 | Sniper deixa correr | 82 (+1 abertas) | 10 / 72 | 12% | 24% | +39,0% / -12,5% | -0,1796 | 0,3273 | **-0,5069** | -0,184 / -0,322 | 0,507 | reprovada |
+| 7 | Nascimento com criador limpo | 50 | 10 / 40 | 20% | 38% | +34,9% / -21,6% | -0,3180 | 0,1960 | **-0,5140** | -0,487 / -0,027 | 0,619 | reprovada |
+| 8 | Sniper paciente | 77 (+1 abertas) | 8 / 69 | 10% | 28% | +33,4% / -12,7% | -0,3060 | 0,3050 | **-0,6110** | -0,261 / -0,350 | 0,611 | reprovada |
+| 9 | Nascimento evoluído sem saída do criador | 109 | 36 / 73 | 33% | 45% | +27,0% / -21,8% | -0,1853 | 0,4360 | **-0,6213** | -0,388 / -0,234 | 0,735 | reprovada |
+| 10 | Controle (compra qualquer lançamento) | 95 | 19 / 76 | 20% | 38% | +28,6% / -17,5% | -0,4115 | 0,3757 | **-0,7872** | -0,363 / -0,424 | 0,787 | reprovada |
 
 ## O que cada estratégia faz
 
