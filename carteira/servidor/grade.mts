@@ -31,6 +31,7 @@ type Robo = {
   id: string; ativo: string; tipo: 'grade' | 'rebal'; nome: string; desc: string;
   p0: number; usd: number; moedas: number; negocios: number; ciclos: number; taxas: number; lucroCiclos: number;
   faixas?: Faixa[]; limite?: number; minP: number; maxP: number; fora: number; amostras: number;
+  taxa?: number; taxaPerp?: number; // robôs "taxa baixa": pool concentrado de 0,05% (Orca/Raydium) e hedge na Hyperliquid (0,015% com ordem limitada)
   hodlUsd: number; hodlMoedas: number; // comparação: 50/50 parado, sem negociar
   hedge?: boolean; vendido?: number; pnlHedge?: number; pAnt?: number; // grid com hedge: venda a descoberto (futuro perpétuo) do tamanho da moeda em carteira
 };
@@ -53,13 +54,14 @@ async function precos(): Promise<Record<string, number>> {
   return out;
 }
 
-function compra(r: Robo, usd: number, p: number) { const m = (usd * (1 - TAXA) - TX) / p; r.taxas += usd * TAXA + TX; r.negocios++; return m; }
-function venda(r: Robo, moedas: number, p: number) { const bruto = moedas * p; r.taxas += bruto * TAXA + TX; r.negocios++; return bruto * (1 - TAXA) - TX; }
+function compra(r: Robo, usd: number, p: number) { const T = r.taxa ?? TAXA; const m = (usd * (1 - T) - TX) / p; r.taxas += usd * T + TX; r.negocios++; return m; }
+function venda(r: Robo, moedas: number, p: number) { const T = r.taxa ?? TAXA; const bruto = moedas * p; r.taxas += bruto * T + TX; r.negocios++; return bruto * (1 - T) - TX; }
 
-function criar(ativo: string, p: number) {
-  const base = (id: string, tipo: Robo['tipo'], nome: string, desc: string): Robo => ({ id, ativo, tipo, nome, desc, p0: p, usd: 0, moedas: 0, negocios: 0, ciclos: 0, taxas: 0, lucroCiclos: 0, minP: p, maxP: p, fora: 0, amostras: 0, hodlUsd: CAPITAL / 2, hodlMoedas: (CAPITAL / 2 * (1 - TAXA) - TX) / p }); // o parado também paga a compra
+function criar(ativo: string, p: number, barato = false) {
+  const TB = barato ? 0.0005 : TAXA, suf = barato ? ' — taxa baixa 0,05%' : '';
+  const base = (id: string, tipo: Robo['tipo'], nome: string, desc: string): Robo => ({ id, ativo, tipo, nome, desc, p0: p, usd: 0, moedas: 0, negocios: 0, ciclos: 0, taxas: 0, lucroCiclos: 0, minP: p, maxP: p, fora: 0, amostras: 0, hodlUsd: CAPITAL / 2, hodlMoedas: (CAPITAL / 2 * (1 - TB) - TX) / p, ...(barato ? { taxa: 0.0005, taxaPerp: 0.00015 } : {}) }); // o parado também paga a compra
   const grade = (id: string, faixaPct: number, n: number, hedge = false) => {
-    const r = base(id, 'grade', `Grid ±${faixaPct * 100}% em ${n} degraus${hedge ? ' com hedge' : ''}`, `${hedge ? 'grid igual ao lado + venda a descoberto (perpétuo) do mesmo tamanho da moeda em carteira, ajustada a cada negócio: a subida/queda do preço se anula e sobra só o lucro dos degraus; ' : ''}${n} degraus geométricos entre −${faixaPct * 100}% e +${faixaPct * 100}% do preço inicial (degrau de ~${((Math.pow((1 + faixaPct) / (1 - faixaPct), 1 / n) - 1) * 100).toFixed(2)}%); compra quando cai um degrau, vende quando sobe um`);
+    const r = base(id, 'grade', `Grid ±${faixaPct * 100}% em ${n} degraus${hedge ? ' com hedge' : ''}${suf}`, `${hedge ? 'grid igual ao lado + venda a descoberto (perpétuo) do mesmo tamanho da moeda em carteira, ajustada a cada negócio: a subida/queda do preço se anula e sobra só o lucro dos degraus; ' : ''}${n} degraus geométricos entre −${faixaPct * 100}% e +${faixaPct * 100}% do preço inicial (degrau de ~${((Math.pow((1 + faixaPct) / (1 - faixaPct), 1 / n) - 1) * 100).toFixed(2)}%); compra quando cai um degrau, vende quando sobe um`);
     const lo = p * (1 - faixaPct), hi = p * (1 + faixaPct), k = Math.pow(hi / lo, 1 / n), q = CAPITAL / n;
     r.faixas = [];
     for (let i = 0; i < n; i++) {
@@ -77,13 +79,14 @@ function criar(ativo: string, p: number) {
     r.limite = lim; r.usd = CAPITAL / 2; r.moedas = compra(r, CAPITAL / 2, p); r.negocios = 0;
     return r;
   };
+  if (barato) return [grade(`${ativo}-b02`, 0.01, 10), grade(`${ativo}-b05`, 0.03, 12), grade(`${ativo}-b1`, 0.05, 10), grade(`${ativo}-b02h`, 0.01, 10, true), grade(`${ativo}-b05h`, 0.03, 12, true)];
   return [grade(`${ativo}-g05`, 0.03, 12), grade(`${ativo}-g1`, 0.05, 10), grade(`${ativo}-g2`, 0.10, 10), grade(`${ativo}-g1h`, 0.05, 10, true), grade(`${ativo}-g2h`, 0.10, 10, true), rebal(`${ativo}-r1`, 0.01), rebal(`${ativo}-r3`, 0.03)];
 }
 
 function ajustaHedge(r: Robo, p: number) {
   const alvo = r.faixas!.reduce((a, x) => a + x.moedas, 0);
   const d = Math.abs(alvo - r.vendido!) * p;
-  if (d > 0.01) { r.taxas += d * TAXA_PERP; r.pnlHedge! -= d * TAXA_PERP; r.vendido = alvo; }
+  if (d > 0.01) { const TP = r.taxaPerp ?? TAXA_PERP; r.taxas += d * TP; r.pnlHedge! -= d * TP; r.vendido = alvo; }
 }
 function passo(r: Robo, p: number) {
   if (r.hedge) { r.pnlHedge! += r.vendido! * (r.pAnt! - p); r.pAnt = p; }
@@ -132,6 +135,7 @@ async function tique() {
   for (const [a, p] of Object.entries(pr)) {
     ult[a] = p;
     if (!robos.some((r) => r.ativo === a)) robos.push(...criar(a, p));
+    if (!robos.some((r) => r.ativo === a && r.taxa)) robos.push(...criar(a, p, true)); // entram no meio do teste: começam do preço de agora
   }
   for (const r of robos) if (pr[r.ativo]) passo(r, pr[r.ativo]);
 }
@@ -147,6 +151,7 @@ function relatorio(fim = false) {
   const L = [
     `# Grid, grid com hedge e rebalanceamento — ${new Date(inicio).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} até ${new Date(agora).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}${fim ? ' (fim)' : ' (parcial)'}`, '',
     `Conta demo de US$ ${CAPITAL} por robô (≈ 2 SOL), preço real a cada 5 s (DexScreener, par mais líquido), taxa de ${br(TAXA * 100)}% por negócio + US$ ${br(TX, 3)} de rede. "Parado 50/50" = comprar metade e não mexer mais (o que o robô precisa vencer).`, '',
+    'Robôs "taxa baixa 0,05%": mesma estratégia com o custo de um pool concentrado SOL/USDC (Orca/Raydium, 0,01–0,05%) e, no hedge, a taxa da Hyperliquid com ordem limitada (0,015%); entraram no teste às 20h25 de 10/12, então comparam com o próprio preço de entrada.', '',
     '| # | Ativo | Robô | Negócios | Ciclos | Taxas (US$) | Valor agora | **Lucro (US$)** | Lucro % | Parado 50/50 | Robô − parado | Preço do ativo | Fora da faixa |',
     '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...linhas.map((x, i) => `| ${i + 1} | ${x.r.ativo} | ${x.r.nome} | ${x.r.negocios} | ${x.r.ciclos} | ${br(x.r.taxas)} | ${br(x.v)} | **${sg(x.luc)}** | ${sg((x.luc / CAPITAL) * 100)}% | ${sg(x.hodl - CAPITAL)} | ${sg(x.vsHodl)} | ${sg(x.mov * 100, 1)}% (mín ${sg((x.r.minP / x.r.p0 - 1) * 100, 1)}%, máx ${sg((x.r.maxP / x.r.p0 - 1) * 100, 1)}%) | ${x.r.tipo === 'grade' ? Math.round((x.r.fora / Math.max(1, x.r.amostras)) * 100) + '%' : '-'} |`),
