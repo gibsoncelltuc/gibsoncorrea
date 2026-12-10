@@ -373,7 +373,7 @@ VT.seg(a0, a1, M.A_idle, at=(14.0, -4.4, 0), expr=[(0, 'neutral'), (HIT4 - a0, '
 RF.seg(a0, a1, M.A_rafa_stomp, at=(14.85, -4.2, 0), face=(14.0, -4.5), tocam=0.25, expr=[(0, 'smug'), (HIT4 - a0 + 2, 'pain')], hit=HIT4 - a0)
 # --- b5: forja, avo derrete ferro velho (cadinho -> molde), menino espia
 b = 5; a0, a1 = F[b]; CUT5 = B0(5) + 44
-AV.seg(a0, CUT5, M.A_idle, at=(PIT[0] + 0.05, PIT[1] + 0.75, 0), expr='serious', face=(PIT[0], PIT[1] - 1), tocam=0.2)
+AV.seg(a0, CUT5, M.A_idle, at=(PIT[0] + 1.15, PIT[1] + 0.55, 0), expr='serious', face=(PIT[0], PIT[1]), tocam=0.2)   # fora do close do cadinho (antes: so' as pernas dele cortadas no quadro)
 AV.seg(CUT5, a1, M.A_pour, at=(AVG[0], AVG[1], 0), expr=[(0, 'serious'), (14, 'determined')], face=(AVG[0], AVG[1] - 2), tocam=0.15)
 KID.seg(a0, a1, M.A_idle, at=(AVG[0] - 0.95, AVG[1] - 0.55, 0), expr=[(0, 'listen'), (CUT5 - a0 + 22, 'shocked')], scale=0.72, face=(AVG[0] + 0.3, AVG[1] - 1.1), tocam=0.3)
 # --- b6: avo martela a argola em brasa
@@ -729,7 +729,7 @@ def cam35(g, f, n):
     k = ss(GRAB - 10, GRAB + 40, f)   # 3/4 de frente: rosto e maos na corda, corpo inteiro
     return lerpv((PX + 0.8, HY + 27.7, 1.28 + 1.4), (PX + 0.6, HY + 27.2, 1.28 + 1.2), k), (PX - 0.3, HY + 24.4, 1.28 + 0.95), 26
 CAMS[35] = cam35
-CAMS[36] = mv((PX - 1.6, HY + 21.0, 2.9), (PX + 0.6, HY + 27, 1.6), (PX - 2.0, HY + 20.4, 3.0), (PX + 1.2, HY + 29.0, 1.4), 26, 22)
+CAMS[36] = mv((PX + 3.0, HY + 24.2, 2.3), (PX - 0.2, HY + 25.6, 1.9), (PX + 3.4, HY + 25.0, 2.5), (PX - 0.2, HY + 26.6, 1.8), 22, 22)   # de lado: heroi inteiro puxando a corda para o barco (antes: nuca tapava a tela)
 CAMS[37] = mv((BOL[0] - 2.2, BOL[1] - 3.2, 2.5), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), (BOL[0] - 2.4, BOL[1] - 3.0, 2.5), (BOL[0] - 0.3, BOL[1] - 0.1, 1.75), 24, 26)
 CAMS[38] = mv((EB[0] + 0.3, -7.2, 1.5), (EB[0] + 0.2, 0, 1.1), (EB[0] + 0.1, -6.8, 1.5), (EB[0] + 0.1, 0, 1.1), 20, 20)
 CAMS[39] = mv((PX + 3.0, HY + 25.0, 4.5), (ROCKS[0] - 2.0, ROCKS[1] - 1.8, 0.5), (PX + 4.0, HY + 26.0, 4.0), (ROCKS[0] - 2.2, ROCKS[1] - 2.0, 0.5), 30, 34)
