@@ -1,15 +1,15 @@
-# Peneira de estratégias — 09/12/2026, 18:07:01 até 21:37:33 (parcial)
+# Peneira de estratégias — 09/12/2026, 18:07:01 até 22:37:33 (parcial)
 
 6 estratégias ao mesmo tempo, nas mesmas moedas, conta demo de 2 SOL cada, 0,1 SOL por operação, preços e taxas reais. Ordenado pelo lucro líquido. "Promissora" = lucro nas duas metades do período, acerto acima do mínimo para empatar e pelo menos 15 operações.
 
 | # | Estratégia | Operações | Ganhos / perdas | Acerto | Acerto p/ empatar | Ganho médio / perda média | Bruto | Taxas | **Líquido** | 1ª metade / 2ª metade | Pior queda | Veredito |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Nascimento com criador limpo | 53 | 26 / 27 | 49% | 55% | +17,0% / -21,0% | +0,0912 | 0,2151 | **-0,1240** | +0,155 / -0,279 | 0,312 | reprovada |
-| 2 | Sniper paciente | 45 | 10 / 35 | 22% | 32% | +19,7% / -9,3% | +0,0525 | 0,1822 | **-0,1297** | -0,107 / -0,022 | 0,130 | reprovada |
-| 3 | Nascimento evoluído (original, referência) | 64 | 31 / 33 | 48% | 58% | +16,8% / -22,8% | +0,0266 | 0,2583 | **-0,2317** | +0,098 / -0,330 | 0,362 | reprovada |
-| 4 | Nascimento ajustado | 51 | 18 / 33 | 35% | 54% | +13,1% / -15,3% | -0,0648 | 0,2044 | **-0,2692** | -0,110 / -0,159 | 0,284 | reprovada |
-| 5 | Nascimento evoluído sem saída do criador | 56 | 22 / 34 | 39% | 59% | +15,9% / -22,4% | -0,1905 | 0,2224 | **-0,4128** | -0,028 / -0,385 | 0,423 | reprovada |
-| 6 | Controle (compra qualquer lançamento) | 69 | 23 / 46 | 33% | 49% | +21,4% / -20,3% | -0,1686 | 0,2751 | **-0,4438** | -0,223 / -0,220 | 0,484 | reprovada |
+| 1 | Nascimento com criador limpo | 64 (+1 abertas) | 32 / 32 | 50% | 59% | +14,6% / -20,8% | +0,0616 | 0,2589 | **-0,1974** | +0,018 / -0,215 | 0,385 | reprovada |
+| 2 | Sniper paciente | 50 (+1 abertas) | 10 / 40 | 20% | 34% | +19,7% / -10,3% | -0,0129 | 0,2013 | **-0,2142** | -0,057 / -0,157 | 0,214 | reprovada |
+| 3 | Nascimento evoluído (original, referência) | 75 (+1 abertas) | 37 / 38 | 49% | 60% | +14,8% / -22,4% | -0,0030 | 0,3022 | **-0,3051** | -0,092 / -0,213 | 0,436 | reprovada |
+| 4 | Nascimento ajustado | 57 | 20 / 37 | 35% | 53% | +14,0% / -15,9% | -0,0810 | 0,2283 | **-0,3093** | -0,235 / -0,074 | 0,366 | reprovada |
+| 5 | Controle (compra qualquer lançamento) | 74 | 23 / 51 | 31% | 47% | +21,4% / -19,3% | -0,1955 | 0,2948 | **-0,4904** | -0,260 / -0,230 | 0,530 | reprovada |
+| 6 | Nascimento evoluído sem saída do criador | 67 (+1 abertas) | 27 / 40 | 40% | 62% | +13,7% / -22,2% | -0,2538 | 0,2656 | **-0,5195** | -0,212 / -0,307 | 0,530 | reprovada |
 
 ## O que cada estratégia faz
 

@@ -51,19 +51,20 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- 45e8b87 Parcial do reteste de lançamentos
-- d9b3deb placar do Vyx Scalp demo 09/12 18:37
-- 6765722 Parcial do reteste de lançamentos
-- e3097a4 Peneira final (18h): nenhuma estratégia promissora; vigia na conexão de lançamentos (ficou muda desde 08h45) e reteste noturno das 6 estratégias de lançamento
-- 0a961d6 Parcial da peneira
+- a141fcc Parciais da noite
+- 3bc097e Parciais da noite
+- 08fb166 placar do Vyx Scalp demo 09/12 21:37
+- 8cbd021 Parcial das top da noite
+- 3747895 Corrige venda falsa de −100% depois de reiniciar (moeda sem preço espera 90 s e fecha pelo preço da DexScreener); tira as 4 vendas falsas dos placares e refaz o relatório final da peneira
 
-**In-progress files (1):**
+**In-progress files (2):**
 - carteira/RELATORIO_LANCAMENTOS.md
+- carteira/RELATORIO_TOP.md
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-09 22:31:45 UTC
+**Hook generated:** 2026-12-10 01:31:44 UTC
 <!-- post-compact-recovery-end -->
