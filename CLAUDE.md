@@ -51,11 +51,11 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- 5b6cff3 Parciais da noite
-- 9b0f572 placar do Vyx Scalp demo 09/12 23:37
-- f7b24d2 Parciais da noite
-- 61bfb56 Grid com hedge (perpétuo vendido do tamanho da moeda do grid) junto do grid e do rebalanceamento
-- 7f50911 Grid (grade) e rebalanceamento em demo com preço real (SOL, POPCAT, BONK) rodando até 9h
+- 8b31b4c Parciais da noite
+- 8fb782d Parciais da noite
+- 6e365d9 placar do Vyx Scalp demo 10/12 01:37
+- 2f73225 Parciais da noite
+- 3c1fadc Parciais da noite
 
 **In-progress files (3):**
 - carteira/RELATORIO_GRADE.md
@@ -67,5 +67,5 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 03:31:24 UTC
+**Hook generated:** 2026-12-10 05:31:47 UTC
 <!-- post-compact-recovery-end -->
