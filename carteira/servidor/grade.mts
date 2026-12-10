@@ -1,0 +1,147 @@
+// Grid (grade) e rebalanceamento em conta demo, com preço real a cada 5 s (DexScreener) e taxa real de corretora (DEX).
+// Uso: NODE_USE_ENV_PROXY=1 ATE=2026-12-10T12:00:00Z PASTA=./dados-grade SAIDA=RELATORIO_GRADE.md npx tsx servidor/grade.mts
+// CONTINUAR=1 retoma do estado salvo (a máquina pode reiniciar).
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+const PASTA = process.env.PASTA || './dados-grade', SAIDA = process.env.SAIDA || 'RELATORIO_GRADE.md';
+mkdirSync(PASTA, { recursive: true });
+writeFileSync(PASTA + '/pid', String(process.pid));
+
+// pares mais líquidos (DexScreener) — moedas grandes, onde o robô de grade costuma ser usado
+const ATIVOS: Record<string, string> = {
+  SOL: 'Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE', // SOL/USDC Orca, ~US$ 14 mi de liquidez
+  POPCAT: 'FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo', // POPCAT/SOL Raydium, ~US$ 2 mi
+  BONK: '5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9', // BONK/SOL Orca, ~US$ 185 mil
+};
+const TAXA = 0.003; // 0,25% da corretora (pool) + ~0,05% de deslizamento em ordens pequenas
+const TX = 0.002; // custo da transação na rede Solana, em US$
+const CAPITAL = 120; // US$ por robô (≈ 2 SOL)
+
+type Faixa = { compra: number; venda: number; estado: 'dinheiro' | 'moeda'; usd: number; moedas: number };
+type Robo = {
+  id: string; ativo: string; tipo: 'grade' | 'rebal'; nome: string; desc: string;
+  p0: number; usd: number; moedas: number; negocios: number; ciclos: number; taxas: number; lucroCiclos: number;
+  faixas?: Faixa[]; limite?: number; minP: number; maxP: number; fora: number; amostras: number;
+  hodlUsd: number; hodlMoedas: number; // comparação: 50/50 parado, sem negociar
+};
+
+const ant = process.env.CONTINUAR && existsSync(PASTA + '/estado.json') ? JSON.parse(readFileSync(PASTA + '/estado.json', 'utf8')) : null;
+let robos: Robo[] = ant?.robos || [];
+const inicio: number = ant?.inicio || Date.now();
+
+async function precos(): Promise<Record<string, number>> {
+  const r = await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + Object.values(ATIVOS).join(','), { signal: AbortSignal.timeout(8000) });
+  const d = await r.json();
+  const out: Record<string, number> = {};
+  for (const [k, end] of Object.entries(ATIVOS)) { const p = (d.pairs || []).find((x: any) => x.pairAddress === end); if (p && +p.priceUsd > 0) out[k] = +p.priceUsd; }
+  return out;
+}
+
+function compra(r: Robo, usd: number, p: number) { const m = (usd * (1 - TAXA) - TX) / p; r.taxas += usd * TAXA + TX; r.negocios++; return m; }
+function venda(r: Robo, moedas: number, p: number) { const bruto = moedas * p; r.taxas += bruto * TAXA + TX; r.negocios++; return bruto * (1 - TAXA) - TX; }
+
+function criar(ativo: string, p: number) {
+  const base = (id: string, tipo: Robo['tipo'], nome: string, desc: string): Robo => ({ id, ativo, tipo, nome, desc, p0: p, usd: 0, moedas: 0, negocios: 0, ciclos: 0, taxas: 0, lucroCiclos: 0, minP: p, maxP: p, fora: 0, amostras: 0, hodlUsd: CAPITAL / 2, hodlMoedas: (CAPITAL / 2 * (1 - TAXA) - TX) / p }); // o parado também paga a compra
+  const grade = (id: string, faixaPct: number, n: number) => {
+    const r = base(id, 'grade', `Grade ±${faixaPct * 100}% em ${n} degraus`, `${n} degraus geométricos entre −${faixaPct * 100}% e +${faixaPct * 100}% do preço inicial (degrau de ~${((Math.pow((1 + faixaPct) / (1 - faixaPct), 1 / n) - 1) * 100).toFixed(2)}%); compra quando cai um degrau, vende quando sobe um`);
+    const lo = p * (1 - faixaPct), hi = p * (1 + faixaPct), k = Math.pow(hi / lo, 1 / n), q = CAPITAL / n;
+    r.faixas = [];
+    for (let i = 0; i < n; i++) {
+      const L = lo * Math.pow(k, i), H = L * k;
+      // faixa acima do preço atual começa com moeda (comprada agora, à venda no topo da faixa); abaixo, com dinheiro esperando o fundo
+      if (L >= p) { const m = compra(r, q, p); r.faixas.push({ compra: L, venda: H, estado: 'moeda', usd: 0, moedas: m }); }
+      else r.faixas.push({ compra: L, venda: H, estado: 'dinheiro', usd: q, moedas: 0 });
+    }
+    r.negocios = 0; // a compra inicial não conta como operação da estratégia (a taxa dela conta)
+    return r;
+  };
+  const rebal = (id: string, lim: number) => {
+    const r = base(id, 'rebal', `Rebalanceamento a cada ${lim * 100}% de desvio`, `metade em ${ativo}, metade em dólar; quando a parte em ${ativo} passa de ${(50 + lim * 100).toFixed(0)}% ou cai abaixo de ${(50 - lim * 100).toFixed(0)}% do total, volta para 50/50 (vende na alta, compra na baixa)`);
+    r.limite = lim; r.usd = CAPITAL / 2; r.moedas = compra(r, CAPITAL / 2, p); r.negocios = 0;
+    return r;
+  };
+  return [grade(`${ativo}-g05`, 0.03, 12), grade(`${ativo}-g1`, 0.05, 10), grade(`${ativo}-g2`, 0.10, 10), rebal(`${ativo}-r1`, 0.01), rebal(`${ativo}-r3`, 0.03)];
+}
+
+function passo(r: Robo, p: number) {
+  r.amostras++; r.minP = Math.min(r.minP, p); r.maxP = Math.max(r.maxP, p);
+  if (r.tipo === 'grade') {
+    const f = r.faixas!;
+    if (p < f[0].compra || p > f[f.length - 1].venda) r.fora++;
+    for (const x of f) {
+      if (x.estado === 'dinheiro' && p <= x.compra) { x.moedas = compra(r, x.usd, p); x.usd = 0; x.estado = 'moeda'; }
+      else if (x.estado === 'moeda' && p >= x.venda) {
+        const usd = venda(r, x.moedas, p);
+        const custo = CAPITAL / f.length; r.lucroCiclos += usd - custo; r.ciclos++;
+        x.usd = usd; x.moedas = 0; x.estado = 'dinheiro';
+      }
+    }
+  } else {
+    const vm = r.moedas * p, tot = vm + r.usd, w = vm / tot;
+    if (Math.abs(w - 0.5) > r.limite!) {
+      const alvo = tot / 2;
+      if (vm > alvo) { const m = (vm - alvo) / p; r.moedas -= m; r.usd += venda(r, m, p); }
+      else { const u = alvo - vm; r.usd -= u; r.moedas += compra(r, u, p); }
+      r.ciclos++;
+    }
+  }
+}
+function valor(r: Robo, p: number) {
+  if (r.tipo === 'grade') return r.faixas!.reduce((a, x) => a + x.usd + x.moedas * p, 0);
+  return r.usd + r.moedas * p;
+}
+
+const ult: Record<string, number> = ant?.ult || {};
+let erros = 0, buracos = 0, ultimoOk = Date.now();
+async function tique() {
+  let pr: Record<string, number>;
+  try { pr = await precos(); } catch { erros++; return; }
+  if (Date.now() - ultimoOk > 60000) buracos++;
+  ultimoOk = Date.now();
+  for (const [a, p] of Object.entries(pr)) {
+    ult[a] = p;
+    if (!robos.some((r) => r.ativo === a)) robos.push(...criar(a, p));
+  }
+  for (const r of robos) if (pr[r.ativo]) passo(r, pr[r.ativo]);
+}
+
+const br = (v: number, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sg = (v: number, d = 2) => `${v >= 0 ? '+' : ''}${br(v, d)}`;
+function relatorio(fim = false) {
+  const agora = Date.now();
+  const linhas = robos.map((r) => {
+    const p = ult[r.ativo]; const v = valor(r, p); const hodl = r.hodlUsd + r.hodlMoedas * p;
+    return { r, v, hodl, luc: v - CAPITAL, vsHodl: v - hodl, mov: p / r.p0 - 1 };
+  }).sort((a, b) => b.luc - a.luc);
+  const L = [
+    `# Grid (grade) e rebalanceamento — ${new Date(inicio).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} até ${new Date(agora).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}${fim ? ' (fim)' : ' (parcial)'}`, '',
+    `Conta demo de US$ ${CAPITAL} por robô (≈ 2 SOL), preço real a cada 5 s (DexScreener, par mais líquido), taxa de ${br(TAXA * 100)}% por negócio + US$ ${br(TX, 3)} de rede. "Parado 50/50" = comprar metade e não mexer mais (o que o robô precisa vencer).`, '',
+    '| # | Ativo | Robô | Negócios | Ciclos | Taxas (US$) | Valor agora | **Lucro (US$)** | Lucro % | Parado 50/50 | Robô − parado | Preço do ativo | Fora da faixa |',
+    '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+    ...linhas.map((x, i) => `| ${i + 1} | ${x.r.ativo} | ${x.r.nome} | ${x.r.negocios} | ${x.r.ciclos} | ${br(x.r.taxas)} | ${br(x.v)} | **${sg(x.luc)}** | ${sg((x.luc / CAPITAL) * 100)}% | ${sg(x.hodl - CAPITAL)} | ${sg(x.vsHodl)} | ${sg(x.mov * 100, 1)}% (mín ${sg((x.r.minP / x.r.p0 - 1) * 100, 1)}%, máx ${sg((x.r.maxP / x.r.p0 - 1) * 100, 1)}%) | ${x.r.tipo === 'grade' ? Math.round((x.r.fora / Math.max(1, x.r.amostras)) * 100) + '%' : '-'} |`),
+    '', `Falhas de leitura de preço: ${erros}; pausas de mais de 1 min: ${buracos}.`, '',
+    '## O que cada robô faz', '',
+    ...[...new Map(robos.map((r) => [r.nome, r.desc.replace(new RegExp(r.ativo, 'g'), 'o ativo')])).entries()].map(([n, d]) => `- **${n}** — ${d}`),
+    '',
+    '## As contas (por que dá ou não dá lucro)', '',
+    '**Grade:** cada ciclo completo (comprar num degrau e vender um degrau acima) rende `degrau − 2 × taxa`. Com taxa de 0,3%: degrau de 0,5% → +0,1% por ciclo; degrau de 1% → +0,4%; degrau de 2% → +1,4%. Na pump.fun a taxa é ~1,75% por lado (3,5% ida e volta), então lá a grade só empataria com degraus acima de 3,5% — por isso aqui ela roda em moedas grandes de corretora (SOL, POPCAT, BONK).',
+    '',
+    '**Lucro da grade = (nº de ciclos × lucro por ciclo) + o que o preço fez com a parte em moeda.** Se o preço só cai, a grade vai comprando até ficar 100% em moeda e perde junto com o preço (perde menos que comprar tudo no início). Se só sobe e sai da faixa, ela vende tudo cedo e deixa de ganhar a alta. Ela ganha em mercado que sobe e desce dentro da faixa.',
+    '',
+    '**Rebalanceamento:** mantém 50/50; vende quando a moeda sobe, compra quando cai. Ganha do "parado 50/50" quando o preço vai e volta (o famoso "bônus de rebalanceamento" ≈ ¼ × variância); perde quando o preço vai numa direção só, e cada ajuste paga 0,3%.',
+    '',
+    '**Para ser lucrativo de verdade o robô precisa:** lucro > 0 E lucro maior que "parado 50/50". Uma noite é pouca amostra.',
+  ];
+  writeFileSync(SAIDA, L.join('\n') + '\n');
+}
+const salvar = () => writeFileSync(PASTA + '/estado.json', JSON.stringify({ inicio, robos, ult }));
+
+if (ant) console.log(new Date().toISOString().slice(11, 19), '[retomou] grade/rebalanceamento depois de reinício');
+await tique();
+setInterval(tique, 5000);
+setInterval(salvar, 60000);
+setInterval(() => relatorio(), 600000);
+setTimeout(() => relatorio(), 15000);
+const dur = process.env.ATE ? Math.max(60000, Date.parse(process.env.ATE) - Date.now()) : 12 * 3600000;
+setTimeout(() => { salvar(); relatorio(true); process.exit(0); }, dur);
+for (const s of ['SIGTERM', 'SIGINT'] as const) process.on(s, () => { salvar(); relatorio(); process.exit(0); });
