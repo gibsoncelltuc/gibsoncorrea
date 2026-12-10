@@ -632,6 +632,7 @@ class Ator:
         ph = [rnd.uniform(0, 6.28) for _ in range(8)]
         lph = [rnd.uniform(0, 6.28) for _ in range(40)]; lspd = rnd.uniform(0.85, 1.15)   # camada de vida: cada personagem com seu ritmo
         prev_raw = None; still_s = 1.0
+        ZSM = [None]
         ACTS = [] if os.environ.get("NOACTS") else make_acts(rnd, NF); speech_s = 0.0; beat_s = 0.0; prev_flap = 0.0; SPR = {}
         # micro-movimento dos olhos (sacadas): alvo novo a cada 0.8-3 s, chega em 4 quadros
         sac = []; t = 0; cur_s = (0.0, 0.0)
@@ -704,7 +705,11 @@ class Ator:
                 air = p.get('air', 0.0 if rot else max(p.get('dz', 0.0), 0.0))
                 sc_ = d.get('scale', 1.0)
                 if callable(d.get('at')):
-                    rl = (rl[0], rl[1], at[2] + air - contact_low(fin, rxx, ryy) * sc_)
+                    tz = at[2] + air - contact_low(fin, rxx, ryy) * sc_
+                    if loco_of(d, p) and contig and ZSM[0] is not None:   # corrida: corpo em altura suave (sem afundar a cada passo); pe so' nao atravessa o chao
+                        ZSM[0] += 0.18 * (tz - ZSM[0]); tz = max(tz, ZSM[0])
+                    else: ZSM[0] = tz
+                    rl = (rl[0], rl[1], tz)
                 else:   # piso medido EMBAIXO de cada ponto de apoio (areia em rampa, degrau): deitado, a cabeca nao entra no morro
                     cps = contact_pts(fin, rxx, ryy); lo = min(q.z - r for q, r in cps); cz, sz = math.cos(rzz), math.sin(rzz); need = -9.0
                     for q, r in cps:
@@ -834,7 +839,8 @@ def run_pose(f, period, amp, lean, pump=1.0):
     for sd, sg in (('L', 1), ('R', -1)):
         ss, cc = sg * s, sg * c                 # perna R anda meio ciclo atrasada
         sw = max(0.0, cc); st = max(0.0, -cc)   # balanco (coxa indo para a frente) / apoio (pe no chao, coxa indo para tras)
-        p['hip' + sd][0] = -amp * ss - 0.22 * amp * sw * max(0.0, ss + 0.3)   # joelho sobe na frente no fim do balanco
+        la = min(amp, 0.82)                     # perna nunca abre demais (corpo afundava a cada passo)
+        p['hip' + sd][0] = -la * ss - 0.22 * la * sw * max(0.0, ss + 0.3)   # joelho sobe na frente no fim do balanco
         p['kn' + sd][0] = 0.1 + amp * 1.85 * sw ** 1.4 * (1 - 0.35 * max(0.0, ss)) + 0.42 * amp * st ** 2 * max(0.0, ss + 0.2)
         p['an' + sd][0] = 0.55 * amp * max(0.0, -ss) * st - 0.28 * amp * sw   # empurra com a ponta / ponta sobe no balanco
     p['shL'][0] = amp * 0.95 * pump * s; p['shR'][0] = -amp * 0.95 * pump * s

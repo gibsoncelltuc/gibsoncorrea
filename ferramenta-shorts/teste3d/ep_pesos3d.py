@@ -1406,6 +1406,14 @@ for f in range(NF):
     LN.append((f, l))
 # ENQUADRAMENTO AUTOMATICO: cabeca que esta no quadro nunca sai cortada (topo/lados); a camera sobe, anda de lado ou recua,
 # suave e dentro da mesma cena (corte continua seco). Mede a cabeca real de cada personagem (palito = cabeca maior).
+if os.environ.get('JITDUMP'):   # trajetoria de juntas: "VT:hips:3315-3345;RF:hips:270-300"
+    AC_ = {ac.P: ac for ac in M.ATORES}
+    for it in os.environ['JITDUMP'].split(';'):
+        an, jn, rg = it.split(':'); f0_, f1_ = map(int, rg.split('-'))
+        for f in range(f0_, f1_):
+            sc.frame_set(f); ac = AC_[an]; w = ac.J[jn].matrix_world.translation; r = ac.J['root'].matrix_world.translation
+            print('JD %s %s %d  w=(%.3f %.3f %.3f) root=(%.3f %.3f %.3f)' % (an, jn, f, w.x, w.y, w.z, r.x, r.y, r.z))
+    raise SystemExit
 if os.environ.get('JITDBG'):   # medidor de tremor: residuo de alta frequencia (posicao - media de 7 quadros) de cabeca, maos e pes
     _t0 = _t.time(); PTS = {}
     for f in range(NF):
