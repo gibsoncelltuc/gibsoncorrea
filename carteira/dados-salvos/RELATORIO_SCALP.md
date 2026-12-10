@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-55,2 h rodando · SOL a US$ 59,19 · 2908 moedas novas vistas ao vivo · 2130 analisadas · 486 aprovadas · 2000 reprovadas · 45 vigiadas agora
+56,2 h rodando · SOL a US$ 59,05 · 3305 moedas novas vistas ao vivo · 2400 analisadas · 560 aprovadas · 2254 reprovadas · 51 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 191 | 36% | -1,5228 SOL | −US$ 90,14 | 0 | MAIL +39,7% | 958CAT -86,0% |
-| Recuo longo | 160 | 24% | -1,2612 SOL | −US$ 74,65 | 0 | ? +85,5% | 958CAT -86,0% |
-| Nascimento | 315 | 32% | -1,2147 SOL | −US$ 71,90 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 365 | 30% | -1,5841 SOL | −US$ 93,76 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 388 | 34% | -1,3237 SOL | −US$ 78,35 | 0 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 133 | 31% | -0,6587 SOL | −US$ 38,99 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 195 | 35% | -1,5926 SOL | −US$ 94,04 | 0 | MAIL +39,7% | 958CAT -86,0% |
+| Recuo longo | 164 | 24% | -1,3310 SOL | −US$ 78,60 | 0 | ? +85,5% | 958CAT -86,0% |
+| Nascimento | 321 | 31% | -1,2850 SOL | −US$ 75,88 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 371 | 30% | -1,5972 SOL | −US$ 94,31 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 391 | 35% | -1,3088 SOL | −US$ 77,28 | 0 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 133 | 31% | -0,6587 SOL | −US$ 38,90 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,29 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 15:27:53 Momento (comparação): ANIMAL -9,7% (criador vendeu, 1 s) — entrou porque 15 compras x 2 vendas em 40s, +8.4 SOL entrando, preço +15%, custo 4.4%
+- 15:26:10 Recuo rápido: NEEGY -25,6% (stop, 2 s) — entrou porque recuou 26% depois de subir 62%, 12 carteiras, mercado morno, custo 4.6%
+- 15:26:10 Recuo longo: NEEGY -25,6% (stop, 2 s) — entrou porque recuou 26% depois de subir 62%, 12 carteiras, mercado morno, custo 4.6%
+- 15:21:53 Hype (radar diário): qrBTC -9,2% (stop, 96 s) — entrou porque radar quente: recuou 14% do topo de 15 min, compras voltaram (2243 x 1614 em 5 min), custo 2.2%
+- 15:19:44 Nascimento: Mogtoshi -2,2% (tempo, 20 s) — entrou porque 8 s de vida, 10 carteiras, mercado morno, custo 4.5%
+- 15:19:21 Recuo rápido: MAG -39,3% (stop, 1 s) — entrou porque recuou 23% depois de subir 75%, 10 carteiras, mercado morno, custo 4.5%
+- 15:19:21 Recuo longo: MAG -39,3% (stop, 1 s) — entrou porque recuou 23% depois de subir 75%, 10 carteiras, mercado morno, custo 4.5%
+- 15:16:49 Hype (radar diário): PUMPCHAN +6,0% (alvo, 44 s) — entrou porque radar quente: recuou 12% do topo de 15 min, compras voltaram (187 x 141 em 5 min), custo 2.2%
+- 15:14:33 Hype (radar diário): qrBTC +18,1% (alvo, 96 s) — entrou porque radar quente: recuou 12% do topo de 15 min, compras voltaram (2229 x 825 em 5 min), custo 2.2%
+- 15:14:21 Momento (comparação): QMAP -6,7% (criador vendeu, 6 s) — entrou porque 20 compras x 11 vendas em 40s, +4.2 SOL entrando, preço +13%, custo 4.6%
+- 15:09:23 Nascimento: PumpTube -22,8% (stop, 2 s) — entrou porque 84 s de vida, 72 carteiras, mercado quente, custo 4.4%
+- 15:02:13 Recuo rápido: Eclipse -11,1% (criador vendeu, 17 s) — entrou porque recuou 21% depois de subir 43%, 11 carteiras, mercado quente, custo 4.5%
+- 15:02:13 Recuo longo: Eclipse -11,1% (criador vendeu, 17 s) — entrou porque recuou 21% depois de subir 43%, 11 carteiras, mercado quente, custo 4.5%
+- 14:59:16 Nascimento: OBSIDIAN -5,6% (tempo, 20 s) — entrou porque 31 s de vida, 36 carteiras, mercado quente, custo 4.4%
+- 14:57:57 Recuo rápido: EMBER +6,2% (criador vendeu, 34 s) — entrou porque recuou 20% depois de subir 64%, 17 carteiras, mercado quente, custo 4.6%
+- 14:57:57 Recuo longo: EMBER +6,2% (criador vendeu, 34 s) — entrou porque recuou 20% depois de subir 64%, 17 carteiras, mercado quente, custo 4.6%
+- 14:54:40 Momento (comparação): ChemoLoco -11,5% (criador vendeu, 2 s) — entrou porque 48 compras x 8 vendas em 40s, +40.7 SOL entrando, preço +10%, custo 4.5%
+- 14:48:59 Momento (comparação): job -5,2% (criador vendeu, 1 s) — entrou porque 56 compras x 4 vendas em 40s, +26.1 SOL entrando, preço +17%, custo 4.5%
+- 14:48:50 Nascimento: BONDVAULT -6,5% (criador vendeu, 1 s) — entrou porque 10 s de vida, 11 carteiras, mercado morno, custo 4.6%
+- 14:48:21 Momento (comparação): STNKR -5,8% (criador vendeu, 2 s) — entrou porque 30 compras x 2 vendas em 40s, +93.4 SOL entrando, preço +39%, custo 4.3%
+- 14:44:17 Momento (comparação): solchan +25,9% (alvo, 8 s) — entrou porque 21 compras x 5 vendas em 40s, +5.5 SOL entrando, preço +14%, custo 4.5%
+- 14:38:34 Nascimento: MACROS -8,4% (criador vendeu, 1 s) — entrou porque 1 s de vida, 15 carteiras, mercado morno, custo 4.5%
+- 14:37:46 Nascimento: Girl -24,7% (stop, 3 s) — entrou porque 20 s de vida, 72 carteiras, mercado quente, custo 4.3%
 - 14:35:56 Nascimento: zabe -23,7% (stop, 1 s) — entrou porque 34 s de vida, 8 carteiras, mercado morno, custo 4.6%
 - 14:34:53 Hype (radar diário): jellyjelly +6,2% (alvo, 116 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (29 x 9 em 5 min), custo 2.2%
 - 14:32:28 Recuo rápido: WATER -28,5% (stop, 10 s) — entrou porque recuou 21% depois de subir 50%, 13 carteiras, mercado morno, custo 4.6%
@@ -29,43 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 14:31:18 Nascimento: WATER +18,5% (alvo, 19 s) — entrou porque 86 s de vida, 9 carteiras, mercado morno, custo 4.6%
 - 14:30:53 Recuo longo: LOOPILLION -22,4% (stop, 23 s) — entrou porque recuou 25% depois de subir 68%, 19 carteiras, mercado quente, custo 4.6%
 - 14:30:53 Recuo rápido: LOOPILLION -22,4% (stop, 23 s) — entrou porque recuou 25% depois de subir 68%, 19 carteiras, mercado quente, custo 4.6%
-- 14:30:16 Momento (comparação): LOOPILLION -22,4% (stop, 5 s) — entrou porque 22 compras x 7 vendas em 40s, +9.4 SOL entrando, preço +31%, custo 4.6%
-- 14:30:16 Nascimento: LOOPILLION -22,4% (stop, 5 s) — entrou porque 48 s de vida, 16 carteiras, mercado quente, custo 4.6%
-- 14:27:47 Nascimento: PHALANX -15,0% (tempo, 20 s) — entrou porque 5 s de vida, 8 carteiras, mercado morno, custo 4.5%
-- 14:27:39 Nascimento: 8WARS  +27,1% (alvo, 7 s) — entrou porque 15 s de vida, 8 carteiras, mercado morno, custo 4.4%
-- 14:22:44 Nascimento: PUMPMAX -9,9% (criador vendeu, 17 s) — entrou porque 32 s de vida, 8 carteiras, mercado morno, custo 4.6%
-- 14:21:23 Recuo longo: PLAGUE +47,6% (alvo, 15 s) — entrou porque recuou 21% depois de subir 40%, 19 carteiras, mercado quente, custo 4.6%
-- 14:21:23 Nascimento: PHALANX +9,0% (alvo, 16 s) — entrou porque 7 s de vida, 22 carteiras, mercado quente, custo 4.5%
-- 14:21:13 Recuo rápido: PLAGUE +35,4% (alvo, 5 s) — entrou porque recuou 21% depois de subir 40%, 19 carteiras, mercado quente, custo 4.6%
-- 14:21:08 Nascimento: PLAGUE -20,8% (stop, 20 s) — entrou porque 30 s de vida, 18 carteiras, mercado quente, custo 4.6%
-- 14:13:35 Momento (comparação): CALLGUY -11,7% (stop, 9 s) — entrou porque 45 compras x 20 vendas em 40s, +8.0 SOL entrando, preço +11%, custo 4.4%
-- 14:11:10 Recuo rápido: FomoClub -12,8% (criador vendeu, 24 s) — entrou porque recuou 25% depois de subir 35%, 19 carteiras, mercado quente, custo 4.7%
-- 14:10:46 Nascimento: ggh -5,2% (tempo, 20 s) — entrou porque 3 s de vida, 10 carteiras, mercado morno, custo 4.6%
-- 14:10:45 Nascimento: FomoClub -23,4% (stop, 10 s) — entrou porque 3 s de vida, 16 carteiras, mercado quente, custo 4.6%
-- 14:08:37 Nascimento: STARE -10,1% (tempo, 20 s) — entrou porque 79 s de vida, 18 carteiras, mercado frio, custo 4.6%
-- 14:08:09 Recuo rápido: CALLGUY +10,3% (alvo, 26 s) — entrou porque recuou 22% depois de subir 84%, 466 carteiras, mercado quente, custo 4.3%
-- 14:06:46 Nascimento: Oatmeal +6,8% (alvo, 1 s) — entrou porque 5 s de vida, 31 carteiras, mercado quente, custo 4.5%
-- 14:02:25 Recuo rápido: CALLGUY -25,6% (stop, 9 s) — entrou porque recuou 25% depois de subir 57%, 206 carteiras, mercado quente, custo 4.3%
-- 14:02:25 Recuo longo: CALLGUY -25,6% (stop, 9 s) — entrou porque recuou 25% depois de subir 57%, 206 carteiras, mercado quente, custo 4.3%
-- 14:01:36 Recuo longo: RJUICE -30,9% (stop, 77 s) — entrou porque recuou 20% depois de subir 91%, 19 carteiras, mercado quente, custo 4.6%
-- 14:01:29 Nascimento: CALLGUY -13,4% (tempo, 20 s) — entrou porque 10 s de vida, 20 carteiras, mercado morno, custo 4.3%
-- 14:01:01 Momento (comparação): RJUICE -10,4% (stop, 5 s) — entrou porque 74 compras x 43 vendas em 40s, +9.9 SOL entrando, preço +22%, custo 4.5%
-- 14:00:52 Recuo rápido: QOOP -4,6% (sem dados há 90 s, 90 s) — entrou porque recuou 27% depois de subir 67%, 107 carteiras, mercado morno, custo 4.6%
-- 14:00:52 Recuo longo: QOOP -4,6% (sem dados há 90 s, 90 s) — entrou porque recuou 27% depois de subir 67%, 107 carteiras, mercado morno, custo 4.6%
 
 ## Reprovadas recentes (por quê)
-- ICE: CRIADOR VENDEU
-- ICE: CRIADOR VENDEU
-- GROKDOG: CRIADOR VENDEU
-- SATrump reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-- SATrump: criador vendeu (RugCheck)
-- PUMPCHAN reprovada · nota 45 · sem perfil no X; uma carteira tem muito
-- GROKDOG reprovada · nota 30 · 28 moedas antes (12 em 24 h, 27 morreram; a melhor chegou a US$ 9.816); sem perfil no X
-- TEST: CRIADOR VENDEU
-- MVM: CRIADOR VENDEU
-- PUMP: criador vendeu (RugCheck)
-- PIFPUF reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- PIFPUF: CRIADOR VENDEU
-- GROKDOG: CRIADOR VENDEU
-- MVM reprovada · nota 30 · 36 moedas antes (28 em 24 h, 36 morreram; a melhor chegou a US$ 5.159); sem perfil no X
-- NT: criador vendeu (RugCheck)
+- SPYDER reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- SPYDER: criador vendeu (RugCheck)
+- HO HO HOLD: CRIADOR VENDEU
+- MIDN reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- MIDN: CRIADOR VENDEU
+- AuraVerse reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- AuraVerse: criador vendeu (RugCheck)
+- PEPE: CRIADOR VENDEU
+- TRUCE: CRIADOR VENDEU
+- FIGHT reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- DERP: CRIADOR VENDEU
+- HO HO HOLD reprovada · nota 45 · sem perfil no X; 10 maiores carteiras têm 54%
+- GEPE: CRIADOR VENDEU
+- GEPE reprovada · nota 49 · sem perfil no X; 10 maiores carteiras têm 62%
+- WMC reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
