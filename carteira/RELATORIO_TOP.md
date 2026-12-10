@@ -1,13 +1,13 @@
-# Peneira de estratégias — 09/12/2026, 21:00:10 até 01:07:35 (parcial)
+# Peneira de estratégias — 09/12/2026, 21:00:10 até 01:27:35 (parcial)
 
 5 estratégias ao mesmo tempo, nas mesmas moedas, conta demo de 2 SOL cada, 0,1 SOL por operação, preços e taxas reais. Ordenado pelo lucro líquido. "Promissora" = lucro nas duas metades do período, acerto acima do mínimo para empatar e pelo menos 15 operações.
 
 | # | Estratégia | Operações | Ganhos / perdas | Acerto | Acerto p/ empatar | Ganho médio / perda média | Bruto | Taxas | **Líquido** | 1ª metade / 2ª metade | Pior queda | Veredito |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Criador limpo com stop curto | 22 | 5 / 17 | 23% | 30% | +39,2% / -16,9% | -0,0030 | 0,0886 | **-0,0916** | -0,050 / -0,041 | 0,160 | reprovada |
+| 1 | Criador limpo com stop curto | 22 | 5 / 17 | 23% | 30% | +39,2% / -16,9% | -0,0030 | 0,0886 | **-0,0916** | -0,067 / -0,025 | 0,160 | reprovada |
 | 2 | Recuo rápido ajustado | 19 | 3 / 16 | 16% | 45% | +20,9% / -17,4% | -0,1409 | 0,0741 | **-0,2150** | -0,188 / -0,027 | 0,215 | reprovada |
-| 3 | Sniper deixa correr | 21 | 1 / 20 | 5% | 57% | +10,7% / -14,3% | -0,1949 | 0,0813 | **-0,2762** | -0,189 / -0,087 | 0,276 | reprovada |
-| 4 | Hype original (referência) | 80 (+3 abertas) | 35 / 45 | 44% | 60% | +8,3% / -12,7% | -0,1071 | 0,1738 | **-0,2809** | -0,204 / -0,077 | 0,289 | reprovada |
+| 3 | Sniper deixa correr | 21 | 1 / 20 | 5% | 57% | +10,7% / -14,3% | -0,1949 | 0,0813 | **-0,2762** | -0,208 / -0,068 | 0,276 | reprovada |
+| 4 | Hype original (referência) | 83 (+4 abertas) | 35 / 48 | 42% | 60% | +8,3% / -12,5% | -0,1265 | 0,1801 | **-0,3066** | -0,214 / -0,092 | 0,315 | reprovada |
 | 5 | Momento com stop móvel largo | 46 | 17 / 29 | 37% | 64% | +16,0% / -27,9% | -0,3579 | 0,1792 | **-0,5371** | -0,518 / -0,019 | 0,545 | reprovada |
 
 ## O que cada estratégia faz
