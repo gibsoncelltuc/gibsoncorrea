@@ -911,7 +911,14 @@ ATORES = []
 PAL_HEAD = 1.28
 def palito_contato():
     """cabeca do palito e' maior: ajusta o ponto de apoio da cabeca (deitado)"""
-    CONTACT[-1] = (('hips', 'spine', 'neck', 'head'), (0, 0, 1.66), 0.245 * PAL_HEAD)
+    del CONTACT[:]
+    for _s, _X in (('L', 1), ('R', -1)):   # perna de traco: apoio rente a linha (pe = gota preta)
+        _leg = ('hips', 'hip' + _s, 'kn' + _s, 'an' + _s)
+        CONTACT.extend([(_leg, (0.1 * _X, 0.04, -0.002), 0), (_leg, (0.1 * _X, -0.14, 0.0), 0), (_leg, (0.1 * _X, -0.05, -0.002), 0)])
+        CONTACT.extend([(_leg[:3], (0.1 * _X, -0.025, 0.48), 0), (_leg[:3], (0.1 * _X, -0.025, 0.27), 0), (_leg[:2], (0.1 * _X, 0.025, 0.62), 0),
+                        (('hips',), (0.08 * _X, 0.11, 0.86), 0)])
+    CONTACT.extend([(('hips',), (0, 0.0, 0.85), 0), (('hips', 'spine'), (0, 0.13, 1.1), 0), (('hips', 'spine'), (0, 0.13, 1.3), 0),
+                    (('hips', 'spine'), (0, -0.13, 1.15), 0), (('hips', 'spine', 'neck', 'head'), (0, 0, 1.66), 0.245 * PAL_HEAD)])
 _FLOOR = {}
 def floor_at(x, y, zg):
     """piso real do cenario sob (x, y): raio para baixo ignorando os personagens; so' vale perto da altura pedida"""
