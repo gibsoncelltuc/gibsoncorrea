@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-40,1 h rodando · SOL a US$ 61,09 · 1290 moedas novas vistas ao vivo · 1160 analisadas · 252 aprovadas · 1045 reprovadas · 38 vigiadas agora
+41,1 h rodando · SOL a US$ 60,99 · 1682 moedas novas vistas ao vivo · 1370 analisadas · 283 aprovadas · 1237 reprovadas · 42 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 168 | 37% | -1,3543 SOL | −US$ 82,73 | 0 | MAIL +39,7% | 958CAT -86,0% |
-| Recuo longo | 139 | 24% | -1,1878 SOL | −US$ 72,57 | 0 | ? +85,5% | 958CAT -86,0% |
-| Nascimento | 231 | 32% | -0,9344 SOL | −US$ 57,08 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 311 | 30% | -1,3274 SOL | −US$ 81,09 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 254 | 34% | -0,9663 SOL | −US$ 59,03 | 1 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 103 | 32% | -0,4409 SOL | −US$ 26,93 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 168 | 37% | -1,3543 SOL | −US$ 82,60 | 0 | MAIL +39,7% | 958CAT -86,0% |
+| Recuo longo | 139 | 24% | -1,1878 SOL | −US$ 72,45 | 0 | ? +85,5% | 958CAT -86,0% |
+| Nascimento | 231 | 32% | -0,9344 SOL | −US$ 56,99 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 311 | 30% | -1,3274 SOL | −US$ 80,96 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 266 | 33% | -1,0028 SOL | −US$ 61,16 | 3 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 103 | 32% | -0,4409 SOL | −US$ 26,89 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,21 +22,21 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 00:36:04 Hype (radar diário): UEI +6,1% (alvo, 532 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (243 x 100 em 5 min), custo 2.2%
+- 00:30:32 Hype (radar diário): TWO -8,0% (stop, 436 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (73 x 65 em 5 min), custo 2.2%
+- 00:26:32 Hype (radar diário): CLAWDE -7,9% (stop, 196 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (507 x 244 em 5 min), custo 2.2%
+- 00:21:00 Hype (radar diário): UEI +7,3% (alvo, 232 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (334 x 50 em 5 min), custo 2.2%
+- 00:17:59 Hype (radar diário): CLAWDE -7,7% (stop, 212 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (482 x 326 em 5 min), custo 2.2%
+- 00:11:47 Hype (radar diário): TripleT -7,9% (stop, 404 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (14 x 8 em 5 min), custo 2.2%
+- 00:11:07 Hype (radar diário): UEI -7,3% (stop, 96 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (278 x 68 em 5 min), custo 2.2%
+- 00:09:03 Hype (radar diário): HOLD +11,7% (alvo, 184 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (1750 x 812 em 5 min), custo 2.2%
+- 00:09:03 Hype (radar diário): CLAWDE -7,1% (stop, 240 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (425 x 319 em 5 min), custo 2.2%
+- 23:54:31 Hype (radar diário): TripleT -8,0% (stop, 700 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (27 x 13 em 5 min), custo 2.2%
+- 23:46:47 Hype (radar diário): TWO -0,1% (tempo, 900 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (58 x 54 em 5 min), custo 2.2%
+- 23:44:07 Hype (radar diário): HOLD -7,6% (stop, 156 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (682 x 282 em 5 min), custo 2.2%
 - 23:35:47 Hype (radar diário): UEI -7,0% (stop, 220 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (301 x 82 em 5 min), custo 2.2%
 - 23:35:27 Hype (radar diário): HOLD +0,3% (tempo, 900 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (638 x 229 em 5 min), custo 2.2%
 - 23:28:43 Hype (radar diário): Cupsey -21,8% (stop, 144 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (486 x 136 em 5 min), custo 2.2%
-- 23:26:19 Hype (radar diário): UEI +7,3% (alvo, 560 s) — entrou porque radar morno: recuou 11% do topo de 15 min, compras voltaram (304 x 31 em 5 min), custo 2.2%
-- 23:25:55 Hype (radar diário): TWO -8,0% (stop, 831 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (51 x 50 em 5 min), custo 2.2%
-- 23:19:27 Hype (radar diário): REVBTC +7,0% (alvo, 520 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (895 x 394 em 5 min), custo 2.2%
-- 23:14:51 Hype (radar diário): Cupsey -27,3% (stop, 620 s) — entrou porque radar morno: recuou 11% do topo de 15 min, compras voltaram (398 x 173 em 5 min), custo 2.2%
-- 23:08:59 Hype (radar diário): UEI -7,7% (stop, 776 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (219 x 113 em 5 min), custo 2.2%
-- 23:08:07 Hype (radar diário): HOLD +18,7% (alvo, 463 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (550 x 363 em 5 min), custo 2.2%
-- 23:04:07 Hype (radar diário): PINO -2,9% (tempo, 900 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (12 x 7 em 5 min), custo 2.2%
-- 22:57:55 Hype (radar diário): Cupsey -7,5% (stop, 900 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (379 x 190 em 5 min), custo 2.2%
-- 22:50:39 Hype (radar diário): UEI +6,5% (alvo, 456 s) — entrou porque radar morno: recuou 9% do topo de 15 min, compras voltaram (270 x 43 em 5 min), custo 2.2%
-- 22:48:43 Hype (radar diário): REVBTC -9,6% (stop, 460 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (980 x 420 em 5 min), custo 2.2%
-- 22:40:22 Hype (radar diário): PINO -13,0% (stop, 604 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (61 x 36 em 5 min), custo 2.2%
-- 22:40:22 Hype (radar diário): HOLD +7,3% (alvo, 872 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (677 x 296 em 5 min), custo 2.2%
 - 22:23:15 Momento (comparação): NETANYACHTHU -4,4% (sem dados há 90 s, 90 s) — entrou porque 15 compras x 5 vendas em 40s, +5.5 SOL entrando, preço +11%, custo 4.4%
 - 22:20:25 Nascimento evoluído: NMOCHI -34,0% (stop, 3 s) — entrou porque 10 s de vida, 9 carteiras, mercado morno, custo 4.6%
 - 22:19:05 Recuo rápido: BWAVE -21,3% (stop, 107 s) — entrou porque recuou 22% depois de subir 56%, 14 carteiras, mercado quente, custo 4.6%
@@ -54,18 +54,18 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 22:12:37 Nascimento evoluído: BLOCKPOOL -28,2% (criador vendeu, 55 s) — entrou porque 3 s de vida, 20 carteiras, mercado quente, custo 4.5%
 
 ## Reprovadas recentes (por quê)
-- Sheep reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- Sheep: criador vendeu (RugCheck)
-- ZETCH reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-- ZETCH: criador vendeu (RugCheck)
-- TEST reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- TOAD: criador vendeu (RugCheck)
-- BUZZ reprovada · nota 30 · 49 moedas antes (49 em 24 h, 48 morreram; a melhor chegou a US$ 21.658); sem perfil no X
-- Sheep reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
-- FERSPE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- FERSPE: criador vendeu (RugCheck)
-- TOAD: criador vendeu (RugCheck)
-- APEBACK reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-- APEBACK: criador vendeu (RugCheck)
-- Exori reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- Exori: criador vendeu (RugCheck)
+- BPCATE reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+- WSBULL reprovada · nota 30 · 6 moedas antes (6 em 24 h, 6 morreram; a melhor chegou a US$ 2.063); sem perfil no X
+- Gemini reprovada · nota 30 · 32 moedas antes (32 em 24 h, 32 morreram; a melhor chegou a US$ 2.305); sem perfil no X
+- WSBULL reprovada · nota 30 · 7 moedas antes (7 em 24 h, 7 morreram; a melhor chegou a US$ 1.751); sem perfil no X
+- SCHNAP: criador vendeu (RugCheck)
+- Quandingle reprovada · nota 45 · o mesmo X aparece em 2 moedas recentes (fábrica de moedas); uma carteira tem muito
+- WSBULL reprovada · nota 30 · 31 moedas antes (6 em 24 h, 30 morreram; a melhor chegou a US$ 56.401); sem perfil no X
+- TOAD reprovada · nota 30 · 5 moedas antes (5 em 24 h, 5 morreram; a melhor chegou a US$ 1.740); sem perfil no X
+- Quandingle reprovada · nota 45 · uma carteira tem muito; sem grupo no Telegram
+- Quandingle reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+- $EGGSPEED reprovada · nota 45 · sem perfil no X; uma carteira tem muito
+- SCHNAP reprovada · nota 30 · 50 moedas antes (50 em 24 h, 50 morreram; a melhor chegou a US$ 6.949); sem perfil no X
+- Gemini reprovada · nota 45 · sem perfil no X; sem grupo no Telegram
+- $EGGSPEED reprovada · nota 45 · 4 moedas antes (4 em 24 h, 4 morreram; a melhor chegou a US$ 2.429); sem perfil no X
+- OTL reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
