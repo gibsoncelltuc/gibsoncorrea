@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-57,1 h rodando · SOL a US$ 59,21 · 34 moedas novas vistas ao vivo · 175 analisadas · 98 aprovadas · 112 reprovadas · 177 vigiadas agora
+58,1 h rodando · SOL a US$ 59,00 · 708 moedas novas vistas ao vivo · 763 analisadas · 271 aprovadas · 623 reprovadas · 62 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 198 | 35% | -1,5999 SOL | −US$ 94,73 | 0 | MAIL +39,7% | 958CAT -86,0% |
-| Recuo longo | 167 | 24% | -1,3086 SOL | −US$ 77,48 | 0 | ? +85,5% | 958CAT -86,0% |
-| Nascimento | 333 | 31% | -1,3674 SOL | −US$ 80,96 | 1 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 376 | 29% | -1,7752 SOL | −US$ 105,11 | 1 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 397 | 34% | -1,3703 SOL | −US$ 81,14 | 1 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 133 | 31% | -0,6587 SOL | −US$ 39,00 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 206 | 37% | -1,5249 SOL | −US$ 89,97 | 0 | MAIL +39,7% | 958CAT -86,0% |
+| Recuo longo | 175 | 26% | -1,0885 SOL | −US$ 64,22 | 0 | ? +85,5% | 958CAT -86,0% |
+| Nascimento | 349 | 32% | -1,4464 SOL | −US$ 85,34 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 386 | 30% | -1,7815 SOL | −US$ 105,11 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 410 | 34% | -1,3719 SOL | −US$ 80,94 | 0 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 133 | 31% | -0,6587 SOL | −US$ 38,87 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,50 +22,50 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
-- 16:36:30 Momento (comparação): SOLSEARCH -10,6% (stop, 2 s) — entrou porque 24 compras x 11 vendas em 40s, +9.5 SOL entrando, preço +20%, custo 4.4%
-- 16:36:24 Nascimento: Starknet -4,2% (tempo, 20 s) — entrou porque 6 s de vida, 8 carteiras, mercado morno, custo 4.5%
-- 16:35:25 Nascimento: DOOROC +19,7% (alvo, 2 s) — entrou porque 70 s de vida, 12 carteiras, mercado quente, custo 4.4%
-- 16:33:47 Hype (radar diário): QLAUDIA -10,6% (stop, 202 s) — entrou porque radar morno: recuou 13% do topo de 15 min, compras voltaram (140 x 101 em 5 min), custo 2.2%
-- 16:31:47 Recuo longo: TWOSHI -4,6% (criador vendeu, 1 s) — entrou porque recuou 26% depois de subir 61%, 16 carteiras, mercado quente, custo 4.6%
-- 16:31:47 Recuo rápido: TWOSHI -4,6% (criador vendeu, 1 s) — entrou porque recuou 26% depois de subir 61%, 16 carteiras, mercado quente, custo 4.6%
-- 16:26:09 Momento (comparação): QBlock -38,3% (criador vendeu, 2 s) — entrou porque 23 compras x 9 vendas em 40s, +23.8 SOL entrando, preço +45%, custo 4.6%
-- 16:25:40 Recuo longo: KHORA +40,1% (alvo, 16 s) — entrou porque recuou 23% depois de subir 62%, 21 carteiras, mercado quente, custo 4.6%
-- 16:25:25 Recuo rápido: KHORA +10,4% (alvo, 1 s) — entrou porque recuou 23% depois de subir 62%, 21 carteiras, mercado quente, custo 4.6%
-- 16:25:19 Nascimento: RIPPACKS -5,5% (tempo, 20 s) — entrou porque 4 s de vida, 9 carteiras, mercado morno, custo 4.6%
-- 16:25:16 Nascimento: KHORA -8,0% (tempo, 20 s) — entrou porque 3 s de vida, 9 carteiras, mercado quente, custo 4.6%
-- 16:17:21 Hype (radar diário): qrBTC -11,9% (stop, 328 s) — entrou porque radar quente: recuou 11% do topo de 15 min, compras voltaram (392 x 265 em 5 min), custo 2.2%
-- 16:15:44 Momento (comparação): Massdriver -9,3% (stop, 39 s) — entrou porque 22 compras x 12 vendas em 40s, +4.1 SOL entrando, preço +21%, custo 4.4%
-- 16:14:47 Nascimento: Runepunk -13,1% (criador vendeu, 1 s) — entrou porque 11 s de vida, 11 carteiras, mercado quente, custo 4.4%
-- 16:12:57 Hype (radar diário): BITPE -8,6% (stop, 120 s) — entrou porque radar quente: recuou 8% do topo de 15 min, compras voltaram (959 x 296 em 5 min), custo 2.2%
-- 16:08:33 Recuo rápido: BCAT -13,0% (tempo, 180 s) — entrou porque recuou 22% depois de subir 58%, 23 carteiras, mercado quente, custo 4.6%
-- 16:08:33 Recuo longo: BCAT -13,0% (tempo, 180 s) — entrou porque recuou 22% depois de subir 58%, 23 carteiras, mercado quente, custo 4.6%
-- 16:03:39 Momento (comparação): BASKO -72,9% (stop, 1 s) — entrou porque 79 compras x 39 vendas em 40s, +16.2 SOL entrando, preço +18%, custo 4.3%
-- 16:03:26 Nascimento: BASKO -6,0% (tempo, 20 s) — entrou porque 11 s de vida, 8 carteiras, mercado morno, custo 4.3%
-- 15:55:32 Hype (radar diário): qrBTC -10,2% (stop, 16 s) — entrou porque radar quente: recuou 6% do topo de 15 min, compras voltaram (539 x 368 em 5 min), custo 2.2%
-- 15:45:19 Nascimento: JEET -49,1% (criador vendeu, 14 s) — entrou porque 5 s de vida, 12 carteiras, mercado morno, custo 4.5%
-- 15:45:19 Momento (comparação): JEET -46,9% (criador vendeu, 5 s) — entrou porque 26 compras x 0 vendas em 40s, +13.2 SOL entrando, preço +8%, custo 4.5%
-- 15:45:15 Nascimento: WRONG -6,2% (tempo, 20 s) — entrou porque 50 s de vida, 13 carteiras, mercado quente, custo 4.7%
-- 15:45:06 Nascimento: FF -0,8% (tempo, 20 s) — entrou porque 78 s de vida, 8 carteiras, mercado morno, custo 4.6%
-- 15:44:32 Hype (radar diário): BITPE -12,1% (stop, 52 s) — entrou porque radar quente: recuou 8% do topo de 15 min, compras voltaram (1132 x 310 em 5 min), custo 2.2%
-- 15:43:37 Nascimento: WRONG -20,2% (stop, 4 s) — entrou porque 37 s de vida, 34 carteiras, mercado quente, custo 4.5%
-- 15:42:13 Nascimento: QPAD +5,4% (alvo, 7 s) — entrou porque 7 s de vida, 9 carteiras, mercado morno, custo 4.5%
-- 15:41:32 Hype (radar diário): qrBTC -8,2% (stop, 216 s) — entrou porque radar quente: recuou 8% do topo de 15 min, compras voltaram (593 x 262 em 5 min), custo 2.2%
-- 15:38:33 Nascimento: GIFT +5,6% (alvo, 11 s) — entrou porque 10 s de vida, 11 carteiras, mercado morno, custo 4.4%
-- 15:27:53 Momento (comparação): ANIMAL -9,7% (criador vendeu, 1 s) — entrou porque 15 compras x 2 vendas em 40s, +8.4 SOL entrando, preço +15%, custo 4.4%
+- 17:31:19 Hype (radar diário): TWO -5,4% (tempo, 900 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (37 x 21 em 5 min), custo 2.2%
+- 17:30:15 Nascimento: SOL2 -4,8% (criador vendeu, 1 s) — entrou porque 3 s de vida, 9 carteiras, mercado frio, custo 4.7%
+- 17:23:27 Hype (radar diário): qrBTC -8,4% (stop, 80 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (504 x 270 em 5 min), custo 2.2%
+- 17:22:19 Hype (radar diário): jellyjelly -2,3% (tempo, 900 s) — entrou porque radar morno: recuou 11% do topo de 15 min, compras voltaram (42 x 5 em 5 min), custo 2.2%
+- 17:21:47 Hype (radar diário): QLAUDIA -2,3% (tempo, 900 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (115 x 47 em 5 min), custo 2.2%
+- 17:18:50 Recuo rápido: EISENKOT -16,7% (sem dados há 90 s, 179 s) — entrou porque recuou 21% depois de subir 42%, 19 carteiras, mercado quente, custo 4.6%
+- 17:18:50 Recuo longo: EISENKOT -16,7% (sem dados há 90 s, 179 s) — entrou porque recuou 21% depois de subir 42%, 19 carteiras, mercado quente, custo 4.6%
+- 17:17:31 Nascimento: DUVAL -4,7% (criador vendeu, 19 s) — entrou porque 72 s de vida, 85 carteiras, mercado quente, custo 4.7%
+- 17:15:30 Hype (radar diário): qrBTC +6,3% (alvo, 432 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (456 x 194 em 5 min), custo 2.2%
+- 17:14:37 Momento (comparação): SATPAIR -20,5% (stop, 39 s) — entrou porque 16 compras x 0 vendas em 40s, +5.2 SOL entrando, preço +11%, custo 4.4%
+- 17:14:23 Recuo rápido: HK47 -8,7% (tempo, 180 s) — entrou porque recuou 25% depois de subir 89%, 100 carteiras, mercado morno, custo 4.4%
+- 17:14:23 Recuo longo: HK47 -8,7% (tempo, 180 s) — entrou porque recuou 25% depois de subir 89%, 100 carteiras, mercado morno, custo 4.4%
+- 17:11:19 Momento (comparação): HK47 -9,5% (stop, 78 s) — entrou porque 15 compras x 6 vendas em 40s, +11.8 SOL entrando, preço +34%, custo 4.3%
+- 17:07:42 Hype (radar diário): BITPE +11,1% (alvo, 64 s) — entrou porque radar quente: recuou 14% do topo de 15 min, compras voltaram (942 x 678 em 5 min), custo 2.2%
+- 17:07:03 Momento (comparação): SATPAIR -13,7% (stop, 22 s) — entrou porque 34 compras x 18 vendas em 40s, +4.1 SOL entrando, preço +15%, custo 4.4%
+- 17:06:58 Nascimento: NYKO -15,4% (tempo, 20 s) — entrou porque 4 s de vida, 19 carteiras, mercado quente, custo 4.5%
+- 17:06:35 Nascimento: NYX -53,7% (criador vendeu, 17 s) — entrou porque 25 s de vida, 10 carteiras, mercado morno, custo 4.5%
+- 17:06:11 Nascimento: CBS -23,4% (stop, 5 s) — entrou porque 5 s de vida, 15 carteiras, mercado quente, custo 4.4%
+- 17:05:59 Recuo longo: Memefund +54,0% (alvo, 22 s) — entrou porque recuou 25% depois de subir 97%, 28 carteiras, mercado quente, custo 4.6%
+- 17:05:43 Recuo rápido: Memefund +22,1% (alvo, 6 s) — entrou porque recuou 25% depois de subir 97%, 28 carteiras, mercado quente, custo 4.6%
+- 17:04:54 Momento (comparação): Memefund +4,2% (protegeu o lucro, 10 s) — entrou porque 18 compras x 0 vendas em 40s, +12.1 SOL entrando, preço +44%, custo 4.6%
+- 17:04:48 Nascimento: Memefund +8,0% (alvo, 4 s) — entrou porque 2 s de vida, 9 carteiras, mercado morno, custo 4.6%
+- 17:03:53 Nascimento: Smirkcat +12,8% (criador vendeu, 1 s) — entrou porque 8 s de vida, 18 carteiras, mercado quente, custo 4.5%
+- 17:03:53 Momento (comparação): Smirkcat +12,8% (criador vendeu, 1 s) — entrou porque 30 compras x 12 vendas em 40s, +22.6 SOL entrando, preço +14%, custo 4.5%
+- 17:02:41 Nascimento: PAL +7,7% (alvo, 2 s) — entrou porque 50 s de vida, 9 carteiras, mercado morno, custo 4.3%
+- 17:02:13 Nascimento: HEAT -28,8% (criador vendeu, 1 s) — entrou porque 2 s de vida, 11 carteiras, mercado morno, custo 4.5%
+- 17:01:52 Momento (comparação): NHI -5,9% (tempo, 180 s) — entrou porque 16 compras x 9 vendas em 40s, +5.7 SOL entrando, preço +14%, custo 4.4%
+- 17:01:41 Nascimento: DELTA +8,8% (alvo, 7 s) — entrou porque 5 s de vida, 12 carteiras, mercado quente, custo 4.5%
+- 17:01:24 Nascimento: TRENCHILLION +31,6% (alvo, 4 s) — entrou porque 4 s de vida, 21 carteiras, mercado quente, custo 4.6%
+- 17:01:02 Momento (comparação): HK47 +31,5% (alvo, 22 s) — entrou porque 17 compras x 0 vendas em 40s, +8.9 SOL entrando, preço +17%, custo 4.4%
 
 ## Reprovadas recentes (por quê)
-- ? reprovada · nota 30 · 50 moedas antes (50 em 24 h, 47 morreram; a melhor chegou a US$ 9.677); sem perfil no X
-- ? reprovada · nota 30 · 46 moedas antes (3 em 24 h, 45 morreram; a melhor chegou a US$ 15.876); sem perfil no X
-- ? reprovada · nota 30 · 49 moedas antes (11 em 24 h, 48 morreram; a melhor chegou a US$ 79.851); sem perfil no X
-- ?: CRIADOR VENDEU
-- Starknet reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
-- Starknet: CRIADOR VENDEU
-- Barron reprovada · nota 20 · CRIADOR JÁ VENDEU; 10 maiores carteiras têm 57%
-- Barron: criador vendeu (RugCheck)
-- CCR: CRIADOR VENDEU
-- ?: CRIADOR VENDEU
-- ? reprovada · nota 33 · 41 moedas antes (1 em 24 h, 38 morreram; a melhor chegou a US$ 21.794); sem perfil no X
-- $GOAT: CRIADOR VENDEU
-- ?: CRIADOR VENDEU
-- CALLOOOR: CRIADOR VENDEU
-- ?: CRIADOR VENDEU
+- Kot: CRIADOR VENDEU
+- BRM reprovada · nota 30 · 19 moedas antes (13 em 24 h, 19 morreram; a melhor chegou a US$ 2.646); sem perfil no X
+- BLACKS reprovada · nota 30 · 6 moedas antes (6 em 24 h, 6 morreram; a melhor chegou a US$ 1.730); sem perfil no X
+- TEACHER reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- TEACHER: CRIADOR VENDEU
+- SWEEN: CRIADOR VENDEU
+- BRM: CRIADOR VENDEU
+- Tao: CRIADOR VENDEU
+- CMMoney: CRIADOR VENDEU
+- Tao reprovada · nota 30 · 50 moedas antes (50 em 24 h, 49 morreram; a melhor chegou a US$ 8.668); sem perfil no X
+- BRM reprovada · nota 30 · 18 moedas antes (12 em 24 h, 18 morreram; a melhor chegou a US$ 2.646); sem perfil no X
+- BLACK reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- BLACK: CRIADOR VENDEU
+- COIN2 reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- COIN2: CRIADOR VENDEU
