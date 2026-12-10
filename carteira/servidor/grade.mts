@@ -13,6 +13,14 @@ const ATIVOS: Record<string, string> = {
   POPCAT: 'FRhB8L7Y9Qq41qZXYLtC2nw8An1RJfLLxRF2x9RwLLMo', // POPCAT/SOL Raydium, ~US$ 2 mi
   BONK: '5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9', // BONK/SOL Orca, ~US$ 185 mil
 };
+// segundo par de cada moeda: o preço do par principal só vale se o segundo concordar (até 2%)
+// (10/12: o par POPCAT/SOL deu picos falsos de até +11% que o par POPCAT/USDC não teve)
+const CONFERE: Record<string, string> = {
+  SOL: '3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv', // SOL/USDC Raydium
+  POPCAT: 'HBS7a3br8GMMWuqVa7VB3SMFa7xVi1tSFdoF5w4ZZ3kS', // POPCAT/USDC Raydium
+  BONK: '31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777', // BONK/USDC Meteora
+};
+let discordou = 0;
 const TAXA = 0.003; // 0,25% da corretora (pool) + ~0,05% de deslizamento em ordens pequenas
 const TX = 0.002;
 const TAXA_PERP = 0.0005; // taxa de mercado num perpétuo (Drift/Binance ~0,05%); o juro de financiamento (funding) não entra // custo da transação na rede Solana, em US$
@@ -32,10 +40,16 @@ let robos: Robo[] = ant?.robos || [];
 const inicio: number = ant?.inicio || Date.now();
 
 async function precos(): Promise<Record<string, number>> {
-  const r = await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + Object.values(ATIVOS).join(','), { signal: AbortSignal.timeout(8000) });
+  const r = await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + [...Object.values(ATIVOS), ...Object.values(CONFERE)].join(','), { signal: AbortSignal.timeout(8000) });
   const d = await r.json();
   const out: Record<string, number> = {};
-  for (const [k, end] of Object.entries(ATIVOS)) { const p = (d.pairs || []).find((x: any) => x.pairAddress === end); if (p && +p.priceUsd > 0) out[k] = +p.priceUsd; }
+  const de = (end: string) => { const p = (d.pairs || []).find((x: any) => x.pairAddress === end); return p && +p.priceUsd > 0 ? +p.priceUsd : 0; };
+  for (const [k, end] of Object.entries(ATIVOS)) {
+    const a = de(end), b = de(CONFERE[k]);
+    if (!a || !b) continue; // sem os dois preços, pula esta leitura
+    if (Math.abs(a / b - 1) > 0.02) { discordou++; continue; } // os dois pares discordam: preço suspeito, não negocia
+    out[k] = a;
+  }
   return out;
 }
 
@@ -136,7 +150,7 @@ function relatorio(fim = false) {
     '| # | Ativo | Robô | Negócios | Ciclos | Taxas (US$) | Valor agora | **Lucro (US$)** | Lucro % | Parado 50/50 | Robô − parado | Preço do ativo | Fora da faixa |',
     '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...linhas.map((x, i) => `| ${i + 1} | ${x.r.ativo} | ${x.r.nome} | ${x.r.negocios} | ${x.r.ciclos} | ${br(x.r.taxas)} | ${br(x.v)} | **${sg(x.luc)}** | ${sg((x.luc / CAPITAL) * 100)}% | ${sg(x.hodl - CAPITAL)} | ${sg(x.vsHodl)} | ${sg(x.mov * 100, 1)}% (mín ${sg((x.r.minP / x.r.p0 - 1) * 100, 1)}%, máx ${sg((x.r.maxP / x.r.p0 - 1) * 100, 1)}%) | ${x.r.tipo === 'grade' ? Math.round((x.r.fora / Math.max(1, x.r.amostras)) * 100) + '%' : '-'} |`),
-    '', `Falhas de leitura de preço: ${erros}; pausas de mais de 1 min: ${buracos}; preços malucos ignorados: ${ignorados}.`, '',
+    '', `Falhas de leitura de preço: ${erros}; pausas de mais de 1 min: ${buracos}; preços malucos ignorados: ${ignorados}; leituras em que os dois pares discordaram (ignoradas): ${discordou}.`, '',
     '## O que cada robô faz', '',
     ...[...new Map(robos.map((r) => [r.nome, r.desc.replace(new RegExp(r.ativo, 'g'), 'o ativo')])).entries()].map(([n, d]) => `- **${n}** — ${d}`),
     '',
