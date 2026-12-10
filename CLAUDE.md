@@ -51,11 +51,11 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/exciting-cerf-nnx9d7
 
 **Recent commits:**
-- 6c7967a Parciais da noite
-- 2dbfc1a Parciais da noite
-- 344fb51 placar do Vyx Scalp demo 10/12 03:37
-- 4767313 Parciais da noite
-- 20a8c7e Parciais da noite
+- a901fef Parciais da noite
+- a51151e Parciais da noite
+- d06a662 placar do Vyx Scalp demo 10/12 05:37
+- 0b4f0ae Parciais da noite
+- d03212e Parciais da noite
 
 **In-progress files (3):**
 - carteira/RELATORIO_GRADE.md
@@ -67,5 +67,5 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 07:31:45 UTC
+**Hook generated:** 2026-12-10 09:31:46 UTC
 <!-- post-compact-recovery-end -->
