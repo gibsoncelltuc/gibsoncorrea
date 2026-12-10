@@ -411,8 +411,8 @@ class Ator:
             for X in (1, -1): make('sphere', (0.2 * X, 0, 1.29), (0.05, 0.05, 0.05), mat=sh, ol=OLT, parent=J['sh' + ('L' if X > 0 else 'R')], segs=12)   # ombro do casaco
             make('cylcap', (0, 0, 1.40), (0.026, 0.026, 0.06), mat=LINE, parent=J['neck'], segs=10)
             if cfg.get('numero'):
-                make('cylcap', (0, -0.138, 1.17), (0.07, 0.07, 0.006), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
-                text3d(cfg['numero'], (0, -0.145, 1.17), 0.095, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
+                make('cylcap', (0, -0.152, 1.17), (0.07, 0.07, 0.008), rot=(math.pi / 2, 0, 0), mat=white, parent=J['spine'], segs=20)
+                text3d(cfg['numero'], (0, -0.162, 1.17), 0.095, cfg['shirt'], parent=J['spine'], extrude=0.002, flat=False)
             if cfg.get('apron'):
                 ap = toon(P + 'apron', cfg['apron'], shade=0.7, spec=True)
                 make('cube', (0, -0.138, 1.06), (0.14, 0.01, 0.2), mat=ap, ol=0.008, parent=J['spine'], subsurf=1)
