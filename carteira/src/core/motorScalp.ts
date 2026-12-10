@@ -96,11 +96,13 @@ export class Motor {
     const ws = new WebSocket(WS);
     this.ws = ws;
     // vigia: a conexão de lançamentos pode ficar muda sem fechar (aconteceu na peneira de 09/12); sem nenhum lançamento em 2 min, reconecta
-    let ultimo = Date.now();
-    const vigia = setInterval(() => { if (Date.now() - ultimo > 120000) { this.ev('info', 'lançamentos da pump.fun parados há 2 min; reconectando'); try { ws.close(); } catch { /* */ } } }, 15000);
+    // se travar, close() pode nunca terminar (aconteceu na noite de 09/12): abandona o socket e abre outro por conta própria
+    let ultimo = Date.now(), acabou = false;
+    const recomecar = () => { if (acabou) return; acabou = true; clearInterval(vigia); ws.onopen = ws.onclose = ws.onerror = ws.onmessage = null; try { ws.close(); } catch { /* */ } this.conectado = false; if (this.ligado && this.ws === ws) setTimeout(() => this.conectar(), 3000); };
+    const vigia = setInterval(() => { if (Date.now() - ultimo > 120000) { this.ev('info', 'lançamentos da pump.fun parados há 2 min; reconectando'); recomecar(); } }, 15000);
     ws.onopen = () => { this.conectado = true; ultimo = Date.now(); ws.send(JSON.stringify({ method: 'subscribeNewToken' })); ws.send(JSON.stringify({ method: 'subscribeMigration' })); this.mudou(); };
-    ws.onclose = () => { clearInterval(vigia); this.conectado = false; if (this.ligado && this.ws === ws) setTimeout(() => this.conectar(), 3000); };
-    ws.onerror = () => { try { ws.close(); } catch { /* */ } };
+    ws.onclose = recomecar;
+    ws.onerror = recomecar;
     ws.onmessage = (e) => { try { const d = JSON.parse(String(e.data)); if (d.txType === 'create') ultimo = Date.now(); this.mensagem(d); } catch { /* */ } };
   }
   private mensagem(d: any) {
@@ -128,11 +130,13 @@ export class Motor {
     const rpc = rpcs[this.falhasRede % rpcs.length];
     const ws = new WebSocket(rpc.url);
     this.wsLogs = ws;
-    let ultimo = Date.now();
-    const vigia = setInterval(() => { if (Date.now() - ultimo > 30000) { try { ws.close(); } catch { /* */ } } }, 10000);
+    let ultimo = Date.now(), acabou = false;
+    // travou (30 s sem nada) ou caiu: abandona o socket (close() pode nunca terminar) e reconecta, trocando de servidor se este falhou
+    const recomecar = (travou: boolean) => { if (acabou) return; acabou = true; clearInterval(vigia); ws.onopen = ws.onclose = ws.onerror = ws.onmessage = null; try { ws.close(); } catch { /* */ } if (travou) this.ev('info', `negócios da rede parados há 30 s (${rpc.url}); reconectando`); if (!this.conectadoRede || travou) this.falhasRede++; this.conectadoRede = false; if (this.ligado && this.wsLogs === ws) setTimeout(() => this.conectarRede(), 3000); };
+    const vigia = setInterval(() => { if (Date.now() - ultimo > 30000) recomecar(true); }, 10000);
     ws.onopen = () => { ws.send(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'logsSubscribe', params: [{ mentions: [PROGRAMA_PUMP] }, { commitment: rpc.nivel }] })); };
-    ws.onclose = () => { clearInterval(vigia); if (!this.conectadoRede) this.falhasRede++; this.conectadoRede = false; if (this.ligado) setTimeout(() => this.conectarRede(), 3000); };
-    ws.onerror = () => { try { ws.close(); } catch { /* */ } };
+    ws.onclose = () => recomecar(false);
+    ws.onerror = () => recomecar(false);
     ws.onmessage = (e) => {
       ultimo = Date.now();
       let d: any; try { d = JSON.parse(String(e.data)); } catch { return; }

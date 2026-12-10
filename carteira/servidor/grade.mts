@@ -102,12 +102,19 @@ function valor(r: Robo, p: number) {
 }
 
 const ult: Record<string, number> = ant?.ult || {};
-let erros = 0, buracos = 0, ultimoOk = Date.now();
+let erros = 0, buracos = 0, ultimoOk = Date.now(), ignorados = 0;
+const suspeito: Record<string, number> = {};
 async function tique() {
   let pr: Record<string, number>;
   try { pr = await precos(); } catch { erros++; return; }
   if (Date.now() - ultimoOk > 60000) buracos++;
   ultimoOk = Date.now();
+  // preço maluco (na noite de 09/12 a DexScreener mandou SOL a +107% por um instante e a grade "vendeu" nele):
+  // salto de mais de 15% só vale se a leitura seguinte confirmar (diferença de até 3%)
+  for (const [a, p] of Object.entries(pr)) {
+    if (ult[a] && Math.abs(p / ult[a] - 1) > 0.15 && !(suspeito[a] && Math.abs(p / suspeito[a] - 1) < 0.03)) { suspeito[a] = p; ignorados++; delete pr[a]; }
+    else delete suspeito[a];
+  }
   for (const [a, p] of Object.entries(pr)) {
     ult[a] = p;
     if (!robos.some((r) => r.ativo === a)) robos.push(...criar(a, p));
@@ -129,7 +136,7 @@ function relatorio(fim = false) {
     '| # | Ativo | Robô | Negócios | Ciclos | Taxas (US$) | Valor agora | **Lucro (US$)** | Lucro % | Parado 50/50 | Robô − parado | Preço do ativo | Fora da faixa |',
     '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...linhas.map((x, i) => `| ${i + 1} | ${x.r.ativo} | ${x.r.nome} | ${x.r.negocios} | ${x.r.ciclos} | ${br(x.r.taxas)} | ${br(x.v)} | **${sg(x.luc)}** | ${sg((x.luc / CAPITAL) * 100)}% | ${sg(x.hodl - CAPITAL)} | ${sg(x.vsHodl)} | ${sg(x.mov * 100, 1)}% (mín ${sg((x.r.minP / x.r.p0 - 1) * 100, 1)}%, máx ${sg((x.r.maxP / x.r.p0 - 1) * 100, 1)}%) | ${x.r.tipo === 'grade' ? Math.round((x.r.fora / Math.max(1, x.r.amostras)) * 100) + '%' : '-'} |`),
-    '', `Falhas de leitura de preço: ${erros}; pausas de mais de 1 min: ${buracos}.`, '',
+    '', `Falhas de leitura de preço: ${erros}; pausas de mais de 1 min: ${buracos}; preços malucos ignorados: ${ignorados}.`, '',
     '## O que cada robô faz', '',
     ...[...new Map(robos.map((r) => [r.nome, r.desc.replace(new RegExp(r.ativo, 'g'), 'o ativo')])).entries()].map(([n, d]) => `- **${n}** — ${d}`),
     '',

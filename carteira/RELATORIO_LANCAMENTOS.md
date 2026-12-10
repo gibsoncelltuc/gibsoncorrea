@@ -1,4 +1,4 @@
-# Peneira de estratégias — 09/12/2026, 18:07:01 até 08:47:33 (parcial)
+# Peneira de estratégias — 09/12/2026, 18:07:01 até 09:00:00 (fim)
 
 6 estratégias ao mesmo tempo, nas mesmas moedas, conta demo de 2 SOL cada, 0,1 SOL por operação, preços e taxas reais. Ordenado pelo lucro líquido. "Promissora" = lucro nas duas metades do período, acerto acima do mínimo para empatar e pelo menos 15 operações.
 
