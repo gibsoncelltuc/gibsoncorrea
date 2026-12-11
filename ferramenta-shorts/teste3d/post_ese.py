@@ -42,6 +42,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ap = os.path.join(H, 'legenda_%s.ass' % SID); open(ap, 'w').write(ass)
 seg = os.path.join(H, 'segs_' + SID); parts = sorted(f for f in os.listdir(seg) if f.endswith('.mp4') and not f.endswith('.tmp.mp4'))
 open(os.path.join(seg, 'list.txt'), 'w').write(''.join("file '%s'\n" % p for p in parts))
+_tot = 0
+for _p in parts:
+    _tot += int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', os.path.join(seg, _p)], capture_output=True, text=True).stdout.strip() or 0)
+_nf = json.load(open(os.path.join(ST, 'work', 'ese3d_events.json')))['NF']
+if _tot != _nf: sys.exit('ERRO: trechos com %d quadros, roteiro pede %d (render incompleto)' % (_tot, _nf))
 cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(seg, 'list.txt'), '-i', os.path.join(ST, 'work', 'mix_raw.wav'),
        '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,ass=' + ap,
        '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT]

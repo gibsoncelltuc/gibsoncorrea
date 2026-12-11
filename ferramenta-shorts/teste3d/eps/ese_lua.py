@@ -98,12 +98,13 @@ E.sfx += [(fb, 'whoosh_mid'), (fe, 'impact_soft')]; E.events.append(fe); E.shake
 
 # b7: "Boa noticia: ela so' se afasta quatro centimetros por ano."   (campo: a lua volta; festa)
 b = 7; a0, a1 = F[b]; f4 = WT('quatro', b)
-E.S(VT, b, 'cheer', (-0.9, 0, 0), expr='laugh', face='cam', off=-15, ph=0.0)
+E.S(VT, b, 'cheer', (-0.8, 0, 0), expr='laugh', face='cam', off=-15, ph=0.0)
 E.S(AM, b, 'cheer', (0.1, 0.35, 0), expr='grin', face='cam', ph=1.3)
-E.S(PF, b, 'cheer', (1.1, 0.1, 0), expr='happy', face='cam', off=20, ph=2.4)
-E.cam(b, (0.4, -4.4, 0.75), (0.4, 2.0, 2.2), (0.2, -3.8, 0.8), (1.0, 6.0, 3.3), 22, 23)
+E.S(PF, b, 'cheer', (0.95, 0.1, 0), expr='happy', face='cam', off=20, ph=2.4)
+E.cam(b, (0.4, -4.6, 0.75), (0.3, 2.0, 2.2), (0.15, -4.2, 0.8), (0.1, 6.0, 3.2), 22, 22, arc=False, evk=0.0)
 fx.flash_at(a0 + 3, MOON_POS, R=5.0, life=8)
-E.label('4 CM POR ANO', (0.45, 1.2, 2.95), 0.26, '#ffd23a', f0=f4, f1=a1)
+E.label('4 CM', (-0.6, 1.2, 3.12), 0.34, '#ffd23a', f0=f4, f1=a1)
+E.label('POR ANO', (-0.6, 1.2, 2.8), 0.22, '#ffd23a', f0=f4 + 4, f1=a1)
 E.sfx += [(a0 + 2, 'pop'), (f4, 'chaching')]; E.events.append(f4)
 
 # b8: "Olha para cima e agradece. Agora imagina que..."   (o heroi olha a lua e sorri)

@@ -23,11 +23,23 @@ LIB = {'whoosh_low': 'whoosh-short-low-01', 'whoosh_mid': 'whoosh-short-mid-01',
        'chaching': 'fun-cha-ching-01', 'gasp': 'reaction-crowd-gasp-01', 'ooh': 'reaction-crowd-ooh-01', 'laugh': 'reaction-crowd-laughter-01',
        'thunder': 'nature-thunder-clap-storm-01', 'rumble': 'nature-thunder-rumble-01', 'whip': 'fun-whip-crack-01', 'glass': 'boom-glass-impact-heavy-01', 'clink': 'foley-ceramic-cup-clink-01'}
 GAIN = {'gasp': 0.6, 'ooh': 0.6, 'laugh': 0.55, 'whoosh_low': 0.7, 'whoosh_mid': 0.7, 'swish': 0.6, 'pop': 0.5, 'thunder': 0.8, 'rumble': 0.8}
+def synth(nm):   # efeitos que nao estao na biblioteca, feitos aqui (deterministico)
+    rng = np.random.default_rng(7); t = np.arange(int(0.9 * SR)) / SR
+    if nm == 'splash':
+        n = rng.standard_normal(len(t)).astype(np.float32); k = np.ones(18) / 18; n = n - np.convolve(n, k, 'same')
+        return (n * np.exp(-t * 5.5) * np.minimum(1, t * 60)).astype(np.float32)
+    if nm == 'ding':
+        return (np.sin(2 * np.pi * 1568 * t) * np.exp(-t * 4) + 0.4 * np.sin(2 * np.pi * 3136 * t) * np.exp(-t * 7)).astype(np.float32)
+    if nm == 'dig':
+        n = rng.standard_normal(len(t)).astype(np.float32); k = np.ones(60) / 60; n = np.convolve(n, k, 'same')
+        return (n * np.exp(-t * 18) + 0.6 * np.sin(2 * np.pi * 90 * t) * np.exp(-t * 20)).astype(np.float32)
+    raise KeyError(nm)
+GAIN.update({'splash': 0.7, 'ding': 0.45, 'dig': 0.6})
 sfx = np.zeros(N, np.float32); cache = {}
 evs = list(EV['sfx']) + [(c, 'swish_cut') for c in EV['cuts'][1:]]
 for f, nm in evs:
     g = 0.28 if nm == 'swish_cut' else GAIN.get(nm, 1.0); nm = 'swish' if nm == 'swish_cut' else nm
-    if nm not in cache: cache[nm] = load(f'sfx_lib/{LIB[nm]}.wav')
+    if nm not in cache: cache[nm] = load(f'sfx_lib/{LIB[nm]}.wav') if nm in LIB else synth(nm)
     a = cache[nm] / (np.abs(cache[nm]).max() + 1e-9); s0 = max(0, S(f) - (int(0.12 * SR) if 'whoosh' in nm or nm == 'swish' else 0))
     n = min(len(a), N - s0); sfx[s0:s0 + n] += a[:n] * g
 tr = {k: load(f'musica_lib/{k}.mp3') for k in ('emocao', 'competicao')}

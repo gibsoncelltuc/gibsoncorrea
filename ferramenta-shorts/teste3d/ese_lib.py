@@ -94,7 +94,7 @@ class Ep:
     def hat(self, a, kind, col='#1a1a1a', col2='#d9b54a'):
         """chapeu preso na cabeca (antes do bake: coordenadas de repouso)"""
         hd = self.head(a); m = toon(a.P + 'hat' + kind, col, shade=0.65); m2 = toon(a.P + 'hat2' + kind, col2, shade=0.7)
-        z = 1.93
+        z = 1.93; hd0 = hd; hd = empty('%s_hat_%s' % (a.P, kind), (0, 0, z), hd0)   # grupo do chapeu (vis() so' nele, nunca na cabeca)
         if kind == 'bicorne':
             make('sphere', (0, 0.0, z), (0.42, 0.13, 0.16), mat=m, ol=0.012, parent=hd, segs=20, cut=lambda c: c.z < -0.1)
             make('sphere', (0.0, -0.02, z + 0.02), (0.3, 0.14, 0.1), mat=m, ol=0.01, parent=hd, segs=16)
@@ -124,13 +124,15 @@ class Ep:
             make('sphere', (0, 0.0, z - 0.12), (0.3, 0.3, 0.24), mat=m, ol=0.012, parent=hd, segs=20, cut=lambda c: c.z < 0)
             make('cylcap', (0, -0.05, z - 0.12), (0.34, 0.34, 0.012), mat=m, ol=0.008, parent=hd, segs=20)
         elif kind == 'touca':   # touca de dormir
-            make('cone', (0.05, 0.05, z + 0.08), (0.27, 0.27, 0.3), rot=(0.3, -0.4, 0), mat=m, ol=0.012, parent=hd, segs=18)
-            make('sphere', (0.2, 0.2, z + 0.25), (0.07, 0.07, 0.07), mat=m2, parent=hd, segs=10)
-        return hd
+            make('cone', (0.08, 0.04, z + 0.02), (0.2, 0.2, 0.2), rot=(0.25, -0.55, 0), mat=m, ol=0.012, parent=hd, segs=18)
+            make('sphere', (0.24, 0.1, z + 0.12), (0.055, 0.055, 0.055), mat=m2, parent=hd, segs=10)
+        return hd   # o grupo do chapeu
 
     def hand_prop(self, a, kind, side='R', col=None):
         """objeto preso na mao (repouso: palito com mao em (0.245X, -0.004, 0.748))"""
-        X = 1 if side == 'L' else -1; w = a.J['wr' + side]; hx, hy, hz = 0.245 * X, -0.03, 0.70
+        X = 1 if side == 'L' else -1; hx, hy, hz = 0.245 * X, -0.03, 0.70
+        self._hp = getattr(self, '_hp', 0) + 1
+        w = empty('%s_hp%d' % (a.P, self._hp), (hx, hy, hz), a.J['wr' + side])
         if kind == 'phone':
             o = make('cube', (hx, hy - 0.03, hz + 0.02), (0.045, 0.008, 0.085), mat=toon('phone', col or '#1f2329', shade=0.6), ol=0.006, parent=w, smooth=False, bevel=0.006)
             make('cube', (hx, hy - 0.04, hz + 0.02), (0.038, 0.002, 0.074), mat=toon('screen', '#7fd0ff', flat=True, emit=1.3), parent=w, smooth=False)
@@ -159,7 +161,7 @@ class Ep:
         elif kind == 'chicken':
             o = chicken((hx, hy - 0.12, hz - 0.02), parent=w, s=0.55)
         else: raise KeyError(kind)
-        return o
+        return w
 
     # ---------------------------------------------------------- atuacao
     def S(self, a, b, act, at, expr='neutral', f0=None, f1=None, rz=0.0, **kw):
@@ -482,8 +484,8 @@ def set_sala(origin, parede='#e9dcc6', chao='#b07a4a', mood='interior', janela_n
     S_ = Set('sala', origin, mood); ox, oy = origin
     plane(ox - 5, ox + 5, oy - 6, oy + 3.2, 0, toon('floorw' + chao, chao, shade=0.7, tex='wood'))
     WAL = toon('wall' + parede, parede, shade=0.72, tex='plaster')
-    make('cube', (ox, oy + 3.25, 1.6), (5, 0.08, 1.6), mat=WAL, ol=0.015, smooth=False)
-    for X in (-1, 1): make('cube', (ox + 5.0 * X, oy - 1.4, 1.6), (0.08, 4.7, 1.6), mat=WAL, ol=0.015, smooth=False)
+    make('cube', (ox, oy + 3.25, 2.6), (5, 0.08, 2.6), mat=WAL, ol=0.015, smooth=False)
+    for X in (-1, 1): make('cube', (ox + 5.0 * X, oy - 1.4, 2.6), (0.08, 4.7, 2.6), mat=WAL, ol=0.015, smooth=False)
     make('cube', (ox, oy + 3.17, 0.08), (5, 0.03, 0.08), mat=toon('rodape', '#7a5030', shade=0.65), smooth=False)
     P3.window(ox - 2.4, oy + 3.18, 1.75, night=janela_noite)
     P3.picture(ox + 1.6, oy + 3.18, 1.9); P3.shelf(ox + 3.4, oy + 3.0, 1.5)
@@ -694,4 +696,45 @@ def atom(pos, R=0.6, name='atomo'):
     for k in range(3):
         make('torus:0.03', pos, (R, R, R), rot=(math.pi / 2 + 0.6 * (k - 1), 0, k * 1.05), mat=toon('orb', '#7fd0ff', flat=True, emit=1.2), parent=e, segs=40)
         a = k * 2.1; make('sphere', (x + R * math.cos(a), y, z + R * math.sin(a) * 0.4), (R * 0.07,) * 3, mat=toon('elet', '#ffd23a', flat=True, emit=1.3), parent=e, segs=10)
+    return e
+
+def tv(pos, w=1.3, h=0.8, col='#5fb6ff', name='tv', rz=0.0):
+    e = M.empty(name, pos); x, y, z = pos
+    make('cube', pos, (w / 2, 0.06, h / 2), mat=toon('tvb', '#1f2329', shade=0.6), ol=0.012, parent=e, smooth=False, bevel=0.02)
+    make('cube', (x, y - 0.065, z), (w / 2 - 0.05, 0.005, h / 2 - 0.05), mat=toon('tvs' + col, col, flat=True, emit=1.4), parent=e, smooth=False)
+    make('cylcap', (x, y + 0.05, z - h / 2 - 0.25), (0.04, 0.04, 0.25), mat=toon('tvb', '#1f2329', shade=0.6), parent=e, segs=8)
+    make('cube', (x, y + 0.05, z - h / 2 - 0.5), (0.3, 0.15, 0.03), mat=toon('tvb', '#1f2329', shade=0.6), ol=0.008, parent=e, smooth=False)
+    e.rotation_euler[2] = rz
+    return e
+
+def calendar(pos, txt, w=0.9, name=None, col='#e2382f'):
+    e = M.empty(name or 'cal_' + txt, pos); x, y, z = pos
+    make('cube', pos, (w / 2, 0.02, w * 0.6), mat=toon('calp', '#fbfaf5', shade=0.85), ol=0.012, parent=e, smooth=False)
+    make('cube', (x, y - 0.005, z + w * 0.48), (w / 2, 0.022, w * 0.12), mat=toon('calh' + col, col, shade=0.7), parent=e, smooth=False)
+    text3d(txt, (x, y - 0.03, z - w * 0.08), w * 0.42, '#1d1418', parent=e)
+    return e
+
+def brain(pos, R=1.0, name='cerebro'):
+    """cerebro visto de lado (frente do cerebro para -x da tela): lobo grande com sulcos, lobo temporal, cerebelo listrado e tronco"""
+    e = M.empty(name, pos); x, y, z = pos; P_ = toon('brainp', '#f4a3b8', shade=0.68); P2 = toon('brainp2', '#c95f7e', flat=True); P3_ = toon('brainp3', '#e98aa4', shade=0.66)
+    make('sphere', (x, y, z), (1.0 * R, 0.62 * R, 0.66 * R), mat=P_, ol=0.025 * R, parent=e, segs=32)
+    make('sphere', (x + 0.05 * R, y - 0.02 * R, z - 0.42 * R), (0.62 * R, 0.5 * R, 0.3 * R), mat=P_, ol=0.02 * R, parent=e, segs=24)
+    make('sphere', (x + 0.72 * R, y + 0.05 * R, z - 0.52 * R), (0.36 * R, 0.4 * R, 0.24 * R), mat=P3_, ol=0.02 * R, parent=e, segs=20)
+    for k in range(4): make('cylcap', (x + 0.72 * R, y - 0.36 * R, z - 0.42 * R - k * 0.08 * R), (0.26 * R * (1 - 0.12 * k), 0.006 * R, 0.008 * R), mat=P2, parent=e, segs=6)
+    make('cylcap', (x + 0.42 * R, y + 0.05 * R, z - 0.78 * R), (0.12 * R, 0.12 * R, 0.3 * R), rot=(0, -0.3, 0), mat=P3_, ol=0.012 * R, parent=e, segs=12)
+    r = random.Random(3)
+    for k in range(34):   # sulcos: arcos escuros na face voltada para a camera
+        u = r.uniform(-0.85, 0.85); v = r.uniform(-0.5, 0.85)
+        if (u / 0.95) ** 2 + (v / 0.72) ** 2 > 0.92: continue
+        yy = y - 0.62 * R * math.sqrt(max(0.05, 1 - (u / 1.0) ** 2 - (v / 0.66) ** 2)) - 0.01 * R
+        make('torus:0.1', (x + u * R, yy, z + v * R), (0.13 * R, 0.13 * R, 0.13 * R), rot=(math.pi / 2, r.uniform(0, 3), 0), mat=P2, parent=e, segs=10)
+    make('cylcap', (x - 0.05 * R, y - 0.6 * R, z + 0.12 * R), (0.75 * R, 0.008 * R, 0.012 * R), rot=(0, 0.35, 0), mat=P2, parent=e, segs=6)
+    return e
+
+def sofa(pos, rz=0.0, col='#3c6fb0', name='sofa'):
+    e = M.empty(name, pos); x, y, z = pos; C = toon('sofa' + col, col, shade=0.66, tex='fabric')
+    make('cube', (x, y, z + 0.25), (1.0, 0.45, 0.2), mat=C, ol=0.015, parent=e, smooth=False, bevel=0.06)
+    make('cube', (x, y + 0.38, z + 0.6), (1.0, 0.12, 0.35), mat=C, ol=0.015, parent=e, smooth=False, bevel=0.06)
+    for X in (-1, 1): make('cube', (x + 0.95 * X, y, z + 0.45), (0.12, 0.45, 0.2), mat=C, ol=0.015, parent=e, smooth=False, bevel=0.05)
+    e.rotation_euler[2] = rz
     return e

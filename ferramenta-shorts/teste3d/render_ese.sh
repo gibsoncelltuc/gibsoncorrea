@@ -6,8 +6,9 @@ mkdir -p $H/segs_$ID $H/frames_$ID
 run_chunk() {
   a=$1; b=$((a + CH - 1)); [ $b -ge $NF ] && b=$((NF - 1)); n=$(printf %04d $a)
   [ -f $H/segs_$ID/$n.mp4 ] && return
-  d=$H/frames_$ID/$n; mkdir -p $d
+  d=$H/frames_$ID/$n; mkdir -p $d; find $d -name 'f_*.jpg' -size -2k -delete
   DATA=data_$ID/ RESUME=1 node $H/web3d/render3d.mjs $d $a-$b 1080 1920 92 > $H/frames_$ID/$n.log 2>&1 || return
+  for ((k=a; k<=b; k++)); do [ -s $d/f_$(printf %04d $k).jpg ] || { echo "trecho $n FALTA quadro $k"; return; }; done
   ffmpeg -y -loglevel error -framerate 30 -start_number $a -i $d/f_%04d.jpg -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p $H/segs_$ID/$n.tmp.mp4 \
     && mv $H/segs_$ID/$n.tmp.mp4 $H/segs_$ID/$n.mp4 && rm -rf $d && echo "trecho $n ok"
 }

@@ -87,18 +87,37 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/bold-sagan-dskrsj
 
 **Recent commits:**
+- 3618e6d9a E SE 3D: motor generico (ese_lib) + episodios Lua e Pulo, render/mix/post genericos, vozes neurais dos 10
 - cc0f34cf9 palito3D: envelope de altura na corrida, close do cadinho sem o menino, cena 36 mira o heroi
 - 91ac1fcf2 palito3D: corrida sem afundar a cada passo (altura suave + fase de voo), perna nao abre demais, depuradores de trajetoria
 - 474a1940a palito3D: close do cadinho sem pernas cortadas, cena 36 de lado sem nuca na tela
 - 0f0028358 palito3D: passada presa ao chao em toda corrida (sem moonwalk), fala sem tremor, maos/sapatos pretos maiores, caras felizes de esforco, medidor de tremor
-- e47c46268 CLAUDE.md: nota de recuperacao de sessao
+
+**In-progress files (659):**
+- ferramenta-shorts/stories/ese_holanda/script_one.txt
+- ferramenta-shorts/stories/ese_humanos/script_one.txt
+- ferramenta-shorts/stories/ese_internet/script_one.txt
+- ferramenta-shorts/stories/ese_pulo/script_one.txt
+- ferramenta-shorts/stories/ese_sono/script_one.txt
+- ferramenta-shorts/teste3d/ese_lib.py
+- ferramenta-shorts/stories/ese_buraco/script_one.txt
+- ferramenta-shorts/stories/ese_buraco/voice.mp3
+- ferramenta-shorts/stories/ese_buraco/work/phrases.json
+- ferramenta-shorts/stories/ese_buraco/work/words.json
+- ferramenta-shorts/stories/ese_dinheiro/script_one.txt
+- ferramenta-shorts/stories/ese_dinheiro/voice.mp3
+- ferramenta-shorts/stories/ese_dinheiro/work/phrases.json
+- ferramenta-shorts/stories/ese_dinheiro/work/words.json
+- ferramenta-shorts/stories/ese_holanda/voice.mp3
+- ferramenta-shorts/stories/ese_holanda/work/phrases.json
+- [truncated — 643 more files]
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 23:19:36 UTC
+**Hook generated:** 2026-12-10 23:43:56 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)

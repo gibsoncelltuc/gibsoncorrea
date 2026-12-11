@@ -98,11 +98,11 @@ E.label('TRILHÕES DE VEZES', EX.p(0.0, 1.6, 3.3), 0.3, '#ffd23a', f0=a0 + 20, f
 E.sfx += [(a0 + 20, 'impact_soft')]
 
 # b6: "Ela se mexeria menos que a largura de um atomo."   (espaco: o atomo do lado do planeta)
-b = 6; a0, a1 = F[b]; fa = WT('átomo', b)
-E.cam(b, ES.p(0.6, -9.5, 4.2), ES.p(0.4, 0, 3.4), ES.p(1.8, -5.0, 4.4), ES.p(1.9, -0.8, 4.3), 26, 30, arc=False)
-E.pop(ATOMO, fa - 3)
+b = 6; a0, a1 = F[b]; fa = WT('átomo', b); fl = WT('largura', b)
+E.cam(b, ES.p(0.6, -9.5, 4.2), ES.p(0.6, 0, 3.6), ES.p(1.5, -6.2, 4.4), ES.p(1.6, -0.9, 4.2), 26, 28, arc=False)
+E.pop(ATOMO, fl - 6)
 key(ATOMO, 'rotation_euler', 2, [(0, 0), (NF, 9.0)])
-E.label('MENOS QUE 1 ÁTOMO', ES.p(1.9, -1.0, 5.4), 0.22, '#ffd23a', f0=fa, f1=a1)
+E.label('< 1 ÁTOMO', ES.p(1.85, -1.0, 5.25), 0.24, '#ffd23a', f0=fl, f1=a1)
 E.sfx += [(fa, 'pop')]
 
 # b7: "Se todos se juntassem num lugar so', o caos seria a volta."
