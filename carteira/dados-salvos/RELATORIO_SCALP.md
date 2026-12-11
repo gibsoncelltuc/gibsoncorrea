@@ -1,17 +1,17 @@
 # Vyx Scalp — relatório
 
-72,2 h rodando · SOL a US$ 57,24 · 1712 moedas novas vistas ao vivo · 1719 analisadas · 410 aprovadas · 1526 reprovadas · 40 vigiadas agora
+73,2 h rodando · SOL a US$ 57,40 · 1921 moedas novas vistas ao vivo · 1893 analisadas · 446 aprovadas · 1694 reprovadas · 38 vigiadas agora
 
 Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5% por lado + prioridade 0,0003 SOL; entrada no preço da leitura SEGUINTE à decisão (atraso real).
 
 | Estilo | Operações | Acerto | Resultado | Em US$ | Abertas | Melhor | Pior |
 |---|---|---|---|---|---|---|---|
-| Recuo rápido | 243 | 37% | -1,5119 SOL | −US$ 86,54 | 0 | keith +107,0% | 958CAT -86,0% |
-| Recuo longo | 209 | 25% | -1,4142 SOL | −US$ 80,95 | 0 | keith +107,0% | HOOKED -86,2% |
-| Nascimento | 399 | 31% | -1,9068 SOL | −US$ 109,14 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
-| Momento (comparação) | 398 | 29% | -1,9080 SOL | −US$ 109,22 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
-| Hype (radar diário) | 500 | 34% | -1,6172 SOL | −US$ 92,57 | 1 | ALM +239,1% | AMEP -100,0% |
-| Nascimento evoluído | 141 | 30% | -0,7769 SOL | −US$ 44,47 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
+| Recuo rápido | 244 | 37% | -1,5218 SOL | −US$ 87,35 | 0 | keith +107,0% | 958CAT -86,0% |
+| Recuo longo | 210 | 25% | -1,4241 SOL | −US$ 81,75 | 0 | keith +107,0% | HOOKED -86,2% |
+| Nascimento | 399 | 31% | -1,9068 SOL | −US$ 109,45 | 0 | SHIPORDIE +87,3% | krakla -67,8% |
+| Momento (comparação) | 398 | 29% | -1,9080 SOL | −US$ 109,52 | 0 | ARC +159,2% | SUPERBOWL -79,8% |
+| Hype (radar diário) | 500 | 33% | -1,6232 SOL | −US$ 93,17 | 1 | ALM +239,1% | AMEP -100,0% |
+| Nascimento evoluído | 141 | 30% | -0,7769 SOL | −US$ 44,59 | 0 | SHIPORDIE +347,5% | krakla -68,7% |
 
 ## Estilos
 - **Recuo rápido**: compra a queda de 20% depois de alta de 30% a 100%, em projeto aprovado; alvo +10%, stop −20%, até 3 min
@@ -22,6 +22,15 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - **Momento (comparação)**: compra o que está disparando; perdeu nos testes, fica só para comparar
 
 ## Últimas operações
+- 08:29:04 Hype (radar diário): Punch -2,3% (tempo, 900 s) — entrou porque radar quente: recuou 12% do topo de 15 min, compras voltaram (1027 x 577 em 5 min), custo 2.2%
+- 08:03:53 Hype (radar diário): Punch -7,8% (stop, 156 s) — entrou porque radar quente: recuou 7% do topo de 15 min, compras voltaram (415 x 220 em 5 min), custo 2.2%
+- 08:00:33 Hype (radar diário): BITPE -7,6% (stop, 168 s) — entrou porque radar morno: recuou 12% do topo de 15 min, compras voltaram (884 x 429 em 5 min), custo 2.2%
+- 07:55:13 Hype (radar diário): Punch -7,7% (stop, 516 s) — entrou porque radar quente: recuou 10% do topo de 15 min, compras voltaram (264 x 201 em 5 min), custo 2.2%
+- 07:52:33 Hype (radar diário): BITPE +6,5% (alvo, 268 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (1042 x 410 em 5 min), custo 2.2%
+- 07:51:34 Recuo longo: TANG -9,9% (tempo, 180 s) — entrou porque recuou 24% depois de subir 39%, 18 carteiras, mercado frio, custo 4.7%
+- 07:51:34 Recuo rápido: TANG -9,9% (tempo, 180 s) — entrou porque recuou 24% depois de subir 39%, 18 carteiras, mercado frio, custo 4.7%
+- 07:41:41 Hype (radar diário): BITPE -7,9% (stop, 52 s) — entrou porque radar morno: recuou 14% do topo de 15 min, compras voltaram (940 x 417 em 5 min), custo 2.2%
+- 07:41:33 Hype (radar diário): Punch -8,5% (stop, 520 s) — entrou porque radar quente: recuou 8% do topo de 15 min, compras voltaram (329 x 210 em 5 min), custo 2.2%
 - 07:37:08 Hype (radar diário): NIO +0,2% (tempo, 900 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (29 x 20 em 5 min), custo 2.2%
 - 07:36:36 Hype (radar diário): TWO +6,4% (alvo, 316 s) — entrou porque radar morno: recuou 9% do topo de 15 min, compras voltaram (48 x 41 em 5 min), custo 2.2%
 - 07:30:48 Hype (radar diário): BITPE +9,2% (alvo, 336 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (480 x 398 em 5 min), custo 2.2%
@@ -32,13 +41,6 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 07:18:24 Hype (radar diário): PENGUIN -7,1% (stop, 680 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (28 x 27 em 5 min), custo 2.2%
 - 07:17:04 Hype (radar diário): BITPE +11,5% (alvo, 592 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (551 x 459 em 5 min), custo 2.2%
 - 07:13:08 Hype (radar diário): Punch +7,0% (alvo, 260 s) — entrou porque radar quente: recuou 14% do topo de 15 min, compras voltaram (344 x 230 em 5 min), custo 2.2%
-- 06:56:32 Hype (radar diário): BITPE -1,2% (tempo, 900 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (469 x 393 em 5 min), custo 2.2%
-- 06:53:48 Hype (radar diário): FIONA -1,0% (tempo, 900 s) — entrou porque radar morno: recuou 8% do topo de 15 min, compras voltaram (33 x 24 em 5 min), custo 2.2%
-- 06:49:24 Hype (radar diário): TWO -7,8% (stop, 364 s) — entrou porque radar morno: recuou 7% do topo de 15 min, compras voltaram (52 x 51 em 5 min), custo 2.2%
-- 06:36:24 Hype (radar diário): BITPE -7,8% (stop, 268 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (461 x 374 em 5 min), custo 2.2%
-- 06:34:36 Hype (radar diário): PENGUIN -13,5% (stop, 172 s) — entrou porque radar morno: recuou 10% do topo de 15 min, compras voltaram (83 x 44 em 5 min), custo 2.2%
-- 06:33:33 Hype (radar diário): FIONA +5,0% (tempo, 900 s) — entrou porque radar morno: recuou 6% do topo de 15 min, compras voltaram (25 x 8 em 5 min), custo 2.2%
-- 06:31:24 Hype (radar diário): Punch -7,6% (stop, 372 s) — entrou porque radar quente: recuou 7% do topo de 15 min, compras voltaram (557 x 456 em 5 min), custo 2.2%
 - 05:13:04 Recuo rápido: APEROOM -15,9% (tempo, 180 s) — entrou porque recuou 27% depois de subir 87%, 23 carteiras, mercado quente, custo 4.6%
 - 05:13:04 Recuo longo: APEROOM -15,9% (tempo, 180 s) — entrou porque recuou 27% depois de subir 87%, 23 carteiras, mercado quente, custo 4.6%
 - 05:02:33 Recuo rápido: LOVESC -5,6% (sem dados há 90 s, 97 s) — entrou porque recuou 23% depois de subir 36%, 16 carteiras, mercado morno, custo 4.7%
@@ -50,22 +52,20 @@ Custos considerados em cada operação: taxa da pump.fun 1,25% + PumpPortal 0,5%
 - 03:55:43 Recuo rápido: NUTS -4,6% (criador vendeu, 1 s) — entrou porque recuou 21% depois de subir 52%, 26 carteiras, mercado quente, custo 4.6%
 - 03:55:43 Recuo longo: NUTS -4,6% (criador vendeu, 1 s) — entrou porque recuou 21% depois de subir 52%, 26 carteiras, mercado quente, custo 4.6%
 - 03:44:21 Recuo rápido: CRANE -23,1% (stop, 77 s) — entrou porque recuou 21% depois de subir 66%, 18 carteiras, mercado morno, custo 4.6%
-- 03:44:21 Recuo longo: CRANE -23,1% (stop, 77 s) — entrou porque recuou 21% depois de subir 66%, 18 carteiras, mercado morno, custo 4.6%
-- 02:56:59 Recuo rápido: STNKR -6,0% (criador vendeu, 1 s) — entrou porque recuou 23% depois de subir 61%, 25 carteiras, mercado quente, custo 4.6%
 
 ## Reprovadas recentes (por quê)
-- RESTGANG: CRIADOR VENDEU
-- RESTGANG reprovada · nota 30 · 50 moedas antes (50 em 24 h, 49 morreram; a melhor chegou a US$ 16.071); sem perfil no X
-- beer: CRIADOR VENDEU
-- beer reprovada · nota 30 · 23 moedas antes (23 em 24 h, 23 morreram; a melhor chegou a US$ 7.282); sem perfil no X
-- OFFICALG: CRIADOR VENDEU
-- Rockstar: CRIADOR VENDEU
-- OFFICALG reprovada · nota 30 · 50 moedas antes (50 em 24 h, 49 morreram; a melhor chegou a US$ 16.071); sem perfil no X
-- kittylick: CRIADOR VENDEU
-- Rockstar reprovada · nota 36 · 4 moedas antes (4 em 24 h, 4 morreram; a melhor chegou a US$ 3.019); sem perfil no X
-- kittylick reprovada · nota 30 · 22 moedas antes (22 em 24 h, 22 morreram; a melhor chegou a US$ 7.282); sem perfil no X
-- PUNKH: CRIADOR VENDEU
-- BANANA reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
-- BANANA: criador vendeu (RugCheck)
-- XHS: CRIADOR VENDEU
-- PUNCH reprovada · nota 30 · 45 moedas antes (45 em 24 h, 42 morreram; a melhor chegou a US$ 10.129); sem perfil no X
+- BAPE reprovada · nota 20 · CRIADOR JÁ VENDEU; link é só um post de outra pessoa (narrativa emprestada)
+- BAPE: CRIADOR VENDEU
+- FLUFFYLO: CRIADOR VENDEU
+- REMAKE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- REMAKE: CRIADOR VENDEU
+- FLUFFYLO reprovada · nota 30 · 50 moedas antes (50 em 24 h, 47 morreram; a melhor chegou a US$ 155.757); sem perfil no X
+- Poge reprovada · nota 21 · 6 moedas antes (1 em 24 h, 6 morreram; a melhor chegou a US$ 4.321); sem perfil no X
+- Grokamoto: CRIADOR VENDEU
+- NODATE reprovada · nota 20 · CRIADOR JÁ VENDEU; sem perfil no X
+- NODATE: CRIADOR VENDEU
+- $AURA: CRIADOR VENDEU
+- PIH: CRIADOR VENDEU
+- HAPPYLOA: CRIADOR VENDEU
+- Grokamoto reprovada · nota 30 · 50 moedas antes (9 em 24 h, 48 morreram; a melhor chegou a US$ 32.574); sem perfil no X
+- PIH reprovada · nota 28 · 5 moedas antes (0 em 24 h, 5 morreram; a melhor chegou a US$ 3.918); sem perfil no X
