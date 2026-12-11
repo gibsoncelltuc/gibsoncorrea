@@ -231,9 +231,18 @@ class Ep:
         pr = [(0, 0.0)]
         if pop: pr += [(a0, 0.0), (a0 + 1, 0.2), (a0 + 6, 1.15), (a0 + 10, 1.0)]
         else: pr += [(a0, 1.0)]
+        pr = [(f, v) for f, v in pr if f < a1 - 1]   # rotulo curto: nada depois do fim (senao fica para sempre)
         pr += [(a1 - 1, 1.0), (a1, 0.0)]
         for o, k in ((t, 1.0), (sh, 1.0), (sh2, 1.08)):
             for i in range(3): key(o, 'scale', i, [(f, v * (k if i != 1 else 1.0)) for f, v in pr])
+        self._last_label = (t, sh, sh2)
+        return t
+    def label_on(self, parent, *a, **k):
+        """rotulo preso a um objeto que se move (anda junto com ele)"""
+        t = self.label(*a, **k)
+        bpy.context.view_layer.update()
+        for o in self._last_label:
+            mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = M.Matrix.Identity(4); o.matrix_world = mw
         return t
     def show(self, o, pairs):
         vis(o, pairs)
@@ -442,8 +451,10 @@ def set_rua(origin, mood='day', vazia=False, verde=0.0, seed=3, noite_luzes=True
     S_.sky = M.sky_dome((ox, oy, 0), 140, '#4a9be8', '#cfeaff', 'sky_rua%d' % seed)[0] if mood != 'night' else M.sky_dome((ox, oy, 0), 140, '#0d1a3d', '#2a3d6e', 'sky_ruan%d' % seed, stars=True)[0]
     return S_
 
-def set_explica(origin, col='#14325e', line='#2d5d9c'):
+def set_explica(origin, col='#14325e', line='#2d5d9c', rico=True):
     S_ = Set('explica', origin, 'explica'); ox, oy = origin
+    if rico:   # ordem do Gibson 11/12: cenario cheio de detalhe (sala de ciencia em volta)
+        import decor; decor.estudio(origin)
     plane(ox - 30, ox + 30, oy - 30, oy + 30, 0, toon('gridF' + col, col, shade=0.75))
     for i in range(-15, 16):
         plane(ox - 30, ox + 30, oy + i * 2 - 0.02, oy + i * 2 + 0.02, 0.003, toon('gridL' + line, line, flat=True))
@@ -451,8 +462,10 @@ def set_explica(origin, col='#14325e', line='#2d5d9c'):
     M.sky_dome((ox, oy, 0), 40, '#0d1e3d', '#2a5596', 'sky_ex%d' % int(ox))
     return S_
 
-def set_espaco(origin):
+def set_espaco(origin, rico=True):
     S_ = Set('espaco', origin, 'space'); ox, oy = origin
+    if rico:
+        import decor; decor.espaco(origin)
     M.sky_dome((ox, oy, 0), 160, '#02040c', '#0a1230', 'sky_esp%d' % int(ox), stars=True)
     return S_
 

@@ -38,6 +38,11 @@ Usuário: Gibson, fala português. Responda sempre em português, curto e honest
 - REVISAO EM LISTA UNICA (pedido do Gibson): `lista_revisao.py` gera stories/<id>/lista_revisao.md com TODOS os achados automaticos + uma linha por frase. Revisor fecha a lista inteira antes de devolver; quem refaz corrige todos os itens de uma vez e responde item por item. Limite: 1 refacao por video (contada em stories/<id>/refacoes.txt).
 - Ainda no olho: acao citada que existe no catalogo mas nao se le na tela (ex.: saque, beber) -> grade de acoes + frase a frase.
 
+## CENARIO RICO SEMPRE (ordem do Gibson 11/12, serie E SE... e todo video novo)
+- Cenario cru e' proibido: todo plano precisa de fundo cheio de detalhe (moveis, estantes, plantas, quadros, gente, carros, bichos, ceu com vida, agua mexendo) e objetos com pecas e textura.
+- `teste3d/decor.py` entra sozinho: `set_explica` vira sala de ciencia redonda (estantes cheias, janelas para o espaco, lousas, mesas de laboratorio, telescopio, fossil, foguete, mobile de planetas girando); `set_espaco` ganha nebulosas, galaxias, estrelas coloridas, asteroides e cometa. Interiores/ruas/praias/campos: encher com P3 (props3d) e pecas do decor.py no arquivo do episodio.
+- Conferir nos stills: se o fundo do plano estiver vazio, enriquecer antes do render.
+
 ## REGRA MESTRA (ordem do Gibson, 19/11) — vale acima de todas as outras
 1. **Nunca informe um problema ao Gibson sem antes já ter resolvido.** Achou o defeito: corrige, confere (teste, quadro, folha de contato) e só então conta o que estava errado e como ficou.
 2. **Todo erro encontrado é PRIORIDADE MÁXIMA:** para o que estiver fazendo, resolve primeiro, depois informa as falhas (já corrigidas) no relatório.
@@ -86,38 +91,12 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 
 **Branch:** claude/bold-sagan-dskrsj
 
-**Recent commits:**
-- 3618e6d9a E SE 3D: motor generico (ese_lib) + episodios Lua e Pulo, render/mix/post genericos, vozes neurais dos 10
-- cc0f34cf9 palito3D: envelope de altura na corrida, close do cadinho sem o menino, cena 36 mira o heroi
-- 91ac1fcf2 palito3D: corrida sem afundar a cada passo (altura suave + fase de voo), perna nao abre demais, depuradores de trajetoria
-- 474a1940a palito3D: close do cadinho sem pernas cortadas, cena 36 de lado sem nuca na tela
-- 0f0028358 palito3D: passada presa ao chao em toda corrida (sem moonwalk), fala sem tremor, maos/sapatos pretos maiores, caras felizes de esforco, medidor de tremor
-
-**In-progress files (659):**
-- ferramenta-shorts/stories/ese_holanda/script_one.txt
-- ferramenta-shorts/stories/ese_humanos/script_one.txt
-- ferramenta-shorts/stories/ese_internet/script_one.txt
-- ferramenta-shorts/stories/ese_pulo/script_one.txt
-- ferramenta-shorts/stories/ese_sono/script_one.txt
-- ferramenta-shorts/teste3d/ese_lib.py
-- ferramenta-shorts/stories/ese_buraco/script_one.txt
-- ferramenta-shorts/stories/ese_buraco/voice.mp3
-- ferramenta-shorts/stories/ese_buraco/work/phrases.json
-- ferramenta-shorts/stories/ese_buraco/work/words.json
-- ferramenta-shorts/stories/ese_dinheiro/script_one.txt
-- ferramenta-shorts/stories/ese_dinheiro/voice.mp3
-- ferramenta-shorts/stories/ese_dinheiro/work/phrases.json
-- ferramenta-shorts/stories/ese_dinheiro/work/words.json
-- ferramenta-shorts/stories/ese_holanda/voice.mp3
-- ferramenta-shorts/stories/ese_holanda/work/phrases.json
-- [truncated — 643 more files]
-
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-10 23:43:56 UTC
+**Hook generated:** 2026-12-11 10:57:15 UTC
 <!-- post-compact-recovery-end -->
 
 ## PASTA DE ENTREGA SEM MISTURA (ordem do Gibson 24/11)

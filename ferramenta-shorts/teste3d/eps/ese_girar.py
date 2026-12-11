@@ -508,8 +508,8 @@ def lab(txt, pos, size, col, f0, f1, rz=None):
 # =============================================================== CENAS
 # b0 "Agora mesmo, voce esta' voando a mais de mil e quinhentos km/h."  Terra girando no espaco
 b = 0; a0, a1 = F[b]; fmil = WT('mil', b)
-E.cam(b, (TC[0] + 1.2, TC[1] - 7.5, TC[2] + 0.8), TC, (TC[0] + 0.4, TC[1] - 6.0, TC[2] + 0.5), TC, 26, 26, arc=False)
-lab('1.500 KM/H', (TC[0], TC[1] - 2.0, TC[2] + 2.3), 0.55, '#ffd23a', fmil, a1)
+E.cam(b, (TC[0] + 1.0, TC[1] - 8.2, TC[2] + 0.8), TC, (TC[0] + 0.4, TC[1] - 7.4, TC[2] + 0.6), TC, 26, 26, arc=False)
+lab('1.500 KM/H', (TC[0] + 0.5, TC[1] - 2.0, TC[2] + 1.45), 0.27, '#ffd23a', fmil, a1)
 E.sfx += [(a0 + 2, 'whoosh_low'), (fmil, 'chaching')]; E.events.append(fmil)
 
 # b1 "E nem sente."  praia: os dois tranquilos tomando agua de coco
@@ -585,9 +585,13 @@ E.sfx += [(feq, 'pop'), (f16, 'chaching')]
 
 # b10 "Mais rapido que o som. Como passageiro sem cinto num carro que bateu num muro."
 b = 10; a0, a1 = F[b]
-E.cam(b, (C0[0] - 1.5, C0[1] - 8.5, 2.6), (C0[0] - 1.0, C0[1], 1.0), (C0[0] + 1.5, C0[1] - 7.5, 2.4), (C0[0] + 2.8, C0[1], 1.1), 24, 24, arc=False)
-lab('MAIS RÁPIDO QUE O SOM', (C0[0] - 1.0, C0[1] + 0.5, 3.4), 0.34, '#ffd23a', FSOM - 4, FMURO - 2)
-lab('SEM CINTO', (C0[0] + 2.8, C0[1] + 0.5, 3.4), 0.42, '#ff5a3a', FMURO, a1)
+E.cam(b, (C0[0] - 5.0, C0[1] - 10.5, 2.0), (C0[0] - 5.0, C0[1], 1.5), (C0[0] + 2.6, C0[1] - 10.5, 2.2), (C0[0] + 3.0, C0[1], 1.6), 24, 24, arc=False)
+for txt, zz, ff in (('MAIS RÁPIDO', 2.9, FSOM - 4), ('QUE O SOM', 2.5, FSOM - 2)):
+    lab(txt, (C0[0] - 6.0, C0[1] + 0.3, zz), 0.3, '#ffd23a', ff, FMURO - 2)
+    for o in E._last_label:
+        x0 = o.location.x
+        key(o, 'location', 0, [(0, x0), (FSOM + 6, x0), (FMURO, x0 + 8.0)])
+lab('SEM CINTO', (C0[0] + 3.0, C0[1] + 0.5, 3.0), 0.45, '#ff5a3a', FMURO, a1)
 fx.shockwave(FSOM, (C0[0] - 6.0, C0[1], 1.0), R=2.2)
 E.shake.append((FMURO, 10, 0.07))
 E.sfx += [(FSOM, 'boom'), (FMURO, 'impact'), (FMURO + 2, 'glass')]; E.events.append(FMURO)
@@ -609,9 +613,9 @@ E.sfx += [(FQUA, 'pop')]
 
 # b13 "Esse seria quatro vezes mais forte, varrendo o planeta inteiro."  barra do giro: 4x
 b = 13; a0, a1 = F[b]
-E.cam(b, (D0[0] + 0.3, D0[1] - 9.5, 4.2), (D0[0] + 0.3, D0[1], 3.9), (D0[0] + 0.3, D0[1] - 10.5, 4.6), (D0[0] + 0.3, D0[1], 4.2), 24, 24, arc=False)
-lab('1.670 KM/H', (D0[0] + 1.1, D0[1] - 0.6, 8.6), 0.36, '#ff5a3a', FQ4 + 18, a1)
-lab('4X', (D0[0] + 1.1, D0[1] - 0.6, 4.4), 0.7, '#ffffff', FQ4 + 6, a1)
+E.cam(b, (D0[0] + 0.2, D0[1] - 8.6, 2.8), (D0[0] + 0.2, D0[1], 2.6), (D0[0] + 0.2, D0[1] - 9.4, 3.0), (D0[0] + 0.2, D0[1], 2.8), 24, 24, arc=False)
+lab('1.670 KM/H', (D0[0] + 1.1, D0[1] - 0.6, 4.6), 0.3, '#ff5a3a', FQ4 + 18, a1)
+lab('4X', (D0[0] + 1.1, D0[1] - 0.6, 2.2), 0.6, '#ffffff', FQ4 + 6, a1)
 E.sfx += [(FQ4, 'whoosh_mid'), (FQ4 + 18, 'boom_reveal')]; E.events.append(FQ4 + 18)
 
 # b14 "E o oceano?"  os dois olham o mar
@@ -646,33 +650,33 @@ E.sfx += [(a0 + 2, 'whoosh_low'), (fdev, 'ding')]
 
 # b18 "Ninguem voaria. Mas o planeta mudaria de forma."
 b = 18; a0, a1 = F[b]; fni = WT('ninguém', b)
-E.cam(b, (GF[0] + 0.4, GF[1] - 5.2, GF[2] + 0.6), GF, (GF[0] + 0.1, GF[1] - 4.6, GF[2] + 0.5), GF, 26, 26, arc=False)
+E.cam(b, (GF[0] + 0.4, GF[1] - 8.3, GF[2] + 0.6), GF, (GF[0] + 0.1, GF[1] - 7.4, GF[2] + 0.5), GF, 26, 26, arc=False)
 lab('NINGUÉM VOA', (GF[0], GF[1] - 1.2, GF[2] + 1.9), 0.24, '#ffffff', fni, F18m)
 lab('FORMA', (GF[0], GF[1] - 1.2, GF[2] + 1.9), 0.34, '#ffd23a', F18m, a1)
 E.sfx += [(F18m, 'pop')]
 
 # b19 "Hoje a Terra e' um pouco achatada, gorda no meio."
 b = 19; a0, a1 = F[b]; fgo = WT('gorda', b)
-E.cam(b, (GF[0], GF[1] - 5.0, GF[2] + 0.3), GF, (GF[0], GF[1] - 4.6, GF[2] + 0.3), GF, 26, 26, arc=False)
+E.cam(b, (GF[0], GF[1] - 8.0, GF[2] + 0.3), GF, (GF[0], GF[1] - 7.4, GF[2] + 0.3), GF, 26, 26, arc=False)
 lab('GORDA NO MEIO', (GF[0], GF[1] - 1.2, GF[2] + 1.75), 0.26, '#ffd23a', fgo, a1)
 lab('(EXAGERADO)', (GF[0], GF[1] - 1.2, GF[2] - 1.65), 0.16, '#ffffff', a0 + 6, a1)
 E.sfx += [(a0 + 4, 'whoosh_mid'), (fgo, 'pop')]
 
 # b20 "Por causa do giro, o Equador fica uns vinte e um km mais longe do centro."
 b = 20; a0, a1 = F[b]
-E.cam(b, (GF[0] + 0.4, GF[1] - 4.8, GF[2] + 0.2), (GF[0] + 0.4, GF[1], GF[2] + 0.2), (GF[0] + 0.3, GF[1] - 4.4, GF[2] + 0.2), (GF[0] + 0.3, GF[1], GF[2] + 0.2), 26, 26, arc=False)
-lab('+21 KM', (GF[0] + 0.9, GF[1] - 1.3, GF[2] + 0.25), 0.3, '#ffd23a', F20k, a1)
+E.cam(b, (GF[0] + 0.4, GF[1] - 7.7, GF[2] + 0.2), (GF[0] + 0.4, GF[1], GF[2] + 0.2), (GF[0] + 0.3, GF[1] - 7.0, GF[2] + 0.2), (GF[0] + 0.3, GF[1], GF[2] + 0.2), 26, 26, arc=False)
+lab('+21 KM', (GF[0], GF[1] - 2.0, GF[2] + 1.5), 0.3, '#ffd23a', F20k, a1)
 E.sfx += [(F20a + 2, 'whoosh_mid'), (F20k, 'chaching')]
 
 # b21 "Sem giro, essa barriga some."
 b = 21; a0, a1 = F[b]
-E.cam(b, (GF[0], GF[1] - 5.0, GF[2] + 0.3), GF, (GF[0], GF[1] - 4.7, GF[2] + 0.3), GF, 26, 26, arc=False)
+E.cam(b, (GF[0], GF[1] - 8.0, GF[2] + 0.3), GF, (GF[0], GF[1] - 7.5, GF[2] + 0.3), GF, 26, 26, arc=False)
 lab('SOME', (GF[0], GF[1] - 1.2, GF[2] + 1.75), 0.3, '#7fc8ff', F21s, a1)
 E.sfx += [(F21s, 'swish')]
 
 # b22 "E a agua desce para onde a gravidade puxa mais: os polos."
 b = 22; a0, a1 = F[b]
-E.cam(b, (GF[0] + 0.5, GF[1] - 5.2, GF[2] + 0.8), GF, (GF[0] + 0.2, GF[1] - 4.8, GF[2] + 0.6), GF, 26, 26, arc=False)
+E.cam(b, (GF[0] + 0.5, GF[1] - 8.3, GF[2] + 0.8), GF, (GF[0] + 0.2, GF[1] - 7.7, GF[2] + 0.6), GF, 26, 26, arc=False)
 lab('POLOS', (GF[0], GF[1] - 1.2, GF[2] + 1.9), 0.3, '#5fb6ff', FPOL, a1)
 E.sfx += [(F22a + 2, 'splash'), (FPOL, 'pop')]
 
@@ -684,14 +688,14 @@ E.sfx += [(a0 + 2, 'ding'), (fco, 'pop')]
 
 # b24 "Dois oceanos enormes, um em cada polo."
 b = 24; a0, a1 = F[b]; foc = WT('oceanos', b)
-E.cam(b, (GH[0] + 0.3, GH[1] - 5.6, GH[2] + 0.4), GH, (GH[0] + 0.1, GH[1] - 5.0, GH[2] + 0.3), GH, 26, 26, arc=False)
+E.cam(b, (GH[0] + 0.3, GH[1] - 9.0, GH[2] + 0.4), GH, (GH[0] + 0.1, GH[1] - 8.0, GH[2] + 0.3), GH, 26, 26, arc=False)
 lab('OCEANO', (GH[0], GH[1] - 1.4, GH[2] + 1.6), 0.24, '#7fc8ff', foc, a1)
 lab('OCEANO', (GH[0], GH[1] - 1.4, GH[2] - 1.75), 0.24, '#7fc8ff', foc + 6, a1)
 E.sfx += [(foc, 'pop'), (foc + 6, 'pop')]
 
 # b25 "E no meio, um continente gigante dando a volta no planeta."
 b = 25; a0, a1 = F[b]; fct = WT('continente', b)
-E.cam(b, (GH[0] - 1.6, GH[1] - 4.8, GH[2] + 0.2), GH, (GH[0] + 1.6, GH[1] - 4.8, GH[2] + 0.2), GH, 26, 26, arc=False)
+E.cam(b, (GH[0] - 1.6, GH[1] - 7.7, GH[2] + 0.2), GH, (GH[0] + 1.6, GH[1] - 7.7, GH[2] + 0.2), GH, 26, 26, arc=False)
 lab('SUPERCONTINENTE', (GH[0], GH[1] - 1.5, GH[2] + 1.65), 0.22, '#ffd23a', fct, a1, rz=0.0)
 E.sfx += [(fct, 'boom_reveal')]; E.events.append(fct)
 
@@ -713,8 +717,8 @@ E.sfx += [(a0 + 3, 'ooh')]
 
 # b28 "Sem girar, um dia dura um ano inteiro."  Terra sem girar em volta do Sol: o alfinete vai do dia para a noite
 b = 28; a0, a1 = F[b]; fano = WT('ano', b)
-E.cam(b, (SC2[0], SC2[1] - 14.0, SC2[2] + 13.0), SC2, (SC2[0], SC2[1] - 13.0, SC2[2] + 12.0), SC2, 24, 24, arc=False)
-lab('1 DIA = 1 ANO', (SC2[0], SC2[1] - 4.0, SC2[2] + 3.6), 0.9, '#ffd23a', fano, a1, rz=0.0)
+E.cam(b, (SC2[0], SC2[1] - 21.0, SC2[2] + 19.0), SC2, (SC2[0], SC2[1] - 19.5, SC2[2] + 17.5), SC2, 24, 24, arc=False)
+lab('1 DIA = 1 ANO', (SC2[0], SC2[1] - 2.0, SC2[2] + 9.0), 1.2, '#ffd23a', fano, a1, rz=0.0)
 E.sfx += [(a0 + 3, 'whoosh_low'), (fano, 'chaching')]; E.events.append(fano)
 
 # b29 "Seis meses de Sol sem parar."  terra seca, Sol forte, os dois cansados
@@ -736,13 +740,13 @@ E.sfx += [(fse, 'pop')]
 
 # b31 "O lado do dia esquenta como um forno."
 b = 31; a0, a1 = F[b]
-E.cam(b, (GI[0] + 0.8, GI[1] - 5.0, GI[2] + 0.4), (GI[0] + 0.5, GI[1], GI[2]), (GI[0] + 0.6, GI[1] - 4.6, GI[2] + 0.3), (GI[0] + 0.5, GI[1], GI[2]), 26, 26, arc=False)
+E.cam(b, (GI[0] + 0.8, GI[1] - 8.0, GI[2] + 0.4), (GI[0] + 0.5, GI[1], GI[2]), (GI[0] + 0.6, GI[1] - 7.4, GI[2] + 0.3), (GI[0] + 0.5, GI[1], GI[2]), 26, 26, arc=False)
 lab('FORNO', (GI[0] + 0.8, GI[1] - 1.3, GI[2] + 1.65), 0.32, '#ff5a3a', FFOR, F[32][1])
 E.sfx += [(FFOR, 'whoosh_mid')]
 
 # b32 "O lado da noite congela."
 b = 32; a0, a1 = F[b]
-E.cam(b, (GI[0] - 0.2, GI[1] - 5.2, GI[2] + 0.4), (GI[0] - 0.2, GI[1], GI[2]), (GI[0] - 0.4, GI[1] - 4.8, GI[2] + 0.3), (GI[0] - 0.3, GI[1], GI[2]), 26, 26, arc=False)
+E.cam(b, (GI[0] - 0.2, GI[1] - 8.3, GI[2] + 0.4), (GI[0] - 0.2, GI[1], GI[2]), (GI[0] - 0.4, GI[1] - 7.7, GI[2] + 0.3), (GI[0] - 0.3, GI[1], GI[2]), 26, 26, arc=False)
 lab('GELO', (GI[0] - 0.9, GI[1] - 1.3, GI[2] - 1.55), 0.32, '#e8f6ff', FCON, a1)
 E.sfx += [(FCON, 'glass')]
 
@@ -757,21 +761,21 @@ E.sfx += [(fpo, 'ding'), (fmo, 'laugh')]
 # b34 "E sem giro, os furacoes perdem o redemoinho que faz eles girarem."
 b = 34; a0, a1 = F[b]; ffu = WT('furacões', b)
 FURW_pos = Vector(TC) + Vector((0.0, -1.0, 0.25)).normalized() * RT
-E.cam(b, tuple(FURW_pos + Vector((0.6, -3.4, 1.2))), tuple(FURW_pos), tuple(FURW_pos + Vector((0.3, -3.0, 1.0))), tuple(FURW_pos), 26, 26, arc=False)
-lab('FURACÃO', tuple(FURW_pos + Vector((0.0, -0.8, 1.35))), 0.26, '#ffffff', ffu, FPER)
-lab('SEM GIRO', tuple(FURW_pos + Vector((0.0, -0.8, 1.35))), 0.26, '#ff5a3a', FPER, a1)
+E.cam(b, tuple(FURW_pos + Vector((0.9, -5.6, 1.6))), tuple(FURW_pos), tuple(FURW_pos + Vector((0.5, -5.0, 1.4))), tuple(FURW_pos), 26, 26, arc=False)
+lab('FURACÃO', tuple(FURW_pos + Vector((0.0, -0.8, 1.2))), 0.24, '#ffffff', ffu, FPER)
+lab('SEM GIRO', tuple(FURW_pos + Vector((0.0, -0.8, 1.2))), 0.24, '#ff5a3a', FPER, a1)
 E.sfx += [(ffu, 'whoosh_mid'), (FPER, 'swish')]
 
 # b35 "Tem mais: o campo magnetico que protege a gente pode enfraquecer."
 b = 35; a0, a1 = F[b]; fca = WT('campo', b)
 E.cam(b, (TC[0] + 0.8, TC[1] - 11.0, TC[2] + 1.2), TC, (TC[0] + 0.3, TC[1] - 10.0, TC[2] + 1.0), TC, 24, 24, arc=False)
-lab('CAMPO MAGNÉTICO', (TC[0], TC[1] - 3.0, TC[2] + 3.6), 0.46, '#7fe0ff', fca, a1)
+lab('CAMPO MAGNÉTICO', (TC[0], TC[1] - 3.0, TC[2] + 3.4), 0.3, '#7fe0ff', fca, a1)
 E.sfx += [(fca, 'whoosh_mid'), (FENF, 'swish')]
 
 # b36 "Ele nasce do ferro derretido girando la' no nucleo."
 b = 36; a0, a1 = F[b]; fnu = WT('núcleo', b); ffe = WT('ferro', b)
-E.cam(b, (GJ[0] - 2.8, GJ[1] - 4.2, GJ[2] + 0.8), GJ, (GJ[0] - 2.4, GJ[1] - 3.6, GJ[2] + 0.6), GJ, 26, 26, arc=False)
-lab('FERRO DERRETIDO', (GJ[0] - 0.5, GJ[1] - 0.8, GJ[2] + 1.7), 0.22, '#ffb03a', ffe, a1, rz=math.atan2(2.8, 4.2) * -1)
+E.cam(b, (GJ[0] - 3.9, GJ[1] - 5.9, GJ[2] + 1.0), GJ, (GJ[0] - 3.4, GJ[1] - 5.0, GJ[2] + 0.8), GJ, 26, 26, arc=False)
+lab('FERRO DERRETIDO', (GJ[0] - 0.5, GJ[1] - 0.8, GJ[2] + 1.6), 0.21, '#ffb03a', ffe, a1, rz=math.atan2(2.8, 4.2) * -1)
 lab('NÚCLEO', (GJ[0] - 0.5, GJ[1] - 0.8, GJ[2] - 1.6), 0.24, '#ffffff', fnu, a1, rz=math.atan2(2.8, 4.2) * -1)
 E.sfx += [(ffe, 'pop'), (fnu, 'pop')]
 
@@ -785,9 +789,9 @@ E.sfx += [(ffr, 'boom_reveal'), (fve, 'pop')]; E.events.append(ffr)
 # b38 "A Lua puxa os oceanos, e esse atrito das mares vai segurando o planeta, pouquinho por pouquinho."
 b = 38; a0, a1 = F[b]; flu = WT('lua', b); fma = WT('marés', b)
 MID38 = (TC[0] + 3.0, TC[1] + 1.0, TC[2] + 0.3)
-E.cam(b, (MID38[0], MID38[1] - 11.0, MID38[2] + 2.5), MID38, (MID38[0] - 0.5, MID38[1] - 10.0, MID38[2] + 2.0), MID38, 24, 24, arc=False)
-lab('LUA', (TC[0] + 6.2, TC[1] + 1.2, TC[2] + 1.6), 0.4, '#ffffff', flu, a1)
-lab('MARÉS', (TC[0] - 0.2, TC[1] - 2.2, TC[2] + 2.7), 0.45, '#5fb6ff', fma, a1)
+E.cam(b, (MID38[0], MID38[1] - 19.0, MID38[2] + 3.5), MID38, (MID38[0] - 0.5, MID38[1] - 18.0, MID38[2] + 3.0), MID38, 24, 24, arc=False)
+lab('LUA', (TC[0] + 6.2, TC[1] + 1.2, TC[2] + 1.8), 0.85, '#ffffff', flu, a1)
+lab('MARÉS', (TC[0] - 0.2, TC[1] - 2.2, TC[2] + 3.0), 0.85, '#5fb6ff', fma, a1)
 E.sfx += [(flu, 'pop'), (fma, 'splash')]
 
 # b39 "No tempo dos dinossauros, o dia tinha meia hora a menos."
@@ -806,12 +810,12 @@ E.sfx += [(fbi, 'whoosh_mid'), (fde, 'chaching')]
 # b41 "E tem um planeta que quase nao gira: Venus."
 b = 41; a0, a1 = F[b]; fve41 = WT('vênus', b)
 E.cam(b, (VC[0] + 1.5, VC[1] - 9.0, VC[2] + 1.0), VC, (VC[0] + 0.5, VC[1] - 7.5, VC[2] + 0.6), VC, 26, 26, arc=False)
-lab('VÊNUS', (VC[0], VC[1] - 2.2, VC[2] + 2.6), 0.6, '#ffd23a', fve41, a1)
+lab('VÊNUS', (VC[0], VC[1] - 2.2, VC[2] + 1.85), 0.5, '#ffd23a', fve41, a1)
 E.sfx += [(a0 + 2, 'whoosh_low'), (fve41, 'boom_reveal')]; E.events.append(fve41)
 
 # b42 "La', uma volta completa demora mais que um ano inteiro."
 b = 42; a0, a1 = F[b]; fvo = WT('volta', b)
-E.cam(b, (VC[0] - 7.0, VC[1] - 20.0, VC[2] + 14.0), (VC[0] - 7.0, VC[1], VC[2]), (VC[0] - 7.0, VC[1] - 21.0, VC[2] + 15.0), (VC[0] - 7.0, VC[1], VC[2]), 24, 24, arc=False)
+E.cam(b, (VC[0] - 7.0, VC[1] - 27.0, VC[2] + 19.0), (VC[0] - 7.0, VC[1], VC[2]), (VC[0] - 7.0, VC[1] - 28.5, VC[2] + 20.0), (VC[0] - 7.0, VC[1], VC[2]), 24, 24, arc=False)
 lab('1 VOLTA > 1 ANO', (VC[0] - 7.0, VC[1] - 3.0, VC[2] + 4.5), 1.1, '#ffd23a', fvo, a1, rz=0.0)
 E.sfx += [(fvo, 'chaching')]
 
@@ -824,7 +828,7 @@ E.sfx += [(a0 + 2, 'laugh')]
 
 # b44 "Nada conhecido consegue parar a Terra de uma vez."
 b = 44; a0, a1 = F[b]; fna = WT('nada', b)
-E.cam(b, (TC[0] + 1.4, TC[1] - 7.0, TC[2] + 0.8), TC, (TC[0] + 0.4, TC[1] - 6.0, TC[2] + 0.6), TC, 26, 26, arc=False)
+E.cam(b, (TC[0] + 1.6, TC[1] - 10.5, TC[2] + 0.9), TC, (TC[0] + 0.5, TC[1] - 9.4, TC[2] + 0.7), TC, 26, 26, arc=False)
 lab('NADA PARA A TERRA', (TC[0], TC[1] - 2.0, TC[2] + 2.3), 0.36, '#7fe0ff', fna, a1)
 E.sfx += [(fna, 'pop')]
 
@@ -840,7 +844,7 @@ E.sfx += [(fna2, 'ding')]
 b = 46; a0, a1 = F[b]; fco46 = WT('correr', b)
 E.S(VT, b, 'arms_open', KA(PD), expr='happy', face='cam', off=10)
 E.S(AM, b, 'cheer', KB(PD), expr='happy', face='cam')
-E.cam(b, PD.p(0.0, -3.4, 1.2), PD.p(0.0, 1.3, 1.1), PD.p(-1.5, -9.0, 5.0), PD.p(-2.0, 30.0, 12.0), 26, 24, arc=False)
+E.cam(b, PD.p(0.0, -3.4, 1.2), PD.p(0.0, 1.3, 1.1), PD.p(-0.6, -6.8, 2.0), PD.p(-0.3, 4.0, 2.4), 26, 24, arc=False)
 lab('?', PD.p(0.0, 1.3, 2.6), 0.6, '#ffd23a', fco46, a1)
 E.sfx += [(fco46, 'pop')]
 
