@@ -1,0 +1,200 @@
+{
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+20%",
+ "serie": "E Se",
+ "ep": 3,
+ "title": "E Se o Sol Apagasse?",
+ "titulo_base": "E Se o Sol Apagasse?",
+ "set": "park",
+ "light": "day",
+ "mood": "playful",
+ "heroi": "kit/sun",
+ "outfits": {
+  "PRO": {
+   "profissao": "cientista",
+   "hair": "#5a3a22",
+   "glasses": true
+  },
+  "POV": {
+   "jacket": "#3f6fb5",
+   "pants": "#4a3a2a",
+   "boots": "#1b1b1f",
+   "hats": [
+    "cap",
+    "hair",
+    "beret",
+    "straw"
+   ]
+  },
+  "PES": {
+   "profissao": "pescador"
+  }
+ },
+ "fontes": [
+  "https://science.nasa.gov/sun/facts/",
+  "https://www.livescience.com/what-if-sun-disappeared",
+  "https://www.nasa.gov/missions/roman-space-telescope/nasas-roman-to-search-for-rogue-planets/",
+  "https://oceanexplorer.noaa.gov/facts/hydrothermal-vents.html",
+  "https://nea.is/geothermal/"
+ ],
+ "beats": [
+  {
+   "say": "Hoje, ao meio-dia, o Sol apaga."
+  },
+  {
+   "say": "E durante oito minutos, ninguém na Terra percebe."
+  },
+  {
+   "say": "Você está num piquenique no parque com a Bia."
+  },
+  {
+   "say": "Céu azul, sorvete na mão, uma pipa lá no alto."
+  },
+  {
+   "say": "Só que a luz que bate no seu rosto saiu do Sol oito minutos atrás."
+  },
+  {
+   "say": "Ela ainda está viajando. Então o dia continua lindo."
+  },
+  {
+   "say": "Até que, ao meio-dia e oito, tudo some de uma vez."
+  },
+  {
+   "say": "Não é um pôr do sol. É como apagar um interruptor."
+  },
+  {
+   "say": "O céu fica preto, e aparecem estrelas em pleno meio-dia."
+  },
+  {
+   "say": "Quase ao mesmo tempo, a Lua também apaga."
+  },
+  {
+   "say": "Ela nunca teve luz própria. Só refletia o Sol."
+  },
+  {
+   "say": "E tem uma coisa mais estranha ainda."
+  },
+  {
+   "say": "A Terra continua girando em volta de um Sol que não existe mais."
+  },
+  {
+   "say": "Porque a gravidade também leva oito minutos para chegar."
+  },
+  {
+   "say": "Quando ela acaba, a Terra sai em linha reta, para o escuro."
+  },
+  {
+   "say": "Agora começa o frio."
+  },
+  {
+   "say": "No primeiro dia, o chão ainda devolve o calor que guardou."
+  },
+  {
+   "say": "Em uma semana, a média do planeta cai abaixo de zero."
+  },
+  {
+   "say": "Em um ano, chega perto de setenta graus negativos."
+  },
+  {
+   "say": "As plantas param de fazer fotossíntese na mesma hora."
+  },
+  {
+   "say": "A grama e as plantas pequenas morrem em poucas semanas."
+  },
+  {
+   "say": "Mas as árvores grandes podem aguentar anos, até décadas, gastando o açúcar que guardaram."
+  },
+  {
+   "say": "Os lagos congelam primeiro. Depois, a superfície do mar."
+  },
+  {
+   "say": "E é aí que vem uma surpresa."
+  },
+  {
+   "say": "O gelo vira um cobertor."
+  },
+  {
+   "say": "Embaixo dele, o oceano continua líquido por muito, muito tempo."
+  },
+  {
+   "say": "Lá no fundo, perto das fontes quentes, existe vida que nunca viu o Sol."
+  },
+  {
+   "say": "Bactérias, camarões e vermes que vivem de química, não de luz."
+  },
+  {
+   "say": "Para eles, o fim do mundo passaria quase sem ninguém notar."
+  },
+  {
+   "say": "E as pessoas?"
+  },
+  {
+   "say": "A Bia pergunta: dá para morar perto de um vulcão?"
+  },
+  {
+   "say": "Dá. Na Islândia, quase todas as casas são aquecidas com o calor que vem de dentro da Terra."
+  },
+  {
+   "say": "Com esse calor, energia nuclear e estufas com luz artificial, um grupo pequeno poderia resistir."
+  },
+  {
+   "say": "Mas o céu nunca mais ficaria azul."
+  },
+  {
+   "say": "A Terra viraria um planeta errante, vagando sem estrela."
+  },
+  {
+   "say": "E aqui vem a parte que quase ninguém sabe."
+  },
+  {
+   "say": "Isso já existe."
+  },
+  {
+   "say": "Os astrônomos já encontraram planetas sozinhos, vagando no escuro entre as estrelas."
+  },
+  {
+   "say": "Pode haver bilhões deles só na nossa galáxia."
+  },
+  {
+   "say": "E o nosso Sol? Ele não vai apagar assim, de repente."
+  },
+  {
+   "say": "Daqui a uns cinco bilhões de anos, ele vai inchar e virar uma gigante vermelha."
+  },
+  {
+   "say": "Até lá, ele nasce todo dia, e quase ninguém olha para ele."
+  },
+  {
+   "say": "Então, da próxima vez que sentir o sol no rosto, lembra: essa luz saiu de lá oito minutos atrás."
+  },
+  {
+   "say": "E se o Sol apagasse agora, qual seria a última coisa que você ia querer ver?"
+  }
+ ],
+ "visual": {
+  "local": "parque da cidade ao meio-dia; espaco; fundo do mar; Islandia",
+  "quando": "hoje ao meio-dia (hipotese)",
+  "participantes": [
+   "criancas no piquenique"
+  ],
+  "roupas": {
+   "POV": "roupa comum de hoje"
+  },
+  "cenario": "parque com grama, arvores, lago, pipa; depois noite e gelo",
+  "objetos": [
+   "Sol",
+   "Terra",
+   "arvores",
+   "fonte hidrotermal",
+   "estufa"
+  ],
+  "fontes_visuais": [
+   "https://en.wikipedia.org/wiki/Sun",
+   "https://en.wikipedia.org/wiki/Hydrothermal_vent",
+   "https://en.wikipedia.org/wiki/Rogue_planet"
+  ]
+ },
+ "gancho_cumprido": "Gancho: o Sol apaga e ninguem percebe por 8 minutos. Pagamento: escuro, orbita reta, frio, gelo que protege o mar, vida no fundo, planetas errantes reais e o Sol que so vira gigante vermelha em 5 bilhoes de anos.",
+ "loop_frase_ok": true,
+ "formato": "longo_9x16_150s"
+}

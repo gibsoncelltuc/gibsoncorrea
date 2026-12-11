@@ -43,13 +43,20 @@ for f, nm in evs:
     a = cache[nm] / (np.abs(cache[nm]).max() + 1e-9); s0 = max(0, S(f) - (int(0.12 * SR) if 'whoosh' in nm or nm == 'swish' else 0))
     n = min(len(a), N - s0); sfx[s0:s0 + n] += a[:n] * g
 tr = {k: load(f'musica_lib/{k}.mp3') for k in ('emocao', 'competicao')}
+def loop(a, n, xf=int(2.0 * SR)):
+    """repete a trilha ate' n amostras, com fusao de 2 s entre as voltas (video longo > trilha)"""
+    if len(a) >= n: return a[:n]
+    o = a.copy(); body = a[int(4 * SR):]   # nas voltas seguintes pula a introducao
+    while len(o) < n:
+        r = np.linspace(0, 1, xf, dtype=np.float32); o[-xf:] = o[-xf:] * (1 - r) + body[:xf] * r; o = np.concatenate([o, body[xf:]])
+    return o[:n]
 music = np.zeros(N, np.float32)
 if TRK == 'ambos':
-    half = S(EV['cuts'][len(EV['cuts']) // 2]); a = tr['competicao'][int(6.5 * SR):]; b = tr['emocao'][int(20 * SR):]
+    half = S(EV['cuts'][len(EV['cuts']) // 2]); a = loop(tr['competicao'][int(6.5 * SR):], half); b = loop(tr['emocao'][int(20 * SR):], N - half)
     music[:half] = a[:half] / grms(a); m2 = b[: N - half] / grms(b); music[half:half + len(m2)] += m2
     xf = int(0.5 * SR); music[half - xf:half] *= np.linspace(1, 0.3, xf)
 else:
-    t = tr[TRK][int((6.5 if TRK == 'competicao' else 4.0) * SR):]; music[:min(N, len(t))] = t[:N] / grms(t)
+    t = loop(tr[TRK][int((6.5 if TRK == 'competicao' else 4.0) * SR):], N); music[:min(N, len(t))] = t[:N] / grms(t)
 fo = int(1.2 * SR); music[-fo:] *= np.linspace(1, 0, fo); music[:int(0.3 * SR)] *= np.linspace(0, 1, int(0.3 * SR))
 vr = grms(voice); ve = env(voice, 30, 350); ve = np.clip(ve / (np.percentile(ve[ve > 0.01], 90) + 1e-9), 0, 1)
 m = music * (vr * 0.4) * (1 - 0.55 * ve)

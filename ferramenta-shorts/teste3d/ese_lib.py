@@ -167,6 +167,14 @@ class Ep:
             make('torus:0.12', (hx, hy - 0.05, hz + 0.02), (0.04, 0.04, 0.04), rot=(math.pi / 2, 0, 0), mat=toon('lantm', '#3a3a44', shade=0.6), parent=w, segs=10)
         elif kind == 'turtle':
             o = turtle((hx, hy - 0.09, hz - 0.02), s=0.5, parent=w)
+        elif kind == 'icecream':
+            o = make('cone', (hx, hy - 0.05, hz + 0.06), (0.04, 0.04, 0.09), rot=(math.pi, 0, 0), mat=toon('cone_ice', '#d9a25a', shade=0.6, tex='wood'), ol=0.006, parent=w, segs=12)
+            make('sphere', (hx, hy - 0.05, hz + 0.17), (0.05, 0.05, 0.045), mat=toon('icecr', col or '#f7a8c4', shade=0.7), ol=0.006, parent=w, segs=12)
+            make('sphere', (hx, hy - 0.05, hz + 0.23), (0.04, 0.04, 0.035), mat=toon('icecr2', '#fff3dc', shade=0.75), ol=0.006, parent=w, segs=10)
+        elif kind == 'flashlight':
+            o = make('cylcap', (hx, hy - 0.09, hz + 0.0), (0.025, 0.025, 0.09), rot=(math.pi / 2, 0, 0), mat=toon('flsh', col or '#2a2f3a', shade=0.6), ol=0.006, parent=w, segs=10)
+            make('cylcap', (hx, hy - 0.185, hz + 0.0), (0.034, 0.034, 0.012), rot=(math.pi / 2, 0, 0), mat=toon('flens', '#fff6d0', flat=True, emit=2.6), parent=w, segs=12)
+            bm = make('cone', (hx, hy - 0.85, hz + 0.0), (0.32, 0.32, 0.65), rot=(-math.pi / 2, 0, 0), mat=toon('fbeam', '#fff1b0', shade=1.0, emit=1.2, flat=True, alpha=True), parent=w, segs=16)
         else: raise KeyError(kind)
         return w
 
