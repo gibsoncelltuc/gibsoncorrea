@@ -1,0 +1,180 @@
+{
+ "duration": 27.312,
+ "frames30": 819,
+ "source": "silence-align (cost 0.35)",
+ "segments": [
+  [
+   0.0,
+   2.0315
+  ],
+  [
+   2.40758,
+   3.21142
+  ],
+  [
+   3.37688,
+   4.43829
+  ],
+  [
+   4.81554,
+   5.533
+  ],
+  [
+   5.72683,
+   7.12142
+  ],
+  [
+   7.49642,
+   8.57475
+  ],
+  [
+   8.80725,
+   9.78242
+  ],
+  [
+   10.1619,
+   12.202
+  ],
+  [
+   12.5811,
+   13.3801
+  ],
+  [
+   13.6023,
+   15.0207
+  ],
+  [
+   15.3885,
+   16.7516
+  ],
+  [
+   17.1097,
+   18.5047
+  ],
+  [
+   18.8825,
+   19.877
+  ],
+  [
+   20.1009,
+   20.9839
+  ],
+  [
+   21.2047,
+   21.9776
+  ],
+  [
+   22.3549,
+   23.4071
+  ],
+  [
+   23.7866,
+   24.4712
+  ],
+  [
+   24.849,
+   25.9575
+  ],
+  [
+   26.2106,
+   26.8661
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Todo o dinheiro do mundo some amanh\u00e3 de manh\u00e3.",
+   "s": 0.0,
+   "e": 2.031
+  },
+  {
+   "text": "Em menos de um ano,",
+   "s": 2.408,
+   "e": 3.211
+  },
+  {
+   "text": "a gente inventaria outro.",
+   "s": 3.377,
+   "e": 4.438
+  },
+  {
+   "text": "Na primeira manh\u00e3,",
+   "s": 4.816,
+   "e": 5.533
+  },
+  {
+   "text": "voc\u00ea n\u00e3o teria como pagar o caf\u00e9.",
+   "s": 5.727,
+   "e": 7.121
+  },
+  {
+   "text": "A sa\u00edda seria a troca:",
+   "s": 7.496,
+   "e": 8.575
+  },
+  {
+   "text": "uma galinha por comida.",
+   "s": 8.807,
+   "e": 9.782
+  },
+  {
+   "text": "Acontece que o padeiro pode n\u00e3o querer galinha.",
+   "s": 10.162,
+   "e": 12.202
+  },
+  {
+   "text": "Na ilha de Yap,",
+   "s": 12.581,
+   "e": 13.38
+  },
+  {
+   "text": "o dinheiro eram pedras gigantes.",
+   "s": 13.602,
+   "e": 15.021
+  },
+  {
+   "text": "Algumas nem sa\u00edam do lugar.",
+   "s": 15.389,
+   "e": 16.752
+  },
+  {
+   "text": "Todos lembravam quem era o dono.",
+   "s": 17.11,
+   "e": 18.505
+  },
+  {
+   "text": "Em pris\u00f5es e guerras,",
+   "s": 18.883,
+   "e": 19.877
+  },
+  {
+   "text": "quando o dinheiro some,",
+   "s": 20.101,
+   "e": 20.984
+  },
+  {
+   "text": "inventam outro.",
+   "s": 21.205,
+   "e": 21.978
+  },
+  {
+   "text": "Dinheiro n\u00e3o \u00e9 papel.",
+   "s": 22.355,
+   "e": 23.407
+  },
+  {
+   "text": "\u00c9 confian\u00e7a.",
+   "s": 23.787,
+   "e": 24.471
+  },
+  {
+   "text": "Teste mental para hoje:",
+   "s": 24.849,
+   "e": 25.957
+  },
+  {
+   "text": "imagina que...",
+   "s": 26.211,
+   "e": 26.866
+  }
+ ]
+}

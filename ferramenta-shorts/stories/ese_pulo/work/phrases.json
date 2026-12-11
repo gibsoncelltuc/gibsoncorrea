@@ -1,0 +1,153 @@
+{
+ "duration": 28.344,
+ "frames30": 850,
+ "source": "silence-align (cost 0.39)",
+ "segments": [
+  [
+   0.0,
+   1.88262
+  ],
+  [
+   2.08104,
+   3.13346
+  ],
+  [
+   3.49954,
+   5.32896
+  ],
+  [
+   5.70629,
+   7.58508
+  ],
+  [
+   7.95912,
+   8.41571
+  ],
+  [
+   8.66842,
+   10.9712
+  ],
+  [
+   11.3428,
+   12.6588
+  ],
+  [
+   12.8635,
+   13.2568
+  ],
+  [
+   13.6364,
+   16.356
+  ],
+  [
+   16.7325,
+   18.8449
+  ],
+  [
+   19.2245,
+   20.9333
+  ],
+  [
+   21.1945,
+   22.0938
+  ],
+  [
+   22.4631,
+   23.9531
+  ],
+  [
+   24.1975,
+   25.4347
+  ],
+  [
+   25.8008,
+   26.5452
+  ],
+  [
+   26.9282,
+   27.9053
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Oito bilh\u00f5es de pessoas pulam juntas,",
+   "s": 0.0,
+   "e": 1.883
+  },
+  {
+   "text": "e a Terra nem sente.",
+   "s": 2.081,
+   "e": 3.133
+  },
+  {
+   "text": "Mas o problema de verdade seria outro.",
+   "s": 3.5,
+   "e": 5.329
+  },
+  {
+   "text": "Somos mais de oito bilh\u00f5es de pessoas.",
+   "s": 5.706,
+   "e": 7.585
+  },
+  {
+   "text": "Juntas,",
+   "s": 7.959,
+   "e": 8.416
+  },
+  {
+   "text": "pesamos mais de quinhentos milh\u00f5es de toneladas.",
+   "s": 8.668,
+   "e": 10.971
+  },
+  {
+   "text": "Todo mundo conta at\u00e9 tr\u00eas,",
+   "s": 11.343,
+   "e": 12.659
+  },
+  {
+   "text": "e pula!",
+   "s": 12.864,
+   "e": 13.257
+  },
+  {
+   "text": "Acontece que a Terra pesa trilh\u00f5es de vezes mais que n\u00f3s.",
+   "s": 13.636,
+   "e": 16.356
+  },
+  {
+   "text": "Ela se mexeria menos que a largura de um \u00e1tomo.",
+   "s": 16.733,
+   "e": 18.845
+  },
+  {
+   "text": "Se todos se juntassem num lugar s\u00f3,",
+   "s": 19.224,
+   "e": 20.933
+  },
+  {
+   "text": "o caos seria a volta.",
+   "s": 21.195,
+   "e": 22.094
+  },
+  {
+   "text": "Bilh\u00f5es de pessoas sem estrada,",
+   "s": 22.463,
+   "e": 23.953
+  },
+  {
+   "text": "comida ou \u00e1gua para voltar.",
+   "s": 24.198,
+   "e": 25.435
+  },
+  {
+   "text": "Pode pular a\u00ed.",
+   "s": 25.801,
+   "e": 26.545
+  },
+  {
+   "text": "Agora imagina que...",
+   "s": 26.928,
+   "e": 27.905
+  }
+ ]
+}

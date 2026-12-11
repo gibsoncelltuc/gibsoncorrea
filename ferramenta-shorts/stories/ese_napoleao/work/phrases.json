@@ -1,0 +1,180 @@
+{
+ "duration": 32.16,
+ "frames30": 965,
+ "source": "silence-align (cost 0.96)",
+ "segments": [
+  [
+   0.0,
+   1.32479
+  ],
+  [
+   1.588,
+   2.94675
+  ],
+  [
+   3.32417,
+   5.56525
+  ],
+  [
+   5.91042,
+   8.11104
+  ],
+  [
+   8.27925,
+   8.84017
+  ],
+  [
+   9.21471,
+   11.585
+  ],
+  [
+   11.9625,
+   13.6623
+  ],
+  [
+   14.0407,
+   15.4867
+  ],
+  [
+   15.8643,
+   16.6734
+  ],
+  [
+   16.928,
+   17.9099
+  ],
+  [
+   18.162,
+   19.0229
+  ],
+  [
+   19.4001,
+   20.6461
+  ],
+  [
+   20.8631,
+   22.1517
+  ],
+  [
+   22.5312,
+   23.2904
+  ],
+  [
+   23.537,
+   24.6973
+  ],
+  [
+   24.8554,
+   25.798
+  ],
+  [
+   26.1769,
+   27.9957
+  ],
+  [
+   28.3753,
+   30.4575
+  ],
+  [
+   30.8356,
+   31.7142
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Napole\u00e3o ganha em Waterloo,",
+   "s": 0.0,
+   "e": 1.325
+  },
+  {
+   "text": "e a Europa muda para sempre.",
+   "s": 1.588,
+   "e": 2.947
+  },
+  {
+   "text": "A resposta dos historiadores vai te surpreender.",
+   "s": 3.324,
+   "e": 5.565
+  },
+  {
+   "text": "Era 18 de junho de 1815,",
+   "s": 5.91,
+   "e": 8.111
+  },
+  {
+   "text": "na B\u00e9lgica.",
+   "s": 8.279,
+   "e": 8.84
+  },
+  {
+   "text": "Napole\u00e3o tinha sa\u00eddo do ex\u00edlio e retomado o poder.",
+   "s": 9.215,
+   "e": 11.585
+  },
+  {
+   "text": "Ele enfrentou os ingleses de Wellington.",
+   "s": 11.963,
+   "e": 13.662
+  },
+  {
+   "text": "Canh\u00f5es dispararam o dia todo.",
+   "s": 14.041,
+   "e": 15.487
+  },
+  {
+   "text": "No fim da tarde,",
+   "s": 15.864,
+   "e": 16.673
+  },
+  {
+   "text": "os prussianos chegaram,",
+   "s": 16.928,
+   "e": 17.91
+  },
+  {
+   "text": "e Napole\u00e3o perdeu.",
+   "s": 18.162,
+   "e": 19.023
+  },
+  {
+   "text": "Foi mandado para Santa Helena,",
+   "s": 19.4,
+   "e": 20.646
+  },
+  {
+   "text": "uma ilha perdida no Atl\u00e2ntico.",
+   "s": 20.863,
+   "e": 22.152
+  },
+  {
+   "text": "Acontece que,",
+   "s": 22.531,
+   "e": 23.29
+  },
+  {
+   "text": "para muitos historiadores,",
+   "s": 23.537,
+   "e": 24.697
+  },
+  {
+   "text": "a derrota viria igual.",
+   "s": 24.855,
+   "e": 25.798
+  },
+  {
+   "text": "R\u00fassia e \u00c1ustria j\u00e1 marchavam contra ele.",
+   "s": 26.177,
+   "e": 27.996
+  },
+  {
+   "text": "Um dia famoso nem sempre muda o destino.",
+   "s": 28.375,
+   "e": 30.457
+  },
+  {
+   "text": "Mas imagina que...",
+   "s": 30.836,
+   "e": 31.714
+  }
+ ]
+}

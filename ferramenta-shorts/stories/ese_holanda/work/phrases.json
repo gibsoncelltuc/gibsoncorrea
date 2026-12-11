@@ -1,0 +1,184 @@
+{
+ "duration": 33.984,
+ "frames30": 1020,
+ "source": "silence-align (cost 2.42)",
+ "segments": [
+  [
+   0.0,
+   2.6485
+  ],
+  [
+   3.01833,
+   4.64775
+  ],
+  [
+   5.02508,
+   6.15175
+  ],
+  [
+   6.38329,
+   8.08875
+  ],
+  [
+   8.33025,
+   9.16925
+  ],
+  [
+   9.53804,
+   11.8258
+  ],
+  [
+   12.1973,
+   14.5783
+  ],
+  [
+   14.9504,
+   16.2263
+  ],
+  [
+   16.4252,
+   18.4722
+  ],
+  [
+   18.8427,
+   20.3484
+  ],
+  [
+   20.5931,
+   21.7878
+  ],
+  [
+   22.1645,
+   22.78
+  ],
+  [
+   23.0057,
+   23.6073
+  ],
+  [
+   23.8821,
+   25.0676
+  ],
+  [
+   25.4446,
+   25.9219
+  ],
+  [
+   26.1135,
+   28.3115
+  ],
+  [
+   28.6892,
+   30.4775
+  ],
+  [
+   30.8566,
+   31.7809
+  ],
+  [
+   31.9103,
+   32.8302
+  ],
+  [
+   33.2092,
+   33.5455
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Um peda\u00e7o do Brasil foi holand\u00eas por 24 anos.",
+   "s": 0.0,
+   "e": 2.648
+  },
+  {
+   "text": "E essa hist\u00f3ria termina em Nova York.",
+   "s": 3.018,
+   "e": 4.648
+  },
+  {
+   "text": "Em 1630,",
+   "s": 5.025,
+   "e": 6.152
+  },
+  {
+   "text": "navios holandeses tomaram Pernambuco,",
+   "s": 6.383,
+   "e": 8.089
+  },
+  {
+   "text": "atr\u00e1s do a\u00e7\u00facar.",
+   "s": 8.33,
+   "e": 9.169
+  },
+  {
+   "text": "Maur\u00edcio de Nassau levou artistas para Recife.",
+   "s": 9.538,
+   "e": 11.826
+  },
+  {
+   "text": "Recife ganhou at\u00e9 a primeira sinagoga das Am\u00e9ricas.",
+   "s": 12.197,
+   "e": 14.578
+  },
+  {
+   "text": "Acontece que portugueses,",
+   "s": 14.95,
+   "e": 16.226
+  },
+  {
+   "text": "ind\u00edgenas e africanos se uniram contra eles.",
+   "s": 16.425,
+   "e": 18.472
+  },
+  {
+   "text": "Em 1654, os holandeses foram embora.",
+   "s": 18.843,
+   "e": 20.348
+  },
+  {
+   "text": "O Suriname,",
+   "s": 20.593,
+   "e": 21.788
+  },
+  {
+   "text": "aqui do lado,",
+   "s": 22.165,
+   "e": 23.607
+  },
+  {
+   "text": "fala holand\u00eas at\u00e9 hoje.",
+   "s": 23.882,
+   "e": 25.068
+  },
+  {
+   "text": "Depois,",
+   "s": 25.445,
+   "e": 25.922
+  },
+  {
+   "text": "a Holanda trocou Nova Amsterd\u00e3 pelo Suriname.",
+   "s": 26.113,
+   "e": 28.311
+  },
+  {
+   "text": "Essa vila hoje se chama Nova York.",
+   "s": 28.689,
+   "e": 30.477
+  },
+  {
+   "text": "Se tivessem ficado,",
+   "s": 30.857,
+   "e": 31.781
+  },
+  {
+   "text": "o mapa seria outro.",
+   "s": 31.91,
+   "e": 32.83
+  },
+  {
+   "text": "Porque...",
+   "s": 33.209,
+   "e": 33.545
+  }
+ ]
+}

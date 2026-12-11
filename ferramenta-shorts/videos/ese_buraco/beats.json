@@ -2,350 +2,194 @@
  "voice": "pt-BR-AntonioNeural",
  "rate": "+20%",
  "serie": "E Se",
- "ep": 9,
+ "ep": 6,
  "title": "E Se Você Cavasse um Buraco Até o Outro Lado da Terra?",
  "titulo_base": "E Se Você Cavasse um Buraco Até o Outro Lado da Terra?",
- "set": "outback",
+ "set": "beach",
  "light": "day",
  "mood": "playful",
  "heroi": "kit/globe",
  "outfits": {
-  "PRO": {
-   "profissao": "cientista",
-   "hair": "#5a3a22",
-   "glasses": true
-  },
-  "POV": {
-   "jacket": "#3f6fb5",
-   "pants": "#4a3a2a",
-   "boots": "#1b1b1f",
-   "hats": [
-    "cap",
-    "hair",
-    "beret",
-    "straw"
-   ]
-  },
-  "CAV": {
-   "profissao": "agricultor",
-   "hat": "helmet",
-   "cap": "#f2a01a"
+  "PER": {
+   "profissao": "operario",
+   "jacket": "#3a4a5a",
+   "hat": "helmet"
   }
  },
  "fontes": [
   "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
   "https://www.antipodesmap.com/",
-  "https://en.wikipedia.org/wiki/Gravity_train"
- ],
- "beats": [
-  {
-   "shot": "two",
-   "who": [
-    "CAV:0:grin:shovel",
-    "POV:0:surprised"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     0,
-     -1.2,
-     1.0
-    ]
-   ],
-   "text": "E SE...",
-   "fx": [
-    "stars@30"
-   ],
-   "sfx": [
-    "ding@30"
-   ],
-   "bloco": "gancho",
-   "say": "Um buraco atravessando a Terra sairia no meio do Pacífico.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "buraco"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "two",
-   "who": [
-    "CAV:0:shock",
-    "PRO:0:smug"
-   ],
-   "acao": "discutir",
-   "bloco": "promessa",
-   "say": "E quem pulasse nele cairia para sempre.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "pulasse"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "two",
-   "who": [
-    "PRO:0:stern:paper",
-    "POV:0:surprised"
-   ],
-   "props": [
-    [
-     "kit/scroll",
-     1.6,
-     -0.8,
-     1.0
-    ]
-   ],
-   "acao": "conversar",
-   "bloco": "prova",
-   "say": "O buraco mais fundo do mundo tem doze quilômetros, na Rússia.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "buraco"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "two",
-   "who": [
-    "PRO:0:stern:paper",
-    "POV:0:surprised"
-   ],
-   "props": [
-    [
-     "kit/scroll",
-     1.6,
-     -0.8,
-     1.0
-    ]
-   ],
-   "acao": "conversar",
-   "bloco": "prova",
-   "say": "Lá embaixo, faz cento e oitenta graus.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "graus"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "close",
-   "who": [
-    "PRO:0:shock"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     1.6,
-     -0.8,
-     1.1
-    ]
-   ],
-   "fx": [
-    "ring@20",
-    "burst@50"
-   ],
-   "sfx": [
-    "sting@20",
-    "cannon@50"
-   ],
-   "bloco": "escalada",
-   "say": "O centro da Terra fica a mais de seis mil quilômetros.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "centro"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "close",
-   "who": [
-    "PRO:0:shock"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     1.6,
-     -0.8,
-     1.1
-    ]
-   ],
-   "fx": [
-    "ring@20",
-    "burst@50"
-   ],
-   "sfx": [
-    "sting@20",
-    "cannon@50"
-   ],
-   "bloco": "escalada",
-   "say": "E é quase tão quente quanto a superfície do Sol.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "quente"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "low",
-   "who": [
-    "CAV:0:scared"
-   ],
-   "fx": [
-    "whoosh@20",
-    "whoosh@50"
-   ],
-   "sfx": [
-    "whoosh@20",
-    "whoosh@50"
-   ],
-   "encena": {
-    "sentido": "hipotese",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "pular"
-     }
-    ]
-   },
-   "bloco": "escalada",
-   "say": "Acontece que, se desse para pular, você cairia cada vez mais rápido."
-  },
-  {
-   "shot": "two",
-   "who": [
-    "PRO:0:grin:paper",
-    "POV:0:surprised"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     1.6,
-     -0.8,
-     1.0
-    ]
-   ],
-   "interacao": "cochichar",
-   "fx": [
-    "stars@30"
-   ],
-   "sfx": [
-    "ding@30"
-   ],
-   "bloco": "pagamento",
-   "say": "Sairia do outro lado em uns quarenta minutos.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "Sairia"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "two",
-   "who": [
-    "CAV:0:shock",
-    "PRO:0:smug"
-   ],
-   "acao": "discutir",
-   "encena": {
-    "sentido": "hipotese",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "cairia"
-     }
-    ]
-   },
-   "bloco": "pagamento",
-   "say": "E, sem ninguém para segurar, cairia de volta."
-  },
-  {
-   "shot": "two",
-   "who": [
-    "CAV:0:grin:shovel",
-    "POV:0:surprised"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     0,
-     -1.2,
-     1.0
-    ]
-   ],
-   "text": "E SE...",
-   "fx": [
-    "stars@30"
-   ],
-   "sfx": [
-    "ding@30"
-   ],
-   "bloco": "loop",
-   "say": "Ninguém conseguiu ainda. Mas imagina que...",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "conseguiu"
-     }
-    ]
-   }
-  }
+  "https://en.wikipedia.org/wiki/Gravity_train",
+  "https://doi.org/10.1119/1.4922256",
+  "https://en.wikipedia.org/wiki/Earth%27s_inner_core",
+  "https://en.wikipedia.org/wiki/Well_to_Hell_hoax"
  ],
  "visual": {
-  "local": "Brasil (ponto de partida) e o oceano Pacifico perto do Japao (antipoda); poco de Kola, na Russia",
-  "quando": "hoje, de dia (hipotese)",
+  "local": "praia no Brasil (ponto de partida); poco de Kola, extremo norte da Russia, com neve; corte da Terra; mar do outro lado (Pacifico, perto da Asia)",
+  "quando": "hoje (hipotese); Kola de 1970 a 1989; tampa soldada no poco abandonado",
   "participantes": [
-   "um cavador com pa",
-   "um professor de geologia",
-   "curiosos"
+   "o heroi e a Bia cavando",
+   "perfuradores sovieticos de capacete e casaco"
   ],
   "roupas": {
-   "CAV": "roupa de trabalho com capacete",
-   "PRO": "professor de jaleco",
-   "POV": "roupa comum de hoje"
+   "VT": "roupa de praia de hoje",
+   "PER": "casaco grosso de inverno e capacete (operarios sovieticos)"
   },
-  "cenario": "terreno com buraco, camadas de rocha, globo terrestre mostrando o caminho ate o outro lado",
+  "cenario": "praia com mar e coqueiros; torre de perfuracao no meio da neve; camadas da Terra (crosta, manto, nucleo externo liquido, nucleo interno solido)",
   "objetos": [
    "pa",
-   "globo terrestre",
-   "perfil das camadas da Terra"
+   "balde",
+   "minhoca",
+   "torre de perfuracao",
+   "tampa de metal enferrujada",
+   "laranja",
+   "Terra em corte",
+   "tunel"
   ],
   "fontes_visuais": [
    "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
-   "https://en.wikipedia.org/wiki/Gravity_train"
+   "https://en.wikipedia.org/wiki/Structure_of_the_Earth"
   ]
  },
- "gancho_tipo": "crenca",
- "gancho_cumprido": "Gancho: um buraco atravessando a Terra sairia no Pacifico e quem pulasse cairia para sempre. Pagamento: o centro esta a 6 mil km e quente como o Sol; cairia, sairia do outro lado em 40 minutos e voltaria.",
- "loop_frase_ok": true
+ "formato": "longo_9x16_150s",
+ "beats": [
+  {
+   "say": "Pega uma pá, cava um buraco reto para baixo e não para nunca mais."
+  },
+  {
+   "say": "Onde você ia sair?"
+  },
+  {
+   "say": "Muita gente acha que na China."
+  },
+  {
+   "say": "Mas, saindo do Brasil, você ia sair no meio do oceano Pacífico, perto da Ásia."
+  },
+  {
+   "say": "Só que antes vem um problema: a distância."
+  },
+  {
+   "say": "Até o centro da Terra são mais de seis mil quilômetros."
+  },
+  {
+   "say": "Até o outro lado, quase treze mil."
+  },
+  {
+   "say": "Então você e a Bia começam a cavar."
+  },
+  {
+   "say": "Os primeiros metros são fáceis: areia, terra e muita minhoca."
+  },
+  {
+   "say": "Mais um pouco, e já pode aparecer água no fundo do buraco."
+  },
+  {
+   "say": "E aí começa a rocha dura."
+  },
+  {
+   "say": "Com a pá, você nunca ia passar disso. Então vamos chamar as máquinas."
+  },
+  {
+   "say": "Essa tentativa já aconteceu de verdade."
+  },
+  {
+   "say": "Em mil novecentos e setenta, cientistas da União Soviética começaram a furar o chão perto do Ártico."
+  },
+  {
+   "say": "Eles passaram quase vinte anos perfurando."
+  },
+  {
+   "say": "E chegaram a pouco mais de doze quilômetros."
+  },
+  {
+   "say": "É o buraco mais fundo já feito pelo ser humano."
+  },
+  {
+   "say": "Mais fundo até que o ponto mais fundo do oceano."
+  },
+  {
+   "say": "E ele é fininho: só uns vinte e três centímetros de largura."
+  },
+  {
+   "say": "Lá embaixo, a rocha estava a cento e oitenta graus."
+  },
+  {
+   "say": "Tão quente que a pedra ficava mole, quase como massinha."
+  },
+  {
+   "say": "Eles desistiram, e o buraco foi fechado com uma tampa de metal."
+  },
+  {
+   "say": "Teve até lenda de que gravaram gritos lá dentro. Era mentira."
+  },
+  {
+   "say": "Agora a parte que assusta: doze quilômetros não é quase nada."
+  },
+  {
+   "say": "Se a Terra fosse uma laranja, esse buraco nem passaria da casca."
+  },
+  {
+   "say": "Embaixo da casca vem o manto, rocha quente que se mexe bem devagar, por quase três mil quilômetros."
+  },
+  {
+   "say": "Depois vem o núcleo de fora, um mar de ferro derretido."
+  },
+  {
+   "say": "E no meio, uma bola de ferro sólido quase tão quente quanto a superfície do Sol."
+  },
+  {
+   "say": "A pressão lá é mais de três milhões de vezes a do ar aqui em cima."
+  },
+  {
+   "say": "Mas vamos imaginar que dá para fazer o túnel, com paredes que aguentam tudo."
+  },
+  {
+   "say": "Tiram o ar lá de dentro, e você pula."
+  },
+  {
+   "say": "No começo, você cai cada vez mais rápido."
+  },
+  {
+   "say": "No meio da Terra, passaria de vinte mil quilômetros por hora."
+  },
+  {
+   "say": "E aí acontece uma coisa estranha: no centro, você não pesa nada."
+  },
+  {
+   "say": "A Terra puxa você igual para todos os lados."
+  },
+  {
+   "say": "Depois, você vai freando enquanto sobe do outro lado."
+  },
+  {
+   "say": "Em uns quarenta minutos, você chega na saída, no meio do mar."
+  },
+  {
+   "say": "E para bem na boca do buraco, como uma bola no alto de um arremesso."
+  },
+  {
+   "say": "Se ninguém te segurar, você cai de volta."
+  },
+  {
+   "say": "E fica indo e voltando para sempre, como um pêndulo."
+  },
+  {
+   "say": "Ah, e se o túnel tivesse ar?"
+  },
+  {
+   "say": "O vento ia te frear, e você ia acabar parado, flutuando no centro da Terra."
+  },
+  {
+   "say": "E tem mais um detalhe: a Terra gira, e as paredes iam te empurrar de lado."
+  },
+  {
+   "say": "Por isso, o túnel perfeito teria que ligar um polo ao outro."
+  },
+  {
+   "say": "Por enquanto, o mais fundo que a gente chegou foram aqueles doze quilômetros."
+  },
+  {
+   "say": "E se desse para pular nesse buraco, você ia ter coragem?"
+  }
+ ]
 }

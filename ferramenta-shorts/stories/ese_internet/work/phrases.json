@@ -1,0 +1,189 @@
+{
+ "duration": 30.984,
+ "frames30": 930,
+ "source": "silence-align (cost 1.82)",
+ "segments": [
+  [
+   0.0,
+   1.75471
+  ],
+  [
+   1.92867,
+   2.37763
+  ],
+  [
+   2.75721,
+   3.62929
+  ],
+  [
+   4.00658,
+   5.81412
+  ],
+  [
+   6.19225,
+   7.02104
+  ],
+  [
+   7.27225,
+   7.82963
+  ],
+  [
+   8.04121,
+   10.1395
+  ],
+  [
+   10.5126,
+   11.4597
+  ],
+  [
+   11.7182,
+   14.6213
+  ],
+  [
+   14.9908,
+   15.7606
+  ],
+  [
+   15.9525,
+   16.5168
+  ],
+  [
+   16.7766,
+   19.5048
+  ],
+  [
+   19.883,
+   20.6222
+  ],
+  [
+   20.999,
+   22.6198
+  ],
+  [
+   22.9906,
+   24.1476
+  ],
+  [
+   24.3935,
+   25.0701
+  ],
+  [
+   25.2801,
+   26.071
+  ],
+  [
+   26.4503,
+   28.0392
+  ],
+  [
+   28.3967,
+   29.2054
+  ],
+  [
+   29.581,
+   30.5587
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "A internet do mundo inteiro cai amanh\u00e3,",
+   "s": 0.0,
+   "e": 1.755
+  },
+  {
+   "text": "por um dia.",
+   "s": 1.929,
+   "e": 2.378
+  },
+  {
+   "text": "Parece imposs\u00edvel.",
+   "s": 2.757,
+   "e": 3.629
+  },
+  {
+   "text": "Mas peda\u00e7os disso j\u00e1 aconteceram.",
+   "s": 4.007,
+   "e": 5.814
+  },
+  {
+   "text": "Em 2021,",
+   "s": 6.192,
+   "e": 7.021
+  },
+  {
+   "text": "WhatsApp,",
+   "s": 7.272,
+   "e": 7.83
+  },
+  {
+   "text": "Instagram e Facebook ca\u00edram por seis horas.",
+   "s": 8.041,
+   "e": 10.139
+  },
+  {
+   "text": "Em 2024,",
+   "s": 10.513,
+   "e": 11.46
+  },
+  {
+   "text": "uma atualiza\u00e7\u00e3o com defeito travou oito milh\u00f5es de computadores.",
+   "s": 11.718,
+   "e": 14.621
+  },
+  {
+   "text": "Sem internet,",
+   "s": 14.991,
+   "e": 15.761
+  },
+  {
+   "text": "sem cart\u00e3o:",
+   "s": 15.953,
+   "e": 16.517
+  },
+  {
+   "text": "s\u00f3 dinheiro de papel. Hospitais e bancos voltariam para a caneta.",
+   "s": 16.777,
+   "e": 19.505
+  },
+  {
+   "text": "O mais estranho?",
+   "s": 19.883,
+   "e": 20.622
+  },
+  {
+   "text": "N\u00e3o saber o que fazer com as m\u00e3os.",
+   "s": 20.999,
+   "e": 22.62
+  },
+  {
+   "text": "Gente conversando na rua,",
+   "s": 22.991,
+   "e": 24.148
+  },
+  {
+   "text": "jogando bola,",
+   "s": 24.393,
+   "e": 25.07
+  },
+  {
+   "text": "olhando para o c\u00e9u.",
+   "s": 25.28,
+   "e": 26.071
+  },
+  {
+   "text": "E muita gente ia dormir melhor.",
+   "s": 26.45,
+   "e": 28.039
+  },
+  {
+   "text": "Voc\u00ea aguentaria?",
+   "s": 28.397,
+   "e": 29.205
+  },
+  {
+   "text": "Agora imagina que...",
+   "s": 29.581,
+   "e": 30.559
+  }
+ ]
+}

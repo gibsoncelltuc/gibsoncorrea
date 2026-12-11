@@ -1,0 +1,810 @@
+{
+ "duration": 163.536,
+ "frames30": 4906,
+ "source": "silence-align (cost 2.73)",
+ "segments": [
+  [
+   0.158417,
+   0.719167
+  ],
+  [
+   0.940042,
+   3.31017
+  ],
+  [
+   4.09325,
+   5.16421
+  ],
+  [
+   5.87633,
+   7.25175
+  ],
+  [
+   8.03867,
+   8.40683
+  ],
+  [
+   8.57433,
+   9.39858
+  ],
+  [
+   9.67846,
+   11.6872
+  ],
+  [
+   11.9922,
+   12.6685
+  ],
+  [
+   13.4507,
+   14.8161
+  ],
+  [
+   14.9957,
+   15.5721
+  ],
+  [
+   16.3567,
+   18.9351
+  ],
+  [
+   19.7242,
+   20.5592
+  ],
+  [
+   20.8061,
+   21.6066
+  ],
+  [
+   22.4052,
+   24.268
+  ],
+  [
+   25.0016,
+   26.5204
+  ],
+  [
+   26.7102,
+   27.0571
+  ],
+  [
+   27.3215,
+   28.2805
+  ],
+  [
+   29.0794,
+   29.6987
+  ],
+  [
+   29.9819,
+   31.8278
+  ],
+  [
+   32.594,
+   33.8708
+  ],
+  [
+   34.6795,
+   35.1118
+  ],
+  [
+   35.2494,
+   36.6912
+  ],
+  [
+   37.4796,
+   38.888
+  ],
+  [
+   39.6778,
+   41.5609
+  ],
+  [
+   42.3479,
+   43.6242
+  ],
+  [
+   43.8163,
+   47.2372
+  ],
+  [
+   48.0105,
+   49.9794
+  ],
+  [
+   50.7585,
+   52.7141
+  ],
+  [
+   53.5003,
+   55.6126
+  ],
+  [
+   56.4083,
+   58.5388
+  ],
+  [
+   59.3347,
+   59.9713
+  ],
+  [
+   60.2014,
+   61.9653
+  ],
+  [
+   62.7502,
+   63.3624
+  ],
+  [
+   63.558,
+   65.2276
+  ],
+  [
+   66.0226,
+   67.4955
+  ],
+  [
+   67.7296,
+   68.582
+  ],
+  [
+   69.3883,
+   70.1385
+  ],
+  [
+   70.3855,
+   72.4839
+  ],
+  [
+   73.2785,
+   75.3227
+  ],
+  [
+   76.1182,
+   76.7621
+  ],
+  [
+   77.5279,
+   78.6534
+  ],
+  [
+   78.8689,
+   80.4518
+  ],
+  [
+   81.2381,
+   82.5622
+  ],
+  [
+   82.8415,
+   84.4935
+  ],
+  [
+   85.2609,
+   86.6139
+  ],
+  [
+   86.864,
+   88.4448
+  ],
+  [
+   88.7126,
+   90.1613
+  ],
+  [
+   90.949,
+   92.3063
+  ],
+  [
+   92.5301,
+   93.7413
+  ],
+  [
+   94.507,
+   94.9513
+  ],
+  [
+   95.1058,
+   98.3415
+  ],
+  [
+   99.1311,
+   102.103
+  ],
+  [
+   102.896,
+   104.851
+  ],
+  [
+   105.187,
+   106.445
+  ],
+  [
+   107.251,
+   108.348
+  ],
+  [
+   108.554,
+   109.166
+  ],
+  [
+   109.919,
+   110.461
+  ],
+  [
+   110.735,
+   112.135
+  ],
+  [
+   112.919,
+   113.67
+  ],
+  [
+   113.889,
+   115.679
+  ],
+  [
+   116.453,
+   118.02
+  ],
+  [
+   118.201,
+   118.697
+  ],
+  [
+   118.929,
+   119.887
+  ],
+  [
+   120.651,
+   122.838
+  ],
+  [
+   123.627,
+   124.1
+  ],
+  [
+   124.325,
+   126.315
+  ],
+  [
+   127.101,
+   128.166
+  ],
+  [
+   128.374,
+   129.33
+  ],
+  [
+   129.554,
+   130.188
+  ],
+  [
+   130.941,
+   132.292
+  ],
+  [
+   132.578,
+   134.224
+  ],
+  [
+   135.037,
+   135.981
+  ],
+  [
+   136.175,
+   137.08
+  ],
+  [
+   137.838,
+   139.401
+  ],
+  [
+   139.649,
+   140.264
+  ],
+  [
+   141.051,
+   141.227
+  ],
+  [
+   141.542,
+   142.67
+  ],
+  [
+   143.418,
+   144.387
+  ],
+  [
+   144.67,
+   145.819
+  ],
+  [
+   146.061,
+   147.352
+  ],
+  [
+   148.133,
+   149.075
+  ],
+  [
+   149.309,
+   149.993
+  ],
+  [
+   150.224,
+   151.807
+  ],
+  [
+   152.591,
+   152.986
+  ],
+  [
+   153.166,
+   155.167
+  ],
+  [
+   155.982,
+   156.475
+  ],
+  [
+   156.707,
+   159.249
+  ],
+  [
+   160.04,
+   161.493
+  ],
+  [
+   161.799,
+   162.789
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Pega uma p\u00e1,",
+   "s": 0.158,
+   "e": 0.719
+  },
+  {
+   "text": "cava um buraco reto para baixo e n\u00e3o para nunca mais.",
+   "s": 0.94,
+   "e": 3.31
+  },
+  {
+   "text": "Onde voc\u00ea ia sair?",
+   "s": 4.093,
+   "e": 5.164
+  },
+  {
+   "text": "Muita gente acha que na China.",
+   "s": 5.876,
+   "e": 7.252
+  },
+  {
+   "text": "Mas,",
+   "s": 8.039,
+   "e": 8.407
+  },
+  {
+   "text": "saindo do Brasil,",
+   "s": 8.574,
+   "e": 9.399
+  },
+  {
+   "text": "voc\u00ea ia sair no meio do oceano Pac\u00edfico,",
+   "s": 9.678,
+   "e": 11.687
+  },
+  {
+   "text": "perto da \u00c1sia.",
+   "s": 11.992,
+   "e": 12.668
+  },
+  {
+   "text": "S\u00f3 que antes vem um problema:",
+   "s": 13.451,
+   "e": 14.816
+  },
+  {
+   "text": "a dist\u00e2ncia.",
+   "s": 14.996,
+   "e": 15.572
+  },
+  {
+   "text": "At\u00e9 o centro da Terra s\u00e3o mais de seis mil quil\u00f4metros.",
+   "s": 16.357,
+   "e": 18.935
+  },
+  {
+   "text": "At\u00e9 o outro lado,",
+   "s": 19.724,
+   "e": 20.559
+  },
+  {
+   "text": "quase treze mil.",
+   "s": 20.806,
+   "e": 21.607
+  },
+  {
+   "text": "Ent\u00e3o voc\u00ea e a Bia come\u00e7am a cavar.",
+   "s": 22.405,
+   "e": 24.268
+  },
+  {
+   "text": "Os primeiros metros s\u00e3o f\u00e1ceis:",
+   "s": 25.002,
+   "e": 26.52
+  },
+  {
+   "text": "areia,",
+   "s": 26.71,
+   "e": 27.057
+  },
+  {
+   "text": "terra e muita minhoca.",
+   "s": 27.322,
+   "e": 28.28
+  },
+  {
+   "text": "Mais um pouco,",
+   "s": 29.079,
+   "e": 29.699
+  },
+  {
+   "text": "e j\u00e1 pode aparecer \u00e1gua no fundo do buraco.",
+   "s": 29.982,
+   "e": 31.828
+  },
+  {
+   "text": "E a\u00ed come\u00e7a a rocha dura.",
+   "s": 32.594,
+   "e": 33.871
+  },
+  {
+   "text": "Com a p\u00e1,",
+   "s": 34.679,
+   "e": 35.112
+  },
+  {
+   "text": "voc\u00ea nunca ia passar disso.",
+   "s": 35.249,
+   "e": 36.691
+  },
+  {
+   "text": "Ent\u00e3o vamos chamar as m\u00e1quinas.",
+   "s": 37.48,
+   "e": 38.888
+  },
+  {
+   "text": "Essa tentativa j\u00e1 aconteceu de verdade.",
+   "s": 39.678,
+   "e": 41.561
+  },
+  {
+   "text": "Em mil novecentos e setenta,",
+   "s": 42.348,
+   "e": 43.624
+  },
+  {
+   "text": "cientistas da Uni\u00e3o Sovi\u00e9tica come\u00e7aram a furar o ch\u00e3o perto do \u00c1rtico.",
+   "s": 43.816,
+   "e": 47.237
+  },
+  {
+   "text": "Eles passaram quase vinte anos perfurando.",
+   "s": 48.011,
+   "e": 49.979
+  },
+  {
+   "text": "E chegaram a pouco mais de doze quil\u00f4metros.",
+   "s": 50.758,
+   "e": 52.714
+  },
+  {
+   "text": "\u00c9 o buraco mais fundo j\u00e1 feito pelo ser humano.",
+   "s": 53.5,
+   "e": 55.613
+  },
+  {
+   "text": "Mais fundo at\u00e9 que o ponto mais fundo do oceano.",
+   "s": 56.408,
+   "e": 58.539
+  },
+  {
+   "text": "E ele \u00e9 fininho:",
+   "s": 59.335,
+   "e": 59.971
+  },
+  {
+   "text": "s\u00f3 uns vinte e tr\u00eas cent\u00edmetros de largura.",
+   "s": 60.201,
+   "e": 61.965
+  },
+  {
+   "text": "L\u00e1 embaixo,",
+   "s": 62.75,
+   "e": 63.362
+  },
+  {
+   "text": "a rocha estava a cento e oitenta graus.",
+   "s": 63.558,
+   "e": 65.228
+  },
+  {
+   "text": "T\u00e3o quente que a pedra ficava mole,",
+   "s": 66.023,
+   "e": 67.496
+  },
+  {
+   "text": "quase como massinha.",
+   "s": 67.73,
+   "e": 68.582
+  },
+  {
+   "text": "Eles desistiram,",
+   "s": 69.388,
+   "e": 70.138
+  },
+  {
+   "text": "e o buraco foi fechado com uma tampa de metal.",
+   "s": 70.385,
+   "e": 72.484
+  },
+  {
+   "text": "Teve at\u00e9 lenda de que gravaram gritos l\u00e1 dentro.",
+   "s": 73.278,
+   "e": 75.323
+  },
+  {
+   "text": "Era mentira.",
+   "s": 76.118,
+   "e": 76.762
+  },
+  {
+   "text": "Agora a parte que assusta:",
+   "s": 77.528,
+   "e": 78.653
+  },
+  {
+   "text": "doze quil\u00f4metros n\u00e3o \u00e9 quase nada.",
+   "s": 78.869,
+   "e": 80.452
+  },
+  {
+   "text": "Se a Terra fosse uma laranja,",
+   "s": 81.238,
+   "e": 82.562
+  },
+  {
+   "text": "esse buraco nem passaria da casca.",
+   "s": 82.841,
+   "e": 84.493
+  },
+  {
+   "text": "Embaixo da casca vem o manto,",
+   "s": 85.261,
+   "e": 86.614
+  },
+  {
+   "text": "rocha quente que se mexe bem devagar,",
+   "s": 86.864,
+   "e": 88.445
+  },
+  {
+   "text": "por quase tr\u00eas mil quil\u00f4metros.",
+   "s": 88.713,
+   "e": 90.161
+  },
+  {
+   "text": "Depois vem o n\u00facleo de fora,",
+   "s": 90.949,
+   "e": 92.306
+  },
+  {
+   "text": "um mar de ferro derretido.",
+   "s": 92.53,
+   "e": 93.741
+  },
+  {
+   "text": "E no meio,",
+   "s": 94.507,
+   "e": 94.951
+  },
+  {
+   "text": "uma bola de ferro s\u00f3lido quase t\u00e3o quente quanto a superf\u00edcie do Sol.",
+   "s": 95.106,
+   "e": 98.341
+  },
+  {
+   "text": "A press\u00e3o l\u00e1 \u00e9 mais de tr\u00eas milh\u00f5es de vezes a do ar aqui em cima.",
+   "s": 99.131,
+   "e": 102.103
+  },
+  {
+   "text": "Mas vamos imaginar que d\u00e1 para fazer o t\u00fanel,",
+   "s": 102.896,
+   "e": 104.851
+  },
+  {
+   "text": "com paredes que aguentam tudo.",
+   "s": 105.187,
+   "e": 106.445
+  },
+  {
+   "text": "Tiram o ar l\u00e1 de dentro,",
+   "s": 107.251,
+   "e": 108.348
+  },
+  {
+   "text": "e voc\u00ea pula.",
+   "s": 108.554,
+   "e": 109.166
+  },
+  {
+   "text": "No come\u00e7o,",
+   "s": 109.919,
+   "e": 110.461
+  },
+  {
+   "text": "voc\u00ea cai cada vez mais r\u00e1pido.",
+   "s": 110.735,
+   "e": 112.135
+  },
+  {
+   "text": "No meio da Terra,",
+   "s": 112.919,
+   "e": 113.67
+  },
+  {
+   "text": "passaria de vinte mil quil\u00f4metros por hora.",
+   "s": 113.889,
+   "e": 115.679
+  },
+  {
+   "text": "E a\u00ed acontece uma coisa estranha:",
+   "s": 116.453,
+   "e": 118.02
+  },
+  {
+   "text": "no centro,",
+   "s": 118.201,
+   "e": 118.697
+  },
+  {
+   "text": "voc\u00ea n\u00e3o pesa nada.",
+   "s": 118.929,
+   "e": 119.887
+  },
+  {
+   "text": "A Terra puxa voc\u00ea igual para todos os lados.",
+   "s": 120.651,
+   "e": 122.838
+  },
+  {
+   "text": "Depois,",
+   "s": 123.627,
+   "e": 124.1
+  },
+  {
+   "text": "voc\u00ea vai freando enquanto sobe do outro lado.",
+   "s": 124.325,
+   "e": 126.315
+  },
+  {
+   "text": "Em uns quarenta minutos,",
+   "s": 127.101,
+   "e": 128.166
+  },
+  {
+   "text": "voc\u00ea chega na sa\u00edda,",
+   "s": 128.374,
+   "e": 129.33
+  },
+  {
+   "text": "no meio do mar.",
+   "s": 129.554,
+   "e": 130.188
+  },
+  {
+   "text": "E para bem na boca do buraco,",
+   "s": 130.941,
+   "e": 132.292
+  },
+  {
+   "text": "como uma bola no alto de um arremesso.",
+   "s": 132.578,
+   "e": 134.224
+  },
+  {
+   "text": "Se ningu\u00e9m te segurar,",
+   "s": 135.037,
+   "e": 135.981
+  },
+  {
+   "text": "voc\u00ea cai de volta.",
+   "s": 136.175,
+   "e": 137.08
+  },
+  {
+   "text": "E fica indo e voltando para sempre,",
+   "s": 137.838,
+   "e": 139.401
+  },
+  {
+   "text": "como um p\u00eandulo.",
+   "s": 139.649,
+   "e": 140.264
+  },
+  {
+   "text": "Ah,",
+   "s": 141.051,
+   "e": 141.227
+  },
+  {
+   "text": "e se o t\u00fanel tivesse ar?",
+   "s": 141.542,
+   "e": 142.67
+  },
+  {
+   "text": "O vento ia te frear,",
+   "s": 143.418,
+   "e": 144.387
+  },
+  {
+   "text": "e voc\u00ea ia acabar parado,",
+   "s": 144.67,
+   "e": 145.819
+  },
+  {
+   "text": "flutuando no centro da Terra.",
+   "s": 146.061,
+   "e": 147.352
+  },
+  {
+   "text": "E tem mais um detalhe:",
+   "s": 148.133,
+   "e": 149.075
+  },
+  {
+   "text": "a Terra gira,",
+   "s": 149.309,
+   "e": 149.993
+  },
+  {
+   "text": "e as paredes iam te empurrar de lado.",
+   "s": 150.224,
+   "e": 151.807
+  },
+  {
+   "text": "Por isso,",
+   "s": 152.591,
+   "e": 152.986
+  },
+  {
+   "text": "o t\u00fanel perfeito teria que ligar um polo ao outro.",
+   "s": 153.166,
+   "e": 155.167
+  },
+  {
+   "text": "Por enquanto,",
+   "s": 155.982,
+   "e": 156.475
+  },
+  {
+   "text": "o mais fundo que a gente chegou foram aqueles doze quil\u00f4metros.",
+   "s": 156.707,
+   "e": 159.249
+  },
+  {
+   "text": "E se desse para pular nesse buraco,",
+   "s": 160.04,
+   "e": 161.493
+  },
+  {
+   "text": "voc\u00ea ia ter coragem?",
+   "s": 161.799,
+   "e": 162.789
+  }
+ ]
+}

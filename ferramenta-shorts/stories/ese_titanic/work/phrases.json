@@ -1,0 +1,144 @@
+{
+ "duration": 27.48,
+ "frames30": 824,
+ "source": "silence-align (cost 0.98)",
+ "segments": [
+  [
+   0.0,
+   2.64975
+  ],
+  [
+   3.02854,
+   5.21392
+  ],
+  [
+   5.59258,
+   7.77658
+  ],
+  [
+   8.14363,
+   8.96487
+  ],
+  [
+   9.24325,
+   9.99575
+  ],
+  [
+   10.2122,
+   11.1479
+  ],
+  [
+   11.5128,
+   13.3853
+  ],
+  [
+   13.779,
+   16.3814
+  ],
+  [
+   16.754,
+   18.7655
+  ],
+  [
+   19.1425,
+   20.4183
+  ],
+  [
+   20.6764,
+   21.2357
+  ],
+  [
+   21.4555,
+   22.3375
+  ],
+  [
+   22.711,
+   24.4278
+  ],
+  [
+   24.8016,
+   26.1904
+  ],
+  [
+   26.5675,
+   27.0512
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "O navio que n\u00e3o podia afundar foi ao fundo na primeira viagem.",
+   "s": 0.0,
+   "e": 2.65
+  },
+  {
+   "text": "E \u00e9 por causa dele que o mar \u00e9 mais seguro hoje.",
+   "s": 3.029,
+   "e": 5.214
+  },
+  {
+   "text": "O Titanic levava mais de duas mil pessoas.",
+   "s": 5.593,
+   "e": 7.777
+  },
+  {
+   "text": "Perto da meia-noite,",
+   "s": 8.144,
+   "e": 8.965
+  },
+  {
+   "text": "o vigia gritou:",
+   "s": 9.243,
+   "e": 9.996
+  },
+  {
+   "text": "iceberg \u00e0 frente!",
+   "s": 10.212,
+   "e": 11.148
+  },
+  {
+   "text": "O gelo rasgou o casco por baixo da \u00e1gua.",
+   "s": 11.513,
+   "e": 13.385
+  },
+  {
+   "text": "Acontece que s\u00f3 havia botes para metade das pessoas.",
+   "s": 13.779,
+   "e": 16.381
+  },
+  {
+   "text": "Cerca de mil e quinhentas pessoas morreram.",
+   "s": 16.754,
+   "e": 18.765
+  },
+  {
+   "text": "Em 1914,",
+   "s": 19.142,
+   "e": 20.418
+  },
+  {
+   "text": "veio a regra:",
+   "s": 20.676,
+   "e": 21.236
+  },
+  {
+   "text": "bote para todos.",
+   "s": 21.456,
+   "e": 22.337
+  },
+  {
+   "text": "E criaram uma patrulha de icebergs.",
+   "s": 22.711,
+   "e": 24.428
+  },
+  {
+   "text": "Tudo mudou numa noite gelada.",
+   "s": 24.802,
+   "e": 26.19
+  },
+  {
+   "text": "Foi quando...",
+   "s": 26.567,
+   "e": 27.051
+  }
+ ]
+}
