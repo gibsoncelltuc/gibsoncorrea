@@ -12,40 +12,187 @@ Style: Ser,Inter Black,54,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,10
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NINGUÉM PRECISA MAIS
-Dialogue: 0,0:00:00.91,0:00:01.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR,{\c&HFFFFFF&}
-Dialogue: 0,0:00:01.46,0:00:02.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E VOCÊ GANHA
-Dialogue: 0,0:00:02.12,0:00:03.63,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}25{\c&HFFFFFF&} {\c&H2ED6FF&}ANOS{\c&HFFFFFF&} ACORDADO.
-Dialogue: 0,0:00:03.63,0:00:04.15,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS O PREÇO
-Dialogue: 0,0:00:04.15,0:00:05.17,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DISSO APARECE EM
-Dialogue: 0,0:00:05.17,0:00:06.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}POUCOS {\c&H2ED6FF&}DIAS.{\c&HFFFFFF&}
-Dialogue: 0,0:00:06.05,0:00:07.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CIDADES FUNCIONARIAM {\c&H2ED6FF&}VINTE{\c&HFFFFFF&}
-Dialogue: 0,0:00:07.24,0:00:07.97,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E {\c&H2ED6FF&}QUATRO{\c&HFFFFFF&} {\c&H2ED6FF&}HORAS{\c&HFFFFFF&}
-Dialogue: 0,0:00:07.97,0:00:08.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}POR {\c&H2ED6FF&}DIA.{\c&HFFFFFF&}
-Dialogue: 0,0:00:08.64,0:00:09.86,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DARIA PARA APRENDER
-Dialogue: 0,0:00:09.86,0:00:10.38,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}TRÊS{\c&HFFFFFF&} LÍNGUAS E
-Dialogue: 0,0:00:10.38,0:00:11.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VER TODAS AS
-Dialogue: 0,0:00:11.08,0:00:11.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÉRIES.
-Dialogue: 0,0:00:11.62,0:00:13.35,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM {\c&H2ED6FF&}1964,{\c&HFFFFFF&}
-Dialogue: 0,0:00:13.35,0:00:14.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} ESTUDANTE AMERICANO
-Dialogue: 0,0:00:14.46,0:00:15.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}RESOLVEU TESTAR.
-Dialogue: 0,0:00:15.44,0:00:16.39,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}RANDY GARDNER FICOU
-Dialogue: 0,0:00:16.39,0:00:17.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}ONZE{\c&HFFFFFF&} {\c&H2ED6FF&}DIAS{\c&HFFFFFF&} SEGUIDOS
-Dialogue: 0,0:00:17.19,0:00:18.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACORDADO.
-Dialogue: 0,0:00:18.20,0:00:19.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACONTECE QUE ELE
-Dialogue: 0,0:00:19.03,0:00:20.00,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESQUECIA PALAVRAS E
-Dialogue: 0,0:00:20.00,0:00:20.55,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VIA COISAS QUE
-Dialogue: 0,0:00:20.55,0:00:21.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NÃO EXISTIAM.
-Dialogue: 0,0:00:21.48,0:00:22.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMINDO,{\c&HFFFFFF&}
-Dialogue: 0,0:00:22.22,0:00:22.72,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} FAZ
-Dialogue: 0,0:00:22.72,0:00:23.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} {\c&H2ED6FF&}FAXINA{\c&HFFFFFF&} DO
-Dialogue: 0,0:00:23.48,0:00:24.23,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE ACUMULOU NO
-Dialogue: 0,0:00:24.23,0:00:24.73,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DIA.{\c&HFFFFFF&}
-Dialogue: 0,0:00:24.73,0:00:25.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SE ESTÁ VENDO
-Dialogue: 0,0:00:25.24,0:00:26.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ISSO DE MADRUGADA,
-Dialogue: 0,0:00:26.29,0:00:27.14,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VAI {\c&H2ED6FF&}DORMIR.{\c&HFFFFFF&}
-Dialogue: 0,0:00:27.14,0:00:28.04,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E IMAGINA QUE...
-Dialogue: 1,0:00:00.00,0:00:03.20,Tit,,0,0,0,,{\fad(80,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}NINGUÉM PRECISASSE DORMIR?
-Dialogue: 1,0:00:03.43,0:00:05.87,Tit,,0,0,0,,{\fad(120,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}ZZZ
-Dialogue: 1,0:00:05.87,0:00:08.43,Tit,,0,0,0,,{\fad(120,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}24 HORAS
-Dialogue: 1,0:00:00.00,0:00:04.00,Ser,,0,0,0,,{\fad(0,300)}E SE... #04
+Dialogue: 0,0:00:00.15,0:00:00.99,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}HOJE À {\c&H2ED6FF&}NOITE,{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.99,0:00:01.63,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VOCÊ TOMA {\c&H2ED6FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.63,0:00:02.21,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DECISÃO:
+Dialogue: 0,0:00:02.21,0:00:02.88,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NUNCA MAIS VAI
+Dialogue: 0,0:00:02.88,0:00:03.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR.{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.98,0:00:05.15,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PARECE {\c&H2ED6FF&}UM{\c&HFFFFFF&} {\c&H2ED6FF&}SUPERPODER.{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.75,0:00:06.32,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A GENTE PASSA
+Dialogue: 0,0:00:06.32,0:00:06.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} TERÇO DA
+Dialogue: 0,0:00:06.90,0:00:07.76,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VIDA DORMINDO.
+Dialogue: 0,0:00:08.39,0:00:09.37,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NUMA VIDA INTEIRA,
+Dialogue: 0,0:00:09.37,0:00:09.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÃO UNS {\c&H2ED6FF&}VINTE{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.78,0:00:10.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E {\c&H2ED6FF&}CINCO{\c&HFFFFFF&} {\c&H2ED6FF&}ANOS{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.46,0:00:11.43,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE OLHOS FECHADOS.
+Dialogue: 0,0:00:12.06,0:00:13.09,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}IMAGINA GANHAR ESSES
+Dialogue: 0,0:00:13.09,0:00:13.88,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}ANOS{\c&HFFFFFF&} DE VOLTA.
+Dialogue: 0,0:00:14.51,0:00:15.66,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DAVA PARA APRENDER
+Dialogue: 0,0:00:15.66,0:00:16.25,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}TRÊS{\c&HFFFFFF&} LÍNGUAS,
+Dialogue: 0,0:00:16.25,0:00:16.87,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VER TODAS AS
+Dialogue: 0,0:00:16.87,0:00:17.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÉRIES E AINDA
+Dialogue: 0,0:00:17.48,0:00:18.25,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ZERAR TODOS OS
+Dialogue: 0,0:00:18.25,0:00:18.71,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}JOGOS.
+Dialogue: 0,0:00:19.36,0:00:20.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AS CIDADES NUNCA
+Dialogue: 0,0:00:20.19,0:00:21.31,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}APAGARIAM AS LUZES.
+Dialogue: 0,0:00:21.96,0:00:22.72,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PADARIAS,
+Dialogue: 0,0:00:22.72,0:00:23.47,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESCOLAS E PARQUES
+Dialogue: 0,0:00:23.47,0:00:24.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ABERTOS A MADRUGADA
+Dialogue: 0,0:00:24.46,0:00:24.99,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}INTEIRA.
+Dialogue: 0,0:00:25.64,0:00:26.25,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENTÃO VOCÊ E
+Dialogue: 0,0:00:26.25,0:00:27.31,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A BIA COMBINAM:
+Dialogue: 0,0:00:27.31,0:00:27.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A PRIMEIRA {\c&H2ED6FF&}NOITE{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.90,0:00:28.49,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM CLARO COMEÇA
+Dialogue: 0,0:00:28.49,0:00:28.99,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AGORA.
+Dialogue: 0,0:00:29.61,0:00:30.35,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}MEIA-NOITE.{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.02,0:00:31.82,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TUDO TRANQUILO.
+Dialogue: 0,0:00:32.46,0:00:33.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VIDEOGAME,
+Dialogue: 0,0:00:33.20,0:00:34.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PIPOCA E MUITA
+Dialogue: 0,0:00:34.05,0:00:34.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CONVERSA.
+Dialogue: 0,0:00:35.24,0:00:36.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}TRÊS{\c&HFFFFFF&} DA MANHÃ.
+Dialogue: 0,0:00:36.65,0:00:37.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AS PIADAS COMEÇAM
+Dialogue: 0,0:00:37.48,0:00:38.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A FICAR ESTRANHAMENTE
+Dialogue: 0,0:00:38.64,0:00:39.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENGRAÇADAS.
+Dialogue: 0,0:00:39.93,0:00:40.77,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}SEIS{\c&HFFFFFF&} DA MANHÃ.
+Dialogue: 0,0:00:41.37,0:00:42.27,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O SOL NASCE,
+Dialogue: 0,0:00:42.27,0:00:42.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E OS OLHOS
+Dialogue: 0,0:00:42.78,0:00:43.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ARDEM.
+Dialogue: 0,0:00:43.82,0:00:44.63,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AGORA {\c&H2ED6FF&}UM{\c&HFFFFFF&} DADO
+Dialogue: 0,0:00:44.63,0:00:45.33,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}REAL ASSUSTA.
+Dialogue: 0,0:00:45.95,0:00:46.81,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DEPOIS DE DEZESSETE
+Dialogue: 0,0:00:46.81,0:00:47.93,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}HORAS{\c&HFFFFFF&} ACORDADO,
+Dialogue: 0,0:00:47.93,0:00:48.69,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} FUNCIONA
+Dialogue: 0,0:00:48.69,0:00:49.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PARECIDO COM O
+Dialogue: 0,0:00:49.45,0:00:49.95,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE ALGUÉM QUE
+Dialogue: 0,0:00:49.95,0:00:50.35,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}BEBEU.
+Dialogue: 0,0:00:51.00,0:00:51.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COM {\c&H2ED6FF&}VINTE{\c&HFFFFFF&} E
+Dialogue: 0,0:00:51.44,0:00:52.25,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}QUATRO{\c&HFFFFFF&} {\c&H2ED6FF&}HORAS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.25,0:00:53.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}FICA PIOR AINDA.
+Dialogue: 0,0:00:53.82,0:00:54.34,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E AÍ COMEÇA
+Dialogue: 0,0:00:54.34,0:00:55.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} COISA ESQUISITA:
+Dialogue: 0,0:00:55.58,0:00:56.54,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}OS {\c&H2ED6FF&}MICROSSONOS.{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.18,0:00:58.02,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} DESLIGA
+Dialogue: 0,0:00:58.02,0:00:58.87,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SOZINHO POR ALGUNS
+Dialogue: 0,0:00:58.87,0:00:59.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SEGUNDOS,
+Dialogue: 0,0:00:59.48,0:01:00.25,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MESMO DE OLHOS
+Dialogue: 0,0:01:00.25,0:01:00.86,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ABERTOS.
+Dialogue: 0,0:01:01.49,0:01:02.28,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VOCÊ NEM PERCEBE
+Dialogue: 0,0:01:02.28,0:01:03.02,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE DORMIU.
+Dialogue: 0,0:01:03.66,0:01:04.31,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS ALGUÉM JÁ
+Dialogue: 0,0:01:04.31,0:01:04.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}FOI MUITO MAIS
+Dialogue: 0,0:01:04.96,0:01:05.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LONGE DO QUE
+Dialogue: 0,0:01:05.45,0:01:06.09,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} {\c&H2ED6FF&}NOITE.{\c&HFFFFFF&}
+Dialogue: 0,0:01:06.74,0:01:07.42,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM {\c&H2ED6FF&}MIL{\c&HFFFFFF&} NOVECENTOS
+Dialogue: 0,0:01:07.42,0:01:07.99,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E SESSENTA E
+Dialogue: 0,0:01:07.99,0:01:08.47,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}QUATRO,{\c&HFFFFFF&}
+Dialogue: 0,0:01:08.47,0:01:09.68,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} ESTUDANTE AMERICANO
+Dialogue: 0,0:01:09.68,0:01:10.61,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CHAMADO RANDY GARDNER
+Dialogue: 0,0:01:10.61,0:01:11.41,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TOPOU {\c&H2ED6FF&}UM{\c&HFFFFFF&} DESAFIO
+Dialogue: 0,0:01:11.41,0:01:11.95,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE FEIRA DE
+Dialogue: 0,0:01:11.95,0:01:12.37,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CIÊNCIAS.
+Dialogue: 0,0:01:13.00,0:01:13.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELE FICOU {\c&H2ED6FF&}ONZE{\c&HFFFFFF&}
+Dialogue: 0,0:01:13.80,0:01:14.61,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DIAS{\c&HFFFFFF&} SEGUIDOS SEM
+Dialogue: 0,0:01:14.61,0:01:15.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR.{\c&HFFFFFF&}
+Dialogue: 0,0:01:15.67,0:01:16.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NO COMEÇO,
+Dialogue: 0,0:01:16.51,0:01:17.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TUDO BEM.
+Dialogue: 0,0:01:17.69,0:01:18.39,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DEPOIS,
+Dialogue: 0,0:01:18.39,0:01:19.52,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELE FICOU IRRITADO,
+Dialogue: 0,0:01:19.52,0:01:20.34,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESQUECIA PALAVRAS E
+Dialogue: 0,0:01:20.34,0:01:21.31,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EMBOLAVA A FALA.
+Dialogue: 0,0:01:21.95,0:01:22.52,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TEVE {\c&H2ED6FF&}UMA{\c&HFFFFFF&} {\c&H2ED6FF&}HORA{\c&HFFFFFF&}
+Dialogue: 0,0:01:22.52,0:01:22.97,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM QUE ELE
+Dialogue: 0,0:01:22.97,0:01:23.53,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACHOU QUE {\c&H2ED6FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:01:23.53,0:01:23.98,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PLACA DE RUA
+Dialogue: 0,0:01:23.98,0:01:24.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ERA {\c&H2ED6FF&}UMA{\c&HFFFFFF&} PESSOA.
+Dialogue: 0,0:01:25.44,0:01:26.10,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUANDO O DESAFIO
+Dialogue: 0,0:01:26.10,0:01:26.66,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACABOU,
+Dialogue: 0,0:01:26.66,0:01:27.55,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELE DORMIU CATORZE
+Dialogue: 0,0:01:27.55,0:01:28.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}HORAS{\c&HFFFFFF&} SEGUIDAS.
+Dialogue: 0,0:01:29.09,0:01:29.54,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS POR QUE
+Dialogue: 0,0:01:29.54,0:01:30.28,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O CORPO COBRA
+Dialogue: 0,0:01:30.28,0:01:30.87,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TÃO CARO?
+Dialogue: 0,0:01:31.53,0:01:32.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PORQUE {\c&H2ED6FF&}DORMIR{\c&HFFFFFF&} NÃO
+Dialogue: 0,0:01:32.19,0:01:33.00,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É DESLIGAR.
+Dialogue: 0,0:01:33.58,0:01:34.09,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É {\c&H2ED6FF&}HORA{\c&HFFFFFF&} DA
+Dialogue: 0,0:01:34.09,0:01:34.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}FAXINA.
+Dialogue: 0,0:01:35.28,0:01:36.42,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENQUANTO VOCÊ DORME,
+Dialogue: 0,0:01:36.42,0:01:37.07,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} LÍQUIDO LAVA
+Dialogue: 0,0:01:37.07,0:01:37.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} E
+Dialogue: 0,0:01:37.58,0:01:38.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LEVA EMBORA O
+Dialogue: 0,0:01:38.36,0:01:39.01,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LIXO QUE SOBROU
+Dialogue: 0,0:01:39.01,0:01:39.42,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DO {\c&H2ED6FF&}DIA.{\c&HFFFFFF&}
+Dialogue: 0,0:01:40.06,0:01:40.83,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SEM {\c&H2ED6FF&}SONO,{\c&HFFFFFF&}
+Dialogue: 0,0:01:40.83,0:01:41.33,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESSE LIXO VAI
+Dialogue: 0,0:01:41.33,0:01:42.23,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SE ACUMULANDO.
+Dialogue: 0,0:01:42.87,0:01:43.61,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E TEM MAIS:
+Dialogue: 0,0:01:43.61,0:01:44.34,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DORMINDO,
+Dialogue: 0,0:01:44.34,0:01:45.31,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} ORGANIZA
+Dialogue: 0,0:01:45.31,0:01:45.72,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O QUE VOCÊ
+Dialogue: 0,0:01:45.72,0:01:46.55,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}APRENDEU E GUARDA
+Dialogue: 0,0:01:46.55,0:01:47.11,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AS MEMÓRIAS.
+Dialogue: 0,0:01:47.75,0:01:48.40,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUEM DORME MENOS
+Dialogue: 0,0:01:48.40,0:01:49.04,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE {\c&H2ED6FF&}SEIS{\c&HFFFFFF&} {\c&H2ED6FF&}HORAS{\c&HFFFFFF&}
+Dialogue: 0,0:01:49.04,0:01:50.01,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PEGA RESFRIADO COM
+Dialogue: 0,0:01:50.01,0:01:51.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MUITO MAIS FACILIDADE.
+Dialogue: 0,0:01:51.91,0:01:52.83,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM LABORATÓRIO,
+Dialogue: 0,0:01:52.83,0:01:53.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}RATOS IMPEDIDOS DE
+Dialogue: 0,0:01:53.80,0:01:54.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR{\c&HFFFFFF&} MORRERAM EM
+Dialogue: 0,0:01:54.64,0:01:55.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}POUCAS SEMANAS.
+Dialogue: 0,0:01:56.12,0:01:56.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E EXISTE {\c&H2ED6FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:01:56.80,0:01:57.61,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DOENÇA RARÍSSIMA EM
+Dialogue: 0,0:01:57.61,0:01:58.15,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE A PESSOA
+Dialogue: 0,0:01:58.15,0:01:58.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PERDE A CAPACIDADE
+Dialogue: 0,0:01:58.96,0:01:59.52,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE {\c&H2ED6FF&}DORMIR.{\c&HFFFFFF&}
+Dialogue: 0,0:02:00.11,0:02:01.21,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELA NÃO SOBREVIVE.
+Dialogue: 0,0:02:01.83,0:02:02.41,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENTÃO,
+Dialogue: 0,0:02:02.41,0:02:03.15,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NUNCA {\c&H2ED6FF&}DORMIR{\c&HFFFFFF&} NÃO
+Dialogue: 0,0:02:03.15,0:02:04.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É {\c&H2ED6FF&}SUPERPODER.{\c&HFFFFFF&}
+Dialogue: 0,0:02:04.63,0:02:05.57,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É {\c&H2ED6FF&}UMA{\c&HFFFFFF&} ARMADILHA.
+Dialogue: 0,0:02:06.20,0:02:07.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS A NATUREZA
+Dialogue: 0,0:02:07.08,0:02:07.67,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TEM UNS TRUQUES
+Dialogue: 0,0:02:07.67,0:02:08.26,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CURIOSOS.
+Dialogue: 0,0:02:08.90,0:02:09.71,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}GOLFINHO{\c&HFFFFFF&} DORME
+Dialogue: 0,0:02:09.71,0:02:10.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COM {\c&H2ED6FF&}METADE{\c&HFFFFFF&} DO
+Dialogue: 0,0:02:10.36,0:02:11.17,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} DE CADA
+Dialogue: 0,0:02:11.17,0:02:11.56,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VEZ,
+Dialogue: 0,0:02:11.56,0:02:12.55,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PARA CONTINUAR NADANDO
+Dialogue: 0,0:02:12.55,0:02:13.32,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E RESPIRANDO.
+Dialogue: 0,0:02:13.97,0:02:15.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ALGUMAS AVES MARINHAS
+Dialogue: 0,0:02:15.05,0:02:16.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COCHILAM ENQUANTO VOAM,
+Dialogue: 0,0:02:16.24,0:02:17.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}POR POUCOS SEGUNDOS.
+Dialogue: 0,0:02:17.93,0:02:18.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E {\c&H2ED6FF&}UM{\c&HFFFFFF&} {\c&H2ED6FF&}PARDAL{\c&HFFFFFF&}
+Dialogue: 0,0:02:18.50,0:02:19.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AMERICANO DORME SÓ
+Dialogue: 0,0:02:19.50,0:02:20.07,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} TERÇO DO
+Dialogue: 0,0:02:20.07,0:02:20.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NORMAL DURANTE A
+Dialogue: 0,0:02:20.78,0:02:21.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MIGRAÇÃO.
+Dialogue: 0,0:02:21.86,0:02:22.77,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} AGÊNCIA MILITAR
+Dialogue: 0,0:02:22.77,0:02:23.68,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DOS ESTADOS UNIDOS
+Dialogue: 0,0:02:23.68,0:02:24.33,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CHEGOU A PAGAR
+Dialogue: 0,0:02:24.33,0:02:24.99,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESTUDOS COM ESSE
+Dialogue: 0,0:02:24.99,0:02:25.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}PARDAL,{\c&HFFFFFF&}
+Dialogue: 0,0:02:25.51,0:02:26.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SONHANDO COM SOLDADOS
+Dialogue: 0,0:02:26.51,0:02:27.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE NÃO PRECISASSEM
+Dialogue: 0,0:02:27.36,0:02:27.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR.{\c&HFFFFFF&}
+Dialogue: 0,0:02:28.38,0:02:29.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ATÉ HOJE,
+Dialogue: 0,0:02:29.12,0:02:30.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NINGUÉM DESCOBRIU COMO
+Dialogue: 0,0:02:30.03,0:02:30.70,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}FAZER ISSO.
+Dialogue: 0,0:02:31.34,0:02:32.00,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENTÃO,
+Dialogue: 0,0:02:32.00,0:02:32.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PENSANDO BEM,
+Dialogue: 0,0:02:32.80,0:02:33.30,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR{\c&HFFFFFF&} É QUE
+Dialogue: 0,0:02:33.30,0:02:34.21,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É O {\c&H2ED6FF&}SUPERPODER.{\c&HFFFFFF&}
+Dialogue: 0,0:02:34.81,0:02:35.42,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É O MOMENTO
+Dialogue: 0,0:02:35.42,0:02:35.79,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM QUE O
+Dialogue: 0,0:02:35.79,0:02:36.28,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SEU CORPO SE
+Dialogue: 0,0:02:36.28,0:02:37.17,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CONSERTA SOZINHO.
+Dialogue: 0,0:02:37.84,0:02:38.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SE VOCÊ ESTÁ
+Dialogue: 0,0:02:38.24,0:02:38.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VENDO ISSO DE
+Dialogue: 0,0:02:38.90,0:02:39.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MADRUGADA,
+Dialogue: 0,0:02:39.62,0:02:40.06,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}JÁ SABE O
+Dialogue: 0,0:02:40.06,0:02:40.66,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE FAZER.
+Dialogue: 0,0:02:41.24,0:02:41.74,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E SE VOCÊ
+Dialogue: 0,0:02:41.74,0:02:42.81,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NUNCA MAIS DORMISSE,
+Dialogue: 0,0:02:42.81,0:02:43.30,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O QUE IA
+Dialogue: 0,0:02:43.30,0:02:44.11,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}FAZER COM TANTAS
+Dialogue: 0,0:02:44.11,0:02:44.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}HORAS{\c&HFFFFFF&} A MAIS?
+Dialogue: 1,0:00:00.00,0:00:03.20,Tit,,0,0,0,,{\fad(80,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}VOCÊ NUNCA MAIS DORMISSE?
+Dialogue: 1,0:00:00.00,0:00:04.00,Ser,,0,0,0,,{\fad(0,300)}E SE... #05
