@@ -95,9 +95,11 @@ function passo(r: Robo, p: number) {
     const f = r.faixas!;
     if (p < f[0].compra || p > f[f.length - 1].venda) r.fora++;
     for (const x of f) {
-      if (x.estado === 'dinheiro' && p <= x.compra) { x.moedas = compra(r, x.usd, p); x.usd = 0; x.estado = 'moeda'; }
+      // ordem limitada: compra exatamente no degrau e vende exatamente no degrau de cima (11/12: preencher no preço do
+      // momento, que às vezes já tinha passado do degrau, inflava o lucro em ~3x — um robô de verdade não ganha esse pulo)
+      if (x.estado === 'dinheiro' && p <= x.compra) { x.moedas = compra(r, x.usd, x.compra); x.usd = 0; x.estado = 'moeda'; }
       else if (x.estado === 'moeda' && p >= x.venda) {
-        const usd = venda(r, x.moedas, p);
+        const usd = venda(r, x.moedas, x.venda);
         const custo = CAPITAL / f.length; r.lucroCiclos += usd - custo; r.ciclos++;
         x.usd = usd; x.moedas = 0; x.estado = 'dinheiro';
       }
@@ -151,7 +153,7 @@ function relatorio(fim = false) {
   const L = [
     `# Grid, grid com hedge e rebalanceamento — ${new Date(inicio).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} até ${new Date(agora).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}${fim ? ' (fim)' : ' (parcial)'}`, '',
     `Conta demo de US$ ${CAPITAL} por robô (≈ 2 SOL), preço real a cada 5 s (DexScreener, par mais líquido), taxa de ${br(TAXA * 100)}% por negócio + US$ ${br(TX, 3)} de rede. "Parado 50/50" = comprar metade e não mexer mais (o que o robô precisa vencer).`, '',
-    'Robôs "taxa baixa 0,05%": mesma estratégia com o custo de um pool concentrado SOL/USDC (Orca/Raydium, 0,01–0,05%) e, no hedge, a taxa da Hyperliquid com ordem limitada (0,015%); entraram no teste às 20h25 de 10/12, então comparam com o próprio preço de entrada.', '',
+    'Robôs "taxa baixa 0,05%": mesma estratégia com o custo de um pool concentrado SOL/USDC (Orca/Raydium, 0,01–0,05%) e, no hedge, a taxa da Hyperliquid com ordem limitada (0,015%). Grid negocia com ordem limitada: compra e vende exatamente no preço do degrau (sem ganhar o pulo do preço).', '',
     '| # | Ativo | Robô | Negócios | Ciclos | Taxas (US$) | Valor agora | **Lucro (US$)** | Lucro % | Parado 50/50 | Robô − parado | Preço do ativo | Fora da faixa |',
     '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...linhas.map((x, i) => `| ${i + 1} | ${x.r.ativo} | ${x.r.nome} | ${x.r.negocios} | ${x.r.ciclos} | ${br(x.r.taxas)} | ${br(x.v)} | **${sg(x.luc)}** | ${sg((x.luc / CAPITAL) * 100)}% | ${sg(x.hodl - CAPITAL)} | ${sg(x.vsHodl)} | ${sg(x.mov * 100, 1)}% (mín ${sg((x.r.minP / x.r.p0 - 1) * 100, 1)}%, máx ${sg((x.r.maxP / x.r.p0 - 1) * 100, 1)}%) | ${x.r.tipo === 'grade' ? Math.round((x.r.fora / Math.max(1, x.r.amostras)) * 100) + '%' : '-'} |`),

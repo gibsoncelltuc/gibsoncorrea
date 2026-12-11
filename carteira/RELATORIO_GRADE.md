@@ -1,49 +1,49 @@
-# Grid, grid com hedge e rebalanceamento — 10/12/2026, 16:47:05 até 08:37:29 (parcial)
+# Grid, grid com hedge e rebalanceamento — 11/12/2026, 09:07:14 até 09:07:30 (parcial)
 
 Conta demo de US$ 120 por robô (≈ 2 SOL), preço real a cada 5 s (DexScreener, par mais líquido), taxa de 0,30% por negócio + US$ 0,002 de rede. "Parado 50/50" = comprar metade e não mexer mais (o que o robô precisa vencer).
 
-Robôs "taxa baixa 0,05%": mesma estratégia com o custo de um pool concentrado SOL/USDC (Orca/Raydium, 0,01–0,05%) e, no hedge, a taxa da Hyperliquid com ordem limitada (0,015%); entraram no teste às 20h25 de 10/12, então comparam com o próprio preço de entrada.
+Robôs "taxa baixa 0,05%": mesma estratégia com o custo de um pool concentrado SOL/USDC (Orca/Raydium, 0,01–0,05%) e, no hedge, a taxa da Hyperliquid com ordem limitada (0,015%). Grid negocia com ordem limitada: compra e vende exatamente no preço do degrau (sem ganhar o pulo do preço).
 
 | # | Ativo | Robô | Negócios | Ciclos | Taxas (US$) | Valor agora | **Lucro (US$)** | Lucro % | Parado 50/50 | Robô − parado | Preço do ativo | Fora da faixa |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | POPCAT | Grid ±1% em 10 degraus — taxa baixa 0,05% | 86 | 45 | 0,73 | 123,30 | **+3,30** | +2,75% | +1,13 | +2,17 | +1,9% (mín -0,9%, máx +2,2%) | 25% |
-| 2 | POPCAT | Grid ±3% em 12 degraus — taxa baixa 0,05% | 27 | 15 | 0,23 | 121,73 | **+1,73** | +1,44% | +1,13 | +0,60 | +1,9% (mín -0,9%, máx +2,2%) | 0% |
-| 3 | POPCAT | Grid ±5% em 10 degraus — taxa baixa 0,05% | 9 | 5 | 0,11 | 121,46 | **+1,46** | +1,22% | +1,13 | +0,33 | +1,9% (mín -0,9%, máx +2,2%) | 0% |
-| 4 | BONK | Grid ±1% em 10 degraus — taxa baixa 0,05% | 70 | 34 | 0,60 | 121,21 | **+1,21** | +1,01% | -0,06 | +1,28 | -0,1% (mín -1,9%, máx +0,9%) | 20% |
-| 5 | BONK | Grid ±3% em 12 degraus — taxa baixa 0,05% | 15 | 7 | 0,14 | 120,29 | **+0,29** | +0,25% | -0,06 | +0,36 | -0,1% (mín -1,9%, máx +0,9%) | 0% |
-| 6 | POPCAT | Grid ±5% em 10 degraus | 11 | 5 | 0,57 | 120,24 | **+0,24** | +0,20% | -0,31 | +0,54 | -0,2% (mín -3,0%, máx +0,7%) | 0% |
-| 7 | POPCAT | Grid ±3% em 12 degraus | 31 | 15 | 1,16 | 120,18 | **+0,18** | +0,15% | -0,31 | +0,48 | -0,2% (mín -3,0%, máx +0,7%) | 0% |
-| 8 | BONK | Grid ±5% em 10 degraus — taxa baixa 0,05% | 3 | 1 | 0,06 | 120,07 | **+0,07** | +0,06% | -0,06 | +0,13 | -0,1% (mín -1,9%, máx +0,9%) | 0% |
-| 9 | POPCAT | Grid ±10% em 10 degraus | 3 | 1 | 0,27 | 119,96 | **-0,04** | -0,03% | -0,31 | +0,27 | -0,2% (mín -3,0%, máx +0,7%) | 0% |
-| 10 | BONK | Grid ±3% em 12 degraus com hedge — taxa baixa 0,05% | 15 | 7 | 0,17 | 119,83 | **-0,17** | -0,14% | -0,06 | -0,11 | -0,1% (mín -1,9%, máx +0,9%) | 0% |
-| 11 | BONK | Grid ±5% em 10 degraus | 12 | 5 | 0,61 | 119,77 | **-0,23** | -0,19% | -0,60 | +0,37 | -0,7% (mín -2,6%, máx +0,2%) | 0% |
-| 12 | SOL | Grid ±3% em 12 degraus com hedge — taxa baixa 0,05% | 24 | 10 | 0,25 | 119,75 | **-0,25** | -0,21% | -0,84 | +0,59 | -1,3% (mín -2,6%, máx +1,0%) | 0% |
-| 13 | POPCAT | Grid ±3% em 12 degraus com hedge — taxa baixa 0,05% | 27 | 15 | 0,27 | 119,73 | **-0,27** | -0,23% | +1,13 | -1,40 | +1,9% (mín -0,9%, máx +2,2%) | 0% |
-| 14 | POPCAT | Rebalanceamento a cada 1% de desvio | 0 | 0 | 0,18 | 119,69 | **-0,31** | -0,25% | -0,31 | +0,00 | -0,2% (mín -3,0%, máx +0,7%) | - |
-| 15 | POPCAT | Rebalanceamento a cada 3% de desvio | 0 | 0 | 0,18 | 119,69 | **-0,31** | -0,25% | -0,31 | +0,00 | -0,2% (mín -3,0%, máx +0,7%) | - |
-| 16 | SOL | Grid ±10% em 10 degraus com hedge | 3 | 0 | 0,31 | 119,69 | **-0,31** | -0,26% | -2,28 | +1,97 | -3,5% (mín -4,7%, máx +0,3%) | 0% |
-| 17 | BONK | Grid ±10% em 10 degraus com hedge | 3 | 1 | 0,31 | 119,69 | **-0,31** | -0,26% | -0,60 | +0,29 | -0,7% (mín -2,6%, máx +0,2%) | 0% |
-| 18 | POPCAT | Grid ±10% em 10 degraus com hedge | 3 | 1 | 0,31 | 119,69 | **-0,31** | -0,26% | -0,31 | -0,00 | -0,2% (mín -3,0%, máx +0,7%) | 0% |
-| 19 | BONK | Grid ±10% em 10 degraus | 3 | 1 | 0,27 | 119,65 | **-0,35** | -0,29% | -0,60 | +0,25 | -0,7% (mín -2,6%, máx +0,2%) | 0% |
-| 20 | SOL | Grid ±3% em 12 degraus — taxa baixa 0,05% | 24 | 10 | 0,20 | 119,61 | **-0,39** | -0,32% | -0,84 | +0,45 | -1,3% (mín -2,6%, máx +1,0%) | 0% |
-| 21 | SOL | Grid ±5% em 10 degraus com hedge | 5 | 0 | 0,40 | 119,60 | **-0,40** | -0,33% | -2,28 | +1,88 | -3,5% (mín -4,7%, máx +0,3%) | 0% |
-| 22 | SOL | Grid ±5% em 10 degraus — taxa baixa 0,05% | 8 | 3 | 0,10 | 119,55 | **-0,45** | -0,38% | -0,84 | +0,38 | -1,3% (mín -2,6%, máx +1,0%) | 0% |
-| 23 | SOL | Grid ±1% em 10 degraus com hedge — taxa baixa 0,05% | 50 | 22 | 0,53 | 119,47 | **-0,53** | -0,44% | -0,84 | +0,31 | -1,3% (mín -2,6%, máx +1,0%) | 44% |
-| 24 | BONK | Grid ±3% em 12 degraus | 31 | 14 | 1,15 | 119,44 | **-0,56** | -0,47% | -0,60 | +0,04 | -0,7% (mín -2,6%, máx +0,2%) | 0% |
-| 25 | BONK | Rebalanceamento a cada 1% de desvio | 0 | 0 | 0,18 | 119,40 | **-0,60** | -0,50% | -0,60 | +0,00 | -0,7% (mín -2,6%, máx +0,2%) | - |
-| 26 | BONK | Rebalanceamento a cada 3% de desvio | 0 | 0 | 0,18 | 119,40 | **-0,60** | -0,50% | -0,60 | +0,00 | -0,7% (mín -2,6%, máx +0,2%) | - |
-| 27 | POPCAT | Grid ±5% em 10 degraus com hedge | 11 | 5 | 0,66 | 119,34 | **-0,66** | -0,55% | -0,31 | -0,36 | -0,2% (mín -3,0%, máx +0,7%) | 0% |
-| 28 | BONK | Grid ±5% em 10 degraus com hedge | 12 | 5 | 0,71 | 119,29 | **-0,71** | -0,59% | -0,60 | -0,11 | -0,7% (mín -2,6%, máx +0,2%) | 0% |
-| 29 | BONK | Grid ±1% em 10 degraus com hedge — taxa baixa 0,05% | 70 | 34 | 0,73 | 119,27 | **-0,73** | -0,61% | -0,06 | -0,66 | -0,1% (mín -1,9%, máx +0,9%) | 20% |
-| 30 | SOL | Grid ±1% em 10 degraus — taxa baixa 0,05% | 50 | 22 | 0,43 | 119,14 | **-0,86** | -0,72% | -0,84 | -0,03 | -1,3% (mín -2,6%, máx +1,0%) | 44% |
-| 31 | POPCAT | Grid ±1% em 10 degraus com hedge — taxa baixa 0,05% | 86 | 45 | 0,90 | 119,10 | **-0,90** | -0,75% | +1,13 | -2,02 | +1,9% (mín -0,9%, máx +2,2%) | 25% |
-| 32 | SOL | Rebalanceamento a cada 3% de desvio | 0 | 0 | 0,18 | 117,72 | **-2,28** | -1,90% | -2,28 | +0,00 | -3,5% (mín -4,7%, máx +0,3%) | - |
-| 33 | SOL | Rebalanceamento a cada 1% de desvio | 1 | 1 | 0,19 | 117,72 | **-2,28** | -1,90% | -2,28 | -0,00 | -3,5% (mín -4,7%, máx +0,3%) | - |
-| 34 | SOL | Grid ±10% em 10 degraus | 3 | 0 | 0,27 | 117,72 | **-2,28** | -1,90% | -2,28 | -0,01 | -3,5% (mín -4,7%, máx +0,3%) | 0% |
-| 35 | SOL | Grid ±5% em 10 degraus | 5 | 0 | 0,34 | 117,16 | **-2,84** | -2,36% | -2,28 | -0,56 | -3,5% (mín -4,7%, máx +0,3%) | 0% |
-| 36 | SOL | Grid ±3% em 12 degraus | 13 | 3 | 0,58 | 116,50 | **-3,50** | -2,91% | -2,28 | -1,22 | -3,5% (mín -4,7%, máx +0,3%) | 38% |
+| 1 | SOL | Grid ±1% em 10 degraus — taxa baixa 0,05% | 0 | 0 | 0,03 | 119,98 | **-0,02** | -0,02% | -0,02 | -0,00 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 2 | SOL | Grid ±5% em 10 degraus — taxa baixa 0,05% | 0 | 0 | 0,03 | 119,98 | **-0,02** | -0,02% | -0,02 | -0,00 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 3 | SOL | Grid ±3% em 12 degraus — taxa baixa 0,05% | 0 | 0 | 0,04 | 119,97 | **-0,03** | -0,02% | -0,02 | -0,00 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 4 | SOL | Grid ±1% em 10 degraus com hedge — taxa baixa 0,05% | 0 | 0 | 0,04 | 119,96 | **-0,04** | -0,03% | -0,02 | -0,02 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 5 | SOL | Grid ±3% em 12 degraus com hedge — taxa baixa 0,05% | 0 | 0 | 0,04 | 119,96 | **-0,04** | -0,04% | -0,02 | -0,02 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 6 | BONK | Grid ±3% em 12 degraus com hedge — taxa baixa 0,05% | 1 | 0 | 0,05 | 119,95 | **-0,05** | -0,04% | -0,06 | +0,01 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 7 | BONK | Grid ±1% em 10 degraus com hedge — taxa baixa 0,05% | 1 | 0 | 0,05 | 119,95 | **-0,05** | -0,05% | -0,06 | +0,01 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 8 | BONK | Grid ±5% em 10 degraus — taxa baixa 0,05% | 0 | 0 | 0,03 | 119,94 | **-0,06** | -0,05% | -0,06 | +0,01 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 9 | POPCAT | Grid ±3% em 12 degraus com hedge — taxa baixa 0,05% | 1 | 0 | 0,05 | 119,94 | **-0,06** | -0,05% | -0,13 | +0,07 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 10 | POPCAT | Grid ±1% em 10 degraus com hedge — taxa baixa 0,05% | 1 | 0 | 0,05 | 119,93 | **-0,07** | -0,06% | -0,13 | +0,06 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 11 | BONK | Grid ±3% em 12 degraus — taxa baixa 0,05% | 1 | 0 | 0,04 | 119,93 | **-0,07** | -0,06% | -0,06 | -0,01 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 12 | BONK | Grid ±1% em 10 degraus — taxa baixa 0,05% | 1 | 0 | 0,04 | 119,93 | **-0,07** | -0,06% | -0,06 | -0,01 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 13 | POPCAT | Grid ±5% em 10 degraus — taxa baixa 0,05% | 1 | 0 | 0,04 | 119,88 | **-0,12** | -0,10% | -0,13 | +0,01 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 14 | POPCAT | Grid ±3% em 12 degraus — taxa baixa 0,05% | 1 | 0 | 0,04 | 119,86 | **-0,14** | -0,11% | -0,13 | -0,01 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 15 | POPCAT | Grid ±1% em 10 degraus — taxa baixa 0,05% | 1 | 0 | 0,04 | 119,86 | **-0,14** | -0,12% | -0,13 | -0,01 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 16 | SOL | Grid ±5% em 10 degraus | 0 | 0 | 0,15 | 119,86 | **-0,14** | -0,12% | -0,17 | +0,03 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 17 | SOL | Grid ±10% em 10 degraus | 0 | 0 | 0,15 | 119,86 | **-0,14** | -0,12% | -0,17 | +0,03 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 18 | SOL | Grid ±3% em 12 degraus | 0 | 0 | 0,16 | 119,85 | **-0,15** | -0,13% | -0,17 | +0,02 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 19 | SOL | Rebalanceamento a cada 1% de desvio | 0 | 0 | 0,18 | 119,83 | **-0,17** | -0,14% | -0,17 | +0,00 | +0,0% (mín +0,0%, máx +0,0%) | - |
+| 20 | SOL | Rebalanceamento a cada 3% de desvio | 0 | 0 | 0,18 | 119,83 | **-0,17** | -0,14% | -0,17 | +0,00 | +0,0% (mín +0,0%, máx +0,0%) | - |
+| 21 | SOL | Grid ±5% em 10 degraus com hedge | 0 | 0 | 0,18 | 119,82 | **-0,18** | -0,15% | -0,17 | -0,00 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 22 | SOL | Grid ±10% em 10 degraus com hedge | 0 | 0 | 0,18 | 119,82 | **-0,18** | -0,15% | -0,17 | -0,00 | +0,0% (mín +0,0%, máx +0,0%) | 0% |
+| 23 | POPCAT | Grid ±10% em 10 degraus com hedge | 0 | 0 | 0,18 | 119,82 | **-0,18** | -0,15% | -0,28 | +0,10 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 24 | BONK | Grid ±5% em 10 degraus com hedge | 0 | 0 | 0,18 | 119,82 | **-0,18** | -0,15% | -0,21 | +0,04 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 25 | BONK | Grid ±10% em 10 degraus com hedge | 0 | 0 | 0,18 | 119,82 | **-0,18** | -0,15% | -0,21 | +0,04 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 26 | BONK | Grid ±5% em 10 degraus | 0 | 0 | 0,15 | 119,82 | **-0,18** | -0,15% | -0,21 | +0,04 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 27 | BONK | Grid ±10% em 10 degraus | 0 | 0 | 0,15 | 119,82 | **-0,18** | -0,15% | -0,21 | +0,04 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 28 | BONK | Rebalanceamento a cada 1% de desvio | 0 | 0 | 0,18 | 119,79 | **-0,21** | -0,18% | -0,21 | +0,00 | -0,1% (mín -0,1%, máx +0,0%) | - |
+| 29 | BONK | Rebalanceamento a cada 3% de desvio | 0 | 0 | 0,18 | 119,79 | **-0,21** | -0,18% | -0,21 | +0,00 | -0,1% (mín -0,1%, máx +0,0%) | - |
+| 30 | BONK | Grid ±3% em 12 degraus | 1 | 0 | 0,19 | 119,78 | **-0,22** | -0,18% | -0,21 | -0,01 | -0,1% (mín -0,1%, máx +0,0%) | 0% |
+| 31 | POPCAT | Grid ±5% em 10 degraus com hedge | 1 | 0 | 0,22 | 119,78 | **-0,22** | -0,19% | -0,28 | +0,06 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 32 | POPCAT | Grid ±10% em 10 degraus | 0 | 0 | 0,15 | 119,77 | **-0,23** | -0,19% | -0,28 | +0,05 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 33 | POPCAT | Grid ±5% em 10 degraus | 1 | 0 | 0,19 | 119,73 | **-0,27** | -0,23% | -0,28 | +0,01 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
+| 34 | POPCAT | Rebalanceamento a cada 1% de desvio | 0 | 0 | 0,18 | 119,72 | **-0,28** | -0,23% | -0,28 | +0,00 | -0,2% (mín -0,2%, máx +0,0%) | - |
+| 35 | POPCAT | Rebalanceamento a cada 3% de desvio | 0 | 0 | 0,18 | 119,72 | **-0,28** | -0,23% | -0,28 | +0,00 | -0,2% (mín -0,2%, máx +0,0%) | - |
+| 36 | POPCAT | Grid ±3% em 12 degraus | 1 | 0 | 0,19 | 119,71 | **-0,29** | -0,24% | -0,28 | -0,01 | -0,2% (mín -0,2%, máx +0,0%) | 0% |
 
-Falhas de leitura de preço: 0; pausas de mais de 1 min: 0; preços malucos ignorados: 0; leituras em que os dois pares discordaram (ignoradas): 67.
+Falhas de leitura de preço: 0; pausas de mais de 1 min: 0; preços malucos ignorados: 0; leituras em que os dois pares discordaram (ignoradas): 0.
 
 ## O que cada robô faz
 
