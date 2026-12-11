@@ -237,7 +237,7 @@ function evalCurve(cv, f) {
   return co[2 * lo + 1] + (co[2 * hi + 1] - co[2 * lo + 1]) * t;
 }
 
-const NODES = {}; const ALPHA = {}; const WAVE = []; const ROOTS = []; const BILL = [];
+const NODES = {}; const ALPHA = {}; const WAVE = []; const ROOTS = []; const BILL = []; const FLY = []; const DRIFT = []; const BOB = []; let WAVE_CURVE = false;
 async function load() {
   const base = P.get('d') || 'data/';
   META = await (await fetch(base + 'tracks.json')).json();
@@ -289,7 +289,7 @@ async function load() {
       if (x.tsky) { m.material = skyMat(x, m.geometry); continue; }
       if (isA || ud.wave) mat = toonMat(x, isA || x.talpha);
       else { const k = JSON.stringify(x); mat = cache[k] || (cache[k] = toonMat(x, x.talpha)); }
-      if (ud.wave) { mat.defines = { WAVE: 1 }; WAVE.push(mat); }
+      if (ud.wave) { mat.defines = { WAVE: 1 }; WAVE.push(mat); mat.uniforms.uWaveH.value = ud.wh ?? 0.16; }
       let isChar = false; for (let q = m; q; q = q.parent) if (/root$/.test(q.name || '')) { isChar = true; break; }
       m.material = mat; m.frustumCulled = true; m.receiveShadow = !isChar; m.castShadow = !(isA || x.talpha || /^rain\d+$/.test(name));
       if (isA) (ALPHA[name] = ALPHA[name] || []).push(mat);
@@ -305,10 +305,17 @@ async function load() {
   // chuva presa a camera
   for (const name in NODES) if (/^rain\d+$/.test(name)) camera.add(NODES[name]);
   for (const name in NODES) if ((NODES[name].userData || {}).bill) BILL.push(NODES[name]);
+  // aves em voo (procedural, deterministico por quadro): fly = 'cx,cy,cz,rx,ry,w,ph'; asas = filhos *_wl / *_wr
+  for (const name in NODES) { const u = NODES[name].userData || {};
+    if (u.fly) { const n = NODES[name]; const q = u.fly.split(',').map(Number); const wl = [], wr = [];
+      n.traverse(o => { if (/_wl$/.test(o.name)) wl.push(o); if (/_wr$/.test(o.name)) wr.push(o); });
+      FLY.push({ n, q, wl, wr, fs: u.flap || 0.55 }); }
+    if (u.bob) { const n = NODES[name]; BOB.push({ n, v: u.bob.split(',').map(Number), z0: n.position.z, rx0: n.rotation.x, ry0: n.rotation.y }); }
+    if (u.drift) DRIFT.push({ n: NODES[name], v: u.drift.split(',').map(Number), p0: NODES[name].position.clone() }); }
   // curvas
   for (const c of META.curves) {
     const co = new Float32Array(BIN, c.o, 2 * c.c); const it = new Uint8Array(BIN, c.o + 8 * c.c, c.c);
-    const cv = { ...c, co, it, node: NODES[c.n] };
+    const cv = { ...c, co, it, node: NODES[c.n] }; if (c.p && c.p.startsWith('modifiers["wave"]')) WAVE_CURVE = true;
     if (c.k === 'obj' && !cv.node && c.n !== META.cam) continue;
     CURV.push(cv);
   }
@@ -345,6 +352,13 @@ window.renderFrame = (f) => {
     else if (cv.k === 'light') LE[cv.n] = v;
     else if (cv.k === 'comp') { if (cv.p.includes('gain')) gain[cv.i] = v; else sat = v; }
   }
+  for (const b of FLY) { const [cx, cy, cz, rx, ry, w, ph] = b.q; const a = w * f + ph;
+    b.n.position.set(cx + rx * Math.cos(a), cy + ry * Math.sin(a), cz + 0.35 * Math.sin(2.3 * a + ph));
+    b.n.rotation.set(0.0, 0.0, Math.atan2(w * ry * Math.cos(a), -w * rx * Math.sin(a)) - Math.PI / 2, 'ZYX');
+    const fl = Math.sin(f * b.fs + ph * 3.0); const g = 0.15 + 0.85 * Math.max(0, Math.sin(f * 0.05 + ph * 5));   // bate asas e plana
+    for (const o of b.wl) o.rotation.y = -0.75 * fl * g; for (const o of b.wr) o.rotation.y = 0.75 * fl * g; }
+  for (const b of BOB) { const [A, sp, ph] = b.v; b.n.position.z = b.z0 + A * Math.sin(f * sp + ph); b.n.rotation.x = b.rx0 + A * 0.35 * Math.sin(f * sp * 0.8 + ph + 1.1); b.n.rotation.y = b.ry0 + A * 0.5 * Math.sin(f * sp * 1.1 + ph + 2.3); }
+  for (const d of DRIFT) { d.n.position.set(d.p0.x + d.v[0] * f, d.p0.y + d.v[1] * f, d.p0.z); }
   for (const name in NODES) { const n = NODES[name]; n.visible = !(Math.abs(n.scale.x) < 1e-4 || Math.abs(n.scale.y) < 1e-4 || Math.abs(n.scale.z) < 1e-4); }
   if (P.get('nocrowd') === '1') for (const name in NODES) if (name.startsWith('crowd')) NODES[name].visible = false;
   // camera
@@ -370,7 +384,7 @@ window.renderFrame = (f) => {
     const c = new THREE.Color(...META.world.map((v, i) => Math.min(1, sr(v * META.world_strength) * gain[i]))); const hsl = {}; c.getHSL(hsl);
     c.setHSL(hsl.h, hsl.s * sat, hsl.l); scene.background.setRGB(c.r, c.g, c.b, THREE.LinearSRGBColorSpace); }
   for (const r of ROOTS) {
-    const vis = r.node.visible && r.node.parent && r.node.parent.visible !== false;
+    r.node.getWorldPosition(tmpV); const vis = r.node.visible && r.node.parent && r.node.parent.visible !== false && tmpV.z > -100;
     r.disc.visible = vis; if (!vis) continue;
     r.node.getWorldPosition(tmpV); const h = Math.max(0, tmpV.z - (r.cv.gz ?? 0));
     r.disc.position.set(tmpV.x, tmpV.y, (r.cv.gz ?? 0) + 0.012); const s = Math.max(0.3, 1 - h * 0.35) * Math.abs(r.node.scale.x); r.disc.scale.set(s, s, s);

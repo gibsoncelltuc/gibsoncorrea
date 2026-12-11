@@ -160,6 +160,13 @@ class Ep:
             o = make('cylcap', (hx, hy - 0.06, hz + 0.02), (0.04, 0.04, 0.05), mat=toon('cup', col or '#f4f4f4', shade=0.75), ol=0.006, parent=w, segs=14)
         elif kind == 'chicken':
             o = chicken((hx, hy - 0.12, hz - 0.02), parent=w, s=0.55)
+        elif kind == 'lantern':
+            o = make('cylcap', (hx, hy - 0.05, hz - 0.12), (0.06, 0.06, 0.08), mat=toon('lantg', '#ffe9a8', shade=0.95, emit=2.2), ol=0.006, parent=w, segs=12)
+            make('cylcap', (hx, hy - 0.05, hz - 0.02), (0.07, 0.07, 0.015), mat=toon('lantm', '#3a3a44', shade=0.6), ol=0.005, parent=w, segs=12)
+            make('cylcap', (hx, hy - 0.05, hz - 0.21), (0.07, 0.07, 0.015), mat=toon('lantm', '#3a3a44', shade=0.6), ol=0.005, parent=w, segs=12)
+            make('torus:0.12', (hx, hy - 0.05, hz + 0.02), (0.04, 0.04, 0.04), rot=(math.pi / 2, 0, 0), mat=toon('lantm', '#3a3a44', shade=0.6), parent=w, segs=10)
+        elif kind == 'turtle':
+            o = turtle((hx, hy - 0.09, hz - 0.02), s=0.5, parent=w)
         else: raise KeyError(kind)
         return w
 
@@ -738,3 +745,204 @@ def sofa(pos, rz=0.0, col='#3c6fb0', name='sofa'):
     for X in (-1, 1): make('cube', (x + 0.95 * X, y, z + 0.45), (0.12, 0.45, 0.2), mat=C, ol=0.015, parent=e, smooth=False, bevel=0.05)
     e.rotation_euler[2] = rz
     return e
+
+# ================================================================== VIDA NO CENARIO (aves, nuvens, barcos, vila) - player anima por quadro
+_NB = [0]
+def birds(center, n=7, R=14.0, z=9.0, s=1.0, seed=1, col='#f4f4f4', wing='#d9dde3', speed=0.012, spread=6.0, dark=False):
+    """bando de aves (gaivotas) voando em circulo largo sobre o cenario; asas batem e planam (player: fly/flap)"""
+    r = random.Random(seed); out = []
+    if dark: col, wing = '#2b2b33', '#3a3a44'
+    B = toon('bird' + col, col, shade=0.75); W = toon('birdw' + wing, wing, shade=0.7); K = toon('beak', '#f2b93b', shade=0.7); E = toon('beye', '#1a1a1a', flat=True)
+    for i in range(n):
+        _NB[0] += 1; nm = 'bird%d' % _NB[0]
+        g = empty(nm, (0, 0, 0))
+        make('sphere', (0, 0, 0), (0.09 * s, 0.26 * s, 0.09 * s), mat=B, ol=0.01 * s, parent=g, segs=10)
+        make('sphere', (0, 0.25 * s, 0.05 * s), (0.07 * s, 0.08 * s, 0.07 * s), mat=B, ol=0.01 * s, parent=g, segs=10)
+        make('cone', (0, 0.35 * s, 0.04 * s), (0.025 * s, 0.025 * s, 0.05 * s), rot=(-math.pi / 2, 0, 0), mat=K, parent=g, segs=6)
+        make('cone', (0, -0.27 * s, 0.0), (0.07 * s, 0.02 * s, 0.09 * s), rot=(math.pi / 2, 0, 0), mat=W, parent=g, segs=6)
+        for X, sx in ((-1, 'wl'), (1, 'wr')):
+            wp = empty('%s_%s' % (nm, sx), (0.06 * s * X, 0.02 * s, 0.02 * s), g)
+            make('sphere', (0.42 * s * X, 0.0, 0.02 * s), (0.4 * s, 0.13 * s, 0.025 * s), mat=W, ol=0.008 * s, parent=wp, segs=10)
+            make('sphere', (0.78 * s * X, -0.05 * s, 0.02 * s), (0.12 * s, 0.08 * s, 0.022 * s), mat=toon('wtip', '#3a3a44', shade=0.7), parent=wp, segs=8)
+        rx = R * r.uniform(0.75, 1.25); ry = R * r.uniform(0.5, 0.9); w = speed * r.uniform(0.8, 1.2) * r.choice((1, -1))
+        cx = center[0] + r.uniform(-spread, spread); cy = center[1] + r.uniform(-spread, spread)
+        g['fly'] = '%.2f,%.2f,%.2f,%.2f,%.2f,%.4f,%.2f' % (cx, cy, z + r.uniform(-2, 2), rx, ry, w, r.uniform(0, 6.28))
+        g['flap'] = r.uniform(0.45, 0.65)
+        out.append(g)
+    return out
+
+def clouds(center, n=6, spread=70.0, z=(28, 40), y=(40, 90), seed=2, col='#ffffff', drift=0.006, dark=False):
+    """nuvens fofas (bolas agrupadas) que andam devagar no ceu"""
+    r = random.Random(seed); out = []
+    if dark: col = '#5a6170'
+    C = toon('cloud' + col, col, shade=0.86)
+    for i in range(n):
+        cx = center[0] + r.uniform(-spread, spread); cy = center[1] + r.uniform(*y); cz = r.uniform(*z)
+        g = empty('cloud%d_%d' % (seed, i), (cx, cy, cz))
+        for j in range(r.randint(4, 6)):
+            k = r.uniform(2.2, 4.2); make('sphere', (cx + j * 2.6 - 6 + r.uniform(-0.6, 0.6), cy + r.uniform(-1, 1), cz + r.uniform(-0.6, 1.4) + (k - 3) * 0.3), (k * 1.25, k, k * 0.8), mat=C, parent=g, segs=12)
+        g['drift'] = '%.4f,0' % (drift * r.uniform(0.6, 1.4)); out.append(g)
+    return out
+
+def boat_bob(o, A=0.12, spd=0.07, ph=0.0):
+    """barco ancorado subindo e descendo na onda (player)"""
+    o['bob'] = '%.3f,%.3f,%.2f' % (A, spd, ph); return o
+
+def fishing_boat(pos, s=1.0, rz=0.0, col='#e2382f', name=None):
+    """barco de pesca de madeira: casco, faixa, cabine, mastro"""
+    _NB[0] += 1; g = empty(name or 'barcop%d' % _NB[0], pos)
+    g.rotation_euler = (0, 0, rz)
+    H = toon('bhull' + col, col, shade=0.65, tex='wood'); Wd = toon('bwood', '#f2e3c6', shade=0.7, tex='wood'); D = toon('bdark', '#3a2a1e', shade=0.6)
+    x, y, z = pos
+    make('sphere', (x, y, z + 0.35 * s), (0.9 * s, 2.4 * s, 0.55 * s), mat=H, ol=0.02 * s, parent=g, segs=20, cut=lambda c: c.z > 0.3)
+    make('cube', (x, y, z + 0.52 * s), (0.78 * s, 2.0 * s, 0.03 * s), mat=Wd, parent=g, smooth=False)
+    make('cube', (x, y - 0.5 * s, z + 0.95 * s), (0.5 * s, 0.55 * s, 0.42 * s), mat=Wd, ol=0.015 * s, parent=g, smooth=False, bevel=0.03 * s)
+    make('cube', (x, y - 0.5 * s, z + 1.42 * s), (0.6 * s, 0.68 * s, 0.05 * s), mat=D, ol=0.012 * s, parent=g, smooth=False)
+    make('cylcap', (x, y + 0.8 * s, z + 1.7 * s), (0.04 * s, 0.04 * s, 1.2 * s), mat=D, parent=g, segs=8)
+    return g
+
+def palm(x, y, h=6.0, seed=1, lean=0.25):
+    """coqueiro: tronco curvo em gomos + folhas compridas caidas + cocos"""
+    r = random.Random(seed); T = toon('palmt', '#8a6a44', shade=0.62, tex='wood'); Lf = toon('palml', '#3f9a3c', shade=0.65); Lf2 = toon('palml2', '#5ab84a', shade=0.65)
+    a = r.uniform(0, 2 * math.pi); px, py = x, y
+    for k in range(9):
+        t = k / 8.0; px = x + math.cos(a) * lean * h * t * t; py = y + math.sin(a) * lean * h * t * t
+        make('sphere', (px, py, h * t), (0.2 - 0.06 * t, 0.2 - 0.06 * t, h / 14.0), mat=T, ol=0.012, segs=10)
+    top = (px, py, h)
+    for k in range(8):
+        b = k * 2 * math.pi / 8 + r.uniform(-0.2, 0.2); L_ = h * 0.38
+        for j in range(4):
+            t = (j + 1) / 4.0; d = L_ * t
+            make('sphere', (top[0] + math.cos(b) * d, top[1] + math.sin(b) * d, top[2] + 0.4 * math.sin(t * 2.2) - 1.1 * t * t), (0.55 * (1.1 - t * 0.5), 0.55 * (1.1 - t * 0.5), 0.07), rot=(0, 0, b), mat=Lf if (k + j) % 2 else Lf2, ol=0.01, segs=8)
+    for k in range(3): make('sphere', (top[0] + 0.18 * math.cos(k * 2.1), top[1] + 0.18 * math.sin(k * 2.1), top[2] - 0.25), (0.14, 0.14, 0.16), mat=toon('coco', '#5a3a22', shade=0.6), ol=0.01, segs=8)
+
+def lighthouse(x, y, h=9.0):
+    """farol listrado sobre pedras"""
+    R_ = toon('lhred', '#e2382f', shade=0.68); Wt = toon('lhwh', '#f4f4f4', shade=0.75); Rk = toon('rock', '#7a7f88', shade=0.6, tex='concrete')
+    for i in range(6): make('sphere', (x + math.cos(i) * 2.0, y + math.sin(i) * 1.6, 0.2), (1.8, 1.5, 1.2), mat=Rk, ol=0.02, segs=10)
+    for k in range(6): make('cylcap', (x, y, 1.0 + h * (k + 0.5) / 6.0), (0.95 - 0.05 * k, 0.95 - 0.05 * k, h / 12.0), mat=R_ if k % 2 == 0 else Wt, ol=0.02, segs=20)
+    make('cylcap', (x, y, h + 1.4), (0.6, 0.6, 0.4), mat=toon('lhglass', '#ffe9a8', shade=0.9, emit=1.5), ol=0.015, segs=16)
+    make('cone', (x, y, h + 2.1), (0.75, 0.75, 0.4), mat=R_, ol=0.015, segs=16)
+
+def vila_praia(S_, seed=3, casas=True, barcos=True, aves=True, nuvens=True, farol=True, coqueiros=True, cais=True, mood=None, evita=()):
+    """enche a praia do set_mar: casinhas atras, coqueiros, cais de madeira, barcos ancorados que balancam, farol, ilhas, aves e nuvens"""
+    r = random.Random(seed); ox, oy = S_.o.x, S_.o.y; mood = mood or S_.mood
+    if casas:
+        cols = ['#f2e3c6', '#9fc4c9', '#f0c75e', '#d98b6a', '#b9d98a', '#e9b8c8']
+        for i in range(9):
+            hx = ox - 32 + i * 8 + r.uniform(-1, 1)
+            if abs(hx - ox) < 6: continue
+            P3.house(hx, oy - 16 + r.uniform(-1.5, 1.5), r.uniform(4, 5.5), r.uniform(3.2, 4.2), cols[i % len(cols)], rz=math.pi, lit=(mood in ('night', 'dusk')))
+    if coqueiros:
+        for i in range(10):
+            x = ox + r.choice((-1, 1)) * r.uniform(7, 30); y = oy + r.uniform(-10, 3)
+            if any(math.hypot(x - ox - ex, y - oy - ey) < er for ex, ey, er in evita): continue
+            palm(x, y, h=r.uniform(5, 7.5), seed=i + seed)
+    if cais:
+        Wd = toon('pier', '#9a6a40', shade=0.65, tex='wood')
+        px = ox + 9
+        make('cube', (px, oy + 14, 0.9), (1.1, 9.0, 0.08), mat=Wd, ol=0.02, smooth=False)
+        for j in range(10):
+            for X in (-1, 1): make('cylcap', (px + 1.0 * X, oy + 6 + j * 1.8, 0.3), (0.1, 0.1, 0.9), mat=toon('pierp', '#6e4528', shade=0.6, tex='wood'), ol=0.012, segs=8)
+    if barcos:
+        for i, (bx, by, c) in enumerate([(ox + 12.5, oy + 18, '#e2382f'), (ox - 10, oy + 22, '#2f6fd6'), (ox + 3, oy + 34, '#f0c75e'), (ox - 22, oy + 30, '#3cae5a')]):
+            b = fishing_boat((bx, by, -0.25), s=1.0 if i < 2 else 1.3, rz=r.uniform(-0.6, 0.6), col=c); boat_bob(b, 0.1, 0.06 + 0.01 * i, i * 1.7)
+    if farol: lighthouse(ox - 30, oy + 44, 10)
+    for i in range(3):   # ilhas no horizonte
+        make('sphere', (ox - 60 + i * 55 + r.uniform(-8, 8), oy + 120, -6), (r.uniform(18, 30), 10, r.uniform(9, 14)), mat=toon('island%d' % i, ['#4f8a3c', '#5a9a48'][i % 2], shade=0.7, tex='grass'), segs=20)
+    if aves: birds((ox, oy + 18), n=8, R=16, z=10 if mood != 'night' else 14, seed=seed, dark=(mood == 'night'))
+    if nuvens and mood != 'night': clouds((ox, oy), n=7, seed=seed, dark=(mood == 'storm'))
+
+
+# ================================================================== objetos do EP Lua (e reuso)
+def turtle(pos, s=1.0, parent=None, name=None, rz=0.0):
+    """filhote de tartaruga marinha (casco escuro com gomos, nadadeiras, cabecinha); fica de pe' no chao em z=pos.z"""
+    _NB[0] += 1; e = empty(name or 'tart%d' % _NB[0], pos, parent); x, y, z = pos
+    C = toon('tcasco', '#3d4a36', shade=0.6); C2 = toon('tcasco2', '#56664a', shade=0.6); P_ = toon('tpele', '#6a7a5c', shade=0.65); E_ = toon('teye', '#111111', flat=True)
+    make('sphere', (x, y, z + 0.05 * s), (0.11 * s, 0.14 * s, 0.05 * s), mat=C, ol=0.008 * s, parent=e, segs=14)
+    for k in range(3): make('sphere', (x, y - 0.06 * s + k * 0.06 * s, z + 0.093 * s), (0.04 * s, 0.03 * s, 0.012 * s), mat=C2, parent=e, segs=8)
+    make('sphere', (x, y + 0.17 * s, z + 0.05 * s), (0.045 * s, 0.05 * s, 0.04 * s), mat=P_, ol=0.007 * s, parent=e, segs=10)
+    for X in (-1, 1):
+        make('sphere', (x + 0.025 * s * X, y + 0.2 * s, z + 0.07 * s), (0.012 * s, 0.012 * s, 0.012 * s), mat=E_, parent=e, segs=6)
+        fp = empty('%s_f%s' % (e.name, 'l' if X < 0 else 'r'), (x + 0.09 * s * X, y + 0.06 * s, z + 0.04 * s), e)
+        make('sphere', (x + 0.17 * s * X, y + 0.05 * s, z + 0.035 * s), (0.09 * s, 0.035 * s, 0.012 * s), rot=(0, 0, -0.5 * X), mat=P_, ol=0.006 * s, parent=fp, segs=8)
+        make('sphere', (x + 0.08 * s * X, y - 0.13 * s, z + 0.03 * s), (0.05 * s, 0.025 * s, 0.01 * s), rot=(0, 0, 0.6 * X), mat=P_, parent=e, segs=8)
+    e.rotation_euler = (0, 0, rz)
+    return e
+
+def turtle_crawl(t, path, f0, f1, s=1.0):
+    """tartaruga andando por uma lista de pontos entre f0 e f1 (gingado, nadadeiras remando)"""
+    n = len(path) - 1
+    def P(f):
+        u = min(1.0, max(0.0, (f - f0) / max(1, f1 - f0))) * n; i = min(n - 1, int(u)); k = u - i
+        return Vector(path[i]).lerp(Vector(path[i + 1]), k), Vector(path[i + 1]) - Vector(path[i])
+    LX = []; LY = []; RZ = []
+    for f in range(max(0, f0 - 2), f1 + 3, 2):
+        p, d = P(f); LX.append((f, p.x)); LY.append((f, p.y)); RZ.append((f, math.atan2(d.y, d.x) - math.pi / 2 + 0.12 * math.sin(f * 0.5)))
+    key(t, 'location', 0, LX); key(t, 'location', 1, LY); key(t, 'rotation_euler', 2, RZ)
+    for side, sg in (('l', 1), ('r', -1)):
+        fp = bpy.data.objects.get('%s_f%s' % (t.name, side))
+        if fp: key(fp, 'rotation_euler', 2, [(f, sg * 0.5 * math.sin(f * 0.5)) for f in range(max(0, f0 - 2), f1 + 3, 2)])
+
+def crab(pos, s=1.0, name=None, col='#e2563a'):
+    _NB[0] += 1; e = empty(name or 'caran%d' % _NB[0], pos); x, y, z = pos
+    C = toon('crab' + col, col, shade=0.62); E_ = toon('teye', '#111111', flat=True)
+    make('sphere', (x, y, z + 0.08 * s), (0.16 * s, 0.11 * s, 0.06 * s), mat=C, ol=0.01 * s, parent=e, segs=12)
+    for X in (-1, 1):
+        make('cylcap', (x + 0.05 * s * X, y - 0.07 * s, z + 0.17 * s), (0.01 * s, 0.01 * s, 0.05 * s), mat=C, parent=e, segs=6)
+        make('sphere', (x + 0.05 * s * X, y - 0.07 * s, z + 0.23 * s), (0.022 * s,) * 3, mat=E_, parent=e, segs=6)
+        make('sphere', (x + 0.22 * s * X, y - 0.1 * s, z + 0.12 * s), (0.07 * s, 0.05 * s, 0.04 * s), mat=C, ol=0.008 * s, parent=e, segs=10)
+        for k in range(3): make('cylcap', (x + 0.17 * s * X, y + (k - 1) * 0.06 * s, z + 0.04 * s), (0.012 * s, 0.012 * s, 0.07 * s), rot=(0, 0.9 * X, 0), mat=C, parent=e, segs=6)
+    return e
+
+def mussels(pos, n=9, seed=1, s=1.0):
+    r = random.Random(seed); M_ = toon('mexil', '#1f2236', shade=0.6, spec=True); Rk = toon('rock', '#7a7f88', shade=0.6, tex='concrete')
+    x, y, z = pos; make('sphere', (x, y, z), (0.7 * s, 0.5 * s, 0.35 * s), mat=Rk, ol=0.015, segs=12)
+    for k in range(n):
+        a = r.uniform(0, 6.28); make('sphere', (x + math.cos(a) * 0.45 * s, y + math.sin(a) * 0.32 * s, z + r.uniform(0.15, 0.3) * s), (0.11 * s, 0.05 * s, 0.04 * s), rot=(0, 0, a), mat=M_, ol=0.006, segs=8)
+
+def nest(pos, n=12, seed=3, s=1.0, name='ninho'):
+    """ninho de tartaruga na areia: buraco com ovos brancos"""
+    r = random.Random(seed); e = empty(name, pos); x, y, z = pos
+    make('torus:0.35', (x, y, z + 0.02), (0.55 * s, 0.55 * s, 0.35 * s), mat=toon('sand2', '#d9bd85', shade=0.7, tex='sand'), ol=0.01, parent=e, segs=16)
+    for k in range(n):
+        a = r.uniform(0, 6.28); d = r.uniform(0, 0.28) * s
+        make('sphere', (x + math.cos(a) * d, y + math.sin(a) * d, z + 0.05 * s + r.uniform(0, 0.05)), (0.06 * s,) * 3, mat=toon('egg', '#f6f1e2', shade=0.8), ol=0.006, parent=e, segs=10)
+    return e
+
+def spinning_top(pos, s=1.0, name='piao'):
+    e = empty(name, pos); x, y, z = pos
+    make('cone', (x, y, z + 0.35 * s), (0.4 * s, 0.4 * s, 0.35 * s), rot=(math.pi, 0, 0), mat=toon('piaoR', '#e2382f', shade=0.65), ol=0.015 * s, parent=e, segs=24)
+    make('cylcap', (x, y, z + 0.73 * s), (0.4 * s, 0.4 * s, 0.05 * s), mat=toon('piaoY', '#f2c230', shade=0.65), ol=0.012 * s, parent=e, segs=24)
+    make('cone', (x, y, z + 0.92 * s), (0.3 * s, 0.3 * s, 0.15 * s), mat=toon('piaoB', '#2f6fd6', shade=0.65), ol=0.012 * s, parent=e, segs=24)
+    make('cylcap', (x, y, z + 1.15 * s), (0.04 * s, 0.04 * s, 0.12 * s), mat=toon('piaoW', '#f4f4f4', shade=0.7), parent=e, segs=10)
+    return e
+
+def sun(pos, R=1.0, name='sol'):
+    e = empty(name, pos)
+    make('sphere', pos, (R, R, R), mat=toon('sunm', '#ffd23a', shade=1.0, emit=2.4, flat=True), parent=e, segs=32)
+    make('sphere', pos, (R * 1.25,) * 3, mat=toon('sung', '#ffb03a', shade=1.0, emit=1.2, flat=True, alpha=True), parent=e, segs=24)
+    return e
+
+def reflector(pos, s=1.0, name='espelho', rz=0.0):
+    """retrorrefletor da Apollo: placa inclinada com 100 prismas sobre pes"""
+    e = empty(name, pos); x, y, z = pos
+    F_ = toon('reflf', '#c9ced6', shade=0.5, spec=True); P_ = toon('reflp', '#7fc8ff', shade=0.9, spec=True, emit=1.1)
+    make('cube', (x, y, z + 0.45 * s), (0.45 * s, 0.05 * s, 0.32 * s), rot=(0.6, 0, 0), mat=F_, ol=0.01 * s, parent=e, smooth=False, bevel=0.01)
+    for i in range(6):
+        for j in range(4): make('cylcap', (x - 0.36 * s + i * 0.145 * s, y - 0.045 * s - (j - 1.5) * 0.08 * s * math.sin(0.6), z + 0.45 * s + (j - 1.5) * 0.12 * s * math.cos(0.6)), (0.05 * s, 0.05 * s, 0.01 * s), rot=(0.6 + math.pi / 2, 0, 0), mat=P_, parent=e, segs=8)
+    for X in (-1, 1): make('cylcap', (x + 0.35 * s * X, y, z + 0.15 * s), (0.02 * s, 0.02 * s, 0.17 * s), mat=F_, parent=e, segs=6)
+    e.rotation_euler = (0, 0, rz); return e
+
+def set_lua(origin, seed=4):
+    """superficie da Lua: chao cinza com crateras, ceu preto estrelado, a Terra no ceu"""
+    S_ = Set('lua', origin, 'space'); ox, oy = origin; r = random.Random(seed)
+    make('grid:80', (ox, oy, 0), (90, 90, 1), mat=toon('regolito', '#9a9890', shade=0.62, tex='concrete'), smooth=True, name='chaolua%d' % seed)
+    for i in range(26):
+        x = ox + r.uniform(-30, 30); y = oy + r.uniform(-5, 45); R_ = r.uniform(0.8, 4.0)
+        make('torus:0.25', (x, y, 0.02), (R_, R_, R_ * 0.5), mat=toon('cratb', '#86847c', shade=0.62, tex='concrete'), ol=0.01, segs=20)
+        make('cylcap', (x, y, 0.005), (R_ * 0.85, R_ * 0.85, 0.01), mat=toon('cratf', '#7a7870', shade=0.62), segs=20)
+    for i in range(30): make('sphere', (ox + r.uniform(-25, 25), oy + r.uniform(-3, 30), 0.05), (r.uniform(0.1, 0.5),) * 3, mat=toon('pedra_l', '#8a887f', shade=0.6), ol=0.008, segs=8)
+    M.sky_dome((ox, oy, 0), 160, '#000005', '#05060f', 'sky_lua%d' % seed, stars=True)
+    S_.terra = globe((ox - 14, oy + 70, 26), 7.0, 'terra_ceu_lua%d' % seed)
+    return S_
