@@ -201,6 +201,9 @@ with D.Junta('enf_sf'):   # casa de 1964: escrivaninha com radio, guarda-roupa, 
     D.bagunca(D.Pl(SF.o.x - 2.6, SF.o.y + 0.3, 0, 0), seed=4, moderno=False)
     D.poster(D.Pl(SF.o.x - 4.93, SF.o.y - 0.8, 0, PI / 2), zc=1.7, seed=12)
     D.poster(D.Pl(SF.o.x + 4.93, SF.o.y + 1.2, 0, -PI / 2), zc=1.7, seed=13)
+    D.estante(D.Pl(SF.o.x + 2.0, SF.o.y + 2.85, 0, 0), w=1.4, h=1.7, seed=6)
+    D.poster(D.Pl(SF.o.x - 2.3, SF.o.y + 2.93, 0, 0), zc=1.8, seed=14)
+    D.planta(D.Pl(SF.o.x + 3.4, SF.o.y + 2.5, 0, 0), h=1.2, seed=15)
 P3.rug(SF.o.x + 0.0, SF.o.y + 0.6, 2.8, 1.8, col='#b0452f')
 # rua de 1964 com a placa que 'vira gente'
 PLACA, ROSTO = placa(RD.p(1.4, 2.6, 0.12), 'placa64')
@@ -340,21 +343,21 @@ E.sfx += [(fnu, 'pop'), (fnu + 4, 'whoosh_mid'), (fnu + 22, 'impact_soft')]; E.e
 b = 1; a0, a1 = F[b]; fsu = WT('superpoder', b)
 E.S(VT, b, 'arms_open', QT.p(1.2, 0.6, 0), expr='proud', face='cam')
 E.close(b, QT.p(1.2, 0.6, 0), d=2.4, side=-0.3, l=30)
-lab('SUPERPODER', QT.p(1.2, 0.9, 2.35), 0.24, '#7fe0ff', fsu, a1)
+E.label_cam('SUPERPODER', b, 0.24, '#7fe0ff', fsu, a1)
 for k in range(6): fx.sparks(fsu + k * 3, QT.p(1.2 + 0.3 * math.cos(k), 0.7, 1.5 + 0.2 * k), n=6, speed=1.2, seed=k, up=0.8)
 E.sfx += [(fsu, 'chaching')]
 
 # b2 "A gente passa um terco da vida dormindo."  barra da vida
 b = 2; a0, a1 = F[b]; fte = WT('terço', b)
 E.cam(b, (A0[0], A0[1] - 6.0, A0[2] + 0.2), A0, (A0[0], A0[1] - 5.5, A0[2] + 0.2), A0, 26, 26, arc=False)
-lab('VIDA', (A0[0] - 0.6, A0[1] - 0.3, A0[2] + 0.75), 0.24, '#ffd23a', a0 + 6, F[3][1])
-lab('1/3 DORMINDO', (A0[0] + 0.9, A0[1] - 0.3, A0[2] - 0.75), 0.2, '#c8b4ff', fte, F[3][1])
+lab('VIDA', (A0[0] - 0.3, A0[1] - 0.3, A0[2] + 0.75), 0.24, '#ffd23a', a0 + 6, F[3][1])
+lab('1/3 DORMINDO', (A0[0] + 0.3, A0[1] - 0.3, A0[2] - 0.75), 0.17, '#c8b4ff', fte, F[3][1])
 E.sfx += [(fte, 'pop')]
 
 # b3 "Numa vida inteira, sao uns vinte e cinco anos de olhos fechados."
 b = 3; a0, a1 = F[b]; f25 = WT('vinte', b)
 E.cam(b, (A0[0] + 0.5, A0[1] - 5.4, A0[2] + 0.1), (A0[0] + 0.6, A0[1], A0[2]), (A0[0] + 0.6, A0[1] - 5.0, A0[2] + 0.1), (A0[0] + 0.7, A0[1], A0[2]), 26, 26, arc=False)
-lab('25 ANOS', (A0[0] + 1.2, A0[1] - 0.3, A0[2] + 0.75), 0.3, '#ffffff', f25, a1)
+lab('25 ANOS', (A0[0] + 0.7, A0[1] - 0.3, A0[2] + 0.75), 0.26, '#ffffff', f25, a1)
 E.sfx += [(f25, 'chaching')]
 
 # b4 "Imagina ganhar esses anos de volta."
@@ -366,7 +369,7 @@ E.sfx += [(FVO, 'chaching')]; E.events.append(FVO)
 # b5 "Dava para aprender tres linguas, ver todas as series e ainda zerar todos os jogos."  sofa + TV
 b = 5; a0, a1 = F[b]; fl = WT('línguas', b); fse = WT('séries', b); fjo = WT('jogos', b)
 E.S(VT, b, 'sit', SOFA1, expr='happy', face=TVP)
-E.cam(b, QT.p(-1.2, -2.6, 1.5), QT.p(-3.7, 1.2, 1.2), QT.p(-1.0, -2.2, 1.5), QT.p(-3.8, 1.2, 1.25), 26, 26, arc=False)
+E.cam(b, QT.p(-1.0, -1.6, 1.5), QT.p(-3.5, 1.0, 1.1), QT.p(-1.1, -1.3, 1.5), QT.p(-3.6, 1.0, 1.15), 26, 26, arc=False)
 for i, w in enumerate(('OLÁ', 'HELLO', 'HOLA')):
     lab(w, QT.p(-4.6 + i * 0.25, 1.2 - 0.35 + i * 0.35, 1.75 + (i % 2) * 0.22), 0.16, ['#ffd23a', '#7fd0ff', '#ff7fb0'][i], fl - 6 + i * 5, fse - 2)
 lab('SÉRIES', QT.p(-4.5, 1.2, 1.85), 0.18, '#ffffff', fse, fjo - 2)
@@ -380,7 +383,7 @@ E.sfx += [(a0 + 4, 'ooh')]
 
 # b7 "Padarias, escolas e parques abertos a madrugada inteira."
 b = 7; a0, a1 = F[b]
-E.cam(b, RN.p(0.0, -9.0, 2.0), RN.p(0.0, 6.0, 4.0), RN.p(0.0, -10.0, 2.2), RN.p(0.0, 6.0, 4.2), 21, 21, arc=False)
+E.cam(b, RN.p(0.0, -6.0, 2.0), RN.p(0.0, 6.0, 4.0), RN.p(0.0, -6.8, 2.2), RN.p(0.0, 6.0, 4.2), 21, 21, arc=False)
 for k, (w, txt, z) in enumerate((('padarias', 'PADARIA', 6.4), ('escolas', 'ESCOLA', 5.7), ('parques', 'PARQUE', 5.0))):
     lab(txt, RN.p(0.0, 6.2, z), 0.45, ['#ffd23a', '#7fd0ff', '#3cff6a'][k], WT(w, b), a1)
     E.sfx.append((WT(w, b), 'pop'))
@@ -391,7 +394,7 @@ b = 8; a0, a1 = F[b]; fbi = WT('bia', b); fag = WT('agora', b)
 E.S(VT, b, 'talk', QT.p(-0.6, -0.2, 0), expr='grin', face=AM)
 E.S(AM, b, 'listen', QT.p(0.6, 0.0, 0), expr='happy', face=VT, f1=fag - 6)
 E.S(AM, b, 'cheer', QT.p(0.6, 0.0, 0), expr='laugh', face=VT, f0=fag - 6)
-E.two(b, QT.p(-0.6, -0.2, 0), QT.p(0.6, 0.0, 0), d=3.4, h=1.3, side=0.25, l=28)
+E.cam(b, QT.p(0.1, -2.9, 1.45), QT.p(0.0, 0.0, 1.3), QT.p(0.0, -2.5, 1.45), QT.p(0.0, 0.0, 1.3), 28, 28, arc=False)
 lab('BIA', QT.p(0.6, 0.2, 2.25), 0.22, '#ffffff', fbi, fag)
 lab('NOITE EM CLARO', QT.p(0.0, 0.2, 2.35), 0.22, '#ffd23a', fag, a1)
 E.sfx += [(fag, 'whip')]
@@ -400,17 +403,17 @@ E.sfx += [(fag, 'whip')]
 b = 9; a0, a1 = F[b]; fvi = WT('videogame', b); fpi = WT('pipoca', b)
 E.S(VT, b, 'sit', SOFA1, expr='happy', face=TVP)
 E.S(AM, b, 'sit', SOFA2, expr='laugh', face=VT)
-E.cam(b, QT.p(-4.0, -1.6, 1.4), QT.p(-2.3, 1.2, 1.0), QT.p(-3.9, -1.2, 1.35), QT.p(-2.3, 1.2, 1.0), 26, 26, arc=False)
-lab('00:00', QT.p(-2.3, 1.2, 2.15), 0.26, '#7fd0ff', a0 + 2, a1, rz=-0.55)
+E.cam(b, QT.p(-3.9, -0.3, 1.5), QT.p(-2.3, 1.2, 1.1), QT.p(-3.8, -0.1, 1.45), QT.p(-2.3, 1.2, 1.1), 26, 26, arc=False)
+E.label_cam('00:00', b, 0.26, '#7fd0ff', a0 + 2, a1, dist=1.3, up=0.7)
 E.sfx += [(a0 + 2, 'ding'), (fvi, 'pop'), (fpi, 'pop')]
 
 # b10 "Tres da manha. As piadas comecam a ficar estranhamente engracadas."
 b = 10; a0, a1 = F[b]; fpia = WT('piadas', b)
 E.S(VT, b, 'sit', SOFA1, expr='laugh', face=AM)
 E.S(AM, b, 'sit', SOFA2, expr='laugh', face=VT)
-E.cam(b, QT.p(-3.6, -0.6, 1.3), QT.p(-2.3, 1.2, 1.15), QT.p(-3.5, -0.3, 1.3), QT.p(-2.3, 1.2, 1.15), 28, 28, arc=False)
-lab('03:00', QT.p(-2.3, 1.2, 2.05), 0.22, '#7fd0ff', a0 + 2, a1, rz=-0.6)
-lab('HAHAHA', QT.p(-2.3, 1.2, 1.82), 0.17, '#ffd23a', fpia, a1, rz=-0.6)
+E.cam(b, QT.p(-3.75, -0.15, 1.4), QT.p(-2.3, 1.2, 1.15), QT.p(-3.65, -0.05, 1.4), QT.p(-2.3, 1.2, 1.15), 28, 28, arc=False)
+E.label_cam('03:00', b, 0.22, '#7fd0ff', a0 + 2, a1, dist=1.0, up=0.72)
+E.label_cam('HAHAHA', b, 0.17, '#ffd23a', fpia, a1, dist=1.0, up=0.55)
 E.sfx += [(a0 + 2, 'ding'), (fpia + 4, 'laugh')]
 
 # b11 "Seis da manha. O sol nasce, e os olhos ardem."  quarto de manha
@@ -451,7 +454,7 @@ E.sfx += [(FMS, 'whoosh_low'), (FMS + 4, 'swish')]
 b = 16; a0, a1 = F[b]; fseg = WT('segundos', b)
 E.S(VT, b, 'sleep_stand', QD.p(-0.3, 0.0, 0), expr=[(0, 'shocked'), (10, 'sleep'), (34, 'shocked'), (46, 'sleep'), (72, 'shocked')], face='cam', off=6)
 E.close(b, QD.p(-0.3, 0.0, 0), d=2.3, side=0.3, l=32)
-lab('ALGUNS SEGUNDOS', QD.p(-0.3, 0.3, 2.3), 0.16, '#c8b4ff', fseg, a1)
+E.label_cam('ALGUNS SEGUNDOS', b, 0.2, '#c8b4ff', fseg, a1)
 E.sfx += [(fseg, 'swish')]
 
 # b17 "Voce nem percebe que dormiu."
@@ -465,7 +468,7 @@ E.sfx += [(a0 + 2, 'whip'), (a0 + 8, 'laugh')]
 # b18 "Mas alguem ja' foi muito mais longe do que uma noite."  a casa de 1964
 b = 18; a0, a1 = F[b]
 so(CAL64, [(a0, F[19][1])])
-E.cam(b, SF.p(0.2, -3.6, 1.8), SF.p(-0.2, 3.0, 2.2), SF.p(-0.2, -2.6, 2.0), SF.p(-0.6, 3.0, 2.35), 24, 24, arc=False)
+E.cam(b, SF.p(0.9, -3.9, 1.7), SF.p(0.4, 2.5, 1.7), SF.p(0.7, -3.3, 1.75), SF.p(0.2, 2.5, 1.9), 20, 20, arc=False)
 lab('ALGUÉM?', SF.p(-0.9, 2.9, 3.35), 0.26, '#ffffff', a0 + 4, a1)
 E.sfx += [(a0 + 4, 'whoosh_mid')]
 
@@ -494,7 +497,7 @@ E.sfx += [(a0 + d * step, 'clink') for d in range(0, 11, 2)] + [(fon, 'chaching'
 b = 21; a0, a1 = F[b]
 E.S(RA, b, 'arms_open', SF.p(0.0, 1.2, 0), expr='happy', face='cam')
 E.close(b, SF.p(0.0, 1.2, 0), d=2.3, side=-0.3, l=30)
-lab('TUDO BEM', SF.p(0.0, 1.5, 2.3), 0.2, '#3cff6a', a0 + 2, a1)
+E.label_cam('TUDO BEM', b, 0.2, '#3cff6a', a0 + 2, a1)
 
 # b22 "Depois, ele ficou irritado, esquecia palavras e embolava a fala."
 b = 22; a0, a1 = F[b]; fir = WT('irritado', b); fes = WT('esquecia', b); fem = WT('embolava', b)
@@ -595,8 +598,8 @@ E.sfx += [(FNS, 'swish')]
 b = 35; a0, a1 = F[b]; fsu35 = WT('superpoder', b); far35 = WT('armadilha', b)
 E.S(VT, b, 'facepalm', QT.p(1.0, 0.4, 0), expr='worried', face='cam', off=8)
 E.close(b, QT.p(1.0, 0.4, 0), d=2.4, side=-0.3, l=30)
-lab('SUPERPODER?', QT.p(1.0, 0.7, 2.35), 0.2, '#7fe0ff', fsu35, far35)
-lab('ARMADILHA', QT.p(1.0, 0.7, 2.35), 0.24, '#e2382f', far35, a1)
+E.label_cam('SUPERPODER?', b, 0.2, '#7fe0ff', fsu35, far35)
+E.label_cam('ARMADILHA', b, 0.24, '#e2382f', far35, a1)
 E.shake.append((far35, 10, 0.04))
 E.sfx += [(far35, 'impact')]; E.events.append(far35)
 
@@ -619,8 +622,12 @@ E.sfx += [(fme, 'ding')]
 
 # b38 "Algumas aves marinhas cochilam enquanto voam, por poucos segundos."
 b = 38; a0, a1 = F[b]; fco = WT('cochilam', b)
-E.cam(b, MR.p(0.0, -4.0, 4.0), MR.p(0.0, 10.0, 9.5), MR.p(1.0, -4.0, 4.4), MR.p(2.0, 10.0, 10.0), 24, 24, arc=False)
-lab('COCHILO NO AR', MR.p(0.0, 4.0, 7.4), 0.4, '#ffffff', fco, a1)
+E.cam(b, MR.p(0.0, -4.0, 4.0), MR.p(0.0, 10.0, 9.5), MR.p(0.2, -4.0, 4.2), MR.p(0.3, 10.0, 9.7), 24, 24, arc=False)
+E.label_cam('COCHILO NO AR', b, 0.4, '#ffffff', fco, a1, dist=3.0, up=0.6)
+for k_, (ox_, oz_, ph_) in enumerate(((-0.6, 8.3, 0.0), (0.9, 7.4, 2.1), (0.2, 9.0, 4.2))):   # gaivotas planando bem na frente da camera
+    for g_ in L.birds((MR.o.x, MR.o.y + 6), n=1, s=1.5, seed=40 + k_, col='#f4f4f4', wing='#3a3a44'):
+        g_['fly'] = '%.2f,%.2f,%.2f,%.2f,%.2f,%.4f,%.2f' % (MR.o.x + ox_, MR.o.y + 6.0, oz_, 2.2, 1.0, 0.012, ph_); g_['flap'] = 0.2
+for k_ in range(3): lab('z', MR.p(-1.2 + 1.1 * k_, 6.0, 8.9 + 0.35 * k_), 0.25 + 0.06 * k_, '#c8b4ff', fco + 4 + k_ * 6, a1)
 E.sfx += [(fco, 'whoosh_mid')]
 
 # b39 "E um pardal americano dorme so' um terco do normal durante a migracao."
@@ -643,7 +650,7 @@ E.sfx += [(fmi, 'pop'), (FSO, 'whoosh_mid')]
 b = 41; a0, a1 = F[b]; fni = WT('ninguém', b)
 E.S(VT, b, 'arms_open', QD.p(0.0, 0.2, 0), expr='happy', face='cam')
 E.close(b, QD.p(0.0, 0.2, 0), d=2.4, side=0.3, l=30)
-lab('NINGUÉM', QD.p(0.0, 0.5, 2.35), 0.24, '#ffffff', fni, a1)
+E.label_cam('NINGUÉM', b, 0.24, '#ffffff', fni, a1)
 E.sfx += [(fni, 'pop')]
 
 # b42 "Entao, pensando bem, dormir e' que e' o superpoder."  dormindo na cama de touca

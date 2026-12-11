@@ -244,6 +244,18 @@ class Ep:
         for o in self._last_label:
             mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = M.Matrix.Identity(4); o.matrix_world = mw
         return t
+    def label_cam(self, txt, b, size, col, f0=None, f1=None, dist=2.0, up=0.5, **k):
+        """rotulo de close: posto na frente da camera (no quadro), virado para ela e
+        com tamanho limitado pela largura do quadro -> nunca sai cortado nas bordas"""
+        a0, a1 = self.F[b]; fl = f0 if f0 is not None else a0
+        fn = self.cams[b][0]; cc, t, l = fn(fl - a0, fl, a1 - a0)
+        cc = Vector(cc); d = (Vector(t) - cc); d.z = 0; d.normalize()
+        hh = dist * 12.0 / l                       # meia altura do quadro (sensor vertical 24 mm)
+        w = 2 * hh * 9 / 16                         # largura do quadro na distancia
+        size = min(size, 0.82 * w / (0.68 * max(3, len(txt))))
+        p = cc + d * dist; p.z = cc.z + (Vector(t).z - cc.z) * dist / max(0.1, (Vector(t) - cc).length) + up * hh
+        rz = math.atan2(-d.x, d.y); phi = math.atan2(p.z - cc.z, dist)   # vira para a camera (tambem na vertical: sem sombra 'dupla')
+        return self.label(txt, tuple(p), size, col, f0=f0, f1=f1, rot=(math.pi / 2 + phi, 0, rz), **k)
     def show(self, o, pairs):
         vis(o, pairs)
     def pop(self, o, f0, f1=None, s=1.0):
@@ -328,6 +340,21 @@ class Ep:
             ats = [(a.P, a) for a in self.actors]
             fisica_check.colisao(ats, NF, self.F, '/tmp/fisica_%s.col.json' % self.sid, step=6, HIDE=M.HIDE)
 
+    def _raycast(self, o, d, dist):
+        """distancia ate a primeira malha de cenario (ignora bonecos e rotulos) ou None"""
+        if not hasattr(self, '_dg'):
+            self._dg = bpy.context.evaluated_depsgraph_get()
+            self._skip = tuple(ac.P for ac in M.ATORES)
+        p = o.copy(); tot = 0.0
+        for _ in range(6):
+            ok, loc, nrm, idx, ob, mx = self.sc.ray_cast(self._dg, p, d, distance=dist - tot)
+            if not ok: return None
+            tot += (loc - p).length
+            nm = ob.name
+            if nm.startswith(self._skip) or ob.type == 'FONT' or nm.startswith(('txt', 'Text', 'lab')) or ob.hide_render:
+                p = loc + d * 0.02; tot += 0.02; continue
+            return tot
+        return None
     def _autoframe(self, CX, TX, LN):
         """cabeca que esta no quadro nunca sai cortada (calculo direto, suave dentro da cena)"""
         sc = self.sc; NF = self.NF; _t0 = _t.time(); STF = 2; UPV = Vector((0, 0, 1)); OFF = {}
@@ -370,6 +397,14 @@ class Ep:
                 if max(abs(x) for x in o) < 1e-4: continue
                 k0 = min(ks, key=lambda k: abs(k - f)); rt, fw = OFF[k0][3], OFF[k0][4]
                 dc = UPV * o[0] + rt * o[1] - fw * o[2]; dt = UPV * o[0] + rt * o[1]
+                # recuo nunca atravessa parede/movel: para antes do obstaculo e compensa abrindo a lente
+                c0 = Vector([CX[j][f][1] for j in range(3)]); L_ = dc.length
+                if L_ > 0.05:
+                    hit = self._raycast(c0, dc / L_, L_ + 0.35)
+                    if hit is not None:
+                        ok = max(0.0, hit - 0.35); falta = L_ - ok
+                        d_ = (Vector([TX[j][f][1] for j in range(3)]) - c0).length
+                        dc = dc * (ok / L_); LN[f] = (f, LN[f][1] * d_ / (d_ + falta))
                 for j in range(3):
                     CX[j][f] = (f, CX[j][f][1] + dc[j]); TX[j][f] = (f, TX[j][f][1] + dt[j])
         print('AUTOFRAME %.0fs quadros corrigidos %d' % (_t.time() - _t0, sum(1 for v in OFF.values() if max(abs(v[0]), abs(v[1]), abs(v[2])) > 0.005)))
