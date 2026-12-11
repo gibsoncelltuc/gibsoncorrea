@@ -1,6 +1,7 @@
 #!/bin/bash
 # Mantém o Vyx Scalp demo rodando: se o processo morreu (máquina reiniciou), sobe de novo e continua o placar de onde parou.
 cd "$(dirname "$0")/.." || exit 0
+[ -f PARADO ] && exit 0 # Gibson mandou parar tudo (11/12): apague o arquivo PARADO para voltar a ligar
 # Testes em andamento (hft-ativo*.env: PASTA, ATE, SAIDA e opcionais SCRIPT, SO, SO_ESTILO, SEM_STOP_DIA): se a máquina reiniciou, retoma de onde parou.
 for env in hft-ativo*.env; do
   [ -f "$env" ] || continue
