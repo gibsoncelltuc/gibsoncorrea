@@ -248,7 +248,7 @@ class Ep:
         """rotulo de close: posto na frente da camera (no quadro), virado para ela e
         com tamanho limitado pela largura do quadro -> nunca sai cortado nas bordas"""
         a0, a1 = self.F[b]; fl = f0 if f0 is not None else a0
-        fn = self.cams[b][0]; cc, t, l = fn(fl - a0, fl, a1 - a0)
+        fn = self.cams[b][0]; gm = max(fl - a0, (a1 - a0) // 2); cc, t, l = fn(gm, a0 + gm, a1 - a0)   # ancora na camera do meio do plano (camera que se move nao leva o rotulo para fora)
         cc = Vector(cc); d = (Vector(t) - cc); d.z = 0; d.normalize()
         hh = dist * 12.0 / l                       # meia altura do quadro (sensor vertical 24 mm)
         w = 2 * hh * 9 / 16                         # largura do quadro na distancia
@@ -459,7 +459,7 @@ for _n, _f in list(globals().items()):
     if _n.startswith('A_'): setattr(M, _n, _f)
 
 # ================================================================== CENARIOS
-def set_rua(origin, mood='day', vazia=False, verde=0.0, seed=3, noite_luzes=True):
+def set_rua(origin, mood='day', vazia=False, verde=0.0, seed=3, noite_luzes=True, arv_frente=True):
     """rua de cidade (calcada, lojas, postes); verde>0 = mato e arvores tomando a rua"""
     S_ = Set('rua', origin, mood); ox, oy = origin; r = random.Random(seed)
     plane(ox - 60, ox + 60, oy - 4, oy + 4, 0, toon('asphalt', '#4b4f57' if not verde else '#55594f', shade=0.7, tex='asphalt'))
@@ -480,7 +480,7 @@ def set_rua(origin, mood='day', vazia=False, verde=0.0, seed=3, noite_luzes=True
             x = ox + r.uniform(-40, 40); y = oy + r.uniform(-6.5, 6.5)
             make('sphere', (x, y, 0.1), (r.uniform(0.3, 1.1), r.uniform(0.3, 1.1), r.uniform(0.25, 0.6)), mat=G if i % 2 else G2, ol=0.012, segs=10)
         for i in range(int(26 * verde)):
-            x = ox + r.uniform(-40, 40); y = oy + r.choice((-1, 1)) * r.uniform(1.5, 6.5)
+            x = ox + r.uniform(-40, 40); y = oy + (r.choice((-1, 1)) if arv_frente else 1) * r.uniform(1.5, 6.5)
             if abs(x - ox) < 3 and abs(y - oy) < 3: continue
             P3.tree(x, y, h=r.uniform(4, 8), seed=i + 40)
     S_.sky = M.sky_dome((ox, oy, 0), 140, '#4a9be8', '#cfeaff', 'sky_rua%d' % seed)[0] if mood != 'night' else M.sky_dome((ox, oy, 0), 140, '#0d1a3d', '#2a3d6e', 'sky_ruan%d' % seed, stars=True)[0]
