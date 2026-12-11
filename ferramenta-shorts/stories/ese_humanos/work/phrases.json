@@ -1,0 +1,810 @@
+{
+ "duration": 164.04,
+ "frames30": 4921,
+ "source": "silence-align (cost 2.04)",
+ "segments": [
+  [
+   0.150833,
+   1.08183
+  ],
+  [
+   1.33579,
+   2.14667
+  ],
+  [
+   2.34308,
+   3.94796
+  ],
+  [
+   4.74679,
+   5.286
+  ],
+  [
+   5.45971,
+   6.07229
+  ],
+  [
+   6.87871,
+   7.44562
+  ],
+  [
+   8.24417,
+   9.61117
+  ],
+  [
+   9.89429,
+   10.9322
+  ],
+  [
+   11.6946,
+   13.4427
+  ],
+  [
+   14.206,
+   15.5186
+  ],
+  [
+   15.7923,
+   17.2059
+  ],
+  [
+   17.9969,
+   20.5306
+  ],
+  [
+   21.3073,
+   22.2108
+  ],
+  [
+   22.3985,
+   24.7595
+  ],
+  [
+   25.4885,
+   26.4635
+  ],
+  [
+   26.6709,
+   28.5907
+  ],
+  [
+   29.3812,
+   30.1933
+  ],
+  [
+   30.4188,
+   33.4267
+  ],
+  [
+   34.2111,
+   34.8741
+  ],
+  [
+   35.1083,
+   37.3525
+  ],
+  [
+   38.1093,
+   38.9081
+  ],
+  [
+   39.1388,
+   40.4063
+  ],
+  [
+   41.1959,
+   43.7247
+  ],
+  [
+   44.5087,
+   45.3193
+  ],
+  [
+   45.5921,
+   46.4614
+  ],
+  [
+   47.2526,
+   49.1918
+  ],
+  [
+   49.9703,
+   50.7015
+  ],
+  [
+   50.866,
+   53.4214
+  ],
+  [
+   54.2125,
+   56.5649
+  ],
+  [
+   57.3543,
+   59.5043
+  ],
+  [
+   60.2982,
+   61.2361
+  ],
+  [
+   61.4555,
+   62.407
+  ],
+  [
+   62.6253,
+   63.4426
+  ],
+  [
+   64.2259,
+   65.1419
+  ],
+  [
+   65.4054,
+   66.0711
+  ],
+  [
+   66.867,
+   68.3217
+  ],
+  [
+   68.5353,
+   69.4155
+  ],
+  [
+   69.645,
+   70.1839
+  ],
+  [
+   70.4483,
+   72.6697
+  ],
+  [
+   73.4619,
+   73.7355
+  ],
+  [
+   73.9525,
+   75.7705
+  ],
+  [
+   76.5586,
+   77.6822
+  ],
+  [
+   77.8625,
+   79.509
+  ],
+  [
+   80.3127,
+   80.7423
+  ],
+  [
+   81.0017,
+   81.6432
+  ],
+  [
+   81.8497,
+   82.7386
+  ],
+  [
+   82.9354,
+   84.0341
+  ],
+  [
+   84.8181,
+   86.7988
+  ],
+  [
+   87.6055,
+   88.741
+  ],
+  [
+   88.9301,
+   90.925
+  ],
+  [
+   91.7115,
+   92.3076
+  ],
+  [
+   92.559,
+   93.3948
+  ],
+  [
+   94.1864,
+   95.1825
+  ],
+  [
+   95.9605,
+   96.3614
+  ],
+  [
+   96.5932,
+   97.6846
+  ],
+  [
+   98.445,
+   99.1425
+  ],
+  [
+   99.2677,
+   101.135
+  ],
+  [
+   101.922,
+   102.645
+  ],
+  [
+   102.858,
+   103.574
+  ],
+  [
+   103.839,
+   105.081
+  ],
+  [
+   105.879,
+   107.143
+  ],
+  [
+   107.365,
+   109.366
+  ],
+  [
+   110.151,
+   111.518
+  ],
+  [
+   111.669,
+   112.046
+  ],
+  [
+   112.833,
+   114.772
+  ],
+  [
+   115.557,
+   117.477
+  ],
+  [
+   118.269,
+   121.07
+  ],
+  [
+   121.855,
+   122.785
+  ],
+  [
+   123.06,
+   124.019
+  ],
+  [
+   124.175,
+   126.902
+  ],
+  [
+   127.713,
+   129.567
+  ],
+  [
+   130.333,
+   130.774
+  ],
+  [
+   130.981,
+   133.746
+  ],
+  [
+   133.963,
+   134.937
+  ],
+  [
+   135.72,
+   137.816
+  ],
+  [
+   138.147,
+   140.066
+  ],
+  [
+   140.845,
+   144.161
+  ],
+  [
+   144.942,
+   145.321
+  ],
+  [
+   145.548,
+   147.598
+  ],
+  [
+   148.362,
+   149.445
+  ],
+  [
+   149.642,
+   150.47
+  ],
+  [
+   151.269,
+   152.198
+  ],
+  [
+   152.431,
+   152.823
+  ],
+  [
+   152.956,
+   153.763
+  ],
+  [
+   154.527,
+   156.408
+  ],
+  [
+   157.191,
+   158.054
+  ],
+  [
+   158.268,
+   159.402
+  ],
+  [
+   160.182,
+   161.94
+  ],
+  [
+   162.195,
+   163.317
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Imagina que amanh\u00e3,",
+   "s": 0.151,
+   "e": 1.082
+  },
+  {
+   "text": "\u00e0s oito da manh\u00e3,",
+   "s": 1.336,
+   "e": 2.147
+  },
+  {
+   "text": "todos os humanos somem de uma vez.",
+   "s": 2.343,
+   "e": 3.948
+  },
+  {
+   "text": "Sem guerra,",
+   "s": 4.747,
+   "e": 5.286
+  },
+  {
+   "text": "sem doen\u00e7a.",
+   "s": 5.46,
+   "e": 6.072
+  },
+  {
+   "text": "S\u00f3 somem.",
+   "s": 6.879,
+   "e": 7.446
+  },
+  {
+   "text": "Os carros param no meio da rua,",
+   "s": 8.244,
+   "e": 9.611
+  },
+  {
+   "text": "com o motor ainda ligado.",
+   "s": 9.894,
+   "e": 10.932
+  },
+  {
+   "text": "O caf\u00e9 fica esfriando em cima da mesa.",
+   "s": 11.695,
+   "e": 13.443
+  },
+  {
+   "text": "E o planeta continua girando,",
+   "s": 14.206,
+   "e": 15.519
+  },
+  {
+   "text": "como se nada tivesse acontecido.",
+   "s": 15.792,
+   "e": 17.206
+  },
+  {
+   "text": "Mas a Terra percebe muito r\u00e1pido que a gente foi embora.",
+   "s": 17.997,
+   "e": 20.531
+  },
+  {
+   "text": "Nas primeiras horas,",
+   "s": 21.307,
+   "e": 22.211
+  },
+  {
+   "text": "as usinas de energia ficam sem ningu\u00e9m para cuidar.",
+   "s": 22.398,
+   "e": 24.759
+  },
+  {
+   "text": "Em um ou dois dias,",
+   "s": 25.488,
+   "e": 26.463
+  },
+  {
+   "text": "quase todas as luzes do mundo se apagam.",
+   "s": 26.671,
+   "e": 28.591
+  },
+  {
+   "text": "Vista do espa\u00e7o,",
+   "s": 29.381,
+   "e": 30.193
+  },
+  {
+   "text": "a noite da Terra fica escura como n\u00e3o ficava h\u00e1 mais de cem anos.",
+   "s": 30.419,
+   "e": 33.427
+  },
+  {
+   "text": "Em Nova York,",
+   "s": 34.211,
+   "e": 34.874
+  },
+  {
+   "text": "param as bombas que tiram a \u00e1gua dos t\u00faneis do metr\u00f4.",
+   "s": 35.108,
+   "e": 37.352
+  },
+  {
+   "text": "Em uns dois dias,",
+   "s": 38.109,
+   "e": 38.908
+  },
+  {
+   "text": "os t\u00faneis ficam alagados.",
+   "s": 39.139,
+   "e": 40.406
+  },
+  {
+   "text": "Os bichos de estima\u00e7\u00e3o v\u00e3o ter que se virar sozinhos.",
+   "s": 41.196,
+   "e": 43.725
+  },
+  {
+   "text": "O gato se d\u00e1 bem:",
+   "s": 44.509,
+   "e": 45.319
+  },
+  {
+   "text": "\u00e9 um ca\u00e7ador nato.",
+   "s": 45.592,
+   "e": 46.461
+  },
+  {
+   "text": "Os cachorros grandes se juntam em matilhas.",
+   "s": 47.253,
+   "e": 49.192
+  },
+  {
+   "text": "Nas fazendas,",
+   "s": 49.97,
+   "e": 50.702
+  },
+  {
+   "text": "o milho e o trigo s\u00e3o engolidos pelo mato em poucos anos.",
+   "s": 50.866,
+   "e": 53.421
+  },
+  {
+   "text": "E a\u00ed a natureza come\u00e7a a tomar a cidade de volta.",
+   "s": 54.212,
+   "e": 56.565
+  },
+  {
+   "text": "As plantas furam o asfalto pelas rachaduras.",
+   "s": 57.354,
+   "e": 59.504
+  },
+  {
+   "text": "Em algumas d\u00e9cadas,",
+   "s": 60.298,
+   "e": 61.236
+  },
+  {
+   "text": "as ruas viram mato,",
+   "s": 61.456,
+   "e": 62.407
+  },
+  {
+   "text": "e depois floresta.",
+   "s": 62.625,
+   "e": 63.443
+  },
+  {
+   "text": "E isso n\u00e3o \u00e9 chute:",
+   "s": 64.226,
+   "e": 65.142
+  },
+  {
+   "text": "j\u00e1 aconteceu.",
+   "s": 65.405,
+   "e": 66.071
+  },
+  {
+   "text": "Em mil novecentos e oitenta e seis,",
+   "s": 66.867,
+   "e": 68.322
+  },
+  {
+   "text": "a cidade de Pripyat,",
+   "s": 68.535,
+   "e": 69.415
+  },
+  {
+   "text": "na Ucr\u00e2nia,",
+   "s": 69.645,
+   "e": 70.184
+  },
+  {
+   "text": "foi esvaziada por causa do acidente de Chernobyl.",
+   "s": 70.448,
+   "e": 72.67
+  },
+  {
+   "text": "Hoje,",
+   "s": 73.462,
+   "e": 73.736
+  },
+  {
+   "text": "tem \u00e1rvore crescendo dentro dos pr\u00e9dios.",
+   "s": 73.953,
+   "e": 75.77
+  },
+  {
+   "text": "E por l\u00e1 andam lobos,",
+   "s": 76.559,
+   "e": 77.682
+  },
+  {
+   "text": "linces e at\u00e9 cavalos selvagens.",
+   "s": 77.862,
+   "e": 79.509
+  },
+  {
+   "text": "S\u00f3 que,",
+   "s": 80.313,
+   "e": 80.742
+  },
+  {
+   "text": "sem a gente,",
+   "s": 81.002,
+   "e": 81.643
+  },
+  {
+   "text": "tem um perigo escondido:",
+   "s": 81.85,
+   "e": 82.739
+  },
+  {
+   "text": "as usinas nucleares.",
+   "s": 82.935,
+   "e": 84.034
+  },
+  {
+   "text": "O mundo tem mais de quatrocentos reatores.",
+   "s": 84.818,
+   "e": 86.799
+  },
+  {
+   "text": "Sem ningu\u00e9m para resfriar,",
+   "s": 87.606,
+   "e": 88.741
+  },
+  {
+   "text": "muitos podem pegar fogo e soltar radia\u00e7\u00e3o.",
+   "s": 88.93,
+   "e": 90.925
+  },
+  {
+   "text": "Mesmo assim,",
+   "s": 91.712,
+   "e": 92.308
+  },
+  {
+   "text": "a vida continua.",
+   "s": 92.559,
+   "e": 93.395
+  },
+  {
+   "text": "Chernobyl \u00e9 a prova.",
+   "s": 94.186,
+   "e": 95.183
+  },
+  {
+   "text": "Agora,",
+   "s": 95.96,
+   "e": 96.361
+  },
+  {
+   "text": "o tempo come\u00e7a a correr.",
+   "s": 96.593,
+   "e": 97.685
+  },
+  {
+   "text": "Em cem anos,",
+   "s": 98.445,
+   "e": 99.142
+  },
+  {
+   "text": "a maioria das casas de madeira j\u00e1 desabou.",
+   "s": 99.268,
+   "e": 101.135
+  },
+  {
+   "text": "O telhado cai,",
+   "s": 101.922,
+   "e": 102.645
+  },
+  {
+   "text": "a chuva entra,",
+   "s": 102.858,
+   "e": 103.574
+  },
+  {
+   "text": "e os cupins fazem o resto.",
+   "s": 103.839,
+   "e": 105.081
+  },
+  {
+   "text": "Em algumas centenas de anos,",
+   "s": 105.879,
+   "e": 107.143
+  },
+  {
+   "text": "as pontes de a\u00e7o enferrujam e caem no rio.",
+   "s": 107.365,
+   "e": 109.366
+  },
+  {
+   "text": "Os arranha-c\u00e9us v\u00e3o tombando,",
+   "s": 110.151,
+   "e": 111.518
+  },
+  {
+   "text": "um por um.",
+   "s": 111.669,
+   "e": 112.046
+  },
+  {
+   "text": "Mas algumas coisas aguentam muito mais.",
+   "s": 112.833,
+   "e": 114.772
+  },
+  {
+   "text": "O pl\u00e1stico pode durar centenas de anos.",
+   "s": 115.557,
+   "e": 117.477
+  },
+  {
+   "text": "As pir\u00e2mides do Egito continuam de p\u00e9 por milhares de anos.",
+   "s": 118.269,
+   "e": 121.07
+  },
+  {
+   "text": "E o Monte Rushmore,",
+   "s": 121.855,
+   "e": 122.785
+  },
+  {
+   "text": "com os rostos de pedra,",
+   "s": 123.06,
+   "e": 124.019
+  },
+  {
+   "text": "gasta s\u00f3 uns dois cent\u00edmetros e meio a cada dez mil anos.",
+   "s": 124.175,
+   "e": 126.902
+  },
+  {
+   "text": "S\u00f3 que quem dura mais est\u00e1 longe daqui.",
+   "s": 127.713,
+   "e": 129.567
+  },
+  {
+   "text": "Na Lua,",
+   "s": 130.333,
+   "e": 130.774
+  },
+  {
+   "text": "as pegadas dos astronautas podem ficar por milh\u00f5es de anos,",
+   "s": 130.981,
+   "e": 133.746
+  },
+  {
+   "text": "porque l\u00e1 n\u00e3o tem vento.",
+   "s": 133.963,
+   "e": 134.937
+  },
+  {
+   "text": "E a sonda Voyager segue viajando pelo espa\u00e7o,",
+   "s": 135.72,
+   "e": 137.816
+  },
+  {
+   "text": "com um disco de ouro cheio de sons da Terra.",
+   "s": 138.147,
+   "e": 140.066
+  },
+  {
+   "text": "Nossos sinais de r\u00e1dio e de TV tamb\u00e9m continuam voando entre as estrelas.",
+   "s": 140.845,
+   "e": 144.161
+  },
+  {
+   "text": "Ent\u00e3o,",
+   "s": 144.942,
+   "e": 145.321
+  },
+  {
+   "text": "se um dia algu\u00e9m de outro planeta passar por aqui...",
+   "s": 145.548,
+   "e": 147.598
+  },
+  {
+   "text": "Vai encontrar florestas,",
+   "s": 148.362,
+   "e": 149.445
+  },
+  {
+   "text": "bichos e sil\u00eancio.",
+   "s": 149.642,
+   "e": 150.47
+  },
+  {
+   "text": "E umas pistas de que,",
+   "s": 151.269,
+   "e": 152.198
+  },
+  {
+   "text": "um dia,",
+   "s": 152.431,
+   "e": 152.823
+  },
+  {
+   "text": "algu\u00e9m morou aqui.",
+   "s": 152.956,
+   "e": 153.763
+  },
+  {
+   "text": "O planeta vai muito bem sem a gente.",
+   "s": 154.527,
+   "e": 156.408
+  },
+  {
+   "text": "A pergunta \u00e9 outra:",
+   "s": 157.191,
+   "e": 158.054
+  },
+  {
+   "text": "a gente vai bem sem ele?",
+   "s": 158.268,
+   "e": 159.402
+  },
+  {
+   "text": "E se voc\u00ea fosse o \u00faltimo humano da Terra,",
+   "s": 160.182,
+   "e": 161.94
+  },
+  {
+   "text": "o que ia fazer primeiro?",
+   "s": 162.195,
+   "e": 163.317
+  }
+ ]
+}

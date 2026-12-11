@@ -2,347 +2,199 @@
  "voice": "pt-BR-AntonioNeural",
  "rate": "+20%",
  "serie": "E Se",
- "ep": 2,
- "title": "E Se os Humanos Sumissem da Terra?",
- "titulo_base": "E Se os Humanos Sumissem da Terra?",
+ "ep": 7,
+ "title": "E Se Todos os Humanos Sumissem?",
+ "titulo_base": "E Se Todos os Humanos Sumissem?",
  "set": "street",
  "light": "day",
- "mood": "playful",
+ "mood": "mysterious",
  "heroi": "kit/globe",
- "outfits": {
-  "PRO": {
-   "profissao": "cientista",
-   "hair": "#5a3a22",
-   "glasses": true
-  },
-  "POV": {
-   "jacket": "#3f6fb5",
-   "pants": "#4a3a2a",
-   "boots": "#1b1b1f",
-   "hats": [
-    "cap",
-    "hair",
-    "beret",
-    "straw"
-   ]
-  }
- },
  "fontes": [
   "https://en.wikipedia.org/wiki/The_World_Without_Us",
-  "https://www.scientificamerican.com/article/earth-without-people/"
+  "https://en.wikipedia.org/wiki/Life_After_People",
+  "https://en.wikipedia.org/wiki/Pripyat",
+  "https://en.wikipedia.org/wiki/Chernobyl_Exclusion_Zone",
+  "https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today",
+  "https://www.nps.gov/moru/learn/nature/geology.htm",
+  "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+  "https://www.nasa.gov/history/apollo-11-footprints/"
  ],
- "beats": [
-  {
-   "shot": "two",
-   "who": [
-    "PRO:0:stern",
-    "POV:0:surprised"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     0,
-     -1.4,
-     1.0
-    ]
-   ],
-   "text": "E SE...",
-   "fx": [
-    "stars@30"
-   ],
-   "sfx": [
-    "ding@30"
-   ],
-   "bloco": "gancho",
-   "say": "Todos os humanos sumiram da Terra de uma vez.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "humanos"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "close",
-   "who": [
-    "PRO:0:smile"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     1.6,
-     -1.2,
-     1.0
-    ]
-   ],
-   "bloco": "promessa",
-   "say": "E o planeta nem sentiria falta.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "planeta"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "reveal",
-   "who": [
-    "POV:0:smile",
-    "POV:1:grin"
-   ],
-   "mapa": "MUNDO",
-   "mapa_at": 3,
-   "bloco": "prova",
-   "say": "No primeiro dia, ninguém estaria nas usinas de energia.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "usinas"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "two",
-   "hora": "noite",
-   "who": [
-    "PRO:0:worried",
-    "POV:0:nervous"
-   ],
-   "fx": [
-    "puff@30"
-   ],
-   "sfx": [
-    "thump@30"
-   ],
-   "detalhe": false,
-   "bloco": "prova",
-   "say": "Em poucas horas, as luzes se apagariam.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "luzes"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "low",
-   "who": [
-    "PRO:0:surprised:paper"
-   ],
-   "fx": [
-    "ring@30"
-   ],
-   "sfx": [
-    "sting@30"
-   ],
-   "bloco": "prova",
-   "say": "Em dois dias, o metrô de Nova York ficaria inundado.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "inundado"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "crowd",
-   "who": [
-    "PRO:0:shock"
-   ],
-   "batalha": true,
-   "tiros": false,
-   "crowd": {
-    "n": 1,
-    "outfits": [
-     "PRO"
-    ],
-    "march": false,
-    "expr": "shock"
-   },
-   "props": [
-    [
-     "nature/tree_oak",
-     -3.0,
-     -6.0,
-     1.6
-    ],
-    [
-     "nature/tree_pine",
-     3.0,
-     -7.0,
-     1.6
-    ],
-    [
-     "nature/bush",
-     0,
-     -4.0,
-     1.8
-    ]
-   ],
-   "animals": [
-    [
-     "deer",
-     2.0,
-     0.8
-    ],
-    [
-     "wolf",
-     -2.2,
-     1.2
-    ]
-   ],
-   "fx": [
-    "stars@20",
-    "puff@50"
-   ],
-   "sfx": [
-    "ding@20",
-    "whoosh@50"
-   ],
-   "text": "20 ANOS",
-   "titulo": true,
-   "bloco": "escalada",
-   "say": "Em vinte anos, as ruas virariam florestas, com lobos nas avenidas.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "florestas"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "low",
-   "who": [
-    "PRO:0:stern"
-   ],
-   "fx": [
-    "burst@30"
-   ],
-   "sfx": [
-    "cannon@30"
-   ],
-   "encena": {
-    "sentido": "hipotese",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "cairiam"
-     }
-    ]
-   },
-   "bloco": "escalada",
-   "say": "Acontece que até as pontes de aço cairiam, comidas pela ferrugem."
-  },
-  {
-   "shot": "two",
-   "who": [
-    "PRO:0:suspicious:paper",
-    "POV:0:worried"
-   ],
-   "fx": [
-    "stars@40"
-   ],
-   "sfx": [
-    "ding@40"
-   ],
-   "bloco": "pagamento",
-   "say": "Sobrariam as pirâmides, de pé há mais de quatro mil anos.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "pirâmides"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "two",
-   "who": [
-    "PRO:0:sad",
-    "POV:1:sad"
-   ],
-   "interacao": "cochichar",
-   "bloco": "pagamento",
-   "say": "E o plástico, que leva séculos para sumir.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "plástico"
-     }
-    ]
-   }
-  },
-  {
-   "shot": "close",
-   "who": [
-    "PRO:0:smile"
-   ],
-   "props": [
-    [
-     "kit/globe",
-     1.6,
-     -1.2,
-     1.0
-    ]
-   ],
-   "bloco": "loop",
-   "say": "Somos nós que precisamos do planeta. Agora imagina que...",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "planeta"
-     }
-    ]
-   }
-  }
- ],
- "exp": 1.0,
  "visual": {
-  "local": "cidades de hoje (Nova York, metro), florestas, piramides do Egito",
-  "quando": "hoje e o futuro (hipotese), de dia",
+  "local": "cidade grande de hoje (ruas, metro de Nova York), fazenda, Pripyat abandonada na Ucrania, piramides do Egito, Monte Rushmore, a Lua e o espaco profundo",
+  "quando": "hoje (hipotese) e o futuro: dias, decadas, seculos e milhares de anos depois; Pripyat esvaziada em 1986",
   "participantes": [
-   "moradores (antes de sumir)",
-   "animais: caes, gatos, lobos, veados"
+   "o heroi e a Bia (somem na abertura e voltam no fim)",
+   "gente na rua que some"
   ],
   "roupas": {
-   "POV": "roupa comum de hoje"
+   "VT": "roupa de hoje",
+   "AM": "roupa de hoje"
   },
-  "cenario": "cidade vazia, ruas tomadas por plantas, metro alagado, ponte enferrujada, piramides",
+  "cenario": "rua de cidade com carros, cafe na mesa, usina com chamine, metro alagado, mato rompendo o asfalto, predios com arvores, piramides, Lua com pegadas, sonda no espaco",
   "objetos": [
-   "globo terrestre",
-   "usina de energia",
-   "ponte de aco"
+   "carro",
+   "xicara de cafe",
+   "usina",
+   "metro",
+   "gato",
+   "cachorro",
+   "milho",
+   "predio abandonado",
+   "lobo",
+   "lince",
+   "cavalo selvagem",
+   "reator nuclear",
+   "casa de madeira",
+   "ponte de aco",
+   "arranha-ceu",
+   "garrafa de plastico",
+   "piramide",
+   "Monte Rushmore",
+   "pegada na Lua",
+   "sonda Voyager com disco de ouro"
   ],
   "fontes_visuais": [
-   "https://en.wikipedia.org/wiki/The_World_Without_Us",
-   "https://en.wikipedia.org/wiki/Life_After_People"
+   "https://en.wikipedia.org/wiki/Pripyat",
+   "https://en.wikipedia.org/wiki/Mount_Rushmore",
+   "https://en.wikipedia.org/wiki/Voyager_Golden_Record"
   ]
  },
- "gancho_tipo": "segredo",
- "gancho_cumprido": "Gancho: todos os humanos sumiram e o planeta nem sentiria falta. Pagamento: luzes apagam, metro inunda, ruas viram floresta, pontes caem; sobram piramides e plastico.",
- "loop_frase_ok": true
+ "formato": "longo_9x16_150s",
+ "beats": [
+  {
+   "say": "Imagina que amanhã, às oito da manhã, todos os humanos somem de uma vez."
+  },
+  {
+   "say": "Sem guerra, sem doença. Só somem."
+  },
+  {
+   "say": "Os carros param no meio da rua, com o motor ainda ligado."
+  },
+  {
+   "say": "O café fica esfriando em cima da mesa."
+  },
+  {
+   "say": "E o planeta continua girando, como se nada tivesse acontecido."
+  },
+  {
+   "say": "Mas a Terra percebe muito rápido que a gente foi embora."
+  },
+  {
+   "say": "Nas primeiras horas, as usinas de energia ficam sem ninguém para cuidar."
+  },
+  {
+   "say": "Em um ou dois dias, quase todas as luzes do mundo se apagam."
+  },
+  {
+   "say": "Vista do espaço, a noite da Terra fica escura como não ficava há mais de cem anos."
+  },
+  {
+   "say": "Em Nova York, param as bombas que tiram a água dos túneis do metrô."
+  },
+  {
+   "say": "Em uns dois dias, os túneis ficam alagados."
+  },
+  {
+   "say": "Os bichos de estimação vão ter que se virar sozinhos."
+  },
+  {
+   "say": "O gato se dá bem: é um caçador nato."
+  },
+  {
+   "say": "Os cachorros grandes se juntam em matilhas."
+  },
+  {
+   "say": "Nas fazendas, o milho e o trigo são engolidos pelo mato em poucos anos."
+  },
+  {
+   "say": "E aí a natureza começa a tomar a cidade de volta."
+  },
+  {
+   "say": "As plantas furam o asfalto pelas rachaduras."
+  },
+  {
+   "say": "Em algumas décadas, as ruas viram mato, e depois floresta."
+  },
+  {
+   "say": "E isso não é chute: já aconteceu."
+  },
+  {
+   "say": "Em mil novecentos e oitenta e seis, a cidade de Pripyat, na Ucrânia, foi esvaziada por causa do acidente de Chernobyl."
+  },
+  {
+   "say": "Hoje, tem árvore crescendo dentro dos prédios."
+  },
+  {
+   "say": "E por lá andam lobos, linces e até cavalos selvagens."
+  },
+  {
+   "say": "Só que, sem a gente, tem um perigo escondido: as usinas nucleares."
+  },
+  {
+   "say": "O mundo tem mais de quatrocentos reatores."
+  },
+  {
+   "say": "Sem ninguém para resfriar, muitos podem pegar fogo e soltar radiação."
+  },
+  {
+   "say": "Mesmo assim, a vida continua. Chernobyl é a prova."
+  },
+  {
+   "say": "Agora, o tempo começa a correr."
+  },
+  {
+   "say": "Em cem anos, a maioria das casas de madeira já desabou."
+  },
+  {
+   "say": "O telhado cai, a chuva entra, e os cupins fazem o resto."
+  },
+  {
+   "say": "Em algumas centenas de anos, as pontes de aço enferrujam e caem no rio."
+  },
+  {
+   "say": "Os arranha-céus vão tombando, um por um."
+  },
+  {
+   "say": "Mas algumas coisas aguentam muito mais."
+  },
+  {
+   "say": "O plástico pode durar centenas de anos."
+  },
+  {
+   "say": "As pirâmides do Egito continuam de pé por milhares de anos."
+  },
+  {
+   "say": "E o Monte Rushmore, com os rostos de pedra, gasta só uns dois centímetros e meio a cada dez mil anos."
+  },
+  {
+   "say": "Só que quem dura mais está longe daqui."
+  },
+  {
+   "say": "Na Lua, as pegadas dos astronautas podem ficar por milhões de anos, porque lá não tem vento."
+  },
+  {
+   "say": "E a sonda Voyager segue viajando pelo espaço, com um disco de ouro cheio de sons da Terra."
+  },
+  {
+   "say": "Nossos sinais de rádio e de TV também continuam voando entre as estrelas."
+  },
+  {
+   "say": "Então, se um dia alguém de outro planeta passar por aqui..."
+  },
+  {
+   "say": "Vai encontrar florestas, bichos e silêncio."
+  },
+  {
+   "say": "E umas pistas de que, um dia, alguém morou aqui."
+  },
+  {
+   "say": "O planeta vai muito bem sem a gente."
+  },
+  {
+   "say": "A pergunta é outra: a gente vai bem sem ele?"
+  },
+  {
+   "say": "E se você fosse o último humano da Terra, o que ia fazer primeiro?"
+  }
+ ]
 }

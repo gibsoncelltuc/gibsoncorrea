@@ -607,14 +607,14 @@ E.sfx += [(a0 + 1, 'whoosh_low'), (a0 + 12, 'rumble')]
 # b12 "O vento mais forte ja' medido passou de quatrocentos km/h."  barra do recorde
 b = 12; a0, a1 = F[b]
 E.cam(b, (D0[0] + 0.2, D0[1] - 7.6, 3.0), (D0[0] + 0.2, D0[1], 2.4), (D0[0] + 0.1, D0[1] - 7.0, 3.0), (D0[0] + 0.1, D0[1], 2.4), 24, 24, arc=False)
-lab('RECORDE', (D0[0] - 1.1, D0[1] - 0.6, 0.45), 0.24, '#ffffff', a0 + 3, F[13][1])
-lab('408 KM/H', (D0[0] - 1.1, D0[1] - 0.6, 1.4), 0.26, '#7fc8ff', FQUA + 4, F[13][1])
+lab('RECORDE', (D0[0] - 0.55, D0[1] - 0.6, 0.45), 0.24, '#ffffff', a0 + 3, F[13][1])
+lab('408 KM/H', (D0[0] - 0.55, D0[1] - 0.6, 1.8), 0.26, '#7fc8ff', FQUA + 4, F[13][1])
 E.sfx += [(FQUA, 'pop')]
 
 # b13 "Esse seria quatro vezes mais forte, varrendo o planeta inteiro."  barra do giro: 4x
 b = 13; a0, a1 = F[b]
 E.cam(b, (D0[0] + 0.2, D0[1] - 8.6, 2.8), (D0[0] + 0.2, D0[1], 2.6), (D0[0] + 0.2, D0[1] - 9.4, 3.0), (D0[0] + 0.2, D0[1], 2.8), 24, 24, arc=False)
-lab('1.670 KM/H', (D0[0] + 1.1, D0[1] - 0.6, 4.6), 0.3, '#ff5a3a', FQ4 + 18, a1)
+lab('1.670 KM/H', (D0[0] + 1.1, D0[1] - 0.6, 3.4), 0.3, '#ffffff', FQ4 + 18, a1)
 lab('4X', (D0[0] + 1.1, D0[1] - 0.6, 2.2), 0.6, '#ffffff', FQ4 + 6, a1)
 E.sfx += [(FQ4, 'whoosh_mid'), (FQ4 + 18, 'boom_reveal')]; E.events.append(FQ4 + 18)
 
