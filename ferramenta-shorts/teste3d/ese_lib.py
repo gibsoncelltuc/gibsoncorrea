@@ -252,7 +252,7 @@ class Ep:
         cc = Vector(cc); d = (Vector(t) - cc); d.z = 0; d.normalize()
         hh = dist * 12.0 / l                       # meia altura do quadro (sensor vertical 24 mm)
         w = 2 * hh * 9 / 16                         # largura do quadro na distancia
-        size = min(size, 0.82 * w / (0.68 * max(3, len(txt))))
+        size = min(size, 0.58 * w / (0.68 * max(3, len(txt))))
         p = cc + d * dist; p.z = cc.z + (Vector(t).z - cc.z) * dist / max(0.1, (Vector(t) - cc).length) + up * hh
         rz = math.atan2(-d.x, d.y); phi = math.atan2(p.z - cc.z, dist)   # vira para a camera (tambem na vertical: sem sombra 'dupla')
         return self.label(txt, tuple(p), size, col, f0=f0, f1=f1, rot=(math.pi / 2 + phi, 0, rz), **k)

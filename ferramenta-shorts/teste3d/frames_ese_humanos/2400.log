@@ -1,0 +1,7 @@
+PAGE [.WebGL-0x372c00185400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PAGE SKINNED 15
+PAGE OUTLINES 3429 3835
+PAGE [.WebGL-0x372c00185400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PAGE [.WebGL-0x372c00185400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PAGE [.WebGL-0x372c00185400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+done 300 frames, 0.771 s/frame
