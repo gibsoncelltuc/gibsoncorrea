@@ -1,0 +1,211 @@
+{
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+20%",
+ "serie": "E Se",
+ "ep": 4,
+ "title": "E Se a Terra Parasse de Girar?",
+ "titulo_base": "E Se a Terra Parasse de Girar?",
+ "set": "beach",
+ "light": "day",
+ "mood": "playful",
+ "heroi": "kit/globe",
+ "outfits": {
+  "PRO": {
+   "profissao": "cientista",
+   "hair": "#5a3a22",
+   "glasses": true
+  },
+  "POV": {
+   "jacket": "#3f6fb5",
+   "pants": "#4a3a2a",
+   "boots": "#1b1b1f",
+   "hats": [
+    "cap",
+    "hair",
+    "beret",
+    "straw"
+   ]
+  },
+  "PES": {
+   "profissao": "pescador"
+  }
+ },
+ "fontes": [
+  "https://www.esri.com/arcgis-blog/products/arcgis-pro/mapping/if-the-earth-stood-still-modeling-the-absence-of-centrifugal-force/",
+  "https://www.nasa.gov/history/what-if-the-earth-stopped-spinning/",
+  "https://wmo.int/media/news/wmo-verifies-highest-wind-speed-recorded",
+  "https://www.pnas.org/doi/10.1073/pnas.1717689115",
+  "https://science.nasa.gov/venus/facts/"
+ ],
+ "beats": [
+  {
+   "say": "Agora mesmo, você está voando a mais de mil e quinhentos quilômetros por hora."
+  },
+  {
+   "say": "E nem sente."
+  },
+  {
+   "say": "É a Terra girando, levando você, a casa e o ar junto."
+  },
+  {
+   "say": "Agora imagina que, num piscar de olhos, ela para."
+  },
+  {
+   "say": "Você está na praia com a Bia, tomando água de coco."
+  },
+  {
+   "say": "O chão parou. Mas você, não."
+  },
+  {
+   "say": "Tudo que não está preso na rocha continua indo para o leste."
+  },
+  {
+   "say": "Pessoas, carros, casas, árvores."
+  },
+  {
+   "say": "Até a água do seu coco sairia voando."
+  },
+  {
+   "say": "Na linha do Equador, a mais de mil e seiscentos quilômetros por hora."
+  },
+  {
+   "say": "Mais rápido que o som. Como passageiro sem cinto num carro que bateu num muro."
+  },
+  {
+   "say": "E o ar também não parou."
+  },
+  {
+   "say": "O vento mais forte já medido passou de quatrocentos quilômetros por hora."
+  },
+  {
+   "say": "Esse seria quatro vezes mais forte, varrendo o planeta inteiro."
+  },
+  {
+   "say": "E o oceano?"
+  },
+  {
+   "say": "O mar continua andando e invade a terra como um muro de água."
+  },
+  {
+   "say": "Então vamos ser justos e trocar o cenário."
+  },
+  {
+   "say": "E se, em vez de frear de repente, a Terra fosse parando bem devagar?"
+  },
+  {
+   "say": "Ninguém voaria. Mas o planeta mudaria de forma."
+  },
+  {
+   "say": "Hoje a Terra é um pouco achatada, gorda no meio."
+  },
+  {
+   "say": "Por causa do giro, o Equador fica uns vinte e um quilômetros mais longe do centro."
+  },
+  {
+   "say": "Sem giro, essa barriga some."
+  },
+  {
+   "say": "E a água desce para onde a gravidade puxa mais: os polos."
+  },
+  {
+   "say": "Um mapa feito por computador mostrou o resultado."
+  },
+  {
+   "say": "Dois oceanos enormes, um em cada polo."
+  },
+  {
+   "say": "E no meio, um continente gigante dando a volta no planeta."
+  },
+  {
+   "say": "O Brasil ficaria no meio dessa terra seca, bem longe do mar."
+  },
+  {
+   "say": "Agora vem a parte mais estranha."
+  },
+  {
+   "say": "Sem girar, um dia dura um ano inteiro."
+  },
+  {
+   "say": "Seis meses de Sol sem parar."
+  },
+  {
+   "say": "Seis meses de noite escura."
+  },
+  {
+   "say": "O lado do dia esquenta como um forno."
+  },
+  {
+   "say": "O lado da noite congela."
+  },
+  {
+   "say": "E entre os dois, uma faixa de pôr do sol eterno, onde talvez desse para morar."
+  },
+  {
+   "say": "E sem giro, os furacões perdem o redemoinho que faz eles girarem."
+  },
+  {
+   "say": "Tem mais: o campo magnético que protege a gente pode enfraquecer."
+  },
+  {
+   "say": "Ele nasce do ferro derretido girando lá no núcleo."
+  },
+  {
+   "say": "Isso parece ficção, mas a Terra já está freando, de verdade."
+  },
+  {
+   "say": "A Lua puxa os oceanos, e esse atrito das marés vai segurando o planeta, pouquinho por pouquinho."
+  },
+  {
+   "say": "No tempo dos dinossauros, o dia tinha meia hora a menos."
+  },
+  {
+   "say": "Há quase um bilhão e meio de anos, o dia tinha menos de dezenove horas."
+  },
+  {
+   "say": "E tem um planeta que quase não gira: Vênus."
+  },
+  {
+   "say": "Lá, uma volta completa demora mais que um ano inteiro."
+  },
+  {
+   "say": "Mas relaxa."
+  },
+  {
+   "say": "Nada conhecido consegue parar a Terra de uma vez."
+  },
+  {
+   "say": "Então amanhã você acorda, e o Sol nasce no mesmo lugar."
+  },
+  {
+   "say": "E se a Terra parasse, para onde você ia correr primeiro?"
+  }
+ ],
+ "visual": {
+  "local": "praia tropical perto do Equador; espaco; mapa da Terra; Venus",
+  "quando": "hoje (hipotese)",
+  "participantes": [
+   "criancas na praia"
+  ],
+  "roupas": {
+   "POV": "roupa de praia de hoje"
+  },
+  "cenario": "praia com coqueiros, mar com ondas, vila; depois Terra no espaco e mapa",
+  "objetos": [
+   "Terra",
+   "coco",
+   "carros",
+   "casas",
+   "Lua",
+   "Venus",
+   "dinossauro"
+  ],
+  "fontes_visuais": [
+   "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+   "https://en.wikipedia.org/wiki/Equatorial_bulge",
+   "https://en.wikipedia.org/wiki/Venus"
+  ]
+ },
+ "gancho_cumprido": "Gancho: voce voa a 1500 km/h sem sentir; e se parasse? Pagamento: tudo voa para leste, vento 4x o recorde, mar invade; parada lenta: oceanos nos polos e continente no meio; dia de 1 ano; Terra freando de verdade; Venus; nada para a Terra.",
+ "loop_frase_ok": true,
+ "formato": "longo_9x16_150s"
+}

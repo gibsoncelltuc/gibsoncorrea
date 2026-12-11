@@ -108,7 +108,7 @@ PIPA_LINHA = beam(PD.p(1.4, 3.0, 0.8), PD.p(3.5, 14.0, 8.0), '#ffffff', 0.008, '
 
 # ---- parque de noite: Lua que apaga; ceu preto com estrelas (o set_campo night ja' tem estrelas)
 LUA_PN = L.moon(PN.p(14.0, 80.0, 30.0), 2.0, 'lua_noite', glow=True)
-SOL_PS = L.sun(PS.p(-4.0, 90.0, 0.0), 6.0, 'sol_nasce')
+SOL_PS = L.sun(PS.p(-6.0, 150.0, 0.0), 9.0, 'sol_nasce')
 
 # =============================================================== ESPACO: Sol, Terra, frente de luz, gravidade
 SUNC = ES.p(-7.0, 0.0, 3.0); RORB = 10.0
@@ -159,7 +159,7 @@ for k in range(6):
     pl = empty('errante%d' % k, p0)
     make('sphere', p0, (R, R, R), mat=toon('errante%d' % k, ['#3a4a6a', '#4a3a5a', '#2f4a4a', '#5a4a3a', '#3a3a4a', '#4a5a6a'][k], shade=0.55), ol=0.02 * R, segs=28, parent=pl)
     make('torus:0.02', p0, (R * 1.08,) * 3, rot=(1.2, 0.3, 0), mat=toon('aroerr', '#7fa6ff', shade=1.0, emit=1.2, flat=True), segs=40, parent=pl)
-    v = (rr.uniform(-0.004, 0.004), rr.uniform(-0.003, 0.003), rr.uniform(-0.002, 0.002))
+    v = (0.0, 0.0, 0.0) if k == 0 else (rr.uniform(-0.0008, 0.0008), 0.0, rr.uniform(-0.0005, 0.0005))
     key(pl, 'location', 0, [(0, p0[0]), (NF, p0[0] + v[0] * NF)]); key(pl, 'location', 2, [(0, p0[2]), (NF, p0[2] + v[2] * NF)])
     key(pl, 'rotation_euler', 2, [(0, 0), (NF, 2.5 * (1 if k % 2 else -1))])
     ERR.append(pl)
@@ -199,7 +199,7 @@ estacao('est_lua', F[10][0], F[10][1])
 # termometro (b16-18) e chao quente (b16)
 marca()
 TH = EX.p(0.0, 24.0, 0.0)
-make('cylcap', (TH[0], TH[1], 2.4), (0.22, 0.22, 1.9), mat=toon('vidro', '#dff4ff', shade=0.9, spec=True, alpha=True), ol=0.015, segs=20)
+make('cylcap', (TH[0], TH[1], 2.4), (0.22, 0.22, 1.9), mat=toon('vidro', '#dff4ff', shade=0.9, spec=True, alpha=0.3), ol=0.015, segs=20)
 make('sphere', (TH[0], TH[1], 0.45), (0.38, 0.38, 0.38), mat=toon('bulbo', '#e2382f', shade=0.7), ol=0.015, segs=20)
 COL = make('cylcap', (TH[0], TH[1] - 0.26, 0.6), (0.11, 0.11, 1.0), mat=toon('mercurio', '#e2382f', shade=0.7), segs=16, name='coluna')
 COL.data.transform(M.Matrix.Translation((0, 0, 1.0)))
@@ -213,7 +213,7 @@ CHAO = make('cube', (TH[0] - 1.05, TH[1] - 0.3, 0.3), (0.45, 0.45, 0.3), mat=too
 estacao('est_term', F[16][0], F[19][0])
 # folha (b19)
 marca()
-FO = EX.p(0.0, 36.0, 0.0)
+FO = EX.p(0.0, -2.0, 0.0)
 FOLHA = make('sphere', (FO[0], FO[1], 2.4), (1.0, 0.06, 0.55), rot=(0, 0.35, 0), mat=toon('folha', '#4fae3a', shade=0.65), ol=0.02, segs=24, name='folha')
 make('cube', (FO[0], FO[1] - 0.07, 2.4), (0.95, 0.01, 0.02), rot=(0, 0.35, 0), mat=toon('nervura', '#2f7a22', shade=0.6), smooth=False)
 SOL19 = L.sun((FO[0] - 1.3, FO[1] + 1.0, 4.2), 0.45, 'sol19')
@@ -225,8 +225,8 @@ for o in RF: grow(o, F[19][0] + 2, F[19][0] + 8, WT('param', 19))
 estacao('est_folha', F[19][0], F[19][1])
 # corte do lago congelado (b24-25): agua embaixo, gelo cai por cima
 marca()
-IC = EX.p(0.0, 48.0, 0.0)
-AGUA = make('cube', (IC[0], IC[1], 1.2), (1.8, 0.9, 1.2), mat=toon('aguacorte', '#2b6fae', shade=0.75, alpha=True), ol=0.015, smooth=False, name='agua_corte')
+IC = EX.p(0.0, -14.0, 0.0)
+AGUA = make('cube', (IC[0], IC[1], 1.2), (1.8, 0.9, 1.2), mat=toon('aguacorte', '#2b6fae', shade=0.75, alpha=0.72), ol=0.015, smooth=False, name='agua_corte')
 GELO = make('cube', (IC[0], IC[1], 2.55), (1.85, 0.95, 0.15), mat=toon('gelocorte', '#e6f6ff', shade=0.85, spec=True), ol=0.015, smooth=False, bevel=0.03, name='gelo_corte')
 fcob = WT('cobertor', 24)
 key(GELO, 'location', 2, [(0, 6.0), (fcob - 6, 6.0), (fcob + 2, 2.55), (fcob + 5, 2.62), (fcob + 8, 2.55)])
@@ -291,8 +291,8 @@ make('torus:0.15', (POCO[0], POCO[1], 0.02), (1.45, 1.05, 1.0), mat=toon('pedra'
 for k in range(3): make('cylcap', (ix - 2.0 + 2.0 * k, iy + 5.0, 0.25), (0.12, 0.12, 1.6), rot=(math.pi / 2, 0, 0), mat=toon('cano', '#9aa0a8', shade=0.55, spec=True), ol=0.008, segs=10)
 for f in range(F[31][0] - 20, F[34][0], 6): fx.puff(f, (POCO[0], POCO[1], 0.2), n=2, size=0.55, spread=0.5, up=2.4, life=44, seed=f)
 EST = (ix - 2.6, iy + 2.8, 0.0)
-make('cube', (EST[0], EST[1], 1.0), (1.6, 1.0, 1.0), mat=toon('vidroest', '#cfeeff', shade=0.9, spec=True, alpha=True), ol=0.02, smooth=False, name='estufa')
-make('cube', (EST[0], EST[1], 2.15), (1.65, 1.05, 0.15), mat=toon('vidroest', '#cfeeff', shade=0.9, spec=True, alpha=True), ol=0.02, smooth=False)
+make('cube', (EST[0], EST[1], 1.0), (1.6, 1.0, 1.0), mat=toon('vidroest', '#cfeeff', shade=0.9, spec=True, alpha=0.22), ol=0.02, smooth=False, name='estufa')
+make('cube', (EST[0], EST[1], 2.15), (1.65, 1.05, 0.15), mat=toon('vidroest', '#cfeeff', shade=0.9, spec=True, alpha=0.22), ol=0.02, smooth=False)
 for X in (-1, 0, 1):
     make('cube', (EST[0] + 1.6 * X, EST[1] - 1.0, 1.1), (0.03, 0.03, 1.1), mat=toon('ferro', '#2a2f3a', shade=0.6), smooth=False)
     make('cube', (EST[0] + 0.9 * X, EST[1], 1.85), (0.5, 0.9, 0.025), mat=toon('led', '#ff5adf', shade=1.0, emit=2.6, flat=True), smooth=False)
@@ -482,15 +482,15 @@ E.sfx += [(fmo, 'whoosh_low')]
 # b21 "Mas as arvores grandes podem aguentar anos, ate' decadas, gastando o acucar que guardaram."
 b = 21; a0, a1 = F[b]; fde = WT('décadas', b); fac = WT('açúcar', b)
 ARV = PG.p(5.0, 3.5, 0.0)
-E.S(VT, b, 'point_up', PG.p(3.4, 1.4, 0), expr='curioso', face=ARV)
-E.S(AM, b, 'lookup', PG.p(2.6, 2.4, 0), expr='curioso', face=ARV)
-E.cam(b, PG.p(1.0, -5.0, 1.4), PG.p(4.4, 3.0, 2.6), PG.p(1.6, -4.4, 1.6), PG.p(4.6, 3.2, 3.0), 24, 24, arc=False)
+E.S(VT, b, 'point_up', PG.p(3.4, 1.0, 0), expr='curioso', face=ARV)
+E.S(AM, b, 'lookup', PG.p(6.6, 1.2, 0), expr='curioso', face=ARV)
+E.cam(b, PG.p(5.0, -5.0, 2.0), PG.p(5.0, 3.0, 2.6), PG.p(5.0, -4.2, 2.2), PG.p(5.0, 3.0, 2.8), 24, 24, arc=False)
 ACU = []
 for k in range(6):
-    cu = make('cube', PG.p(5.0 + 0.3 * math.cos(k), 3.0 - 0.3, 1.0 + 0.4 * k), (0.12, 0.12, 0.12), mat=toon('acucar', '#ffffff', shade=0.9, emit=1.4), ol=0.008, smooth=False, bevel=0.02, name='acucar%d' % k)
+    cu = make('cube', PG.p(5.0 + 0.32 * math.cos(k * 2.1), 2.9, 1.0 + 0.4 * k), (0.12, 0.12, 0.12), mat=toon('acucar', '#ffffff', shade=0.9, emit=1.4), ol=0.008, smooth=False, bevel=0.02, name='acucar%d' % k)
     E.pop(cu, fac + 2 * k, a1); ACU.append(cu)
-E.label('DÉCADAS', PG.p(4.4, 2.6, 3.9), 0.42, '#ffd23a', f0=fde, f1=a1)
-E.label('AÇÚCAR', PG.p(4.0, 2.4, 0.55), 0.26, '#ffffff', f0=fac, f1=a1)
+E.label('DÉCADAS', PG.p(5.0, 2.0, 6.9), 0.5, '#ffd23a', f0=fde, f1=a1)
+E.label('AÇÚCAR', PG.p(5.0, 1.6, 0.5), 0.4, '#ffffff', f0=fac, f1=a1)
 E.sfx += [(fde, 'chaching'), (fac, 'pop')]
 
 # b22 "Os lagos congelam primeiro. Depois, a superficie do mar."  o mar congela a partir da praia
@@ -501,7 +501,7 @@ GMAR.data.transform(M.Matrix.Translation((0, 1.0, 0)))
 key(GMAR, 'scale', 1, [(0, 0.0), (fma - 1, 0.0), (fma + 2, 1.0), (a1, 30.0)])
 for k in range(4): make('cube', (800 - 9 + 6 * k, 14 + 6 * k, 0.12), (1.6, 1.0, 0.25), rot=(0, 0, 0.4 * k), mat=toon('gelomar', '#dff2fb', shade=0.85, spec=True), ol=0.012, smooth=False)
 E.cam(b, (800.0, -8.0, 6.0), (800.0, 18.0, 0.0), (800.0, -6.0, 9.0), (800.0, 30.0, 0.0), 24, 24, arc=False)
-E.label('LAGOS', (796.5, 4.0, 3.4), 0.6, '#ffffff', f0=fla, f1=a1)
+E.label('LAGOS', (800.0, 4.0, 4.2), 0.7, '#ffffff', f0=fla, f1=a1)
 E.label('MAR', (803.0, 10.0, 3.6), 0.8, '#7fc8ff', f0=fma, f1=a1)
 E.sfx += [(fla, 'pop'), (fma, 'whoosh_low')]; E.events.append(fma)
 
@@ -514,28 +514,28 @@ E.sfx += [(a0 + 3, 'boom_reveal')]
 
 # b24 "O gelo vira um cobertor."  corte: o gelo cai em cima da agua
 b = 24; a0, a1 = F[b]
-E.cam(b, (IC[0], IC[1] - 6.0, 2.4), (IC[0], IC[1], 1.8), (IC[0], IC[1] - 5.4, 2.6), (IC[0], IC[1], 1.9), 26, 26, arc=False)
+E.cam(b, (IC[0], IC[1] - 7.6, 2.4), (IC[0], IC[1], 1.8), (IC[0], IC[1] - 7.0, 2.6), (IC[0], IC[1], 1.9), 26, 26, arc=False)
 E.label('COBERTOR', (IC[0], IC[1] - 1.0, 3.35), 0.4, '#ffffff', f0=fcob + 2, f1=a1)
 E.sfx += [(fcob + 1, 'impact')]; E.shake.append((fcob + 1, 6, 0.01))
 
 # b25 "Embaixo dele, o oceano continua liquido por muito, muito tempo."  camera desce para baixo do gelo
 b = 25; a0, a1 = F[b]; fli2 = WT('líquido', b)
-E.cam(b, (IC[0] + 1.2, IC[1] - 5.2, 2.6), (IC[0], IC[1], 1.6), (IC[0] + 0.4, IC[1] - 3.8, 0.9), (IC[0], IC[1], 1.0), 26, 28, arc=False)
-E.label('LÍQUIDO', (IC[0] - 0.4, IC[1] - 1.0, 1.3), 0.36, '#7fc8ff', f0=fli2, f1=a1)
+E.cam(b, (IC[0] + 1.2, IC[1] - 5.2, 2.6), (IC[0], IC[1], 1.6), (IC[0] + 0.4, IC[1] - 5.4, 1.1), (IC[0], IC[1], 1.1), 26, 26, arc=False)
+E.label('LÍQUIDO', (IC[0], IC[1] - 1.0, 1.25), 0.34, '#7fc8ff', f0=fli2, f1=a1)
 E.sfx += [(fli2, 'splash')]
 
 # b26 "La' no fundo, perto das fontes quentes, existe vida que nunca viu o Sol."  fumarolas
 b = 26; a0, a1 = F[b]; ffo = WT('fontes', b); fvi = WT('vida', b)
 E.cam(b, (fox + 1.0, foy - 5.0, 6.0), (fox - 0.5, foy + 7.0, 2.4), (fox + 0.5, foy - 3.0, 3.2), (fox - 0.5, foy + 6.0, 1.6), 24, 24, arc=False)
-E.label('FONTES QUENTES', (fox - 0.5, foy + 6.0, 5.2), 0.42, '#ff9a4a', f0=ffo, f1=a1)
+E.label('FONTES QUENTES', (fox + 0.4, foy + 1.5, 3.1), 0.22, '#ff9a4a', f0=ffo, f1=a1)
 E.sfx += [(a0, 'whoosh_low'), (ffo, 'rumble'), (fvi, 'ooh')]
 
 # b27 "Bacterias, camaroes e vermes que vivem de quimica, nao de luz."
 b = 27; a0, a1 = F[b]
-E.cam(b, (fox - 1.6, foy + 1.4, 1.2), (fox + 0.2, foy + 5.0, 0.7), (fox + 1.4, foy + 1.4, 1.1), (fox - 0.2, foy + 5.0, 0.7), 26, 26, arc=False)
-E.label('BACTÉRIAS', (fox - 1.2, foy + 4.0, 1.75), 0.2, '#f4f0d8', f0=WT('bactérias', b), f1=a1)
-E.label('CAMARÕES', (fox + 0.2, foy + 4.4, 2.05), 0.2, '#f7c6b0', f0=WT('camarões', b), f1=a1)
-E.label('VERMES', (fox + 1.2, foy + 4.0, 1.75), 0.2, '#ff6b5b', f0=WT('vermes', b), f1=a1)
+E.cam(b, (fox - 0.4, foy + 0.6, 1.4), (fox + 0.05, foy + 5.0, 1.2), (fox + 0.4, foy + 0.6, 1.35), (fox - 0.05, foy + 5.0, 1.2), 26, 26, arc=False)
+E.label('BACTÉRIAS', (fox, foy + 3.4, 2.0), 0.15, '#f4f0d8', f0=WT('bactérias', b), f1=a1)
+E.label('CAMARÕES', (fox, foy + 3.4, 1.78), 0.15, '#f7c6b0', f0=WT('camarões', b), f1=a1)
+E.label('VERMES', (fox, foy + 3.4, 1.56), 0.15, '#ff6b5b', f0=WT('vermes', b), f1=a1)
 E.sfx += [(WT('bactérias', b), 'pop'), (WT('camarões', b), 'pop'), (WT('vermes', b), 'pop')]
 
 # b28 "Para eles, o fim do mundo passaria quase sem ninguem notar."  plano aberto do fundo
@@ -553,7 +553,7 @@ E.label('?', PG.p(1.6, 1.4, 2.45), 0.5, '#ffd23a', f0=a0 + 3, f1=a1)
 # b30 "A Bia pergunta: da' para morar perto de um vulcao?"
 b = 30; a0, a1 = F[b]; fvu = WT('vulcão', b)
 E.S(AM, b, 'talk', PG.p(2.1, 1.6, 0), expr='curioso', face=VT, tocam=0.4)
-E.S(VT, b, 'listen', PG.p(1.0, 1.0, 0), expr='curioso', face=AM)
+E.S(VT, b, 'listen', PG.p(1.0, 1.0, 0), expr='curioso', face=PG.p(1.0, 8.0, 0))
 E.close(b, PG.p(2.1, 1.6, 0), d=2.2, side=0.4, l=32)
 E.label('VULCÃO?', PG.p(2.1, 1.6, 2.3), 0.26, '#ff9a4a', f0=fvu, f1=a1)
 
@@ -568,26 +568,28 @@ E.sfx += [(fis, 'whoosh_mid'), (fcs, 'chaching')]
 
 # b32 "Com esse calor, energia nuclear e estufas com luz artificial, um grupo pequeno poderia resistir."
 b = 32; a0, a1 = F[b]; fnu = WT('nuclear', b); fet = WT('estufas', b)
-E.S(VT, b, 'idle', (EST[0] + 0.4, EST[1] - 1.9, 0), expr='happy', face=(EST[0], EST[1], 1))
-E.S(AM, b, 'point', (EST[0] - 0.8, EST[1] - 1.7, 0), expr='happy', face=(EST[0], EST[1], 1))
-E.cam(b, (EST[0] + 2.6, EST[1] - 5.6, 2.2), (EST[0], EST[1], 1.1), (EST[0] + 1.6, EST[1] - 4.8, 2.0), (EST[0], EST[1], 1.1), 24, 24)
-E.label('CALOR DA TERRA', (EST[0], EST[1], 3.15), 0.22, '#ff9a4a', f0=a0 + 3, f1=a1)
-E.label('NUCLEAR', (EST[0], EST[1], 2.85), 0.2, '#7fe0a0', f0=fnu, f1=a1)
-E.label('ESTUFA', (EST[0], EST[1], 2.55), 0.22, '#ff9ade', f0=fet, f1=a1)
+E.S(VT, b, 'idle', (EST[0] + 2.3, EST[1] - 1.0, 0), expr='happy', face=(EST[0], EST[1], 1))
+E.S(AM, b, 'point', (EST[0] + 2.9, EST[1] - 0.2, 0), expr='happy', face=(EST[0], EST[1], 1))
+E.cam(b, (EST[0] - 0.6, EST[1] - 6.8, 2.3), (EST[0] + 0.8, EST[1], 1.3), (EST[0] - 0.2, EST[1] - 6.2, 2.2), (EST[0] + 0.8, EST[1], 1.3), 24, 24, arc=False)
+E.label('CALOR DA TERRA', (EST[0] + 1.1, EST[1] - 1.0, 3.25), 0.2, '#ff9a4a', f0=a0 + 3, f1=a1)
+E.label('NUCLEAR', (EST[0] + 1.1, EST[1] - 1.0, 2.95), 0.2, '#7fe0a0', f0=fnu, f1=a1)
+E.label('ESTUFA', (EST[0] + 1.1, EST[1] - 1.0, 2.62), 0.22, '#ff9ade', f0=fet, f1=a1)
 E.sfx += [(fnu, 'pop'), (fet, 'pop')]
 
 # b33 "Mas o ceu nunca mais ficaria azul."  o heroi olha o ceu preto
 b = 33; a0, a1 = F[b]; faz = WT('azul', b)
 E.S(VT, b, 'lookup', (ix + 0.6, iy + 1.0, 0), expr='sad', face=(ix, iy + 30, 30))
 E.S(AM, b, 'sad', (ix - 0.5, iy + 1.4, 0), expr='sad', face=VT)
-E.cam(b, (ix + 0.3, iy - 2.4, 0.5), (ix + 0.2, iy + 6.0, 4.0), (ix + 0.2, iy - 2.0, 0.45), (ix + 0.2, iy + 10.0, 7.0), 22, 21, arc=False)
+E.cam(b, (ix - 0.7, iy + 4.3, 0.9), (ix + 0.6, iy + 1.0, 1.8), (ix - 0.6, iy + 4.0, 0.85), (ix + 0.6, iy + 1.0, 2.1), 24, 24, arc=False)
 E.sfx += [(faz, 'whoosh_low')]
 
 # b34 "A Terra viraria um planeta errante, vagando sem estrela."  a Terra sozinha no escuro
 b = 34; a0, a1 = F[b]; fer = WT('errante', b)
 pA = terra_at(a0); pB = terra_at(a1)
-E.cam(b, (pA.x - 4.5, pA.y - 7.0, pA.z + 1.8), tuple(pA), (pB.x - 3.5, pB.y - 6.0, pB.z + 1.5), tuple(pB), 26, 26, arc=False)
-E.label('PLANETA ERRANTE', (pB.x, pB.y, pB.z + 1.55), 0.34, '#ffffff', f0=fer, f1=a1, rot=(math.pi / 2, 0, math.atan2(-3.5, 6.0)))
+pM = (pA + pB) / 2; dd = (pB - pA).normalized(); nn = Vector((dd.y, -dd.x, 0))
+CP = pM + nn * 13.0 + Vector((0, 0, 2.0))
+E.cam(b, tuple(CP), tuple(pM), tuple(CP + dd * 0.8), tuple(pM + dd * 0.8), 24, 24, arc=False)
+E.label('PLANETA ERRANTE', (pM.x, pM.y, pM.z + 2.2), 0.6, '#ffffff', f0=fer, f1=a1, rot=(math.pi / 2, 0, math.atan2(nn.x, -nn.y)))
 E.sfx += [(fer, 'whoosh_low')]
 
 # b35 "E aqui vem a parte que quase ninguem sabe."  close: heroi
@@ -618,26 +620,26 @@ E.sfx += [(fbi, 'chaching')]; E.events.append(fbi)
 
 # b39 "E o nosso Sol? Ele nao vai apagar assim, de repente."  o Sol de volta, inteiro
 b = 39; a0, a1 = F[b]; fna = WT('não', b)
-E.cam(b, (SUNC[0] + 2.0, SUNC[1] - 11.0, SUNC[2] + 1.0), SUNC, (SUNC[0] + 1.0, SUNC[1] - 10.0, SUNC[2] + 0.8), SUNC, 24, 24, arc=False)
+E.cam(b, (SUNC[0], SUNC[1] - 12.0, SUNC[2] + 1.0), SUNC, (SUNC[0], SUNC[1] - 10.5, SUNC[2] + 0.8), SUNC, 24, 24, arc=False)
 fx.flash_at(a0 + 2, SUNC, R=4.0, life=10)
 E.label('NÃO VAI APAGAR', (SUNC[0], SUNC[1] - 2.6, SUNC[2] + 3.1), 0.55, '#ffffff', f0=fna, f1=a1)
 E.sfx += [(a0 + 2, 'boom_reveal')]
 
 # b40 "Daqui a uns cinco bilhoes de anos, ele vai inchar e virar uma gigante vermelha."
 b = 40; a0, a1 = F[b]; fci = WT('cinco', b); fgi = WT('gigante', b)
-E.cam(b, (SUNC[0] + 3.0, SUNC[1] - 16.0, SUNC[2] + 1.5), SUNC, (SUNC[0] + 4.0, SUNC[1] - 26.0, SUNC[2] + 2.5), SUNC, 24, 24, arc=False)
+E.cam(b, (SUNC[0], SUNC[1] - 16.0, SUNC[2] + 2.0), (SUNC[0], SUNC[1], SUNC[2] + 1.0), (SUNC[0], SUNC[1] - 28.0, SUNC[2] + 3.0), (SUNC[0], SUNC[1], SUNC[2] + 2.0), 24, 24, arc=False)
 E.label('5 BILHÕES DE ANOS', (SUNC[0], SUNC[1] - 3.0, SUNC[2] + 3.4), 0.6, '#ffd23a', f0=fci, f1=FINCHA)
-E.label('GIGANTE VERMELHA', (SUNC[0], SUNC[1] - 9.0, SUNC[2] + 5.6), 0.95, '#ff7a4a', f0=fgi, f1=a1)
+E.label('GIGANTE VERMELHA', (SUNC[0], SUNC[1] - 9.0, SUNC[2] + 9.0), 1.0, '#ff7a4a', f0=fgi, f1=a1)
 E.sfx += [(fci, 'pop'), (FINCHA, 'rumble'), (fgi, 'boom_reveal')]; E.events.append(fgi)
 
 # b41 "Ate' la', ele nasce todo dia, e quase ninguem olha para ele."  amanhecer: gente no celular
 b = 41; a0, a1 = F[b]; fns = WT('nasce', b)
-key(SOL_PS, 'location', 2, [(0, -3.0), (a0, -3.0), (a1, 7.0)])
+key(SOL_PS, 'location', 2, [(0, 2.0), (a0, 2.0), (a1, 16.0)])
 E.S(VT, b, 'kneel', TOA(PS), expr='kind', face=PS.p(-4, 90, 4))
 E.S(AM, b, 'kneel', TOB(PS), expr='happy', face=PS.p(-4, 90, 4))
-E.S(P1, b, 'walk', E.walk(PS.p(-5.0, 0.6, 0), PS.p(-1.8, -0.4, 0), a0, a1), expr='neutral', face=PS.p(4, -2, 0))
-E.S(P2, b, 'walk', E.walk(PS.p(4.5, 0.2, 0), PS.p(2.2, -0.6, 0), a0, a1), expr='neutral', face=PS.p(-4, -2, 0), ph=7)
-E.cam(b, PS.p(0.6, -6.6, 1.3), PS.p(-1.0, 20.0, 3.0), PS.p(0.4, -5.6, 1.2), PS.p(-1.5, 30.0, 4.0), 24, 24, arc=False)
+E.S(P1, b, 'walk', E.walk(PS.p(-2.6, -2.6, 0), PS.p(0.9, -2.9, 0), a0, a1), expr='neutral', face=PS.p(6, -3, 0))
+E.S(P2, b, 'walk', E.walk(PS.p(2.4, -1.0, 0), PS.p(0.2, -1.2, 0), a0, a1), expr='neutral', face=PS.p(-6, -1, 0), ph=7)
+E.cam(b, PS.p(0.4, -7.6, 1.4), PS.p(-0.6, 20.0, 4.0), PS.p(0.3, -7.0, 1.4), PS.p(-0.8, 30.0, 6.0), 24, 24, arc=False)
 E.sfx += [(fns, 'ooh')]
 
 # b42 "Entao, da proxima vez que sentir o sol no rosto, lembra: essa luz saiu de la' oito minutos atras."
@@ -645,8 +647,9 @@ b = 42; a0, a1 = F[b]; f842 = WT('oito', b)
 for i in range(3): key(SOL_PD, 'scale', i, [(F[6][1], 0.0), (a0, 0.0), (a0 + 1, 1.0)])
 E.S(VT, b, 'lookup', TOA(PD), expr='kind', face=PD.p(-10, 75, 32))
 E.S(AM, b, 'kneel', TOB(PD), expr='happy', face=VT)
-E.close(b, TOA(PD), d=2.2, side=-0.4, l=30)
-E.label('8 MIN', PD.p(-0.9, 2.2, 2.15), 0.3, '#ffd23a', f0=f842, f1=a1)
+T42 = Vector(TOA(PD))
+E.cam(b, tuple(T42 + Vector((0.5, 2.3, 1.5))), tuple(T42 + Vector((0, 0, 1.45))), tuple(T42 + Vector((0.4, 2.0, 1.45))), tuple(T42 + Vector((0, 0, 1.5))), 30, 30, arc=False)
+E.label('8 MIN', tuple(T42 + Vector((0.45, 0.4, 2.15))), 0.22, '#ffd23a', f0=f842, f1=a1, rot=(math.pi / 2, 0, math.pi))
 E.sfx += [(f842, 'ding')]
 
 # b43 "E se o Sol apagasse agora, qual seria a ultima coisa que voce ia querer ver?"

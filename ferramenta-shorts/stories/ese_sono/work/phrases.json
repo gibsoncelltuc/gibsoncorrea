@@ -1,0 +1,747 @@
+{
+ "duration": 165.48,
+ "frames30": 4964,
+ "source": "silence-align (cost 2.59)",
+ "segments": [
+  [
+   0.154875,
+   0.751458
+  ],
+  [
+   0.986,
+   2.01571
+  ],
+  [
+   2.21462,
+   3.21442
+  ],
+  [
+   3.98433,
+   4.99538
+  ],
+  [
+   5.75079,
+   7.61375
+  ],
+  [
+   8.3855,
+   9.13087
+  ],
+  [
+   9.36671,
+   11.28
+  ],
+  [
+   12.0639,
+   13.7254
+  ],
+  [
+   14.5047,
+   15.9907
+  ],
+  [
+   16.2502,
+   18.5621
+  ],
+  [
+   19.3566,
+   21.1627
+  ],
+  [
+   21.9647,
+   22.4927
+  ],
+  [
+   22.7215,
+   24.8377
+  ],
+  [
+   25.6347,
+   27.0278
+  ],
+  [
+   27.3059,
+   28.8424
+  ],
+  [
+   29.6126,
+   30.2027
+  ],
+  [
+   31.0146,
+   31.6745
+  ],
+  [
+   32.4615,
+   33.0073
+  ],
+  [
+   33.1968,
+   34.4717
+  ],
+  [
+   35.236,
+   35.884
+  ],
+  [
+   36.645,
+   39.1428
+  ],
+  [
+   39.9336,
+   40.6149
+  ],
+  [
+   41.3668,
+   42.0363
+  ],
+  [
+   42.2672,
+   43.0393
+  ],
+  [
+   43.8157,
+   45.1774
+  ],
+  [
+   45.9543,
+   47.671
+  ],
+  [
+   47.9322,
+   50.2013
+  ],
+  [
+   51.0025,
+   52.0295
+  ],
+  [
+   52.2541,
+   53.0505
+  ],
+  [
+   53.817,
+   55.378
+  ],
+  [
+   55.5745,
+   56.3942
+  ],
+  [
+   57.1832,
+   59.2889
+  ],
+  [
+   59.4772,
+   60.7091
+  ],
+  [
+   61.4887,
+   62.8755
+  ],
+  [
+   63.6616,
+   65.9411
+  ],
+  [
+   66.7368,
+   68.2204
+  ],
+  [
+   68.4741,
+   72.216
+  ],
+  [
+   73.0001,
+   74.9258
+  ],
+  [
+   75.6741,
+   76.2716
+  ],
+  [
+   76.5067,
+   76.8754
+  ],
+  [
+   77.6877,
+   78.17
+  ],
+  [
+   78.389,
+   79.3004
+  ],
+  [
+   79.5195,
+   81.1602
+  ],
+  [
+   81.9544,
+   84.6503
+  ],
+  [
+   85.4399,
+   86.4307
+  ],
+  [
+   86.6621,
+   88.2972
+  ],
+  [
+   89.0954,
+   90.7245
+  ],
+  [
+   91.5255,
+   92.8513
+  ],
+  [
+   93.5844,
+   94.47
+  ],
+  [
+   95.276,
+   96.2234
+  ],
+  [
+   96.4212,
+   99.2664
+  ],
+  [
+   100.06,
+   100.624
+  ],
+  [
+   100.829,
+   102.076
+  ],
+  [
+   102.873,
+   103.429
+  ],
+  [
+   103.615,
+   104.088
+  ],
+  [
+   104.344,
+   106.961
+  ],
+  [
+   107.753,
+   111.139
+  ],
+  [
+   111.913,
+   112.567
+  ],
+  [
+   112.829,
+   115.335
+  ],
+  [
+   116.12,
+   119.366
+  ],
+  [
+   120.109,
+   121.061
+  ],
+  [
+   121.831,
+   122.21
+  ],
+  [
+   122.407,
+   123.896
+  ],
+  [
+   124.629,
+   125.419
+  ],
+  [
+   126.2,
+   128.113
+  ],
+  [
+   128.904,
+   131.33
+  ],
+  [
+   131.555,
+   133.174
+  ],
+  [
+   133.967,
+   136.001
+  ],
+  [
+   136.238,
+   137.141
+  ],
+  [
+   137.932,
+   141.069
+  ],
+  [
+   141.858,
+   145.246
+  ],
+  [
+   145.507,
+   147.647
+  ],
+  [
+   148.384,
+   148.931
+  ],
+  [
+   149.123,
+   150.554
+  ],
+  [
+   151.337,
+   151.724
+  ],
+  [
+   151.999,
+   152.622
+  ],
+  [
+   152.797,
+   154.063
+  ],
+  [
+   154.806,
+   157.021
+  ],
+  [
+   157.844,
+   159.428
+  ],
+  [
+   159.618,
+   160.506
+  ],
+  [
+   161.243,
+   162.577
+  ],
+  [
+   162.812,
+   164.756
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Hoje \u00e0 noite,",
+   "s": 0.155,
+   "e": 0.751
+  },
+  {
+   "text": "voc\u00ea toma uma decis\u00e3o:",
+   "s": 0.986,
+   "e": 2.016
+  },
+  {
+   "text": "nunca mais vai dormir.",
+   "s": 2.215,
+   "e": 3.214
+  },
+  {
+   "text": "Parece um superpoder.",
+   "s": 3.984,
+   "e": 4.995
+  },
+  {
+   "text": "A gente passa um ter\u00e7o da vida dormindo.",
+   "s": 5.751,
+   "e": 7.614
+  },
+  {
+   "text": "Numa vida inteira,",
+   "s": 8.386,
+   "e": 9.131
+  },
+  {
+   "text": "s\u00e3o uns vinte e cinco anos de olhos fechados.",
+   "s": 9.367,
+   "e": 11.28
+  },
+  {
+   "text": "Imagina ganhar esses anos de volta.",
+   "s": 12.064,
+   "e": 13.725
+  },
+  {
+   "text": "Dava para aprender tr\u00eas l\u00ednguas,",
+   "s": 14.505,
+   "e": 15.991
+  },
+  {
+   "text": "ver todas as s\u00e9ries e ainda zerar todos os jogos.",
+   "s": 16.25,
+   "e": 18.562
+  },
+  {
+   "text": "As cidades nunca apagariam as luzes.",
+   "s": 19.357,
+   "e": 21.163
+  },
+  {
+   "text": "Padarias,",
+   "s": 21.965,
+   "e": 22.493
+  },
+  {
+   "text": "escolas e parques abertos a madrugada inteira.",
+   "s": 22.721,
+   "e": 24.838
+  },
+  {
+   "text": "Ent\u00e3o voc\u00ea e a Bia combinam:",
+   "s": 25.635,
+   "e": 27.028
+  },
+  {
+   "text": "a primeira noite em claro come\u00e7a agora.",
+   "s": 27.306,
+   "e": 28.842
+  },
+  {
+   "text": "Meia-noite.",
+   "s": 29.613,
+   "e": 30.203
+  },
+  {
+   "text": "Tudo tranquilo.",
+   "s": 31.015,
+   "e": 31.674
+  },
+  {
+   "text": "Videogame,",
+   "s": 32.462,
+   "e": 33.007
+  },
+  {
+   "text": "pipoca e muita conversa.",
+   "s": 33.197,
+   "e": 34.472
+  },
+  {
+   "text": "Tr\u00eas da manh\u00e3.",
+   "s": 35.236,
+   "e": 35.884
+  },
+  {
+   "text": "As piadas come\u00e7am a ficar estranhamente engra\u00e7adas.",
+   "s": 36.645,
+   "e": 39.143
+  },
+  {
+   "text": "Seis da manh\u00e3.",
+   "s": 39.934,
+   "e": 40.615
+  },
+  {
+   "text": "O sol nasce,",
+   "s": 41.367,
+   "e": 42.036
+  },
+  {
+   "text": "e os olhos ardem.",
+   "s": 42.267,
+   "e": 43.039
+  },
+  {
+   "text": "Agora um dado real assusta.",
+   "s": 43.816,
+   "e": 45.177
+  },
+  {
+   "text": "Depois de dezessete horas acordado,",
+   "s": 45.954,
+   "e": 47.671
+  },
+  {
+   "text": "o c\u00e9rebro funciona parecido com o de algu\u00e9m que bebeu.",
+   "s": 47.932,
+   "e": 50.201
+  },
+  {
+   "text": "Com vinte e quatro horas,",
+   "s": 51.002,
+   "e": 52.029
+  },
+  {
+   "text": "fica pior ainda.",
+   "s": 52.254,
+   "e": 53.05
+  },
+  {
+   "text": "E a\u00ed come\u00e7a uma coisa esquisita:",
+   "s": 53.817,
+   "e": 55.378
+  },
+  {
+   "text": "os microssonos.",
+   "s": 55.575,
+   "e": 56.394
+  },
+  {
+   "text": "O c\u00e9rebro desliga sozinho por alguns segundos,",
+   "s": 57.183,
+   "e": 59.289
+  },
+  {
+   "text": "mesmo de olhos abertos.",
+   "s": 59.477,
+   "e": 60.709
+  },
+  {
+   "text": "Voc\u00ea nem percebe que dormiu.",
+   "s": 61.489,
+   "e": 62.876
+  },
+  {
+   "text": "Mas algu\u00e9m j\u00e1 foi muito mais longe do que uma noite.",
+   "s": 63.662,
+   "e": 65.941
+  },
+  {
+   "text": "Em mil novecentos e sessenta e quatro,",
+   "s": 66.737,
+   "e": 68.22
+  },
+  {
+   "text": "um estudante americano chamado Randy Gardner topou um desafio de feira de ci\u00eancias.",
+   "s": 68.474,
+   "e": 72.216
+  },
+  {
+   "text": "Ele ficou onze dias seguidos sem dormir.",
+   "s": 73.0,
+   "e": 74.926
+  },
+  {
+   "text": "No come\u00e7o,",
+   "s": 75.674,
+   "e": 76.272
+  },
+  {
+   "text": "tudo bem.",
+   "s": 76.507,
+   "e": 76.875
+  },
+  {
+   "text": "Depois,",
+   "s": 77.688,
+   "e": 78.17
+  },
+  {
+   "text": "ele ficou irritado,",
+   "s": 78.389,
+   "e": 79.3
+  },
+  {
+   "text": "esquecia palavras e embolava a fala.",
+   "s": 79.519,
+   "e": 81.16
+  },
+  {
+   "text": "Teve uma hora em que ele achou que uma placa de rua era uma pessoa.",
+   "s": 81.954,
+   "e": 84.65
+  },
+  {
+   "text": "Quando o desafio acabou,",
+   "s": 85.44,
+   "e": 86.431
+  },
+  {
+   "text": "ele dormiu catorze horas seguidas.",
+   "s": 86.662,
+   "e": 88.297
+  },
+  {
+   "text": "Mas por que o corpo cobra t\u00e3o caro?",
+   "s": 89.095,
+   "e": 90.725
+  },
+  {
+   "text": "Porque dormir n\u00e3o \u00e9 desligar.",
+   "s": 91.525,
+   "e": 92.851
+  },
+  {
+   "text": "\u00c9 hora da faxina.",
+   "s": 93.584,
+   "e": 94.47
+  },
+  {
+   "text": "Enquanto voc\u00ea dorme,",
+   "s": 95.276,
+   "e": 96.223
+  },
+  {
+   "text": "um l\u00edquido lava o c\u00e9rebro e leva embora o lixo que sobrou do dia.",
+   "s": 96.421,
+   "e": 99.266
+  },
+  {
+   "text": "Sem sono,",
+   "s": 100.06,
+   "e": 100.624
+  },
+  {
+   "text": "esse lixo vai se acumulando.",
+   "s": 100.829,
+   "e": 102.076
+  },
+  {
+   "text": "E tem mais:",
+   "s": 102.873,
+   "e": 103.429
+  },
+  {
+   "text": "dormindo,",
+   "s": 103.615,
+   "e": 104.088
+  },
+  {
+   "text": "o c\u00e9rebro organiza o que voc\u00ea aprendeu e guarda as mem\u00f3rias.",
+   "s": 104.344,
+   "e": 106.961
+  },
+  {
+   "text": "Quem dorme menos de seis horas pega resfriado com muito mais facilidade.",
+   "s": 107.753,
+   "e": 111.139
+  },
+  {
+   "text": "Em laborat\u00f3rio,",
+   "s": 111.913,
+   "e": 112.567
+  },
+  {
+   "text": "ratos impedidos de dormir morreram em poucas semanas.",
+   "s": 112.829,
+   "e": 115.335
+  },
+  {
+   "text": "E existe uma doen\u00e7a rar\u00edssima em que a pessoa perde a capacidade de dormir.",
+   "s": 116.12,
+   "e": 119.366
+  },
+  {
+   "text": "Ela n\u00e3o sobrevive.",
+   "s": 120.109,
+   "e": 121.061
+  },
+  {
+   "text": "Ent\u00e3o,",
+   "s": 121.831,
+   "e": 122.21
+  },
+  {
+   "text": "nunca dormir n\u00e3o \u00e9 superpoder.",
+   "s": 122.407,
+   "e": 123.896
+  },
+  {
+   "text": "\u00c9 uma armadilha.",
+   "s": 124.629,
+   "e": 125.419
+  },
+  {
+   "text": "Mas a natureza tem uns truques curiosos.",
+   "s": 126.2,
+   "e": 128.113
+  },
+  {
+   "text": "O golfinho dorme com metade do c\u00e9rebro de cada vez,",
+   "s": 128.904,
+   "e": 131.33
+  },
+  {
+   "text": "para continuar nadando e respirando.",
+   "s": 131.555,
+   "e": 133.174
+  },
+  {
+   "text": "Algumas aves marinhas cochilam enquanto voam,",
+   "s": 133.967,
+   "e": 136.001
+  },
+  {
+   "text": "por poucos segundos.",
+   "s": 136.238,
+   "e": 137.141
+  },
+  {
+   "text": "E um pardal americano dorme s\u00f3 um ter\u00e7o do normal durante a migra\u00e7\u00e3o.",
+   "s": 137.932,
+   "e": 141.069
+  },
+  {
+   "text": "Uma ag\u00eancia militar dos Estados Unidos chegou a pagar estudos com esse pardal,",
+   "s": 141.858,
+   "e": 145.246
+  },
+  {
+   "text": "sonhando com soldados que n\u00e3o precisassem dormir.",
+   "s": 145.507,
+   "e": 147.647
+  },
+  {
+   "text": "At\u00e9 hoje,",
+   "s": 148.384,
+   "e": 148.931
+  },
+  {
+   "text": "ningu\u00e9m descobriu como fazer isso.",
+   "s": 149.123,
+   "e": 150.554
+  },
+  {
+   "text": "Ent\u00e3o,",
+   "s": 151.337,
+   "e": 151.724
+  },
+  {
+   "text": "pensando bem,",
+   "s": 151.999,
+   "e": 152.622
+  },
+  {
+   "text": "dormir \u00e9 que \u00e9 o superpoder.",
+   "s": 152.797,
+   "e": 154.063
+  },
+  {
+   "text": "\u00c9 o momento em que o seu corpo se conserta sozinho.",
+   "s": 154.806,
+   "e": 157.021
+  },
+  {
+   "text": "Se voc\u00ea est\u00e1 vendo isso de madrugada,",
+   "s": 157.844,
+   "e": 159.428
+  },
+  {
+   "text": "j\u00e1 sabe o que fazer.",
+   "s": 159.618,
+   "e": 160.506
+  },
+  {
+   "text": "E se voc\u00ea nunca mais dormisse,",
+   "s": 161.243,
+   "e": 162.577
+  },
+  {
+   "text": "o que ia fazer com tantas horas a mais?",
+   "s": 162.812,
+   "e": 164.756
+  }
+ ]
+}

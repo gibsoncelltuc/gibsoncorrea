@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,84,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: Tit,Inter Black,88,&H003AD2FF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,8,4,8,70,70,230,1
+Style: Ser,Inter Black,54,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,5,2,8,60,60,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NINGUÉM PRECISA MAIS
+Dialogue: 0,0:00:00.91,0:00:01.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMIR,{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.46,0:00:02.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E VOCÊ GANHA
+Dialogue: 0,0:00:02.12,0:00:03.63,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}25{\c&HFFFFFF&} {\c&H2ED6FF&}ANOS{\c&HFFFFFF&} ACORDADO.
+Dialogue: 0,0:00:03.63,0:00:04.15,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS O PREÇO
+Dialogue: 0,0:00:04.15,0:00:05.17,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DISSO APARECE EM
+Dialogue: 0,0:00:05.17,0:00:06.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}POUCOS {\c&H2ED6FF&}DIAS.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.05,0:00:07.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CIDADES FUNCIONARIAM {\c&H2ED6FF&}VINTE{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.24,0:00:07.97,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E {\c&H2ED6FF&}QUATRO{\c&HFFFFFF&} {\c&H2ED6FF&}HORAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.97,0:00:08.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}POR {\c&H2ED6FF&}DIA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.64,0:00:09.86,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DARIA PARA APRENDER
+Dialogue: 0,0:00:09.86,0:00:10.38,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}TRÊS{\c&HFFFFFF&} LÍNGUAS E
+Dialogue: 0,0:00:10.38,0:00:11.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VER TODAS AS
+Dialogue: 0,0:00:11.08,0:00:11.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÉRIES.
+Dialogue: 0,0:00:11.62,0:00:13.35,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM {\c&H2ED6FF&}1964,{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.35,0:00:14.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} ESTUDANTE AMERICANO
+Dialogue: 0,0:00:14.46,0:00:15.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}RESOLVEU TESTAR.
+Dialogue: 0,0:00:15.44,0:00:16.39,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}RANDY GARDNER FICOU
+Dialogue: 0,0:00:16.39,0:00:17.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}ONZE{\c&HFFFFFF&} {\c&H2ED6FF&}DIAS{\c&HFFFFFF&} SEGUIDOS
+Dialogue: 0,0:00:17.19,0:00:18.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACORDADO.
+Dialogue: 0,0:00:18.20,0:00:19.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACONTECE QUE ELE
+Dialogue: 0,0:00:19.03,0:00:20.00,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESQUECIA PALAVRAS E
+Dialogue: 0,0:00:20.00,0:00:20.55,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VIA COISAS QUE
+Dialogue: 0,0:00:20.55,0:00:21.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NÃO EXISTIAM.
+Dialogue: 0,0:00:21.48,0:00:22.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DORMINDO,{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.22,0:00:22.72,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}CÉREBRO{\c&HFFFFFF&} FAZ
+Dialogue: 0,0:00:22.72,0:00:23.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} {\c&H2ED6FF&}FAXINA{\c&HFFFFFF&} DO
+Dialogue: 0,0:00:23.48,0:00:24.23,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE ACUMULOU NO
+Dialogue: 0,0:00:24.23,0:00:24.73,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DIA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.73,0:00:25.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SE ESTÁ VENDO
+Dialogue: 0,0:00:25.24,0:00:26.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ISSO DE MADRUGADA,
+Dialogue: 0,0:00:26.29,0:00:27.14,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VAI {\c&H2ED6FF&}DORMIR.{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.14,0:00:28.04,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E IMAGINA QUE...
+Dialogue: 1,0:00:00.00,0:00:03.20,Tit,,0,0,0,,{\fad(80,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}NINGUÉM PRECISASSE DORMIR?
+Dialogue: 1,0:00:03.43,0:00:05.87,Tit,,0,0,0,,{\fad(120,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}ZZZ
+Dialogue: 1,0:00:05.87,0:00:08.43,Tit,,0,0,0,,{\fad(120,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}24 HORAS
+Dialogue: 1,0:00:00.00,0:00:04.00,Ser,,0,0,0,,{\fad(0,300)}E SE... #04

@@ -214,7 +214,7 @@ function toonMat(x, alpha) {
   const hi = new THREE.Color(Math.min(1, base.r * 1.45 + 0.16), Math.min(1, base.g * 1.45 + 0.16), Math.min(1, base.b * 1.45 + 0.16));
   const m = new THREE.ShaderMaterial({
     uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.lights), ...G, uWaveH: { value: 0 }, uBase: { value: base }, uShadeC: { value: sh }, uHi: { value: hi }, uSpec: { value: x.tspec ? 1 : 0 },
-      uFlat: { value: x.tflat ? 1 : 0 }, uRim: { value: (x.trim ?? 1) ? 1 : 0 }, uA: { value: 1 }, uEmit: { value: x.temit ?? 1 }, uTex: { value: x.ttex ?? 0 } },
+      uFlat: { value: x.tflat ? 1 : 0 }, uRim: { value: (x.trim ?? 1) ? 1 : 0 }, uA: { value: (x.talpha > 0 && x.talpha < 1) ? x.talpha : (x.talpha ? 0.5 : 1) }, uEmit: { value: x.temit ?? 1 }, uTex: { value: x.ttex ?? 0 } },
     vertexShader: TOON_V, fragmentShader: TOON_F, lights: true, side: THREE.DoubleSide, transparent: !!alpha, depthWrite: !alpha,
   });
   return m;

@@ -3,12 +3,12 @@
  "rate": "+20%",
  "serie": "E Se",
  "ep": 5,
- "title": "E Se Ninguém Precisasse Dormir?",
- "titulo_base": "E Se Ninguém Precisasse Dormir?",
- "set": "street",
+ "title": "E Se Você Nunca Mais Dormisse?",
+ "titulo_base": "E Se Você Nunca Mais Dormisse?",
+ "set": "room",
  "light": "day",
  "mood": "playful",
- "heroi": "kit/kettle",
+ "heroi": "kit/bed",
  "outfits": {
   "PRO": {
    "profissao": "cientista",
@@ -26,312 +26,187 @@
     "straw"
    ]
   },
-  "RAN": {
-   "jacket": "#d8282f",
-   "pants": "#2a3a5a",
-   "boots": "#f4f1e8",
-   "hat": "hair",
-   "hair": "#3a2a1f"
+  "PES": {
+   "profissao": "pescador"
   }
  },
  "fontes": [
-  "https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment",
-  "https://www.nih.gov/news-events/news-releases/brain-may-flush-out-toxins-during-sleep"
+  "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1739867/",
+  "https://www.science.org/doi/10.1126/science.1241224",
+  "https://academic.oup.com/sleep/article/38/9/1353/2416982",
+  "https://www.nature.com/articles/ncomms12468",
+  "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0020212",
+  "https://rarediseases.org/rare-diseases/fatal-familial-insomnia/"
  ],
  "beats": [
   {
-   "shot": "two",
-   "who": [
-    "PRO:0:grin",
-    "POV:0:bored"
-   ],
-   "props": [
-    [
-     "kit/kettle",
-     0,
-     -1.2,
-     1.2
-    ]
-   ],
-   "text": "E SE...",
-   "fx": [
-    "stars@30"
-   ],
-   "sfx": [
-    "ding@30"
-   ],
-   "bloco": "gancho",
-   "say": "Ninguém precisa mais dormir, e você ganha 25 anos acordado.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "dormir"
-     }
-    ]
-   }
+   "say": "Hoje à noite, você toma uma decisão: nunca mais vai dormir."
   },
   {
-   "shot": "crowd",
-   "hora": "noite",
-   "who": [
-    "POV:0:bored",
-    "POV:1:sad",
-    "RAN:0:sad"
-   ],
-   "batalha": true,
-   "tiros": false,
-   "crowd": {
-    "n": 18,
-    "outfits": [
-     "POV"
-    ],
-    "march": false,
-    "expr": "bored"
-   },
-   "fx": [
-    "puff@30"
-   ],
-   "sfx": [
-    "thump@30"
-   ],
-   "text": "ZZZ",
-   "titulo": true,
-   "bloco": "promessa",
-   "say": "Mas o preço disso aparece em poucos dias.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "preço"
-     }
-    ]
-   }
+   "say": "Parece um superpoder."
   },
   {
-   "shot": "crowd",
-   "hora": "noite",
-   "who": [
-    "POV:0:laugh",
-    "POV:1:grin",
-    "POV:2:shout"
-   ],
-   "batalha": true,
-   "tiros": false,
-   "acao": "comemorar",
-   "crowd": {
-    "n": 22,
-    "outfits": [
-     "POV"
-    ],
-    "march": false,
-    "expr": "laugh"
-   },
-   "fx": [
-    "stars@20",
-    "stars@50"
-   ],
-   "sfx": [
-    "ding@20",
-    "ding@50"
-   ],
-   "text": "24 HORAS",
-   "titulo": true,
-   "bloco": "prova",
-   "say": "Cidades funcionariam vinte e quatro horas por dia.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "cidades"
-     }
-    ]
-   }
+   "say": "A gente passa um terço da vida dormindo."
   },
   {
-   "shot": "two",
-   "hora": "noite",
-   "who": [
-    "POV:0:grin",
-    "POV:1:smile"
-   ],
-   "props": [
-    [
-     "kit/ball",
-     1.6,
-     -0.6,
-     1.0
-    ]
-   ],
-   "interacao": "entregar",
-   "bloco": "prova",
-   "say": "Daria para aprender três línguas e ver todas as séries.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "aprender"
-     }
-    ]
-   }
+   "say": "Numa vida inteira, são uns vinte e cinco anos de olhos fechados."
   },
   {
-   "shot": "reveal",
-   "who": [
-    "POV:0:smile",
-    "POV:1:grin"
-   ],
-   "mapa": "ESTADOS UNIDOS",
-   "mapa_at": 3,
-   "fx": [
-    "stars@40"
-   ],
-   "sfx": [
-    "ding@40"
-   ],
-   "bloco": "escalada",
-   "say": "Em 1964, um estudante americano resolveu testar.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "testar"
-     }
-    ]
-   }
+   "say": "Imagina ganhar esses anos de volta."
   },
   {
-   "shot": "two",
-   "who": [
-    "RAN:0:grin",
-    "PRO:0:suspicious:paper"
-   ],
-   "interacao": "cochichar",
-   "bloco": "escalada",
-   "say": "Randy Gardner ficou onze dias seguidos acordado.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "acordado"
-     }
-    ]
-   }
+   "say": "Dava para aprender três línguas, ver todas as séries e ainda zerar todos os jogos."
   },
   {
-   "shot": "close",
-   "who": [
-    "RAN:0:shock"
-   ],
-   "fx": [
-    "ring@20",
-    "puff@50"
-   ],
-   "sfx": [
-    "sting@20",
-    "thump@50"
-   ],
-   "bloco": "escalada",
-   "say": "Acontece que ele esquecia palavras e via coisas que não existiam.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "esquecia"
-     }
-    ]
-   }
+   "say": "As cidades nunca apagariam as luzes."
   },
   {
-   "shot": "two",
-   "interior": "loja",
-   "who": [
-    "PRO:0:stern",
-    "POV:0:worried"
-   ],
-   "acao": "conversar",
-   "hud": {
-    "passos": [
-     "DE DIA: O CÉREBRO ACUMULA LIXO",
-     "DORMINDO: FAZ A FAXINA"
-    ]
-   },
-   "bloco": "pagamento",
-   "say": "Dormindo, o cérebro faz uma faxina do que acumulou no dia.",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "faxina"
-     }
-    ]
-   }
+   "say": "Padarias, escolas e parques abertos a madrugada inteira."
   },
   {
-   "shot": "close",
-   "who": [
-    "PRO:0:smile"
-   ],
-   "props": [
-    [
-     "kit/kettle",
-     -1.4,
-     -0.8,
-     1.0
-    ]
-   ],
-   "acao": "conversar",
-   "fx": [
-    "stars@40"
-   ],
-   "sfx": [
-    "ding@40"
-   ],
-   "bloco": "loop",
-   "say": "Se está vendo isso de madrugada, vai dormir. E imagina que...",
-   "encena": {
-    "sentido": "afirmativa",
-    "passos": [
-     {
-      "faz": "mostra",
-      "na": "dormir"
-     }
-    ]
-   }
+   "say": "Então você e a Bia combinam: a primeira noite em claro começa agora."
+  },
+  {
+   "say": "Meia-noite. Tudo tranquilo. Videogame, pipoca e muita conversa."
+  },
+  {
+   "say": "Três da manhã. As piadas começam a ficar estranhamente engraçadas."
+  },
+  {
+   "say": "Seis da manhã. O sol nasce, e os olhos ardem."
+  },
+  {
+   "say": "Agora um dado real assusta."
+  },
+  {
+   "say": "Depois de dezessete horas acordado, o cérebro funciona parecido com o de alguém que bebeu."
+  },
+  {
+   "say": "Com vinte e quatro horas, fica pior ainda."
+  },
+  {
+   "say": "E aí começa uma coisa esquisita: os microssonos."
+  },
+  {
+   "say": "O cérebro desliga sozinho por alguns segundos, mesmo de olhos abertos."
+  },
+  {
+   "say": "Você nem percebe que dormiu."
+  },
+  {
+   "say": "Mas alguém já foi muito mais longe do que uma noite."
+  },
+  {
+   "say": "Em mil novecentos e sessenta e quatro, um estudante americano chamado Randy Gardner topou um desafio de feira de ciências."
+  },
+  {
+   "say": "Ele ficou onze dias seguidos sem dormir."
+  },
+  {
+   "say": "No começo, tudo bem."
+  },
+  {
+   "say": "Depois, ele ficou irritado, esquecia palavras e embolava a fala."
+  },
+  {
+   "say": "Teve uma hora em que ele achou que uma placa de rua era uma pessoa."
+  },
+  {
+   "say": "Quando o desafio acabou, ele dormiu catorze horas seguidas."
+  },
+  {
+   "say": "Mas por que o corpo cobra tão caro?"
+  },
+  {
+   "say": "Porque dormir não é desligar."
+  },
+  {
+   "say": "É hora da faxina."
+  },
+  {
+   "say": "Enquanto você dorme, um líquido lava o cérebro e leva embora o lixo que sobrou do dia."
+  },
+  {
+   "say": "Sem sono, esse lixo vai se acumulando."
+  },
+  {
+   "say": "E tem mais: dormindo, o cérebro organiza o que você aprendeu e guarda as memórias."
+  },
+  {
+   "say": "Quem dorme menos de seis horas pega resfriado com muito mais facilidade."
+  },
+  {
+   "say": "Em laboratório, ratos impedidos de dormir morreram em poucas semanas."
+  },
+  {
+   "say": "E existe uma doença raríssima em que a pessoa perde a capacidade de dormir."
+  },
+  {
+   "say": "Ela não sobrevive."
+  },
+  {
+   "say": "Então, nunca dormir não é superpoder. É uma armadilha."
+  },
+  {
+   "say": "Mas a natureza tem uns truques curiosos."
+  },
+  {
+   "say": "O golfinho dorme com metade do cérebro de cada vez, para continuar nadando e respirando."
+  },
+  {
+   "say": "Algumas aves marinhas cochilam enquanto voam, por poucos segundos."
+  },
+  {
+   "say": "E um pardal americano dorme só um terço do normal durante a migração."
+  },
+  {
+   "say": "Uma agência militar dos Estados Unidos chegou a pagar estudos com esse pardal, sonhando com soldados que não precisassem dormir."
+  },
+  {
+   "say": "Até hoje, ninguém descobriu como fazer isso."
+  },
+  {
+   "say": "Então, pensando bem, dormir é que é o superpoder."
+  },
+  {
+   "say": "É o momento em que o seu corpo se conserta sozinho."
+  },
+  {
+   "say": "Se você está vendo isso de madrugada, já sabe o que fazer."
+  },
+  {
+   "say": "E se você nunca mais dormisse, o que ia fazer com tantas horas a mais?"
   }
  ],
  "visual": {
-  "local": "cidade de hoje e San Diego, EUA (1964)",
-  "quando": "hoje (hipotese); experimento de Randy Gardner em 1964",
+  "local": "quarto de casa a noite; cidade de madrugada; feira de ciencias 1964 (EUA); estudio; mar; ceu",
+  "quando": "hoje (hipotese) e 1964",
   "participantes": [
-   "Randy Gardner, estudante de 17 anos",
-   "cientistas",
-   "pessoas comuns"
+   "duas criancas",
+   "estudante de 1964"
   ],
   "roupas": {
-   "POV": "roupa comum de hoje",
-   "RAN": "estudante americano de 1964"
+   "POV": "roupa de casa de hoje; 1964: camisa social de manga curta"
   },
-  "cenario": "cidade acesa a noite, quarto de estudante dos anos 60",
+  "cenario": "quarto com cama, videogame, janela; rua com placas; laboratorio",
   "objetos": [
-   "cafe",
-   "relogio",
-   "cerebro (explicacao)"
+   "cama",
+   "videogame",
+   "pipoca",
+   "placa de rua",
+   "cerebro",
+   "golfinho",
+   "ave",
+   "pardal",
+   "relogio"
   ],
   "fontes_visuais": [
    "https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment",
-   "https://en.wikipedia.org/wiki/Glymphatic_system"
+   "https://en.wikipedia.org/wiki/Glymphatic_system",
+   "https://en.wikipedia.org/wiki/Unihemispheric_slow-wave_sleep"
   ]
  },
- "gancho_tipo": "ganho",
- "gancho_cumprido": "Gancho: ninguem precisa mais dormir e voce ganha 25 anos acordado, mas o preco aparece em dias. Pagamento: Randy Gardner ficou 11 dias acordado, esquecia palavras e via coisas; dormindo o cerebro faz faxina.",
- "loop_frase_ok": true
+ "gancho_cumprido": "Gancho: voce decide nunca mais dormir. Pagamento: noite em claro hora a hora, cerebro de quem bebeu, microssono, Randy Gardner 11 dias, faxina do cerebro, memoria, resfriado, ratos, insonia fatal, golfinho e aves, pardal estudado pelos militares; dormir e' o superpoder.",
+ "loop_frase_ok": true,
+ "formato": "longo_9x16_150s"
 }

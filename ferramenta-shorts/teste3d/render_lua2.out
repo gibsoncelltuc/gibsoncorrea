@@ -1,0 +1,4 @@
+trecho 0600 ok
+render_ese.sh: line 16: teste3d/segs_ese_lua/.mp4: No such file or directory
+render_ese.sh: line 17: syntax error near unexpected token `}'
+render_ese.sh: line 17: `}'

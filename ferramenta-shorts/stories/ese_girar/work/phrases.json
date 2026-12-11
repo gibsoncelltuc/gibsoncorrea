@@ -1,0 +1,783 @@
+{
+ "duration": 154.224,
+ "frames30": 4627,
+ "source": "silence-align (cost 2.41)",
+ "segments": [
+  [
+   0.136833,
+   0.792833
+  ],
+  [
+   1.04229,
+   3.80067
+  ],
+  [
+   4.56642,
+   5.20658
+  ],
+  [
+   5.99333,
+   6.80521
+  ],
+  [
+   6.99883,
+   7.69558
+  ],
+  [
+   7.93737,
+   8.87525
+  ],
+  [
+   9.65333,
+   10.5942
+  ],
+  [
+   10.8145,
+   11.7384
+  ],
+  [
+   11.9138,
+   12.3523
+  ],
+  [
+   13.118,
+   14.399
+  ],
+  [
+   14.6755,
+   15.6317
+  ],
+  [
+   16.3993,
+   17.0131
+  ],
+  [
+   17.8093,
+   18.4132
+  ],
+  [
+   18.6274,
+   18.8843
+  ],
+  [
+   19.683,
+   22.2463
+  ],
+  [
+   23.036,
+   23.5267
+  ],
+  [
+   23.7571,
+   24.1639
+  ],
+  [
+   24.3569,
+   24.7512
+  ],
+  [
+   24.9533,
+   25.4396
+  ],
+  [
+   26.222,
+   28.031
+  ],
+  [
+   28.8105,
+   29.6667
+  ],
+  [
+   29.9079,
+   31.8734
+  ],
+  [
+   32.6467,
+   33.6372
+  ],
+  [
+   34.442,
+   36.946
+  ],
+  [
+   37.7336,
+   38.8512
+  ],
+  [
+   39.6286,
+   42.8178
+  ],
+  [
+   43.6145,
+   45.2338
+  ],
+  [
+   45.4787,
+   46.5127
+  ],
+  [
+   47.3012,
+   47.9186
+  ],
+  [
+   48.7061,
+   51.3505
+  ],
+  [
+   52.1523,
+   54.1295
+  ],
+  [
+   54.9095,
+   55.2281
+  ],
+  [
+   55.4117,
+   56.6052
+  ],
+  [
+   56.766,
+   58.3196
+  ],
+  [
+   59.0401,
+   59.8877
+  ],
+  [
+   60.6597,
+   62.156
+  ],
+  [
+   62.9514,
+   64.3408
+  ],
+  [
+   64.5278,
+   65.1421
+  ],
+  [
+   65.9362,
+   66.7211
+  ],
+  [
+   66.9158,
+   69.6015
+  ],
+  [
+   70.3964,
+   70.8981
+  ],
+  [
+   71.1427,
+   72.0257
+  ],
+  [
+   72.8535,
+   74.8977
+  ],
+  [
+   75.137,
+   75.6545
+  ],
+  [
+   76.4399,
+   78.621
+  ],
+  [
+   79.3835,
+   80.4849
+  ],
+  [
+   80.7569,
+   81.4617
+  ],
+  [
+   82.2428,
+   82.678
+  ],
+  [
+   82.874,
+   84.9092
+  ],
+  [
+   85.7054,
+   87.6702
+  ],
+  [
+   87.9344,
+   88.7437
+  ],
+  [
+   89.4867,
+   91.0141
+  ],
+  [
+   91.8259,
+   92.3956
+  ],
+  [
+   92.6137,
+   93.816
+  ],
+  [
+   94.6004,
+   96.0478
+  ],
+  [
+   96.7958,
+   98.1367
+  ],
+  [
+   98.897,
+   100.607
+  ],
+  [
+   101.391,
+   102.62
+  ],
+  [
+   103.419,
+   104.113
+  ],
+  [
+   104.371,
+   105.914
+  ],
+  [
+   106.16,
+   107.426
+  ],
+  [
+   108.166,
+   108.728
+  ],
+  [
+   108.963,
+   111.293
+  ],
+  [
+   112.095,
+   112.504
+  ],
+  [
+   112.695,
+   115.202
+  ],
+  [
+   115.939,
+   118.235
+  ],
+  [
+   119.028,
+   120.009
+  ],
+  [
+   120.207,
+   121.515
+  ],
+  [
+   121.704,
+   122.27
+  ],
+  [
+   123.066,
+   124.237
+  ],
+  [
+   124.458,
+   126.419
+  ],
+  [
+   126.676,
+   127.606
+  ],
+  [
+   128.387,
+   129.643
+  ],
+  [
+   129.896,
+   131.291
+  ],
+  [
+   132.069,
+   133.58
+  ],
+  [
+   133.762,
+   135.391
+  ],
+  [
+   136.168,
+   137.793
+  ],
+  [
+   138.052,
+   138.479
+  ],
+  [
+   139.272,
+   139.483
+  ],
+  [
+   139.704,
+   141.898
+  ],
+  [
+   142.694,
+   143.317
+  ],
+  [
+   144.093,
+   146.355
+  ],
+  [
+   147.141,
+   148.438
+  ],
+  [
+   148.682,
+   150.025
+  ],
+  [
+   150.743,
+   151.726
+  ],
+  [
+   152.001,
+   153.478
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Agora mesmo,",
+   "s": 0.137,
+   "e": 0.793
+  },
+  {
+   "text": "voc\u00ea est\u00e1 voando a mais de mil e quinhentos quil\u00f4metros por hora.",
+   "s": 1.042,
+   "e": 3.801
+  },
+  {
+   "text": "E nem sente.",
+   "s": 4.566,
+   "e": 5.207
+  },
+  {
+   "text": "\u00c9 a Terra girando,",
+   "s": 5.993,
+   "e": 6.805
+  },
+  {
+   "text": "levando voc\u00ea,",
+   "s": 6.999,
+   "e": 7.696
+  },
+  {
+   "text": "a casa e o ar junto.",
+   "s": 7.937,
+   "e": 8.875
+  },
+  {
+   "text": "Agora imagina que,",
+   "s": 9.653,
+   "e": 10.594
+  },
+  {
+   "text": "num piscar de olhos,",
+   "s": 10.815,
+   "e": 11.738
+  },
+  {
+   "text": "ela para.",
+   "s": 11.914,
+   "e": 12.352
+  },
+  {
+   "text": "Voc\u00ea est\u00e1 na praia com a Bia,",
+   "s": 13.118,
+   "e": 14.399
+  },
+  {
+   "text": "tomando \u00e1gua de coco.",
+   "s": 14.675,
+   "e": 15.632
+  },
+  {
+   "text": "O ch\u00e3o parou.",
+   "s": 16.399,
+   "e": 17.013
+  },
+  {
+   "text": "Mas voc\u00ea,",
+   "s": 17.809,
+   "e": 18.413
+  },
+  {
+   "text": "n\u00e3o.",
+   "s": 18.627,
+   "e": 18.884
+  },
+  {
+   "text": "Tudo que n\u00e3o est\u00e1 preso na rocha continua indo para o leste.",
+   "s": 19.683,
+   "e": 22.246
+  },
+  {
+   "text": "Pessoas,",
+   "s": 23.036,
+   "e": 23.527
+  },
+  {
+   "text": "carros,",
+   "s": 23.757,
+   "e": 24.164
+  },
+  {
+   "text": "casas,",
+   "s": 24.357,
+   "e": 24.751
+  },
+  {
+   "text": "\u00e1rvores.",
+   "s": 24.953,
+   "e": 25.44
+  },
+  {
+   "text": "At\u00e9 a \u00e1gua do seu coco sairia voando.",
+   "s": 26.222,
+   "e": 28.031
+  },
+  {
+   "text": "Na linha do Equador,",
+   "s": 28.811,
+   "e": 29.667
+  },
+  {
+   "text": "a mais de mil e seiscentos quil\u00f4metros por hora.",
+   "s": 29.908,
+   "e": 31.873
+  },
+  {
+   "text": "Mais r\u00e1pido que o som.",
+   "s": 32.647,
+   "e": 33.637
+  },
+  {
+   "text": "Como passageiro sem cinto num carro que bateu num muro.",
+   "s": 34.442,
+   "e": 36.946
+  },
+  {
+   "text": "E o ar tamb\u00e9m n\u00e3o parou.",
+   "s": 37.734,
+   "e": 38.851
+  },
+  {
+   "text": "O vento mais forte j\u00e1 medido passou de quatrocentos quil\u00f4metros por hora.",
+   "s": 39.629,
+   "e": 42.818
+  },
+  {
+   "text": "Esse seria quatro vezes mais forte,",
+   "s": 43.614,
+   "e": 45.234
+  },
+  {
+   "text": "varrendo o planeta inteiro.",
+   "s": 45.479,
+   "e": 46.513
+  },
+  {
+   "text": "E o oceano?",
+   "s": 47.301,
+   "e": 47.919
+  },
+  {
+   "text": "O mar continua andando e invade a terra como um muro de \u00e1gua.",
+   "s": 48.706,
+   "e": 51.35
+  },
+  {
+   "text": "Ent\u00e3o vamos ser justos e trocar o cen\u00e1rio.",
+   "s": 52.152,
+   "e": 54.13
+  },
+  {
+   "text": "E se,",
+   "s": 54.91,
+   "e": 55.228
+  },
+  {
+   "text": "em vez de frear de repente,",
+   "s": 55.412,
+   "e": 56.605
+  },
+  {
+   "text": "a Terra fosse parando bem devagar?",
+   "s": 56.766,
+   "e": 58.32
+  },
+  {
+   "text": "Ningu\u00e9m voaria.",
+   "s": 59.04,
+   "e": 59.888
+  },
+  {
+   "text": "Mas o planeta mudaria de forma.",
+   "s": 60.66,
+   "e": 62.156
+  },
+  {
+   "text": "Hoje a Terra \u00e9 um pouco achatada,",
+   "s": 62.951,
+   "e": 64.341
+  },
+  {
+   "text": "gorda no meio.",
+   "s": 64.528,
+   "e": 65.142
+  },
+  {
+   "text": "Por causa do giro,",
+   "s": 65.936,
+   "e": 66.721
+  },
+  {
+   "text": "o Equador fica uns vinte e um quil\u00f4metros mais longe do centro.",
+   "s": 66.916,
+   "e": 69.602
+  },
+  {
+   "text": "Sem giro,",
+   "s": 70.396,
+   "e": 70.898
+  },
+  {
+   "text": "essa barriga some.",
+   "s": 71.143,
+   "e": 72.026
+  },
+  {
+   "text": "E a \u00e1gua desce para onde a gravidade puxa mais:",
+   "s": 72.853,
+   "e": 74.898
+  },
+  {
+   "text": "os polos.",
+   "s": 75.137,
+   "e": 75.654
+  },
+  {
+   "text": "Um mapa feito por computador mostrou o resultado.",
+   "s": 76.44,
+   "e": 78.621
+  },
+  {
+   "text": "Dois oceanos enormes,",
+   "s": 79.383,
+   "e": 80.485
+  },
+  {
+   "text": "um em cada polo.",
+   "s": 80.757,
+   "e": 81.462
+  },
+  {
+   "text": "E no meio,",
+   "s": 82.243,
+   "e": 82.678
+  },
+  {
+   "text": "um continente gigante dando a volta no planeta.",
+   "s": 82.874,
+   "e": 84.909
+  },
+  {
+   "text": "O Brasil ficaria no meio dessa terra seca,",
+   "s": 85.705,
+   "e": 87.67
+  },
+  {
+   "text": "bem longe do mar.",
+   "s": 87.934,
+   "e": 88.744
+  },
+  {
+   "text": "Agora vem a parte mais estranha.",
+   "s": 89.487,
+   "e": 91.014
+  },
+  {
+   "text": "Sem girar,",
+   "s": 91.826,
+   "e": 92.396
+  },
+  {
+   "text": "um dia dura um ano inteiro.",
+   "s": 92.614,
+   "e": 93.816
+  },
+  {
+   "text": "Seis meses de Sol sem parar.",
+   "s": 94.6,
+   "e": 96.048
+  },
+  {
+   "text": "Seis meses de noite escura.",
+   "s": 96.796,
+   "e": 98.137
+  },
+  {
+   "text": "O lado do dia esquenta como um forno.",
+   "s": 98.897,
+   "e": 100.607
+  },
+  {
+   "text": "O lado da noite congela.",
+   "s": 101.391,
+   "e": 102.62
+  },
+  {
+   "text": "E entre os dois,",
+   "s": 103.419,
+   "e": 104.113
+  },
+  {
+   "text": "uma faixa de p\u00f4r do sol eterno,",
+   "s": 104.371,
+   "e": 105.914
+  },
+  {
+   "text": "onde talvez desse para morar.",
+   "s": 106.16,
+   "e": 107.426
+  },
+  {
+   "text": "E sem giro,",
+   "s": 108.166,
+   "e": 108.728
+  },
+  {
+   "text": "os furac\u00f5es perdem o redemoinho que faz eles girarem.",
+   "s": 108.963,
+   "e": 111.293
+  },
+  {
+   "text": "Tem mais:",
+   "s": 112.095,
+   "e": 112.504
+  },
+  {
+   "text": "o campo magn\u00e9tico que protege a gente pode enfraquecer.",
+   "s": 112.695,
+   "e": 115.202
+  },
+  {
+   "text": "Ele nasce do ferro derretido girando l\u00e1 no n\u00facleo.",
+   "s": 115.939,
+   "e": 118.235
+  },
+  {
+   "text": "Isso parece fic\u00e7\u00e3o,",
+   "s": 119.028,
+   "e": 120.009
+  },
+  {
+   "text": "mas a Terra j\u00e1 est\u00e1 freando,",
+   "s": 120.207,
+   "e": 121.515
+  },
+  {
+   "text": "de verdade.",
+   "s": 121.704,
+   "e": 122.27
+  },
+  {
+   "text": "A Lua puxa os oceanos,",
+   "s": 123.066,
+   "e": 124.237
+  },
+  {
+   "text": "e esse atrito das mar\u00e9s vai segurando o planeta,",
+   "s": 124.458,
+   "e": 126.419
+  },
+  {
+   "text": "pouquinho por pouquinho.",
+   "s": 126.676,
+   "e": 127.606
+  },
+  {
+   "text": "No tempo dos dinossauros,",
+   "s": 128.387,
+   "e": 129.643
+  },
+  {
+   "text": "o dia tinha meia hora a menos.",
+   "s": 129.896,
+   "e": 131.291
+  },
+  {
+   "text": "H\u00e1 quase um bilh\u00e3o e meio de anos,",
+   "s": 132.069,
+   "e": 133.58
+  },
+  {
+   "text": "o dia tinha menos de dezenove horas.",
+   "s": 133.762,
+   "e": 135.391
+  },
+  {
+   "text": "E tem um planeta que quase n\u00e3o gira:",
+   "s": 136.168,
+   "e": 137.793
+  },
+  {
+   "text": "V\u00eanus.",
+   "s": 138.052,
+   "e": 138.479
+  },
+  {
+   "text": "L\u00e1,",
+   "s": 139.272,
+   "e": 139.483
+  },
+  {
+   "text": "uma volta completa demora mais que um ano inteiro.",
+   "s": 139.704,
+   "e": 141.898
+  },
+  {
+   "text": "Mas relaxa.",
+   "s": 142.694,
+   "e": 143.317
+  },
+  {
+   "text": "Nada conhecido consegue parar a Terra de uma vez.",
+   "s": 144.093,
+   "e": 146.355
+  },
+  {
+   "text": "Ent\u00e3o amanh\u00e3 voc\u00ea acorda,",
+   "s": 147.141,
+   "e": 148.438
+  },
+  {
+   "text": "e o Sol nasce no mesmo lugar.",
+   "s": 148.682,
+   "e": 150.025
+  },
+  {
+   "text": "E se a Terra parasse,",
+   "s": 150.743,
+   "e": 151.726
+  },
+  {
+   "text": "para onde voc\u00ea ia correr primeiro?",
+   "s": 152.001,
+   "e": 153.478
+  }
+ ]
+}

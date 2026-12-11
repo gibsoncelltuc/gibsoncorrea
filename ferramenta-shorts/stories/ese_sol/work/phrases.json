@@ -1,0 +1,792 @@
+{
+ "duration": 156.744,
+ "frames30": 4702,
+ "source": "silence-align (cost 2.89)",
+ "segments": [
+  [
+   0.148917,
+   0.452125
+  ],
+  [
+   0.60425,
+   1.17579
+  ],
+  [
+   1.43917,
+   2.13921
+  ],
+  [
+   2.91154,
+   3.95637
+  ],
+  [
+   4.13079,
+   5.33462
+  ],
+  [
+   6.13475,
+   8.03446
+  ],
+  [
+   8.82671,
+   9.3665
+  ],
+  [
+   9.5975,
+   10.4217
+  ],
+  [
+   10.6866,
+   11.7199
+  ],
+  [
+   12.5337,
+   15.8118
+  ],
+  [
+   16.606,
+   17.732
+  ],
+  [
+   18.5173,
+   19.9317
+  ],
+  [
+   20.7021,
+   21.1871
+  ],
+  [
+   21.4452,
+   22.2237
+  ],
+  [
+   22.4437,
+   23.5008
+  ],
+  [
+   24.2855,
+   25.3459
+  ],
+  [
+   26.1284,
+   27.4529
+  ],
+  [
+   28.1898,
+   29.0143
+  ],
+  [
+   29.2849,
+   31.0281
+  ],
+  [
+   31.7935,
+   32.7903
+  ],
+  [
+   32.9229,
+   33.9578
+  ],
+  [
+   34.7296,
+   36.0662
+  ],
+  [
+   36.8757,
+   37.8759
+  ],
+  [
+   38.6708,
+   40.2296
+  ],
+  [
+   40.9993,
+   43.8262
+  ],
+  [
+   44.6301,
+   47.0712
+  ],
+  [
+   47.8198,
+   48.4996
+  ],
+  [
+   48.652,
+   49.8405
+  ],
+  [
+   50.0759,
+   50.5244
+  ],
+  [
+   51.3212,
+   52.3355
+  ],
+  [
+   53.118,
+   53.7955
+  ],
+  [
+   54.0527,
+   55.8063
+  ],
+  [
+   56.5955,
+   57.2993
+  ],
+  [
+   57.4993,
+   59.3425
+  ],
+  [
+   60.1089,
+   60.5225
+  ],
+  [
+   60.7298,
+   62.5987
+  ],
+  [
+   63.3887,
+   65.7793
+  ],
+  [
+   66.5615,
+   69.1235
+  ],
+  [
+   69.9107,
+   72.6218
+  ],
+  [
+   72.8279,
+   74.2616
+  ],
+  [
+   75.0601,
+   76.2694
+  ],
+  [
+   77.0368,
+   77.5498
+  ],
+  [
+   77.7605,
+   78.7602
+  ],
+  [
+   79.511,
+   80.7903
+  ],
+  [
+   81.5539,
+   82.6147
+  ],
+  [
+   83.3602,
+   84.0635
+  ],
+  [
+   84.2758,
+   85.9168
+  ],
+  [
+   86.0845,
+   86.6892
+  ],
+  [
+   87.4551,
+   88.0293
+  ],
+  [
+   88.2785,
+   89.4514
+  ],
+  [
+   89.6533,
+   91.2765
+  ],
+  [
+   92.0803,
+   92.6854
+  ],
+  [
+   92.8721,
+   94.5765
+  ],
+  [
+   94.7833,
+   95.4447
+  ],
+  [
+   96.245,
+   96.7452
+  ],
+  [
+   96.9828,
+   99.1677
+  ],
+  [
+   99.923,
+   100.675
+  ],
+  [
+   101.451,
+   102.21
+  ],
+  [
+   102.471,
+   103.853
+  ],
+  [
+   104.641,
+   104.868
+  ],
+  [
+   105.663,
+   106.237
+  ],
+  [
+   106.477,
+   109.759
+  ],
+  [
+   110.563,
+   111.298
+  ],
+  [
+   111.51,
+   113.614
+  ],
+  [
+   113.904,
+   115.489
+  ],
+  [
+   116.248,
+   118.007
+  ],
+  [
+   118.787,
+   120.258
+  ],
+  [
+   120.512,
+   121.541
+  ],
+  [
+   122.34,
+   124.303
+  ],
+  [
+   125.096,
+   125.946
+  ],
+  [
+   126.732,
+   128.795
+  ],
+  [
+   129.029,
+   130.62
+  ],
+  [
+   131.415,
+   133.421
+  ],
+  [
+   134.207,
+   134.918
+  ],
+  [
+   135.701,
+   136.743
+  ],
+  [
+   136.909,
+   137.425
+  ],
+  [
+   138.216,
+   139.706
+  ],
+  [
+   139.908,
+   141.728
+  ],
+  [
+   142.495,
+   142.97
+  ],
+  [
+   143.168,
+   144.046
+  ],
+  [
+   144.274,
+   145.617
+  ],
+  [
+   146.405,
+   146.787
+  ],
+  [
+   146.948,
+   148.828
+  ],
+  [
+   149.06,
+   149.4
+  ],
+  [
+   149.652,
+   151.668
+  ],
+  [
+   152.457,
+   153.665
+  ],
+  [
+   153.898,
+   156.054
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Hoje,",
+   "s": 0.149,
+   "e": 0.452
+  },
+  {
+   "text": "ao meio-dia,",
+   "s": 0.604,
+   "e": 1.176
+  },
+  {
+   "text": "o Sol apaga.",
+   "s": 1.439,
+   "e": 2.139
+  },
+  {
+   "text": "E durante oito minutos,",
+   "s": 2.912,
+   "e": 3.956
+  },
+  {
+   "text": "ningu\u00e9m na Terra percebe.",
+   "s": 4.131,
+   "e": 5.335
+  },
+  {
+   "text": "Voc\u00ea est\u00e1 num piquenique no parque com a Bia.",
+   "s": 6.135,
+   "e": 8.034
+  },
+  {
+   "text": "C\u00e9u azul,",
+   "s": 8.827,
+   "e": 9.367
+  },
+  {
+   "text": "sorvete na m\u00e3o,",
+   "s": 9.598,
+   "e": 10.422
+  },
+  {
+   "text": "uma pipa l\u00e1 no alto.",
+   "s": 10.687,
+   "e": 11.72
+  },
+  {
+   "text": "S\u00f3 que a luz que bate no seu rosto saiu do Sol oito minutos atr\u00e1s.",
+   "s": 12.534,
+   "e": 15.812
+  },
+  {
+   "text": "Ela ainda est\u00e1 viajando.",
+   "s": 16.606,
+   "e": 17.732
+  },
+  {
+   "text": "Ent\u00e3o o dia continua lindo.",
+   "s": 18.517,
+   "e": 19.932
+  },
+  {
+   "text": "At\u00e9 que,",
+   "s": 20.702,
+   "e": 21.187
+  },
+  {
+   "text": "ao meio-dia e oito,",
+   "s": 21.445,
+   "e": 22.224
+  },
+  {
+   "text": "tudo some de uma vez.",
+   "s": 22.444,
+   "e": 23.501
+  },
+  {
+   "text": "N\u00e3o \u00e9 um p\u00f4r do sol.",
+   "s": 24.285,
+   "e": 25.346
+  },
+  {
+   "text": "\u00c9 como apagar um interruptor.",
+   "s": 26.128,
+   "e": 27.453
+  },
+  {
+   "text": "O c\u00e9u fica preto,",
+   "s": 28.19,
+   "e": 29.014
+  },
+  {
+   "text": "e aparecem estrelas em pleno meio-dia.",
+   "s": 29.285,
+   "e": 31.028
+  },
+  {
+   "text": "Quase ao mesmo tempo,",
+   "s": 31.794,
+   "e": 32.79
+  },
+  {
+   "text": "a Lua tamb\u00e9m apaga.",
+   "s": 32.923,
+   "e": 33.958
+  },
+  {
+   "text": "Ela nunca teve luz pr\u00f3pria.",
+   "s": 34.73,
+   "e": 36.066
+  },
+  {
+   "text": "S\u00f3 refletia o Sol.",
+   "s": 36.876,
+   "e": 37.876
+  },
+  {
+   "text": "E tem uma coisa mais estranha ainda.",
+   "s": 38.671,
+   "e": 40.23
+  },
+  {
+   "text": "A Terra continua girando em volta de um Sol que n\u00e3o existe mais.",
+   "s": 40.999,
+   "e": 43.826
+  },
+  {
+   "text": "Porque a gravidade tamb\u00e9m leva oito minutos para chegar.",
+   "s": 44.63,
+   "e": 47.071
+  },
+  {
+   "text": "Quando ela acaba,",
+   "s": 47.82,
+   "e": 48.5
+  },
+  {
+   "text": "a Terra sai em linha reta,",
+   "s": 48.652,
+   "e": 49.84
+  },
+  {
+   "text": "para o escuro.",
+   "s": 50.076,
+   "e": 50.524
+  },
+  {
+   "text": "Agora come\u00e7a o frio.",
+   "s": 51.321,
+   "e": 52.336
+  },
+  {
+   "text": "No primeiro dia,",
+   "s": 53.118,
+   "e": 53.795
+  },
+  {
+   "text": "o ch\u00e3o ainda devolve o calor que guardou.",
+   "s": 54.053,
+   "e": 55.806
+  },
+  {
+   "text": "Em uma semana,",
+   "s": 56.596,
+   "e": 57.299
+  },
+  {
+   "text": "a m\u00e9dia do planeta cai abaixo de zero.",
+   "s": 57.499,
+   "e": 59.343
+  },
+  {
+   "text": "Em um ano,",
+   "s": 60.109,
+   "e": 60.523
+  },
+  {
+   "text": "chega perto de setenta graus negativos.",
+   "s": 60.73,
+   "e": 62.599
+  },
+  {
+   "text": "As plantas param de fazer fotoss\u00edntese na mesma hora.",
+   "s": 63.389,
+   "e": 65.779
+  },
+  {
+   "text": "A grama e as plantas pequenas morrem em poucas semanas.",
+   "s": 66.561,
+   "e": 69.124
+  },
+  {
+   "text": "Mas as \u00e1rvores grandes podem aguentar anos, at\u00e9 d\u00e9cadas,",
+   "s": 69.911,
+   "e": 72.622
+  },
+  {
+   "text": "gastando o a\u00e7\u00facar que guardaram.",
+   "s": 72.828,
+   "e": 74.262
+  },
+  {
+   "text": "Os lagos congelam primeiro.",
+   "s": 75.06,
+   "e": 76.269
+  },
+  {
+   "text": "Depois,",
+   "s": 77.037,
+   "e": 77.55
+  },
+  {
+   "text": "a superf\u00edcie do mar.",
+   "s": 77.76,
+   "e": 78.76
+  },
+  {
+   "text": "E \u00e9 a\u00ed que vem uma surpresa.",
+   "s": 79.511,
+   "e": 80.79
+  },
+  {
+   "text": "O gelo vira um cobertor.",
+   "s": 81.554,
+   "e": 82.615
+  },
+  {
+   "text": "Embaixo dele,",
+   "s": 83.36,
+   "e": 84.064
+  },
+  {
+   "text": "o oceano continua l\u00edquido por muito,",
+   "s": 84.276,
+   "e": 85.917
+  },
+  {
+   "text": "muito tempo.",
+   "s": 86.085,
+   "e": 86.689
+  },
+  {
+   "text": "L\u00e1 no fundo,",
+   "s": 87.455,
+   "e": 88.029
+  },
+  {
+   "text": "perto das fontes quentes,",
+   "s": 88.278,
+   "e": 89.451
+  },
+  {
+   "text": "existe vida que nunca viu o Sol.",
+   "s": 89.653,
+   "e": 91.276
+  },
+  {
+   "text": "Bact\u00e9rias,",
+   "s": 92.08,
+   "e": 92.685
+  },
+  {
+   "text": "camar\u00f5es e vermes que vivem de qu\u00edmica,",
+   "s": 92.872,
+   "e": 94.576
+  },
+  {
+   "text": "n\u00e3o de luz.",
+   "s": 94.783,
+   "e": 95.445
+  },
+  {
+   "text": "Para eles,",
+   "s": 96.245,
+   "e": 96.745
+  },
+  {
+   "text": "o fim do mundo passaria quase sem ningu\u00e9m notar.",
+   "s": 96.983,
+   "e": 99.168
+  },
+  {
+   "text": "E as pessoas?",
+   "s": 99.923,
+   "e": 100.675
+  },
+  {
+   "text": "A Bia pergunta:",
+   "s": 101.451,
+   "e": 102.21
+  },
+  {
+   "text": "d\u00e1 para morar perto de um vulc\u00e3o?",
+   "s": 102.471,
+   "e": 103.853
+  },
+  {
+   "text": "D\u00e1.",
+   "s": 104.641,
+   "e": 104.868
+  },
+  {
+   "text": "Na Isl\u00e2ndia,",
+   "s": 105.663,
+   "e": 106.237
+  },
+  {
+   "text": "quase todas as casas s\u00e3o aquecidas com o calor que vem de dentro da Terra.",
+   "s": 106.477,
+   "e": 109.759
+  },
+  {
+   "text": "Com esse calor,",
+   "s": 110.563,
+   "e": 111.298
+  },
+  {
+   "text": "energia nuclear e estufas com luz artificial,",
+   "s": 111.51,
+   "e": 113.614
+  },
+  {
+   "text": "um grupo pequeno poderia resistir.",
+   "s": 113.904,
+   "e": 115.489
+  },
+  {
+   "text": "Mas o c\u00e9u nunca mais ficaria azul.",
+   "s": 116.248,
+   "e": 118.007
+  },
+  {
+   "text": "A Terra viraria um planeta errante,",
+   "s": 118.787,
+   "e": 120.258
+  },
+  {
+   "text": "vagando sem estrela.",
+   "s": 120.512,
+   "e": 121.541
+  },
+  {
+   "text": "E aqui vem a parte que quase ningu\u00e9m sabe.",
+   "s": 122.34,
+   "e": 124.303
+  },
+  {
+   "text": "Isso j\u00e1 existe.",
+   "s": 125.096,
+   "e": 125.946
+  },
+  {
+   "text": "Os astr\u00f4nomos j\u00e1 encontraram planetas sozinhos,",
+   "s": 126.732,
+   "e": 128.795
+  },
+  {
+   "text": "vagando no escuro entre as estrelas.",
+   "s": 129.029,
+   "e": 130.62
+  },
+  {
+   "text": "Pode haver bilh\u00f5es deles s\u00f3 na nossa gal\u00e1xia.",
+   "s": 131.415,
+   "e": 133.421
+  },
+  {
+   "text": "E o nosso Sol?",
+   "s": 134.207,
+   "e": 134.918
+  },
+  {
+   "text": "Ele n\u00e3o vai apagar assim,",
+   "s": 135.701,
+   "e": 136.743
+  },
+  {
+   "text": "de repente.",
+   "s": 136.909,
+   "e": 137.425
+  },
+  {
+   "text": "Daqui a uns cinco bilh\u00f5es de anos,",
+   "s": 138.216,
+   "e": 139.706
+  },
+  {
+   "text": "ele vai inchar e virar uma gigante vermelha.",
+   "s": 139.908,
+   "e": 141.728
+  },
+  {
+   "text": "At\u00e9 l\u00e1,",
+   "s": 142.495,
+   "e": 142.97
+  },
+  {
+   "text": "ele nasce todo dia,",
+   "s": 143.168,
+   "e": 144.046
+  },
+  {
+   "text": "e quase ningu\u00e9m olha para ele.",
+   "s": 144.274,
+   "e": 145.617
+  },
+  {
+   "text": "Ent\u00e3o,",
+   "s": 146.405,
+   "e": 146.787
+  },
+  {
+   "text": "da pr\u00f3xima vez que sentir o sol no rosto,",
+   "s": 146.948,
+   "e": 148.828
+  },
+  {
+   "text": "lembra:",
+   "s": 149.06,
+   "e": 149.4
+  },
+  {
+   "text": "essa luz saiu de l\u00e1 oito minutos atr\u00e1s.",
+   "s": 149.652,
+   "e": 151.668
+  },
+  {
+   "text": "E se o Sol apagasse agora,",
+   "s": 152.457,
+   "e": 153.665
+  },
+  {
+   "text": "qual seria a \u00faltima coisa que voc\u00ea ia querer ver?",
+   "s": 153.898,
+   "e": 156.054
+  }
+ ]
+}

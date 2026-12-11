@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,84,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: Tit,Inter Black,88,&H003AD2FF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,8,4,8,70,70,230,1
+Style: Ser,Inter Black,54,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,5,2,8,60,60,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.86,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}OITO{\c&HFFFFFF&} {\c&H2ED6FF&}BILHÕES{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:00.86,0:00:02.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PESSOAS {\c&H2ED6FF&}PULAM{\c&HFFFFFF&} JUNTAS,
+Dialogue: 0,0:00:02.08,0:00:02.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E A {\c&H2ED6FF&}TERRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.78,0:00:03.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NEM SENTE.
+Dialogue: 0,0:00:03.50,0:00:04.26,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS O PROBLEMA
+Dialogue: 0,0:00:04.26,0:00:05.02,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE VERDADE SERIA
+Dialogue: 0,0:00:05.02,0:00:05.71,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}OUTRO.
+Dialogue: 0,0:00:05.71,0:00:06.39,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SOMOS MAIS DE
+Dialogue: 0,0:00:06.39,0:00:07.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}OITO{\c&HFFFFFF&} {\c&H2ED6FF&}BILHÕES{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:07.24,0:00:07.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PESSOAS.
+Dialogue: 0,0:00:07.96,0:00:08.67,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}JUNTAS,
+Dialogue: 0,0:00:08.67,0:00:09.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PESAMOS MAIS DE
+Dialogue: 0,0:00:09.44,0:00:10.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUINHENTOS {\c&H2ED6FF&}MILHÕES{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:10.36,0:00:11.34,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}TONELADAS.{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.34,0:00:12.33,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TODO MUNDO CONTA
+Dialogue: 0,0:00:12.33,0:00:12.86,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ATÉ {\c&H2ED6FF&}TRÊS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.86,0:00:13.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E {\c&H2ED6FF&}PULA!{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.64,0:00:14.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ACONTECE QUE A
+Dialogue: 0,0:00:14.44,0:00:15.40,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}TERRA{\c&HFFFFFF&} PESA {\c&H2ED6FF&}TRILHÕES{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.40,0:00:16.04,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE VEZES MAIS
+Dialogue: 0,0:00:16.04,0:00:16.73,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE NÓS.
+Dialogue: 0,0:00:16.73,0:00:17.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELA SE MEXERIA
+Dialogue: 0,0:00:17.48,0:00:17.98,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MENOS QUE A
+Dialogue: 0,0:00:17.98,0:00:18.60,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LARGURA DE {\c&H2ED6FF&}UM{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.60,0:00:19.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}ÁTOMO.{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.22,0:00:19.85,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SE TODOS SE
+Dialogue: 0,0:00:19.85,0:00:20.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}JUNTASSEM NUM LUGAR
+Dialogue: 0,0:00:20.78,0:00:21.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÓ,
+Dialogue: 0,0:00:21.20,0:00:21.71,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O CAOS SERIA
+Dialogue: 0,0:00:21.71,0:00:22.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A VOLTA.
+Dialogue: 0,0:00:22.46,0:00:23.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}BILHÕES{\c&HFFFFFF&} DE PESSOAS
+Dialogue: 0,0:00:23.29,0:00:24.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SEM ESTRADA,
+Dialogue: 0,0:00:24.20,0:00:24.89,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COMIDA OU ÁGUA
+Dialogue: 0,0:00:24.89,0:00:25.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PARA VOLTAR.
+Dialogue: 0,0:00:25.80,0:00:26.93,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PODE {\c&H2ED6FF&}PULAR{\c&HFFFFFF&} AÍ.
+Dialogue: 0,0:00:26.93,0:00:28.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AGORA IMAGINA QUE...
+Dialogue: 1,0:00:00.00,0:00:03.20,Tit,,0,0,0,,{\fad(80,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}TODO MUNDO PULASSE AO MESMO TEMPO?
+Dialogue: 1,0:00:00.00,0:00:04.00,Ser,,0,0,0,,{\fad(0,300)}E SE... #03

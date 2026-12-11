@@ -1,0 +1,195 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,84,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: Tit,Inter Black,88,&H003AD2FF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,8,4,8,70,70,230,1
+Style: Ser,Inter Black,54,&H00FFFFFF,&H00FFFFFF,&H00181014,&H64000000,1,0,0,0,100,100,0,0,1,5,2,8,60,60,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:00.60,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}HOJE,
+Dialogue: 0,0:00:00.60,0:00:01.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AO MEIO-DIA,
+Dialogue: 0,0:00:01.44,0:00:02.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}SOL{\c&HFFFFFF&} APAGA.
+Dialogue: 0,0:00:02.91,0:00:03.56,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E DURANTE {\c&H2ED6FF&}OITO{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.56,0:00:04.13,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MINUTOS,
+Dialogue: 0,0:00:04.13,0:00:04.99,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NINGUÉM NA TERRA
+Dialogue: 0,0:00:04.99,0:00:05.49,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PERCEBE.
+Dialogue: 0,0:00:06.13,0:00:06.65,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VOCÊ ESTÁ NUM
+Dialogue: 0,0:00:06.65,0:00:07.52,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PIQUENIQUE NO PARQUE
+Dialogue: 0,0:00:07.52,0:00:08.18,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COM A BIA.
+Dialogue: 0,0:00:08.83,0:00:09.60,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CÉU AZUL,
+Dialogue: 0,0:00:09.60,0:00:10.69,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SORVETE NA MÃO,
+Dialogue: 0,0:00:10.69,0:00:11.33,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} PIPA LÁ
+Dialogue: 0,0:00:11.33,0:00:11.87,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NO ALTO.
+Dialogue: 0,0:00:12.53,0:00:13.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÓ QUE A
+Dialogue: 0,0:00:13.05,0:00:13.57,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}LUZ{\c&HFFFFFF&} QUE BATE
+Dialogue: 0,0:00:13.57,0:00:14.26,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NO SEU ROSTO
+Dialogue: 0,0:00:14.26,0:00:14.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SAIU DO {\c&H2ED6FF&}SOL{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.78,0:00:15.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}OITO{\c&HFFFFFF&} MINUTOS ATRÁS.
+Dialogue: 0,0:00:16.61,0:00:17.31,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELA AINDA ESTÁ
+Dialogue: 0,0:00:17.31,0:00:17.88,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VIAJANDO.
+Dialogue: 0,0:00:18.52,0:00:19.15,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENTÃO O {\c&H2ED6FF&}DIA{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.15,0:00:20.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CONTINUA LINDO.
+Dialogue: 0,0:00:20.70,0:00:21.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ATÉ QUE,
+Dialogue: 0,0:00:21.45,0:00:21.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AO MEIO-DIA E
+Dialogue: 0,0:00:21.96,0:00:22.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}OITO,{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.44,0:00:23.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TUDO SOME DE
+Dialogue: 0,0:00:23.05,0:00:23.65,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UMA{\c&HFFFFFF&} VEZ.
+Dialogue: 0,0:00:24.29,0:00:24.82,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NÃO É {\c&H2ED6FF&}UM{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.82,0:00:25.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PÔR DO {\c&H2ED6FF&}SOL.{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.13,0:00:26.85,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}É COMO APAGAR
+Dialogue: 0,0:00:26.85,0:00:27.60,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} INTERRUPTOR.
+Dialogue: 0,0:00:28.19,0:00:28.74,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O CÉU FICA
+Dialogue: 0,0:00:28.74,0:00:29.29,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PRETO,
+Dialogue: 0,0:00:29.29,0:00:30.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E APARECEM {\c&H2ED6FF&}ESTRELAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.36,0:00:31.18,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM PLENO MEIO-DIA.
+Dialogue: 0,0:00:31.79,0:00:32.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUASE AO MESMO
+Dialogue: 0,0:00:32.46,0:00:32.92,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TEMPO,
+Dialogue: 0,0:00:32.92,0:00:33.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A {\c&H2ED6FF&}LUA{\c&HFFFFFF&} TAMBÉM
+Dialogue: 0,0:00:33.44,0:00:34.11,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}APAGA.
+Dialogue: 0,0:00:34.73,0:00:35.68,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELA NUNCA TEVE
+Dialogue: 0,0:00:35.68,0:00:36.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}LUZ{\c&HFFFFFF&} PRÓPRIA.
+Dialogue: 0,0:00:36.88,0:00:37.71,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SÓ REFLETIA O
+Dialogue: 0,0:00:37.71,0:00:38.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}SOL.{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.67,0:00:39.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E TEM {\c&H2ED6FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.19,0:00:39.97,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COISA MAIS ESTRANHA
+Dialogue: 0,0:00:39.97,0:00:40.38,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AINDA.
+Dialogue: 0,0:00:41.00,0:00:41.85,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A TERRA CONTINUA
+Dialogue: 0,0:00:41.85,0:00:42.70,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}GIRANDO EM VOLTA
+Dialogue: 0,0:00:42.70,0:00:43.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE {\c&H2ED6FF&}UM{\c&HFFFFFF&} {\c&H2ED6FF&}SOL{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.12,0:00:43.69,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE NÃO EXISTE
+Dialogue: 0,0:00:43.69,0:00:43.98,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAIS.
+Dialogue: 0,0:00:44.63,0:00:45.35,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PORQUE A {\c&H2ED6FF&}GRAVIDADE{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.35,0:00:46.07,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}TAMBÉM LEVA {\c&H2ED6FF&}OITO{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.07,0:00:47.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MINUTOS PARA CHEGAR.
+Dialogue: 0,0:00:47.82,0:00:48.65,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUANDO ELA ACABA,
+Dialogue: 0,0:00:48.65,0:00:49.18,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A TERRA SAI
+Dialogue: 0,0:00:49.18,0:00:50.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM LINHA RETA,
+Dialogue: 0,0:00:50.08,0:00:50.67,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PARA O ESCURO.
+Dialogue: 0,0:00:51.32,0:00:52.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AGORA COMEÇA O
+Dialogue: 0,0:00:52.19,0:00:52.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}FRIO.{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.12,0:00:54.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NO PRIMEIRO {\c&H2ED6FF&}DIA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.05,0:00:54.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O CHÃO AINDA
+Dialogue: 0,0:00:54.64,0:00:55.37,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DEVOLVE O CALOR
+Dialogue: 0,0:00:55.37,0:00:55.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE GUARDOU.
+Dialogue: 0,0:00:56.60,0:00:57.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM {\c&H2ED6FF&}UMA{\c&HFFFFFF&} SEMANA,
+Dialogue: 0,0:00:57.50,0:00:57.92,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A MÉDIA DO
+Dialogue: 0,0:00:57.92,0:00:58.92,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}PLANETA{\c&HFFFFFF&} CAI ABAIXO
+Dialogue: 0,0:00:58.92,0:00:59.49,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE ZERO.
+Dialogue: 0,0:01:00.11,0:01:00.73,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EM {\c&H2ED6FF&}UM{\c&HFFFFFF&} {\c&H2ED6FF&}ANO,{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.73,0:01:01.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CHEGA PERTO DE
+Dialogue: 0,0:01:01.45,0:01:02.75,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SETENTA {\c&H2ED6FF&}GRAUS{\c&HFFFFFF&} NEGATIVOS.
+Dialogue: 0,0:01:03.39,0:01:04.14,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AS PLANTAS PARAM
+Dialogue: 0,0:01:04.14,0:01:05.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE FAZER {\c&H2ED6FF&}FOTOSSÍNTESE{\c&HFFFFFF&}
+Dialogue: 0,0:01:05.03,0:01:05.93,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NA MESMA {\c&H2ED6FF&}HORA.{\c&HFFFFFF&}
+Dialogue: 0,0:01:06.56,0:01:07.13,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A GRAMA E
+Dialogue: 0,0:01:07.13,0:01:07.98,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AS PLANTAS PEQUENAS
+Dialogue: 0,0:01:07.98,0:01:08.70,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MORREM EM POUCAS
+Dialogue: 0,0:01:08.70,0:01:09.27,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SEMANAS.
+Dialogue: 0,0:01:09.91,0:01:10.59,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS AS ÁRVORES
+Dialogue: 0,0:01:10.59,0:01:11.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}GRANDES PODEM AGUENTAR
+Dialogue: 0,0:01:11.78,0:01:12.11,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}ANOS,{\c&HFFFFFF&}
+Dialogue: 0,0:01:12.11,0:01:12.83,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ATÉ DÉCADAS,
+Dialogue: 0,0:01:12.83,0:01:13.69,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}GASTANDO O AÇÚCAR
+Dialogue: 0,0:01:13.69,0:01:14.41,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE GUARDARAM.
+Dialogue: 0,0:01:15.06,0:01:15.87,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}OS LAGOS CONGELAM
+Dialogue: 0,0:01:15.87,0:01:16.42,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PRIMEIRO.
+Dialogue: 0,0:01:17.04,0:01:17.76,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DEPOIS,
+Dialogue: 0,0:01:17.76,0:01:18.56,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A SUPERFÍCIE DO
+Dialogue: 0,0:01:18.56,0:01:18.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAR.
+Dialogue: 0,0:01:19.51,0:01:19.89,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E É AÍ
+Dialogue: 0,0:01:19.89,0:01:20.41,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE VEM {\c&H2ED6FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:01:20.41,0:01:20.94,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SURPRESA.
+Dialogue: 0,0:01:21.55,0:01:22.14,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O {\c&H2ED6FF&}GELO{\c&HFFFFFF&} VIRA
+Dialogue: 0,0:01:22.14,0:01:22.77,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} COBERTOR.
+Dialogue: 0,0:01:23.36,0:01:24.28,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EMBAIXO DELE,
+Dialogue: 0,0:01:24.28,0:01:25.23,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O OCEANO CONTINUA
+Dialogue: 0,0:01:25.23,0:01:26.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LÍQUIDO POR MUITO,
+Dialogue: 0,0:01:26.08,0:01:26.84,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MUITO TEMPO.
+Dialogue: 0,0:01:27.45,0:01:28.28,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LÁ NO FUNDO,
+Dialogue: 0,0:01:28.28,0:01:29.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PERTO DAS FONTES
+Dialogue: 0,0:01:29.12,0:01:29.65,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUENTES,
+Dialogue: 0,0:01:29.65,0:01:30.47,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}EXISTE VIDA QUE
+Dialogue: 0,0:01:30.47,0:01:31.11,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NUNCA VIU O
+Dialogue: 0,0:01:31.11,0:01:31.43,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}SOL.{\c&HFFFFFF&}
+Dialogue: 0,0:01:32.08,0:01:32.87,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}BACTÉRIAS,
+Dialogue: 0,0:01:32.87,0:01:33.66,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CAMARÕES E VERMES
+Dialogue: 0,0:01:33.66,0:01:34.18,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE VIVEM DE
+Dialogue: 0,0:01:34.18,0:01:34.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUÍMICA,
+Dialogue: 0,0:01:34.78,0:01:35.59,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NÃO DE {\c&H2ED6FF&}LUZ.{\c&HFFFFFF&}
+Dialogue: 0,0:01:36.25,0:01:36.98,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PARA ELES,
+Dialogue: 0,0:01:36.98,0:01:37.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}O FIM DO
+Dialogue: 0,0:01:37.45,0:01:38.39,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MUNDO PASSARIA QUASE
+Dialogue: 0,0:01:38.39,0:01:39.32,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}SEM NINGUÉM NOTAR.
+Dialogue: 0,0:01:39.92,0:01:40.83,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E AS PESSOAS?
+Dialogue: 0,0:01:41.45,0:01:42.47,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A BIA PERGUNTA:
+Dialogue: 0,0:01:42.47,0:01:43.10,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DÁ PARA MORAR
+Dialogue: 0,0:01:43.10,0:01:43.60,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PERTO DE {\c&H2ED6FF&}UM{\c&HFFFFFF&}
+Dialogue: 0,0:01:43.60,0:01:44.00,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}VULCÃO?{\c&HFFFFFF&}
+Dialogue: 0,0:01:44.64,0:01:45.02,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DÁ.
+Dialogue: 0,0:01:45.66,0:01:46.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NA {\c&H2ED6FF&}ISLÂNDIA,{\c&HFFFFFF&}
+Dialogue: 0,0:01:46.48,0:01:47.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUASE TODAS AS
+Dialogue: 0,0:01:47.05,0:01:48.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}CASAS SÃO AQUECIDAS
+Dialogue: 0,0:01:48.05,0:01:48.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COM O CALOR
+Dialogue: 0,0:01:48.62,0:01:49.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE VEM DE
+Dialogue: 0,0:01:49.05,0:01:49.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DENTRO DA TERRA.
+Dialogue: 0,0:01:50.56,0:01:51.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}COM ESSE CALOR,
+Dialogue: 0,0:01:51.51,0:01:52.35,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENERGIA NUCLEAR E
+Dialogue: 0,0:01:52.35,0:01:53.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESTUFAS COM {\c&H2ED6FF&}LUZ{\c&HFFFFFF&}
+Dialogue: 0,0:01:53.05,0:01:53.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ARTIFICIAL,
+Dialogue: 0,0:01:53.90,0:01:54.70,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} GRUPO PEQUENO
+Dialogue: 0,0:01:54.70,0:01:55.64,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PODERIA RESISTIR.
+Dialogue: 0,0:01:56.25,0:01:56.73,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MAS O CÉU
+Dialogue: 0,0:01:56.73,0:01:57.69,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NUNCA MAIS FICARIA
+Dialogue: 0,0:01:57.69,0:01:58.16,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}AZUL.
+Dialogue: 0,0:01:58.79,0:01:59.52,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A TERRA VIRARIA
+Dialogue: 0,0:01:59.52,0:02:00.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}UM{\c&HFFFFFF&} {\c&H2ED6FF&}PLANETA{\c&HFFFFFF&} ERRANTE,
+Dialogue: 0,0:02:00.51,0:02:01.69,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VAGANDO SEM ESTRELA.
+Dialogue: 0,0:02:02.34,0:02:03.05,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E AQUI VEM
+Dialogue: 0,0:02:03.05,0:02:03.59,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}A PARTE QUE
+Dialogue: 0,0:02:03.59,0:02:04.45,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUASE NINGUÉM SABE.
+Dialogue: 0,0:02:05.10,0:02:06.10,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ISSO JÁ EXISTE.
+Dialogue: 0,0:02:06.73,0:02:07.42,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}OS ASTRÔNOMOS JÁ
+Dialogue: 0,0:02:07.42,0:02:09.03,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENCONTRARAM {\c&H2ED6FF&}PLANETAS{\c&HFFFFFF&} SOZINHOS,
+Dialogue: 0,0:02:09.03,0:02:09.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VAGANDO NO ESCURO
+Dialogue: 0,0:02:09.96,0:02:10.77,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENTRE AS {\c&H2ED6FF&}ESTRELAS.{\c&HFFFFFF&}
+Dialogue: 0,0:02:11.41,0:02:12.19,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}PODE HAVER {\c&H2ED6FF&}BILHÕES{\c&HFFFFFF&}
+Dialogue: 0,0:02:12.19,0:02:12.80,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DELES SÓ NA
+Dialogue: 0,0:02:12.80,0:02:13.57,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}NOSSA GALÁXIA.
+Dialogue: 0,0:02:14.21,0:02:14.78,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E O NOSSO
+Dialogue: 0,0:02:14.78,0:02:15.07,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}SOL?{\c&HFFFFFF&}
+Dialogue: 0,0:02:15.70,0:02:16.16,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELE NÃO VAI
+Dialogue: 0,0:02:16.16,0:02:16.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}APAGAR ASSIM,
+Dialogue: 0,0:02:16.91,0:02:17.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE REPENTE.
+Dialogue: 0,0:02:18.22,0:02:18.76,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DAQUI A UNS
+Dialogue: 0,0:02:18.76,0:02:19.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}CINCO{\c&HFFFFFF&} {\c&H2ED6FF&}BILHÕES{\c&HFFFFFF&} DE
+Dialogue: 0,0:02:19.44,0:02:19.91,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}ANOS,{\c&HFFFFFF&}
+Dialogue: 0,0:02:19.91,0:02:20.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELE VAI INCHAR
+Dialogue: 0,0:02:20.51,0:02:21.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E VIRAR {\c&H2ED6FF&}UMA{\c&HFFFFFF&}
+Dialogue: 0,0:02:21.12,0:02:21.88,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}GIGANTE{\c&HFFFFFF&} VERMELHA.
+Dialogue: 0,0:02:22.50,0:02:23.17,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ATÉ LÁ,
+Dialogue: 0,0:02:23.17,0:02:23.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ELE NASCE TODO
+Dialogue: 0,0:02:23.90,0:02:24.27,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}DIA,{\c&HFFFFFF&}
+Dialogue: 0,0:02:24.27,0:02:24.81,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E QUASE NINGUÉM
+Dialogue: 0,0:02:24.81,0:02:25.77,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}OLHA PARA ELE.
+Dialogue: 0,0:02:26.41,0:02:26.95,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ENTÃO,
+Dialogue: 0,0:02:26.95,0:02:27.57,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DA PRÓXIMA VEZ
+Dialogue: 0,0:02:27.57,0:02:28.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUE SENTIR O
+Dialogue: 0,0:02:28.20,0:02:29.06,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}SOL{\c&HFFFFFF&} NO ROSTO,
+Dialogue: 0,0:02:29.06,0:02:29.65,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}LEMBRA:
+Dialogue: 0,0:02:29.65,0:02:30.32,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ESSA {\c&H2ED6FF&}LUZ{\c&HFFFFFF&} SAIU
+Dialogue: 0,0:02:30.32,0:02:31.00,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}DE LÁ {\c&H2ED6FF&}OITO{\c&HFFFFFF&}
+Dialogue: 0,0:02:31.00,0:02:31.82,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}MINUTOS ATRÁS.
+Dialogue: 0,0:02:32.46,0:02:32.82,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}E SE O
+Dialogue: 0,0:02:32.82,0:02:33.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}{\c&H2ED6FF&}SOL{\c&HFFFFFF&} APAGASSE AGORA,
+Dialogue: 0,0:02:33.90,0:02:34.51,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}QUAL SERIA A
+Dialogue: 0,0:02:34.51,0:02:35.28,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}ÚLTIMA COISA QUE
+Dialogue: 0,0:02:35.28,0:02:35.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VOCÊ IA QUERER
+Dialogue: 0,0:02:35.90,0:02:36.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,90,\fscx100\fscy100)}VER?
+Dialogue: 1,0:00:00.00,0:00:02.50,Tit,,0,0,0,,{\fad(80,200)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}O SOL APAGASSE?
+Dialogue: 1,0:00:00.00,0:00:04.00,Ser,,0,0,0,,{\fad(0,300)}E SE... #03

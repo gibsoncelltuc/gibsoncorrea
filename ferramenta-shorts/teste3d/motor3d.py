@@ -53,7 +53,7 @@ def toon(name, col, shade=0.62, cool=True, spec=False, flat=False, rim=True, alp
     k = (name, col, shade, spec, flat, alpha, emit, tex)
     if k in MATS: return MATS[k]
     m = bpy.data.materials.new(name); m.use_nodes = True
-    m['tcol'] = col; m['tshade'] = shade; m['tcool'] = int(cool); m['tspec'] = int(spec); m['tflat'] = int(flat); m['trim'] = int(rim); m['talpha'] = int(alpha); m['temit'] = emit; m['ttex'] = TEX.get(tex, 0) if tex else 0
+    m['tcol'] = col; m['tshade'] = shade; m['tcool'] = int(cool); m['tspec'] = int(spec); m['tflat'] = int(flat); m['trim'] = int(rim); m['talpha'] = (int(alpha) if isinstance(alpha, bool) else float(alpha)); m['temit'] = emit; m['ttex'] = TEX.get(tex, 0) if tex else 0
     nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
     out = N.new('ShaderNodeOutputMaterial'); em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = emit
     base = lin(hexc(col))
