@@ -472,7 +472,7 @@ DEST = {}
 for nm, bb in (('manto', 25), ('nucext', 26), ('nucint', 27)):
     o = make('torus:0.05', (EC[0], EC[1] - 0.12, EC[2]), (RE * {'manto': 0.97, 'nucext': 0.55, 'nucint': 0.19}[nm],) * 3, rot=(PI / 2, 0, 0), mat=toon('dest', '#ffffff', flat=True, emit=2.0), segs=40, name='dest_' + nm)
     so(o, [F[bb]]); DEST[nm] = o
-SOLZ = L.sun((EC[0] + 3.9, EC[1] - 0.6, EC[2] + 1.6), 0.55, 'sol_E'); so(SOLZ, [(WT('sol', 27), F[27][1])])
+SOLZ = L.sun((EC[0] + 1.3, EC[1] - 0.6, EC[2] + 2.6), 0.4, 'sol_E'); so(SOLZ, [(WT('sol', 27), F[27][1])])
 PRESS = []
 for k in range(10):
     a = k * 2 * PI / 10; d = Vector((math.cos(a), 0, math.sin(a)))
@@ -695,8 +695,8 @@ E.sfx += [(fla, 'pop'), (fcs, 'ding')]; E.events.append(fcs)
 # b25 "Embaixo da casca vem o manto, rocha quente que se mexe bem devagar, por quase tres mil quilometros."
 b = 25; a0, a1 = F[b]; fmn = WT('manto', b); ftm = WT('três', b)
 E.cam(b, (EC[0] + 1.0, EC[1] - 9.4, EC[2] + 0.6), EC, (EC[0] + 0.5, EC[1] - 8.8, EC[2] + 0.6), EC, 26, 26, arc=False)
-lab('MANTO', (EC[0] - 1.6, EC[1] - 0.5, EC[2] + 1.6), 0.3, '#ff8a5a', fmn, a1)
-lab('≈2.900 KM', (EC[0] - 1.6, EC[1] - 0.5, EC[2] + 1.2), 0.2, '#ffffff', ftm, a1)
+lab('MANTO', (EC[0] - 0.4, EC[1] - 0.5, EC[2] + 2.0), 0.3, '#ff8a5a', fmn, a1)
+lab('≈2.900 KM', (EC[0] - 0.4, EC[1] - 0.5, EC[2] + 1.62), 0.2, '#ffffff', ftm, a1)
 E.sfx += [(fmn, 'pop'), (ftm, 'chaching')]
 
 # b26 "Depois vem o nucleo de fora, um mar de ferro derretido."
@@ -708,9 +708,9 @@ E.sfx += [(fnc, 'pop'), (ffe, 'rumble')]
 
 # b27 "E no meio, uma bola de ferro solido quase tao quente quanto a superficie do Sol."
 b = 27; a0, a1 = F[b]; fso27 = WT('sol', b); ffe27 = WT('ferro', b)
-E.cam(b, (EC[0] + 1.6, EC[1] - 6.6, EC[2] + 0.6), (EC[0] + 1.2, EC[1], EC[2] + 0.4), (EC[0] + 1.6, EC[1] - 6.2, EC[2] + 0.6), (EC[0] + 1.3, EC[1], EC[2] + 0.4), 26, 26, arc=False)
-lab('FERRO SÓLIDO', (EC[0], EC[1] - 0.5, EC[2] - 0.85), 0.18, '#ffd23a', ffe27, a1)
-lab('≈ SOL', (EC[0] + 3.9, EC[1] - 0.8, EC[2] + 2.5), 0.26, '#ffd23a', fso27, a1)
+E.cam(b, (EC[0] + 0.4, EC[1] - 7.4, EC[2] + 0.5), (EC[0] + 0.3, EC[1], EC[2] + 0.3), (EC[0] + 0.4, EC[1] - 7.0, EC[2] + 0.5), (EC[0] + 0.3, EC[1], EC[2] + 0.3), 26, 26, arc=False)
+lab('FERRO SÓLIDO', (EC[0] + 0.3, EC[1] - 0.5, EC[2] - 0.85), 0.2, '#ffd23a', ffe27, a1)
+lab('≈ SOL', (EC[0] + 1.3, EC[1] - 0.8, EC[2] + 2.05), 0.22, '#ffd23a', fso27, a1)
 E.sfx += [(ffe27, 'pop'), (fso27, 'boom_reveal')]; E.events.append(fso27)
 
 # b28 "A pressao la' e' mais de tres milhoes de vezes a do ar aqui em cima."

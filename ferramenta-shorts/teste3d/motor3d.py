@@ -113,7 +113,7 @@ def _prim(kind, segs):
     """primitivas pela API de dados (bpy.ops fica lento com milhares de objetos na cena)"""
     bm = bmesh.new()
     if kind == 'sphere': bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=max(6, segs // 2), radius=1)
-    elif kind in ('cyl', 'cylcap'): bmesh.ops.create_cone(bm, cap_ends=(kind == 'cylcap'), cap_tris=False, segments=segs, radius1=1, radius2=1, depth=2)
+    elif kind in ('cyl', 'cylcap', 'cylinder'): bmesh.ops.create_cone(bm, cap_ends=(kind != 'cyl'), cap_tris=False, segments=segs, radius1=1, radius2=1, depth=2)
     elif kind == 'cone': bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=1, radius2=0, depth=2)
     elif kind == 'cube': bmesh.ops.create_cube(bm, size=2)
     elif kind.startswith('torus'): _torus(bm, 1.0, float(kind.split(':')[1]), segs)
