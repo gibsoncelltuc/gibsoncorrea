@@ -53,16 +53,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/laughing-bell-ipgd5h
 
 **Recent commits:**
+- 3307649 Logo Olvayo 512px para o app do Mercado Livre
+- a071a0f CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - ebcbe4c Imagens do anuncio Mercado Livre (capa e amostra do Caderno de Caligrafia ABC)
 - 2d8a096 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - abe9e00 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
-- bc1ab1b CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
-- d9425bc CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-20 02:12:59 UTC
+**Hook generated:** 2026-12-20 04:51:40 UTC
 <!-- post-compact-recovery-end -->
