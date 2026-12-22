@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash", "Read", "Edit", "Write", "Glob", "Grep", "WebSearch",
+      "mcp__Kiwify", "mcp__Gumroad", "mcp__Metricool_Social_Media_Management",
+      "mcp__Canva", "mcp__Figma", "mcp__Google_Drive", "mcp__Google_Sheets", "mcp__Google_Docs",
+      "mcp__claude-artifacts", "mcp__Firecrawl",
+      "mcp__vidIQ__vidiq_balance", "mcp__vidIQ__vidiq_social_account_list", "mcp__vidIQ__vidiq_job_poll"
+    ],
+    "ask": [
+      "mcp__Kiwify__order_refund", "mcp__Kiwify__product_delete", "mcp__Kiwify__club_delete",
+      "mcp__Kiwify__module_delete", "mcp__Kiwify__lesson_delete", "mcp__Kiwify__course_remove",
+      "mcp__Kiwify__subscription_cancel", "mcp__Kiwify__student_remove",
+      "mcp__Kiwify__coproduction_invite", "mcp__Kiwify__coproduction_accept", "mcp__Kiwify__coproduction_cancel",
+      "mcp__Kiwify__product_status_update", "mcp__Gumroad__unpublish_product",
+      "mcp__Google_Drive__trash_file", "mcp__claude-artifacts__delete_artifact"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/ferramenta-shorts/boot.sh\""}]}
+    ]
+  }
+}
