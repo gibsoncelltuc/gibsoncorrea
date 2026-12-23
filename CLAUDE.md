@@ -53,16 +53,16 @@ Fila: `cd ferramenta-shorts && bash status.sh` | `bash run_queue.sh` (ids em `qu
 **Branch:** claude/laughing-bell-ipgd5h
 
 **Recent commits:**
+- 8353f0c CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 3389f31 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 3a41166 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - 7440668 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 - b341a06 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
-- 1ca00a5 CLAUDE.md: bloco de recuperação de sessão atualizado pelo hook
 
 **Project reminders:**
 - Verify the file content before claiming an edit is done
 - Run tests before declaring task complete
 - Re-read CLAUDE.md if you're unsure of project conventions
 
-**Hook generated:** 2026-12-23 17:42:49 UTC
+**Hook generated:** 2026-12-23 18:11:31 UTC
 <!-- post-compact-recovery-end -->
